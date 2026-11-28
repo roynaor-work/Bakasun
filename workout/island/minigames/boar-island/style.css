@@ -215,3 +215,6 @@
 #crosshair u{position:absolute;left:50%;top:50%;width:0;height:0;border:6px solid transparent;border-bottom:11px solid #ffd06b;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(var(--dir,0deg)) translateY(-18px);opacity:0;transition:opacity .1s;filter:drop-shadow(0 0 2px #000)}
 #crosshair.moving u{opacity:1}
 #game.stickv21 #crosshair,#game.stickv21 #hit-marker{left:0;top:0;will-change:transform}
+
+/* v25.3 quiet UI (Roy 28/11/2026): no words over the battle. Titles, captions, weapon and ability names, the opening hint, the banner and the toast go in battle; numbers, bars, drawings and the health colours stay. The briefing card and the garage keep their words. ?quietUi=0 brings the words back. */
+#game[data-quiet-ui-b][data-mode=battle] :is(.brand,.health-block span,.wave-block small,.coin-block small,#banner,#toast,#boss-name,#weapon-name,.ability strong,.ability kbd,.wslot strong,.wslot kbd,#battle-hint,.enemy-label span,#weapon-btn .wname,#fire-btn span){display:none!important}

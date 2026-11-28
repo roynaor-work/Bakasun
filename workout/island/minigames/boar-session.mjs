@@ -30,6 +30,8 @@ export function runBoarSession(ctx) {
   // Forward F's kill switches into the embedded campaign, including when launched from the island URL.
   {const q=new URLSearchParams(globalThis.location?.search);for(const key of ['phoneFixes','phoneFixF'])if(q.has(key))url.searchParams.set(key,q.get(key));}
   const urlFlags=new URLSearchParams(globalThis.location?.search);
+  // v25.3 quiet UI: the frame hides its words in battle unless the island URL says ?quietUi=0
+  if(urlFlags.get('quietUi')==='0')url.searchParams.set('quietUi','0');
   const kidValue=urlFlags.get('kidUx'),selected=kidValue?.split(',')||[];
   const boarFlags=['024','025','026'].filter(id=>kidValue==='1'||selected.includes(id));
   if(boarFlags.length)url.searchParams.set('kidUx',boarFlags.join(','));

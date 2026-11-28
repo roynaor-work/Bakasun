@@ -22,6 +22,9 @@ import {createCampaignWeather} from './levels-weather.js';
 const $=id=>document.getElementById(id);
 const QA=new URLSearchParams(location.search).has('qa');
 const ISLAND=new URLSearchParams(location.search).has('island');
+// v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; numbers, bars and drawings stay). `?quietUi=0` brings the words back.
+// style.css hides the captions in battle through #game[data-quiet-ui-b]; the readouts below drop their words.
+const QUIET_UI=new URLSearchParams(location.search).get('quietUi')!=='0';if(QUIET_UI)$('game').dataset.quietUiB='';
 // 06/11/2026 polish; `?boar=v1` restores the previous behaviour (no last stand, no low-health warning, desktop hint only).
 const LEGACY=new URLSearchParams(location.search).get('boar')==='v1';
 if(LEGACY){setLegacy(true);WEAPON_ORDER.length=4;}
@@ -963,17 +966,17 @@ function buildWeaponBar(){
 function updateHud(){
   const st=stats(save);$('coins').textContent=save.coins.toLocaleString('he-IL');$('wave').textContent=String(mode==='menu'||mode==='shop'?save.nextWave:wave).padStart(2,'0');
   $('hp-text').textContent=`${Math.ceil(hp)} / ${st.hp}`;$('hp-fill').style.width=`${clamp(hp/st.hp,0,1)*100}%`;$('hp-fill').style.background=hp/st.hp<.3?'#ed876a':'#70d9ab';
-  $('progress').textContent=mode==='battle'||mode==='paused'?`נותרו ${remaining()}`:'מוכנים לפלישה';
+  $('progress').textContent=mode==='battle'||mode==='paused'?(QUIET_UI?String(remaining()):`נותרו ${remaining()}`):'מוכנים לפלישה';
   const ws=wsCache[current]||weaponStats(save,current),s=wstate[current];
   if(s){const panel=document.querySelector('.ammo-panel');$('weapon-name').textContent=`${ws.name} · דרגה ${ws.level}`;
-    if(ws.mode==='heat'){$('heat-fill').parentElement.hidden=false;$('heat-fill').style.width=`${s.heat}%`;$('heat-fill').style.background=s.overheated?'#ed7451':s.heat>70?'#ffb067':'#ffd06b';$('heat-text').textContent=s.overheated?'מתקרר…':furyTimer>0?'כוח אש פעיל':`חום ${Math.round(s.heat)}%`;$('ammo-pips').replaceChildren();panel.classList.remove('reloading');}
-    else{$('heat-fill').parentElement.hidden=s.reload<=0;$('heat-fill').style.width=`${s.reload>0?(1-s.reload/s.reloadMax)*100:0}%`;$('heat-fill').style.background='#ffb067';$('heat-text').textContent=s.reload>0?'טוען…':`${s.ammo} / ${ws.mag}`;panel.classList.toggle('reloading',s.reload>0);
+    if(ws.mode==='heat'){$('heat-fill').parentElement.hidden=false;$('heat-fill').style.width=`${s.heat}%`;$('heat-fill').style.background=s.overheated?'#ed7451':s.heat>70?'#ffb067':'#ffd06b';$('heat-text').textContent=QUIET_UI?`${Math.round(s.heat)}%`:s.overheated?'מתקרר…':furyTimer>0?'כוח אש פעיל':`חום ${Math.round(s.heat)}%`;$('ammo-pips').replaceChildren();panel.classList.remove('reloading');}
+    else{$('heat-fill').parentElement.hidden=s.reload<=0;$('heat-fill').style.width=`${s.reload>0?(1-s.reload/s.reloadMax)*100:0}%`;$('heat-fill').style.background='#ffb067';$('heat-text').textContent=s.reload>0?(QUIET_UI?'…':'טוען…'):`${s.ammo} / ${ws.mag}`;panel.classList.toggle('reloading',s.reload>0);
       const pips=$('ammo-pips');if(pips.childElementCount!==ws.mag)pips.replaceChildren(...Array.from({length:ws.mag},()=>document.createElement('i')));[...pips.children].forEach((p,i)=>p.classList.toggle('empty',i>=s.ammo));}
-    for(const b of $('weapons').children){const k=b.dataset.key,ws2=wsCache[k],s2=wstate[k];if(!save.weapons[k]||!s2)continue;b.querySelector('small').textContent=ws2.mode==='mag'?(s2.reload>0?'טוענים':`${s2.ammo}/${ws2.mag}`):(s2.overheated?'חם':`${Math.round(s2.heat)}%`);}
+    for(const b of $('weapons').children){const k=b.dataset.key,ws2=wsCache[k],s2=wstate[k];if(!save.weapons[k]||!s2)continue;b.querySelector('small').textContent=ws2.mode==='mag'?(s2.reload>0?(QUIET_UI?'…':'טוענים'):`${s2.ammo}/${ws2.mag}`):(s2.overheated&&!QUIET_UI?'חם':`${Math.round(s2.heat)}%`);}
   }
-  $('rocket-cd').textContent=rocketCooldown>0?`${Math.ceil(rocketCooldown)} שנ׳`:'מוכן';$('frost-cd').textContent=frostCooldown>0?`${Math.ceil(frostCooldown)} שנ׳`:'מוכן';$('rocket').disabled=rocketCooldown>0;$('frost').disabled=frostCooldown>0;
+  $('rocket-cd').textContent=QUIET_UI?(rocketCooldown>0?String(Math.ceil(rocketCooldown)):''):rocketCooldown>0?`${Math.ceil(rocketCooldown)} שנ׳`:'מוכן';$('frost-cd').textContent=QUIET_UI?(frostCooldown>0?String(Math.ceil(frostCooldown)):''):frostCooldown>0?`${Math.ceil(frostCooldown)} שנ׳`:'מוכן';$('rocket').disabled=rocketCooldown>0;$('frost').disabled=frostCooldown>0;
   $('rocket').querySelector('i').style.width=`${(1-rocketCooldown/st.rocketCd)*100}%`;$('frost').querySelector('i').style.width=`${(1-frostCooldown/st.frostCd)*100}%`;
-  $('fury-text').textContent=furyTimer>0?`${Math.ceil(furyTimer)} שנ׳`:fury>=100?'מוכן':`${Math.floor(fury)}%`;$('fury').disabled=fury<100||furyTimer>0;$('fury').classList.toggle('ready',fury>=100);$('fury').querySelector('i').style.width=`${furyTimer>0?furyTimer/7*100:fury}%`;
+  $('fury-text').textContent=QUIET_UI?(furyTimer>0?String(Math.ceil(furyTimer)):fury>=100?'':`${Math.floor(fury)}%`):furyTimer>0?`${Math.ceil(furyTimer)} שנ׳`:fury>=100?'מוכן':`${Math.floor(fury)}%`;$('fury').disabled=fury<100||furyTimer>0;$('fury').classList.toggle('ready',fury>=100);$('fury').querySelector('i').style.width=`${furyTimer>0?furyTimer/7*100:fury}%`;
   $('frost-veil').style.opacity=frostTimer>0?1:0;
   updateWeaponBtn();
 }
