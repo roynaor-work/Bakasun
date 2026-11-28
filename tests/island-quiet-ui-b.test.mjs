@@ -177,6 +177,7 @@ const visibleWords = () => {
   const out = [], inCard = el => el.closest('.catch-help,.fv24-card,.fv-card,.game-pause-sheet,.overlay,.shell-countdown,.soccer-rotate,.catch-loading,.fv24-fade');
   const seen = el => { for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < .05 || n.hidden) return false; } return true; };
   const scope = window === window.top ? document.querySelector('.game-screen') : document.body; if (!scope) return out;
+  if (window !== window.top && document.getElementById('game') && document.getElementById('game').dataset.mode !== 'battle') return out; // the boar menu and garage are not the game
   const walk = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) { const text = n.textContent.trim(), el = n.parentElement; if (!/[A-Za-z֐-׿]/.test(text) || ['SCRIPT', 'STYLE'].includes(el.tagName) || inCard(el) || !seen(el)) continue;
     const box = el.getBoundingClientRect(); if (parseFloat(getComputedStyle(el).fontSize) < 2 || box.width < 2 || box.height < 2 || box.right < 0 || box.bottom < 0 || box.left > innerWidth || box.top > innerHeight) continue;
@@ -199,7 +200,11 @@ for (const id of ['navalDuel', 'alienDefense', 'fireRescue', 'catchCriminal', 'b
       await page.waitForFunction(() => window.__island.games.current?.session); await page.waitForTimeout(8000);
       const cdp = await context.newCDPSession(page), tap = async (x, y) => { await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y, id: 0}]}); await page.waitForTimeout(80); await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); };
       // cards that stop the game (lesson, briefing, garage) are opened and closed by the child before the action
-      for (const frame of page.frames()) for (const selector of ['.catch-kid-skip', '#help-close', '#next-wave', '#start']) { const button = frame.locator(selector).first(); if (await button.isVisible().catch(() => false)) { await button.click({timeout: 5000}).catch(() => {}); await page.waitForTimeout(1500); } }
+      const practice = page.locator('.catch-kid-skip').first(); if (await practice.isVisible().catch(() => false)) { await practice.click({timeout: 5000}).catch(() => {}); await page.waitForTimeout(1500); }
+      for (const frame of page.frames()) { if (frame === page.mainFrame()) continue; // the boar frame: menu, stage choice, briefing, then the battle
+        for (let k = 0; k < 8; k++) { const mode = await frame.evaluate(() => document.getElementById('game')?.dataset.mode).catch(() => null); if (mode === 'battle' || mode == null) break;
+          for (const selector of ['#help-close', '.levels-choice:not([disabled])', '#next-wave', '#start']) { const button = frame.locator(selector).first(); if (await button.isVisible().catch(() => false)) { await button.click({timeout: 5000}).catch(() => {}); await page.waitForTimeout(1500); break; } } }
+        if (id === 'boarDefense') assert.equal(await frame.evaluate(() => document.getElementById('game')?.dataset.mode), 'battle', 'the boar battle started'); }
       const found = new Set();
       for (let i = 0; i < 6; i++) { await tap(140 + 40 * Math.cos(i), 290 + 30 * Math.sin(i)); await tap(420 + 60 * Math.cos(i * 2), 180); await page.waitForTimeout(4000); for (const frame of page.frames()) for (const text of await frame.evaluate(visibleWords).catch(() => [])) found.add(text); }
       await context.close(); return [...found];
