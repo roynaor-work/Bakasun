@@ -127,7 +127,7 @@ async function open(t, query = '') {
     data.featureFlags.events = false; ui.activityInterface.requireDaily = () => false;
     for (const type of ['soccer', 'basketball', 'tennis']) if (!e.state.buildings.some(b => b.typeId === type)) { e.enableReadyBuilding(); const plot = e.readyPlotForType(type); if (plot.ok) e.buildReadyPlot(plot.id); }
     for (const p of Object.values(e.state.minigameProgress)) if (typeof p?.stage === 'number') p.stage = Math.max(p.stage, 5);
-    for (const id of ['soccer', 'streetSlam', 'tennis', 'islandRacing', 'alpineRush']) if (!e.state.instructionsSeen.includes(id)) e.state.instructionsSeen.push(id);
+    for (const id of ['soccer', 'streetSlam', 'tennis', 'islandRacing']) if (!e.state.instructionsSeen.includes(id)) e.state.instructionsSeen.push(id);
     // software GL: a small picture, so the game reaches play in the time of the test (the words are DOM, the picture size does not change them)
     const set = (o, k, v) => { if (o && k in o) o[k] = typeof v === 'function' ? v(o[k]) : v; };
     for (const id of ['islandRacing', 'alpineRush', 'soccer', 'tennis', 'streetSlam']) for (const part of ['render', 'view']) {
@@ -139,9 +139,14 @@ async function open(t, query = '') {
   });
   const cdp = await context.newCDPSession(page);
   const tap = async selector => {
-    const box = await page.locator(selector).first().boundingBox(), point = {x: box.x + box.width / 2, y: box.y + box.height / 2, id: 9, radiusX: 6, radiusY: 6, force: 1};
+    const target = page.locator(selector).first();
+    await target.waitFor({state: 'visible'});
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox(), point = {x: box.x + box.width / 2, y: box.y + box.height / 2, id: 9, radiusX: 6, radiusY: 6, force: 1};
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [point]});
+    await page.waitForTimeout(60);
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    await page.waitForTimeout(250);
   };
   const session = () => page.evaluate(() => { const s = window.__island.games.current?.session || window.__island.ui.activityInterface.current?.session; return {phase: s?.snapshot?.phase ?? null, starting: document.querySelector('.game-screen')?.dataset.starting, quiet: document.querySelector('.game-screen')?.dataset.quietA ?? null}; });
   return {page, cdp, tap, session, errors};
@@ -152,33 +157,32 @@ async function play(f, g) {
   if (g.start.alpine) {
     await page.evaluate(() => { const {view, ui} = window.__island; view.paused = true; ui.activityInterface.menu(); });
     await tap('[data-action=game-enter][data-game-id=alpineRush]');
-    await page.locator('[data-action=game-play]').first().waitFor();
     await tap('[data-action=game-play]');
-    const pick = g.start.alpine === 'league' ? '[data-action=alpine-league-go]' : '[data-action=stage-play][data-stage="1"]';
-    await page.locator(pick).first().waitFor();
-    await page.locator(pick).first().scrollIntoViewIfNeeded();
-    await tap(pick);
+    await tap(g.start.alpine === 'league' ? '[data-action=alpine-league-go]' : '[data-action=stage-play][data-stage="1"]');
+    await tap('[data-action=game-understood]');   // the opening card of the game (the first visit)
   } else await page.evaluate(({id, stage}) => window.__island.games.start(id, undefined, stage), g.start);
   await page.locator('.game-screen').waitFor();
+  const until = (label, fn, arg) => page.waitForFunction(fn, arg, {timeout: 240000}).catch(async cause => { throw new Error(`${g.name}: waiting for ${label}: ${JSON.stringify(await f.session())}`, {cause}); });
   if (g.go) {
-    await page.waitForFunction(sel => { const b = document.querySelector(sel); return b && !b.disabled && b.checkVisibility(); }, g.go);
+    await until('the start button', sel => { const b = document.querySelector(sel); return document.querySelector('.game-screen')?.dataset.starting !== 'true' && b && !b.disabled && b.checkVisibility(); }, g.go);
+    await page.waitForTimeout(500);   // the shell hands the screen to the game after its own countdown
     await tap(g.go);
   }
   // a finger on the stick side, so the game is really being played while it is read
-  await page.waitForFunction(phases => { const s = window.__island.games.current?.session || window.__island.ui.activityInterface.current?.session; return document.querySelector('.game-screen')?.dataset.starting !== 'true' && phases.includes(s?.snapshot?.phase) && s.ready !== false; }, g.playing);
+  await until('play', phases => { const s = window.__island.games.current?.session || window.__island.ui.activityInterface.current?.session; return document.querySelector('.game-screen')?.dataset.starting !== 'true' && phases.includes(s?.snapshot?.phase) && s.ready !== false; }, g.playing);
   const finger = (x, y) => [{x, y, id: 1, radiusX: 6, radiusY: 6, force: 1}];
   await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: finger(120, 290)});
-  const seen = new Set(), phases = new Set();
+  const seen = new Set(), phases = new Set(); let quiet = null;
   for (let i = 0; i < 8; i++) {
     await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: finger(120 + 40 * Math.cos(i), 290 + 40 * Math.sin(i))});
     await page.waitForTimeout(700);
-    const {phase} = await f.session();
-    if (!g.playing.includes(phase)) continue;
-    phases.add(phase);
+    const {phase, quiet: mark} = await f.session();
+    if (!g.playing.includes(phase)) continue;   // a short run can end inside the loop: only what is read during play counts
+    phases.add(phase); quiet = mark;
     for (const line of await page.evaluate(lettersOnScreen, g.allow || '')) seen.add(line);
   }
   await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
-  return {seen: [...seen], phases: [...phases], quiet: (await f.session()).quiet};
+  return {seen: [...seen], phases: [...phases], quiet};
 }
 
 for (const g of GAMES) test(`quietUi in the browser: ${g.name} shows no word while it is played`, {skip: !enabled, timeout: 900000}, async t => {
