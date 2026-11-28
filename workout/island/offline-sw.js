@@ -28,6 +28,8 @@ const SCOPE_PATH=new URL('./',self.location.href).pathname;
 const SHELL=/\.(?:mjs|js|css|html|webmanifest)$|\/(?:data|episodes)\/[^/]+\.json$|\/offline-manifest\.json$/;
 const shell=url=>url.origin===self.location.origin&&url.pathname.startsWith(SCOPE_PATH)&&!url.pathname.includes('..')&&url.pathname!==SCOPE_PATH+'offline-sw.js'&&url.pathname!==SCOPE_PATH+'release.json'&&!(url.pathname===SCOPE_PATH+'offline-manifest.json'&&url.searchParams.has('v')&&url.searchParams.get('v')!==VERSION)&&(url.pathname===SCOPE_PATH||url.pathname===SCOPE_PATH+'index.html'||SHELL.test(url.pathname));
 const bare=url=>url.origin+url.pathname;
+/** A stored answer is usable when it is a complete 200 and is not a page standing in for a code or data file. */
+const usable=(response,page)=>response.status===200&&(page||!/text\/html/i.test(response.headers?.get('content-type')||''));
 const managed=url=>url.origin===self.location.origin&&!url.pathname.includes('..')&&MANAGED.test(url.pathname);
 /** Media elements ask for byte ranges (Safari insists on a 206). Serve a slice of the cached copy. */
 async function ranged(request,hit){
@@ -67,26 +69,31 @@ self.addEventListener('fetch',event=>{
   if(url.searchParams.has('v25fresh'))return;
   if(managed(url)){
     event.respondWith((async()=>{
-      const cache=await caches.open(CACHE),hit=await cache.match(bare(url),{ignoreSearch:true});
-      if(hit)return ranged(request,hit);
+      // A cache that cannot be opened or read is a miss, never a failed request: the network answers.
+      let cache=null,hit=null;try{cache=await caches.open(CACHE);hit=await cache.match(bare(url),{ignoreSearch:true});}catch{}
+      if(hit){try{return await ranged(request,hit);}catch{}}
       const response=await networkFirstTry(request);
-      if(response.status===200&&response.type==='basic'&&!request.headers.has('range'))cache.put(bare(url),response.clone()).catch(()=>{});
+      if(cache&&response.status===200&&response.type==='basic'&&!request.headers.has('range'))cache.put(bare(url),response.clone()).catch(()=>{});
       return response;
-    })());
+    })().catch(()=>fetch(request)));
     return;
   }
   if(!shell(url))return;
   event.respondWith((async()=>{
-    const cache=await caches.open(CACHE),key=bare(url).endsWith('/index.html')?bare(url).slice(0,-10):bare(url),hit=await cache.match(key,{ignoreSearch:true});
+    // The icon must always open: a cache that cannot be opened or read, or a device copy that is not
+    // the file (a page stored under a code path), counts as a miss and the network answers.
+    const key=bare(url).endsWith('/index.html')?bare(url).slice(0,-10):bare(url),page=key.endsWith('/')||key.endsWith('.html');
+    let cache=null,hit=null;try{cache=await caches.open(CACHE);hit=await cache.match(key,{ignoreSearch:true});}catch{}
+    if(hit&&!usable(hit,page))hit=null;
     if(V25&&hit)return hit;
     try{
       const response=await fetchWithTimeout(request,hit?CODE_TIMEOUT_MS:MISS_TIMEOUT_MS);
-      if(response.status===200&&response.type==='basic')cache.put(key,response.clone()).catch(()=>{});
+      if(cache&&response.status===200&&response.type==='basic'&&usable(response,page))cache.put(key,response.clone()).catch(()=>{});
       if(hit&&response.status>=500)return hit;
       return response;
     }catch(error){
       if(hit)return hit;
       return error&&error.name==='AbortError'?new Response('',{status:504,statusText:'island-asset-timeout'}):Response.error();
     }
-  })());
+  })().catch(()=>fetch(request)));
 });

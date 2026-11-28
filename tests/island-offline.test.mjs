@@ -137,7 +137,7 @@ test('save data safety: the offline code never clears or deletes game saves',asy
 
 test('wiring: one panel in the main games menu, automatic download and release check on every open, reports for all three games',async()=>{
  const activity=await read('ui/activity.mjs'),app=await read('app.mjs'),hoops=await read('minigames/hoops-session.mjs'),alpine=await read('minigames/alpine-session.mjs'),soccer=await read('minigames/soccer-session.mjs'),parent=await read('ui/interface.mjs'),panel=await read('ui/offline-panel.mjs');
- assert.ok(activity.includes('dialog.append(cards,offlinePanel())'));
+ assert.ok(activity.includes('dialog.append(cards,offlinePanel('));/* since the full update the panel is given the engine's save and the running-game check */
  assert.ok(panel.includes("dataset.action='offline-download-all'")&&panel.includes("dataset.action='offline-check-update'")&&panel.includes('הורדת המשחקים')&&panel.includes('בדיקת עדכון והורדה'));
  assert.ok(app.includes('releaseWatch.poll()')&&app.includes('startAutoDownload(')&&app.includes('prefetchRelease(')&&app.includes('registerOfflineWorker()'));
  assert.ok(app.includes('canRun:()=>!engine.isMinigameActive()'),'the background download waits while a game runs');

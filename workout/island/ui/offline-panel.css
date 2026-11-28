@@ -14,3 +14,7 @@
 .offline-actions{display:flex;flex-wrap:wrap;gap:8px}
 .offline-actions button{flex:1 1 180px}
 @media (max-width:600px){.offline-pack{grid-template-columns:1fr auto;grid-template-areas:"name size" "state action"}.offline-pack-name{grid-area:name}.offline-pack-size{grid-area:size}.offline-pack-state{grid-area:state}.offline-pack-action{grid-area:action;justify-self:end}}
+/* Full update (ui/update-now.mjs): the running release against the live one */
+.offline-panel-v25 .offline-version[data-version-compare]{font-size:.9rem;opacity:1;direction:rtl;overflow-wrap:anywhere}
+.offline-panel-v25 .offline-version[data-version-compare][data-differs="true"]{color:#9a3b00;font-weight:700}
+.modal[data-game-library] .offline-panel .offline-version[data-version-compare][data-differs="true"]{color:#9a3b00}

@@ -1,4 +1,4 @@
-import {cityConnections} from './city-connections.mjs?v=island-v2-20261107-26';
+import {cityConnections} from './city-connections.mjs?v=island-v2-20261107-27';
 
 export function buildingCenter(building, registry) {
   const type = registry.buildings.get(building.typeId);
