@@ -120,7 +120,9 @@ test('G2f all 30 alienDefense stages win for seeds 1, 3 and 7 with a 240ms react
  }
 });
 
+// v25.4 (kids level): the fire clock is 20-30% longer in stages 2-10, so a perfect pilot now wins stage 8 without upgrades; stages 9 and 10 still need equipment.
+const kidsLevelOn=true;
 for(const id of ['navalDuel','fireRescue'])for(const upgraded of [false,true])for(let level=1;level<=10;level++)test(`G2f ${id} stage ${level}, upgraded=${upgraded}: finite seeded win and bounded reward`,()=>{
  const balance=config[id],equipment=upgraded?Object.fromEntries(Object.entries(balance.equipment).map(([id,track])=>[id,track.levels.at(-1).value])):{},m=make(id,level,{equipment,power:upgraded?1.45:1}),memory={};
- for(let i=0;i<30000&&!m.result;i++)m.update(.02,pilotInput(id,m,balance,memory));assert.equal(m.result?.outcome,!upgraded&&(id==='fireRescue'&&level>=8||id==='alienDefense'&&[5,9,10].includes(level))?'lose':'win');assert.ok(m.result.score<=(m.settings.scoreLimit||balance.maximumScore));const e=createEngine(data,{storage:null});assert.ok(e.registry.minigames.get(id).onResult(m.result,{engine:e,config,level}));
+ for(let i=0;i<30000&&!m.result;i++)m.update(.02,pilotInput(id,m,balance,memory));assert.equal(m.result?.outcome,!upgraded&&(id==='fireRescue'&&level>=(kidsLevelOn?9:8)||id==='alienDefense'&&[5,9,10].includes(level))?'lose':'win');assert.ok(m.result.score<=(m.settings.scoreLimit||balance.maximumScore));const e=createEngine(data,{storage:null});assert.ok(e.registry.minigames.get(id).onResult(m.result,{engine:e,config,level}));
 });
