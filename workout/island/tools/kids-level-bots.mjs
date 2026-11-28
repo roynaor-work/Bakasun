@@ -89,8 +89,8 @@ GAMES.fire={stages:SAMPLE,async play({config,stage,seed,profile:p,search}){
 import {createRacing} from '../minigames/racing-physics.mjs';
 import {createLeague,raceSetup,SEASONS} from '../minigames/racing-league.mjs';
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
-GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p}){
- const L=createLeague();L.season=stage;L.race=(seed*5)%12;const setup=raceSetup(L),r=seededRandom(seed*611+5);
+GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids}){
+ const L=createLeague();L.season=stage;L.race=(seed*5)%12;const setup=raceSetup(L,{kids:!!kids}),r=seededRandom(seed*611+5);
  const model=createRacing({stage:setup.stage,seed,config:{countdown:0,equipment:setup.equipment,drivers:setup.drivers,extraRivals:setup.extraRivals??5,stage:setup.stageOverride}}),tr=model.track,pl=model.state.player,q=[];
  // The thumb follows the road late (about half the reaction: a driver looks ahead) and wanders; a seven-year-old never brakes or boosts.
  const lag=Math.round(p.reaction*.45*60),brakes=p.age>=9,nitro=p.age>=9;let wob=0,wobTo=0,nextWob=0,walls0=0,failAt=null;

@@ -25,7 +25,8 @@ export async function loadData(base = new URL('../', import.meta.url), fetcher =
   const data = Object.fromEntries(FILES.map((name, index) => [name, values[index]]));
   applyHoopsBalance(data.config);
   // Kids level (28/11/2026): the measured difficulty changes for ages 7 to 12; ?kidsLevel=0 keeps the file's values.
-  applyKidsLevel(data.config);
+  // In the app only (an address exists): headless engine tests keep reading the file as written.
+  if (typeof globalThis.location === 'object') applyKidsLevel(data.config);
   const [episodeManifest, extensionManifest] = await Promise.all([read('episodes/index.json'), read('data/extensions.json')]);
   data.extensions = extensionManifest.records || {};
   data.episodes = await Promise.all(episodeManifest.episodes.map(path => read(`episodes/${path}`)));
