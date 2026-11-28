@@ -16,7 +16,7 @@ import {playStage} from '../../../tests/helpers/naval-kid-bot.mjs';
 GAMES.naval={stages:SAMPLE,play({config,stage,seed,profile:p,search}){
  const cfg=config.minigames,nb=cfg.navalDuel,phone={...cfg,width:844,height:390};let made=null;
  const make=(s,sd)=>{globalThis.location={search};try{return made=createNavalModel({config:phone,balance:nb,level:s,seed:sd,random:seededRandom(sd),navalBattle:true,navalHarder:navalHarderEnabled(search)});}finally{delete globalThis.location;}};
- const r=playStage(make,stage,seed,{balance:nb,style:'lockButton',notice:.85-.35*p.noise,forget:.05+.2*p.noise,vulcanErrorDeg:[4+6*p.noise,12+14*p.noise],react:[p.reaction,p.reaction*2],fireGap:[.3+p.reaction*.8,1+p.reaction*1.7],missTap:p.miss});
+ const r=playStage(make,stage,seed,{balance:nb,style:'lockButton',notice:.85-.35*p.noise,forget:.05+.2*p.noise,vulcanErrorDeg:[4+6*p.noise,12+14*p.noise],react:[p.reaction,p.reaction*2],fireGap:[.3+p.reaction*.8,1+p.reaction*1.7],missTap:p.miss},900);
  return {win:r.outcome==='win',seconds:r.seconds,failAt:r.seconds,errors:Math.round((1-r.hpLeft)*made.maxLives),hazards:r.enemyFired,note:r.outcome};
 }};
 
@@ -79,7 +79,7 @@ async function gearFor(rt,config,stage,search,key){
 GAMES.fire={stages:SAMPLE,async play({config,stage,seed,profile:p,search}){
  fireRt=fireRt||await loadRuntime();const rt={...fireRt,config:config.minigames};
  const kid=childLayer(p,seed,{taps:['navigate','cancelNavigation','finish','tool','tap','rescueAction','skip'],aim:config.minigames.fireRescue.aimRadius*.9});
- const equipment=await gearFor(rt,config,stage,search,search);
+ const equipment=process.env.KIDS_FIRE_NOGEAR?{}:await gearFor(rt,config,stage,search,search);   // KIDS_FIRE_NOGEAR=1: a child that bought nothing
  try{const r=await runBot(rt,{level:stage,seed,persona:'patient',search,kid,equipment});
   return {win:r.outcome==='win',seconds:r.streetSeconds+r.interiorSeconds,failAt:r.outcome==='win'?null:r.streetSeconds,errors:Math.max(0,r.requiredRescues-r.streetRescues),hazards:0,note:r.outcome+(r.reason?':'+r.reason:'')+' gear'+Object.keys(equipment).length};}
  catch(e){return {win:false,seconds:240,failAt:240,errors:1,note:'stuck:'+String(e.message).slice(0,40)};}
@@ -108,8 +108,9 @@ GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p}){
 // ---- Ski (the three-lane runner; three stages, a win = the first distance goal) ------------------------------------------------------
 import {createAlpineRunner} from '../minigames/alpine-runner-engine.mjs';
 import {alpineRunnerGoals} from '../minigames/alpine-runner-rules.mjs';
-GAMES.ski={stages:[1,2,3],play({stage,seed,profile:p,config}){
- const k=config.minigames.kidsSki||null,run=createAlpineRunner({seed:'kid'+seed,difficulty:stage,theme:'pine',...(k?{kids:k}:{})}),goal=alpineRunnerGoals(stage)[0],r=seededRandom(seed*271+9),dt=1/60;
+GAMES.ski={stages:[1,2,3],play({stage,seed,profile:p,search}){
+ globalThis.location={search};let run;try{run=createAlpineRunner({seed:'kid'+seed,difficulty:stage,theme:'pine'});}finally{delete globalThis.location;}
+ const goal=alpineRunnerGoals(stage)[0],r=seededRandom(seed*271+9),dt=1/60;
  const plans=new Map();let hazards=0,busyUntil=0,t=0;const counted=new Set();
  for(let f=0;f<60*240;f++){
   const s=run.snapshot();if(s.status!=='running')break;t=s.elapsed;
