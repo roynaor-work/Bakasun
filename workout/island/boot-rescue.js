@@ -9,7 +9,7 @@
  * Classic script, loaded before the modules, so it runs even when the module graph is broken. */
 (function(){
   'use strict';
-  var KEY='island.offline.rescue',DAY=86400000,busy=false;
+  var KEY='island.offline.rescue',DAY=86400000,WAIT=20000,busy=false,waiting=null;
   var root=new URL('./',document.currentScript&&document.currentScript.src||location.href);
   function off(){try{return new URLSearchParams(location.search).get('updateNow')==='0';}catch(e){return false;}}
   function last(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
@@ -29,16 +29,21 @@
       var jobs=[];
       if(typeof caches!=='undefined')jobs.push(caches.keys().then(function(names){return Promise.all(names.filter(function(n){return n.indexOf('island-assets-')===0;}).map(function(n){return caches.delete(n);}));}));
       if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(list){return Promise.all(list.filter(function(r){return r.scope===root.href;}).map(function(r){return r.unregister();}));}));
-      return Promise.all(jobs.map(function(job){return job.catch(function(){});})).then(function(){
+      /* Unregistering can queue behind a registration that waits for its script: four seconds, then the reload goes on. */
+      return Promise.race([Promise.all(jobs.map(function(job){return job.catch(function(){});})),new Promise(function(resolve){setTimeout(resolve,4000);})]).then(function(){
         var url=new URL(location.href);url.searchParams.set('release',version);url.searchParams.set('rescued',Date.now().toString(36));
         location.replace(url.href);return true;
       });
     }).catch(function(){busy=false;return false;});
   }
   window.__islandRescue=rescue;
-  /* A module script whose graph could not be fetched or parsed fires an error event on its element. */
+  /* A module script whose graph could not be fetched fires an error event on its element: rescue at once.
+   * A file that arrived but cannot run (a syntax error, a failed start) is an uncaught error on the window
+   * from the island's own code: if the city is still not up 20 seconds later, rescue. */
   window.addEventListener('error',function(event){
     var el=event&&event.target;
-    if(el&&el.tagName==='SCRIPT'&&el.type==='module')rescue('script '+(el.getAttribute('src')||''));
+    if(el&&el.tagName==='SCRIPT'&&el.type==='module'){rescue('script '+(el.getAttribute('src')||''));return;}
+    if(el===window&&!waiting&&window.__islandBooted!==true&&String(event.filename||'').indexOf(root.href)===0)
+      waiting=setTimeout(function(){waiting=null;rescue('error '+String(event.message||'').slice(0,60));},WAIT);
   },true);
 })();

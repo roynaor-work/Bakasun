@@ -211,7 +211,7 @@ function offlinePanel25({onChange=()=>{},save=()=>({ok:true}),inGame=()=>false,u
         prepare:updateOptions.prepare||((version,touch)=>prefetchRelease(version,{onProgress:p=>{touch();progress(p);}})),
         switchTo:updateOptions.switchTo||(version=>switchRelease(version)),
         force:updateOptions.force||(version=>forceUpdate(version)),
-        stallMs:updateOptions.stallMs,
+        stallMs:updateOptions.stallMs,switchMs:updateOptions.switchMs,
         onStage:(stage,version)=>{panel.dataset.updateStage=stage;if(version){latestKnown=version;showVersions();}say(typeof UPDATE_TEXT[stage]==='function'?UPDATE_TEXT[stage](version):UPDATE_TEXT[stage]);}});
     }catch(error){result={state:'failed'};reportIssue('update',error);}
     panel.dataset.updateState=result.state;

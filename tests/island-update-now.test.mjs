@@ -137,6 +137,10 @@ test('forced update with no network removes nothing, so the device keeps opening
   const r=await forceUpdate(NEW,{cacheStorage:caches,serviceWorker:workers,scope:SCOPE,probe,reload:u=>{reloaded=u;},href:SCOPE});
   assert.deepEqual(r,{ok:false,reason:'offline'});assert.deepEqual(caches.deleted,[]);assert.deepEqual(workers.gone,[]);assert.equal(reloaded,null);
  }
+ // An unregister that never settles (queued behind a registration waiting for its script) does not hold the reload.
+ {const caches=fakeCaches(['island-assets-'+OLD]);let reloaded=null;
+  const r=await forceUpdate(NEW,{cacheStorage:caches,serviceWorker:{getRegistrations:async()=>[{scope:SCOPE,unregister:()=>new Promise(()=>{})}]},scope:SCOPE,probe:async()=>true,reload:u=>{reloaded=u;},href:SCOPE,unregisterMs:20});
+  assert.equal(r.ok,true);assert.deepEqual(caches.deleted,['island-assets-'+OLD]);assert.ok(reloaded);}
  assert.equal((await forceUpdate('NOT VALID',{probe:async()=>true})).ok,false);
  assert.equal(isIslandCache('island-assets-x'),true);assert.equal(isIslandCache('island-saves'),false);assert.equal(isIslandCache('north-v1'),false);
 });
@@ -240,11 +244,11 @@ test('the icon always opens: a missing file, an unreadable cache or a wrong devi
 function runRescue({search='',fetchImpl,cacheNames=['island-assets-old','north-v3'],scopes=[SCOPE,'https://x.test/north/'],stored={}}){
  const storage=fakeStorage({...SAVES(),...stored}),caches=fakeCaches(cacheNames),workers=fakeWorkers(scopes),listeners={},replaced=[];
  const splashText={textContent:''};
- const window={addEventListener(type,fn){listeners[type]=fn;}};
- const context={URL,URLSearchParams,Promise,JSON,Date,Error,String,window,localStorage:storage,caches,navigator:{serviceWorker:workers},fetch:fetchImpl,
+ const window={addEventListener(type,fn){listeners[type]=fn;}},timers=[];
+ const context={URL,URLSearchParams,Promise,JSON,Date,Error,String,window,setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},localStorage:storage,caches,navigator:{serviceWorker:workers},fetch:fetchImpl,
   location:{href:SCOPE+search,search,replace:u=>replaced.push(u)},document:{currentScript:{src:SCOPE+'boot-rescue.js?v=x'},querySelector:()=>splashText}};
  vm.createContext(context);
- return read('boot-rescue.js').then(code=>{vm.runInContext(code,context);return {window,listeners,storage,caches,workers,replaced,splashText};});
+ return read('boot-rescue.js').then(code=>{vm.runInContext(code,context);return {window,listeners,storage,caches,workers,replaced,splashText,timers};});
 }
 const moduleError={target:{tagName:'SCRIPT',type:'module',getAttribute:()=>'./app.mjs?v=x'}};
 const settle=()=>new Promise(r=>setTimeout(r,20));
@@ -271,6 +275,15 @@ test('boot rescue: a module that cannot load reloads the live release from the n
  // The app booted, or the flag is off: stands down.
  const booted=await runRescue({fetchImpl:async()=>assert.fail('no request')});booted.window.__islandBooted=true;assert.equal(await booted.window.__islandRescue('load-error'),false);
  const flagOff=await runRescue({search:'?updateNow=0',fetchImpl:async()=>assert.fail('no request')});flagOff.listeners.error(moduleError);await settle();assert.deepEqual(flagOff.replaced,[]);
+ // A file that arrived but cannot run: an uncaught error from the island's own code. The rescue waits 20 seconds for the city to come up.
+ const syntax=await runRescue({fetchImpl:async()=>({ok:true,json:async()=>({version:NEW})})});
+ syntax.listeners.error({target:syntax.window,filename:'https://elsewhere.test/x.js',message:'not ours'});assert.equal(syntax.timers.length,0,'an error from outside the island is ignored');
+ syntax.listeners.error({target:syntax.window,filename:SCOPE+'app.mjs?v=x',message:'Unexpected token'});syntax.listeners.error({target:syntax.window,filename:SCOPE+'app.mjs?v=x',message:'again'});
+ assert.equal(syntax.timers.length,1);assert.equal(syntax.timers[0].ms,20000);assert.deepEqual(syntax.replaced,[],'not before the wait');
+ syntax.timers[0].fn();await settle();assert.equal(syntax.replaced.length,1);assert.deepEqual(syntax.caches.deleted,['island-assets-old']);
+ const recovered=await runRescue({fetchImpl:async()=>assert.fail('no request')});
+ recovered.listeners.error({target:recovered.window,filename:SCOPE+'ui/x.mjs',message:'late error'});recovered.window.__islandBooted=true;recovered.timers[0].fn();await settle();
+ assert.deepEqual(recovered.replaced,[],'the city came up meanwhile: nothing is removed');assert.deepEqual(recovered.caches.deleted,[]);
  // The app's own "failed to start" report takes the same path.
  const reported=await runRescue({fetchImpl:async()=>({ok:true,json:async()=>({version:NEW})})});assert.equal(await reported.window.__islandRescue('load-error'),true);assert.equal(reported.replaced.length,1);
 });

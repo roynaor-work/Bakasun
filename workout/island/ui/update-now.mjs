@@ -83,13 +83,17 @@ export async function coldSwitch({current=DATA_VERSION,storage=storageOf(),cache
  * Cache API entries named island-assets-* and service workers registered for the island's own
  * scope are removed, and the page is reloaded from the network on ?release=<version>.
  * localStorage (saves, progress, settings), IndexedDB and cookies are not touched. */
-export async function forceUpdate(version,{cacheStorage=globalThis.caches,serviceWorker=globalThis.navigator?.serviceWorker,scope=islandRoot.href,probe=networkAnswers,reload=url=>globalThis.location.replace(url),href=globalThis.location?.href}={}){
+export async function forceUpdate(version,{cacheStorage=globalThis.caches,serviceWorker=globalThis.navigator?.serviceWorker,scope=islandRoot.href,probe=networkAnswers,reload=url=>globalThis.location.replace(url),href=globalThis.location?.href,unregisterMs=4000}={}){
   if(!validVersion(version))return {ok:false,reason:'version'};
   let online=false;try{online=await probe();}catch{}
   if(!online)return {ok:false,reason:'offline'};
   const removed=[];let unregistered=0;
   try{for(const name of await cacheStorage.keys())if(isIslandCache(name)&&await cacheStorage.delete(name))removed.push(name);}catch{}
-  try{for(const registration of await serviceWorker.getRegistrations())if(registration.scope===scope&&await registration.unregister())unregistered++;}catch{}
+  // Unregistering queues behind a registration that is still waiting for its script (the very thing that hangs),
+  // so it gets a few seconds and the reload goes on regardless: with the caches gone, a worker that is still
+  // there answers every request from the network.
+  const unregister=(async()=>{for(const registration of await serviceWorker.getRegistrations())if(registration.scope===scope&&await registration.unregister())unregistered++;})().catch(()=>{});
+  await Promise.race([unregister,new Promise(resolve=>setTimeout(resolve,unregisterMs))]);
   const url=new URL(href);url.searchParams.set('release',version);url.searchParams.set('forced',Date.now().toString(36));
   reload(url.href);
   return {ok:true,removed,unregistered,url:url.href};
@@ -115,7 +119,7 @@ export function withStall(run,stallMs,{setTimer=setTimeout,clearTimer=clearTimeo
  * check -> (same release: stop) -> prepare -> save (failed: stop, nothing replaced) -> worker
  * hand-over -> forced path only when the hand-over failed. Never during a minigame.
  * States: in-game, offline, current, save-failed, switched, forced, failed. */
-export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prepare=async()=>null,save=()=>({ok:true}),switchTo=async()=>false,force=async()=>({ok:false}),inGame=()=>false,onStage=()=>{},stallMs=120000,timers}={}){
+export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prepare=async()=>null,save=()=>({ok:true}),switchTo=async()=>false,force=async()=>({ok:false}),inGame=()=>false,onStage=()=>{},stallMs=120000,switchMs=40000,timers}={}){
   if(inGame())return {state:'in-game',current};
   onStage('checking');
   let next=null;try{next=await latest();}catch{}
@@ -127,7 +131,8 @@ export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prep
   let saved=null;try{saved=save();}catch(error){saved={ok:false,reason:String(error?.message||error)};}
   if(!saved?.ok)return {state:'save-failed',current,latest:next,reason:saved?.reason};
   onStage('switching',next);
-  let switched=false;try{switched=(await switchTo(next))===true;}catch{}
+  // A hand-over that neither works nor reports within switchMs counts as failed (withStall with no progress calls).
+  const handed=await withStall(()=>switchTo(next),switchMs,timers),switched=handed.value===true;
   if(switched)return {state:'switched',current,latest:next,prepared};
   onStage('forcing',next);
   let forced=null;try{forced=await force(next);}catch{}

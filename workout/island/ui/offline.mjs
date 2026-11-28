@@ -266,7 +266,9 @@ async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurr
  * false (and does not reload) when the new worker could not take over, e.g. with no network. */
 export async function switchRelease(version,{timeoutMs=15000,reload=url=>location.replace(url)}={}){
   if(!offlineSupported())return false;
-  let reg;try{reg=await navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'});}catch{return false;}
+  // A worker script the server never answers must not leave the hand-over waiting for ever: the same time limit covers the registration.
+  let reg,limit;try{reg=await Promise.race([navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'}),new Promise(resolve=>{limit=setTimeout(()=>resolve(null),timeoutMs);})]);}catch{return false;}finally{clearTimeout(limit);}
+  if(!reg)return false;
   const controls=()=>Boolean(navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')===version);
   const ok=await new Promise(resolve=>{
     const started=Date.now(),timer=setInterval(()=>{if(controls()){clearInterval(timer);resolve(true);}else if(Date.now()-started>timeoutMs||reg.installing?.state==='redundant'&&!controls()){clearInterval(timer);resolve(controls());}},100);
