@@ -64,19 +64,20 @@ function child(seed,{v250,timingSd}){
  };
 }
 
-export function simulate({games=40,profile='quick',v250=true,timingSd=0.07,seedBase=25000}={}){
+// kids-level (28/11/2026): `stage` (the rival's level), `base` (a config other than the file's) and `layer` (a child layer over the inputs) are optional.
+export function simulate({games=40,profile='quick',v250=true,timingSd=0.07,seedBase=25000,stage=1,base=cfg,layer=null}={}){
  const flags=hoopsV250Flags(new URLSearchParams(v250?'':'hoopsV250=0'));
  const m={games,wins:0,ties:0,pts:[0,0],fga:0,fgm:0,tpa:0,tpm:0,reb:[0,0],userReb:0,userRebJumps:0,stl:[0,0],blk:[0,0],tov:[0,0],passes:0,tapPasses:0,tapSwitch:0,zones:{green:0,yellow:0,red:0},
   guardTicks:0,guardDist:0,guardBetween:0,specialReady:0,specialUsed:0,fireMade:0,rebGrades:{perfect:0,good:0,early:0,late:0},rebGradeWon:0,margins:[]};
  const t0=Date.now();let steps=0;
  for(let g=0;g<games;g++){
-  const config=structuredClone(cfg),clubs=matchTeams(config,initialHoops(config),{stage:1});
+  const config=structuredClone(base),clubs=matchTeams(config,initialHoops(config),{stage});
   const e=createHoopsEngine({config,seed:seedBase+g*37,teams:clubs.teams,userTeam:0,profile,difficulty:clubs.difficulty,assist:clubs.assist,autopilot:false,aiVersion:'v2',v250:engineV250(flags)});
   e.setTacticsData(tacticsData);
   const S=e.debug.state,kid=child(seedBase*7+g,{v250:flags.tapPass,timingSd}),teamOf=id=>{for(const t of S.teams)for(const p of t.roster)if(p.id===id)return p.team;return null;};
   const fire=new Set();
   for(let i=0;i<60*60*14&&S.phase!=='final';i++){
-   const s=e.snapshot();e.step(kid(s,config,e.court.rimX));steps++;
+   const s=e.snapshot(),inp=kid(s,config,e.court.rimX);e.step(layer?layer(inp,i/60,g):inp);steps++;
    // defence quality: how far the child's player is from the guarding spot of the ball handler he is chasing
    if(S.phase==='live'&&S.possession===1&&S.ball.state==='held'){
     const me=s.players.find(p=>p.id===s.controlled),h=s.players.find(p=>p.hasBall);
@@ -105,7 +106,7 @@ export function simulate({games=40,profile='quick',v250=true,timingSd=0.07,seedB
   e.dispose();
  }
  const timed=m.zones.green+m.zones.yellow+m.zones.red,grades=Object.values(m.rebGrades).reduce((a,b)=>a+b,0);
- return {v250,games,profile,timingSd,childWinPct:pct(m.wins,games),avgScore:[r2(m.pts[0]/games,1),r2(m.pts[1]/games,1)],avgMargin:r2(m.margins.reduce((a,b)=>a+b,0)/games,1),
+ return {v250,games,profile,timingSd,stage,margins:m.margins,turnovers:m.tov,childWinPct:pct(m.wins,games),avgScore:[r2(m.pts[0]/games,1),r2(m.pts[1]/games,1)],avgMargin:r2(m.margins.reduce((a,b)=>a+b,0)/games,1),
   fgPct:pct(m.fgm,m.fga),threePct:pct(m.tpm,m.tpa),greenPct:pct(m.zones.green,timed),yellowPct:pct(m.zones.yellow,timed),redPct:pct(m.zones.red,timed),
   reboundsPerGame:[r2(m.reb[0]/games,1),r2(m.reb[1]/games,1)],childTeamReboundPct:pct(m.reb[0],m.reb[0]+m.reb[1]),childOwnReboundsPerGame:r2(m.userReb/games,2),reboundJumpsPerGame:r2(m.userRebJumps/games,1),
   reboundGrades:m.rebGrades,gradedJumpWonPct:pct(m.rebGradeWon,grades),

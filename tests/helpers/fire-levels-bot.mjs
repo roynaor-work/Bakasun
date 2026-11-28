@@ -123,7 +123,7 @@ function withRunnerDOM(search, run) {
   });
 }
 
-export async function runBot(runtime, {level, seed, persona, search = '', equipment = {}, idleInside = false}) {
+export async function runBot(runtime, {level, seed, persona, search = '', equipment = {}, idleInside = false, kid = null}) {
   if (!['patient', 'idle'].includes(persona)) throw new RangeError('Unknown player persona');
   const config = runtime.config;
   const fireLevels = runtime.fireLevelsEnabled(search);
@@ -178,6 +178,8 @@ export async function runBot(runtime, {level, seed, persona, search = '', equipm
           }
         } else input = cityPilot(street, memory);
       }
+      // kids-level (28/11/2026): an optional child layer (late decisions, noisy aim, lost taps) between the pilot and the model.
+      if (kid) input = kid(input, street.time, 'street');
       if (input.navigate) metrics.navigationTaps++;
       street.update(STEP, input);
       metrics.rescueTicks += Number(street.rescuing);
@@ -188,7 +190,7 @@ export async function runBot(runtime, {level, seed, persona, search = '', equipm
       await new Promise(resolve => setImmediate(resolve));
       if (!interior) throw new Error(`Stage ${level}: entry did not start its room model`);
       for (let j = 0; j < ROOM_STEPS && !interior.result; j++) {
-        const roomInput = idleInside ? {} : interiorPilot(interior);
+        const roomInput = idleInside ? {} : kid ? kid(interiorPilot(interior), street.time + j * STEP, 'room') : interiorPilot(interior);
         if (roomInput.rescueAction) metrics.interiorActions++;
         interior.update(STEP, roomInput);
       }
