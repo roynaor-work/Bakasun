@@ -5,7 +5,12 @@
 // downloading / ready / update available), its own download and delete buttons, storage
 // usage and quota with persistent storage, and "install the app". `?offlineV25=0` shows
 // the v24 panel.
-import {OFFLINE_GAMES,offlineStatus,downloadGames,checkAndDownload,offlineSupported,megabytes,v25On,deletePack,downloadBusy,persistStorage,storageInfo,loadManifest,pathsFor,bytesFor,prefetchRelease} from './offline.mjs';
+// Full update (28/11/2026, `?updateNow=0` restores the panel above): the main button "full update to
+// the live release" checks, prepares, saves the game and replaces the release in one press (forced
+// reload from the network when the worker hand-over fails; saves are never touched), and the version
+// row shows the running release against the live one.
+import {OFFLINE_GAMES,offlineStatus,downloadGames,checkAndDownload,offlineSupported,megabytes,v25On,deletePack,downloadBusy,persistStorage,storageInfo,loadManifest,pathsFor,bytesFor,prefetchRelease,switchRelease} from './offline.mjs';
+import {updateNowOn,fullUpdate,forceUpdate,latestRelease,compareLine,UPDATE_TEXT} from './update-now.mjs';
 import {installState,promptInstall,onInstallChange,INSTALL_TEXT} from './offline-install.mjs';
 import {saveGameReport} from './load-report.mjs';
 import {DATA_VERSION} from '../release.mjs';
@@ -113,7 +118,7 @@ function offlinePanel24({onChange=()=>{}}={}){
   return panel;
 }
 
-function offlinePanel25({onChange=()=>{}}={}){
+function offlinePanel25({onChange=()=>{},save=()=>({ok:true}),inGame=()=>false,update:updateOptions={}}={}){
   const panel=node('section','offline-panel offline-panel-v25');panel.dataset.offlinePanel='';panel.dataset.v25='';
   const heading=node('h3','','הורדת המשחקים למכשיר');
   const status=node('p','offline-status','בודק מה שמור במכשיר...');status.setAttribute('role','status');
@@ -122,15 +127,30 @@ function offlinePanel25({onChange=()=>{}}={}){
   const persistBtn=btn('שמירה קבועה במכשיר','offline-persist');persistBtn.hidden=true;
   const games=node('ul','offline-games offline-packs');
   const actions=node('div','offline-actions');
-  const download=btn('הורדת המשחקים','offline-download-all','primary-button');
+  const updateOn=updateNowOn();
+  const download=btn('הורדת המשחקים','offline-download-all',updateOn?'secondary-button':'primary-button');
+  const update=btn(UPDATE_TEXT.button,'offline-update-now','primary-button');
   const check=btn('בדיקת עדכון והורדה','offline-check-update');
   const install=btn('התקנת האפליקציה','offline-install');
   const installHint=node('p','offline-install-hint','');installHint.hidden=true;installHint.dataset.installHint='';
   const versionRow=node('p','offline-version',versionLine());versionRow.dataset.appVersion='';
+  // The live release, read from release.json: undefined while asking, null with no network.
+  let latestKnown;
+  function showVersions(){
+    if(!updateOn)return;
+    const line=compareLine(DATA_VERSION,latestKnown);versionRow.textContent=line.text;versionRow.dataset.differs=String(line.differs);versionRow.dataset.latest=latestKnown||'';panel.dataset.updateAvailable=String(line.differs);
+  }
+  async function askLatest(){latestKnown=await latestRelease().catch(()=>null);showVersions();return latestKnown;}
+  if(updateOn){
+    panel.dataset.updateNow='';versionRow.dataset.versionCompare='';versionRow.setAttribute('role','status');showVersions();
+    actions.append(update,download,check,install);
+    panel.append(heading,versionRow,status,bar,actions,storageRow,persistBtn,games,installHint);
+  }else{
   actions.append(download,check,install);
   panel.append(heading,status,bar,storageRow,persistBtn,games,actions,installHint,versionRow);
+  }
   const packProgress={};let pending=null,busyNow=false,note='';/* note: the last action's result, kept through refreshes until the next action */
-  const busy=value=>{busyNow=value;download.disabled=value;check.disabled=value;bar.hidden=!value;for(const b of games.querySelectorAll('button'))b.disabled=value;};
+  const busy=value=>{busyNow=value;panel.dataset.busy=String(Boolean(value));update.disabled=value;download.disabled=value;check.disabled=value;bar.hidden=!value;for(const b of games.querySelectorAll('button'))b.disabled=value;};
   function renderInstall(){
     const state=installState();panel.dataset.install=state;
     install.hidden=state==='installed';install.textContent=state==='prompt'?'התקנת האפליקציה':'איך מתקינים את האפליקציה?';
@@ -179,6 +199,30 @@ function offlinePanel25({onChange=()=>{}}={}){
     const r=await checkAndDownload({onProgress:progress});
     if(r.newer){status.textContent='מכין את הגרסה החדשה: מעתיק מה שלא השתנה ומוריד רק את השינויים...';r.prepared=await prefetchRelease(r.latest,{onProgress:progress});}
     return r;}));
+  // Full update: one press from "an old release is running" to "the live release is running".
+  update.addEventListener('click',async()=>{
+    if(busyNow)return;
+    busy(true);note='';bar.value=0;
+    const say=text=>{status.textContent=text;};
+    let result;
+    try{
+      result=await fullUpdate({current:DATA_VERSION,inGame,save,
+        latest:updateOptions.latest||(()=>latestRelease()),
+        prepare:updateOptions.prepare||((version,touch)=>prefetchRelease(version,{onProgress:p=>{touch();progress(p);}})),
+        switchTo:updateOptions.switchTo||(version=>switchRelease(version)),
+        force:updateOptions.force||(version=>forceUpdate(version)),
+        stallMs:updateOptions.stallMs,
+        onStage:(stage,version)=>{panel.dataset.updateStage=stage;if(version){latestKnown=version;showVersions();}say(typeof UPDATE_TEXT[stage]==='function'?UPDATE_TEXT[stage](version):UPDATE_TEXT[stage]);}});
+    }catch(error){result={state:'failed'};reportIssue('update',error);}
+    panel.dataset.updateState=result.state;
+    if(result.state==='offline'&&!result.latest){latestKnown=null;showVersions();}
+    else if(result.latest){latestKnown=result.latest;showVersions();}
+    if(result.state==='failed'||result.state==='save-failed')reportIssue('update',result.state+(result.reason?': '+result.reason:''),result.latest);
+    // switched / forced: the page is being replaced; the buttons stay locked until it is.
+    if(result.state==='switched'||result.state==='forced'){say(UPDATE_TEXT[result.state]);return;}
+    note=UPDATE_TEXT[result.state]||UPDATE_TEXT.failed;
+    await refresh();busy(false);
+  });
   persistBtn.addEventListener('click',async()=>{const ok=await persistStorage();storageRow.textContent=describeStorage(await storageInfo())+(ok===false?' · הדפדפן סירב לשמירה קבועה. בדרך כלל עוזר להתקין את האפליקציה.':'');persistBtn.hidden=ok!==false;});
   install.addEventListener('click',async()=>{
     const state=installState();
@@ -203,5 +247,6 @@ function offlinePanel25({onChange=()=>{}}={}){
   if(typeof MutationObserver==='function'&&document.body){const watch=new MutationObserver(()=>{if(!panel.isConnected){watch.disconnect();unlisten();}});watch.observe(document.body,{childList:true,subtree:true});}
   refresh();
   pendingUpdates().then(p=>{pending=p;if(p)refresh();}).catch(()=>{});
+  if(updateOn)askLatest();
   return panel;
 }

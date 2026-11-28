@@ -156,7 +156,7 @@ export class ActivityInterface {
       card.append(gameEmblem(game.id),el('p','adventure-game-category',gameArtwork(game.id).category),el('h3','',this.t(game.title)));
       const enter=button('כניסה','game-enter',()=>this.gameHome(game.id),'adventure-enter');enter.dataset.gameId=game.id;enter.setAttribute('aria-label','כניסה · '+this.t(game.title));card.append(enter);cards.append(card);
     }
-    dialog.append(cards,offlinePanel());
+    dialog.append(cards,offlinePanel({save:()=>this.engine.save(),inGame:()=>this.engine.isMinigameActive()}));
   }
   gameHome(id){
     if(this.data?.config?.minigames?.[id]?.embeddedCampaign){

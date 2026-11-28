@@ -18,6 +18,14 @@ import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-
 import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-26';
 import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames} from './ui/offline.mjs?v=island-v2-20261107-26';
 import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-26';
+import {updateNowOn,maySwitch,coldSwitch} from './ui/update-now.mjs?v=island-v2-20261107-26';
+
+// Full update (`?updateNow=0` restores the earlier behaviour). Cold open: when the live release was already
+// prepared on the device, hand over to it now, before the city is built and before any game can start.
+// Nothing is asked from the network unless a prepared release is recorded. If the hand-over does not
+// replace the page within 10 seconds the island opens as usual.
+const updateNow=updateNowOn();
+if(updateNow&&v25On()&&!previewMode()&&await coldSwitch({switchTo:version=>switchRelease(version,{timeoutMs:8000})}))await new Promise(resolve=>setTimeout(resolve,10000));
 
 installUiIcons();/* HUD icons v2; ?uiIcons=0 keeps the earlier symbols */
 const strings = await fetch(dataURL('./data/strings.he.json')).then(r => {
@@ -65,7 +73,7 @@ try {
     onError: id => { if (ui) ui.toast(id); else root.textContent = t(id); }
   });
   ui = new IslandInterface({ root, engine, view, data, t });
-  splash.end();
+  splash.end();window.__islandBooted=true;/* boot-rescue.js stands down */
   if (cityPreview) window.__cityPreview = installCityPreview({ view, engine, mode: cityPreview });
   const activity=createActivity(engine,{scheduling:!engine.cityMissions,blocked:()=>Boolean(ui.modalRoot.children.length||navigationActive(view)||ui.cityAccess?.mapPanel?.hidden===false),onLaunch:choice=>games.autoLaunch(choice)});
   const Learning = learningV2?.LearningV2Interface ?? LearningInterface;
@@ -87,11 +95,13 @@ try {
   // Offline v25 (`?offlineV25=0` restores v24): a new release is first prepared on the device (only the
   // changed files are downloaded, the rest copied from the current cache), and only then, from an idle
   // island, its worker takes over and the page reloads; the old cache is dropped by the new worker.
-  const offlineV25=v25On();let pendingRelease=null,readyRelease=null;
+  // Full update: the download panel (the games menu a parent opens to update) does not block the switch unless it is
+  // in the middle of its own action; a hand-over that did not take is tried again a minute later. Never during a minigame.
+  const offlineV25=v25On();let pendingRelease=null,readyRelease=null,switchRetryAt=0;
   const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
     check:async()=>{const response=await fetch(new URL('./release.json?check='+Date.now(),import.meta.url),{cache:'no-store'});if(!response.ok)return null;return (await response.json()).version;},
-    canRefresh:()=>!document.hidden&&!engine.isMinigameActive()&&!ui.modalRoot.children.length&&!ui.selected&&!navigationActive(view)&&ui.cityAccess?.mapPanel?.hidden!==false&&(!offlineV25||readyRelease===pendingRelease),
-    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)switchRelease(version).then(ok=>{window.__releaseSwitch=ok;});else location.replace(url.href);},
+    canRefresh:()=>Date.now()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
+    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=Date.now()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
     listen:check=>{const resume=()=>{if(!document.hidden)check();};document.addEventListener('visibilitychange',resume);return ()=>document.removeEventListener('visibilitychange',resume);}
   });
   // Every open: look for a newer release at once, keep the asset worker registered and
@@ -129,4 +139,5 @@ try {
   root.className = 'load-error';
   root.textContent = t('error.load');
   console.error(error);
+  window.__islandRescue?.('load-error');/* boot-rescue.js: with a network, reload the live release from the server (saves stay) */
 }

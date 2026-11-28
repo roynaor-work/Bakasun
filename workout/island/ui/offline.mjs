@@ -12,6 +12,7 @@
 // answers the app shell from the device first.
 import {DATA_VERSION} from '../release.mjs';
 import {alpineRunnerEnabled} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-26';
+import {markPrepared} from './update-now.mjs';
 
 export const OFFLINE_GAMES=Object.freeze({soccer:'כדורגל',hoops:'כדורסל',alpine:'סקי',alpineLeague:'ליגת הסקי',alpineRunner:'גלישת סקי אינסופית',tennis:'טניס',racing:'מרוצים',naval:'ספינות',boar:'אי החזירים',fire:'כיבוי אש',alien:'הגנה מחייזרים',city:'העיר',catch:'תפוס את הפושע'});
 export const STATUS_KEY='island.offline.status';
@@ -238,7 +239,8 @@ const prefetching=new Map();
 export function prefetchRelease(version,options={}){
   if(prefetching.has(version)){const job=prefetching.get(version);if(options.onProgress)job.listeners.add(options.onProgress);return job.promise;}
   const listeners=new Set(options.onProgress?[options.onProgress]:[]);
-  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).finally(()=>{prefetching.delete(version);});
+  // A prefetch that ended with every file on the device is recorded, so the next cold open can switch at once (ui/update-now.mjs).
+  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r&&!(r.downloaded??r).failed?.length)markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
   prefetching.set(version,{promise,listeners});return promise;
 }
 async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurrency=2,pauseMs=0,gate}={}){
