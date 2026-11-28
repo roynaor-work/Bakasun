@@ -85,13 +85,14 @@ test('quietUi: the words stay in the dictionary', () => {
 });
 
 // ------------------------------------------------------------------------------------------------ real browser
-/** In the page: every visible element of the game screen whose own text (or pseudo-element text) has a letter. */
+/** In the page: every visible element of the game screen whose own text (or pseudo-element text) has a letter.
+ * A caption kept for screen readers is clipped to one pixel (a pressed button scales it a little): under 2 px is not on the picture. */
 function lettersOnScreen(allow) {
   const screen = document.querySelector('.game-screen');
   const visible = el => {
     if (!el.checkVisibility({opacityProperty: true, visibilityProperty: true})) return false;
     const r = el.getBoundingClientRect();
-    return r.width > 1 && r.height > 1 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+    return r.width > 2 && r.height > 2 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
   };
   const out = [];
   for (const el of screen.querySelectorAll('*')) {

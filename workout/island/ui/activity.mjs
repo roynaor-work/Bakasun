@@ -317,10 +317,13 @@ export class ActivityInterface {
         :this.t(key);
       lines.append(el('p','',copy));
     });
-    // Quiet game screens (?quietUi=0): what left the playing screen is written here, on the opening card.
-    const quietLine=quietHelpLine(id==='alpineRush'&&!rescue?.alpineLeague&&alpineRunnerEnabled()?'alpineRunner':id);
-    if(quietLine){const p=el('p','',quietLine);p.dataset.quietHelp='';lines.append(p);}
     return lines;
+  }
+  /** Quiet game screens (?quietUi=0): what left the playing screen is written on the opening card, under the help lines. */
+  quietHelp(id,rescue) {
+    const line=quietHelpLine(id==='alpineRush'&&!rescue?.alpineLeague&&alpineRunnerEnabled()?'alpineRunner':id);
+    if(!line)return '';
+    const p=el('p','quiet-help-line',line);p.dataset.quietHelp='';p.style.cssText='margin:8px 0;font-size:14px;line-height:1.45';return p;
   }
   soccerHandedness(id='soccer'){
     const c=this.data.config.minigames[id].controls,label=el('label','soccer-hand-setting'),toggle=el('input'),text=el('span');toggle.type='checkbox';toggle.setAttribute('role','switch');toggle.dataset.action=id+'-hand';
@@ -343,7 +346,7 @@ export class ActivityInterface {
     if(guide){
       dialog.dataset.kidUxHelp='';
       const details=el('details','kid-ux-intro-details');
-      details.append(el('summary','','הוראות נוספות'),this.helpLines(id,rescue));
+      details.append(el('summary','','הוראות נוספות'),this.helpLines(id,rescue),this.quietHelp(id,rescue));
       const actions=el('div','kid-ux-intro-actions');
       actions.append(play,again);
       dialog.append(guide.node,details,actions);
@@ -353,7 +356,7 @@ export class ActivityInterface {
         const card=el('div','island-kit ik-opening ik-opening-small');
         card.append(opening);dialog.append(card);
       }
-      dialog.append(this.helpLines(id,rescue),play,again);
+      dialog.append(this.helpLines(id,rescue),this.quietHelp(id,rescue),play,again);
     }
     if(kidUx('006')){
       const stop=helpReplay({

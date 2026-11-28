@@ -196,7 +196,7 @@ export function startHoops(ctx){
   for(const e of events){
    if(e.type==='timing'&&e.playerId===cur.controlled){const g=e.zone==='green'?'perfect':e.zone==='yellow'?'good':e.early?'early':'late';grade.hidden=false;grade.dataset.grade=g;grade.replaceChildren(hoopsIcon(g,doc));gradeUntil=performance.now()+800;}
    if(e.type==='score'){if(statusEl)statusEl.textContent=t('hoops.scoreStatus',{home:e.score[0],away:e.score[1]});replayOffer=performance.now()+4500;showToast(doc.createTextNode('+'+e.points),e.team===0?'home':'away',900);}
-   if(!v250.hud&&!quiet&&e.type==='violation'&&(e.kind==='travel'||e.kind==='doubleDribble')){const w=doc.createElement('span');w.textContent=e.kind==='travel'?'צעדים':'כדרור כפול';showToast(w,'whistle',1100);}
+   if(!v250.hud&&e.type==='violation'&&!quiet&&(e.kind==='travel'||e.kind==='doubleDribble')){const w=doc.createElement('span');w.textContent=e.kind==='travel'?'צעדים':'כדרור כפול';showToast(w,'whistle',1100);}
    else if(e.type==='foul'||e.type==='violation'){showToast(hoopsIcon('whistle',doc),'whistle',900);}
    if(e.type==='block'&&cur.players.find(p=>p.id===e.playerId)?.team===0)showToast(hoopsIcon('block',doc),'home',700);
    if((e.type==='steal'||e.type==='interception')&&cur.players.find(p=>p.id===e.playerId)?.team===0)showToast(hoopsIcon('steal',doc),'home',700);
@@ -206,8 +206,8 @@ export function startHoops(ctx){
     if(quiet){const w=doc.createElement('span');w.setAttribute('aria-label',reason[e.reason]);w.textContent='⏱ ✕';showToast(w,'timeout-rejected',1200);}else showToast(doc.createTextNode(reason[e.reason]),'timeout-rejected',3200);
    }
    // M3: the kind of pass the child threw, in words, for the moment it leaves the hands; the alley-oop when it drops
-   if(!v250.hud&&!quiet&&e.type==='pass'&&e.human&&params.get('hoopsPlay')!=='0'){const w=doc.createElement('span');w.dir='rtl';w.textContent=e.oop?PASS_HE.oop:PASS_HE[e.kind]||PASS_HE.chest;showToast(w,'home',700);}
-   if(!v250.hud&&!quiet&&e.type==='alleyoop'&&e.result==='score'){const w=doc.createElement('span');w.dir='rtl';w.textContent=PASS_HE.oop;showToast(w,e.team===0?'home':'away',1100);}
+   if(!v250.hud&&e.type==='pass'&&!quiet&&e.human&&params.get('hoopsPlay')!=='0'){const w=doc.createElement('span');w.dir='rtl';w.textContent=e.oop?PASS_HE.oop:PASS_HE[e.kind]||PASS_HE.chest;showToast(w,'home',700);}
+   if(!v250.hud&&e.type==='alleyoop'&&!quiet&&e.result==='score'){const w=doc.createElement('span');w.dir='rtl';w.textContent=PASS_HE.oop;showToast(w,e.team===0?'home':'away',1100);}
   }
  }
 
