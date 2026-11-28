@@ -1,4 +1,5 @@
 import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-27';
 import {createSoccerDesignAudio} from './soccer-design-audio.mjs';
 import {actionIcon} from './soccer-icons.mjs?v=island-v2-20261107-27';
 import {createSoccer} from './soccer.mjs?v=island-v2-20261107-27';
@@ -120,6 +121,8 @@ export function startSoccer(ctx) {
   if(!document.querySelector('link[data-soccer-controls-assets]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-controls-assets.css',import.meta.url).href;link.dataset.soccerControlsAssets='';document.head.append(link);}
   if(fullOn&&!document.querySelector('link[data-soccer-full]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-full.css?v=island-v2-20261107-27',import.meta.url).href;link.dataset.soccerFull='';document.head.append(link);}
   const element=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls||'';if(text)node.textContent=text;return node;};
+  // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the match is played.
+  const quiet=quietUiOn();events.signal.addEventListener('abort',quietMark(canvas.closest('.game-screen'),'soccer',quiet),{once:true});
   try {
     document.addEventListener('pointerdown',()=>void audio.unlock(),options);
     const stick=element('div','soccer-joystick');stick.id='joystick';stick.tabIndex=0;stick.setAttribute('aria-label',t('minigame.soccer.joystick'));stick.setAttribute('role','group');
@@ -277,9 +280,9 @@ export function startSoccer(ctx) {
       if(signature!==hudSignature){hudSignature=signature;status.textContent=t('soccer.liveScore',{team:t(team.nameId),opponent:t(opponent.nameId),goalsFor:score[0],goalsAgainst:score[1],half:s.half});}
       homeScore.textContent=String(score[0]);awayScore.textContent=String(score[1]);
       fixture.hidden=Boolean(context.drill||shootout);
-      if(s.campaign&&!context.drill&&!shootout){const objective=stageObjective(s);stageLabel.textContent=s.league?.leagues?t('soccer.league.matchLabel',{league:t(s.league.nameId),match:s.league.match,count:s.league.per}):t('soccer.campaign.stageLabel',{stage:s.stage,name:t(s.campaign.nameId)});objectiveLabel.textContent=`${t(objective.nameId,{target:objective.target})} · ${Math.min(objective.current,objective.target)}/${objective.target}`;objectiveLabel.dataset.complete=String(objective.complete);}
+      if(s.campaign&&!context.drill&&!shootout){const objective=stageObjective(s);stageLabel.textContent=s.league?.leagues?t('soccer.league.matchLabel',{league:t(s.league.nameId),match:s.league.match,count:s.league.per}):t('soccer.campaign.stageLabel',{stage:s.stage,name:t(s.campaign.nameId)});objectiveLabel.textContent=quiet?`${Math.min(objective.current,objective.target)}/${objective.target}`:`${t(objective.nameId,{target:objective.target})} · ${Math.min(objective.current,objective.target)}/${objective.target}`;objectiveLabel.dataset.complete=String(objective.complete);}
       const seconds=Math.max(0,Math.floor(s.elapsed));clock.textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
-      if(showOn){const text=shootout?'פנדלים':s.phase==='finished'?'סיום':s.phase==='halftime'?'הפסקה':`מחצית ${s.half===2?'2':'1'}`;if(half.textContent!==text)half.textContent=text;}
+      if(showOn){const text=quiet?(shootout?'🎯':s.phase==='finished'?'🏁':s.phase==='halftime'?'↔':`${s.half===2?'2':'1'}/2`):shootout?'פנדלים':s.phase==='finished'?'סיום':s.phase==='halftime'?'הפסקה':`מחצית ${s.half===2?'2':'1'}`;if(half.textContent!==text)half.textContent=text;}
       const percent=Math.round(s.sprint.value/s.sprint.capacity*100);meter.setAttribute('aria-valuenow',String(percent));ring.style.setProperty('--stamina',`${percent}%`);sprint.dataset.exhausted=String(s.sprint.locked);sprint.dataset.sprinting=String(s.sprint.active);staminaFill.style.width=`${percent}%`;
       shoot.style.setProperty('--charge',`${s.charging&&s.chargeKind==='shot'?Math.round(s.charge/balance.physics.chargeSeconds*100):0}%`);
       pass.style.setProperty('--charge',`${s.charging&&s.chargeKind==='pass'?Math.round(s.charge/balance.passing.chargeSeconds*100):0}%`);
@@ -300,7 +303,7 @@ export function startSoccer(ctx) {
       if(!paused&&!document.hidden&&!loading){if(!started){started=true;void audio.unlock();audio.whistle('kickoff',{force:true});}if(dt>0){const sampled=input.sample(model.getState().attackDir);if(lobMode(model.getState())&&sampled.switchPlayer){sampled.lobPressed=true;sampled.switchPlayer=false;}else if(sampled.switchPlayer&&(trickAlt||airChoice(model.getState())?.alt)){trickAlt=true;sampled.airAlt=true;sampled.switchPlayer=false;}if(!sampled.switchPlayer&&!sampled.airAlt)trickAlt=false;if(tapOrder)sampled.tap=tapOrder;if(!view.hold)model.update(dt,sampled);}view.render(model.renderState?.()??model.getState(),dt,frameMs);hud+=dt;}else if(!loading)view.render(model.renderState?.()??model.getState(),0);
       pad.style.pointerEvents=view.replaying?'none':'';banner.hidden=model.getState().phase!=='goal';
       const s=model.getState();
-      const phaseText=s.drill?`${s.drill.attempts+1}/${balance.training.drillAttempts} · ${s.drill.hits}`:view.replaying?'שידור חוזר · נגיעה במגרש לדילוג':s.phase.startsWith('restart')?(s.restart.aim250?{corner:'🚩 המקל מכוון את ההגבהה',freeKick:'בעיטה חופשית · המקל מכוון'}[s.restart.type]:null)||{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'בעיטה חופשית',penalty:'פנדל'}[s.restart.type]:s.phase==='halftime'?'↔':'';
+      const phaseText=s.drill?`${s.drill.attempts+1}/${balance.training.drillAttempts} · ${s.drill.hits}`:view.replaying?(quiet?'⏭':'שידור חוזר · נגיעה במגרש לדילוג'):s.phase.startsWith('restart')?quiet?{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'⚽',penalty:'🎯'}[s.restart.type]:(s.restart.aim250?{corner:'🚩 המקל מכוון את ההגבהה',freeKick:'בעיטה חופשית · המקל מכוון'}[s.restart.type]:null)||{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'בעיטה חופשית',penalty:'פנדל'}[s.restart.type]:s.phase==='halftime'?'↔':'';
       phaseBanner.hidden=!phaseText;if(phaseBanner.textContent!==phaseText)phaseBanner.textContent=phaseText;const showTag=view.replaying?'replay':'';if(phaseBanner.dataset.show!==showTag)phaseBanner.dataset.show=showTag;
       audio.update(s,view.crowdMood);
       for(const event of model.drainEvents?.()||[]){audio.event(event);actionFeedback(event);buzz(event);telemetry?.event(event);view.noteEvent?.(event);}

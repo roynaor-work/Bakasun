@@ -2,6 +2,7 @@ import {createAlpineRunner} from './alpine-runner-engine.mjs?v=island-v2-2026110
 import {alpineRunnerGoals, alpineRunnerProgress, alpineRunnerScore, alpineThemesEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-27';
 import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-27';
 import {createQualityGovernor} from './alpine-quality.mjs';
+import {quietMark, quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-27';
 import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-27';
 
 const BEST_KEY = 'island.alpine.runner.best.v1';
@@ -131,6 +132,9 @@ export function runAlpineRunnerSession(ctx) {
   };
 
   screen.dataset.alpineMode = 'runner';
+  // Quiet screen (?quietUi=0 restores the words): the three counters carry an icon, the active powers are icons with their seconds.
+  const quiet = quietUiOn();
+  abort.signal.addEventListener('abort', quietMark(screen, 'alpineRunner', quiet), {once: true});
   screen.dataset.alpinePhase = phase;
   canvas.setAttribute('aria-label', 'מסלול סקי אינסופי בשלושה נתיבים');
   const css = el('link');
@@ -174,11 +178,12 @@ export function runAlpineRunnerSession(ctx) {
   hud.setAttribute('aria-label', 'מצב הגלישה');
   hud.hidden = true;
   const fields = {};
-  for (const [key, title] of [['distance', 'מרחק'], ['coins', 'מטבעות'], ['score', 'ניקוד']]) {
+  for (const [key, title, icon] of [['distance', 'מרחק', '📏'], ['coins', 'מטבעות', '🪙'], ['score', 'ניקוד', '⭐']]) {
     const field = el('div');
+    if (quiet) field.setAttribute('aria-label', title);
     const value = el('bdi', '', '0');
     value.dataset.runnerHud = key;
-    field.append(el('span', '', title), value);
+    field.append(el('span', '', quiet ? icon : title), value);
     hud.append(field);
     fields[key] = value;
   }
@@ -283,10 +288,14 @@ export function runAlpineRunnerSession(ctx) {
       audio.sync(snap.speed * 3.6, {airborne: snap.stance === 'jump', crashed: snap.status === 'crashed'});
       if (snap.elapsed - lastHud >= .1 || snap.status === 'crashed') {
         lastHud = snap.elapsed;
-        fields.distance.textContent = format(snap.distance) + ' מ׳';
+        fields.distance.textContent = format(snap.distance) + (quiet ? '' : ' מ׳');
         fields.coins.textContent = format(snap.coins);
         fields.score.textContent = format(snap.score);
-        const active = [
+        const active = quiet ? [
+          snap.powerups.shield ? '🛡' : '',
+          snap.powerups.magnet ? `🧲 ${Math.ceil(snap.powerups.magnet)}` : '',
+          snap.powerups.double ? `🪙×2 ${Math.ceil(snap.powerups.double)}` : ''
+        ].filter(Boolean) : [
           snap.powerups.shield ? 'מגן' : '',
           snap.powerups.magnet ? `מגנט ${Math.ceil(snap.powerups.magnet)} שנ׳` : '',
           snap.powerups.double ? `כפל מטבעות ${Math.ceil(snap.powerups.double)} שנ׳` : ''
