@@ -5,7 +5,7 @@
  * where he will be when he reaches the strip and the dot is where the strip lands. A "close time" chip while he slows.
  * Pure presentation: rules in catch-weapons.mjs, keys (f / x fire, q / c tool) in the session. The pure helpers
  * (zoneWorld, dotWorld, toolLabel, pipStates7) are exported for the tests. Strings fall back to this module. */
-import {STRINGS as TOOL_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-27';
+import {STRINGS as TOOL_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-28';
 
 export const STRINGS = Object.freeze({...TOOL_STRINGS,
   'catch.fire': 'ירי', 'catch.fireHint7': 'ירי בכלי שנבחר', 'catch.ammo7': 'מלאי: {count}', 'catch.reticle7': 'אזור המטרה של הכלי',
@@ -229,7 +229,7 @@ export function installArsenalHud({hud, stageEl, t, chase, project, onFire, onCy
       reticle.style.width = size.w + 'px'; reticle.style.height = size.h + 'px'; reticle.style.margin = `${-size.h / 2}px 0 0 ${-size.w / 2}px`;
       label.textContent = tt('catch.target.' + aim.weapon);
       if (st.locked) { const pct = Math.round(st.hitChance * 100); chance.textContent = pct + '%'; reticle.setAttribute('aria-label', tt('catch.target.' + aim.weapon) + ': ' + tt('catch.hitChance', {percent: pct})); }
-      else { chance.textContent = tt('catch.range.' + (aim.reason || 'far')); reticle.setAttribute('aria-label', tt('catch.target.' + aim.weapon) + ': ' + chance.textContent); }
+      else { chance.textContent = hud.dataset.quietUiB !== undefined ? '' /* quiet UI: the ring colour says it */ : tt('catch.range.' + (aim.reason || 'far')); reticle.setAttribute('aria-label', tt('catch.target.' + aim.weapon) + ': ' + chance.textContent); }
       if (lastQ !== 'green' && q === 'green') replay(reticle, 'lock'); lastQ = q;
     } else reticle.hidden = true;
     if (d.visible) { dot.hidden = false; dot.style.left = d.x + 'px'; dot.style.top = d.y + 'px'; dot.dataset.q = q; } else dot.hidden = true;

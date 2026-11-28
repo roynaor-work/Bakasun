@@ -519,6 +519,7 @@
   "minigames/hoops.css",
   "minigames/icons.mjs",
   "minigames/kid-hoops-pass-demo.mjs",
+  "minigames/kids-level.mjs",
   "minigames/model-art.mjs",
   "minigames/naval-aim-flag.mjs",
   "minigames/naval-aim-view.mjs",
@@ -568,6 +569,7 @@
   "minigames/patrol-boat.mjs",
   "minigames/polish-flag.mjs",
   "minigames/pool.mjs",
+  "minigames/quiet-ui-a.mjs",
   "minigames/racing-audio.mjs",
   "minigames/racing-broadcast-art.mjs",
   "minigames/racing-broadcast.mjs",
@@ -2195,7 +2197,7 @@
  },
  "files": {
   "": [
-   "84137d872f3d4115",
+   "9573d75c16f23abf",
    2846
   ],
   "activity/alien-upgrades.mjs": [
@@ -2227,7 +2229,7 @@
    2080
   ],
   "activity/runtime.mjs": [
-   "d92dc871072aa7ac",
+   "8b15e33dc005ad96",
    8378
   ],
   "activity/soccer-card.mjs": [
@@ -2243,11 +2245,11 @@
    1781
   ],
   "activity/state.mjs": [
-   "7450f1076ab57e8c",
+   "7fc693350994efd7",
    4546
   ],
   "app.mjs": [
-   "d5774acafd7328b4",
+   "5a4a1f16caf08bf6",
    11971
   ],
   "assets/alien-v24/overheat.ogg": [
@@ -3915,7 +3917,7 @@
    12500
   ],
   "assets/city-missions-v1/runtime.mjs": [
-   "bb29b2d16e829d7c",
+   "73dae6a4d31ef486",
    11817
   ],
   "assets/city-progression-v1/catalog.mjs": [
@@ -3923,11 +3925,11 @@
    9769
   ],
   "assets/city-progression-v1/island-adapter.mjs": [
-   "7785375189660969",
+   "c1035bbc88968daa",
    6980
   ],
   "assets/city-progression-v1/progression.mjs": [
-   "e9da6df2e6c27959",
+   "6737c2b1b264cdd7",
    12123
   ],
   "assets/city-progression-v1/storage.mjs": [
@@ -4823,15 +4825,15 @@
    216620
   ],
   "assets/learning-v2/src/adaptive.mjs": [
-   "b6ac76456612e6e1",
+   "db23c33ab2abb567",
    4304
   ],
   "assets/learning-v2/src/data.mjs": [
-   "80264731ff14df13",
+   "a0f7c84a5b554022",
    1159
   ],
   "assets/learning-v2/src/integration-runtime.mjs": [
-   "14c25b061dece1e9",
+   "917ac571f3bc7420",
    8277
   ],
   "assets/learning-v2/src/integration.css": [
@@ -4839,7 +4841,7 @@
    740
   ],
   "assets/learning-v2/src/integration.mjs": [
-   "a53cdb7941996ce8",
+   "47e98cd7285d1c7a",
    12935
   ],
   "assets/models/adult-man-512.glb": [
@@ -5159,19 +5161,19 @@
    5534
   ],
   "assets/progress-board-v1/src/integration.mjs": [
-   "b4209f03f919bbcb",
+   "cbdd00e0dc03bf8f",
    4801
   ],
   "assets/progress-board-v1/src/progress.mjs": [
-   "938318faae09a055",
+   "57ea71e66045fda6",
    10336
   ],
   "assets/progress-board-v1/src/store.mjs": [
-   "55856297c46f1dea",
+   "cbec8177bbd61e25",
    2793
   ],
   "assets/progress-board-v1/src/view.mjs": [
-   "e2472ddac58ca5be",
+   "912ce51906a45a73",
    16894
   ],
   "assets/racing-audio-v2/engine-high.mp3": [
@@ -7123,8 +7125,8 @@
    399
   ],
   "data/strings.he.json": [
-   "ee353f850aa3c550",
-   140692
+   "108df92b5b1fca72",
+   141634
   ],
   "data/strings.he.v246.json": [
    "f2ea30ad0477cc2a",
@@ -8171,7 +8173,7 @@
    1389
   ],
   "engine/city-depth.mjs": [
-   "3d65e288de6ce71b",
+   "e0717ddc667078f4",
    9259
   ],
   "engine/city-hall.mjs": [
@@ -8179,23 +8181,23 @@
    1618
   ],
   "engine/city-management.mjs": [
-   "bff97c843be59d79",
+   "7f2f73fd9c218941",
    14412
   ],
   "engine/city-runtime.mjs": [
-   "4d9ef7db963f3bf3",
+   "10a7698e671f9996",
    4056
   ],
   "engine/city-sites.mjs": [
-   "ddf04db4f769aa4b",
+   "6f715844e5da8250",
    6043
   ],
   "engine/economy.mjs": [
-   "04d25cd2ad5529d0",
+   "c82d9ed42433a3b8",
    3804
   ],
   "engine/engine.mjs": [
-   "2a0dfefee5dd6e28",
+   "76d19ac834e7dc70",
    42874
   ],
   "engine/episodes.mjs": [
@@ -8207,27 +8209,27 @@
    499
   ],
   "engine/load-data.mjs": [
-   "adb7580017e6d475",
-   2561
+   "1fc571e934734072",
+   2939
   ],
   "engine/metrics.mjs": [
-   "89ed66ff494e82d5",
+   "b3db46dbed283053",
    4146
   ],
   "engine/paths.mjs": [
-   "a9200fdc41d213db",
+   "0e3a1738e0ca4a2e",
    2081
   ],
   "engine/persistence.mjs": [
-   "ede73f3b2695ef00",
+   "390ae5bbd51a7f7e",
    26989
   ],
   "engine/placement-help.mjs": [
-   "f71e06aa76294c87",
+   "fe73dc2264bdb367",
    2501
   ],
   "engine/ready-plots.mjs": [
-   "55b1d02f068a6059",
+   "dbb71c57117dcae9",
    16721
   ],
   "engine/registry.mjs": [
@@ -8235,7 +8237,7 @@
    2810
   ],
   "engine/rules.mjs": [
-   "44280c60dff77409",
+   "432d1ed32c183ffd",
    5975
   ],
   "episodes/example-first-visit.json": [
@@ -8251,19 +8253,19 @@
    364
   ],
   "extensions/alien-defense.mjs": [
-   "9ff5f4f7fceaef7b",
+   "92be6945562fbfb1",
    867
   ],
   "extensions/alpine-rush.mjs": [
-   "c4de176c08353396",
+   "d47633525c67a3aa",
    760
   ],
   "extensions/boar-defense.mjs": [
-   "b905e46e15eeb4f8",
+   "77714284add5bd8c",
    415
   ],
   "extensions/catch-criminal.mjs": [
-   "ff50dc368ac15ff1",
+   "be7a934db939bd22",
    2198
   ],
   "extensions/example-building.mjs": [
@@ -8287,35 +8289,35 @@
    93
   ],
   "extensions/fire-rescue.mjs": [
-   "30f5055e52922d4f",
+   "06f537aeeed47d95",
    521
   ],
   "extensions/island-events.mjs": [
-   "a49aebfd73db0ada",
+   "df5934a870e212a4",
    759
   ],
   "extensions/naval-duel.mjs": [
-   "0aa1224f6e5543d4",
+   "1a85aee33347358d",
    512
   ],
   "extensions/racing.mjs": [
-   "7c533c932a5c9f36",
+   "55df4a319563f424",
    519
   ],
   "extensions/soccer.mjs": [
-   "7d9d34f879a43415",
+   "f3494b7c3a021203",
    414
   ],
   "extensions/street-slam.mjs": [
-   "4f24a94d968fda0a",
+   "a4a23dcd96cf7e4c",
    569
   ],
   "extensions/tennis.mjs": [
-   "f4ff996c4e27932b",
+   "61dc50731a7cd12f",
    400
   ],
   "index.html": [
-   "84137d872f3d4115",
+   "9573d75c16f23abf",
    2846
   ],
   "kid-ux.mjs": [
@@ -8327,7 +8329,7 @@
    8214
   ],
   "learning/interface.mjs": [
-   "65d1d3a8cbc02265",
+   "73a1999434ad5e68",
    31485
   ],
   "learning/learning.css": [
@@ -8335,11 +8337,11 @@
    10071
   ],
   "learning/questions.mjs": [
-   "c1be0ed92e4a09a0",
+   "2671f67dadc3bf8d",
    20766
   ],
   "learning/runtime.mjs": [
-   "061cd31d76a8c0f5",
+   "e0074e0429df79a6",
    4065
   ],
   "learning/spoken-copy.mjs": [
@@ -8375,7 +8377,7 @@
    6082
   ],
   "minigames/alien-flight-model.mjs": [
-   "646c4818a4b75fc3",
+   "a38c7d6c4802d4b2",
    54373
   ],
   "minigames/alien-hull.mjs": [
@@ -8395,11 +8397,11 @@
    5313
   ],
   "minigames/alien-session.mjs": [
-   "34fd1378a3d56619",
-   22493
+   "776e5315aa339778",
+   23027
   ],
   "minigames/alien-ui.mjs": [
-   "dfdc2565071ed812",
+   "e0317d6322c9740b",
    6145
   ],
   "minigames/alien-v10-draw.mjs": [
@@ -8427,11 +8429,11 @@
    2016
   ],
   "minigames/alien-v13.mjs": [
-   "17a89fb9fecb71e4",
+   "b2fc0daab72ba79e",
    1415
   ],
   "minigames/alien-v14-draw.mjs": [
-   "7a00d42ed9401598",
+   "b12d15557c75764f",
    2658
   ],
   "minigames/alien-v14.mjs": [
@@ -8439,7 +8441,7 @@
    1895
   ],
   "minigames/alien-v15-audio.mjs": [
-   "2fdb4d64221f726a",
+   "0dc2954453c147f5",
    1908
   ],
   "minigames/alien-v15.mjs": [
@@ -8447,11 +8449,11 @@
    7436
   ],
   "minigames/alien-v23-draw.mjs": [
-   "084ff84d65d7c66b",
+   "b9c7ed12572bbad2",
    1496
   ],
   "minigames/alien-v23-ui.mjs": [
-   "c3bde516ecd07ded",
+   "f71da7220f8eb2bc",
    6309
   ],
   "minigames/alien-v23.css": [
@@ -8463,11 +8465,11 @@
    5427
   ],
   "minigames/alien-v24-audio.mjs": [
-   "0f9aec5046f4e6ff",
+   "2410a69edef5952e",
    2498
   ],
   "minigames/alien-v24-draw.mjs": [
-   "56b7ad9727daba24",
+   "edb4394a9fd1fe8e",
    4511
   ],
   "minigames/alien-v24.css": [
@@ -8491,15 +8493,15 @@
    6626
   ],
   "minigames/alien-v25-audio.mjs": [
-   "ded22a63ceea94fb",
+   "1694433e3f588cc1",
    6610
   ],
   "minigames/alien-v25-draw.mjs": [
-   "8d74cb773b4f6549",
+   "96b33c799d577385",
    9008
   ],
   "minigames/alien-v25-ui.mjs": [
-   "7237fad45cdca1dc",
+   "c8e1b721665c5581",
    4986
   ],
   "minigames/alien-v25.css": [
@@ -8507,7 +8509,7 @@
    4853
   ],
   "minigames/alien-v25.mjs": [
-   "5816123e2992b6fe",
+   "12592bed4691ac36",
    4890
   ],
   "minigames/alien-v7.mjs": [
@@ -8519,15 +8521,15 @@
    840
   ],
   "minigames/alien-view.mjs": [
-   "1f524a850685e095",
+   "05f5fe768444cb6b",
    11986
   ],
   "minigames/alien.css": [
-   "a4bdde42c90ae4ce",
-   14352
+   "219caa3ccee23f3d",
+   15027
   ],
   "minigames/aliens.mjs": [
-   "1287232d4543505a",
+   "48ac9aa270210194",
    5794
   ],
   "minigames/alpine-arrows.mjs": [
@@ -8535,7 +8537,7 @@
    1702
   ],
   "minigames/alpine-art.mjs": [
-   "b782853a5bdfa0af",
+   "c43eb42d876f1bdb",
    9839
   ],
   "minigames/alpine-audio.mjs": [
@@ -8575,7 +8577,7 @@
    2459
   ],
   "minigames/alpine-engine.mjs": [
-   "291cf56b28460eff",
+   "7b80c860999821ed",
    49116
   ],
   "minigames/alpine-env.mjs": [
@@ -8591,12 +8593,12 @@
    4427
   ],
   "minigames/alpine-fir.mjs": [
-   "b5b0d6b9f0332db6",
+   "a79308b8d8ba258c",
    6946
   ],
   "minigames/alpine-hud.mjs": [
-   "7647307e62ed1846",
-   1944
+   "30df6433b2218d79",
+   2048
   ],
   "minigames/alpine-league-core.mjs": [
    "fa6a4c70c6269897",
@@ -8607,23 +8609,23 @@
    4903
   ],
   "minigames/alpine-league-island.mjs": [
-   "5b1dde2432363226",
+   "1c391386c077d64f",
    4574
   ],
   "minigames/alpine-league-look.mjs": [
-   "f3383a4d93c9ef91",
+   "3ebcda067609d033",
    16239
   ],
   "minigames/alpine-league-result.mjs": [
-   "899bbaec2ffd4950",
+   "119a0c79c55b66d1",
    2121
   ],
   "minigames/alpine-league-stages.mjs": [
-   "4f971da850723fde",
+   "015865458d4ec0dd",
    14897
   ],
   "minigames/alpine-league-store.mjs": [
-   "f6c147d3537c8c67",
+   "2eb09168cd7f4e14",
    2268
   ],
   "minigames/alpine-league-theme.mjs": [
@@ -8647,23 +8649,23 @@
    1387
   ],
   "minigames/alpine-records.mjs": [
-   "8eca05b5e045482b",
+   "4a6c452538f2dc5f",
    5786
   ],
   "minigames/alpine-result.mjs": [
-   "90c050f8345a644e",
+   "843f8eb3f4a7f067",
    3042
   ],
   "minigames/alpine-runner-engine.mjs": [
-   "61492b54b9cb98d7",
-   8680
+   "1c28c510cc7cb9cc",
+   9259
   ],
   "minigames/alpine-runner-generator/generate.mjs": [
-   "309c425e7db97190",
+   "effbce5d627025dd",
    6685
   ],
   "minigames/alpine-runner-generator/index.mjs": [
-   "efb13e7dd2bdeb7a",
+   "65dc841c5e6024fb",
    342
   ],
   "minigames/alpine-runner-generator/profiles.mjs": [
@@ -8671,7 +8673,7 @@
    4788
   ],
   "minigames/alpine-runner-generator/validate.mjs": [
-   "0c2fa5d157703c22",
+   "1ca247ec30fc23ef",
    12123
   ],
   "minigames/alpine-runner-rules.mjs": [
@@ -8679,15 +8681,15 @@
    2949
   ],
   "minigames/alpine-runner-session.mjs": [
-   "e2b84268f251bfc7",
-   14773
+   "93006a127b6a3a51",
+   15475
   ],
   "minigames/alpine-runner-themes.mjs": [
-   "d01558b56c885909",
+   "5eed91bc0c3e9ff0",
    13377
   ],
   "minigames/alpine-runner-view.mjs": [
-   "b3c8a9be954ed59b",
+   "59d1c68da1e77c04",
    22757
   ],
   "minigames/alpine-runner-weather.mjs": [
@@ -8707,8 +8709,8 @@
    1173
   ],
   "minigames/alpine-session.mjs": [
-   "a1fc3d24c5dce2c0",
-   41835
+   "8593fa594603f065",
+   43218
   ],
   "minigames/alpine-start-lights.css": [
    "f19f7a763dcf5736",
@@ -8723,7 +8725,7 @@
    2540
   ],
   "minigames/alpine-track.mjs": [
-   "e9d77703875e2311",
+   "e8fe83c55f71f7a4",
    23327
   ],
   "minigames/alpine-v241.css": [
@@ -8743,7 +8745,7 @@
    16194
   ],
   "minigames/alpine-view.mjs": [
-   "558f9cb0b605aca4",
+   "b002dbe5ff85b9b8",
    74851
   ],
   "minigames/alpine.css": [
@@ -8755,7 +8757,7 @@
    12825
   ],
   "minigames/athlete-body-v2.mjs": [
-   "02af70e1c3aea22d",
+   "7b306474fc123dc3",
    9731
   ],
   "minigames/athlete-body-v22.mjs": [
@@ -8763,7 +8765,7 @@
    16929
   ],
   "minigames/athlete-body-v3.mjs": [
-   "831d750afef3cabc",
+   "c7636692a6f14c6c",
    9527
   ],
   "minigames/athlete-body.mjs": [
@@ -8795,8 +8797,8 @@
    20402
   ],
   "minigames/boar-island/game.js": [
-   "f8d72302a152a9c9",
-   151643
+   "4b9d6e9bf64a448a",
+   152390
   ],
   "minigames/boar-island/guns.js": [
    "14a972a0df710e2b",
@@ -8831,8 +8833,8 @@
    11985
   ],
   "minigames/boar-island/style.css": [
-   "a8a295a70346522f",
-   30166
+   "084898aedbfb4ed5",
+   30830
   ],
   "minigames/boar-island/vendor/BufferGeometryUtils.js": [
    "248b3e8420bd3de8",
@@ -8867,11 +8869,11 @@
    23262
   ],
   "minigames/boar-session.mjs": [
-   "8afe652ebf94f719",
-   5390
+   "495c58da22050954",
+   6000
   ],
   "minigames/canvas-session.mjs": [
-   "9d6e8251f2409c02",
+   "2ffbaac95c1ad4e4",
    20348
   ],
   "minigames/catch-actors.mjs": [
@@ -8879,15 +8881,15 @@
    11584
   ],
   "minigames/catch-arsenal-hud.mjs": [
-   "3175fb1b9cdf46eb",
-   25841
+   "892f2b3350d6d1c7",
+   25923
   ],
   "minigames/catch-assist.mjs": [
    "1d787cb1d8b6d7a3",
    8493
   ],
   "minigames/catch-audio.mjs": [
-   "8c95fd3d36abcc6e",
+   "834ab100be69b234",
    35665
   ],
   "minigames/catch-audio8.mjs": [
@@ -8895,11 +8897,11 @@
    29856
   ],
   "minigames/catch-bow-hud.mjs": [
-   "b40d757cbad548f1",
-   15049
+   "57776287091ff02d",
+   15131
   ],
   "minigames/catch-bow-view.mjs": [
-   "d158d1b7c2fb1707",
+   "5cd44345f412e536",
    30878
   ],
   "minigames/catch-burst8.mjs": [
@@ -8915,7 +8917,7 @@
    11777
   ],
   "minigames/catch-chase6.mjs": [
-   "fbbce8bb6b85cdb7",
+   "456d5475ed0bbfa7",
    28800
   ],
   "minigames/catch-engine.mjs": [
@@ -8939,12 +8941,12 @@
    13370
   ],
   "minigames/catch-session.mjs": [
-   "bbf7d464ac4102d3",
-   27761
+   "43604130b47f56e8",
+   28151
   ],
   "minigames/catch-session6.mjs": [
-   "5e25251b8928e03c",
-   47693
+   "e4ce7e356badecbc",
+   48870
   ],
   "minigames/catch-track.mjs": [
    "a1903969329ef91d",
@@ -8959,23 +8961,23 @@
    5340
   ],
   "minigames/catch-view.mjs": [
-   "e1f8230da96c583f",
+   "a11a86def782f59e",
    49825
   ],
   "minigames/catch-view6.mjs": [
-   "6e188768c01d915c",
+   "f771230ca21da3b9",
    39101
   ],
   "minigames/catch-weapons.mjs": [
-   "378711a7e725f3af",
+   "383047f3b2f64151",
    22285
   ],
   "minigames/catch.css": [
-   "d3a4f3d30e3eae69",
-   11588
+   "aececa99a59d9d05",
+   13623
   ],
   "minigames/context.mjs": [
-   "254706ac79b5145c",
+   "46c57fe1b8d4099c",
    1269
   ],
   "minigames/controls.mjs": [
@@ -8983,16 +8985,16 @@
    8095
   ],
   "minigames/fire-assistance.mjs": [
-   "f04c821f424a97f1",
+   "a7b11e52174f6c4e",
    6897
   ],
   "minigames/fire-bonus-draw.mjs": [
-   "32cc75a37e3fefe8",
+   "4f0232bc8a5d0e6b",
    17940
   ],
   "minigames/fire-bonus-session.mjs": [
-   "96c63e22710c8058",
-   18864
+   "d5a76bba9627b916",
+   19646
   ],
   "minigames/fire-bonus.mjs": [
    "104417be6e64ce1f",
@@ -9003,7 +9005,7 @@
    5113
   ],
   "minigames/fire-canvas.mjs": [
-   "68a5baabfb9f1ff5",
+   "b9ecb695c546b883",
    11928
   ],
   "minigames/fire-crew.mjs": [
@@ -9011,7 +9013,7 @@
    2593
   ],
   "minigames/fire-interior.mjs": [
-   "8761f48269d19ed9",
+   "d4dc8df7c0faf15b",
    12063
   ],
   "minigames/fire-ladder.mjs": [
@@ -9043,27 +9045,27 @@
    14279
   ],
   "minigames/fire-session.mjs": [
-   "149379b628966ba5",
+   "59c9af411fbbc8ee",
    13329
   ],
   "minigames/fire-targets.mjs": [
-   "e334cfd4a914d8b2",
+   "de58f02a9c4d73d7",
    9736
   ],
   "minigames/fire-truck.mjs": [
-   "23e0133ae89de1ed",
+   "7571d021c9e94f1e",
    4825
   ],
   "minigames/fire-ui.mjs": [
-   "aa2ae7f2fdc205d0",
-   13345
+   "591116bac52c5a75",
+   13961
   ],
   "minigames/fire-v23-anchors.mjs": [
    "bb6c05b76a413ece",
    6877
   ],
   "minigames/fire-v23-assets.mjs": [
-   "f056b4a722ecefc2",
+   "beeb31390402a80d",
    7777
   ],
   "minigames/fire-v23.css": [
@@ -9075,24 +9077,24 @@
    1431
   ],
   "minigames/fire-v24-flow.mjs": [
-   "8538e0f351fe6901",
-   12151
+   "8d9e869b4879da8f",
+   12798
   ],
   "minigames/fire-v24-interior.mjs": [
-   "0c636d13fc48ba4f",
+   "47b87421d97ed3cd",
    13533
   ],
   "minigames/fire-v24-scene.mjs": [
-   "826569befc1f2f70",
+   "7c53214d33b86d79",
    33056
   ],
   "minigames/fire-v24-session.mjs": [
-   "e422d3faefa30e6b",
-   23279
+   "3d016f39fafdc884",
+   23915
   ],
   "minigames/fire-v24.css": [
-   "d2ab5edd6318c496",
-   8699
+   "f8bb4c6598a809c0",
+   9189
   ],
   "minigames/fire-v24.mjs": [
    "5c71f8470fb30ce3",
@@ -9103,19 +9105,19 @@
    18091
   ],
   "minigames/fire-view.mjs": [
-   "e5b3476c1f0b4865",
+   "2744bd8d046251c6",
    37870
   ],
   "minigames/fire.css": [
-   "402adf399423b0b0",
-   9004
+   "e51bf40e55c1298f",
+   9806
   ],
   "minigames/fire.mjs": [
-   "bb98714f4c1efeea",
+   "2a3f752a15ef0ed4",
    18995
   ],
   "minigames/g2m-audio.mjs": [
-   "64c642b418a12311",
+   "18ea651a68a31fe7",
    9082
   ],
   "minigames/g2m-effects.mjs": [
@@ -9127,7 +9129,7 @@
    1524
   ],
   "minigames/g2n-audio.mjs": [
-   "db3aba31a5af7c2a",
+   "257dc20fd4dfd5d9",
    9005
   ],
   "minigames/g2n-fire.css": [
@@ -9143,7 +9145,7 @@
    4306
   ],
   "minigames/g3h-soccer.css": [
-   "909092806d32b57a",
+   "25c0d46a9e735a5e",
    9172
   ],
   "minigames/g3j-soccer.css": [
@@ -9151,7 +9153,7 @@
    1553
   ],
   "minigames/g4e-audio.mjs": [
-   "3308e238bc3f3da5",
+   "925c8ebd86dae4c8",
    10439
   ],
   "minigames/g4f-tennis.css": [
@@ -9159,11 +9161,11 @@
    1329
   ],
   "minigames/g6d-audio.mjs": [
-   "5a16965f8c30577f",
+   "331bece6eac14442",
    5815
   ],
   "minigames/g6d-effects.mjs": [
-   "2415b46f21d5bdf1",
+   "20b84b15b29b0b88",
    3958
   ],
   "minigames/g6e-naval.css": [
@@ -9175,15 +9177,15 @@
    28168
   ],
   "minigames/hoops-arena.mjs": [
-   "5a656b0a567e35e5",
+   "a7e791a13ce74fd2",
    17019
   ],
   "minigames/hoops-athlete.mjs": [
-   "d7d026d8a1537f30",
+   "ced7df83633d6e71",
    20106
   ],
   "minigames/hoops-audio.mjs": [
-   "df372f2f18a95b27",
+   "2ddb5406e4961025",
    17753
   ],
   "minigames/hoops-baked.mjs": [
@@ -9195,7 +9197,7 @@
    6314
   ],
   "minigames/hoops-body-v2.mjs": [
-   "47ca80e047406686",
+   "fc317583c0d53e77",
    3889
   ],
   "minigames/hoops-controls-profile.mjs": [
@@ -9211,7 +9213,7 @@
    1689
   ],
   "minigames/hoops-crowd3d.mjs": [
-   "b5c91542db15be26",
+   "0a3bc6e94969abad",
    18260
   ],
   "minigames/hoops-draco-worker.mjs": [
@@ -9223,7 +9225,7 @@
    1952
   ],
   "minigames/hoops-engine.mjs": [
-   "db8de5fd1daf71e3",
+   "50539bc8f04a2fad",
    74539
   ],
   "minigames/hoops-feel.mjs": [
@@ -9231,7 +9233,7 @@
    4256
   ],
   "minigames/hoops-franchise.mjs": [
-   "4aadcfa74164f89e",
+   "fd636de16d4798b1",
    9251
   ],
   "minigames/hoops-gltf.mjs": [
@@ -9299,7 +9301,7 @@
    9541
   ],
   "minigames/hoops-referee.mjs": [
-   "c43908ecb5109b92",
+   "bbd2e5c4eb91efd2",
    8446
   ],
   "minigames/hoops-reflection.mjs": [
@@ -9311,7 +9313,7 @@
    2645
   ],
   "minigames/hoops-role-labels.mjs": [
-   "62b77cbd9763d3dc",
+   "c32291bb78397c8f",
    4251
   ],
   "minigames/hoops-roles.mjs": [
@@ -9323,8 +9325,8 @@
    5458
   ],
   "minigames/hoops-session.mjs": [
-   "38c7f4ae66a2e8ba",
-   28736
+   "c5ea973e78e97639",
+   29331
   ],
   "minigames/hoops-show.mjs": [
    "caf45c3a7bea9c51",
@@ -9399,7 +9401,7 @@
    11390
   ],
   "minigames/hoops-view.mjs": [
-   "6eb40e6d8e79d42a",
+   "58e48fdf28bb5300",
    49929
   ],
   "minigames/hoops.css": [
@@ -9411,19 +9413,23 @@
    3801
   ],
   "minigames/kid-hoops-pass-demo.mjs": [
-   "0c3836ddf92ef0da",
+   "f5e47c107b924f3b",
    6989
   ],
+  "minigames/kids-level.mjs": [
+   "77e24dc46ba61506",
+   4481
+  ],
   "minigames/model-art.mjs": [
-   "9be40a6096d77a0f",
+   "29acf8ef3d3ee3c6",
    5182
   ],
   "minigames/naval-aim-flag.mjs": [
-   "eeee5e64ee853cd5",
+   "915425a7eb5d616d",
    5127
   ],
   "minigames/naval-aim-view.mjs": [
-   "22baa2094686a6e1",
+   "36130caeec168164",
    5245
   ],
   "minigames/naval-aim.css": [
@@ -9431,19 +9437,19 @@
    8012
   ],
   "minigames/naval-air-audio.mjs": [
-   "579ea5f7bfc125f2",
+   "ad90b883f0a27174",
    3336
   ],
   "minigames/naval-air-view.mjs": [
-   "9432d965b1fe2ea6",
+   "f75b1d7076f7ea46",
    8424
   ],
   "minigames/naval-air.mjs": [
-   "1ce1412e82c9cb6a",
+   "2eecdd6d1bc7beb7",
    8883
   ],
   "minigames/naval-assets.mjs": [
-   "6a5169e01a736576",
+   "136ca1ab1d0f5622",
    6104
   ],
   "minigames/naval-ballistics.mjs": [
@@ -9451,7 +9457,7 @@
    7741
   ],
   "minigames/naval-base-view.mjs": [
-   "5be14135e6c5929c",
+   "ae1fa4ab6cb36808",
    8198
   ],
   "minigames/naval-battle.mjs": [
@@ -9463,11 +9469,11 @@
    8289
   ],
   "minigames/naval-campaign.mjs": [
-   "98882b3d40244210",
+   "cdcd2c5cba26fd40",
    6649
   ],
   "minigames/naval-controls.mjs": [
-   "e54925a212abbfba",
+   "ca0f2e35b4af59eb",
    27523
   ],
   "minigames/naval-dressing.mjs": [
@@ -9475,20 +9481,20 @@
    7453
   ],
   "minigames/naval-environment.mjs": [
-   "c3245d47ce99d9ef",
+   "6979c7ef1e756521",
    9354
   ],
   "minigames/naval-forecast.mjs": [
-   "50a5a5edbf8e8bae",
+   "bceb0a7dd8e9548b",
    3690
   ],
   "minigames/naval-harder.mjs": [
-   "1a58b37951f5feea",
+   "38621581148b3387",
    8128
   ],
   "minigames/naval-hud.mjs": [
-   "ec5ed63c0a00bf12",
-   36542
+   "9f52c9dad5778b9c",
+   37565
   ],
   "minigames/naval-icons.mjs": [
    "485eba3728746c6b",
@@ -9503,15 +9509,15 @@
    2610
   ],
   "minigames/naval-lockon-hud.mjs": [
-   "73b190af8b919c02",
-   7339
+   "2444e598f990d406",
+   7915
   ],
   "minigames/naval-lockon.mjs": [
-   "c2d915c53067a52b",
+   "4b20e93f9ab78e30",
    9402
   ],
   "minigames/naval-marks.mjs": [
-   "a6cfb90e8732ce0f",
+   "7c54f4db386e1f22",
    8498
   ],
   "minigames/naval-patrol.mjs": [
@@ -9519,19 +9525,19 @@
    6360
   ],
   "minigames/naval-projectiles.mjs": [
-   "88c6275bb46428ac",
+   "4523a2a1e6312e5d",
    7707
   ],
   "minigames/naval-scenery.mjs": [
-   "05ec1a223deed16e",
+   "6ee59be7653b5715",
    11751
   ],
   "minigames/naval-supply-view.mjs": [
-   "1b6f27b908577099",
+   "99772d55e6bb20d9",
    2550
   ],
   "minigames/naval-supply.mjs": [
-   "f20d1e4002c22082",
+   "79fc2979934653b8",
    4696
   ],
   "minigames/naval-upgrades.css": [
@@ -9539,43 +9545,43 @@
    4012
   ],
   "minigames/naval-upgrades.mjs": [
-   "ed6647815cdea0d0",
+   "e090d8d482eb9bc2",
    5183
   ],
   "minigames/naval-v24-audio.mjs": [
-   "7ba69bdb8a3cad1e",
+   "8da9c49bc55e36e9",
    3024
   ],
   "minigames/naval-v24-hud.mjs": [
-   "9c24363eb559e3b0",
-   12969
+   "fb48431f06408d7a",
+   13524
   ],
   "minigames/naval-v24.css": [
    "f73bc63a96e4837b",
    3188
   ],
   "minigames/naval-v24.mjs": [
-   "da885cc2f5ef3596",
+   "572446fe72916523",
    8768
   ],
   "minigames/naval-v241-hud.mjs": [
-   "dd2a84d04771862b",
-   7911
+   "1dd8bae1f781a8b0",
+   8495
   ],
   "minigames/naval-v241.css": [
    "4c258c0f5e898ce9",
    909
   ],
   "minigames/naval-v241.mjs": [
-   "25194a9c31e67a2d",
+   "19bb001dbe17bd7d",
    6802
   ],
   "minigames/naval-v7.mjs": [
-   "fb88ec77a45a6f11",
+   "ed792164481d8868",
    5488
   ],
   "minigames/naval-view.mjs": [
-   "86383750cab3de7f",
+   "20a849feb578e82b",
    36906
   ],
   "minigames/naval-visual-atlases.mjs": [
@@ -9583,7 +9589,7 @@
    145386
   ],
   "minigames/naval-visual-effects.mjs": [
-   "126d88c35f969995",
+   "e884eaa8c0db70cb",
    6556
   ],
   "minigames/naval-water.mjs": [
@@ -9591,15 +9597,15 @@
    12422
   ],
   "minigames/naval.css": [
-   "171936ea48767401",
-   15335
+   "8e71cb1f3b4a44f8",
+   15966
   ],
   "minigames/naval.mjs": [
-   "e6b54759f1bf53b8",
+   "4a49d586296c43c9",
    80977
   ],
   "minigames/patrol-boat.mjs": [
-   "7e6d50cf715abdf4",
+   "e37308d64fc719c6",
    1952
   ],
   "minigames/polish-flag.mjs": [
@@ -9610,20 +9616,24 @@
    "46280e7d1c87ef16",
    809
   ],
+  "minigames/quiet-ui-a.mjs": [
+   "201a7ff214cc0203",
+   8220
+  ],
   "minigames/racing-audio.mjs": [
-   "783caf038ed676ed",
+   "54e8d1c13759aaee",
    31053
   ],
   "minigames/racing-broadcast-art.mjs": [
-   "33212491dfc32e6f",
+   "bc3ce0662253308d",
    4180
   ],
   "minigames/racing-broadcast.mjs": [
-   "42c6cfeaf3a70b03",
+   "0d1d3465889725db",
    17044
   ],
   "minigames/racing-car-look.mjs": [
-   "7dde813324fcb40d",
+   "3b3d1c5bb43be89a",
    8288
   ],
   "minigames/racing-controls.mjs": [
@@ -9647,7 +9657,7 @@
    8451
   ],
   "minigames/racing-formula-all.mjs": [
-   "80c0d32e77d5ffda",
+   "eddbfd3c5b07922c",
    9892
   ],
   "minigames/racing-league-core.mjs": [
@@ -9655,27 +9665,27 @@
    28765
   ],
   "minigames/racing-league-result.mjs": [
-   "315f2df78f644b73",
+   "c26e62b18cc6793a",
    2714
   ],
   "minigames/racing-league.mjs": [
-   "a2f98710380d87ac",
-   3709
+   "150fe5faefe963d7",
+   4152
   ],
   "minigames/racing-offtrack.mjs": [
    "fe992e0ac05600c9",
    3140
   ],
   "minigames/racing-physics.mjs": [
-   "aee1ca56df71163c",
+   "336d9942cfa68af7",
    61890
   ],
   "minigames/racing-pit-crew.mjs": [
-   "e0e963a1616b2cb9",
+   "a61642c01e14431e",
    7245
   ],
   "minigames/racing-pit-seq.mjs": [
-   "6505892c1c2923b8",
+   "da133ea5ca2f09e2",
    21350
   ],
   "minigames/racing-pit-sequence.mjs": [
@@ -9683,23 +9693,23 @@
    23354
   ],
   "minigames/racing-pit-ui.mjs": [
-   "c69c3aca2bcefdf9",
+   "2a4760c1ce75d8a3",
    9669
   ],
   "minigames/racing-pit-view.mjs": [
-   "6f88835475289ca2",
+   "1485f5ab8b5f7d62",
    2027
   ],
   "minigames/racing-pit.mjs": [
-   "e638db5b19306ba9",
+   "e0a4eee02410d837",
    11937
   ],
   "minigames/racing-recover.mjs": [
-   "25b3873105c2ecce",
+   "5e7d27dc24e9eb8a",
    6319
   ],
   "minigames/racing-result.mjs": [
-   "291b074831f2278f",
+   "99bf8219b405690b",
    1636
   ],
   "minigames/racing-roadside.mjs": [
@@ -9711,19 +9721,19 @@
    30241
   ],
   "minigames/racing-scenery.mjs": [
-   "6c2f5c4626e1e12a",
+   "bffaf516d873ede1",
    7256
   ],
   "minigames/racing-session.mjs": [
-   "7962af4ea704f52e",
-   27639
+   "4b9ef6e8bb83f2c0",
+   28275
   ],
   "minigames/racing-speedometer.mjs": [
    "589c478a61dba093",
    5075
   ],
   "minigames/racing-tower.mjs": [
-   "c6e511892b69943b",
+   "30f079b657a106a6",
    6026
   ],
   "minigames/racing-tracks-v3-env.mjs": [
@@ -9731,7 +9741,7 @@
    4348
   ],
   "minigames/racing-tracks.mjs": [
-   "6d1c19e04234742c",
+   "3066d10aab1b710f",
    32816
   ],
   "minigames/racing-unlock.mjs": [
@@ -9779,7 +9789,7 @@
    4718
   ],
   "minigames/racing-view.mjs": [
-   "e90c53596b46cda4",
+   "0a18cbf0aced9904",
    50224
   ],
   "minigames/racing.css": [
@@ -9807,7 +9817,7 @@
    4771
   ],
   "minigames/soccer-assistance.mjs": [
-   "05131baab9deb717",
+   "7bfb43cd9d78d47e",
    19590
   ],
   "minigames/soccer-athlete-body.mjs": [
@@ -9851,11 +9861,11 @@
    8380
   ],
   "minigames/soccer-design-audio.mjs": [
-   "c5eb8350ac5828ad",
+   "6d8de3bb1f82d923",
    16760
   ],
   "minigames/soccer-design-character.mjs": [
-   "fd4e44b3bad99561",
+   "9a09039e762a7039",
    87403
   ],
   "minigames/soccer-design-contracts.mjs": [
@@ -9863,7 +9873,7 @@
    1472
   ],
   "minigames/soccer-design-controls.mjs": [
-   "96e265c7caf024cc",
+   "61d16572b4939046",
    20149
   ],
   "minigames/soccer-design-loader.mjs": [
@@ -9883,7 +9893,7 @@
    6629
   ],
   "minigames/soccer-design-tactics.mjs": [
-   "c100f49cfa31e51a",
+   "f4219dfb864c9fb7",
    31693
   ],
   "minigames/soccer-design-vfx.mjs": [
@@ -9895,7 +9905,7 @@
    6492
   ],
   "minigames/soccer-drill.mjs": [
-   "d8fa38a7d1e8b53b",
+   "9fa10e8f383b6d07",
    2666
   ],
   "minigames/soccer-feel.mjs": [
@@ -9911,7 +9921,7 @@
    895
   ],
   "minigames/soccer-full.mjs": [
-   "9a6bfe88e74b6d49",
+   "574a220632e7ab81",
    22132
   ],
   "minigames/soccer-headers.mjs": [
@@ -9935,11 +9945,11 @@
    3886
   ],
   "minigames/soccer-motion-v9.mjs": [
-   "0e9b53d74f0633b5",
+   "821b7e7a10d6a13f",
    3887
   ],
   "minigames/soccer-penalties.mjs": [
-   "05c944f664d82d02",
+   "394e2af1459658ef",
    3559
   ],
   "minigames/soccer-physics.mjs": [
@@ -9951,11 +9961,11 @@
    1910
   ],
   "minigames/soccer-presentation.mjs": [
-   "e0072de27ca7b4b0",
+   "dc42168c5ffc0cdd",
    11034
   ],
   "minigames/soccer-r241.mjs": [
-   "100a7bee6fdfbb76",
+   "0f37953cd20d0368",
    29545
   ],
   "minigames/soccer-r249.mjs": [
@@ -9963,11 +9973,11 @@
    9470
   ],
   "minigames/soccer-r250.mjs": [
-   "8b665e72587e85e7",
+   "35c45e6e2d589826",
    28088
   ],
   "minigames/soccer-referee.mjs": [
-   "293098626541ea08",
+   "00e0f18b244c0ca9",
    3331
   ],
   "minigames/soccer-restart-motion.mjs": [
@@ -9983,7 +9993,7 @@
    12995
   ],
   "minigames/soccer-result.mjs": [
-   "329230c3c327501d",
+   "b5f26918b60be584",
    2755
   ],
   "minigames/soccer-rig.mjs": [
@@ -9991,7 +10001,7 @@
    1455
   ],
   "minigames/soccer-rules.mjs": [
-   "d66f02ec9321136a",
+   "d22ee86636b8a2b7",
    7800
   ],
   "minigames/soccer-scale.mjs": [
@@ -9999,8 +10009,8 @@
    8049
   ],
   "minigames/soccer-session.mjs": [
-   "c039c3283c5db86a",
-   38554
+   "1ce2df99e6aafda5",
+   39163
   ],
   "minigames/soccer-shot.mjs": [
    "eac60656cb0ab90c",
@@ -10031,7 +10041,7 @@
    21003
   ],
   "minigames/soccer-tactics.mjs": [
-   "b96845d666de9de8",
+   "2f6b3c428c0de120",
    6693
   ],
   "minigames/soccer-teamplay.mjs": [
@@ -10051,15 +10061,15 @@
    14537
   ],
   "minigames/soccer-v24-crowd.mjs": [
-   "c37fbb8d3d99564e",
+   "dd93b7465ed91f03",
    9682
   ],
   "minigames/soccer-v24-fx.mjs": [
-   "00e57a6731cc10fc",
+   "0d9431273c14f1f2",
    10637
   ],
   "minigames/soccer-v24-pitch.mjs": [
-   "3274559566fe8d4e",
+   "3588a5e094d5a612",
    8717
   ],
   "minigames/soccer-v24.mjs": [
@@ -10087,11 +10097,11 @@
    2970
   ],
   "minigames/soccer-view.mjs": [
-   "ff7d673daf15fa5e",
+   "6adb4628f41949a6",
    79966
   ],
   "minigames/soccer.mjs": [
-   "0be35b787fb18cd5",
+   "9f98c2d48fa75afd",
    114989
   ],
   "minigames/sound.mjs": [
@@ -10103,7 +10113,7 @@
    2515
   ],
   "minigames/tennis-callouts.mjs": [
-   "9e9b0261e112f30c",
+   "9428a43ece9d5e8c",
    13063
   ],
   "minigames/tennis-controls.mjs": [
@@ -10123,19 +10133,19 @@
    2926
   ],
   "minigames/tennis-environment.mjs": [
-   "c670ce0ba5018d8a",
+   "83f59a9ae13662cb",
    9113
   ],
   "minigames/tennis-grip.mjs": [
-   "ba1e5458627682c8",
+   "7eef58d79b6f11e7",
    11600
   ],
   "minigames/tennis-motion-v3.mjs": [
-   "8a7611356beb183e",
+   "8fa93ca34504db20",
    6230
   ],
   "minigames/tennis-motion.mjs": [
-   "582174ef70566cba",
+   "a34b29debf10a1ee",
    5176
   ],
   "minigames/tennis-pose.mjs": [
@@ -10147,15 +10157,15 @@
    1469
   ],
   "minigames/tennis-session.mjs": [
-   "cc6ea0fa8285023b",
-   23022
+   "84fd7c6000e188aa",
+   23280
   ],
   "minigames/tennis-ui.mjs": [
-   "6091e2b7b6f93fc5",
+   "d845f2a234c7d369",
    3736
   ],
   "minigames/tennis-ui2.mjs": [
-   "f06622dcf0670974",
+   "71f508b98dd1d70b",
    2883
   ],
   "minigames/tennis-v11-stadium.mjs": [
@@ -10163,11 +10173,11 @@
    8474
   ],
   "minigames/tennis-v12-stadium.mjs": [
-   "314ad0367ee696cd",
+   "18d2cdce942bcc0d",
    12222
   ],
   "minigames/tennis-v7-venue.mjs": [
-   "bf3e5980082aa04f",
+   "682d27ee83d5aa39",
    18084
   ],
   "minigames/tennis-v7.mjs": [
@@ -10175,7 +10185,7 @@
    6046
   ],
   "minigames/tennis-view.mjs": [
-   "f99ddda6ffd98dcb",
+   "e243d563b47557b9",
    44714
   ],
   "minigames/tennis.css": [
@@ -10187,7 +10197,7 @@
    50261
   ],
   "minigames/ultra-alien-effects.mjs": [
-   "059a1bb6f93210ea",
+   "089db948cccf61b2",
    7863
   ],
   "minigames/ultra-alien-environment.mjs": [
@@ -10195,8 +10205,8 @@
    2839
   ],
   "minigames/ultra-alien-feedback.mjs": [
-   "15479ae2defe9f83",
-   12438
+   "d23a102ccc978b80",
+   12998
   ],
   "minigames/ultra-alien-fleet.mjs": [
    "e1afecd6a3de64d8",
@@ -10211,7 +10221,7 @@
    17760
   ],
   "minigames/ultra-fire-scenery.mjs": [
-   "14a99f62d1602b84",
+   "ee04fdcdd94d7aaa",
    1564
   ],
   "minigames/ultra-naval-effects.mjs": [
@@ -10255,7 +10265,7 @@
    3064
   ],
   "release.mjs": [
-   "07069f800f0acf6b",
+   "467f1a71a62a3206",
    273
   ],
   "styles.css": [
@@ -10263,11 +10273,11 @@
    62159
   ],
   "ui/activity.mjs": [
-   "ef9b312664ac729c",
-   63459
+   "39d62e1304da5947",
+   64508
   ],
   "ui/adventure-emblems.mjs": [
-   "dae2b9d5537821e1",
+   "68d793b820d15849",
    3133
   ],
   "ui/alpine-league.css": [
@@ -10275,11 +10285,11 @@
    7466
   ],
   "ui/alpine-league.mjs": [
-   "69eea64630ff7b34",
+   "d6c35175dead0105",
    17055
   ],
   "ui/boot-splash-start.mjs": [
-   "cac7904e50e59a93",
+   "ecec9f2e068ee504",
    326
   ],
   "ui/boot-splash.css": [
@@ -10311,7 +10321,7 @@
    7211
   ],
   "ui/city-management.mjs": [
-   "b41bff56572db644",
+   "4433ee8cd77d9d28",
    21800
   ],
   "ui/city-planning.css": [
@@ -10319,7 +10329,7 @@
    8826
   ],
   "ui/city-preview.mjs": [
-   "343bdaddda351016",
+   "7013f5b88ee3c4be",
    7665
   ],
   "ui/clean-hud.css": [
@@ -10331,7 +10341,7 @@
    4813
   ],
   "ui/fire-bonus-ui.mjs": [
-   "68c7299233b5d237",
+   "66a0f7d94f950320",
    6855
   ],
   "ui/game-shell.css": [
@@ -10339,31 +10349,31 @@
    4511
   ],
   "ui/game-shell.mjs": [
-   "9777293b9a71656e",
+   "ffc26ba2ed526cb0",
    16881
   ],
   "ui/hangar-preview.mjs": [
-   "24bc66ed663ee3b5",
+   "cbe55f9ffe33845d",
    6231
   ],
   "ui/hoops-club.mjs": [
-   "6f3eeb502e347ff8",
+   "b9365a98ae75c8f6",
    11333
   ],
   "ui/interface.mjs": [
-   "cb468b6278d76201",
+   "6e75ce51de2ea5fb",
    63742
   ],
   "ui/kid-ux-help.mjs": [
-   "dd2ee030012a079f",
+   "30abac8aa8ba2523",
    14092
   ],
   "ui/kid-ux-library.mjs": [
-   "8e5a01eb7e87d00e",
+   "f12a73801b7c7a22",
    1977
   ],
   "ui/kid-ux-result.mjs": [
-   "83af02597ac31192",
+   "5cbdc88567fd49ca",
    5863
   ],
   "ui/load-report.mjs": [
@@ -10387,7 +10397,7 @@
    18863
   ],
   "ui/offline.mjs": [
-   "7306bf033a04d8f0",
+   "deee2ef2b1346e19",
    26556
   ],
   "ui/press.mjs": [
@@ -10403,7 +10413,7 @@
    8644
   ],
   "ui/racing-league.mjs": [
-   "a6b1bfc3af4c0347",
+   "bb9401588c7f2978",
    18877
   ],
   "ui/ready-plots.css": [
@@ -10411,7 +10421,7 @@
    3008
   ],
   "ui/ready-plots.mjs": [
-   "d437ed7cb1747cfc",
+   "49d136c016fc21e8",
    7113
   ],
   "ui/release-watch.mjs": [
@@ -10419,7 +10429,7 @@
    1155
   ],
   "ui/soccer-card.mjs": [
-   "08b4ede60cf45a8f",
+   "70efbe0f744677cf",
    6085
   ],
   "ui/translate.mjs": [
@@ -10431,7 +10441,7 @@
    1738
   ],
   "ui/ui-icons.mjs": [
-   "eabcfa6421e62ac2",
+   "7348f80c8f8bb52d",
    2451
   ],
   "ui/ui-kit-bridge.css": [
@@ -10447,11 +10457,11 @@
    11471
   ],
   "ui/upgrade-offer-core.mjs": [
-   "12649e32447cecb6",
+   "55ee94c2679c5c79",
    6267
   ],
   "ui/upgrade-offer.mjs": [
-   "27c029cef66109ff",
+   "5f7d75e36a97528f",
    3617
   ],
   "vendor/BufferGeometryUtils.js": [
@@ -10487,7 +10497,7 @@
    670681
   ],
   "view/avatar.mjs": [
-   "45744b088d34bb39",
+   "8d3a4b3750c3a7fa",
    8324
   ],
   "view/batch.mjs": [
@@ -10495,15 +10505,15 @@
    1725
   ],
   "view/buildings.mjs": [
-   "29d683341150ae25",
+   "c02d0eb9c46923e8",
    28931
   ],
   "view/city-citizens.mjs": [
-   "9e33a9150a424104",
+   "7e313c9b9e78c83c",
    5399
   ],
   "view/city-depth.mjs": [
-   "e3ee2aafe4de5172",
+   "e8fe1211fb7b4d69",
    7090
   ],
   "view/city-growth.mjs": [
@@ -10511,7 +10521,7 @@
    1906
   ],
   "view/city-life.mjs": [
-   "e3fd4fc35a32e17e",
+   "a2cd16a0ccd375ab",
    3376
   ],
   "view/city-lighting.mjs": [
@@ -10539,7 +10549,7 @@
    7002
   ],
   "view/city-preview-props.mjs": [
-   "04f6c0dccb13a9ef",
+   "0340a7205c3d4ae7",
    3180
   ],
   "view/city-sites.mjs": [
@@ -10547,7 +10557,7 @@
    4843
   ],
   "view/city-streets.mjs": [
-   "9fe66a9bbd9ada81",
+   "1cd0306507cdb3f8",
    11607
   ],
   "view/city-traffic-model.mjs": [
@@ -10555,7 +10565,7 @@
    5151
   ],
   "view/city-traffic.mjs": [
-   "4a06c3a2eb23b897",
+   "2d413d26bfb5c0f6",
    2951
   ],
   "view/coastal-surfaces.mjs": [
@@ -10563,23 +10573,23 @@
    1703
   ],
   "view/environment.mjs": [
-   "c1745646d4d6bb5e",
+   "0337e54db2179b30",
    4856
   ],
   "view/island-view.mjs": [
-   "35fff6608d7085cd",
+   "2146261841859ba6",
    36991
   ],
   "view/learning-buildings.mjs": [
-   "0d4e1e2fc9d87c8a",
+   "a04bff4ea03d7d06",
    1926
   ],
   "view/local-models.mjs": [
-   "920c445d73fc52ab",
+   "5a9167f2c6703840",
    3624
   ],
   "view/meshy-pilot.mjs": [
-   "6a3af5dac19b54e8",
+   "d5d43ce2b07f743f",
    5659
   ],
   "view/planning-frame.mjs": [
@@ -10607,7 +10617,7 @@
    2596
   ],
   "view/ultra-island-flora.mjs": [
-   "eeb9689c1752a93e",
+   "26bf10469dfa135e",
    3372
   ],
   "view/ultra-island-roads.mjs": [
@@ -10615,7 +10625,7 @@
    2932
   ],
   "view/ultra-island-scenery.mjs": [
-   "4c79a9d74ddc5504",
+   "651d49c95900c6b6",
    7698
   ],
   "view/ultra-island-terrain.mjs": [
@@ -10623,7 +10633,7 @@
    5518
   ],
   "view/ultra-island-water.mjs": [
-   "5f99eccab056ebd9",
+   "29d80e99ba02ed37",
    4692
   ]
  }

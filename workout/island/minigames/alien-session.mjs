@@ -1,26 +1,26 @@
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {createG2mAudio} from './g2m-audio.mjs?v=island-v2-20261107-27';
-import {createControls} from './controls.mjs?v=island-v2-20261107-27';
-import {createGameArt} from './art.mjs?v=island-v2-20261107-27';
-import {loadOptionalArt} from './model-art.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {createG2mAudio} from './g2m-audio.mjs?v=island-v2-20261107-28';
+import {createControls} from './controls.mjs?v=island-v2-20261107-28';
+import {createGameArt} from './art.mjs?v=island-v2-20261107-28';
+import {loadOptionalArt} from './model-art.mjs?v=island-v2-20261107-28';
 import {alienIcon,alienHandedness} from './alien-ui.mjs';
 import {alienBakeSettings} from './alien-assets.mjs';
-import {alienFlightAxis,createAlienFlightInput} from './alien-flight-input.mjs?v=island-v2-20261107-27';
+import {alienFlightAxis,createAlienFlightInput} from './alien-flight-input.mjs?v=island-v2-20261107-28';
 import {alienV9Enabled} from './alien-v9.mjs';
-import {createAlienFlightHud} from './alien-flight-input-hud.mjs?v=island-v2-20261107-27';
-import {alienV15Enabled} from './alien-v15.mjs?v=island-v2-20261107-27';
-import {createV15ShotAudio} from './alien-v15-audio.mjs?v=island-v2-20261107-27';
-import {v23Config} from './alien-v23.mjs?v=island-v2-20261107-27';
-import {createAlienVulcan} from './alien-v23-ui.mjs?v=island-v2-20261107-27';
-import {alienHudV24Enabled,alienRefillEnabled,v24Config} from './alien-v24.mjs?v=island-v2-20261107-27';
-import {createAlienV24Audio} from './alien-v24-audio.mjs?v=island-v2-20261107-27';
-import {createAlienV25Audio} from './alien-v25-audio.mjs?v=island-v2-20261107-27';
-import {preloadAlienV25} from './alien-v25-draw.mjs?v=island-v2-20261107-27';
-import {alienHudV25Enabled,SPECIALS} from './alien-v25-arsenal.mjs?v=island-v2-20261107-27';
-import {createAlienSpecialSwitch,ensureAlienV25Style} from './alien-v25-ui.mjs?v=island-v2-20261107-27';
+import {createAlienFlightHud} from './alien-flight-input-hud.mjs?v=island-v2-20261107-28';
+import {alienV15Enabled} from './alien-v15.mjs?v=island-v2-20261107-28';
+import {createV15ShotAudio} from './alien-v15-audio.mjs?v=island-v2-20261107-28';
+import {v23Config} from './alien-v23.mjs?v=island-v2-20261107-28';
+import {createAlienVulcan} from './alien-v23-ui.mjs?v=island-v2-20261107-28';
+import {alienHudV24Enabled,alienRefillEnabled,v24Config} from './alien-v24.mjs?v=island-v2-20261107-28';
+import {createAlienV24Audio} from './alien-v24-audio.mjs?v=island-v2-20261107-28';
+import {createAlienV25Audio} from './alien-v25-audio.mjs?v=island-v2-20261107-28';
+import {preloadAlienV25} from './alien-v25-draw.mjs?v=island-v2-20261107-28';
+import {alienHudV25Enabled,SPECIALS} from './alien-v25-arsenal.mjs?v=island-v2-20261107-28';
+import {createAlienSpecialSwitch,ensureAlienV25Style} from './alien-v25-ui.mjs?v=island-v2-20261107-28';
 import {alienTextCompact,alienLaserSeenEnabled} from './alien-v249.mjs';
 import {createAlienLaserChip} from './alien-v249-ui.mjs';
-import {alienBoundsOn,alienPlayerY,alienPlayerXRange,alienBoxesOverlap} from './alien-move.mjs?v=island-v2-20261107-27';
+import {alienBoundsOn,alienPlayerY,alienPlayerXRange,alienBoxesOverlap} from './alien-move.mjs?v=island-v2-20261107-28';
 const alienKidStyle = `
 .game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] :is(#shoot,#vulcan,#pass,.alien-special-switch){opacity:1!important}
 .game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] #pass:disabled{opacity:1;border-color:#a4b0c0;color:#a4b0c0}
@@ -50,10 +50,14 @@ const alienKidDemo={
 };
 let v24Styled=false;
 /** v24 HUD stylesheet, once per page. */
-function ensureV24Style(){if(v24Styled||!globalThis.document?.head)return;v24Styled=true;const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./alien-v24.css?v=island-v2-20261107-27',import.meta.url).href;document.head.append(link);}
+function ensureV24Style(){if(v24Styled||!globalThis.document?.head)return;v24Styled=true;const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./alien-v24.css?v=island-v2-20261107-28',import.meta.url).href;document.head.append(link);}
 
 /** Keep action pulses until a simulation frame can consume them. A touch which
  * starts and ends between RAFs must still launch exactly one missile. */
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function alienQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 export function alienFrameInput(controls,dt,flight,deadzone=.12,vulcan=null,specialSwitch=null){
  if(dt<=0)return null;
  const sample=controls.sample();
@@ -93,6 +97,7 @@ export function runAlienSession(ctx,createModel,draw,createView){
  model.hull={get pxPerUnit(){return view&&view.mode==='three'?cssHeight/config.height:0;}};
  void loadOptionalArt(art,alienBakeSettings(b),()=>disposed);
  status.hidden=true;status.textContent='';ctx.upgradePanel?.remove();ctx.spreadButton?.remove();
+ if(alienQuietUi())dialog.dataset.quietUiB='';
  controls.classList.add('alien-controls');if(alienV9Enabled())controls.dataset.alienV9='true';
  const shoot=controls.querySelector('#shoot'),missile=controls.querySelector('#pass');
  shoot.setAttribute('aria-label',t('minigame.fire'));shoot.replaceChildren(alienIcon('fire'));

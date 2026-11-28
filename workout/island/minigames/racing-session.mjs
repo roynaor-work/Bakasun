@@ -1,21 +1,22 @@
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-27';
-import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-27';
-import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-27';
-import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-27';
-import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-27';
-import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-27';
-import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-27';
-import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-27';
-import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-27';
-import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-27';
-import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-27';
-import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-27';
-import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-28';
+import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-28';
+import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-28';
+import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-28';
+import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-28';
+import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-28';
+import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-28';
+import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-28';
+import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-28';
+import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-28';
+import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-28';
+import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-28';
+import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-28';
 import {createRacingTower, towerEnabled} from './racing-tower.mjs';
-import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-27';
-import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-27';
-import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-27';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-28';
+import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-28';
+import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-28';
+import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-28';
 
 /** Finishing order of the whole grid and the car with the fastest lap, for the league result path only. */
 export function leagueOrder(cars){
@@ -38,11 +39,13 @@ export function runRacingSession(ctx){
  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};
  if(!canvas)return session;
- const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-27',import.meta.url).href;screen.append(css);
- const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-27',import.meta.url).href;screen.append(css24);
+ const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-28',import.meta.url).href;screen.append(css);
+ const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-28',import.meta.url).href;screen.append(css24);
  const node=(tag,cls,text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
+ // Quiet screen (?quietUi=0 restores the words): a chip is its icon and its number, the labels of the HUD are icons.
+ const quiet=quietUiOn(),chipLine=c=>quiet?(c.icon+' '+String(c.text).replace(/[^\d:.+\/-]+/g,' ').trim()).trim():c.icon+' '+c.text;abort.signal.addEventListener('abort',quietMark(screen,'islandRacing',quiet),{once:true});
  const hud=node('div','racing-hud'),rank=node('bdi','racing-rank','3'),of=node('small','racing-of','/ '+model.state.cars.length),lap=node('span','racing-lap'),clock=node('bdi','racing-clock','0:00'),trackName=node('strong','racing-track',model.track.name);rank.append(of);const position=node('div','racing-position');position.append(rank,node('span','racing-position-label','מקום'));const info=node('div','racing-race-info');info.append(trackName,lap,clock);const lapInfo=node('span','racing-lapinfo');lapInfo.style.direction='rtl';info.append(lapInfo);hud.append(position,info);stage.append(hud);
- const draftBadge=node('div','racing-draft','סלפה');draftBadge.hidden=true;stage.append(draftBadge);
+ const draftBadge=node('div','racing-draft',quiet?'»':'סלפה');draftBadge.hidden=true;stage.append(draftBadge);
  const bestKey='island.racing.best.'+model.track.id;let bestLap=0;try{bestLap=Number(globalThis.localStorage?.getItem(bestKey))||0;}catch{}
  const fmt=v=>v>0?`${Math.floor(v/60)}:${(v%60).toFixed(2).padStart(5,'0')}`:'--';
  lap.style.direction='rtl';
@@ -58,7 +61,7 @@ export function runRacingSession(ctx){
  // racing-v24.9: messages are one small chip in the corner (screen[data-racing-text=corner]; racing-v24.css), never in the middle over the road
  if(v252.gauge==='side')screen.dataset.racingGauge='side';   // racing-v25.2: the speedometer, the gear and the ERS tag on the right edge, off the road
  if(cornerText){screen.dataset.racingText='corner';toast.setAttribute('role','status');hud.append(toast);}
- let chipKey='',lastCard=null,guide=null;const say=(kind,detail,seconds,oldText,now)=>{if(cornerText){const c=chipFor(kind,detail);if(!c)return;toastText=c.icon+' '+c.text;chipKey=c.kind;messageUntil=now+Math.min(seconds,CHIP.seconds);}else{toastText=oldText;messageUntil=now+seconds;}};
+ let chipKey='',lastCard=null,guide=null;const say=(kind,detail,seconds,oldText,now)=>{if(cornerText){const c=chipFor(kind,detail);if(!c)return;toastText=chipLine(c);chipKey=c.kind;messageUntil=now+Math.min(seconds,CHIP.seconds);}else{toastText=oldText;messageUntil=now+seconds;}};
  // racing-v24.9 drift: the button and a one-time tip beside it (the first race on this device, until the first drift or DRIFT_TIP seconds of racing)
  const tipKey='island.racing.driftTip',tipState={shownAt:null,done:false};let driftTip=null;
  if(slideOn){screen.dataset.racingDrift='true';let seen=false;try{seen=globalThis.localStorage?.getItem(tipKey)==='1';}catch{}
@@ -107,10 +110,10 @@ export function runRacingSession(ctx){
   if(!paused&&!document.hidden&&!bc?.holding()){const sample=input.sample();lastInput=driftInput(playerInput(sample,v24),sample,slideOn);model.step(dt,lastInput);view.observeFrame(ms);}const s=model.state,p=s.player;bc?.update(s,paused?0:dt,lastInput);view.setStartLamps?.(bc?.lamps(s)??0);
   if(engineOn&&!paused)audio.setOpponents?.(s.cars.slice(1).map(c=>{const dx=c.x-p.x,dz=c.z-p.z;return {rpm:c.rpm,gear:c.gear,throttle:c.speed>1?1:.3,distance:Math.hypot(dx,dz),pan:(dx*-Math.cos(p.heading)+dz*Math.sin(p.heading))/25};}));
   audio.sync(paused?0:p.speed,p.boosting,{drifting:p.drifting,offroad:p.offroad,steer:p.steer,...(engineOn?{kerb:v244.audioV5?0:Math.abs(p.lateral)>model.track.width/2-.8&&!p.offroad?1:0,surface:v244.audioV5?surfaceAt({lateral:p.lateral,halfWidth:model.track.width/2,f1:!!model.track.f1,pit:!!p.pit}):undefined,pitPhase:p.pit?.phase||'',toBox:p.pit?p.pit.box-p.routeS:undefined,grid:s.phase==='countdown'||!!bc?.holding(),lamps:bc?.lamps(s)??0,topVar:topSoundOn,rpm:p.rpm,gear:p.gear,throttle:p.pit?(['stop','change'].includes(p.pit.phase)?.12:.55):lastInput.brake?.1:p.lifting?.15:(lastInput.autoAccelerate||lastInput.throttle)?1:0,brake:!!lastInput.brake&&!p.drifting&&!p.pit,wide:p.wide||0}:{})});view.render(s,paused?0:dt);minimap();
-  rank.firstChild.textContent=String(s.rank);lap.textContent=t('racing.lap',{lap:'\u2066'+p.lap,total:s.laps+'\u2069'});clock.textContent=`${Math.floor(s.time/60)}:${String(Math.floor(s.time%60)).padStart(2,'0')}`;speedometer.update(p.speed,engineOn?{gear:p.gear,rpm:p.rpm}:null);energyFill.style.transform=`scaleX(${Math.min(1,p.nitro/100)})`;energy.setAttribute('aria-valuenow',String(Math.round(p.nitro)));energy.dataset.charging=String(!!p.charging);const ersFull=p.nitro>=99.5;energy.dataset.full=String(ersFull);const energyText=kidHud?(ersFull?'⚡ מלא':p.charging?'⚡ נטען':'⚡ מטען'):(ersFull?'ERS מלא':p.charging?'ERS ▲':'ERS');if(energyTag.textContent!==energyText)energyTag.textContent=energyText;drift.hidden=!p.drifting;driftFill.style.transform=`scaleX(${p.driftCharge/2.7})`;
+  rank.firstChild.textContent=String(s.rank);lap.textContent=quiet?`🏁 \u2066${p.lap}/${s.laps}\u2069`:t('racing.lap',{lap:'\u2066'+p.lap,total:s.laps+'\u2069'});clock.textContent=`${Math.floor(s.time/60)}:${String(Math.floor(s.time%60)).padStart(2,'0')}`;speedometer.update(p.speed,engineOn?{gear:p.gear,rpm:p.rpm}:null);energyFill.style.transform=`scaleX(${Math.min(1,p.nitro/100)})`;energy.setAttribute('aria-valuenow',String(Math.round(p.nitro)));energy.dataset.charging=String(!!p.charging);const ersFull=p.nitro>=99.5;energy.dataset.full=String(ersFull);const energyText=quiet?(ersFull?'⚡ ✓':p.charging?'⚡ ▲':'⚡'):kidHud?(ersFull?'⚡ מלא':p.charging?'⚡ נטען':'⚡ מטען'):(ersFull?'ERS מלא':p.charging?'ERS ▲':'ERS');if(energyTag.textContent!==energyText)energyTag.textContent=energyText;drift.hidden=!p.drifting;driftFill.style.transform=`scaleX(${p.driftCharge/2.7})`;
   if(lastRank&&s.rank<lastRank&&s.phase==='racing'){const passed=s.cars.find(c=>c.rank===s.rank+1&&!c.isPlayer),dx=passed?passed.x-p.x:0,dz=passed?passed.z-p.z:0;audio.event?.('pass',passed?{pan:Math.max(-1,Math.min(1,(dx*-Math.cos(p.heading)+dz*Math.sin(p.heading))/4)),rpm:passed.rpm,speed:passed.speed,mine:p.speed}:{});}lastRank=s.rank;
  pitUi?.update(s);
-  lapInfo.textContent=p.lapTimes.length?`אחרונה ${fmt(p.lapTimes[p.lapTimes.length-1])} · שיא ${fmt(bestLap)}`:(bestLap?`שיא ${fmt(bestLap)}`:'');draftBadge.hidden=!(p.draft>.15);draftBadge.style.opacity=String(Math.min(1,.4+p.draft));countdown.hidden=Boolean(bc)||s.phase!=='countdown';countdown.textContent=Math.ceil(s.countdown)||'';if(kidHud){
+  lapInfo.textContent=quiet?(p.lapTimes.length?`⏱ ${fmt(p.lapTimes[p.lapTimes.length-1])} · ★ ${fmt(bestLap)}`:(bestLap?`★ ${fmt(bestLap)}`:'')):p.lapTimes.length?`אחרונה ${fmt(p.lapTimes[p.lapTimes.length-1])} · שיא ${fmt(bestLap)}`:(bestLap?`שיא ${fmt(bestLap)}`:'');draftBadge.hidden=!(p.draft>.15);draftBadge.style.opacity=String(Math.min(1,.4+p.draft));countdown.hidden=Boolean(bc)||s.phase!=='countdown';countdown.textContent=Math.ceil(s.countdown)||'';if(kidHud){
    const step=Math.min(drivingSteps.length-1,Math.floor(s.time/3));
    const [art,copy]=step===1&&controls.dataset.racingAutomatic==='true'?['🟢 🏎️','הגז פועל לבד']:drivingSteps[step];
    if(hint.dataset.kidRacingStep!==String(step)||guideCopy.textContent!==copy){
@@ -123,9 +126,9 @@ export function runRacingSession(ctx){
   for(const e of s.events){if(e.car!=='player')continue;if(e.type==='crash'){audio.event?.('crash',e);view.kick?.(1);try{navigator.vibrate?.(60);}catch{}}else if(e.type==='wall'){audio.event?.('wall',e);view.kick?.(e.intensity);try{navigator.vibrate?.(Math.round(18+30*e.intensity));}catch{}}else if(e.type==='post'){audio.event?.('wall',e);view.kick?.(e.intensity);try{navigator.vibrate?.(Math.round(18+30*e.intensity));}catch{}}else if(e.type==='bump'){audio.event?.('bump',e);if(v24.bump==='v24'){view.kick?.(.15+.45*(e.intensity||0));try{navigator.vibrate?.(Math.round(12+28*(e.intensity||0)));}catch{}}}else if(/^pit/.test(e.type)){if(cornerText){const c=chipForPit(e);if(c&&pitUi)say(c.kind,'',1.8,'',s.time);}else{const line=pitUi?.toast(e);if(line){toastText=line;messageUntil=s.time+(e.type==='pitRequest'&&e.auto&&model.pit?.auto?3:1.8);}}if(['pitStop','pitChange','pitDone'].includes(e.type))audio.event?.('pit',{...e,seconds:p.pit?.dur||2,seq:!!model.pit?.seq});}else if(e.type==='crashRecover'){audio.event?.('crashRecover',e);if(e.reason==='offtrack')say('recover','',1.6,t('racing.recover'),s.time);}else if(e.type==='ersFull'){say('ers','',1.2,kidHud?'⚡ המטען מלא':'ERS מלא',s.time);try{navigator.vibrate?.(14);}catch{}}else if(e.type==='pickup'){ctx.sound?.('bonus');say('pickup','',1.4,'אנרגיית ניטרו +31',s.time);}else if(['driftBoost','boostPad'].includes(e.type)){ctx.sound?.('upgrade');say(e.type==='driftBoost'?'drift':'boostPad',e.type==='driftBoost'?'בוסט':'',1.1,e.type==='driftBoost'?'דריפט מעולה · בוסט':'מסלול בוסט',s.time);}else if(e.type==='driftEnd'){if(e.gain>0)say('drift','+'+Math.round(e.gain),1.2,'דריפט נקי · מטען +'+Math.round(e.gain),s.time);}else if(e.type==='recovery'){say('recover','',2,t('racing.recover'),s.time);}else if(e.type==='lap'){if(e.lapTime>0&&(!bestLap||e.lapTime<bestLap)){bestLap=e.lapTime;try{globalThis.localStorage?.setItem(bestKey,String(bestLap));}catch{}say('fastest',fmt(e.lapTime),2,'הקפה מהירה ביותר '+fmt(e.lapTime),s.time);}ctx.sound?.('bonus');status.textContent=t('racing.lap',{lap:p.lap,total:s.laps});}}
   if(cornerText){
    // the broadcast's card (position, lap, fastest lap of the race) as a chip; then what holds while it lasts: off the track, the slipstream, the first driving steps
-   const card=bc?.card?.()||null;if(card&&card!==lastCard){const c=chipForCard(card);if(c){toastText=c.icon+' '+c.text;chipKey=c.kind;messageUntil=s.time+Math.min(card.duration||CHIP.seconds,CHIP.seconds);}}lastCard=card;
+   const card=bc?.card?.()||null;if(card&&card!==lastCard){const c=chipForCard(card);if(c){toastText=chipLine(c);chipKey=c.kind;messageUntil=s.time+Math.min(card.duration||CHIP.seconds,CHIP.seconds);}}lastCard=card;
    const now=s.phase==='racing'&&s.time<messageUntil,held=p.offroad?chipFor('offroad'):now?null:draftChipOn({draft:p.draft,racing:s.phase==='racing',speed:p.speed},v252.labels)?(v252.labels==='old'?chipFor('draft'):DRAFT_CHIP):guide&&s.phase==='racing'&&s.time<9?guide:null;
-   const text=held?held.icon+' '+held.text:now?toastText:'',kind=held?held.kind:now?chipKey:'';
+   const text=held?chipLine(held):now?toastText:'',kind=held?held.kind:now?chipKey:'';
    toast.hidden=!text;if(toast.textContent!==text)toast.textContent=text;if(toast.dataset.kind!==kind)toast.dataset.kind=kind;draftBadge.hidden=true;
   }else{toast.hidden=!(p.offroad||s.time<messageUntil);toast.textContent=p.offroad?t('racing.offroad'):toastText;}
   if(driftTip){const {show,done}=driftTipStep(tipState,{racing:s.phase==='racing',time:s.time,steer:p.steer,speed:p.speed,drifting:p.drifting,pit:!!p.pit},v252.driftTip);if(done){try{globalThis.localStorage?.setItem(tipKey,'1');}catch{}driftTip.remove();driftTip=null;}else{if(driftTip.hidden===show)driftTip.hidden=!show;const a=controls.dataset.racingAutomatic||'false';if(driftTip.dataset.auto!==a)driftTip.dataset.auto=a;}}

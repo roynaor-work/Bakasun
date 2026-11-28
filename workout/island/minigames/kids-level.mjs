@@ -1,0 +1,47 @@
+/** Kids level (28/11/2026, Roy: "check whether the level is too high and too hard for children aged 7 to 12").
+ * One place for the difficulty changes that the child-bot measurement (tools/kids-level-sim.mjs) asked for. The changes are values only
+ * (the games' own balance records), applied once to the decoded config before the sessions and the result validators share it.
+ * `?kidsLevel=0` leaves every value exactly as it was.
+ * Pure: no DOM, no storage. */
+export const KIDS_FLAG='kidsLevel';
+export function kidsLevelEnabled(search=globalThis.location?.search||''){try{return new URLSearchParams(search).get(KIDS_FLAG)!=='0';}catch{return true;}}
+const round=(v,d=3)=>+Number(v).toFixed(d);
+/** Per game: (balance, round) => void, changing the game's balance record in place. Filled game by game from the measurements. */
+/** Ski runner: which stages (1, 2, 3) start with the shield on. Read by alpine-runner-engine.mjs (its numbers live in code, not in the config).
+ * A slower start was measured too and made stage 1 worse (a jump covers less ground), so the speed stays. */
+export const KIDS_SKI=Object.freeze({startShield:Object.freeze([true,true,false])});
+/** Racing league: the share of the computer drivers' cornering speed per season (1..5). Read by racing-league.mjs raceSetup.
+ * Season 1 measured: at 1 the child bots finished 10th to 12th of 12 in every race, at .85 9th to 12th, at .78 3rd to 11th, at .7 first. */
+export const KIDS_RACING=Object.freeze({corner:Object.freeze([.78,.82,1,1,1])});
+const TENNIS={speed:.33,miss:.14,window:.3,easy:{speed:.62,miss:.26,reach:2.1}};
+export const KIDS_TUNING={
+ // Aliens: a seven-year-old lost stage 2 in three runs of four. Two more hits to take on stages 1-10 and one more from stage 11
+ // (two everywhere left stages 13-28 at 83-100% for a twelve-year-old), and a little less enemy fire.
+ alienDefense(b){b.levels.forEach((l,i)=>{l.lives+=i<10?2:1;});b.v9.boltSecondsMult=1.45;},
+ // Ships: the fortified bases of stages 15 and 25 could not be finished inside the clock by any child bot (0 wins of 24 each).
+ navalDuel(b){b.levels[14].base.armor=.55;Object.assign(b.levels[24].base,{armor:.4,guns:3});},
+ // Tennis: from stage 10 a seven-year-old won nothing and from stage 20 nobody did (the ball outran the player). The speed climbs
+ // a third as steeply, the rival keeps missing a little, the timing window stops shrinking under 0.3 s, and "easy" is easier
+ // (slower rival, more of its misses, a longer reach). "normal" and "hard" keep their own factors.
+ tennis(b,r){const s1=b.levels[0].speed;b.levels.forEach(l=>{l.speed=r(s1+(l.speed-s1)*TENNIS.speed);l.missChance=r(Math.max(l.missChance,TENNIS.miss));l.timingWindow=r(Math.max(l.timingWindow,TENNIS.window));});Object.assign(b.difficulties.easy,TENNIS.easy);},
+ // Fire: without the first hose upgrade a seven-year-old ran out of clock on stage 2 in every run, and with it on stage 3 in five of
+ // eight. Stages 2 to 5 get 30% more time and 6 to 10 get 20%.
+ fireRescue(b){b.levels.forEach((l,i)=>{if(i>=1&&i<=9)l.seconds=Math.round(l.seconds*(i<=4?1.3:1.2));});},
+ // Basketball: the child bot won 4 to 5 games of 10 at stage 1 and 1 to 2 of 10 at stage 30. Rivals start lower and climb a little slower,
+ // on "normal" they react later and take fewer steals and blocks, and the release window of the shot is wider (0.28 to 0.38 s).
+ streetSlam(b){b.league.baseLevel=66;b.league.stageLevel=.4;Object.assign(b.ai.difficulty.normal,{reaction:.46,stealRate:.05,blockRate:.12});b.shot.window=.38;b.shot.assistBonus=.24;},
+};
+/** Apply the tuning to a decoded config (data/config.json). Idempotent; returns the same object. */
+export function applyKidsLevel(config,search){
+ const games=config?.minigames;if(!games||games.kidsLevel||!kidsLevelEnabled(search))return config;
+ for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);
+ games.kidsLevel=1;return config;
+}
+/** Small adaptive step, pure: from the recent results of one game (newest last, true = win) to an ease step.
+ * Two losses in a row ease by one step (at most `max`); three wins in a row take one step back. Returns the new step (0 = the stage as written). */
+export function adaptiveEase(step,results,{max=2}={}){
+ const r=results||[],n=r.length,s=Math.max(0,Math.min(max,Math.round(step)||0));
+ if(n>=2&&r[n-1]===false&&r[n-2]===false)return Math.min(max,s+1);
+ if(n>=3&&r[n-1]===true&&r[n-2]===true&&r[n-3]===true)return Math.max(0,s-1);
+ return s;
+}

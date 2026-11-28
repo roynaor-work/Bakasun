@@ -1,20 +1,21 @@
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
 import {createAlpineHud} from './alpine-hud.mjs';
 import {enhanceAlpineOpening} from './alpine-screen.mjs';
-import {createAlpineEngine} from './alpine-engine.mjs?v=island-v2-20261107-27';
-import {createAlpineControls} from './alpine-controls.mjs?v=island-v2-20261107-27';
-import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-27';
-import {loadRecords,recordRun,formatRaceTime,alpineRunBalance,alpineHistoryStorage} from './alpine-records.mjs?v=island-v2-20261107-27';
+import {createAlpineEngine} from './alpine-engine.mjs?v=island-v2-20261107-28';
+import {createAlpineControls} from './alpine-controls.mjs?v=island-v2-20261107-28';
+import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-28';
+import {loadRecords,recordRun,formatRaceTime,alpineRunBalance,alpineHistoryStorage} from './alpine-records.mjs?v=island-v2-20261107-28';
 import {createQualityGovernor} from './alpine-quality.mjs';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-27';
-import {leagueBalance} from './alpine-league-stages.mjs?v=island-v2-20261107-27';
-import {createGhostRecorder,loadGhost,saveGhost,ghostTimeAt} from './alpine-league-ghost.mjs?v=island-v2-20261107-27';
-import {THEME_LOOKS} from './alpine-league-theme.mjs?v=island-v2-20261107-27';
-import {THEMES} from './alpine-league-core.mjs?v=island-v2-20261107-27';
-import {createStartLights,startLightsEnabled} from './alpine-start-lights.mjs?v=island-v2-20261107-27';
-import {balanceForPage,SECTION_NAMES,SECTION_HINTS} from './alpine-v241.mjs?v=island-v2-20261107-27';
-import {alpineRunnerEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-27';
-import {runAlpineRunnerSession} from './alpine-runner-session.mjs?v=island-v2-20261107-27';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-28';
+import {leagueBalance} from './alpine-league-stages.mjs?v=island-v2-20261107-28';
+import {createGhostRecorder,loadGhost,saveGhost,ghostTimeAt} from './alpine-league-ghost.mjs?v=island-v2-20261107-28';
+import {THEME_LOOKS} from './alpine-league-theme.mjs?v=island-v2-20261107-28';
+import {THEMES} from './alpine-league-core.mjs?v=island-v2-20261107-28';
+import {createStartLights,startLightsEnabled} from './alpine-start-lights.mjs?v=island-v2-20261107-28';
+import {balanceForPage,SECTION_NAMES,SECTION_HINTS} from './alpine-v241.mjs?v=island-v2-20261107-28';
+import {alpineRunnerEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-28';
+import {runAlpineRunnerSession} from './alpine-runner-session.mjs?v=island-v2-20261107-28';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-28';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const BRAND = '<path d="M2 28 15 5l6 11 5-8 13 20H2Z"/><path d="m10 15 5-10 6 11-5-4-6 3Z" class="snow"/>';
@@ -108,18 +109,21 @@ export function runAlpineRaceSession(ctx) {
   const el = (tag, cls = '', text = '') => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const svg = (paths, viewBox = '0 0 24 24') => { const s = doc.createElementNS(SVG_NS, 'svg'); s.setAttribute('viewBox', viewBox); s.setAttribute('aria-hidden', 'true'); s.innerHTML = paths; return s; };
   const ltr = text => { const b = el('bdi', 'alpine-ltr', text); b.dir = 'ltr'; return b; };
-  const css = el('link'); css.rel = 'stylesheet'; css.href = new URL('./alpine.css?v=island-v2-20261107-27', import.meta.url).href;
-  const polish = el('link'); polish.rel = 'stylesheet'; polish.href = new URL('./alpine-polish.css?v=island-v2-20261107-27', import.meta.url).href;
+  const css = el('link'); css.rel = 'stylesheet'; css.href = new URL('./alpine.css?v=island-v2-20261107-28', import.meta.url).href;
+  const polish = el('link'); polish.rel = 'stylesheet'; polish.href = new URL('./alpine-polish.css?v=island-v2-20261107-28', import.meta.url).href;
   const screenCss=el('link');screenCss.rel='stylesheet';screenCss.href=new URL('./alpine-screen.css',import.meta.url).href;
   const kitCss=el('link');kitCss.rel='stylesheet';kitCss.href=new URL('../design/hud-kit/hud.css',import.meta.url).href;
   const feelCss=el('link');feelCss.rel='stylesheet';feelCss.href=new URL('./alpine-feel.css',import.meta.url).href;
-  const cleanCss=el('link');cleanCss.rel='stylesheet';cleanCss.href=new URL('./alpine-clean.css?v=island-v2-20261107-27',import.meta.url).href;
+  const cleanCss=el('link');cleanCss.rel='stylesheet';cleanCss.href=new URL('./alpine-clean.css?v=island-v2-20261107-28',import.meta.url).href;
   const app = el('div', 'alpine-app'); app.dataset.phase = 'menu';
   const vignette = el('div', 'alpine-vignette');
   const brand = el('div', 'alpine-brand'); brand.setAttribute('aria-hidden', 'true'); brand.append(svg(BRAND, '0 0 40 32'), ltr('ALPINE')); brand.lastChild.append(el('span', 'alpine-brand-light', 'RUSH'));
   const trackName = league ? league.name : t(track.name), trackNumber = String(track.number).padStart(2, '0'), km = (track.length / 1000).toLocaleString('he-IL', {maximumFractionDigits: 2});
   // HUD
   const hud = el('section', 'alpine-hud'); hud.setAttribute('aria-label', t('alpine.hud'));
+  // Quiet screen (?quietUi=0 restores the words): a call-out is its icon and its number, the cues of the HUD are icons.
+  const quiet = quietUiOn(), QUIET_SECTION = {jumps: '⤴', movers: '⚠', ice: '❄', powder: '☁', stars: '★', speed: '⏬'}, QUIET_CALL = {trick: '★', ring: '◯', power: '✚', shield: '🛡'};
+  abort.signal.addEventListener('abort', quietMark(screen, 'alpineRush', quiet), {once: true});
   const kidGoal=Boolean(league)&&kidUx('030');
   if(kidGoal)screen.dataset.kidAlpineGoal='true';
   if(kidGoal)kidUxStyle('030',
@@ -195,17 +199,17 @@ export function runAlpineRaceSession(ctx) {
   // Start lights (Formula 1 style) instead of the big number; ?alpineStartLights=0 keeps the number. A beep for every lamp and the start
   // cue at green replace the per-second countdown cues.
   const lightsOn = startLightsEnabled(), lights = lightsOn ? createStartLights(doc, {totalMs: balance.physics.countdownSeconds * 1000, onLamp: () => { audio.cue('countdown'); ctx.sound?.('button'); }}) : null;
-  const lightsCss = lightsOn ? el('link') : null; if (lightsCss) { lightsCss.rel = 'stylesheet'; lightsCss.href = new URL('./alpine-start-lights.css?v=island-v2-20261107-27', import.meta.url).href; }
+  const lightsCss = lightsOn ? el('link') : null; if (lightsCss) { lightsCss.rel = 'stylesheet'; lightsCss.href = new URL('./alpine-start-lights.css?v=island-v2-20261107-28', import.meta.url).href; }
   const callout = el('div', 'alpine-callout'), calloutKicker = el('span'), calloutLine = el('b'); callout.append(calloutKicker, calloutLine); callout.hidden = true;
   const loading = el('div', 'alpine-loading'), loadingText = el('p', '', t('alpine.loading')); loading.append(el('span', 'alpine-spinner'), loadingText);
   // Footer controls (inside the island controls region)
   const footer = el('div', 'alpine-footer');
   const speed=el('div','alpine-speed');
   const maxPlayerSpeedKmh=balance.physics.boostSpeed*3.6*Math.max(1,Math.min(1.1,Number(ctx.equipment?.wax)||1));
-  kitHud=createAlpineHud({speed,callout,kicker:calloutKicker,line:calloutLine,maxSpeedKmh:maxPlayerSpeedKmh});
+  kitHud=createAlpineHud({speed,callout,kicker:calloutKicker,line:calloutLine,maxSpeedKmh:maxPlayerSpeedKmh,quiet});
   const hint = el('div', 'alpine-steer-hint'); hint.append(el('span', '', '‹'), el('span', '', t('alpine.dragHint')), el('span', '', '›')); hint.setAttribute('aria-hidden', 'true');
   // v24.1: a second line under the steering hint (its own element: the hint's first and last spans are its big arrows)
-  const brakeHint = v241 ? el('div', 'alpine-brake-hint', '↓ למטה מאטים') : null; if (brakeHint) brakeHint.setAttribute('aria-hidden', 'true');
+  const brakeHint = v241 ? el('div', 'alpine-brake-hint', quiet ? '↓' : '↓ למטה מאטים') : null; if (brakeHint) brakeHint.setAttribute('aria-hidden', 'true');
   const boostButton = el('button', 'alpine-boost'); boostButton.type = 'button'; boostButton.dataset.gameControl = 'boost'; boostButton.dataset.action = 'alpine-boost';
   boostButton.setAttribute('aria-label', t('alpine.boost')); boostButton.setAttribute('aria-keyshortcuts', 'Space');
   boostButton.append(svg(BOLT), el('b', '', t('alpine.boost')), el('small', '', 'SPACE'));
@@ -267,8 +271,8 @@ export function runAlpineRaceSession(ctx) {
   controls.classList.add('alpine-controls'); controls.append(footer); screen.append(css, polish, screenCss, kitCss, feelCss, cleanCss); stage.append(app); setTheme(theme);
   dom = {app, nodes: [vignette, brand, hud, intro, worldLabel, countdown, callout, loading, footer, css, polish, screenCss, kitCss, feelCss, cleanCss, app]};
   if (lights) { screen.append(lightsCss); dom.nodes.push(lights.node, lightsCss); app.dataset.startLights = 'true'; }
-  if (league) { const leagueCss = el('link'); leagueCss.rel = 'stylesheet'; leagueCss.href = new URL('./alpine-league.css?v=island-v2-20261107-27', import.meta.url).href; screen.append(leagueCss); dom.nodes.push(leagueCss); }
-  if (v241) { const v241Css = el('link'); v241Css.rel = 'stylesheet'; v241Css.href = new URL('./alpine-v241.css?v=island-v2-20261107-27', import.meta.url).href; screen.append(v241Css); dom.nodes.push(v241Css); screen.dataset.alpineV241 = 'true'; }
+  if (league) { const leagueCss = el('link'); leagueCss.rel = 'stylesheet'; leagueCss.href = new URL('./alpine-league.css?v=island-v2-20261107-28', import.meta.url).href; screen.append(leagueCss); dom.nodes.push(leagueCss); }
+  if (v241) { const v241Css = el('link'); v241Css.rel = 'stylesheet'; v241Css.href = new URL('./alpine-v241.css?v=island-v2-20261107-28', import.meta.url).href; screen.append(v241Css); dom.nodes.push(v241Css); screen.dataset.alpineV241 = 'true'; }
   screen.dataset.alpineDusk = String(!!track.visual?.dusk);
   const setPhase = phase => { app.dataset.phase = phase; screen.dataset.alpinePhase = phase; };
   setPhase('menu');
@@ -291,7 +295,7 @@ export function runAlpineRaceSession(ctx) {
   const modelUrl = params.get('alpineModel') === 'missing' ? new URL('../assets/missing-alpine-rider.glb', import.meta.url).href : undefined;
   const loadStart = performance.now();
   loadTimer = setTimeout(() => { if (!view && !disposed) { renderError = 'timeout'; saveGameReport('alpine', {status: 'failed', ms: performance.now() - loadStart, lines: ['failed: timeout 25 s']}); fail(t('alpine.loadSlow')); } }, 25000);
-  import('./alpine-view.mjs?v=island-v2-20261107-27').then(({createSkiView}) => createSkiView(stage, {canvas, quality, maxPlayerSpeedKmh, course: engine.course, physics: balance.physics, visual: track.visual, maxDpr: balance.render.maxDpr, lowDpr: balance.render.lowDpr, isDisposed: () => disposed, v7: balance.assets?.v7, ...(modelUrl ? {modelUrl} : {}), ...(ghostTrack ? {ghost: ghostTrack} : {})})).then(async loaded => {
+  import('./alpine-view.mjs?v=island-v2-20261107-28').then(({createSkiView}) => createSkiView(stage, {canvas, quality, maxPlayerSpeedKmh, course: engine.course, physics: balance.physics, visual: track.visual, maxDpr: balance.render.maxDpr, lowDpr: balance.render.lowDpr, isDisposed: () => disposed, v7: balance.assets?.v7, ...(modelUrl ? {modelUrl} : {}), ...(ghostTrack ? {ghost: ghostTrack} : {})})).then(async loaded => {
     await audio.ready;
     // A view that arrives after exit is released at once and never attached.
     if (disposed || renderError) { loaded.dispose(); return; }
@@ -304,7 +308,15 @@ export function runAlpineRaceSession(ctx) {
   });
 
   const CALLOUTS = {takeoff: 'air', collision: 'hit', boost: 'boost', pad: 'pad', overtake: 'overtake', gate: 'gate'};
-  function showCallout(kind, now, kicker, line) { calloutKicker.textContent = kicker ?? t(`alpine.callout.${kind}.kicker`); calloutLine.textContent = line ?? t(`alpine.callout.${kind}`); callout.hidden = false; callout.dataset.kind = kind; kitHud.event(kind,calloutKicker.textContent,calloutLine.textContent); calloutUntil = now + (kind === 'gate' ? .8 : kind === 'section' ? 2.2 : 1.3); }
+  function showCallout(kind, now, kicker, line) {
+    if (quiet) {
+      // the chatter (in the air, a gate, a pad, an overtake, a section name) is not shown; a fall keeps its banner as an icon
+      const fall = kind === 'crash' || kind === 'hit';
+      if (!fall && !(kind in QUIET_CALL)) return;
+      const numbers = (String(kicker ?? '') + ' ' + String(line ?? '')).match(/[+×]\s?\d[\d,.]*/g)?.join(' ') || '';
+      kicker = fall ? '↩' : kicker === 'מגנט' ? '🧲' : kicker === 'מגן' ? '🛡' : QUIET_CALL[kind]; line = fall ? '' : numbers;
+    }
+    calloutKicker.textContent = kicker ?? t(`alpine.callout.${kind}.kicker`); calloutLine.textContent = line ?? t(`alpine.callout.${kind}`); callout.hidden = false; callout.dataset.kind = kind; kitHud.event(kind,calloutKicker.textContent,calloutLine.textContent); calloutUntil = now + (kind === 'gate' ? .8 : kind === 'section' ? 2.2 : 1.3); }
   /** v24.1 pickups: stars count quietly (a chime and the score), rings and power-ups get a call-out that says what they do. */
   function onPickup(e, now) {
     if (e.objectType === 'star') { audio.cue('star'); return; }
@@ -366,7 +378,7 @@ export function runAlpineRaceSession(ctx) {
   let shownSection = '', shownMagnet = '', shownShield = false;
   function updateV241Hud(snap) {
     const z = snap.phase === 'racing' ? snap.section : null, name = z ? SECTION_NAMES[z.kind] || '' : '';
-    const text = z ? (z.active ? `${name} · עוד ${z.leftM} מ׳` : `בעוד ${z.inM} מ׳: ${name}`) : '';
+    const text = !z ? '' : quiet ? (z.active ? `${QUIET_SECTION[z.kind] || ''} ${z.leftM}` : `${z.inM} ➜ ${QUIET_SECTION[z.kind] || ''}`) : (z.active ? `${name} · עוד ${z.leftM} מ׳` : `בעוד ${z.inM} מ׳: ${name}`);
     if (text !== shownSection) { shownSection = text; sectionCue.textContent = text; sectionCue.hidden = !text; sectionCue.dataset.kind = z?.kind || ''; sectionCue.dataset.active = String(!!z?.active); }
     const magnet = (snap.player.magnet || 0) > 0 ? String(Math.ceil(snap.player.magnet)) : '';
     if (magnet !== shownMagnet) { shownMagnet = magnet; magnetChip.hidden = !magnet; magnetChip.lastChild.textContent = magnet; }
@@ -381,18 +393,18 @@ export function runAlpineRaceSession(ctx) {
     if (stats) { gatesSeen = stats.gates; crashesSeen = stats.crashes; }
     for (const [kind, g] of Object.entries(goalNodes)) {
       let text = '', state = 'open';
-      if (kind === 'place') { text = kidGoal ? 'עכשיו מקום '+snap.rank+'|למעבר: מקום '+g.goal.target+' או טוב יותר' : `מקום ${snap.rank}/${g.goal.target}`; state = racing ? (snap.rank <= g.goal.target ? 'ok' : 'behind') : 'open'; }
+      if (kind === 'place') { text = quiet ? `${snap.rank}/${g.goal.target}` : kidGoal ? 'עכשיו מקום '+snap.rank+'|למעבר: מקום '+g.goal.target+' או טוב יותר' : `מקום ${snap.rank}/${g.goal.target}`; state = racing ? (snap.rank <= g.goal.target ? 'ok' : 'behind') : 'open'; }
       else if (kind === 'time') { text = goalClock(g.goal.ms); state = snap.timeMs > g.goal.ms ? 'lost' : racing ? 'ok' : 'open'; }
       else if (kind === 'gates') { text = `${gatesSeen}/${g.goal.count}`; state = gatesSeen >= g.goal.count ? 'ok' : 'open'; }
-      else { text = crashesSeen ? 'נפילה' : 'נקי'; state = crashesSeen ? 'lost' : racing ? 'ok' : 'open'; }
+      else { text = quiet ? (crashesSeen ? '✕' : '✓') : crashesSeen ? 'נפילה' : 'נקי'; state = crashesSeen ? 'lost' : racing ? 'ok' : 'open'; }
       const key = text + state; if (key !== g.shown) { g.shown = key; if(kidGoal&&kind==='place')g.value.replaceChildren(...text.split('|').map(line=>el('span','',line)));else g.value.textContent = text; g.node.dataset.state = state; }
     }
     if (ghostTrack && racing) {
       const at = ghostTimeAt(ghostTrack, snap.distanceM), gap = at === null ? '' : ((snap.timeMs - at) / 1000).toFixed(1);
-      const text = gap === '' ? '' : `שיא ${Number(gap) > 0 ? '+' : ''}${gap}`;
+      const text = gap === '' ? '' : `${quiet ? '★' : 'שיא'} ${Number(gap) > 0 ? '+' : ''}${gap}`;
       if (text !== shownGap) { shownGap = text; ghostGap.textContent = text; ghostGap.hidden = !text; ghostGap.dataset.ahead = String(Number(gap) <= 0); }
     }
-    const w = snap.wind, now = w ? (Math.abs(w.v) > .25 ? `רוח ${w.v > 0 ? '→' : '←'}` : w.next ? `רוח בעוד ${w.next.inM} מ׳ ${w.next.dir > 0 ? '→' : '←'}` : '') : '';
+    const w = snap.wind, now = !w ? '' : quiet ? (Math.abs(w.v) > .25 ? (w.v > 0 ? '→' : '←') : w.next ? `${w.next.inM} ${w.next.dir > 0 ? '→' : '←'}` : '') : (Math.abs(w.v) > .25 ? `רוח ${w.v > 0 ? '→' : '←'}` : w.next ? `רוח בעוד ${w.next.inM} מ׳ ${w.next.dir > 0 ? '→' : '←'}` : '');
     if (now !== shownWind) { shownWind = now; windCue.replaceChildren(); if (now) windCue.append(svg(WIND_ICON), el('b', '', now)); windCue.hidden = !now; windCue.dataset.active = String(!!w && Math.abs(w.v) > .25); }
   }
 

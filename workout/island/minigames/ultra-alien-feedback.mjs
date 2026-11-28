@@ -68,6 +68,10 @@ export function alienFeedbackEvents(model){
  if(Array.isArray(feedback))return feedback.filter(e=>e&&e.life>0);
  return feedback&&feedback.life>0?[feedback]:[];
 }
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function alienBossQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function inScreenPixels(p,config,draw){
  const w=p.canvas?.clientWidth||config.width,h=p.canvas?.clientHeight||config.height;
  p.save();p.scale(config.width/w,config.height/h);draw(w,h);p.restore();
@@ -80,16 +84,16 @@ function bossHud(p,model,config,balance){
   p.fillStyle='#3d2631';p.fillRect(x,y,width,4);p.fillStyle=boss.phase===3?'#ef8f87':'#dfba80';p.fillRect(x,y,width*boss.ratio,4);
   p.fillStyle='#08121c';for(let i=1;i<3;i++)p.fillRect(x+width*i/3-1,y,2,4);
   if(boss.guard?.active){p.fillStyle='#90caff';p.fillRect(x,y+5,width*boss.guard.progress,1.5);}
-  p.font='600 10px Assistant, Arial, sans-serif';p.textAlign='right';p.textBaseline='middle';p.direction='rtl';p.fillStyle=boss.guard?.active?'#a8dcff':'#f2d6aa';p.fillText(label,x-7,y+2);
+  p.font='600 10px Assistant, Arial, sans-serif';p.textAlign='right';p.textBaseline='middle';p.direction='rtl';p.fillStyle=boss.guard?.active?'#a8dcff':'#f2d6aa';if(!alienBossQuietUi())p.fillText(label,x-7,y+2);
  });return;}
  inScreenPixels(p,config,(w,h)=>{
   const width=Math.min(310,w*.36),x=(w-width)/2,y=34;
   p.fillStyle='#071421d9';p.fillRect(x-9,y-12,width+18,43);p.strokeStyle='#d9b17a66';p.lineWidth=1;p.strokeRect(x-9,y-12,width+18,43);
-  p.fillStyle='#f2d6aa';p.font='500 11px Assistant, Arial, sans-serif';p.textAlign='center';p.textBaseline='middle';p.fillText(`ספינת פיקוד · שלב ${boss.phase} · ${boss.pattern}`,w/2,y-3);
+  p.fillStyle='#f2d6aa';p.font='500 11px Assistant, Arial, sans-serif';p.textAlign='center';p.textBaseline='middle';if(!alienBossQuietUi())p.fillText(`ספינת פיקוד · שלב ${boss.phase} · ${boss.pattern}`,w/2,y-3);
   p.fillStyle='#3d2631';p.fillRect(x,y+8,width,6);p.fillStyle=boss.phase===3?'#ef8f87':'#dfba80';p.fillRect(x,y+8,width*boss.ratio,6);
   p.fillStyle='#08121c';for(let i=1;i<3;i++)p.fillRect(x+width*i/3-1,y+8,2,6);
   p.textAlign='right';p.direction='ltr';p.fillStyle='#c5d7e5';p.font='10px Assistant, Arial, sans-serif';p.fillText(`${Math.ceil(boss.hp)} / ${Math.ceil(boss.maxHp)}`,x+width,y+23);
-  p.textAlign='left';p.direction='rtl';p.fillStyle=boss.guard?(boss.guard.active?'#a8dcff':'#a5e6c0'):'#9eb7ca';p.fillText(boss.guard?.label||'חיי הבוס',x+(boss.guard?.active?14:0),y+23);
+  p.textAlign='left';p.direction='rtl';p.fillStyle=boss.guard?(boss.guard.active?'#a8dcff':'#a5e6c0'):'#9eb7ca';if(!alienBossQuietUi())p.fillText(boss.guard?.label||'חיי הבוס',x+(boss.guard?.active?14:0),y+23);
   if(boss.guard?.active){
    // Clock and continuous charge, rather than charge counters or HP segments.
    p.strokeStyle='#a8dcff';p.lineWidth=1;p.beginPath();p.arc(x+5,y+23,4,0,TAU);p.stroke();line(p,[[x+5,y+20],[x+5,y+23],[x+7,y+24]]);

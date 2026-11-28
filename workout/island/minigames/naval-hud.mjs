@@ -1,8 +1,8 @@
-import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {navalLostHealth,navalMarkKind,navalArcColor} from './naval-marks.mjs?v=island-v2-20261107-27';
-import {navalEdgeHint,navalAimSpin} from './naval-aim-flag.mjs?v=island-v2-20261107-27';
-import {NAVAL_AIR_LIFT,NAVAL_AIR_WING,navalSkyPoint,navalSkyAngles} from './naval-air.mjs?v=island-v2-20261107-27';
-import {drawNavalLockHud} from './naval-lockon-hud.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {navalLostHealth,navalMarkKind,navalArcColor} from './naval-marks.mjs?v=island-v2-20261107-28';
+import {navalEdgeHint,navalAimSpin} from './naval-aim-flag.mjs?v=island-v2-20261107-28';
+import {NAVAL_AIR_LIFT,NAVAL_AIR_WING,navalSkyPoint,navalSkyAngles} from './naval-air.mjs?v=island-v2-20261107-28';
+import {drawNavalLockHud} from './naval-lockon-hud.mjs?v=island-v2-20261107-28';
 const TAU=Math.PI*2;
 const percent=(value,max)=>Math.round(Math.max(0,Math.min(1,value/max))*100);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -57,6 +57,10 @@ const navalKidPickerStyle = `
 }
 `;
 function clippedText(p,text,x,y,maxWidth){let copy=String(text);while(copy.length>1&&p.measureText(copy).width>maxWidth)copy=copy.slice(0,-2)+'…';p.fillText(copy,x,y);}
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests of the drawing) the words stay. */
+let quietSearch,quietOn=false;
+export function navalQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function panel(p,x,y,w,h,r=12){p.beginPath();p.roundRect(x,y,w,h,r);p.fill();}
 function glass(p,x,y,w,h,r=12){p.fillStyle=kidUx('033')?'#092a3c':'#092a3ce0';panel(p,x,y,w,h,r);p.strokeStyle='#d3e4df36';p.lineWidth=1;p.stroke();p.strokeStyle='#d8bd7a55';p.beginPath();p.moveTo(x+r,y+.5);p.lineTo(x+w-r,y+.5);p.stroke();}
 function bar(p,x,y,w,h,value,max,color='#8edcc7'){p.fillStyle='#020f1c80';panel(p,x,y,w,h,h/2);if(value<=0)return;p.fillStyle=color;panel(p,x,y,Math.max(h,w*Math.max(0,Math.min(1,value/max))),h,h/2);}
@@ -135,8 +139,9 @@ export function drawNavalAmmoHud(p,m,balance,project,width,height){
     if(hint){edgeArrow(p,hint,'#ffb060',12);shown.buoyArrow=true;continue;}
     let ly=q.y-34;if(box&&q.x+26>box.x&&q.x-26<box.x+box.w&&ly+18>box.y&&ly<box.y+box.h)ly=box.y-22;
     p.save();p.strokeStyle='#ffb060';p.lineWidth=2;p.setLineDash([5,4]);p.beginPath();p.ellipse(q.x,q.y,22,10,0,0,TAU);p.stroke();p.setLineDash([]);
-    p.fillStyle='#3d2c1ff0';panel(p,q.x-26,ly,52,18,5);p.fillStyle='#ffd9a6';p.font='bold 11px sans-serif';p.textAlign='center';p.direction='rtl';p.fillText('אספקה',q.x,ly+13);p.restore();shown.buoyLabel={x:Math.round(q.x-26),y:Math.round(ly),w:52,h:18};}
-  if(empty){shown.message=text;shown.messageBox={x:Math.round(box.x),y:box.y,w:Math.round(box.w),h:box.h};p.save();p.font='bold 14px sans-serif';const {x,y,w}=box;p.fillStyle='#3d1f1af0';panel(p,x,y,w,30,9);p.strokeStyle='#ff8a6a88';p.lineWidth=1;p.stroke();p.fillStyle='#ffe0d6';p.textAlign='center';p.direction='rtl';p.fillText(text,width/2,y+20);p.restore();}
+    if(navalQuietUi()){p.restore();feedbackIcon(p,'supply',{x:q.x,y:q.y-6},0);shown.buoyIcon=true;continue;}p.fillStyle='#3d2c1ff0';panel(p,q.x-26,ly,52,18,5);p.fillStyle='#ffd9a6';p.font='bold 11px sans-serif';p.textAlign='center';p.direction='rtl';p.fillText('אספקה',q.x,ly+13);p.restore();shown.buoyLabel={x:Math.round(q.x-26),y:Math.round(ly),w:52,h:18};}
+  if(empty&&navalQuietUi()){p.save();p.globalAlpha=.55+.45*Math.sin((m.time||0)*8);p.strokeStyle='#ff7a66';p.lineWidth=3;p.beginPath();p.roundRect(14,70,200,34,11);p.stroke();p.restore();shown.emptyPulse=true;}
+  else if(empty){shown.message=text;shown.messageBox={x:Math.round(box.x),y:box.y,w:Math.round(box.w),h:box.h};p.save();p.font='bold 14px sans-serif';const {x,y,w}=box;p.fillStyle='#3d1f1af0';panel(p,x,y,w,30,9);p.strokeStyle='#ff8a6a88';p.lineWidth=1;p.stroke();p.fillStyle='#ffe0d6';p.textAlign='center';p.direction='rtl';p.fillText(text,width/2,y+20);p.restore();}
   return shown;
 }
 /** Manual Vulcan: the sky crosshair where the held drag points (yellow and filled when inside the hit cone of an aircraft). */
@@ -167,7 +172,7 @@ export function drawNavalAirHud(p,m,balance,project,width,height){
   const x=width-278,y=16,w=104;glass(p,x,y,w,50,12);planeMark(p,x+18,y+25);
   bar(p,x+36,y+14,58,7,v.heat,1,v.overheated?'#ff9a5c':v.firing?'#ffe27a':'#8edcc7');
   p.fillStyle='#f3e2b3';p.font='bold 13px sans-serif';p.direction='ltr';p.textAlign='left';p.fillText('×'+String(v.kills||0),x+36,y+42);
-  if(v.manual&&!v.held&&air.some(a=>a.state!=='down')){p.fillStyle='#ffd2a6';p.font='bold 10px sans-serif';p.textAlign='center';p.direction='rtl';p.fillText('לחצו וולקן',x+w/2,y+62);shown.hint=true;}
+  if(v.manual&&!v.held&&air.some(a=>a.state!=='down')&&!navalQuietUi()){p.fillStyle='#ffd2a6';p.font='bold 10px sans-serif';p.textAlign='center';p.direction='rtl';p.fillText('לחצו וולקן',x+w/2,y+62);shown.hint=true;}
   if(v.firing){p.fillStyle='#ffe27a';p.beginPath();p.arc(x+86,y+38,4+Math.abs(Math.sin(m.time*40))*2,0,TAU);p.fill();}
   return shown;
 }
@@ -232,6 +237,7 @@ export function mountNavalWeaponPicker(ctx,getModel){
   const kidPicker=kidUx('034');const voice=navalVoiceEnabled();
   if(kidPicker){kidUxStyle('034',navalKidPickerStyle);controls.dataset.kidPicker='';}
   const briefHint=kidPicker&&navalHintBrief();let hintAt=null,hintClock=0,hintReal=performance.now();if(briefHint)controls.dataset.navalHint='brief';
+  const quietScreen=navalQuietUi()?controls.closest?.('.game-screen')||controls:null;if(quietScreen)quietScreen.dataset.quietUiB='';
   const fireIcon=controls.querySelector('#shoot .game-icon'),originalFire=fireIcon?.innerHTML;if(fireIcon)fireIcon.innerHTML='<path d="m20 29 29-17 5 8-29 17Z" fill="currentColor"/><path d="m45 10 4-2 8 13-4 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 36h12l8 14H12Z" fill="currentColor"/><path d="M10 53h36" stroke="currentColor" stroke-width="3"/><path d="m55 8 5-5M57 29l6 1" stroke="currentColor" stroke-width="2"/>';
   const events=new AbortController(),picker=document.createElement('button'),icon=document.createElement('span'),count=document.createElement('span'),name=document.createElement('span'),copy=document.createElement('span'),arrow=document.createElement('span'),hint=document.createElement('span'),fire=controls.querySelector('#shoot'),originalFireLabel=fire?.getAttribute('aria-label'),originalButtons=[];
   picker.type='button';picker.className='naval-weapon-picker';icon.className='naval-picked-icon';count.className='naval-picked-count';name.className='naval-picked-name';copy.className='naval-picked-copy';copy.append(name,count);arrow.textContent='⌃';arrow.className='naval-picker-arrow';picker.append(icon,copy,arrow);hint.className='naval-weapon-hint';hint.id='naval-weapon-hint';picker.setAttribute('aria-describedby',hint.id);controls.append(picker,hint);controls.classList.add('naval-adventure-controls');
@@ -259,6 +265,6 @@ export function mountNavalWeaponPicker(ctx,getModel){
     const weaponHint=translated(ctx.t,'naval.weapon.hint.'+ctx.balance.ammo[index].id,weaponHints[index]);
     hint.textContent=briefHint?weaponHint:cooldown>0?translated(ctx.t,'naval.weapon.reloading','טוענים')+' · '+cooldown.toFixed(1)+'s':model.resupplyTime>0?translated(ctx.t,'naval.feedback.resupplying','אספקה בדרך'):translated(ctx.t,'naval.weapon.hint.'+ctx.balance.ammo[index].id,weaponHints[index]);hint.dataset.reloading=String(cooldown>0);controls.dataset.weaponReady=String(ready);controls.dataset.reloading=String(cooldown>0);fire?.setAttribute('aria-label',name.textContent+' · '+hint.textContent);
    },
-    dispose(){events.abort();rack.inert=false;if(fireIcon)fireIcon.innerHTML=originalFire;for(const {button,title,description}of originalButtons){if(title===null)button.removeAttribute('title');else button.setAttribute('title',title);if(description===null)button.removeAttribute('aria-description');else button.setAttribute('aria-description',description);}if(fire){if(originalFireLabel===null)fire.removeAttribute('aria-label');else fire.setAttribute('aria-label',originalFireLabel);}rack.querySelectorAll('.naval-ammo-name,.naval-ammo-purpose').forEach(n=>n.remove());delete controls.dataset.kidPicker;delete controls.dataset.navalHint;picker.remove();hint.remove();controls.classList.remove('naval-adventure-controls');delete controls.dataset.weaponMenu;delete controls.dataset.weaponReady;delete controls.dataset.reloading;},
+    dispose(){events.abort();rack.inert=false;if(fireIcon)fireIcon.innerHTML=originalFire;for(const {button,title,description}of originalButtons){if(title===null)button.removeAttribute('title');else button.setAttribute('title',title);if(description===null)button.removeAttribute('aria-description');else button.setAttribute('aria-description',description);}if(fire){if(originalFireLabel===null)fire.removeAttribute('aria-label');else fire.setAttribute('aria-label',originalFireLabel);}rack.querySelectorAll('.naval-ammo-name,.naval-ammo-purpose').forEach(n=>n.remove());delete controls.dataset.kidPicker;delete controls.dataset.navalHint;if(quietScreen)delete quietScreen.dataset.quietUiB;picker.remove();hint.remove();controls.classList.remove('naval-adventure-controls');delete controls.dataset.weaponMenu;delete controls.dataset.weaponReady;delete controls.dataset.reloading;},
   };
 }

@@ -97,3 +97,8 @@
 .alien-laser-chip[hidden]{display:none}
 .alien-laser-chip svg{width:14px;height:16px;flex:none}
 .alien-laser-chip[data-blink=on]{border-color:#fff;color:#fff}
+
+/* v25.3 quiet UI (Roy 28/11/2026): no words over the battle. The button captions, the press banner and the one-line notice (wave, pickup name, boss change) go; the wave dots, the hearts, the counters and the boss bar stay. ?quietUi=0 brings the words back. */
+.game-screen[data-game=alienDefense][data-quiet-ui-b] :is(.alien-fire-caption,.alien-kid-caption,.alien-kid-demo,.alien-flight-feedback,.alien-flight-control){display:none!important}
+.game-screen.game-screen[data-game=alienDefense][data-quiet-ui-b] .game-header .game-pause::after{display:none!important}
+.game-screen[data-game=alienDefense][data-quiet-ui-b] .game-header .game-pause>span{display:none!important}

@@ -1,11 +1,11 @@
-import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {catchPracticeStyle, mountCatchPractice} from './catch-kid-practice.mjs?v=island-v2-20261107-27';
-import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-27';
-import {createChaseEngine6, STRINGS as CHASE_STRINGS} from './catch-chase6.mjs?v=island-v2-20261107-27';
-import {STRINGS as TYRE_STRINGS} from './catch-tyres.mjs?v=island-v2-20261107-27';
-import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-27';
-import {STRINGS as WEAPON_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-27';
-import {assistRelease, levels7} from './catch-assist.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {catchPracticeStyle, mountCatchPractice} from './catch-kid-practice.mjs?v=island-v2-20261107-28';
+import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-28';
+import {createChaseEngine6, STRINGS as CHASE_STRINGS} from './catch-chase6.mjs?v=island-v2-20261107-28';
+import {STRINGS as TYRE_STRINGS} from './catch-tyres.mjs?v=island-v2-20261107-28';
+import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-28';
+import {STRINGS as WEAPON_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-28';
+import {assistRelease, levels7} from './catch-assist.mjs?v=island-v2-20261107-28';
 
 /** v7 (13/11, Roy after v22): a softer siren, tools from the first second, aim assist. Flags:
  * ?catchSiren=v6 the v6 siren, ?catchWeapons=0 the v6 tyre gun (armed after 14 s), ?catchAssist=0 the v6/v22 hitting
@@ -62,6 +62,10 @@ function svg(name, size = 28) {
   s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.9'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
   s.innerHTML = ICONS[name] || ''; return s;
 }
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function catchQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function node(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
 
 const kidNetExamples = {
@@ -149,12 +153,13 @@ export function runCatchSession6(ctx) {
   const {canvas, controls} = ctx, stageEl = canvas.parentElement, doc = canvas.ownerDocument;
   try { audio = createCatchAudio({sirenScale, pack: assets7 ? 'v7' : null, v8: audio8, muted: () => { try { return globalThis.localStorage?.getItem('island.sound') === 'off'; } catch { return false; } }}); } catch { audio = null; }
   controls?.setAttribute('hidden', '');
-  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-27', import.meta.url).href; stageEl.append(css);
+  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-28', import.meta.url).href; stageEl.append(css);
   const style6 = doc.createElement('style'); style6.textContent = STYLE6; stageEl.append(style6);
   canvas.setAttribute('aria-label', t('catch.canvas'));
 
   // ----- HUD shared by both parts -----
   hud = node('div', 'catch-hud'); hud.dir = 'rtl'; hud.dataset.mode = mode; hud.dataset.arch = '1'; hud.dataset.v6 = '1'; if (v7.weapons) hud.dataset.v7 = '1'; stageEl.append(hud);
+  const quiet = catchQuietUi(), quietScreen = quiet ? stageEl.closest?.('.game-screen') : null; if (quiet) hud.dataset.quietUiB = ''; if (quietScreen) quietScreen.dataset.quietUiB = '';
   const kidNets=kidUx('036');
   if(kidNets){kidUxStyle('036',kidNetStyle);hud.dataset.kidNets='';}
   const top = node('div', 'catch-top');
@@ -248,7 +253,7 @@ export function runCatchSession6(ctx) {
     audio?.cue('tool'); refreshTools(); return true;
   }
   function refreshTools() { for (const b of toolButtons) { const on = b.dataset.tool === engine.aim.tool; b.setAttribute('aria-pressed', String(on)); b.disabled = engine.state.phase !== 'aim'; } }
-  function say(key, kind = '', vars) { popup.textContent = t(key, vars); popup.dataset.kind = kind; popup.classList.remove('show'); void popup.offsetWidth; popup.classList.add('show'); }
+  function say(key, kind = '', vars) { if (quiet) { const sign = {good: '✓', perfect: '★', bad: '✕', warn: '⚠'}[kind]; if (!sign) return; popup.textContent = sign; popup.setAttribute('aria-label', t(key, vars)); } else popup.textContent = t(key, vars); popup.dataset.kind = kind; popup.classList.remove('show'); void popup.offsetWidth; popup.classList.add('show'); }
   function release() { if (mode !== 'throw' || engine.state.phase !== 'aim' || finished || helpOpen || !view) return; if (v7.assist) { try { assistRelease(engine, stage); } catch { /* the plain release still works */ } } engine.release(); audio?.cue('twang'); audio?.cue('swing'); hud.dataset.phase = 'throw'; }
 
   // ----- chase -----
@@ -268,7 +273,7 @@ export function runCatchSession6(ctx) {
     view?.handleChase(events); fireHud?.handle?.(events);
     for (const e of events) {
       if (e.type === 'count') { count.textContent = String(e.value); count.dataset.k = String(e.value); audio?.cue('count'); }
-      else if (e.type === 'go') { count.textContent = t('catch.go'); audio?.cue('go'); setTimeout(() => { count.hidden = true; }, 700); }
+      else if (e.type === 'go') { count.textContent = quiet ? '▶' : t('catch.go'); audio?.cue('go'); setTimeout(() => { count.hidden = true; }, 700); }
       else if (e.type === 'crash') { audio?.cue(e.kind === 'barrier' ? 'barrier' : 'crash'); say(e.kind === 'cone' ? 'catch.pop.cone' : e.kind === 'parked' ? 'catch.pop.parked' : 'catch.pop.crash', 'bad'); }
       else if (e.type === 'crimCrash') { if (e.kind === 'barrier') audio?.cue('barrier', {far: true}); else audio?.cue('crimCrash'); say('catch.pop.crimCrash', 'good'); }
       else if (e.type === 'nearMiss') { audio?.cue('whoosh'); if (e.bonus) { audio?.cue('pickup'); const now = performance.now(); if (now - nearAt > 2500) { nearAt = now; say('catch.pop.nearBonus', 'good'); } } else if (!nearSaid) { nearSaid = true; say('catch.pop.nearMiss', 'good'); } }
@@ -317,7 +322,7 @@ export function runCatchSession6(ctx) {
   /** The archery HUD of catch-bow-hud.mjs when it exists; otherwise the v5 drag aim stays usable. */
   async function installBow() {
     try {
-      const m = await import('./catch-bow-hud.mjs?v=island-v2-20261107-27');
+      const m = await import('./catch-bow-hud.mjs?v=island-v2-20261107-28');
       bowHud = m.installBowHud({hud, stageEl, doc, t, engine: () => engine, balance, onRelease: release, audio, stage: () => view?.bow, project: (x, y, z) => view.project(x, y, z), level: stage, assist: v7.assist ? {} : null});
       bowHud.show?.(true);
     } catch { bowHud = null; }
@@ -427,7 +432,7 @@ export function runCatchSession6(ctx) {
   // ----- HUD refresh -----
   function refreshChaseHud() {
     const st = chase.state, spec = chase.spec, g = chase.gun.state;
-    gapText.textContent = t('catch.gap', {gap: Math.max(0, Math.round(st.gap))});
+    gapText.textContent = quiet ? Math.max(0, Math.round(st.gap)) + ' מ׳' : t('catch.gap', {gap: Math.max(0, Math.round(st.gap))});
     damageFill.style.width = Math.round(st.damage * 100) + '%'; damageBox.dataset.hot = String(st.damage > .6);
     timeFill.style.width = clamp(100 - st.t / spec.seconds * 100, 0, 100) + '%'; tankFill.style.height = Math.round(st.tank / Math.max(1, st.tank > 1 ? st.tank : 1) * 100) + '%';
     boostButton.dataset.ready = String(st.tank > .12); tankBar.dataset.low = String(st.tank < .2);
@@ -448,14 +453,14 @@ export function runCatchSession6(ctx) {
     const s = engine.state, w = engine.wind, a = engine.aim;
     const dir = w >= 0 ? 1 : -1;
     hudNodes.windArrow.style.transform = `scaleX(${dir})`; hudNodes.wind.dataset.calm = String(Math.abs(w) < .05);
-    hudNodes.windText.textContent = Math.abs(w) < .05 ? t('catch.windNone') : `${t('catch.wind')} ${Math.abs(w).toFixed(1)}`;
+    hudNodes.windText.textContent = quiet ? Math.abs(w).toFixed(1) : Math.abs(w) < .05 ? t('catch.windNone') : `${t('catch.wind')} ${Math.abs(w).toFixed(1)}`;
     hudNodes.wind.setAttribute('aria-label', Math.abs(w) < .05 ? t('catch.windNone') : t(dir > 0 ? 'catch.windRight' : 'catch.windLeft') + ' ' + Math.abs(w).toFixed(1));
     pipNodes.forEach((p, i) => { p.dataset.state = i < s.throwsLeft ? 'ready' : 'used'; });
     pips.setAttribute('aria-label', t('catch.throws', {count: s.throwsLeft}));
     const crew = engine.level.crew || 1, need = engine.hitsNeeded || 1;
     crewChip.hidden = !(crew > 1 || need > 1);
-    crewChip.textContent = [need > 1 ? t('catch.hits', {hit: need - s.bossHp, need}) : '', crew > 1 ? t('catch.crew', {caught: s.caught.length, total: crew}) : ''].filter(Boolean).join(' · ');
-    angleText.textContent = t('catch.yaw', {value: Math.round(a.yaw || 0)}) + ' · ' + t('catch.angle', {value: Math.round(a.angle)}); powerText.textContent = t('catch.power', {value: Math.round(a.power * 100)});
+    crewChip.textContent = (quiet ? [need > 1 ? `${need - s.bossHp}/${need}` : '', crew > 1 ? `${s.caught.length}/${crew}` : ''] : [need > 1 ? t('catch.hits', {hit: need - s.bossHp, need}) : '', crew > 1 ? t('catch.crew', {caught: s.caught.length, total: crew}) : '']).filter(Boolean).join(' · ');
+    angleText.textContent = quiet ? `${Math.round(a.yaw || 0)}° · ${Math.round(a.angle)}°` : t('catch.yaw', {value: Math.round(a.yaw || 0)}) + ' · ' + t('catch.angle', {value: Math.round(a.angle)}); powerText.textContent = quiet ? Math.round(a.power * 100) + '%' : t('catch.power', {value: Math.round(a.power * 100)});
     powerFill.style.height = Math.round(a.power * 100) + '%';
     hud.dataset.phase = s.phase; throwButton.disabled = s.phase !== 'aim' || finished || !view; refreshTools();
     dragHint.hidden = Boolean(bowHud) || !(s.phase === 'aim' && s.thrown === 0 && !drag && !(crew > 1 && s.crimIndex > 0));
@@ -493,13 +498,13 @@ export function runCatchSession6(ctx) {
     refreshHud();
   }
 
-  import('./catch-view6.mjs?v=island-v2-20261107-27').then(async ({createCatchView6}) => {
+  import('./catch-view6.mjs?v=island-v2-20261107-28').then(async ({createCatchView6}) => {
     const quality = params.get('quality') === 'low' || ctx.lite ? 'low' : 'high';
     view = await createCatchView6({canvas, balance, stage, chase, quality, assets7, burst8: v8.burst, maxDpr: balance.render.maxDpr, lowDpr: balance.render.lowDpr, signal: abort.signal, onProgress: p => { loading.dataset.progress = String(Math.round(p * 100)); }});
     if (disposed) { view.dispose(); view = null; return; }
     try {
-      if (chase.v7?.weapons) { const m = await import('./catch-arsenal-hud.mjs?v=island-v2-20261107-27'); fireHud = m.installArsenalHud({hud: chaseBox, stageEl, t, chase: () => chase, project: (x, y, z) => view.project(x, y, z), onFire: fireNow, onCycle: cycleNow, active: () => chase.state.phase === 'run', fix8: Boolean(chase8)}); }
-      else { const m = await import('./catch-fire-hud.mjs?v=island-v2-20261107-27'); fireHud = m.installFireHud({hud: chaseBox, stageEl, t, gun: () => chase.gun, project: (x, y, z) => view.project(x, y, z), crimWorld: () => view.crimWorld(), onFire: fireNow, active: () => chase.state.phase === 'run'}); }
+      if (chase.v7?.weapons) { const m = await import('./catch-arsenal-hud.mjs?v=island-v2-20261107-28'); fireHud = m.installArsenalHud({hud: chaseBox, stageEl, t, chase: () => chase, project: (x, y, z) => view.project(x, y, z), onFire: fireNow, onCycle: cycleNow, active: () => chase.state.phase === 'run', fix8: Boolean(chase8)}); }
+      else { const m = await import('./catch-fire-hud.mjs?v=island-v2-20261107-28'); fireHud = m.installFireHud({hud: chaseBox, stageEl, t, gun: () => chase.gun, project: (x, y, z) => view.project(x, y, z), crimWorld: () => view.crimWorld(), onFire: fireNow, active: () => chase.state.phase === 'run'}); }
       fireButton.hidden = true; ammo.hidden = true; reticle.hidden = true;
     } catch { fireHud = null; }
     loading.hidden = true;

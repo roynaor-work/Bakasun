@@ -1,6 +1,6 @@
-import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-27';
-import {createChaseEngine} from './catch-chase.mjs?v=island-v2-20261107-27';
-import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-27';
+import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-28';
+import {createChaseEngine} from './catch-chase.mjs?v=island-v2-20261107-28';
+import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-28';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const ICONS = {
@@ -59,11 +59,13 @@ export function runCatchSession(ctx) {
   const {canvas, controls} = ctx, stageEl = canvas.parentElement, doc = canvas.ownerDocument;
   try { audio = createCatchAudio({muted: () => { try { return globalThis.localStorage?.getItem('island.sound') === 'off'; } catch { return false; } }}); } catch { audio = null; }
   controls?.setAttribute('hidden', '');
-  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-27', import.meta.url).href; stageEl.append(css);
+  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-28', import.meta.url).href; stageEl.append(css);
   canvas.setAttribute('aria-label', t('catch.canvas'));
 
   // ----- HUD shared by both parts -----
   hud = node('div', 'catch-hud'); hud.dir = 'rtl'; hud.dataset.mode = mode; if (arch5) hud.dataset.arch = '1'; stageEl.append(hud);
+  // v25.3 quiet UI (?quietUi=0 brings the words back): catch.css hides the captions, hints and popups of this fallback screen too
+  try { if (globalThis.location && new URLSearchParams(globalThis.location.search).get('quietUi') !== '0') { hud.dataset.quietUiB = ''; const screen = stageEl.closest?.('.game-screen'); if (screen) screen.dataset.quietUiB = ''; } } catch { /* words stay */ }
   const top = node('div', 'catch-top');
   const wind = node('div', 'catch-wind'); wind.setAttribute('role', 'img');
   const windArrow = document.createElementNS(SVG, 'svg'); windArrow.setAttribute('viewBox', '0 0 24 24'); windArrow.setAttribute('width', 22); windArrow.setAttribute('height', 22); windArrow.innerHTML = '<path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -309,7 +311,7 @@ export function runCatchSession(ctx) {
     refreshHud();
   }
 
-  import('./catch-view.mjs?v=island-v2-20261107-27').then(async ({createCatchView}) => {
+  import('./catch-view.mjs?v=island-v2-20261107-28').then(async ({createCatchView}) => {
     const quality = params.get('quality') === 'low' || ctx.lite ? 'low' : 'high';
     view = await createCatchView({canvas, arch: arch5, engine, balance, stage, v2, quality, maxDpr: balance.render.maxDpr, lowDpr: balance.render.lowDpr, signal: abort.signal, onProgress: p => { loading.dataset.progress = String(Math.round(p * 100)); }});
     if (disposed) { view.dispose(); view = null; return; }

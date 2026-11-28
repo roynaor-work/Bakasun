@@ -99,6 +99,8 @@ test('v24.9 battle: stages 1 and 30 played by the child bot with the HUD drawn m
 test('v24.8 lock lost in a v24.9 battle: the message is small written text ("slow down"), a sound effect, and no speech call',()=>{
  // The tracker of this test gives up sooner than the game's (break speed 12 instead of 100, after .3 s instead of 1 s), so the weaving below
  // is sure to lose the lock; the code path (reason 'track', the radarLost effect, the HUD word) is the game's own.
+ // v25.3 quiet UI: the written word is drawn only with ?quietUi=0 (the red brackets and the range ring carry the message by default; tests/island-quiet-ui-b.test.mjs).
+ globalThis.location={search:'?quietUi=0'};
  const tight={...nb,harder:{...nb.harder,lock:{...nb.harder.lock,slowSpeed:[4,4],breakSpeed:[12,12],breakSeconds:[.3,.3]}}};
  reset();const sounds=[],screen=paint(),m=createNavalModel({config:phone,balance:tight,level:30,seed:3,random:seededRandom(3),navalBattle:true,navalHarder:true,sound:name=>sounds.push(name)});
  for(let i=0;i<40;i++)m.update(FRAME,{});let lost=0,seen=null,shown=null;
@@ -109,7 +111,7 @@ test('v24.8 lock lost in a v24.9 battle: the message is small written text ("slo
  assert.ok(lost>=1,'the tracker lost the hull at least once: '+lost);assert.ok(sounds.includes('radarLost'),'the lost lock has its sound effect');
  assert.ok(shown,'the lost-lock message was on the screen');assert.equal(shown.word,NAVAL_V241_WORDS.track);assert.match(shown.word,/האטו/);
  const drawn=screen.texts.filter(x=>x.text===NAVAL_V241_WORDS.track);assert.ok(drawn.length>0);for(const x of drawn)assert.ok(Number(/(\d+)px/.exec(x.font)[1])<=12,'the message is drawn at 12 px or less: '+x.font);assert.ok(shown.box.h<=24&&shown.box.w<=260,JSON.stringify(shown.box));
- silent('lock lost');
+ silent('lock lost');globalThis.location={search:''};
 });
 test('v24.9 code: the naval modules hold no speech engine and no voice clip; the only spoken line is the picker\'s, behind the flag',async()=>{
  const files=(await readdir(new URL('minigames/',island))).filter(n=>/^(naval|ultra-naval|g6d|g6e)[\w.-]*\.mjs$/.test(n));assert.ok(files.length>40);

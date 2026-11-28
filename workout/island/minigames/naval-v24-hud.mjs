@@ -10,14 +10,14 @@
  *  - aim: "where to hit": a ring on the hull where the shell will meet it (the forecast fleet), green when the shot will hit, amber while
  *    the turret still turns, orange when it will not land; an arrow from the hull now to that ring; one short word.
  * Nothing is drawn for a part whose switch is off. */
-import {NAVAL_V24_COLORS,navalChanceColor} from './naval-v24.mjs?v=island-v2-20261107-27';
-import {NAVAL_V241_COLORS} from './naval-v241.mjs?v=island-v2-20261107-27';
+import {NAVAL_V24_COLORS,navalChanceColor} from './naval-v24.mjs?v=island-v2-20261107-28';
+import {NAVAL_V241_COLORS} from './naval-v241.mjs?v=island-v2-20261107-28';
 const TAU=Math.PI*2;
 const images=new Map();
 /** Lazy picture under assets/game-naval/fx; null outside a browser, false until decoded. */
 export function navalFx(name){
  if(typeof Image==='undefined')return null;let entry=images.get(name);
- if(!entry){const img=new Image();entry={img,ok:false};img.onload=()=>{entry.ok=true;};img.src=new URL(`../assets/game-naval/fx/${name}?v=island-v2-20261107-27`,import.meta.url).href;images.set(name,entry);}
+ if(!entry){const img=new Image();entry={img,ok:false};img.onload=()=>{entry.ok=true;};img.src=new URL(`../assets/game-naval/fx/${name}?v=island-v2-20261107-28`,import.meta.url).href;images.set(name,entry);}
  return entry.ok?entry.img:false;
 }
 export const NAVAL_V24_WORDS=Object.freeze({hit:'פגיעה',turning:'מכוון…',far:'רחוק מדי',near:'קרוב מדי',miss:'לא יפגע',underwater:'מתחת למים · רק טורפדו',torpedo:'טורפדו'});
@@ -57,7 +57,12 @@ function bubbleTrail(p,project,x0,z0,x1,z1,time,size=26){
  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<4)return false;const n=Math.max(1,Math.min(8,Math.round(len/size))),ang=Math.atan2(dy,dx),frame=Math.floor(time*12)%8;
  p.save();for(let i=0;i<n;i++){const u=(i+.5)/n,x=a.x+dx*u,y=a.y+dy*u;p.save();p.translate(x,y);p.rotate(ang);p.globalAlpha=.35+.6*u;cell(p,img,(frame+i)%8,4,256,256,0,0,size*1.6,size*1.6);p.restore();}p.restore();return true;
 }
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests of the drawing) the words stay. */
+let quietSearch,quietOn=false;
+export function navalV24QuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function pill(p,text,x,y,color){
+ if(navalV24QuietUi())return {x,y:y-10,w:0,h:20};
  p.save();p.font='bold 12px sans-serif';p.direction='rtl';p.textAlign='center';p.textBaseline='middle';const w=Math.ceil(p.measureText(text).width)+18;
  p.fillStyle='#092a3ce8';p.beginPath();p.roundRect(x-w/2,y-10,w,20,10);p.fill();p.strokeStyle=color;p.lineWidth=1.4;p.stroke();p.fillStyle='#f3f0e2';p.fillText(text,x,y+.5);p.restore();return {x:x-w/2,y:y-10,w,h:20};
 }

@@ -1,32 +1,33 @@
-import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
+import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-28';
 import {createSoccerDesignAudio} from './soccer-design-audio.mjs';
-import {actionIcon} from './soccer-icons.mjs?v=island-v2-20261107-27';
-import {createSoccer} from './soccer.mjs?v=island-v2-20261107-27';
-import {soccerShotIcon} from './soccer-presentation.mjs?v=island-v2-20261107-27';
-import {aerialMeet,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-27';
+import {actionIcon} from './soccer-icons.mjs?v=island-v2-20261107-28';
+import {createSoccer} from './soccer.mjs?v=island-v2-20261107-28';
+import {soccerShotIcon} from './soccer-presentation.mjs?v=island-v2-20261107-28';
+import {aerialMeet,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-28';
 /** Air v23 prompt: a high ball the controlled player can meet within the header window. */
 const airPromptMeet=s=>{const p=s.players[s.controlled];return Boolean(p&&aerialMeet(p,s.ball,{aerial:{minHeight:.8,maxHeight:2.4,reach:1.9},physics:{ballRadius:.11},ball:{gravity:12}},{horizon:SOCCER_LOB.promptSeconds,speed:5.6}));};
-import {stageObjective} from './soccer-campaign.mjs?v=island-v2-20261107-27';
-import {createSoccerPenalties} from './soccer-penalties.mjs?v=island-v2-20261107-27';
-import {createSoccerDrill} from './soccer-drill.mjs?v=island-v2-20261107-27';
-import {createSoccerView} from './soccer-view.mjs?v=island-v2-20261107-27';
-import {createControls} from './controls.mjs?v=island-v2-20261107-27';
+import {stageObjective} from './soccer-campaign.mjs?v=island-v2-20261107-28';
+import {createSoccerPenalties} from './soccer-penalties.mjs?v=island-v2-20261107-28';
+import {createSoccerDrill} from './soccer-drill.mjs?v=island-v2-20261107-28';
+import {createSoccerView} from './soccer-view.mjs?v=island-v2-20261107-28';
+import {createControls} from './controls.mjs?v=island-v2-20261107-28';
 import {withSoccerV7Kits} from './soccer-v7.mjs';
-import {soccerViewConfig} from '../activity/soccer-team.mjs?v=island-v2-20261107-27';
-import {gameContext} from './context.mjs?v=island-v2-20261107-27';
+import {soccerViewConfig} from '../activity/soccer-team.mjs?v=island-v2-20261107-28';
+import {gameContext} from './context.mjs?v=island-v2-20261107-28';
 import {expandSoccerConfig} from './soccer-squad.mjs';
 import {soccerMotionLoadReport} from './soccer-design-character.mjs';
 import {applySoccerTeams,resolveSoccerTeams,SOCCER_PRODUCT_TEAMS} from './soccer-teams.mjs';
 import {createSoccerTelemetry} from './soccer-telemetry.mjs';
-import {manualReportLines} from '../ui/load-report.mjs?v=island-v2-20261107-27';
+import {manualReportLines} from '../ui/load-report.mjs?v=island-v2-20261107-28';
 import {loadSoccerDesignContracts} from './soccer-design-contracts.mjs';
 import {createSoccerDesignInput,soccerDesignControlPlan,soccerDesignControlState,applySoccerDesignLayout,soccerPadRect} from './soccer-design-controls.mjs';
 import {soccerShowEnabled} from './soccer-show.mjs';
-import {applySoccerPitchV23,applySoccerControlV23,soccerAirVersion} from './soccer-v23.mjs?v=island-v2-20261107-27';
+import {applySoccerPitchV23,applySoccerControlV23,soccerAirVersion} from './soccer-v23.mjs?v=island-v2-20261107-28';
 // Soccer full (14/11): 11 against 11 on the 105 x 68 m pitch, the radar in the corner, the advantage call. `?soccerFull=0` = the v24 small match.
-import {soccerFullEnabled,applySoccerFull,soccerRadarLayout,drawSoccerRadar} from './soccer-full.mjs?v=island-v2-20261107-27';
+import {soccerFullEnabled,applySoccerFull,soccerRadarLayout,drawSoccerRadar} from './soccer-full.mjs?v=island-v2-20261107-28';
 // v24.1 (14/11): no radar (Roy: "לא צריך אחד כזה", `?soccerRadar=1` brings it back); volley / header / scissor on the kick and fourth buttons.
-import {soccerRadarEnabled,soccerAirChoiceEnabled,SOCCER_AIR_LABELS} from './soccer-r241.mjs?v=island-v2-20261107-27';
+import {soccerRadarEnabled,soccerAirChoiceEnabled,SOCCER_AIR_LABELS} from './soccer-r241.mjs?v=island-v2-20261107-28';
 // v24.9 (soccer-r249.mjs, `?soccerV249=0` = v24.8): closer camera and brighter markers, no text pill for ordinary touches, the stage card steps aside.
 import {applySoccerV249View,soccerHud249Enabled,soccerCueShown,SOCCER_V249} from './soccer-r249.mjs';
 // v25.0 (soccer-r250.mjs, `?soccerV250=0` = v24.9): closer camera, taps on the pitch (pass to a team-mate, into space, select in defence), aimed set pieces.
@@ -114,12 +115,14 @@ export function startSoccer(ctx) {
   if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('dev')==='1')session.debug={get model(){return model;},get view(){return view;},qualitySample:(...args)=>view?.qualitySample(...args),poseCamera:(...args)=>view?.poseCamera(...args)};
   // Engine tests can exercise a full model round without DOM/WebGL.
   if(!canvas)return session;
-  const styleURL=new URL('./g3h-soccer.css?v=island-v2-20261107-27',import.meta.url).href;
+  const styleURL=new URL('./g3h-soccer.css?v=island-v2-20261107-28',import.meta.url).href;
   if(!document.querySelector('link[data-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=styleURL;link.dataset.soccerStyle='';document.head.append(link);}
-  if(!document.querySelector('link[data-g3j-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./g3j-soccer.css?v=island-v2-20261107-27',import.meta.url).href;link.dataset.g3jSoccerStyle='';document.head.append(link);}
+  if(!document.querySelector('link[data-g3j-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./g3j-soccer.css?v=island-v2-20261107-28',import.meta.url).href;link.dataset.g3jSoccerStyle='';document.head.append(link);}
   if(!document.querySelector('link[data-soccer-controls-assets]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-controls-assets.css',import.meta.url).href;link.dataset.soccerControlsAssets='';document.head.append(link);}
-  if(fullOn&&!document.querySelector('link[data-soccer-full]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-full.css?v=island-v2-20261107-27',import.meta.url).href;link.dataset.soccerFull='';document.head.append(link);}
+  if(fullOn&&!document.querySelector('link[data-soccer-full]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-full.css?v=island-v2-20261107-28',import.meta.url).href;link.dataset.soccerFull='';document.head.append(link);}
   const element=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls||'';if(text)node.textContent=text;return node;};
+  // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the match is played.
+  const quiet=quietUiOn();events.signal.addEventListener('abort',quietMark(canvas.closest('.game-screen'),'soccer',quiet),{once:true});
   try {
     document.addEventListener('pointerdown',()=>void audio.unlock(),options);
     const stick=element('div','soccer-joystick');stick.id='joystick';stick.tabIndex=0;stick.setAttribute('aria-label',t('minigame.soccer.joystick'));stick.setAttribute('role','group');
@@ -277,9 +280,9 @@ export function startSoccer(ctx) {
       if(signature!==hudSignature){hudSignature=signature;status.textContent=t('soccer.liveScore',{team:t(team.nameId),opponent:t(opponent.nameId),goalsFor:score[0],goalsAgainst:score[1],half:s.half});}
       homeScore.textContent=String(score[0]);awayScore.textContent=String(score[1]);
       fixture.hidden=Boolean(context.drill||shootout);
-      if(s.campaign&&!context.drill&&!shootout){const objective=stageObjective(s);stageLabel.textContent=s.league?.leagues?t('soccer.league.matchLabel',{league:t(s.league.nameId),match:s.league.match,count:s.league.per}):t('soccer.campaign.stageLabel',{stage:s.stage,name:t(s.campaign.nameId)});objectiveLabel.textContent=`${t(objective.nameId,{target:objective.target})} · ${Math.min(objective.current,objective.target)}/${objective.target}`;objectiveLabel.dataset.complete=String(objective.complete);}
+      if(s.campaign&&!context.drill&&!shootout){const objective=stageObjective(s);stageLabel.textContent=s.league?.leagues?t('soccer.league.matchLabel',{league:t(s.league.nameId),match:s.league.match,count:s.league.per}):t('soccer.campaign.stageLabel',{stage:s.stage,name:t(s.campaign.nameId)});objectiveLabel.textContent=quiet?`${Math.min(objective.current,objective.target)}/${objective.target}`:`${t(objective.nameId,{target:objective.target})} · ${Math.min(objective.current,objective.target)}/${objective.target}`;objectiveLabel.dataset.complete=String(objective.complete);}
       const seconds=Math.max(0,Math.floor(s.elapsed));clock.textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
-      if(showOn){const text=shootout?'פנדלים':s.phase==='finished'?'סיום':s.phase==='halftime'?'הפסקה':`מחצית ${s.half===2?'2':'1'}`;if(half.textContent!==text)half.textContent=text;}
+      if(showOn){const text=quiet?(shootout?'🎯':s.phase==='finished'?'🏁':s.phase==='halftime'?'↔':`${s.half===2?'2':'1'}/2`):shootout?'פנדלים':s.phase==='finished'?'סיום':s.phase==='halftime'?'הפסקה':`מחצית ${s.half===2?'2':'1'}`;if(half.textContent!==text)half.textContent=text;}
       const percent=Math.round(s.sprint.value/s.sprint.capacity*100);meter.setAttribute('aria-valuenow',String(percent));ring.style.setProperty('--stamina',`${percent}%`);sprint.dataset.exhausted=String(s.sprint.locked);sprint.dataset.sprinting=String(s.sprint.active);staminaFill.style.width=`${percent}%`;
       shoot.style.setProperty('--charge',`${s.charging&&s.chargeKind==='shot'?Math.round(s.charge/balance.physics.chargeSeconds*100):0}%`);
       pass.style.setProperty('--charge',`${s.charging&&s.chargeKind==='pass'?Math.round(s.charge/balance.passing.chargeSeconds*100):0}%`);
@@ -300,7 +303,7 @@ export function startSoccer(ctx) {
       if(!paused&&!document.hidden&&!loading){if(!started){started=true;void audio.unlock();audio.whistle('kickoff',{force:true});}if(dt>0){const sampled=input.sample(model.getState().attackDir);if(lobMode(model.getState())&&sampled.switchPlayer){sampled.lobPressed=true;sampled.switchPlayer=false;}else if(sampled.switchPlayer&&(trickAlt||airChoice(model.getState())?.alt)){trickAlt=true;sampled.airAlt=true;sampled.switchPlayer=false;}if(!sampled.switchPlayer&&!sampled.airAlt)trickAlt=false;if(tapOrder)sampled.tap=tapOrder;if(!view.hold)model.update(dt,sampled);}view.render(model.renderState?.()??model.getState(),dt,frameMs);hud+=dt;}else if(!loading)view.render(model.renderState?.()??model.getState(),0);
       pad.style.pointerEvents=view.replaying?'none':'';banner.hidden=model.getState().phase!=='goal';
       const s=model.getState();
-      const phaseText=s.drill?`${s.drill.attempts+1}/${balance.training.drillAttempts} · ${s.drill.hits}`:view.replaying?'שידור חוזר · נגיעה במגרש לדילוג':s.phase.startsWith('restart')?(s.restart.aim250?{corner:'🚩 המקל מכוון את ההגבהה',freeKick:'בעיטה חופשית · המקל מכוון'}[s.restart.type]:null)||{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'בעיטה חופשית',penalty:'פנדל'}[s.restart.type]:s.phase==='halftime'?'↔':'';
+      const phaseText=s.drill?`${s.drill.attempts+1}/${balance.training.drillAttempts} · ${s.drill.hits}`:view.replaying?(quiet?'⏭':'שידור חוזר · נגיעה במגרש לדילוג'):s.phase.startsWith('restart')?quiet?{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'⚽',penalty:'🎯'}[s.restart.type]:(s.restart.aim250?{corner:'🚩 המקל מכוון את ההגבהה',freeKick:'בעיטה חופשית · המקל מכוון'}[s.restart.type]:null)||{throwIn:'🙌',corner:'🚩',goalKick:'🥅',freeKick:'בעיטה חופשית',penalty:'פנדל'}[s.restart.type]:s.phase==='halftime'?'↔':'';
       phaseBanner.hidden=!phaseText;if(phaseBanner.textContent!==phaseText)phaseBanner.textContent=phaseText;const showTag=view.replaying?'replay':'';if(phaseBanner.dataset.show!==showTag)phaseBanner.dataset.show=showTag;
       audio.update(s,view.crowdMood);
       for(const event of model.drainEvents?.()||[]){audio.event(event);actionFeedback(event);buzz(event);telemetry?.event(event);view.noteEvent?.(event);}

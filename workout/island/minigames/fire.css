@@ -55,3 +55,8 @@
 .fire-play .fire-coach[data-quiet=compact]{left:auto;min-height:36px;padding:4px 9px}
 .fire-play .fire-coach[data-quiet=compact] .fire-coach-text{display:none}
 @media(prefers-reduced-motion:reduce){.fire-play .fire-coach[data-quiet]{transition:none}}
+/* v25.3 quiet UI (Roy 28/11/2026): no words over the street while playing. Button captions go (the drawings stay); the coach sentence shows only before the first action (fire-ui.mjs), then the small part with the distance, the bar and the cancel button. ?quietUi=0 brings the words back. */
+.game-screen.fire-play[data-quiet-ui-b] .game-controls [data-game-control] span.fire-control-label,.game-screen.fire-play[data-quiet-ui-b] .fv-button-label{display:none!important}
+.game-screen.game-screen.fire-play[data-quiet-ui-b] .game-header .game-pause::after{display:none!important}
+.game-screen.fire-v23[data-quiet-ui-b][data-quiet-acted] .fv-coach{display:none!important}
+.game-screen.fire-v23[data-quiet-ui-b] .fv-enter svg,.game-screen.fire-v23[data-quiet-ui-b] .fv-finish svg{width:44px;height:44px}

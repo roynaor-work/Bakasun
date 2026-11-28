@@ -4,13 +4,13 @@
  * bar on the left, a three-step picture lesson on the first entry stage. Touch: one finger on the room aims and sprays (the water goes where
  * the finger is, with help onto the nearest fire); the rescue button activates the next action when available. The model is fire-v24-interior.mjs, the
  * picture is fire-v24-scene.mjs. Nothing is written to the save. */
-import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {createInteriorModel,clockBand} from './fire-v24-interior.mjs?v=island-v2-20261107-27';
-import {createInteriorScene} from './fire-v24-scene.mjs?v=island-v2-20261107-27';
-import {createG2nAudio} from './g2n-audio.mjs?v=island-v2-20261107-27';
-import {FIRE_V23_ICONS} from './fire-v23-assets.mjs?v=island-v2-20261107-27';
-import {createCanvasInteriorScene} from './fire-levels-canvas.mjs?v=island-v2-20261107-27';
-import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-27';
+import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {createInteriorModel,clockBand} from './fire-v24-interior.mjs?v=island-v2-20261107-28';
+import {createInteriorScene} from './fire-v24-scene.mjs?v=island-v2-20261107-28';
+import {createG2nAudio} from './g2n-audio.mjs?v=island-v2-20261107-28';
+import {FIRE_V23_ICONS} from './fire-v23-assets.mjs?v=island-v2-20261107-28';
+import {createCanvasInteriorScene} from './fire-levels-canvas.mjs?v=island-v2-20261107-28';
+import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-28';
 
 const toolDemo = {
   water: ['💧 → 🔥', 'מַחֲזִיקִים עַל אֵשׁ רְגִילָה וּמַתִּיזִים מַיִם.'],
@@ -33,17 +33,21 @@ const ICONS={...FIRE_V23_ICONS,clock:'M12 7v6l4 2M12 2a10 10 0 1 0 0 20 10 10 0 
 function icon(name){const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d',ICONS[name]||ICONS.star);svg.append(p);return svg;}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function fireInsideQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 /** @param ctx the fire session context (dialog, canvas, controls, t, lite, engine); `plan` the entry plan; `onDone(result)` once the firefighter is out. */
 export function runFireV24Interior(ctx,{plan,tutorial=false,onDone,createScene=createInteriorScene,createModel=createInteriorModel,loadTimeoutMs=15000}){
   const {dialog,t}=ctx,host=ctx.canvas.parentElement||dialog,audio=createG2nAudio();audio.unlock();
   const model=createModel({plan,sound:e=>audio.play(e)});
   let canvas=el('canvas','fire-v24-canvas');canvas.setAttribute('aria-label',t('fire.v24.doorLabel'));host.append(canvas);
-  const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./fire-v24.css?v=island-v2-20261107-27',import.meta.url).href;document.head.append(link);
+  const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./fire-v24.css?v=island-v2-20261107-28',import.meta.url).href;document.head.append(link);
   dialog.classList.add('fire-v24-inside');
   // the street HUD and controls step aside while we are inside (visibility only; the street session keeps its nodes)
   const hidden=[...dialog.children].filter(n=>!n.classList.contains('game-header')&&!n.classList.contains('game-stage')&&!n.classList.contains('shell-countdown')).map(n=>[n,n.style.visibility]);
   for(const [n]of hidden)n.style.visibility='hidden';
-  const root=el('div','fv24');root.dataset.fireV24='inside';dialog.append(root);
+  const root=el('div','fv24');root.dataset.fireV24='inside';dialog.append(root);const quiet=fireInsideQuietUi();if(quiet)root.dataset.quietUiB='';
   const kidTools=Boolean(kidUx('031'));
   if(kidTools){
     root.dataset.kidTools='';
@@ -146,7 +150,7 @@ export function runFireV24Interior(ctx,{plan,tutorial=false,onDone,createScene=c
     return 'fire.v24.say.aim';}
   function updateHud(){const s=model.snapshot(),r=s.room;
     scoreChip.lastChild.textContent=String(s.score);
-    roomChip.lastChild.textContent=s.floorCount?t('fire.levels.floorOf',{n:s.floor,total:s.floorCount}):t('fire.v24.roomOf',{n:s.roomIndex+1,total:s.roomCount});
+    roomChip.lastChild.textContent=quiet?(s.floorCount?s.floor+'/'+s.floorCount:(s.roomIndex+1)+'/'+s.roomCount):s.floorCount?t('fire.levels.floorOf',{n:s.floor,total:s.floorCount}):t('fire.v24.roomOf',{n:s.roomIndex+1,total:s.roomCount});
     const inRoom=model.inRoom&&r;clock.hidden=!inRoom;gauge.hidden=!inRoom||s.phase!=='play';tools.hidden=!inRoom||s.phase!=='play';if(toolPreview)toolPreview.hidden=tools.hidden||model.time>=toolPreviewUntil;
     if(r){const frac=r.remaining/Math.max(1,r.limit);arc.setAttribute('stroke-dashoffset',String((RING*(1-Math.max(0,Math.min(1,frac)))).toFixed(1)));clockText.textContent=String(Math.ceil(r.remaining));clock.dataset.band=s.phase==='handover'?'critical':clockBand(r.remaining,r.limit);clock.setAttribute('aria-valuenow',String(Math.ceil(r.remaining)));
       if(r.remaining<=10&&!tenSaid&&s.phase==='play'){tenSaid=true;ctx.engine?.narration?.announce?.('fire.v24.say.tenSeconds');}if(s.phase==='intro')tenSaid=false;}

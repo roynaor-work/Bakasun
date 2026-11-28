@@ -1,22 +1,23 @@
 /** Island Pro Basketball session: connects the 5 on 5 engine, the arena view, input, sound
  * and the icon HUD to the island game shell. One RAF, fixed 1/60 s steps with interpolation;
  * pause and hidden tabs freeze the simulation and the input. No words on the game screen. */
-import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-27';
-import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-27';
+import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-28';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-28';
 import {createHoopsScreens} from './hoops-screens.mjs';
-import {gameContext} from './context.mjs?v=island-v2-20261107-27';
-import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-27';
-import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-27';
+import {gameContext} from './context.mjs?v=island-v2-20261107-28';
+import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-28';
+import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-28';
 import {loadHoopsTactics} from './hoops-tactics.mjs';
 import {createHoopsRoleLabels} from './hoops-role-labels.mjs';
-import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-27';
-import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-27';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-27';
-import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-27';
-import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-27';
-import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-27';
-import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-27';
+import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-28';
+import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-28';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-28';
+import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-28';
+import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-28';
+import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-28';
+import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-28';
 import {showEnabled,SHOW,replayTriggers} from './hoops-show.mjs';
 import {engineStopClips} from './hoops-stop-clips.mjs';
 import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
@@ -68,8 +69,10 @@ export function startHoops(ctx){
  const canvas=ctx.canvas;if(!canvas)return session;
  const doc=canvas.ownerDocument,screenEl=canvas.closest('.game-screen'),stageEl=canvas.parentElement,root=ctx.controls;
  try{void screen.orientation?.unlock?.();}catch{}
- const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-27',import.meta.url).href;screenEl.append(css);
+ const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-28',import.meta.url).href;screenEl.append(css);
  screenEl.dataset.hoopsShow=show?'v1':'0';
+ // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the game is played.
+ const quiet=quietUiOn();abort.signal.addEventListener('abort',quietMark(screenEl,'streetSlam',quiet),{once:true});
  if(v252.btnPos==='top')screenEl.dataset.hoopsBtnPos='top';
  if(v250.on){const css250=doc.createElement('link');css250.rel='stylesheet';css250.href=new URL('./hoops-v250.css',import.meta.url).href;screenEl.append(css250);}
  const node=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
@@ -94,7 +97,7 @@ export function startHoops(ctx){
  const grade=node('div','hoops-grade');grade.hidden=true;let gradeUntil=0;
  const toast=node('div','hoops-toast');toast.hidden=true;toast.setAttribute('aria-live','polite');let toastUntil=0;
  // show: the broadcast tag during a replay (Hebrew, no words otherwise on the game screen), gone the moment live play returns
- const replayTag=node('div','hoops-replay-tag','שידור חוזר');replayTag.dir='rtl';replayTag.hidden=true;replayTag.setAttribute('aria-live','polite');
+ const replayTag=node('div','hoops-replay-tag','שידור חוזר');replayTag.dir='rtl';replayTag.hidden=true;if(quiet){replayTag.replaceChildren(hoopsIcon('replay',doc));replayTag.setAttribute('aria-label','שידור חוזר');}replayTag.setAttribute('aria-live','polite');
  const replayBtn=node('button','hoops-replay');replayBtn.type='button';replayBtn.dataset.action='hoops-replay';replayBtn.setAttribute('aria-label',labels.replay);replayBtn.title=labels.replay;replayBtn.append(hoopsIcon('replay',doc));replayBtn.hidden=true;
  const childBench=kidUx('040');
  kidUxStyle('040',`
@@ -155,7 +158,7 @@ export function startHoops(ctx){
   const court=createCourt(balance.court);
   const assetBase=new URL('../',import.meta.url);
   const quality=ctx.lite?0:Number(params.get('hoopsQuality')||setup.quality||2);
-  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-27');
+  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-28');
   Promise.all([viewModule,loadHoopsControlsProfile({signal:abort.signal}),loadHoopsTactics()]).then(([m,profile,tactics])=>{if(disposed)return null;controls.setProfile(profile);engine.setTacticsData(tactics);cur=engine.snapshot();prev=cur;const characterVersion=Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1);return m.createHoopsView(canvas,{...balance,assets:{...balance.assets,characterVersion},view:{...balance.view,preserve:dev}},{court,teams:setup.teams,quality,assetBase,polish,onFeelAudio:(name,options)=>audio.play(name,options),onProgress:p=>ringEl.style.setProperty('--p',String(p))});}).then(loaded=>{
    if(!loaded)return;
    if(disposed){loaded.dispose();return;}
@@ -193,18 +196,18 @@ export function startHoops(ctx){
   for(const e of events){
    if(e.type==='timing'&&e.playerId===cur.controlled){const g=e.zone==='green'?'perfect':e.zone==='yellow'?'good':e.early?'early':'late';grade.hidden=false;grade.dataset.grade=g;grade.replaceChildren(hoopsIcon(g,doc));gradeUntil=performance.now()+800;}
    if(e.type==='score'){if(statusEl)statusEl.textContent=t('hoops.scoreStatus',{home:e.score[0],away:e.score[1]});replayOffer=performance.now()+4500;showToast(doc.createTextNode('+'+e.points),e.team===0?'home':'away',900);}
-   if(!v250.hud&&e.type==='violation'&&(e.kind==='travel'||e.kind==='doubleDribble')){const w=doc.createElement('span');w.textContent=e.kind==='travel'?'צעדים':'כדרור כפול';showToast(w,'whistle',1100);}
+   if(!v250.hud&&e.type==='violation'&&!quiet&&(e.kind==='travel'||e.kind==='doubleDribble')){const w=doc.createElement('span');w.textContent=e.kind==='travel'?'צעדים':'כדרור כפול';showToast(w,'whistle',1100);}
    else if(e.type==='foul'||e.type==='violation'){showToast(hoopsIcon('whistle',doc),'whistle',900);}
    if(e.type==='block'&&cur.players.find(p=>p.id===e.playerId)?.team===0)showToast(hoopsIcon('block',doc),'home',700);
    if((e.type==='steal'||e.type==='interception')&&cur.players.find(p=>p.id===e.playerId)?.team===0)showToast(hoopsIcon('steal',doc),'home',700);
    if(e.type==='timeout'&&e.team===0)openBench();
    if(e.type==='timeoutRejected'&&e.team===0){
     const reason={used:'לא נשארו פסקי זמן',possession:'פסק זמן כשהכדור אצלכם',phase:'חכו לחידוש המשחק'};
-    showToast(doc.createTextNode(reason[e.reason]),'timeout-rejected',3200);
+    if(quiet){const w=doc.createElement('span');w.setAttribute('aria-label',reason[e.reason]);w.textContent='⏱ ✕';showToast(w,'timeout-rejected',1200);}else showToast(doc.createTextNode(reason[e.reason]),'timeout-rejected',3200);
    }
    // M3: the kind of pass the child threw, in words, for the moment it leaves the hands; the alley-oop when it drops
-   if(!v250.hud&&e.type==='pass'&&e.human&&params.get('hoopsPlay')!=='0'){const w=doc.createElement('span');w.dir='rtl';w.textContent=e.oop?PASS_HE.oop:PASS_HE[e.kind]||PASS_HE.chest;showToast(w,'home',700);}
-   if(!v250.hud&&e.type==='alleyoop'&&e.result==='score'){const w=doc.createElement('span');w.dir='rtl';w.textContent=PASS_HE.oop;showToast(w,e.team===0?'home':'away',1100);}
+   if(!v250.hud&&e.type==='pass'&&!quiet&&e.human&&params.get('hoopsPlay')!=='0'){const w=doc.createElement('span');w.dir='rtl';w.textContent=e.oop?PASS_HE.oop:PASS_HE[e.kind]||PASS_HE.chest;showToast(w,'home',700);}
+   if(!v250.hud&&e.type==='alleyoop'&&!quiet&&e.result==='score'){const w=doc.createElement('span');w.dir='rtl';w.textContent=PASS_HE.oop;showToast(w,e.team===0?'home':'away',1100);}
   }
  }
 

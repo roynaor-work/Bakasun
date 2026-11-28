@@ -1,6 +1,7 @@
-import {DATA_VERSION,dataURL} from '../release.mjs?v=island-v2-20261107-27';
-import { configureBuilding } from './registry.mjs?v=island-v2-20261107-27';
-import { polishValue } from '../minigames/polish-flag.mjs?v=island-v2-20261107-27';
+import {DATA_VERSION,dataURL} from '../release.mjs?v=island-v2-20261107-28';
+import { configureBuilding } from './registry.mjs?v=island-v2-20261107-28';
+import { polishValue } from '../minigames/polish-flag.mjs?v=island-v2-20261107-28';
+import { applyKidsLevel } from '../minigames/kids-level.mjs?v=island-v2-20261107-28';
 
 const FILES = ['config', 'city', 'buildings', 'categories', 'metrics', 'avatar', 'team', 'players', 'world', 'tutorial', 'featureFlags', 'sports', 'missions'];
 
@@ -23,6 +24,9 @@ export async function loadData(base = new URL('../', import.meta.url), fetcher =
   const values = await Promise.all(FILES.map(name => read(`data/${name}.json`)));
   const data = Object.fromEntries(FILES.map((name, index) => [name, values[index]]));
   applyHoopsBalance(data.config);
+  // Kids level (28/11/2026): the measured difficulty changes for ages 7 to 12; ?kidsLevel=0 keeps the file's values.
+  // In the app only (an address exists): headless engine tests keep reading the file as written.
+  if (typeof globalThis.location === 'object') applyKidsLevel(data.config);
   const [episodeManifest, extensionManifest] = await Promise.all([read('episodes/index.json'), read('data/extensions.json')]);
   data.extensions = extensionManifest.records || {};
   data.episodes = await Promise.all(episodeManifest.episodes.map(path => read(`episodes/${path}`)));
