@@ -1,4 +1,5 @@
 import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-26';
+import {quietMark} from './quiet-ui-a.mjs?v=island-v2-20261107-26';
 import {createTennisAudio} from './g4e-audio.mjs?v=island-v2-20261107-26';
 import {gameContext} from './context.mjs?v=island-v2-20261107-26';
 import {createTennis} from './tennis.mjs?v=island-v2-20261107-26';
@@ -26,6 +27,8 @@ export function startTennis(ctx){
  const screen=canvas.closest('.game-screen'),style=document.createElement('link'),css=new URL('./tennis.css',import.meta.url),version=new URL(import.meta.url).searchParams.get('v');if(version)css.searchParams.set('v',version);style.rel='stylesheet';style.href=css;screen.append(style);
  const powerStyle=document.createElement('link');powerStyle.rel='stylesheet';powerStyle.href=new URL('./g4f-tennis.css?v=island-v2-20261107-26',import.meta.url);screen.append(powerStyle);
  screen.addEventListener('pointerdown',()=>audio.unlock(),{capture:true,signal:abort.signal});
+ // Quiet screen (?quietUi=0 restores the words): no captions, hints or call words while the match is played.
+ abort.signal.addEventListener('abort',quietMark(screen,'tennis'),{once:true});
  const node=(tag,cls)=>{const n=document.createElement(tag);n.className=cls||'';return n;};
  const zone=node('div','soccer-stick-zone'),stick=node('div','soccer-joystick'),knob=node('span','soccer-knob'),home=node('div','tennis-stick-home');
  stick.id='joystick';knob.id='knob';stick.append(knob);home.setAttribute('aria-hidden','true');home.innerHTML='<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="15" fill="#ffffff88"/><path d="M40 7V19M34 13 40 7 46 13M40 61V73M34 67 40 73 46 67M7 40H19M13 34 7 40 13 46M61 40H73M67 34 73 40 67 46"/></svg>';
