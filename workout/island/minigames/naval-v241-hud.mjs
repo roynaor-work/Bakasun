@@ -24,7 +24,12 @@ export function navalPadlock(p,x,y,color,s=1,open=false){
  p.fillStyle=OUTLINE;p.beginPath();p.roundRect(-7.5,-1.5,15,11.5,2.5);p.fill();p.fillStyle=color;p.beginPath();p.roundRect(-6,0,12,8.5,2);p.fill();
  p.fillStyle=OUTLINE;p.beginPath();p.arc(0,3.6,1.6,0,TAU);p.fill();p.restore();
 }
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests of the drawing) the words stay. */
+let quietSearch,quietOn=false;
+export function navalV241QuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function pill(p,text,x,y,color,size=12){
+ if(navalV241QuietUi())return {x:Math.round(x),y:Math.round(y),w:0,h:size+9};
  p.save();p.font=`bold ${size}px sans-serif`;p.direction='rtl';p.textAlign='center';p.textBaseline='middle';const w=Math.ceil(p.measureText(text).width)+20,h=size+9;
  p.fillStyle='#092a3ceb';p.beginPath();p.roundRect(x-w/2,y-h/2,w,h,h/2);p.fill();p.strokeStyle=color;p.lineWidth=1.5;p.stroke();p.fillStyle='#f3f0e2';p.fillText(text,x,y+.5);p.restore();
  return {x:Math.round(x-w/2),y:Math.round(y-h/2),w,h};

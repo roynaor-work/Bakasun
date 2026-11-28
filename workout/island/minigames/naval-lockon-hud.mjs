@@ -5,6 +5,10 @@
  * hint over the nearest hull. Nothing is drawn unless lock-on is on (`?navalLock=0` keeps the v22 screen). */
 import {kidUx} from '../kid-ux.mjs?v=island-v2-20261107-26';
 import {navalEdgeHint} from './naval-aim-flag.mjs?v=island-v2-20261107-26';
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests of the drawing) the words stay. */
+let quietSearch,quietOn=false;
+export function navalLockQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 const TAU=Math.PI*2;
 export const NAVAL_LOCK_COLORS=Object.freeze({ready:'#62E6AA',turning:'#FFD166',far:'#FF9A5C',near:'#FF9A5C',blocked:'#FF9A5C',miss:'#FF9A5C',dive:'#FF9A5C',press:'#FFFFFF',outline:'#103847'});
 export const NAVAL_LOCK_WORDS=Object.freeze({far:'רחוק מדי · מתקרבים',blocked:'מטרה אחרת בדרך',dive:'מתחת למים · מחכים',hint:'החזיקו אצבע על ספינה',
@@ -32,6 +36,7 @@ function padlock(p,x,y,color,s=1){
 }
 function pill(p,text,x,y,color,width){
  const kidHud=kidUx('033'),h=kidHud?26:20;
+ if(navalLockQuietUi())return {x,y:y-h/2,w:0,h};
  p.save();p.font=kidHud?'bold 15px sans-serif':'bold 12px sans-serif';p.direction='rtl';p.textAlign='center';p.textBaseline='middle';const w=Math.ceil(p.measureText(text).width)+18;
  if(kidHud)x=Math.max(w/2+22,Math.min(width-w/2-12,x));
  p.fillStyle=kidHud?'#092a3c':'#092a3ce8';p.beginPath();p.roundRect(x-w/2,y-h/2,w,h,h/2);p.fill();p.strokeStyle=color;p.lineWidth=1.4;p.stroke();p.fillStyle='#f3f0e2';p.fillText(text,x,y+.5);p.restore();
@@ -72,7 +77,7 @@ export function drawNavalLockHud(p,m,balance,project,width,height){
  if(!h&&!pressed&&!m.aiming&&!m.radar&&(m.locksMade||0)===0&&(m.time??0)<9){
   const e=find(m.selectedTargetIndex)||(m.enemies||[]).find(x=>x.active&&x.hp>0),b=e&&navalLockBox(e,project,balance);
   if(b&&b.y>70&&b.y<height-40){const y=Math.max(58,b.y-b.h/2-30),pulse=.5+.5*Math.sin((m.time??0)*5);p.globalAlpha=kidUx('033')?1:.75+.25*pulse;
-   const box=pill(p,m.aimV24?NAVAL_LOCK_WORDS.tap:NAVAL_LOCK_WORDS.hint,b.x,y,NAVAL_LOCK_COLORS.turning,width);padlock(p,box.x-10,y,NAVAL_LOCK_COLORS.turning,.8);p.globalAlpha=1;out.hint={x:Math.round(b.x),y:Math.round(y)};}
+   const box=pill(p,m.aimV24?NAVAL_LOCK_WORDS.tap:NAVAL_LOCK_WORDS.hint,b.x,y,NAVAL_LOCK_COLORS.turning,width);padlock(p,box.x-10,y,NAVAL_LOCK_COLORS.turning,box.w?.8:1.25+.15*pulse);p.globalAlpha=1;out.hint={x:Math.round(b.x),y:Math.round(y)};}
  }
  p.restore();
  return Object.keys(out).length?out:null;

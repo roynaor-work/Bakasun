@@ -41,6 +41,8 @@ import {alpineRunnerEnabled,alpineRunnerGoals} from '../minigames/alpine-runner-
 /** Phone fixes B/D (v24.3) changed the naval lock and the racing pit; `.v241` keys keep the v24.1 text for ?phoneFixB=0 / ?phoneFixD=0 (or ?phoneFixes=0). */
 const phoneFixOn=letter=>polishValue('phoneFixes')!=='0'&&polishValue('phoneFix'+letter)!=='0';
 /** One key selection for written and spoken instructions; ?reviewHelp=0 restores the v24.1 help. */
+const QUIET_HELP_B={navalDuel:'minigame.navalDuel.help.quiet'};
+function quietUiB(search=globalThis.location?.search){try{return search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{return true;}}
 function helpKeys(id,rescue){
  if(id==='alpineRush'&&!rescue?.alpineLeague&&alpineRunnerEnabled())return [1,2,3].map(i=>`minigame.alpineRush.runner.help.${i}`);
  const keys=[1,2,3].map(i=>`minigame.${id}.help.${i}`);
@@ -57,6 +59,8 @@ function helpKeys(id,rescue){
   else if(!phoneFixOn('B'))keys[0]+='.v241';
   if(!navalAirEndV241()||!navalAirEnabled())keys[2]+='.v24';
  }
+ // v25.3 quiet UI: the words that left the playing screen are explained on the opening card (?quietUi=0 keeps the words in the game and drops this line).
+ if(QUIET_HELP_B[id]&&quietUiB())keys.push(QUIET_HELP_B[id]);
  return keys;
 }
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
