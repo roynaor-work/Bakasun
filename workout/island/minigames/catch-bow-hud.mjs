@@ -131,7 +131,7 @@ export function installBowHud({hud, stageEl, doc = document, t: tOuter, engine, 
     refresh() {
       const e = engine(); if (!e || !shown) return;
       const st = getStage(), c = e.criminalAt(e.clock);
-      dist.textContent = t('catch.bow.distance', {m: Math.round(Math.hypot(c.x, c.z))});
+      dist.textContent = hud.dataset.quietUiB !== undefined ? Math.round(Math.hypot(c.x, c.z)) + ' מ׳' : t('catch.bow.distance', {m: Math.round(Math.hypot(c.x, c.z))});
       const sp = st?.sightWorld?.();
       if (sp && project && e.state.phase === 'aim') { const p = project(sp.x, sp.y, sp.z); sight.hidden = !p.visible; sight.style.left = p.x + 'px'; sight.style.top = p.y + 'px'; sight.dataset.hit = String(Boolean(e.preview().hit)); }
       else sight.hidden = true;

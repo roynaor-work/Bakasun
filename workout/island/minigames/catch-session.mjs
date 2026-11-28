@@ -64,6 +64,8 @@ export function runCatchSession(ctx) {
 
   // ----- HUD shared by both parts -----
   hud = node('div', 'catch-hud'); hud.dir = 'rtl'; hud.dataset.mode = mode; if (arch5) hud.dataset.arch = '1'; stageEl.append(hud);
+  // v25.3 quiet UI (?quietUi=0 brings the words back): catch.css hides the captions, hints and popups of this fallback screen too
+  try { if (globalThis.location && new URLSearchParams(globalThis.location.search).get('quietUi') !== '0') { hud.dataset.quietUiB = ''; const screen = stageEl.closest?.('.game-screen'); if (screen) screen.dataset.quietUiB = ''; } } catch { /* words stay */ }
   const top = node('div', 'catch-top');
   const wind = node('div', 'catch-wind'); wind.setAttribute('role', 'img');
   const windArrow = document.createElementNS(SVG, 'svg'); windArrow.setAttribute('viewBox', '0 0 24 24'); windArrow.setAttribute('width', 22); windArrow.setAttribute('height', 22); windArrow.innerHTML = '<path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
