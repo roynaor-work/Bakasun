@@ -1,5 +1,5 @@
 globalThis.__alienV9=false;globalThis.__alienV10=false;globalThis.__alienV11=false;globalThis.__alienV12=false;globalThis.__alienV14=false; // legacy (pre-v9) behaviour; v9 is covered in island-alien-v9.test.mjs
-globalThis.location={search:'?alienText=old'}; // the v24.8 boss plate is what this file measures; the v24.9 thin bar is covered in island-alien-v24-9.test.mjs
+globalThis.location={search:'?alienText=old&quietUi=0'}; // the v24.8 boss plate with its words (v25.3: words need ?quietUi=0) is what this file measures; the v24.9 thin bar is covered in island-alien-v24-9.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';

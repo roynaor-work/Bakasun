@@ -68,6 +68,8 @@ export function runBoarSession(ctx) {
   });
   listen(doc.defaultView,'storage',event=>{if(event.key==='island.sound')syncSound();});
   ctx.dialog.classList.add('boar-game-screen');ctx.canvas.hidden=true;ctx.controls.hidden=true;
+  // v25.3 quiet UI: the shell's pause button keeps its drawing and loses its caption over the battle (the frame hides its own words, style.css)
+  if(urlFlags.get('quietUi')!=='0'&&ctx.dialog.dataset){ctx.dialog.dataset.quietUiB='';const quietStyle=doc.createElement('style');quietStyle.textContent='.game-screen.game-screen.boar-game-screen[data-quiet-ui-b] .game-header .game-pause::after{display:none!important}';stage.append(quietStyle);}
   ctx.status.textContent='';frame.src=url.href;stage.append(frame);
   timeout=setTimeout(()=>{if(!ready)failed();},60000);
   return session;
