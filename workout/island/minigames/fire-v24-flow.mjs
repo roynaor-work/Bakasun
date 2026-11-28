@@ -16,6 +16,10 @@ function markerPosition(x,y,width,height){
 }
 
 /** Marker and arrow for the building door on the street picture (config px, after the 3D frame). Pure drawing. */
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function fireFlowQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 export function drawDoorMarker(p,{x,y},{state,time,width,height,label,enterLabel}){
   const marker=markerPosition(x,y,width,height),pulse=.5+.5*Math.sin(time*4);
   p.save();p.lineJoin='round';p.lineCap='round';p.textAlign='center';p.textBaseline='middle';
@@ -23,13 +27,14 @@ export function drawDoorMarker(p,{x,y},{state,time,width,height,label,enterLabel
     const cx=marker.x,cy=marker.y,ang=Math.atan2(y-cy,x-cx);
     p.translate(cx,cy);p.rotate(ang);p.fillStyle=state==='ready'?'#7cf0a8':'#ffb15a';p.strokeStyle='#1a1510';p.lineWidth=3;
     p.beginPath();p.moveTo(18+pulse*4,0);p.lineTo(-10,-13);p.lineTo(-4,0);p.lineTo(-10,13);p.closePath();p.fill();p.stroke();
-    p.rotate(-ang);p.font='bold 13px sans-serif';p.fillStyle='#fff6e6';p.strokeStyle='#1a151099';p.lineWidth=4;p.strokeText(label,0,26);p.fillText(label,0,26);
+    p.rotate(-ang);if(fireFlowQuietUi()){p.restore();return 'arrow';}p.font='bold 13px sans-serif';p.fillStyle='#fff6e6';p.strokeStyle='#1a151099';p.lineWidth=4;p.strokeText(label,0,26);p.fillText(label,0,26);
     p.restore();return 'arrow';}
   const r=state==='ready'?26+pulse*6:16+pulse*4;
   p.strokeStyle=state==='ready'?'#7cf0a8':'#ffb15a';p.lineWidth=state==='ready'?5:3.5;p.globalAlpha=.55+.45*pulse;p.beginPath();p.arc(x,y,r,0,Math.PI*2);p.stroke();
   p.globalAlpha=.25;p.fillStyle=p.strokeStyle;p.beginPath();p.arc(x,y,r*.7,0,Math.PI*2);p.fill();p.globalAlpha=1;
   // door glyph
   p.fillStyle='#fff6e6';p.strokeStyle='#1a1510';p.lineWidth=2;p.beginPath();p.rect(x-6,y-9,12,18);p.fill();p.stroke();p.fillStyle='#1a1510';p.beginPath();p.arc(x+3,y+1,1.6,0,Math.PI*2);p.fill();
+  if(fireFlowQuietUi()){p.restore();return 'marker';}
   p.font='bold 14px sans-serif';p.fillStyle='#fff6e6';p.strokeStyle='#1a1510aa';p.lineWidth=4;const text=state==='ready'?enterLabel:label;p.strokeText(text,x,y-r-12);p.fillText(text,x,y-r-12);
   p.restore();return 'marker';
 }
@@ -97,7 +102,7 @@ export function startFireEntry(ctx,createModel,draw,createView,{runSession=runFi
   // ---- enter button and a tap on the door marker ---------------------------------------------------------------------------------------
   const {dialog,canvas}=ctx,events=new AbortController(),options={signal:events.signal};
   const enterButton=document.createElement('button');enterButton.type='button';enterButton.id='fire-enter';enterButton.className='fire-v24-enter';enterButton.dataset.action='fire-enter';enterButton.hidden=true;enterButton.setAttribute('aria-label',t('fire.v24.enter'));
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M5 21V4l9-1v18M14 21h5V6h-5M11 12v1');svg.append(path);const cap=document.createElement('span');cap.className='fire-v24-enter-label';cap.textContent=t('fire.v24.enter');enterButton.append(svg,cap);dialog.append(enterButton);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M5 21V4l9-1v18M14 21h5V6h-5M11 12v1');svg.append(path);const cap=document.createElement('span');cap.className='fire-v24-enter-label';cap.textContent=t('fire.v24.enter');enterButton.append(svg,cap);dialog.append(enterButton);if(fireFlowQuietUi())enterButton.dataset.quietUiB='';
   const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./fire-v24.css?v=island-v2-20261107-27',import.meta.url).href;document.head.append(link);
   enterButton.addEventListener('click',()=>{
     if(shellPaused||flow.inside||flow.done)return;

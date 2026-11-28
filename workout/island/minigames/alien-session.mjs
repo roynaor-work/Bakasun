@@ -54,6 +54,10 @@ function ensureV24Style(){if(v24Styled||!globalThis.document?.head)return;v24Sty
 
 /** Keep action pulses until a simulation frame can consume them. A touch which
  * starts and ends between RAFs must still launch exactly one missile. */
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function alienQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 export function alienFrameInput(controls,dt,flight,deadzone=.12,vulcan=null,specialSwitch=null){
  if(dt<=0)return null;
  const sample=controls.sample();
@@ -93,6 +97,7 @@ export function runAlienSession(ctx,createModel,draw,createView){
  model.hull={get pxPerUnit(){return view&&view.mode==='three'?cssHeight/config.height:0;}};
  void loadOptionalArt(art,alienBakeSettings(b),()=>disposed);
  status.hidden=true;status.textContent='';ctx.upgradePanel?.remove();ctx.spreadButton?.remove();
+ if(alienQuietUi())dialog.dataset.quietUiB='';
  controls.classList.add('alien-controls');if(alienV9Enabled())controls.dataset.alienV9='true';
  const shoot=controls.querySelector('#shoot'),missile=controls.querySelector('#pass');
  shoot.setAttribute('aria-label',t('minigame.fire'));shoot.replaceChildren(alienIcon('fire'));

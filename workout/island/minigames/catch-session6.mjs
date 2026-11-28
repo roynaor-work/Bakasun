@@ -62,6 +62,10 @@ function svg(name, size = 28) {
   s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.9'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
   s.innerHTML = ICONS[name] || ''; return s;
 }
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function catchQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function node(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
 
 const kidNetExamples = {
@@ -155,6 +159,7 @@ export function runCatchSession6(ctx) {
 
   // ----- HUD shared by both parts -----
   hud = node('div', 'catch-hud'); hud.dir = 'rtl'; hud.dataset.mode = mode; hud.dataset.arch = '1'; hud.dataset.v6 = '1'; if (v7.weapons) hud.dataset.v7 = '1'; stageEl.append(hud);
+  const quiet = catchQuietUi(), quietScreen = quiet ? stageEl.closest?.('.game-screen') : null; if (quiet) hud.dataset.quietUiB = ''; if (quietScreen) quietScreen.dataset.quietUiB = '';
   const kidNets=kidUx('036');
   if(kidNets){kidUxStyle('036',kidNetStyle);hud.dataset.kidNets='';}
   const top = node('div', 'catch-top');
@@ -248,7 +253,7 @@ export function runCatchSession6(ctx) {
     audio?.cue('tool'); refreshTools(); return true;
   }
   function refreshTools() { for (const b of toolButtons) { const on = b.dataset.tool === engine.aim.tool; b.setAttribute('aria-pressed', String(on)); b.disabled = engine.state.phase !== 'aim'; } }
-  function say(key, kind = '', vars) { popup.textContent = t(key, vars); popup.dataset.kind = kind; popup.classList.remove('show'); void popup.offsetWidth; popup.classList.add('show'); }
+  function say(key, kind = '', vars) { if (quiet) { const sign = {good: '✓', perfect: '★', bad: '✕', warn: '⚠'}[kind]; if (!sign) return; popup.textContent = sign; popup.setAttribute('aria-label', t(key, vars)); } else popup.textContent = t(key, vars); popup.dataset.kind = kind; popup.classList.remove('show'); void popup.offsetWidth; popup.classList.add('show'); }
   function release() { if (mode !== 'throw' || engine.state.phase !== 'aim' || finished || helpOpen || !view) return; if (v7.assist) { try { assistRelease(engine, stage); } catch { /* the plain release still works */ } } engine.release(); audio?.cue('twang'); audio?.cue('swing'); hud.dataset.phase = 'throw'; }
 
   // ----- chase -----
@@ -268,7 +273,7 @@ export function runCatchSession6(ctx) {
     view?.handleChase(events); fireHud?.handle?.(events);
     for (const e of events) {
       if (e.type === 'count') { count.textContent = String(e.value); count.dataset.k = String(e.value); audio?.cue('count'); }
-      else if (e.type === 'go') { count.textContent = t('catch.go'); audio?.cue('go'); setTimeout(() => { count.hidden = true; }, 700); }
+      else if (e.type === 'go') { count.textContent = quiet ? '▶' : t('catch.go'); audio?.cue('go'); setTimeout(() => { count.hidden = true; }, 700); }
       else if (e.type === 'crash') { audio?.cue(e.kind === 'barrier' ? 'barrier' : 'crash'); say(e.kind === 'cone' ? 'catch.pop.cone' : e.kind === 'parked' ? 'catch.pop.parked' : 'catch.pop.crash', 'bad'); }
       else if (e.type === 'crimCrash') { if (e.kind === 'barrier') audio?.cue('barrier', {far: true}); else audio?.cue('crimCrash'); say('catch.pop.crimCrash', 'good'); }
       else if (e.type === 'nearMiss') { audio?.cue('whoosh'); if (e.bonus) { audio?.cue('pickup'); const now = performance.now(); if (now - nearAt > 2500) { nearAt = now; say('catch.pop.nearBonus', 'good'); } } else if (!nearSaid) { nearSaid = true; say('catch.pop.nearMiss', 'good'); } }
@@ -427,7 +432,7 @@ export function runCatchSession6(ctx) {
   // ----- HUD refresh -----
   function refreshChaseHud() {
     const st = chase.state, spec = chase.spec, g = chase.gun.state;
-    gapText.textContent = t('catch.gap', {gap: Math.max(0, Math.round(st.gap))});
+    gapText.textContent = quiet ? Math.max(0, Math.round(st.gap)) + ' מ׳' : t('catch.gap', {gap: Math.max(0, Math.round(st.gap))});
     damageFill.style.width = Math.round(st.damage * 100) + '%'; damageBox.dataset.hot = String(st.damage > .6);
     timeFill.style.width = clamp(100 - st.t / spec.seconds * 100, 0, 100) + '%'; tankFill.style.height = Math.round(st.tank / Math.max(1, st.tank > 1 ? st.tank : 1) * 100) + '%';
     boostButton.dataset.ready = String(st.tank > .12); tankBar.dataset.low = String(st.tank < .2);
@@ -448,14 +453,14 @@ export function runCatchSession6(ctx) {
     const s = engine.state, w = engine.wind, a = engine.aim;
     const dir = w >= 0 ? 1 : -1;
     hudNodes.windArrow.style.transform = `scaleX(${dir})`; hudNodes.wind.dataset.calm = String(Math.abs(w) < .05);
-    hudNodes.windText.textContent = Math.abs(w) < .05 ? t('catch.windNone') : `${t('catch.wind')} ${Math.abs(w).toFixed(1)}`;
+    hudNodes.windText.textContent = quiet ? Math.abs(w).toFixed(1) : Math.abs(w) < .05 ? t('catch.windNone') : `${t('catch.wind')} ${Math.abs(w).toFixed(1)}`;
     hudNodes.wind.setAttribute('aria-label', Math.abs(w) < .05 ? t('catch.windNone') : t(dir > 0 ? 'catch.windRight' : 'catch.windLeft') + ' ' + Math.abs(w).toFixed(1));
     pipNodes.forEach((p, i) => { p.dataset.state = i < s.throwsLeft ? 'ready' : 'used'; });
     pips.setAttribute('aria-label', t('catch.throws', {count: s.throwsLeft}));
     const crew = engine.level.crew || 1, need = engine.hitsNeeded || 1;
     crewChip.hidden = !(crew > 1 || need > 1);
-    crewChip.textContent = [need > 1 ? t('catch.hits', {hit: need - s.bossHp, need}) : '', crew > 1 ? t('catch.crew', {caught: s.caught.length, total: crew}) : ''].filter(Boolean).join(' · ');
-    angleText.textContent = t('catch.yaw', {value: Math.round(a.yaw || 0)}) + ' · ' + t('catch.angle', {value: Math.round(a.angle)}); powerText.textContent = t('catch.power', {value: Math.round(a.power * 100)});
+    crewChip.textContent = (quiet ? [need > 1 ? `${need - s.bossHp}/${need}` : '', crew > 1 ? `${s.caught.length}/${crew}` : ''] : [need > 1 ? t('catch.hits', {hit: need - s.bossHp, need}) : '', crew > 1 ? t('catch.crew', {caught: s.caught.length, total: crew}) : '']).filter(Boolean).join(' · ');
+    angleText.textContent = quiet ? `${Math.round(a.yaw || 0)}° · ${Math.round(a.angle)}°` : t('catch.yaw', {value: Math.round(a.yaw || 0)}) + ' · ' + t('catch.angle', {value: Math.round(a.angle)}); powerText.textContent = quiet ? Math.round(a.power * 100) + '%' : t('catch.power', {value: Math.round(a.power * 100)});
     powerFill.style.height = Math.round(a.power * 100) + '%';
     hud.dataset.phase = s.phase; throwButton.disabled = s.phase !== 'aim' || finished || !view; refreshTools();
     dragHint.hidden = Boolean(bowHud) || !(s.phase === 'aim' && s.thrown === 0 && !drag && !(crew > 1 && s.crimIndex > 0));
