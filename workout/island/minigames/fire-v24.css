@@ -68,3 +68,6 @@
 .fv24-fade[data-state=out]{opacity:1}
 .fv24-fade-text{margin:0}
 @media (max-width:520px){.fv24-clock{width:62px;height:62px}.fv24-clock-text{font-size:22px}.fv24-coach{font-size:13px;max-width:70vw;top:calc(max(10px,env(safe-area-inset-top)) + 70px)}.fv24-tool{width:50px;height:50px}}
+/* v25.3 quiet UI (Roy 28/11/2026): inside the building no sentence, tool name or caption while playing; the lesson card and the room card (before the action) keep their words. ?quietUi=0 brings them back. */
+.fv24[data-quiet-ui-b] .fv24-coach,.fv24[data-quiet-ui-b] .fv24-tool-label,.fv24[data-quiet-ui-b] .fv24-rescue-caption,.fire-v24-enter[data-quiet-ui-b] .fire-v24-enter-label{display:none!important}
+.fv24[data-quiet-ui-b] .fv24-kid-tool-demo{font-size:0!important;padding:4px 10px}

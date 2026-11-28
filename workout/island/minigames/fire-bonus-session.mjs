@@ -10,6 +10,10 @@ import {createG2nAudio} from './g2n-audio.mjs?v=island-v2-20261107-26';
 
 const NS='http://www.w3.org/2000/svg';
 function icon(name){const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d',FIRE_V23_ICONS[name]||FIRE_V23_ICONS.star);svg.append(p);return svg;}
+/** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
+ * Read locally in this module; without a page address (unit tests) the words stay. */
+let quietSearch,quietOn=false;
+export function fireBonusQuietUi(search=globalThis.location?.search){if(search!==quietSearch){quietSearch=search;try{quietOn=search!=null&&new URLSearchParams(search).get('quietUi')!=='0';}catch{quietOn=true;}}return quietOn;}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 
 export function runFireBonusSession(ctx){
@@ -28,7 +32,7 @@ export function runFireBonusSession(ctx){
   const painter=createBonusPainter(images);
   // ---- styles and HUD -------------------------------------------------------------------------------------------------------------
   const links=['./fire.css?v=island-v2-20261107-26','./fire-v23.css?v=island-v2-20261107-26'].map(href=>{const link=document.createElement('link');link.rel='stylesheet';link.href=new URL(href,import.meta.url).href;document.head.append(link);return link;});
-  dialog.classList.add('fire-play','fire-v23','fire-v23-'+mode);ctx.status.hidden=true;if(ctx.warning)ctx.warning.hidden=true;
+  dialog.classList.add('fire-play','fire-v23','fire-v23-'+mode);if(fireBonusQuietUi())dialog.dataset.quietUiB='';ctx.status.hidden=true;if(ctx.warning)ctx.warning.hidden=true;
   const pause=dialog.querySelector('[data-action=game-pause]');if(pause){const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 24');const p=document.createElementNS(NS,'path');p.setAttribute('d','M8 5v14M16 5v14');svg.append(p);pause.replaceChildren(svg);}
   controls.replaceChildren();const pad=el('div','fv-pad');controls.append(pad); // not direct children of .game-controls: the shell's button skin stays off
   const hud=el('div','fv-hud');hud.setAttribute('role','group');
@@ -65,6 +69,8 @@ export function runFireBonusSession(ctx){
     card.addEventListener('pointerdown',e=>{e.preventDefault();if(!paused)input.skip=true;},options);
   }
   let coachOverride=null;function showCoach(key){coachOverride={key,until:performance.now()+2400};}
+  // quiet UI: the coach line is an opening instruction only; it leaves at the child's first touch
+  dialog.addEventListener('pointerdown',()=>{if(dialog.dataset.quietUiB!==undefined)dialog.dataset.quietActed='';},{...options,capture:true});
   // ---- canvas input ------------------------------------------------------------------------------------------------------------------
   const local=e=>{const r=canvas.getBoundingClientRect();return painter.toScene(e.clientX-r.left,e.clientY-r.top);};
   canvas.addEventListener('pointerdown',e=>{if(paused||pointerId!==null)return;e.preventDefault();audio.unlock();pointerId=e.pointerId;downAt=performance.now();moved=false;const p=local(e);downPoint={x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId);}catch{}
