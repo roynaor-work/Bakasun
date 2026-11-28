@@ -218,3 +218,4 @@
 
 /* v25.3 quiet UI (Roy 28/11/2026): no words over the battle. Titles, captions, weapon and ability names, the opening hint, the banner and the toast go in battle; numbers, bars, drawings and the health colours stay. The briefing card and the garage keep their words. ?quietUi=0 brings the words back. */
 #game[data-quiet-ui-b][data-mode=battle] :is(.brand,.health-block span,.wave-block small,.coin-block small,#banner,#toast,#boss-name,#weapon-name,.ability strong,.ability kbd,.wslot strong,.wslot kbd,#battle-hint,.enemy-label span,#weapon-btn .wname,#fire-btn span){display:none!important}
+#game[data-quiet-ui-b][data-mode=battle] #aim-rest:after{content:''}

@@ -61,6 +61,7 @@ function helpKeys(id,rescue){
  }
  // v25.3 quiet UI: the words that left the playing screen are explained on the opening card (?quietUi=0 keeps the words in the game and drops this line).
  if(QUIET_HELP_B[id]&&quietUiB())keys.push(QUIET_HELP_B[id]);
+ if(id==='fireRescue'&&quietUiB())keys[2]+='.quiet';
  return keys;
 }
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};

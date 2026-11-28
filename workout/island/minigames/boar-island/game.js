@@ -78,8 +78,8 @@ function buildCompactHud(){
 }
 function updateWeaponBtn(){if(!weaponBtn)return;const w=WEAPONS[current],ws=wsCache[current],s=wstate[current];weaponBtn.querySelector('.wicon').textContent=w.icon;weaponBtn.querySelector('.wname').textContent=w.short;
   if(!ws||!s)return;const bar=weaponBtn.querySelector('.wbar');
-  if(ws.mode==='heat'){weaponBtn.querySelector('.wammo').textContent=s.overheated?'מתקרר':`חום ${Math.round(s.heat)}%`;bar.style.width=`${s.heat}%`;bar.style.background=s.overheated?'#ed7451':s.heat>70?'#ffb067':'#ffd06b';}
-  else{weaponBtn.querySelector('.wammo').textContent=s.reload>0?'טוענים':`${s.ammo} / ${ws.mag}`;bar.style.width=`${s.reload>0?(1-s.reload/s.reloadMax)*100:s.ammo/ws.mag*100}%`;bar.style.background=s.reload>0?'#ffb067':'#9ad9c0';}
+  if(ws.mode==='heat'){weaponBtn.querySelector('.wammo').textContent=QUIET_UI?`${Math.round(s.heat)}%`:s.overheated?'מתקרר':`חום ${Math.round(s.heat)}%`;bar.style.width=`${s.heat}%`;bar.style.background=s.overheated?'#ed7451':s.heat>70?'#ffb067':'#ffd06b';}
+  else{weaponBtn.querySelector('.wammo').textContent=s.reload>0?(QUIET_UI?'…':'טוענים'):`${s.ammo} / ${ws.mag}`;bar.style.width=`${s.reload>0?(1-s.reload/s.reloadMax)*100:s.ammo/ws.mag*100}%`;bar.style.background=s.reload>0?'#ffb067':'#9ad9c0';}
   weaponBtn.classList.toggle('hot',!!s.overheated||s.reload>0);}
 function releaseFire(){pointer.down=false;fireSource='none';firePointer=null;fireBtn?.classList.remove('held');}
 function lowPulse(){if(LEGACY||mode!=='battle'||hp<=0||hp/stats(save).hp>.3)return 0;return .16+.1*Math.sin(elapsed*6);}

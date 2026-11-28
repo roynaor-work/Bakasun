@@ -161,6 +161,11 @@ test('opening card: the signs of the ships battle are explained there, in plain 
   assert.ok(!/!/.test(line) && !ARABIC.test(line));
   assert.match(activity, /const QUIET_HELP_B=\{navalDuel:'minigame\.navalDuel\.help\.quiet'\}/);
   assert.match(activity, /if\(QUIET_HELP_B\[id\]&&quietUiB\(\)\)keys\.push\(QUIET_HELP_B\[id\]\)/, 'only when the words left the game');
+  // fire: the third help line used to point at "the instruction at the top"; the quiet line points at the signs on the map instead
+  const fire = strings['minigame.fireRescue.help.3.quiet'];
+  assert.ok(fire && !/ההנחיה למעלה/.test(fire) && /סימני האש/.test(fire) && !/!/.test(fire) && !ARABIC.test(fire));
+  assert.match(strings['minigame.fireRescue.help.3'], /ההנחיה למעלה/, 'the old line is still in the dictionary for ?quietUi=0');
+  assert.match(activity, /if\(id==='fireRescue'&&quietUiB\(\)\)keys\[2\]\+='\.quiet'/);
   for (const id of ['navalDuel', 'alienDefense', 'fireRescue', 'catchCriminal', 'boarDefense']) for (const n of [1, 2, 3]) assert.ok(strings[`minigame.${id}.help.${n}`], `the dictionary still holds minigame.${id}.help.${n}`);
   for (const key of ['naval.weapon.reloading', 'fire.guide.select', 'catch.pop.miss', 'catch.dragHintArch', 'catch.steerHint6', 'catch.go', 'fire.v24.enter']) assert.ok(strings[key], 'nothing was deleted from the dictionary: ' + key);
 });
