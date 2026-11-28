@@ -54,6 +54,7 @@ ${S('alpineRush')} .alpine-distance::before{content:"🏁 "}
 ${S('alpineRush')} .alpine-lights-go{font-size:0!important}
 ${S('alpineRush')} .alpine-lights-go::after{content:"▶";font-size:34px;line-height:1}
 ${S('alpineRush')} .alpine-callout{opacity:.85}
+${S('alpineRush')} .alpine-league-goals{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content}
 `,
 };
 

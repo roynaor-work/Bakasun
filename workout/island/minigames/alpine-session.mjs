@@ -15,6 +15,7 @@ import {createStartLights,startLightsEnabled} from './alpine-start-lights.mjs?v=
 import {balanceForPage,SECTION_NAMES,SECTION_HINTS} from './alpine-v241.mjs?v=island-v2-20261107-26';
 import {alpineRunnerEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-26';
 import {runAlpineRunnerSession} from './alpine-runner-session.mjs?v=island-v2-20261107-26';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-26';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const BRAND = '<path d="M2 28 15 5l6 11 5-8 13 20H2Z"/><path d="m10 15 5-10 6 11-5-4-6 3Z" class="snow"/>';
@@ -120,6 +121,9 @@ export function runAlpineRaceSession(ctx) {
   const trackName = league ? league.name : t(track.name), trackNumber = String(track.number).padStart(2, '0'), km = (track.length / 1000).toLocaleString('he-IL', {maximumFractionDigits: 2});
   // HUD
   const hud = el('section', 'alpine-hud'); hud.setAttribute('aria-label', t('alpine.hud'));
+  // Quiet screen (?quietUi=0 restores the words): a call-out is its icon and its number, the cues of the HUD are icons.
+  const quiet = quietUiOn(), QUIET_SECTION = {jumps: '⤴', movers: '⚠', ice: '❄', powder: '☁', stars: '★', speed: '⏬'}, QUIET_CALL = {trick: '★', ring: '◯', power: '✚', shield: '🛡'};
+  abort.signal.addEventListener('abort', quietMark(screen, 'alpineRush', quiet), {once: true});
   const kidGoal=Boolean(league)&&kidUx('030');
   if(kidGoal)screen.dataset.kidAlpineGoal='true';
   if(kidGoal)kidUxStyle('030',
@@ -202,10 +206,10 @@ export function runAlpineRaceSession(ctx) {
   const footer = el('div', 'alpine-footer');
   const speed=el('div','alpine-speed');
   const maxPlayerSpeedKmh=balance.physics.boostSpeed*3.6*Math.max(1,Math.min(1.1,Number(ctx.equipment?.wax)||1));
-  kitHud=createAlpineHud({speed,callout,kicker:calloutKicker,line:calloutLine,maxSpeedKmh:maxPlayerSpeedKmh});
+  kitHud=createAlpineHud({speed,callout,kicker:calloutKicker,line:calloutLine,maxSpeedKmh:maxPlayerSpeedKmh,quiet});
   const hint = el('div', 'alpine-steer-hint'); hint.append(el('span', '', '‹'), el('span', '', t('alpine.dragHint')), el('span', '', '›')); hint.setAttribute('aria-hidden', 'true');
   // v24.1: a second line under the steering hint (its own element: the hint's first and last spans are its big arrows)
-  const brakeHint = v241 ? el('div', 'alpine-brake-hint', '↓ למטה מאטים') : null; if (brakeHint) brakeHint.setAttribute('aria-hidden', 'true');
+  const brakeHint = v241 ? el('div', 'alpine-brake-hint', quiet ? '↓' : '↓ למטה מאטים') : null; if (brakeHint) brakeHint.setAttribute('aria-hidden', 'true');
   const boostButton = el('button', 'alpine-boost'); boostButton.type = 'button'; boostButton.dataset.gameControl = 'boost'; boostButton.dataset.action = 'alpine-boost';
   boostButton.setAttribute('aria-label', t('alpine.boost')); boostButton.setAttribute('aria-keyshortcuts', 'Space');
   boostButton.append(svg(BOLT), el('b', '', t('alpine.boost')), el('small', '', 'SPACE'));
@@ -304,7 +308,15 @@ export function runAlpineRaceSession(ctx) {
   });
 
   const CALLOUTS = {takeoff: 'air', collision: 'hit', boost: 'boost', pad: 'pad', overtake: 'overtake', gate: 'gate'};
-  function showCallout(kind, now, kicker, line) { calloutKicker.textContent = kicker ?? t(`alpine.callout.${kind}.kicker`); calloutLine.textContent = line ?? t(`alpine.callout.${kind}`); callout.hidden = false; callout.dataset.kind = kind; kitHud.event(kind,calloutKicker.textContent,calloutLine.textContent); calloutUntil = now + (kind === 'gate' ? .8 : kind === 'section' ? 2.2 : 1.3); }
+  function showCallout(kind, now, kicker, line) {
+    if (quiet) {
+      // the chatter (in the air, a gate, a pad, an overtake, a section name) is not shown; a fall keeps its banner as an icon
+      const fall = kind === 'crash' || kind === 'hit';
+      if (!fall && !(kind in QUIET_CALL)) return;
+      const numbers = (String(kicker ?? '') + ' ' + String(line ?? '')).match(/[+×]\s?\d[\d,.]*/g)?.join(' ') || '';
+      kicker = fall ? '↩' : kicker === 'מגנט' ? '🧲' : kicker === 'מגן' ? '🛡' : QUIET_CALL[kind]; line = fall ? '' : numbers;
+    }
+    calloutKicker.textContent = kicker ?? t(`alpine.callout.${kind}.kicker`); calloutLine.textContent = line ?? t(`alpine.callout.${kind}`); callout.hidden = false; callout.dataset.kind = kind; kitHud.event(kind,calloutKicker.textContent,calloutLine.textContent); calloutUntil = now + (kind === 'gate' ? .8 : kind === 'section' ? 2.2 : 1.3); }
   /** v24.1 pickups: stars count quietly (a chime and the score), rings and power-ups get a call-out that says what they do. */
   function onPickup(e, now) {
     if (e.objectType === 'star') { audio.cue('star'); return; }
@@ -366,7 +378,7 @@ export function runAlpineRaceSession(ctx) {
   let shownSection = '', shownMagnet = '', shownShield = false;
   function updateV241Hud(snap) {
     const z = snap.phase === 'racing' ? snap.section : null, name = z ? SECTION_NAMES[z.kind] || '' : '';
-    const text = z ? (z.active ? `${name} · עוד ${z.leftM} מ׳` : `בעוד ${z.inM} מ׳: ${name}`) : '';
+    const text = !z ? '' : quiet ? (z.active ? `${QUIET_SECTION[z.kind] || ''} ${z.leftM}` : `${z.inM} ➜ ${QUIET_SECTION[z.kind] || ''}`) : (z.active ? `${name} · עוד ${z.leftM} מ׳` : `בעוד ${z.inM} מ׳: ${name}`);
     if (text !== shownSection) { shownSection = text; sectionCue.textContent = text; sectionCue.hidden = !text; sectionCue.dataset.kind = z?.kind || ''; sectionCue.dataset.active = String(!!z?.active); }
     const magnet = (snap.player.magnet || 0) > 0 ? String(Math.ceil(snap.player.magnet)) : '';
     if (magnet !== shownMagnet) { shownMagnet = magnet; magnetChip.hidden = !magnet; magnetChip.lastChild.textContent = magnet; }
@@ -381,18 +393,18 @@ export function runAlpineRaceSession(ctx) {
     if (stats) { gatesSeen = stats.gates; crashesSeen = stats.crashes; }
     for (const [kind, g] of Object.entries(goalNodes)) {
       let text = '', state = 'open';
-      if (kind === 'place') { text = kidGoal ? 'עכשיו מקום '+snap.rank+'|למעבר: מקום '+g.goal.target+' או טוב יותר' : `מקום ${snap.rank}/${g.goal.target}`; state = racing ? (snap.rank <= g.goal.target ? 'ok' : 'behind') : 'open'; }
+      if (kind === 'place') { text = quiet ? `${snap.rank}/${g.goal.target}` : kidGoal ? 'עכשיו מקום '+snap.rank+'|למעבר: מקום '+g.goal.target+' או טוב יותר' : `מקום ${snap.rank}/${g.goal.target}`; state = racing ? (snap.rank <= g.goal.target ? 'ok' : 'behind') : 'open'; }
       else if (kind === 'time') { text = goalClock(g.goal.ms); state = snap.timeMs > g.goal.ms ? 'lost' : racing ? 'ok' : 'open'; }
       else if (kind === 'gates') { text = `${gatesSeen}/${g.goal.count}`; state = gatesSeen >= g.goal.count ? 'ok' : 'open'; }
-      else { text = crashesSeen ? 'נפילה' : 'נקי'; state = crashesSeen ? 'lost' : racing ? 'ok' : 'open'; }
+      else { text = quiet ? (crashesSeen ? '✕' : '✓') : crashesSeen ? 'נפילה' : 'נקי'; state = crashesSeen ? 'lost' : racing ? 'ok' : 'open'; }
       const key = text + state; if (key !== g.shown) { g.shown = key; if(kidGoal&&kind==='place')g.value.replaceChildren(...text.split('|').map(line=>el('span','',line)));else g.value.textContent = text; g.node.dataset.state = state; }
     }
     if (ghostTrack && racing) {
       const at = ghostTimeAt(ghostTrack, snap.distanceM), gap = at === null ? '' : ((snap.timeMs - at) / 1000).toFixed(1);
-      const text = gap === '' ? '' : `שיא ${Number(gap) > 0 ? '+' : ''}${gap}`;
+      const text = gap === '' ? '' : `${quiet ? '★' : 'שיא'} ${Number(gap) > 0 ? '+' : ''}${gap}`;
       if (text !== shownGap) { shownGap = text; ghostGap.textContent = text; ghostGap.hidden = !text; ghostGap.dataset.ahead = String(Number(gap) <= 0); }
     }
-    const w = snap.wind, now = w ? (Math.abs(w.v) > .25 ? `רוח ${w.v > 0 ? '→' : '←'}` : w.next ? `רוח בעוד ${w.next.inM} מ׳ ${w.next.dir > 0 ? '→' : '←'}` : '') : '';
+    const w = snap.wind, now = !w ? '' : quiet ? (Math.abs(w.v) > .25 ? (w.v > 0 ? '→' : '←') : w.next ? `${w.next.inM} ${w.next.dir > 0 ? '→' : '←'}` : '') : (Math.abs(w.v) > .25 ? `רוח ${w.v > 0 ? '→' : '←'}` : w.next ? `רוח בעוד ${w.next.inM} מ׳ ${w.next.dir > 0 ? '→' : '←'}` : '');
     if (now !== shownWind) { shownWind = now; windCue.replaceChildren(); if (now) windCue.append(svg(WIND_ICON), el('b', '', now)); windCue.hidden = !now; windCue.dataset.active = String(!!w && Math.abs(w.v) > .25); }
   }
 
