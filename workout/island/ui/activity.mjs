@@ -1,4 +1,5 @@
 import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-26';
+import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-26';
 import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-26';
 import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-26';
 import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-26';
@@ -316,6 +317,9 @@ export class ActivityInterface {
         :this.t(key);
       lines.append(el('p','',copy));
     });
+    // Quiet game screens (?quietUi=0): what left the playing screen is written here, on the opening card.
+    const quietLine=quietHelpLine(id==='alpineRush'&&!rescue?.alpineLeague&&alpineRunnerEnabled()?'alpineRunner':id);
+    if(quietLine){const p=el('p','',quietLine);p.dataset.quietHelp='';lines.append(p);}
     return lines;
   }
   soccerHandedness(id='soccer'){
