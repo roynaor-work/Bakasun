@@ -1,5 +1,6 @@
 import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-27';
 import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-27';
+import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-27';
 
 const STEP = 1 / 120;
 const LEAD_IN = 32;
@@ -17,7 +18,7 @@ const laneX = lane => (lane - 1) * LANE_WIDTH;
 const jumpHeightAt = remaining => remaining > 0 && remaining < JUMP_SECONDS
   ? 1.5 * Math.sin(Math.PI * remaining / JUMP_SECONDS) : 0;
 
-export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine'} = {}) {
+export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled()} = {}) {
   const options = {seed, difficulty, theme};
   const {physics} = generateCourse({...options, segmentCount: 0});
   let seedForEra = seed, currentEra = 0;
@@ -25,7 +26,10 @@ export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, them
   let lane = 1, lanePosition = 1, jump = 0, slide = 0, coins = 0;
   let speed = physics.nominalSpeedMps - 3;
   let status = 'running';
-  const powerups = {shield: false, magnet: 0, double: 0};
+  // Kids level (28/11/2026): on the first two stages the run starts with the shield on, so the first crash is forgiven (one crash ended
+  // the run: a seven-year-old bot reached the first goal of stage 2 in under half of its runs). ?kidsLevel=0 starts without it.
+  // `kids` defaults to the address flag in the app; a headless engine (no location) keeps the plain start.
+  const powerups = {shield: kids && KIDS_SKI.startShield[difficulty - 1] === true, magnet: 0, double: 0};
   const pending = [];
   const notifications = [];
   let courseEvents = [], segments = [];

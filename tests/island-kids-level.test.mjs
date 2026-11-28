@@ -1,0 +1,103 @@
+// Kids level (28/11/2026): the ?kidsLevel=0 switch, the values it changes, and the child bots' targets on the games that play fast
+// enough headless for a test (aliens, fire, tennis, ski). Ships, racing, basketball and soccer take minutes per stage: their numbers
+// come from workout/island/tools/kids-level-sim.mjs (the session report), and only their values are pinned here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_SKI,KIDS_RACING} from '../workout/island/minigames/kids-level.mjs';
+import {measure} from '../workout/island/tools/kids-level-sim.mjs';
+import {PROFILES} from '../workout/island/tools/kids-level-bots.mjs';
+import {createAlpineRunner} from '../workout/island/minigames/alpine-runner-engine.mjs';
+import {createLeague,raceSetup} from '../workout/island/minigames/racing-league.mjs';
+
+const island=new URL('../workout/island/',import.meta.url),file=()=>JSON.parse(readFileSync(new URL('data/config.json',island),'utf8'));
+
+test('the flag: on by default, ?kidsLevel=0 turns every change off',()=>{
+ assert.equal(kidsLevelEnabled(''),true);assert.equal(kidsLevelEnabled('?dev=1'),true);assert.equal(kidsLevelEnabled('?kidsLevel=1'),true);
+ assert.equal(kidsLevelEnabled('?kidsLevel=0'),false);assert.equal(kidsLevelEnabled('?dev=1&kidsLevel=0'),false);
+ const off=applyKidsLevel(file(),'?kidsLevel=0');assert.deepEqual(off,file(),'with the flag off the config is the file, value for value');
+ const on=applyKidsLevel(file(),'');assert.equal(on.minigames.kidsLevel,1);
+ const again=structuredClone(on);assert.deepEqual(applyKidsLevel(on,''),again,'applying twice changes nothing more');
+});
+
+test('the changes are the measured ones, only in the games that asked for them',()=>{
+ const before=file().minigames,after=applyKidsLevel(file(),'').minigames;
+ assert.deepEqual(Object.keys(KIDS_TUNING).sort(),['alienDefense','fireRescue','navalDuel','streetSlam','tennis']);
+ for(const id of ['soccer','catchCriminal','islandRacing','alpineRush','boarDefense'])assert.deepEqual(after[id],before[id],id+' is not touched in the config');
+ // Aliens: two more hits to take on stages 1-10 and one more after, less fire; the aliens' own hit points stay.
+ after.alienDefense.levels.forEach((l,i)=>{const b=before.alienDefense.levels[i];assert.equal(l.lives,b.lives+(i<10?2:1),`stage ${i+1} lives`);assert.deepEqual({...l,lives:0},{...b,lives:0});});
+ assert.ok(after.alienDefense.v9.boltSecondsMult>before.alienDefense.v9.boltSecondsMult);assert.equal(after.alienDefense.v9.hpBase,before.alienDefense.v9.hpBase);assert.equal(after.alienDefense.v9.livesAdd,before.alienDefense.v9.livesAdd);
+ // Ships: only the two bases nobody finished.
+ for(let i=0;i<30;i++){const a=after.navalDuel.levels[i],b=before.navalDuel.levels[i];if(i===14||i===24){assert.ok(a.base.armor<b.base.armor,`stage ${i+1} base`);assert.deepEqual({...a,base:null},{...b,base:null});}else assert.deepEqual(a,b,`stage ${i+1}`);}
+ // Fire: more clock on stages 2-10, the rest as written.
+ after.fireRescue.levels.forEach((l,i)=>{const b=before.fireRescue.levels[i];if(i>=1&&i<=9){assert.ok(l.seconds>b.seconds&&l.seconds<=b.seconds*1.31,`stage ${i+1}`);}else assert.equal(l.seconds,b.seconds);assert.deepEqual({...l,seconds:0},{...b,seconds:0});});
+ // Tennis: stage 1 keeps its speed, the climb is gentler and still a climb; normal and hard keep their factors.
+ const ta=after.tennis,tb=before.tennis;assert.equal(ta.levels[0].speed,tb.levels[0].speed);
+ for(let i=1;i<30;i++){assert.ok(ta.levels[i].speed<tb.levels[i].speed);assert.ok(ta.levels[i].speed>ta.levels[i-1].speed,'still harder stage by stage');assert.ok(ta.levels[i].missChance<=ta.levels[i-1].missChance+1e-9);}
+ assert.deepEqual(ta.difficulties.normal,tb.difficulties.normal);assert.deepEqual(ta.difficulties.hard,tb.difficulties.hard);assert.ok(ta.difficulties.easy.miss>tb.difficulties.easy.miss);
+ // Basketball: weaker rivals, a wider release window; easy and hard keep their computer.
+ const ha=after.streetSlam,hb=before.streetSlam;assert.ok(ha.league.baseLevel<hb.league.baseLevel&&ha.league.stageLevel<hb.league.stageLevel&&ha.league.stageLevel>0);
+ assert.ok(ha.shot.window>hb.shot.window&&ha.shot.window<=.4);assert.deepEqual(ha.ai.difficulty.easy,hb.ai.difficulty.easy);assert.deepEqual(ha.ai.difficulty.hard,hb.ai.difficulty.hard);
+ assert.equal(ha.league.userLevel,hb.league.userLevel,'the child\'s own team is not rewritten (it lives in the save)');
+});
+
+test('the app applies it once, where the config is decoded',()=>{
+ const load=readFileSync(new URL('engine/load-data.mjs',island),'utf8');
+ assert.match(load,/import \{ applyKidsLevel \} from '\.\.\/minigames\/kids-level\.mjs\?v=island-v2-20261107-26'/);assert.match(load,/if \(typeof globalThis\.location === 'object'\) applyKidsLevel\(data\.config\);/);
+ const manifest=JSON.parse(readFileSync(new URL('offline-manifest.json',island),'utf8'));assert.ok(JSON.stringify(manifest).includes('minigames/kids-level.mjs'),'the module is in the offline shell');
+});
+
+test('ski: stages 1 and 2 start with the shield on, stage 3 and a headless engine do not',()=>{
+ assert.deepEqual([...KIDS_SKI.startShield],[true,true,false]);
+ for(const [d,want] of [[1,true],[2,true],[3,false]])assert.equal(createAlpineRunner({seed:'k',difficulty:d,kids:true}).snapshot().powerups.shield,want,'stage '+d);
+ for(const d of [1,2,3]){assert.equal(createAlpineRunner({seed:'k',difficulty:d,kids:false}).snapshot().powerups.shield,false);assert.equal(createAlpineRunner({seed:'k',difficulty:d}).snapshot().powerups.shield,false,'no address, no change');}
+ const on=createAlpineRunner({seed:'k',difficulty:1,kids:true}).snapshot(),off=createAlpineRunner({seed:'k',difficulty:1,kids:false}).snapshot();
+ assert.equal(on.speed,off.speed);assert.deepEqual(on.nextEvents,off.nextEvents,'the course and the speed are the same');
+});
+
+test('racing: the computer drivers corner slower in seasons 1 and 2 only, and only with the flag',()=>{
+ assert.deepEqual([...KIDS_RACING.corner],[.78,.82,1,1,1]);
+ for(const season of [1,2,3,5]){const L=createLeague();L.season=season;const plain=raceSetup(L),off=raceSetup(L,{kids:false}),on=raceSetup(L,{kids:true});
+  assert.deepEqual(plain,off,'a headless call keeps the calibrated league');
+  const ratio=on.stageOverride.aiCorner/off.stageOverride.aiCorner;assert.ok(Math.abs(ratio-KIDS_RACING.corner[season-1])<2e-3,`season ${season}: x${ratio}`);
+  assert.deepEqual({...on,stageOverride:{...on.stageOverride,aiCorner:0}},{...off,stageOverride:{...off.stageOverride,aiCorner:0}},'nothing else moves');}
+});
+
+test('the adaptive step: two losses in a row ease one step, three wins take one back, never past the limits',()=>{
+ assert.equal(adaptiveEase(0,[]),0);assert.equal(adaptiveEase(0,[false]),0);assert.equal(adaptiveEase(0,[true,false]),0);
+ assert.equal(adaptiveEase(0,[false,false]),1);assert.equal(adaptiveEase(1,[false,false,false]),2);assert.equal(adaptiveEase(2,[false,false]),2,'at most two steps');
+ assert.equal(adaptiveEase(2,[true,true,true]),1);assert.equal(adaptiveEase(1,[false,true,true,true]),0);assert.equal(adaptiveEase(0,[true,true,true]),0);
+ assert.equal(adaptiveEase(1,[true,true]),1);assert.equal(adaptiveEase(5,[true]),2);assert.equal(adaptiveEase(-3,[false]),0);
+});
+
+test('the child bots are not perfect players',()=>{
+ assert.deepEqual(Object.keys(PROFILES),['k7','k9','k12']);
+ assert.equal(PROFILES.k7.reaction,.6);assert.equal(PROFILES.k9.reaction,.4);assert.equal(PROFILES.k12.reaction,.25);
+ for(const p of Object.values(PROFILES)){assert.ok(p.miss>=.1&&p.miss<=.2,'10 to 20 percent of the taps are lost');assert.ok(p.noise>0);}
+});
+
+// The targets (Roy's brief): a seven-year-old finishes stage 1 in at least 80% of the first tries and early stages in 60% or more; late
+// stages stay a challenge. The runs are seeded, so the numbers repeat.
+test('targets, ski: stage 1 at least 80% and stage 2 at least 60% for a seven-year-old; the last stage stays hard',async()=>{
+ const s1=await measure('ski',1,'k7',true,40),s2=await measure('ski',2,'k7',true,40),s3=await measure('ski',3,'k12',true,40),old=await measure('ski',2,'k7',false,40);
+ assert.ok(s1.win>=80,`stage 1: ${s1.win}%`);assert.ok(s2.win>=60,`stage 2: ${s2.win}%`);assert.ok(old.win<s2.win,`without the change stage 2 was ${old.win}%`);
+ assert.ok(s3.win>=30&&s3.win<=70,`stage 3 for a twelve-year-old: ${s3.win}%`);
+});
+
+test('targets, tennis (easy): a seven-year-old wins stage 1 in 80% and stage 5 in 60% of the matches; stage 30 is still a challenge at twelve',async()=>{
+ const s1=await measure('tennis',1,'k7',true,16),s5=await measure('tennis',5,'k7',true,16),old5=await measure('tennis',5,'k7',false,16),k12=await measure('tennis',1,'k12',true,12),late=await measure('tennis',30,'k12',true,16),oldLate=await measure('tennis',30,'k12',false,16);
+ assert.ok(s1.win>=80,`stage 1: ${s1.win}%`);assert.ok(s5.win>=60,`stage 5: ${s5.win}%`);assert.ok(old5.win<=40,`before: ${old5.win}%`);assert.ok(k12.win>=90);
+ assert.ok(late.win>=40&&late.win<=80,`stage 30 at twelve: ${late.win}%`);assert.ok(oldLate.win<=15,`before: ${oldLate.win}%`);
+});
+
+test('targets, fire: a seven-year-old that bought nothing still finishes stage 2',async()=>{
+ process.env.KIDS_FIRE_NOGEAR='1';
+ try{const on=await measure('fire',2,'k7',true,6),off=await measure('fire',2,'k7',false,6),first=await measure('fire',1,'k7',true,6);
+  assert.ok(first.win>=80);assert.ok(on.win>=60,`stage 2: ${on.win}%`);assert.ok(off.win<=20,`before: ${off.win}%`);}
+ finally{delete process.env.KIDS_FIRE_NOGEAR;}
+});
+
+test('targets, aliens: a seven-year-old clears stages 1 and 2 in most first tries',async()=>{
+ const s1=await measure('aliens',1,'k7',true,8),s2=await measure('aliens',2,'k7',true,8),old=await measure('aliens',2,'k7',false,8);
+ assert.ok(s1.win>=75,`stage 1: ${s1.win}%`);assert.ok(s2.win>=75,`stage 2: ${s2.win}%`);assert.ok(old.win<s2.win,`before: ${old.win}%`);
+});

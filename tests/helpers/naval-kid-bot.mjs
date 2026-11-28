@@ -12,7 +12,7 @@
 import {navalSkyAngles} from '../../workout/island/minigames/naval-air.mjs';
 import {seededRandom} from '../../workout/island/minigames/context.mjs';
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export function kidBot({seed=1,balance,style='lockButton',notice=.7,forget=.15,vulcanErrorDeg=[6,20],skill=1}={}){
+export function kidBot({seed=1,balance,style='lockButton',notice=.7,forget=.15,vulcanErrorDeg=[6,20],skill=1,react=[.45,1],fireGap=[.5,1.6],missTap=0}={}){
  const r=seededRandom(seed*977+13),between=(a,b)=>a+(b-a)*r();
  let wanderUntil=0,wanderHeading=null,dodge=null,seen=new Set(),nextFire=between(1,2),lockAt=between(.6,1.6),lockedOnce=false,press=null,pressUntil=0,skyErr=null,torpAt=0,lastLockIndex=null,tapAt=0;
  const stats={fireTaps:0,lockTaps:0,dodges:0,torpedoTaps:0,vulcanHeld:0};
@@ -23,7 +23,7 @@ export function kidBot({seed=1,balance,style='lockButton',notice=.7,forget=.15,v
   const threats=[];for(const e of m.enemies||[])if(e.active&&e.hp>0&&e.attack)for(const q of (e.attack.points||[e.attack]))threats.push({id:`${e.index}:${e.attack.fireTime.toFixed(2)}:${q.x.toFixed(0)}`,x:q.x,z:q.z,at:e.attack.fireTime});
   for(const e of m.enemies||[])for(const a of e.attacks||[])threats.push({id:`b${e.index}:${a.fireTime.toFixed(2)}:${a.x.toFixed(0)}`,x:a.x,z:a.z,at:a.fireTime});
   for(const a of m.air||[])if(a.attack)threats.push({id:`a${a.id}:${a.attack.fireTime.toFixed(2)}`,x:a.attack.x,z:a.attack.z,at:a.attack.fireTime});
-  for(const th of threats){if(seen.has(th.id))continue;seen.add(th.id);if(r()<notice*skill){const near=Math.hypot(th.x-ship.x,th.z-ship.z)<42;if(near&&(!dodge||dodge.until<t))dodge={from:t+between(.45,1),until:t+between(.45,1)+between(1.1,1.6),x:th.x,z:th.z};}}
+  for(const th of threats){if(seen.has(th.id))continue;seen.add(th.id);if(r()<notice*skill){const near=Math.hypot(th.x-ship.x,th.z-ship.z)<42;if(near&&(!dodge||dodge.until<t))dodge={from:t+between(...react),until:t+between(...react)+between(1.1,1.6),x:th.x,z:th.z};}}
   if(dodge&&t>=dodge.from&&t<dodge.until){const away=Math.atan2(ship.z-dodge.z,ship.x-dodge.x),across=[ship.heading+Math.PI/2,ship.heading-Math.PI/2].sort((a,b)=>Math.abs(wrap(a-away))-Math.abs(wrap(b-away)))[0];Object.assign(input,steer(m,across));if(!dodge.counted){dodge.counted=true;stats.dodges++;}}
   else{
    // 2. Wander (or sail to a buoy when the magazine is low).
@@ -54,7 +54,7 @@ export function kidBot({seed=1,balance,style='lockButton',notice=.7,forget=.15,v
    if(t-press.at>=.47){input.lockTarget=press.index;press=null;stats.lockTaps++;lockAt=t+between(.8,1.8);}else input.lockPress={index:press.index,progress:(t-press.at)/.45};
   }
   // 4. Fire taps at a child's rhythm (the lock fires when its turret comes on, v23 and v24 alike).
-  if(t>=nextFire&&live.length){nextFire=t+between(.5,1.6);const noLock=!m.homing;
+  if(t>=nextFire&&live.length){nextFire=t+between(...fireGap);const noLock=!m.homing;
    if(noLock&&style!=='quick'&&r()>forget){/* waits for its lock */}
    else{input.quickShot=true;stats.fireTaps++;}}
   // 5. Vulcan while an aircraft is up: the crosshair is off by a child's error (the v24 magnet may pull it on).
@@ -64,6 +64,8 @@ export function kidBot({seed=1,balance,style='lockButton',notice=.7,forget=.15,v
   else{input.skyMode='manual';skyErr=null;}
   // 6. Torpedo against a diving submarine (v24).
   const diver=live.find(e=>e.subMode==='v24'&&e.depth>0);if(diver&&m.subV24&&(m.torpedoes??0)>0&&t>=torpAt){input.torpedoShot=true;torpAt=t+between(2.5,4.5);stats.torpedoTaps++;}
+  // kids-level (28/11/2026): a small finger misses a button now and then (`missTap`): that tap is lost.
+  if(missTap)for(const k of ['quickShot','lockSmart','lockTap','torpedoShot'])if(k in input&&r()<missTap)delete input[k];
   return input;
  }
  return {step,stats};
