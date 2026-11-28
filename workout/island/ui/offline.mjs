@@ -11,7 +11,8 @@
 // old cache dropped when the new worker takes over, persistent storage, and a worker that
 // answers the app shell from the device first.
 import {DATA_VERSION} from '../release.mjs';
-import {alpineRunnerEnabled} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-26';
+import {alpineRunnerEnabled} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-27';
+import {markPrepared} from './update-now.mjs';
 
 export const OFFLINE_GAMES=Object.freeze({soccer:'כדורגל',hoops:'כדורסל',alpine:'סקי',alpineLeague:'ליגת הסקי',alpineRunner:'גלישת סקי אינסופית',tennis:'טניס',racing:'מרוצים',naval:'ספינות',boar:'אי החזירים',fire:'כיבוי אש',alien:'הגנה מחייזרים',city:'העיר',catch:'תפוס את הפושע'});
 export const STATUS_KEY='island.offline.status';
@@ -238,7 +239,8 @@ const prefetching=new Map();
 export function prefetchRelease(version,options={}){
   if(prefetching.has(version)){const job=prefetching.get(version);if(options.onProgress)job.listeners.add(options.onProgress);return job.promise;}
   const listeners=new Set(options.onProgress?[options.onProgress]:[]);
-  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).finally(()=>{prefetching.delete(version);});
+  // A prefetch that ended with every file on the device is recorded, so the next cold open can switch at once (ui/update-now.mjs).
+  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r&&!(r.downloaded??r).failed?.length)markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
   prefetching.set(version,{promise,listeners});return promise;
 }
 async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurrency=2,pauseMs=0,gate}={}){
@@ -264,7 +266,9 @@ async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurr
  * false (and does not reload) when the new worker could not take over, e.g. with no network. */
 export async function switchRelease(version,{timeoutMs=15000,reload=url=>location.replace(url)}={}){
   if(!offlineSupported())return false;
-  let reg;try{reg=await navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'});}catch{return false;}
+  // A worker script the server never answers must not leave the hand-over waiting for ever: the same time limit covers the registration.
+  let reg,limit;try{reg=await Promise.race([navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'}),new Promise(resolve=>{limit=setTimeout(()=>resolve(null),timeoutMs);})]);}catch{return false;}finally{clearTimeout(limit);}
+  if(!reg)return false;
   const controls=()=>Boolean(navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')===version);
   const ok=await new Promise(resolve=>{
     const started=Date.now(),timer=setInterval(()=>{if(controls()){clearInterval(timer);resolve(true);}else if(Date.now()-started>timeoutMs||reg.installing?.state==='redundant'&&!controls()){clearInterval(timer);resolve(controls());}},100);

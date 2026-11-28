@@ -1,23 +1,31 @@
-import {splash} from './ui/boot-splash-start.mjs?v=island-v2-20261107-26';
-import {watchRelease} from './ui/release-watch.mjs?v=island-v2-20261107-26';
-import './view/learning-buildings.mjs?v=island-v2-20261107-26';
-import {LearningInterface} from './learning/interface.mjs?v=island-v2-20261107-26';
-import {DATA_VERSION,dataURL} from './release.mjs?v=island-v2-20261107-26';
-import {createTranslator} from './ui/translate.mjs?v=island-v2-20261107-26';
-import { loadData } from './engine/load-data.mjs?v=island-v2-20261107-26';
-import { createEngine } from './engine/engine.mjs?v=island-v2-20261107-26';
-import { IslandView } from './view/island-view.mjs?v=island-v2-20261107-26';
-import { IslandInterface } from './ui/interface.mjs?v=island-v2-20261107-26';
-import {createActivity} from './activity/runtime.mjs?v=island-v2-20261107-26';
-import {ActivityInterface} from './ui/activity.mjs?v=island-v2-20261107-26';
-import {installPressFeedback} from './ui/press.mjs?v=island-v2-20261107-26';
-import {installGameShell} from './ui/game-shell.mjs?v=island-v2-20261107-26';
-import {installUiIcons} from './ui/ui-icons.mjs?v=island-v2-20261107-26';
-import {CityAccess} from './ui/city-access.mjs?v=island-v2-20261107-26';
-import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-26';
-import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-26';
-import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames} from './ui/offline.mjs?v=island-v2-20261107-26';
-import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-26';
+import {splash} from './ui/boot-splash-start.mjs?v=island-v2-20261107-27';
+import {watchRelease} from './ui/release-watch.mjs?v=island-v2-20261107-27';
+import './view/learning-buildings.mjs?v=island-v2-20261107-27';
+import {LearningInterface} from './learning/interface.mjs?v=island-v2-20261107-27';
+import {DATA_VERSION,dataURL} from './release.mjs?v=island-v2-20261107-27';
+import {createTranslator} from './ui/translate.mjs?v=island-v2-20261107-27';
+import { loadData } from './engine/load-data.mjs?v=island-v2-20261107-27';
+import { createEngine } from './engine/engine.mjs?v=island-v2-20261107-27';
+import { IslandView } from './view/island-view.mjs?v=island-v2-20261107-27';
+import { IslandInterface } from './ui/interface.mjs?v=island-v2-20261107-27';
+import {createActivity} from './activity/runtime.mjs?v=island-v2-20261107-27';
+import {ActivityInterface} from './ui/activity.mjs?v=island-v2-20261107-27';
+import {installPressFeedback} from './ui/press.mjs?v=island-v2-20261107-27';
+import {installGameShell} from './ui/game-shell.mjs?v=island-v2-20261107-27';
+import {installUiIcons} from './ui/ui-icons.mjs?v=island-v2-20261107-27';
+import {CityAccess} from './ui/city-access.mjs?v=island-v2-20261107-27';
+import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-27';
+import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-27';
+import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames} from './ui/offline.mjs?v=island-v2-20261107-27';
+import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-27';
+import {updateNowOn,maySwitch,coldSwitch} from './ui/update-now.mjs?v=island-v2-20261107-27';
+
+// Full update (`?updateNow=0` restores the earlier behaviour). Cold open: when the live release was already
+// prepared on the device, hand over to it now, before the city is built and before any game can start.
+// Nothing is asked from the network unless a prepared release is recorded. If the hand-over does not
+// replace the page within 10 seconds the island opens as usual.
+const updateNow=updateNowOn();
+if(updateNow&&v25On()&&!previewMode()&&await coldSwitch({switchTo:version=>switchRelease(version,{timeoutMs:8000})}))await new Promise(resolve=>setTimeout(resolve,10000));
 
 installUiIcons();/* HUD icons v2; ?uiIcons=0 keeps the earlier symbols */
 const strings = await fetch(dataURL('./data/strings.he.json')).then(r => {
@@ -40,9 +48,9 @@ try {
   // ?cityMissions=0 brings back the older missions and events; ?cityProgression=1 turns the staged city on (opt-in: it forks the save into its own copy).
   const optional = (on, load) => on ? load().catch(error => { console.warn(error); return undefined; }) : undefined;
   const missions = optional(!cityPreview && query.get('cityMissions') !== '0',
-    () => import('./assets/city-missions-v1/runtime.mjs?v=island-v2-20261107-26'));
+    () => import('./assets/city-missions-v1/runtime.mjs?v=island-v2-20261107-27'));
   const progression = optional(!cityPreview && (query.get('cityProgression') === '1' || query.get('cityProgress') === '1'),
-    () => import('./assets/city-progression-v1/island-adapter.mjs?v=island-v2-20261107-26'));
+    () => import('./assets/city-progression-v1/island-adapter.mjs?v=island-v2-20261107-27'));
   const [data, missionsModule, cityProgress] = await Promise.all([loadData(), missions, progression]);
   let createCityMissions;
   try { createCityMissions = missionsModule?.loadCityMissions(); } catch (error) { console.warn(error); }
@@ -52,7 +60,7 @@ try {
   try { storage = window.localStorage; } catch { storage = { getItem() { throw new Error('storage'); }, setItem() { throw new Error('storage'); } }; }
   if (cityPreview) storage = readOnlyStorage(storage);
   const learningV2 = query.get('learningV2') === '0' ? null
-    : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-26').catch(() => null);
+    : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-27').catch(() => null);
   if (cityProgress) storage = cityProgress.cityProgressStorage(storage);
   const engine = createEngine(data, { storage, createCityMissions, installLearningV2: learningV2?.installLearningV2 });
   let ui;
@@ -65,7 +73,7 @@ try {
     onError: id => { if (ui) ui.toast(id); else root.textContent = t(id); }
   });
   ui = new IslandInterface({ root, engine, view, data, t });
-  splash.end();
+  splash.end();window.__islandBooted=true;/* boot-rescue.js stands down */
   if (cityPreview) window.__cityPreview = installCityPreview({ view, engine, mode: cityPreview });
   const activity=createActivity(engine,{scheduling:!engine.cityMissions,blocked:()=>Boolean(ui.modalRoot.children.length||navigationActive(view)||ui.cityAccess?.mapPanel?.hidden===false),onLaunch:choice=>games.autoLaunch(choice)});
   const Learning = learningV2?.LearningV2Interface ?? LearningInterface;
@@ -75,7 +83,7 @@ try {
   ui.cityAccess=cityAccess;
   const stopCityMissions=engine.cityMissions?.announceRewards(ui);
   if (!cityPreview && query.get('progressBoard') !== '0') {
-    const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-26')
+    const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-27')
       .then(({connectIsland}) => connectIsland({ui, cityAccess, games})).catch(() => null);
     games.onProgressResult = (result, target) => {
       void progress.then(board => board?.record(result, target));
@@ -87,11 +95,13 @@ try {
   // Offline v25 (`?offlineV25=0` restores v24): a new release is first prepared on the device (only the
   // changed files are downloaded, the rest copied from the current cache), and only then, from an idle
   // island, its worker takes over and the page reloads; the old cache is dropped by the new worker.
-  const offlineV25=v25On();let pendingRelease=null,readyRelease=null;
+  // Full update: the download panel (the games menu a parent opens to update) does not block the switch unless it is
+  // in the middle of its own action; a hand-over that did not take is tried again a minute later. Never during a minigame.
+  const offlineV25=v25On();let pendingRelease=null,readyRelease=null,switchRetryAt=0;
   const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
     check:async()=>{const response=await fetch(new URL('./release.json?check='+Date.now(),import.meta.url),{cache:'no-store'});if(!response.ok)return null;return (await response.json()).version;},
-    canRefresh:()=>!document.hidden&&!engine.isMinigameActive()&&!ui.modalRoot.children.length&&!ui.selected&&!navigationActive(view)&&ui.cityAccess?.mapPanel?.hidden!==false&&(!offlineV25||readyRelease===pendingRelease),
-    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)switchRelease(version).then(ok=>{window.__releaseSwitch=ok;});else location.replace(url.href);},
+    canRefresh:()=>Date.now()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
+    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=Date.now()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
     listen:check=>{const resume=()=>{if(!document.hidden)check();};document.addEventListener('visibilitychange',resume);return ()=>document.removeEventListener('visibilitychange',resume);}
   });
   // Every open: look for a newer release at once, keep the asset worker registered and
@@ -129,4 +139,5 @@ try {
   root.className = 'load-error';
   root.textContent = t('error.load');
   console.error(error);
+  window.__islandRescue?.('load-error');/* boot-rescue.js: with a network, reload the live release from the server (saves stay) */
 }
