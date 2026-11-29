@@ -1,15 +1,15 @@
 // אי החזירים — הגנת החווה · v0.4
 // Fixed first-person beach turret vs. robot boars. All models, textures and sounds are generated in code.
-import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-28';
+import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-29';
 import * as THREE from './vendor/three.module.js';
 import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
 import {createWorld} from './world.js';
 import {createGuns} from './guns.js';
 import {makeShark,makeManta,makeCrab,makeTurtle,makeLeviathan} from './creatures.js';
 import {createWeather} from './weather.js';
-import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-28';
-import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-28';
-import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-28';
+import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-29';
+import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-29';
+import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-29';
 import {freshSave,sanitizeSave,stats,weaponStats,WEAPONS,WEAPON_ORDER,WEAPON_MAX,BASE_WEAPONS,fam,weaponMax,weaponLocked,setLegacy,PHONE_FIX_F,UPGRADE_DEFS,PERKS,ENEMIES,buyUpgrade,upgradeCost,buyWeapon,weaponCost,wavePlan,enemyStats,tickHeat,computeDamage,waveBonus,sustainedDps,isBoss,waveWeather,WEATHER} from './chain.mjs';
 
 import {
@@ -21,6 +21,7 @@ import {createCampaignWeather} from './levels-weather.js';
 
 const $=id=>document.getElementById(id);
 const QA=new URLSearchParams(location.search).has('qa');
+const OPEN_STAGES=new URLSearchParams(location.search).get('openStages')==='1'; // v25.5: any level can be picked; a level played early changes no progress (completeLevel refuses it)
 const ISLAND=new URLSearchParams(location.search).has('island');
 // v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; numbers, bars and drawings stay). `?quietUi=0` brings the words back.
 // style.css hides the captions in battle through #game[data-quiet-ui-b]; the readouts below drop their words.
@@ -1000,7 +1001,7 @@ function campaignUI(){
   return levelsUI??=createLevelsUI({
     onSelect(number){
       if(mode!=='levels'||!Number.isInteger(number))return;
-      if(number!==survivalWave()&&(!levelFor(number)||number>campaignProgress.unlocked))return;
+      if(number!==survivalWave()&&(!levelFor(number)||(!OPEN_STAGES&&number>campaignProgress.unlocked)))return;
       if(campaignReturnMode!=='shop'||shopFrom!=='win'||number!==nextCampaignWave())selectedPerk='';
       beginWave(number);
     },

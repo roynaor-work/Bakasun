@@ -1,28 +1,29 @@
-import {installCity} from './city-runtime.mjs?v=island-v2-20261107-28';
-import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-28';
-import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-28';
-import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-28';
-import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-28';
-import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-28';
-import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-28';
-import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-28';
-import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-28';
-import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-28';
-import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-28';
-import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-28';
-import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-28';
-import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-28';
-import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-28';
-import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-28';
-import { createRegistry } from './registry.mjs?v=island-v2-20261107-28';
-import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-28';
-import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-28';
-import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-28';
-import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld } from './persistence.mjs?v=island-v2-20261107-28';
-import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-28';
-import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-28';
-import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-28';
-import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-28';
+import {installCity} from './city-runtime.mjs?v=island-v2-20261107-29';
+import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-29';
+import {openStagesOn,morningLearningOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-29';
+import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-29';
+import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-29';
+import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-29';
+import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-29';
+import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-29';
+import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-29';
+import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-29';
+import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-29';
+import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-29';
+import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-29';
+import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-29';
+import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-29';
+import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-29';
+import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-29';
+import { createRegistry } from './registry.mjs?v=island-v2-20261107-29';
+import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-29';
+import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-29';
+import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-29';
+import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld } from './persistence.mjs?v=island-v2-20261107-29';
+import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-29';
+import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-29';
+import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-29';
+import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-29';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
@@ -205,7 +206,8 @@ export function createEngine(data, options = {}) {
   const placeBuilding = (typeId, x, z, automatic=false) => {
     const validation = check(typeId, x, z);
     if (!validation.ok) return validation;
-    const learningAccess = engine.learningV2?.access(typeId, x, z, automatic);
+    // v25.5: without the daily learning mission (the default, `?morningLearning=1` restores it) a new building asks no question.
+    const learningAccess = morningLearningOn() ? engine.learningV2?.access(typeId, x, z, automatic) : undefined;
     if (learningAccess && !learningAccess.ok) return learningAccess;
     const type = registry.buildings.get(typeId);
     let id;
@@ -456,7 +458,7 @@ export function createEngine(data, options = {}) {
     if (activeMinigame) return { ok: false, reason: 'reason.gameBusy' };
     const available=gameAvailability(state,config,id);
     if(available&&!available.ok)return available;
-    const customAvailable=minigame.availability?.(state);
+    const customAvailable=openStagesOn()?null:minigame.availability?.(state);
     if(customAvailable&&!customAvailable.ok)return customAvailable;
     if (!engine.canPlay()) return { ok: false, reason: 'reason.playTime' };
     // A league race picks its own circuit from the season, so it neither needs nor changes the regular stage progress.
@@ -470,7 +472,10 @@ export function createEngine(data, options = {}) {
     const alpineRun=id==='alpineRush'&&context.alpineLeague!=null?engine.alpineLeague.setup(context.alpineLeague):null;
     if(id==='alpineRush'&&context.alpineLeague!=null&&!alpineRun)return {ok:false,reason:'reason.invalid'};
     const progress=state.minigameProgress[id],stage=leagueRun?leagueRun.stage:alpineRun?alpineRun.number:fireBonus?1:(context.level??progress?.stage);
-    if(!leagueRun&&!alpineRun&&progress&&(!Number.isInteger(stage)||stage<1||stage>progress.stage))return {ok:false,reason:'minigame.stageLockedReason'};
+    // v25.5 open stages (`?openStages=0` restores the lock): any stage of the game can be started. A stage ahead of the saved progress is
+    // an early run: coins and high score are saved as usual, its stars go beside the save (island.openStages.v1) and the progress stays.
+    if(!leagueRun&&!alpineRun&&progress&&(!Number.isInteger(stage)||stage<1||stage>(openStagesOn()?progress.stars.length:progress.stage)))return {ok:false,reason:'minigame.stageLockedReason'};
+    const earlyStage=Boolean(!leagueRun&&!alpineRun&&!fireBonus&&progress&&stage>progress.stage);
     const cityMissionToken = engine.cityMissions?.gameToken(id, stage);
     const token = {}, startedAt = now();
     let ended = false, session;
@@ -546,7 +551,7 @@ export function createEngine(data, options = {}) {
         if (config.minigameLevels?.[id]) {
           // The alpine runner stores its own score. The legacy Alpine score is a race placement.
           if (id !== 'alpineRush' || raw?.runner === undefined || raw.alpine !== undefined) state.highScores[id] = Math.max(state.highScores[id] || 0,result.score);
-          if(result.outcome==='win'){recordStageWin(state,data,id,stage,result.stars);}
+          if(result.outcome==='win'){if(earlyStage)recordOpenStars(storage,id,stage,result.stars);else recordStageWin(state,data,id,stage,result.stars);}
           if(result.outcome==='win')state.minigameWins[id]=Math.min(Number.MAX_SAFE_INTEGER,(state.minigameWins[id]||0)+1);
           if(id==='tennis'&&result.outcome==='win')recordTeamWin(state,config.minigames.soccer,'tennis');
           if(id==='soccer'&&result.outcome==='win'){
@@ -583,6 +588,9 @@ export function createEngine(data, options = {}) {
   for (const name of ['registerBuilding', 'registerSport', 'registerMinigame', 'registerEventType', 'registerMetric', 'registerIncomeSource']) engine[name] = record => { const result = registry[name](record); notify('registry', { id: record.id }); return result; };
   installLearning(engine,changed);
   if (options.installLearningV2) engine.learningV2 = options.installLearningV2(engine, { changed });
+  // v25.5: the daily learning mission no longer locks the games (`?morningLearning=1` restores the lock). Rounds, stars and rewards are untouched.
+  if (!morningLearningOn()) { const status = engine.learningStatus; engine.learningStatus = () => ({ ...status(), locked: false }); }
+  engine.openStages = { on: () => openStagesOn(), stars: id => (openStagesOn() ? readOpenStars(storage)[id] : null) || {} };
   installCity(engine,{changed,notify,remember});
   if (options.createCityMissions) {
     engine.cityMissions = options.createCityMissions(engine);

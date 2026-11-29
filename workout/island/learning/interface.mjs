@@ -1,8 +1,9 @@
-import {createLearningVoice} from './voice.mjs?v=island-v2-20261107-28';
-import {STATIONS,levelForAge,questionsForAge} from './state.mjs?v=island-v2-20261107-28';
-import {unpoint} from './questions.mjs?v=island-v2-20261107-28';
-import {correctVoice,retryVoice,pictureRevealVoice,feedbackVoice,roundVoice} from './spoken-copy.mjs?v=island-v2-20261107-28';
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {createLearningVoice} from './voice.mjs?v=island-v2-20261107-29';
+import {STATIONS,levelForAge,questionsForAge} from './state.mjs?v=island-v2-20261107-29';
+import {unpoint} from './questions.mjs?v=island-v2-20261107-29';
+import {correctVoice,retryVoice,pictureRevealVoice,feedbackVoice,roundVoice} from './spoken-copy.mjs?v=island-v2-20261107-29';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-29';
+import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-29';
 
 kidUxStyle('027', `
   .learning-voice-status { color: #243e4b; background: #fff9ed; border-radius: 12px; padding: 8px; font-size: 14px; font-weight: 700; }
@@ -60,6 +61,8 @@ export class LearningInterface {
     });
     this.panel=el('aside','learning-daily-panel panel');
     this.mapButton=button('','daily-mission',()=>this.daily(),'learning-daily-toggle');this.panel.append(this.mapButton);(ui.tasksContent||ui.root.querySelector('.hud')).append(this.panel);
+    // v25.5: no daily mission by default, so its button is not shown (`?morningLearning=1` restores it). The learning buildings still open their questions when tapped.
+    if(!morningLearningOn()){this.panel.hidden=true;this.panel.style.display='none';this.panel.dataset.morningLearning='off';}
     this.unsubscribe=engine.subscribe(()=>this.render());this.render();
     this.dayTimer=setInterval(()=>this.render(),1000);
   }
