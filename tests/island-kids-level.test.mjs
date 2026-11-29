@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_TUNING_RED,KIDS_RED,KIDS_SKI,KIDS_RACING} from '../workout/island/minigames/kids-level.mjs';
+import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_TUNING_RED,KIDS_RED,KIDS_SKI,KIDS_RACING,KIDS_RACING_RED} from '../workout/island/minigames/kids-level.mjs';
 import {measure} from '../workout/island/tools/kids-level-sim.mjs';
 import {PROFILES} from '../workout/island/tools/kids-level-bots.mjs';
 import {createAlpineRunner} from '../workout/island/minigames/alpine-runner-engine.mjs';
@@ -23,10 +23,10 @@ test('the flag: on by default, ?kidsLevel=0 turns every change off',()=>{
 test('the changes are the measured ones, only in the games that asked for them',()=>{
  const before=file().minigames,after=applyKidsLevel(file(),'').minigames;
  assert.deepEqual(Object.keys(KIDS_TUNING).sort(),['alienDefense','fireRescue','navalDuel','streetSlam','tennis']);
- assert.deepEqual(Object.keys(KIDS_TUNING_RED).sort(),['tennis'],'the second pass (29/11) touches only these');
+ assert.deepEqual(Object.keys(KIDS_TUNING_RED).sort(),['alienDefense','streetSlam','tennis'],'the second pass (29/11) touches only these');
  for(const id of ['soccer','catchCriminal','islandRacing','alpineRush','boarDefense'])assert.deepEqual(after[id],before[id],id+' is not touched in the config');
  // Aliens: two more hits to take on stages 1-10 and one more after, less fire; the aliens' own hit points stay.
- after.alienDefense.levels.forEach((l,i)=>{const b=before.alienDefense.levels[i];assert.equal(l.lives,b.lives+(i<10?2:1),`stage ${i+1} lives`);assert.deepEqual({...l,lives:0},{...b,lives:0});});
+ after.alienDefense.levels.forEach((l,i)=>{const b=before.alienDefense.levels[i];assert.equal(l.lives,b.lives+(i<10?2:1)+(KIDS_RED.alienExtraLives[i+1]||0),`stage ${i+1} lives`);assert.deepEqual({...l,lives:0},{...b,lives:0});});
  assert.ok(after.alienDefense.v9.boltSecondsMult>before.alienDefense.v9.boltSecondsMult);assert.equal(after.alienDefense.v9.hpBase,before.alienDefense.v9.hpBase);assert.equal(after.alienDefense.v9.livesAdd,before.alienDefense.v9.livesAdd);
  // Ships: only the two bases nobody finished.
  for(let i=0;i<30;i++){const a=after.navalDuel.levels[i],b=before.navalDuel.levels[i];if(i===14||i===24){assert.ok(a.base.armor<b.base.armor,`stage ${i+1} base`);assert.deepEqual({...a,base:null},{...b,base:null});}else assert.deepEqual(a,b,`stage ${i+1}`);}
@@ -37,7 +37,9 @@ test('the changes are the measured ones, only in the games that asked for them',
  for(let i=1;i<30;i++){assert.ok(ta.levels[i].speed<tb.levels[i].speed);assert.ok(ta.levels[i].speed>ta.levels[i-1].speed,'still harder stage by stage');assert.ok(ta.levels[i].missChance<=ta.levels[i-1].missChance+1e-9);}
  assert.deepEqual(ta.difficulties.normal,tb.difficulties.normal);assert.deepEqual(ta.difficulties.hard,tb.difficulties.hard);assert.ok(ta.difficulties.easy.miss>tb.difficulties.easy.miss);assert.equal(ta.difficulties.easy.reach,KIDS_RED.tennisEasyReach);assert.ok(KIDS_RED.tennisEasyReach<=3,'a reach a racket can still show');
  // Basketball: weaker rivals, a wider release window; easy and hard keep their computer.
- const ha=after.streetSlam,hb=before.streetSlam;assert.ok(ha.league.baseLevel<hb.league.baseLevel&&ha.league.stageLevel<hb.league.stageLevel&&ha.league.stageLevel>0);
+ const ha=after.streetSlam,hb=before.streetSlam,rival=(l,s)=>l.baseLevel+l.stageLevel*(s-1);assert.ok(ha.league.baseLevel<hb.league.baseLevel&&ha.league.stageLevel>0);
+ // 29/11 (KIDS_RED.hoopsLeague): the rivals start lower and still climb; at stage 30 they are as strong as the first pass made them (66 + .4/stage)
+ for(let s=1;s<30;s++)assert.ok(rival(ha.league,s)<=rival(hb.league,s)-1&&rival(ha.league,s+1)>rival(ha.league,s),`stage ${s}`);assert.ok(Math.abs(rival(ha.league,30)-(66+.4*29))<.5);
  assert.ok(ha.shot.window>hb.shot.window&&ha.shot.window<=.4);assert.deepEqual(ha.ai.difficulty.easy,hb.ai.difficulty.easy);assert.deepEqual(ha.ai.difficulty.hard,hb.ai.difficulty.hard);
  assert.equal(ha.league.userLevel,hb.league.userLevel,'the child\'s own team is not rewritten (it lives in the save)');
 });
@@ -56,8 +58,8 @@ test('ski: stages 1 and 2 start with the shield on, stage 3 and a headless engin
  assert.equal(on.speed,off.speed);assert.deepEqual(on.nextEvents,off.nextEvents,'the course and the speed are the same');
 });
 
-test('racing: the computer drivers corner slower in seasons 1 and 2 only, and only with the flag',()=>{
- assert.deepEqual([...KIDS_RACING.corner],[.78,.82,1,1,1]);
+test('racing: the computer drivers corner slower in seasons 1 to 3 only, and only with the flag',()=>{
+ assert.deepEqual([...KIDS_RACING.corner],[.78,KIDS_RACING_RED.season2,KIDS_RACING_RED.season3,1,1]);assert.ok(KIDS_RACING_RED.season2<.82&&KIDS_RACING_RED.season3<1,'29/11: seasons 2 and 3 eased further');
  for(const season of [1,2,3,5]){const L=createLeague();L.season=season;const plain=raceSetup(L),off=raceSetup(L,{kids:false}),on=raceSetup(L,{kids:true});
   assert.deepEqual(plain,off,'a headless call keeps the calibrated league');
   const ratio=on.stageOverride.aiCorner/off.stageOverride.aiCorner;assert.ok(Math.abs(ratio-KIDS_RACING.corner[season-1])<2e-3,`season ${season}: x${ratio}`);

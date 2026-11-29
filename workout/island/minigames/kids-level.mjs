@@ -12,7 +12,9 @@ const round=(v,d=3)=>+Number(v).toFixed(d);
 export const KIDS_SKI=Object.freeze({startShield:Object.freeze([true,true,false])});
 /** Racing league: the share of the computer drivers' cornering speed per season (1..5). Read by racing-league.mjs raceSetup.
  * Season 1 measured: at 1 the child bots finished 10th to 12th of 12 in every race, at .85 9th to 12th, at .78 3rd to 11th, at .7 first. */
-export const KIDS_RACING=Object.freeze({corner:Object.freeze([.78,.82,1,1,1])});
+/** 29/11/2026, second pass (new names): seasons 2 and 3 measured again with 30 races a cell; see KIDS_RED for the report. */
+export const KIDS_RACING_RED=Object.freeze({season2:.74,season3:.76});
+export const KIDS_RACING=Object.freeze({corner:Object.freeze([.78,KIDS_RACING_RED.season2,KIDS_RACING_RED.season3,1,1])});
 const TENNIS={speed:.33,miss:.14,window:.3,easy:{speed:.62,miss:.26,reach:2.1}};
 export const KIDS_TUNING={
  // Aliens: a seven-year-old lost stage 2 in three runs of four. Two more hits to take on stages 1-10 and one more from stage 11
@@ -37,6 +39,12 @@ export const KIDS_RED=Object.freeze({
  // Tennis, "easy": the seven-year-old lost the ball wide (it reacts in 0.6 s, the rival's corners from stage 20 are 70-97%). A longer reach
  // on "easy" helps the late reaction most: stage 25 at seven 7% -> 50%, stage 30 7% -> 33%; at twelve stage 30 60% -> 63%.
  tennisEasyReach:2.8,
+ // Aliens: stage 10 (the first boss with five kinds) at seven 20% and stages 28-30 7-13%. More hits to take there (on top of the first pass):
+ // stage 10 +3 (20% -> 50%; twelve 67% -> 90%), stages 26-30 +2 (28-30 at seven -> 27-37%, at twelve 63-93%). Stage 25 stays (+2 gave 100% at twelve).
+ alienExtraLives:Object.freeze({10:3,26:2,27:2,28:2,29:2,30:2}),
+ // Basketball: stage 1 at seven 57% (the rival team, not the child's timing: nine and twelve were 63-67%). The rivals start lower and climb
+ // faster to the same stage 30 (66 + .4/stage -> 52 + .88/stage; stage 30: 77.6 -> 77.5): stage 1 at seven 57% -> 93%, stage 5 53% -> 80%.
+ hoopsLeague:Object.freeze({baseLevel:52,stageLevel:.88}),
  // Boars (farm defence), measured for the first time with the headless model tools/boar-kid-model.mjs: from stage 18 a twelve-year-old
  // with a clean winner's shop won 0-40% (sharks, the leviathan, the sieges of chapters 3 and 4). On these stages the robots' hit points and
  // damage are multiplied by the value (bosses too), so a twelve-year-old wins about 45-85% there; stage 6 (sharks and mortars) is eased a
@@ -46,6 +54,8 @@ export const KIDS_RED=Object.freeze({
 });
 export const KIDS_TUNING_RED={
  tennis(b){b.difficulties.easy.reach=KIDS_RED.tennisEasyReach;},
+ streetSlam(b){Object.assign(b.league,KIDS_RED.hoopsLeague);},
+ alienDefense(b){b.levels.forEach((l,i)=>{l.lives+=KIDS_RED.alienExtraLives[i+1]||0;});},
 };
 /** Apply the tuning to a decoded config (data/config.json). Idempotent; returns the same object. */
 export function applyKidsLevel(config,search){
