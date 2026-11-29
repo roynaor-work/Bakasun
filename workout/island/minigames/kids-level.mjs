@@ -45,6 +45,10 @@ export const KIDS_RED=Object.freeze({
  // Basketball: stage 1 at seven 57% (the rival team, not the child's timing: nine and twelve were 63-67%). The rivals start lower and climb
  // faster to the same stage 30 (66 + .4/stage -> 52 + .88/stage; stage 30: 77.6 -> 77.5): stage 1 at seven 57% -> 93%, stage 5 53% -> 80%.
  hoopsLeague:Object.freeze({baseLevel:52,stageLevel:.88}),
+ // Ships: stage 15 (the palace base) at seven 13% and at twelve 20%, lost on the clock; stages 25 and 30 were won (90-100%) but took 7.5 and
+ // 6.3 minutes. Stage 15: base armour .55 -> .4 and its ships 10% fewer hits; stages 21-30: the enemy ships take 40% fewer hits
+ // (stage 25: 452 s -> about 290 s, stage 30: 377 s -> about 250 s).
+ navalBase15:.4,naval15Lives:.9,navalLateLives:.6,
  // Boars (farm defence), measured for the first time with the headless model tools/boar-kid-model.mjs: from stage 18 a twelve-year-old
  // with a clean winner's shop won 0-40% (sharks, the leviathan, the sieges of chapters 3 and 4). On these stages the robots' hit points and
  // damage are multiplied by the value (bosses too), so a twelve-year-old wins about 45-85% there; stage 6 (sharks and mortars) is eased a
@@ -55,6 +59,7 @@ export const KIDS_RED=Object.freeze({
 export const KIDS_TUNING_RED={
  tennis(b){b.difficulties.easy.reach=KIDS_RED.tennisEasyReach;},
  streetSlam(b){Object.assign(b.league,KIDS_RED.hoopsLeague);},
+ navalDuel(b,r){const L=b.levels;L[14].base.armor=KIDS_RED.navalBase15;L[14].enemyLives=r(L[14].enemyLives*KIDS_RED.naval15Lives,2);for(let i=20;i<30;i++)L[i].enemyLives=r(L[i].enemyLives*KIDS_RED.navalLateLives,2);},
  alienDefense(b){b.levels.forEach((l,i)=>{l.lives+=KIDS_RED.alienExtraLives[i+1]||0;});},
 };
 /** Apply the tuning to a decoded config (data/config.json). Idempotent; returns the same object. */

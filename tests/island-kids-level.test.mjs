@@ -23,13 +23,16 @@ test('the flag: on by default, ?kidsLevel=0 turns every change off',()=>{
 test('the changes are the measured ones, only in the games that asked for them',()=>{
  const before=file().minigames,after=applyKidsLevel(file(),'').minigames;
  assert.deepEqual(Object.keys(KIDS_TUNING).sort(),['alienDefense','fireRescue','navalDuel','streetSlam','tennis']);
- assert.deepEqual(Object.keys(KIDS_TUNING_RED).sort(),['alienDefense','streetSlam','tennis'],'the second pass (29/11) touches only these');
+ assert.deepEqual(Object.keys(KIDS_TUNING_RED).sort(),['alienDefense','navalDuel','streetSlam','tennis'],'the second pass (29/11) touches only these');
  for(const id of ['soccer','catchCriminal','islandRacing','alpineRush','boarDefense'])assert.deepEqual(after[id],before[id],id+' is not touched in the config');
  // Aliens: two more hits to take on stages 1-10 and one more after, less fire; the aliens' own hit points stay.
  after.alienDefense.levels.forEach((l,i)=>{const b=before.alienDefense.levels[i];assert.equal(l.lives,b.lives+(i<10?2:1)+(KIDS_RED.alienExtraLives[i+1]||0),`stage ${i+1} lives`);assert.deepEqual({...l,lives:0},{...b,lives:0});});
  assert.ok(after.alienDefense.v9.boltSecondsMult>before.alienDefense.v9.boltSecondsMult);assert.equal(after.alienDefense.v9.hpBase,before.alienDefense.v9.hpBase);assert.equal(after.alienDefense.v9.livesAdd,before.alienDefense.v9.livesAdd);
  // Ships: only the two bases nobody finished.
- for(let i=0;i<30;i++){const a=after.navalDuel.levels[i],b=before.navalDuel.levels[i];if(i===14||i===24){assert.ok(a.base.armor<b.base.armor,`stage ${i+1} base`);assert.deepEqual({...a,base:null},{...b,base:null});}else assert.deepEqual(a,b,`stage ${i+1}`);}
+ // 29/11 (KIDS_RED.naval*): stage 15's ships and stages 21-30's ships take fewer hits; everything else in those stages stays.
+ for(let i=0;i<30;i++){const a=after.navalDuel.levels[i],b=before.navalDuel.levels[i],lives=i===14?KIDS_RED.naval15Lives:i>=20?KIDS_RED.navalLateLives:1;
+  assert.ok(Math.abs(a.enemyLives-b.enemyLives*lives)<.01,`stage ${i+1} enemy lives`);
+  if(i===14||i===24){assert.ok(a.base.armor<b.base.armor,`stage ${i+1} base`);assert.deepEqual({...a,base:null,enemyLives:0},{...b,base:null,enemyLives:0});}else assert.deepEqual({...a,enemyLives:0},{...b,enemyLives:0},`stage ${i+1}`);}
  // Fire: more clock on stages 2-10, the rest as written.
  after.fireRescue.levels.forEach((l,i)=>{const b=before.fireRescue.levels[i];if(i>=1&&i<=9){assert.ok(l.seconds>b.seconds&&l.seconds<=b.seconds*1.31,`stage ${i+1}`);}else assert.equal(l.seconds,b.seconds);assert.deepEqual({...l,seconds:0},{...b,seconds:0});});
  // Tennis: stage 1 keeps its speed, the climb is gentler and still a climb; normal and hard keep their factors.
