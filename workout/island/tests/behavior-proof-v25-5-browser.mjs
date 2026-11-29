@@ -30,7 +30,7 @@ const save=(name,data)=>writeFile(dir+name+'.json',JSON.stringify(data,null,1)+'
 function installSpeechSpy(){
  if(window.__proof)return;
  const vis=sel=>{for(const n of document.querySelectorAll(sel))if(n.checkVisibility?.({opacityProperty:true,visibilityProperty:true}))return true;return false;};
- const phase=()=>{if(vis('[data-action=game-understood]'))return 'card-open';if(vis('[data-action=game-again],[data-action=game-next-stage]'))return 'card-result';
+ const phase=()=>{if(vis('[data-action=game-understood]'))return 'card-open';if(vis('[data-action=game-again],[data-action=game-next-stage]'))return 'card-result';if(vis('.catch-help'))return 'card-help';
   const s=window.__island?.games?.current?.session?.snapshot;if(s)return s.result?'result':'play';return 'shell';};
  const log=window.__proof={calls:[],phase,game:null,trigger:null};
  const rec=(kind,detail)=>log.calls.push({kind,detail:String(detail||'').slice(0,90),phase:phase(),game:log.game,trigger:log.trigger,time:+(window.__island?.games?.current?.session?.snapshot?.time||0).toFixed?.(2)||0});
@@ -118,7 +118,7 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
 
  // ================================================================== speech
  if(PROOF==='speech'){
-  await page.evaluate(installSpeechSpy);await page.evaluate(()=>{try{localStorage.setItem('island.sound','on');}catch{}});
+  await page.evaluate(installSpeechSpy);await page.evaluate(()=>{try{localStorage.setItem('island.sound','on');}catch{}const e=window.__island.engine;if(!e.state.buildings.some(b=>b.typeId==='basketball')){let done=false;for(let z=0;z<e.state.world.size&&!done;z++)for(let x=0;x<e.state.world.size&&!done;x++)if(e.place('basketball',x,z).ok)done=true;}});
   const all=['navalDuel','alienDefense','fireRescue','soccer','islandRacing','tennis','streetSlam','alpineRush','catchCriminal','boarDefense'];
   const games=(process.env.SPEECH_GAMES||all.join(',')).split(',').filter(Boolean),secs=Number(process.env.SPEECH_SECONDS)||25,navalSecs=Number(process.env.NAVAL_SECONDS)||160;
   const rows=[];
@@ -134,10 +134,11 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     for(let i=0;i<300&&!await page.evaluate(()=>Boolean(window.__island.games.current?.session?.snapshot));i++)await tick(100);
     for(const sel of ['[data-action=racing-intro-go]'])if(await page.locator(sel+':visible').count()){await page.evaluate(()=>{window.__proof.trigger='intro go';});await page.locator(sel).first().tap();await tick(100);}
    }catch(e){started=false;err=e.message.slice(0,160);}
-   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false,stall=0;
+   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false,stall=0,stallInfo=null;
    while(started){
     const s=await snap().catch(()=>null);if(!s||s.result)break;
-    const now=Number(s.time)||0;if(t0===null)t0=now;t=now-t0;if(t>=limit)break;
+    // seconds of play = the page clock ticked while the game ran (every game keeps its own clock field, some none); the game clock, when there is one, only detects a stall
+    const now=Number(s.time??s.elapsed??s.raceTime)||0;if(t0===null)t0=now;if(t>=limit)break;
     // the child's finger: every visible, enabled button of the game screen in turn (not pause, exit or sound), and taps on the field
     const targets=await page.evaluate(()=>{const scr=document.querySelector('.game-screen');if(!scr)return [];const out=[];
      for(const b of scr.querySelectorAll('button,[role=button]')){if(b.disabled||!b.checkVisibility?.({opacityProperty:true,visibilityProperty:true}))continue;const a=(b.dataset.action||'')+' '+(b.className||'')+' '+(b.getAttribute('aria-label')||'');
@@ -149,11 +150,11 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     if(id==='navalDuel'){const main=targets.filter(b=>/lock|shoot|fire/i.test(b.label));if(main.length&&k%8!==7)list=main;}
     const p=list[k++%list.length];
     await page.evaluate(l=>{window.__proof.trigger=l;},p.label);
-    await touch('touchStart',[{x:p.x,y:p.y,id:7}]);await tick(id==='navalDuel'&&/shoot|fire|lock/i.test(p.label)?380:120);await touch('touchEnd',[]);taps++;
-    await tick(260);
+    const hold=id==='navalDuel'&&/shoot|fire|lock/i.test(p.label)?380:120;await touch('touchStart',[{x:p.x,y:p.y,id:7}]);await tick(hold);await touch('touchEnd',[]);taps++;
+    await tick(260);t+=(hold+260)/1000;
     if(!shotDone&&t>6){shotDone=true;await capture(`speech-${id}-play`);}
     // the game clock stood still: close an open weapon menu or a pause sheet; give up after a long stall
-    if(now===lastTime){stall++;if(stall>=3){if(await page.locator('[data-action=game-resume]:visible').count())await page.locator('[data-action=game-resume]:visible').first().tap().catch(()=>{});else if(await page.locator('[data-weapon-menu=true] .naval-weapon-picker').count())await page.locator('.naval-weapon-picker').first().tap().catch(()=>{});await tick(300);}if(stall>=14)break;}else stall=0;lastTime=now;
+    if(now&&now===lastTime){stall++;if(stall>=3){if(await page.locator('[data-action=game-resume]:visible').count())await page.locator('[data-action=game-resume]:visible').first().tap().catch(()=>{});else if(await page.locator('[data-weapon-menu=true] .naval-weapon-picker').count())await page.locator('.naval-weapon-picker').first().tap().catch(()=>{});await tick(300);}if(stall===14){await capture(`speech-${id}-stall`);stallInfo=await page.evaluate(()=>{const s=window.__island.games.current?.session?.snapshot||{};const o={};for(const [k,v] of Object.entries(s))if(v===null||['number','string','boolean'].includes(typeof v))o[k]=v;o.modals=[...document.querySelectorAll('.game-pause-sheet,.modal,[role=dialog]')].filter(n=>n.checkVisibility?.()).map(n=>n.className.slice(0,40));return o;});say('stall '+JSON.stringify(stallInfo).slice(0,600));}if(stall>=60)break;}else stall=0;lastTime=now;
    }
    const final=await snap().catch(()=>null);
    if(final?.result){await page.evaluate(()=>{window.__proof.trigger='result';});for(let i=0;i<20&&!await page.locator('[data-action=game-again]:visible').count();i++)await tick(300);await tick(2500);await capture(`speech-${id}-result`);}
@@ -162,7 +163,7 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
    const playSpeak=by('play',['speak']),cardSpeak=calls.filter(c=>c.kind==='speak'&&c.phase!=='play');
    const playVoiceFiles=calls.filter(c=>c.phase==='play'&&['media-play','buffer-start','new-audio'].includes(c.kind)&&VOICE_FILE.test(c.detail));
    const files={};for(const c of calls)if(['media-play','buffer-start'].includes(c.kind)){const key=c.phase+' '+c.detail;files[key]=(files[key]||0)+1;}
-   const row={game:id,started,error:err,gameSeconds:+t.toFixed(1),taps,result:final?.result?.outcome||final?.result||null,
+   const row={game:id,started,error:err,stallInfo,gameSeconds:+t.toFixed(1),gameClock:t0===null?null:+((Number(final?.time??final?.elapsed??final?.raceTime)||lastTime)-t0).toFixed(1),taps,result:final?.result?.outcome||final?.result||null,
     speakInPlay:playSpeak.length,speakInCards:cardSpeak.length,utterancesInPlay:by('play',['utterance']).length,voiceFilesInPlay:playVoiceFiles.length,
     playSpeakSample:playSpeak.slice(0,6).map(c=>({at:c.time,text:c.detail,trigger:c.trigger})),cardSpeakSample:cardSpeak.slice(0,4).map(c=>({phase:c.phase,text:c.detail,trigger:c.trigger})),
     voiceFileSample:playVoiceFiles.slice(0,6),soundFiles:files};
