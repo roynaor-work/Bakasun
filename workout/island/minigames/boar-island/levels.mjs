@@ -6,6 +6,12 @@
 // `?boarsLevels=20` = only the patch's 20 stages with its provisional upgrades.
 import { enemyStats, fam, isBoss, wavePlan, waveWeather, WEATHER } from './chain.mjs';
 import { BOARS_V1 } from './levels-v1-data.mjs';
+import { KIDS_RED, kidsLevelEnabled } from '../kids-level.mjs?v=island-v2-20261107-28';
+
+/** Kids level (29/11/2026): inside the game's frame the late stages are eased (KIDS_RED.boarEase); `?kidsLevel=0` and a headless call
+ * (no address) keep every stage as written. */
+export const KIDS_LEVEL = typeof globalThis.location === 'object' && kidsLevelEnabled(globalThis.location.search);
+export const kidsEase = (wave, kids = KIDS_LEVEL) => (kids && KIDS_RED.boarEase[wave]) || 1;
 
 export const PATCH_ONLY = (() => {
   try { return new URLSearchParams(globalThis.location?.search || '').get('boarsLevels') === '20'; } catch { return false; }
@@ -155,16 +161,16 @@ export function levelPlan(wave) {
   }));
 }
 
-export function levelEnemyStats(kind, wave) {
+export function levelEnemyStats(kind, wave, { kids = KIDS_LEVEL } = {}) {
   const level = levelFor(wave);
   const stats = enemyStats(kind, level?.v1 ? BOARS_V1.statReferenceWave : wave);
   if (!level) return stats;
-  const { hp, speed, damage, bossHp } = level.difficulty;
+  const { hp, speed, damage, bossHp } = level.difficulty, ease = kidsEase(wave, kids);
   return {
     ...stats,
-    hp: level.v1 && bossHp && isBoss(kind) ? bossHp : Math.round(stats.hp * hp),
+    hp: Math.round((level.v1 && bossHp && isBoss(kind) ? bossHp : Math.round(stats.hp * hp)) * ease),
     speed: stats.speed * speed,
-    damage: Math.round(stats.damage * damage * 10) / 10,
+    damage: Math.round(stats.damage * damage * ease * 10) / 10,
   };
 }
 

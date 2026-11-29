@@ -191,4 +191,11 @@ GAMES.tennis={stages:[1,3,5,10,15,20,25,30],play({config,stage,seed,profile:p}){
  const res=s.result||m.result;
  return {win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
 }};
+// ---- Boars / farm defence (the embedded campaign, 40 stages; a headless model of game.js, tools/boar-kid-model.mjs) -------------------
+import {playBoarStage,boarGear} from './boar-kid-model.mjs';
+GAMES.boar={stages:[1,2,3,5,8,10,13,15,18,20,23,25,28,30,33,35,38,40],play({stage,seed,profile:p,kids}){
+ // KIDS_BOAR_NOGEAR=1: a child that bought nothing in the shop
+ const r=playBoarStage({stage,seed,profile:p,gear:boarGear(stage,{buy:!process.env.KIDS_BOAR_NOGEAR}),kids:!!kids});
+ return {win:r.win,seconds:r.seconds,failAt:r.failAt,errors:r.taken,hazards:r.spawned,note:r.note+' hp'+r.hpLeft};
+}};
 //@@NEXT

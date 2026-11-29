@@ -105,3 +105,42 @@ test('targets, aliens: a seven-year-old clears stages 1 and 2 in most first trie
  const s1=await measure('aliens',1,'k7',true,8),s2=await measure('aliens',2,'k7',true,8),old=await measure('aliens',2,'k7',false,8);
  assert.ok(s1.win>=75,`stage 1: ${s1.win}%`);assert.ok(s2.win>=75,`stage 2: ${s2.win}%`);assert.ok(old.win<s2.win,`before: ${old.win}%`);
 });
+
+// ---- Boars / farm defence (29/11/2026): the headless model of game.js and the eased late stages -----------------------------------------
+import {BOAR_RULES,playBoarStage,boarGear} from '../workout/island/tools/boar-kid-model.mjs';
+import {levelEnemyStats,kidsEase} from '../workout/island/minigames/boar-island/levels.mjs';
+
+test('boars model: every rule it re-states is still the one game.js runs',()=>{
+ const game=readFileSync(new URL('minigames/boar-island/game.js',island),'utf8'),R=BOAR_RULES,d=v=>String(v).replace(/^(-?)0\./,'$1.');
+ const r=([a,b])=>`rand(${d(a)},${d(b)})`,pairs=[
+  ['mortar',`kind==='mortar'?${r(R.stopZ.mortar)}`],['drone',`kind==='drone'?${r(R.stopZ.drone)}`],['shark',`kind==='shark'?${r(R.stopZ.shark)}`],['manta',`kind==='manta'?${r(R.stopZ.manta)}`],
+  ['crab',`kind==='crab'?${r(R.stopZ.crab)}`],['king',`kind==='king'?${R.stopZ.king[0]}`],['turtle',`kind==='turtle'?${R.stopZ.turtle[0]}`],['leviathan',`kind==='leviathan'?${R.stopZ.leviathan[0]}`],
+  ['hive',`e.stopZ=${R.stopZ.hive[0]}`],['ground',`:${r(R.stopZ.ground)}`],['spawn',r(R.spawnZ)],['boss entry',`${R.bossZ}:`],['raft','shoreZ(pos.x)-5'],
+  ['first attack',`attack:${R.firstAttack}`],['first fire',`fireTimer:${r(R.firstFire)}`],['melee',`e.attack=${r(R.melee)}`],['king melee',`e.attack=${R.kingMelee}`],['turtle melee',`e.attack=${R.turtleMelee}`],
+  ['mortar fire',`e.fireTimer=${r(R.mortarEvery)}`],['drone fire',`e.fireTimer=${r(R.droneEvery)}`],['crab fire',`e.fireTimer=${r(R.crabEvery)}`],['king shells',`e.fireTimer=${r(R.kingShell)}`],
+  ['king shell damage',`launchShell(tmp.clone(),'shell',${R.kingShellDamage})`],['hive bomb',`e.fireTimer=${r(R.hiveBomb)}`],['hive spawn',`e.spawnTimer=e.rage?${R.hiveSpawn[1]}:${R.hiveSpawn[0]}`],['hive drones',`e.rage?${R.hiveDrones[1]}:${R.hiveDrones[0]}`],
+  ['turtle shell',`t.timer=${r(R.turtleShell)}`],['turtle shell damage',`e.damage*${d(R.turtleShellShare)}`],['turret hp',`t.hp=t.maxHp=e.maxHp*${d(R.turretShare)}`],
+  ['shark torpedo',`e.st>${R.sharkTorpedoAt}&&!e.fired`],['shark surface',`e.st>${R.sharkSurface}`],['shark dive',`e.st>${R.sharkDive}`],['manta mark',`e.st>${R.mantaMark.toFixed(1)}`],['manta dive',`${R.mantaDive}*slow*dt`],
+  ['leviathan rise',`e.st>${R.levRise}`],['leviathan surface',`e.rage?${R.levSurface[1]}:${R.levSurface[0]}`],['leviathan dive',`e.st>${R.levDive}`],['leviathan cruise',`e.rage?${R.levCruise[1].toFixed(1)}:${R.levCruise[0]}`],
+  ['frozen',`const slow=frozen?${d(R.frozen)}:1`],['shells frozen',`frostTimer>0?${d(R.shellFrozen)}:1`],['last stand',`stats(save).hp*${d(R.lastStand)}`],
+  ['rocket',`p.st.rocket*${d(R.rocketShare)}`],['missiles',`i<${R.rocketMissiles};i++)later(`],['fury',`furyTimer=${R.furyTime}`],['fury kill',`(perk==='charge'?16:${R.furyKill})`],['fury hit',`(perk==='charge'?2.4:${R.furyHit})`],
+  ['clear',`clearTimer=${R.clearDelay}`],['shell flight',"type==='torpedo'?dist/15:type==='bomb'?2.2+dist/90:2.6+dist/80"]];
+ for(const [name,text] of pairs)assert.ok(game.includes(text),`${name}: game.js no longer has "${text}"`);
+});
+
+test('boars: the late stages are eased only with the kids level, inside the frame, and ?kidsLevel=0 reaches the frame',()=>{
+ assert.equal(kidsEase(35,false),1);assert.equal(kidsEase(1,true),1);assert.equal(kidsEase(35,true),KIDS_RED.boarEase[35]);
+ for(const [stage,m] of Object.entries(KIDS_RED.boarEase)){assert.ok((Number(stage)>=18||Number(stage)===6)&&m>=.45&&m<1,`stage ${stage}: x${m}`);
+  for(const kind of ['scout','shark','leviathan','turtle']){const off=levelEnemyStats(kind,+stage,{kids:false}),on=levelEnemyStats(kind,+stage,{kids:true});
+   assert.ok(on.hp<off.hp&&on.damage<=off.damage,`stage ${stage} ${kind}`);assert.equal(on.speed,off.speed);assert.equal(on.reward,off.reward,'the coins stay');}}
+ for(let s=1;s<=17;s++)if(s!==6)assert.deepEqual(levelEnemyStats('heavy',s,{kids:true}),levelEnemyStats('heavy',s,{kids:false}),`stage ${s} as written`);
+ assert.deepEqual(levelEnemyStats('king',25),levelEnemyStats('king',25,{kids:false}),'a headless call (no address) keeps the stage as written');
+ const session=readFileSync(new URL('minigames/boar-session.mjs',island),'utf8');assert.match(session,/get\('kidsLevel'\)==='0'\)url\.searchParams\.set\('kidsLevel','0'\)/);
+ assert.match(readFileSync(new URL('minigames/boar-island/levels.mjs',island),'utf8'),/from '\.\.\/kids-level\.mjs\?v=island-v2-20261107-28'/);
+});
+
+test('targets, boars (model): stage 1 for a seven-year-old, and a twelve-year-old can win the eased late stages without them turning trivial',()=>{
+ const win=(stage,p,kids,n=12)=>{let w=0;for(let seed=1;seed<=n;seed++)w+=playBoarStage({stage,seed,profile:PROFILES[p],gear:boarGear(stage),kids}).win?1:0;return Math.round(100*w/n);};
+ assert.ok(win(1,'k7',true)>=80,'stage 1 at seven');assert.ok(win(5,'k7',true)>=60,'stage 5 at seven');
+ for(const stage of [20,30,40]){const on=win(stage,'k12',true),off=win(stage,'k12',false);assert.ok(on>=40&&on<=90,`stage ${stage} at twelve: ${on}%`);assert.ok(off<=20,`before: ${off}%`);}
+});

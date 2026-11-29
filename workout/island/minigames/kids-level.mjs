@@ -37,6 +37,12 @@ export const KIDS_RED=Object.freeze({
  // Tennis, "easy": the seven-year-old lost the ball wide (it reacts in 0.6 s, the rival's corners from stage 20 are 70-97%). A longer reach
  // on "easy" helps the late reaction most: stage 25 at seven 7% -> 50%, stage 30 7% -> 33%; at twelve stage 30 60% -> 63%.
  tennisEasyReach:2.8,
+ // Boars (farm defence), measured for the first time with the headless model tools/boar-kid-model.mjs: from stage 18 a twelve-year-old
+ // with a clean winner's shop won 0-40% (sharks, the leviathan, the sieges of chapters 3 and 4). On these stages the robots' hit points and
+ // damage are multiplied by the value (bosses too), so a twelve-year-old wins about 45-85% there; stage 6 (sharks and mortars) is eased a
+ // little for the seven-year-old (47% -> 77%); the other stages stay as written.
+ // Read by boar-island/levels.mjs (inside the game's frame; boar-session.mjs forwards ?kidsLevel=0).
+ boarEase:Object.freeze({6:.9,18:.96,19:.79,20:.85,28:.94,30:.78,31:.89,32:.83,33:.85,34:.92,35:.55,36:.62,37:.59,38:.59,39:.63,40:.48}),
 });
 export const KIDS_TUNING_RED={
  tennis(b){b.difficulties.easy.reach=KIDS_RED.tennisEasyReach;},
