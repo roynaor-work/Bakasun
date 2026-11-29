@@ -262,6 +262,7 @@ export class ActivityInterface {
     if(this.requireBuilding(id))return;
     const game=this.engine.registry.minigames.get(id),p=this.engine.state.minigameProgress[id];
     const outer=this.modal(game.title,'minigame.progressHint');outer.dataset.stageMap=id;let dialog=outer;
+    if(openStagesOn()){const hint=outer.querySelector?.('.modal-subtitle');if(hint)hint.textContent='כל השלבים פתוחים. בוחרים שלב ומשחקים.';}
     // Racing is a league now (racing-v11): no level or stage picker. The saved stages stay in the save untouched; ?racingLevels=1 shows the old map again.
     if(id==='islandRacing'&&this.racingLeagueOnly()&&!openStagesOn()){this.racingLeagueCard(outer);outer.append(button('חזרה למשחק','game-home-back',()=>this.gameHome(id),'adventure-back'));return;}
     let clubLayout;

@@ -126,7 +126,7 @@ test('patched island city missions browser flow', { skip: !enabled, timeout: 300
   });
 
   await t.test('native fire and crime stages, reward, learning lock and reload', async () => {
-    const { page, context, audit, pageErrors, url } = await openCity(browser, server, { width: 844, height: 390 });
+    const { page, context, audit, pageErrors, url } = await openCity(browser, server, { width: 844, height: 390 }, { morningLearning: '1' }); // v25.5: the learning lock is opt-in
     try {
       await page.evaluate(firstEventAfter => {
         const { engine } = window.__island;

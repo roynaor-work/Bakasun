@@ -15,7 +15,7 @@ export class CityAccess{
     Object.assign(this,{ui,engine,games,learning});this.events=new AbortController();
     this.bar=node('nav','city-quick-access');this.bar.setAttribute('aria-label','הפעולות שלי');
     for(const [id,label,fn]of [['games','משחקים',()=>games.menu()],['scores','הדירוג שלי',()=>this.scores()],['training','אימון',()=>this.training()],['learning','למידה',()=>learning.daily()]]){
-      const b=button('',`quick-${id}`,()=>{this.prepare();fn();},'city-quick-button');b.append(icon(id),node('strong','',label));b.setAttribute('aria-label',label);if(id==='games')b.hidden=ui.data.featureFlags.minigames===false;if(id==='learning'&&!morningLearningOn())b.hidden=true;/* v25.5: the button opens the daily mission; ?morningLearning=1 shows it again */this.bar.append(b);
+      const b=button('',`quick-${id}`,()=>{this.prepare();fn();},'city-quick-button');b.append(icon(id),node('strong','',label));b.setAttribute('aria-label',label);if(id==='games')b.hidden=ui.data.featureFlags.minigames===false;if(id==='learning'&&!morningLearningOn()){b.hidden=true;this.bar.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';}/* v25.5: the button opens the daily mission; ?morningLearning=1 shows it again */this.bar.append(b);
     }
     ui.root.append(this.bar);
     this.controls=node('div','city-map-controls');

@@ -199,7 +199,7 @@ test('browser, fresh save: every stage of every game can be picked and no learni
 
 test('browser, boar island: every level card is a button',{skip:!enabled,timeout:600000},async t=>{
   const f=await open(t),{page}=f;
-  await page.evaluate(()=>window.__island.games.gameHome('boarDefense'));
+  await page.evaluate(()=>window.__island.games.launch('boarDefense',undefined,1));
   const frame=page.frameLocator('iframe.boar-game-frame');
   assert.match(await page.locator('iframe.boar-game-frame').getAttribute('src'),/[?&]openStages=1(&|$)/);
   await frame.locator('#start').click({timeout:240000});
@@ -232,7 +232,7 @@ test('browser, ?openStages=0&morningLearning=1: the locks and the daily mission 
   await f.stageMap('alpineRush');
   await page.locator('[data-alpine-league] [data-action=alpine-league-theme]').first().waitFor();
   assert.equal(await page.locator('[data-action=alpine-league-theme]:disabled').count(),5);
-  await page.evaluate(()=>window.__island.games.gameHome('boarDefense'));
+  await page.evaluate(()=>window.__island.games.launch('boarDefense',undefined,1));
   assert.doesNotMatch(await page.locator('iframe.boar-game-frame').getAttribute('src'),/openStages/);
   await f.clean();
 });
