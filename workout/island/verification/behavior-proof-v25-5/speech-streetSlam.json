@@ -3,11 +3,12 @@
  "rows": [
   {
    "game": "streetSlam",
-   "started": false,
-   "error": "locator.getAttribute: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.game-screen')\u001b[22m\n",
+   "started": true,
+   "error": null,
    "stallInfo": null,
-   "gameSeconds": 0,
-   "taps": 0,
+   "gameSeconds": 12.2,
+   "gameClock": 0,
+   "taps": 32,
    "result": null,
    "speakInPlay": 0,
    "speakInCards": 0,
@@ -16,7 +17,9 @@
    "playSpeakSample": [],
    "cardSpeakSample": [],
    "voiceFileSample": [],
-   "soundFiles": {}
+   "soundFiles": {
+    "play (decoded earlier or synthesised)": 7
+   }
   }
  ]
 }

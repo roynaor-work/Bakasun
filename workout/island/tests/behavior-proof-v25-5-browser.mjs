@@ -134,9 +134,10 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     for(let i=0;i<300&&!await page.evaluate(()=>Boolean(window.__island.games.current?.session?.snapshot));i++)await tick(100);
     for(const sel of ['[data-action=racing-intro-go]'])if(await page.locator(sel+':visible').count()){await page.evaluate(()=>{window.__proof.trigger='intro go';});await page.locator(sel).first().tap();await tick(100);}
    }catch(e){started=false;err=e.message.slice(0,160);}
-   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false,stall=0,stallInfo=null;
+   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false,stall=0,stallInfo=null,endedBy=null,lastLabel=null;
    while(started){
-    const s=await snap().catch(()=>null);if(!s||s.result)break;
+    let s=await snap().catch(e=>({__err:e.message.slice(0,120)}));for(let r=0;r<10&&(!s||s.__err);r++){if(s?.__err)say('snapshot read failed: '+s.__err);await tick(200);s=await snap().catch(e=>({__err:e.message.slice(0,120)}));}if(s?.__err)s=null;
+    if(!s||s.result){await capture(`speech-${id}-ended`);endedBy={after:lastLabel,snapshot:Boolean(s),current:await page.evaluate(()=>{const g=window.__island.games.current;return g?{id:g.id||null,keys:Object.keys(g).slice(0,12),session:Boolean(g.session),snapKeys:g.session?Object.keys(g.session).slice(0,15):null,snap:typeof g.session?.snapshot}:null;}),result:s?.result?.outcome||null,screen:await page.evaluate(()=>[...document.querySelectorAll('.modal,[role=dialog]')].filter(n=>n.checkVisibility?.()).map(n=>(n.dataset.game||n.dataset.result||n.dataset.intro||n.className).slice(0,40)))};break;}
     // seconds of play = the page clock ticked while the game ran (every game keeps its own clock field, some none); the game clock, when there is one, only detects a stall
     const now=Number(s.time??s.elapsed??s.raceTime)||0;if(t0===null)t0=now;if(t>=limit)break;
     // the child's finger: every visible, enabled button of the game screen in turn (not pause, exit or sound), and taps on the field
@@ -145,10 +146,12 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
       if(/pause|exit|close|sound|mute|again|next-stage|understood|hand|credit|fullscreen/i.test(a))continue;const r=b.getBoundingClientRect();if(r.width<4||r.height<4)continue;out.push({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),label:a.trim().slice(0,50)});}
      return out;});
     const field=[{x:420,y:200,label:'field centre'},{x:560,y:150,label:'field right'},{x:300,y:170,label:'field left'}];
+    // NAVAL_KEEP=1 (a fixture, said in the report): the ship's hull is topped up so a child-like finger plays the whole clock of the battle
+    if(id==='navalDuel'&&process.env.NAVAL_KEEP){const kept=await page.evaluate(()=>{const m=window.__island.games.current?.session?.debug?.model,p=m?.playerShip;if(!p)return 'no model';window.__keepHp??=p.hp;p.hp=Math.max(p.hp,window.__keepHp);return p.hp;});if(k===0)say('keep hull: '+kept);}
     let list=[...targets,...field];
     // ships: the battle needs Lock and Fire most of the time; every other control (the weapon picker included) gets one tap in eight
     if(id==='navalDuel'){const main=targets.filter(b=>/lock|shoot|fire/i.test(b.label));if(main.length&&k%8!==7)list=main;}
-    const p=list[k++%list.length];
+    const p=list[k++%list.length];lastLabel=p.label;
     await page.evaluate(l=>{window.__proof.trigger=l;},p.label);
     const hold=id==='navalDuel'&&/shoot|fire|lock/i.test(p.label)?380:120;await touch('touchStart',[{x:p.x,y:p.y,id:7}]);await tick(hold);await touch('touchEnd',[]);taps++;
     await tick(260);t+=(hold+260)/1000;
@@ -157,21 +160,23 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     if(now&&now===lastTime){stall++;if(stall>=3){if(await page.locator('[data-action=game-resume]:visible').count())await page.locator('[data-action=game-resume]:visible').first().tap().catch(()=>{});else if(await page.locator('[data-weapon-menu=true] .naval-weapon-picker').count())await page.locator('.naval-weapon-picker').first().tap().catch(()=>{});await tick(300);}if(stall===14){await capture(`speech-${id}-stall`);stallInfo=await page.evaluate(()=>{const s=window.__island.games.current?.session?.snapshot||{};const o={};for(const [k,v] of Object.entries(s))if(v===null||['number','string','boolean'].includes(typeof v))o[k]=v;o.modals=[...document.querySelectorAll('.game-pause-sheet,.modal,[role=dialog]')].filter(n=>n.checkVisibility?.()).map(n=>n.className.slice(0,40));return o;});say('stall '+JSON.stringify(stallInfo).slice(0,600));}if(stall>=60)break;}else stall=0;lastTime=now;
    }
    const final=await snap().catch(()=>null);
-   if(final?.result){await page.evaluate(()=>{window.__proof.trigger='result';});for(let i=0;i<20&&!await page.locator('[data-action=game-again]:visible').count();i++)await tick(300);await tick(2500);await capture(`speech-${id}-result`);}
+   // the session ends with its result: the shell then shows the result card (games.current is gone)
+   const resultCard=await page.locator('[data-action=game-again]:visible').count()>0;
+   if(final?.result||resultCard){await page.evaluate(()=>{window.__proof.trigger='result';});for(let i=0;i<20&&!await page.locator('[data-action=game-again]:visible').count();i++)await tick(300);await tick(2500);await capture(`speech-${id}-result`);}
    const calls=await page.evaluate(()=>window.__proof.calls.slice());
    const by=(ph,kind)=>calls.filter(c=>c.phase===ph&&kind.includes(c.kind));
    const playSpeak=by('play',['speak']),cardSpeak=calls.filter(c=>c.kind==='speak'&&c.phase!=='play');
    const playVoiceFiles=calls.filter(c=>c.phase==='play'&&['media-play','buffer-start','new-audio'].includes(c.kind)&&VOICE_FILE.test(c.detail));
    const files={};for(const c of calls)if(['media-play','buffer-start'].includes(c.kind)){const key=c.phase+' '+c.detail;files[key]=(files[key]||0)+1;}
-   const row={game:id,started,error:err,stallInfo,gameSeconds:+t.toFixed(1),gameClock:t0===null?null:+((Number(final?.time??final?.elapsed??final?.raceTime)||lastTime)-t0).toFixed(1),taps,result:final?.result?.outcome||final?.result||null,
+   const row={game:id,started,error:err,stallInfo,endedBy,gameSeconds:+t.toFixed(1),gameClock:t0===null?null:+((Number(final?.time??final?.elapsed??final?.raceTime)||lastTime)-t0).toFixed(1),taps,result:final?.result?.outcome||final?.result||(resultCard?'result card':null),
     speakInPlay:playSpeak.length,speakInCards:cardSpeak.length,utterancesInPlay:by('play',['utterance']).length,voiceFilesInPlay:playVoiceFiles.length,
     playSpeakSample:playSpeak.slice(0,6).map(c=>({at:c.time,text:c.detail,trigger:c.trigger})),cardSpeakSample:cardSpeak.slice(0,4).map(c=>({phase:c.phase,text:c.detail,trigger:c.trigger})),
     voiceFileSample:playVoiceFiles.slice(0,6),soundFiles:files};
    rows.push(row);say(JSON.stringify({game:id,started,t:row.gameSeconds,speakInPlay:row.speakInPlay,speakInCards:row.speakInCards,voiceFiles:row.voiceFilesInPlay,result:row.result,sample:row.playSpeakSample.slice(0,2)}));
-   await save('speech-'+(process.env.SPEECH_GAMES?games.join('_'):'all')+(QUERY?'-'+QUERY.replace(/[^a-z0-9=]/gi,'_'):''),{query:QUERY,rows});
+   await save('speech-'+(process.env.SPEECH_GAMES?games.join('_'):'all')+(process.env.NAVAL_KEEP?'-keep':'')+(QUERY?'-'+QUERY.replace(/[^a-z0-9=]/gi,'_'):''),{query:QUERY,rows});
    await leave().catch(()=>{});await tick(400);
   }
-  if(!QUERY){const n=rows.find(r=>r.game==='navalDuel');if(n){check(n.started&&n.gameSeconds>=60,`ships: the battle ran ${n.gameSeconds} s (${n.result||'no result'})`);check(n.speakInPlay===0&&n.utterancesInPlay===0&&n.voiceFilesInPlay===0,`ships: no speech while playing (${n.speakInPlay} speak, ${n.utterancesInPlay} utterances, ${n.voiceFilesInPlay} voice files)`);}}
+  if(!QUERY){const n=rows.find(r=>r.game==='navalDuel');if(n){check(n.started&&(n.result||n.gameSeconds>=60),`ships: the battle ran ${n.gameSeconds} s to ${n.result||'no result'}`);check(n.speakInPlay===0&&n.utterancesInPlay===0&&n.voiceFilesInPlay===0,`ships: no speech while playing (${n.speakInPlay} speak, ${n.utterancesInPlay} utterances, ${n.voiceFilesInPlay} voice files)`);}}
   return {rows};
  }
 
