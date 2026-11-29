@@ -109,6 +109,8 @@ test('targets, fire: a seven-year-old that bought nothing still finishes stage 2
 test('targets, aliens: a seven-year-old clears stages 1 and 2 in most first tries',async()=>{
  const s1=await measure('aliens',1,'k7',true,8),s2=await measure('aliens',2,'k7',true,8),old=await measure('aliens',2,'k7',false,8);
  assert.ok(s1.win>=75,`stage 1: ${s1.win}%`);assert.ok(s2.win>=75,`stage 2: ${s2.win}%`);assert.ok(old.win<s2.win,`before: ${old.win}%`);
+ // 29/11 (KIDS_RED.alienExtraLives): the first five-kind boss, stage 10, at seven 13% of 8 without the kids level, 40% or more with it.
+ const s10=await measure('aliens',10,'k7',true,8),old10=await measure('aliens',10,'k7',false,8);assert.ok(s10.win>=40,`stage 10: ${s10.win}%`);assert.ok(old10.win<=25,`before: ${old10.win}%`);
 });
 
 // ---- Boars / farm defence (29/11/2026): the headless model of game.js and the eased late stages -----------------------------------------
