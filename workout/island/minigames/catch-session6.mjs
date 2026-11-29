@@ -1,4 +1,5 @@
 import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {toolVoiceEnabled} from './tool-voice-v255.mjs?v=island-v2-20261107-28';
 import {catchPracticeStyle, mountCatchPractice} from './catch-kid-practice.mjs?v=island-v2-20261107-28';
 import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-28';
 import {createChaseEngine6, STRINGS as CHASE_STRINGS} from './catch-chase6.mjs?v=island-v2-20261107-28';
@@ -243,7 +244,8 @@ export function runCatchSession6(ctx) {
       else b.append(svg(tool.icon || tool.id, 26), node('span', '', t(tool.title)));
       b.addEventListener('click', () => {
         if(!selectTool(tool.id)||!example)return;
-        try { if(localStorage.getItem('island.sound')!=='off')kidSpeak(example.voice); } catch { /* drawing remains */ }
+        // v25.5: no speech during play (tool-voice-v255.mjs); ?toolVoice=1 speaks the net's sentence again.
+        try { if(toolVoiceEnabled()&&localStorage.getItem('island.sound')!=='off')kidSpeak(example.voice); } catch { /* drawing remains */ }
       });
       toolBar.append(b); return b;
     });

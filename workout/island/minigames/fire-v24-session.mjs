@@ -5,6 +5,7 @@
  * the finger is, with help onto the nearest fire); the rescue button activates the next action when available. The model is fire-v24-interior.mjs, the
  * picture is fire-v24-scene.mjs. Nothing is written to the save. */
 import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-28';
+import {toolVoiceEnabled} from './tool-voice-v255.mjs?v=island-v2-20261107-28';
 import {createInteriorModel,clockBand} from './fire-v24-interior.mjs?v=island-v2-20261107-28';
 import {createInteriorScene} from './fire-v24-scene.mjs?v=island-v2-20261107-28';
 import {createG2nAudio} from './g2n-audio.mjs?v=island-v2-20261107-28';
@@ -73,7 +74,8 @@ export function runFireV24Interior(ctx,{plan,tutorial=false,onDone,createScene=c
       const picture=el('span','',illustration);picture.setAttribute('aria-hidden','true');
       toolPreview.replaceChildren(picture,document.createTextNode(description));
       toolPreviewUntil=model.time+3;
-      try { if(localStorage.getItem('island.sound')!=='off')kidSpeak(description); } catch { /* visual preview remains */ }
+      // v25.5: no speech during play (tool-voice-v255.mjs); ?toolVoice=1 speaks the sentence again.
+      try { if(toolVoiceEnabled()&&localStorage.getItem('island.sound')!=='off')kidSpeak(description); } catch { /* visual preview remains */ }
     }
   }
   if(model.tools.length>1)for(const tool of model.tools){const b=el('button','fv24-tool');b.type='button';b.dataset.tool=tool;b.setAttribute('aria-label',t('fire.v23.tool.'+tool));b.append(icon(tool),el('span','fv24-tool-label',t('fire.v23.tool.'+tool)));const count=el('bdi','fv24-tool-count','');b.append(count);tools.append(b);toolButtons[tool]=b;b.addEventListener('click',()=>chooseTool(tool));}

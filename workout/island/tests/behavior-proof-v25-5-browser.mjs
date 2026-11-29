@@ -49,7 +49,7 @@ const VOICE_FILE=/voice|speech|say|word|narrat|comment|announc|speak|callout|kol
 await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}],async({page,context,tick,snap,start,exit,nav,ready,assert})=>{
  page.setDefaultTimeout(30000);
  const cdp=await context.newCDPSession(page),touch=(type,points=[])=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points});
- const capture=name=>page.screenshot({path:framesDir+name+'.jpg',type:'jpeg',quality:80});
+ const capture=name=>page.screenshot({path:framesDir+name+'.jpg',type:'jpeg',quality:80,timeout:20000}).catch(e=>say('screenshot '+name+' skipped: '+e.message.split('\n')[0]));
  const setSearch=q=>page.evaluate(q=>history.replaceState(null,'',location.pathname+'?dev=1'+q),q);
  const leave=async()=>{await touch('touchEnd',[]).catch(()=>{});
   if(await page.locator('[data-action=game-exit]:visible').count()){await page.locator('[data-action=game-exit]:visible').last().tap();await tick(400);}else{try{await exit();}catch{await tick(1500);await nav().catch(()=>{});}}
@@ -167,6 +167,45 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
    await leave().catch(()=>{});await tick(400);
   }
   if(!QUERY){const n=rows.find(r=>r.game==='navalDuel');if(n){check(n.started&&n.gameSeconds>=60,`ships: the battle ran ${n.gameSeconds} s (${n.result||'no result'})`);check(n.speakInPlay===0&&n.utterancesInPlay===0&&n.voiceFilesInPlay===0,`ships: no speech while playing (${n.speakInPlay} speak, ${n.utterancesInPlay} utterances, ${n.voiceFilesInPlay} voice files)`);}}
+  return {rows};
+ }
+
+ // ================================================================== pickers
+ // The two tool pickers the speech scan found speaking in the middle of play: fire rescue (stage 9 has two tools; the truck is set down at the door,
+ // the only write to the game, so the check does not need a drive in software rendering) and catch the criminal (the chase is skipped through the dev
+ // handle to the throw, where the nets are). Every tool button is tapped twice; run as shipped and with ?toolVoice=1 (the sentences back).
+ if(PROOF==='pickers'){
+  await page.evaluate(installSpeechSpy);await page.evaluate(()=>{try{localStorage.setItem('island.sound','on');}catch{}const e=window.__island.engine;for(const id of ['fireRescue','catchCriminal']){const p=e.state.minigameProgress[id];if(p){p.stage=Math.max(p.stage||1,12);if(p.stars)p.stars.fill(1,0,11);}}});
+  const rows=[];
+  const tapAll=async sel=>{let n=0;for(let round=0;round<2;round++){const pts=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(b=>!b.disabled&&b.checkVisibility?.()).map(b=>{const r=b.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),label:b.dataset.tool||b.className};}),sel);
+   for(const p of pts){await page.evaluate(l=>{window.__proof.trigger=l;},p.label);await touch('touchStart',[{x:p.x,y:p.y,id:5}]);await tick(80);await touch('touchEnd',[]);await tick(700);n++;}}return n;};
+  for(const q of ['','&toolVoice=1']){
+   // fire rescue, stage 9
+   await setSearch(q);await page.evaluate(()=>{window.__proof.calls.length=0;window.__proof.game='fireRescue';});await start('fireRescue',9);
+   for(let i=0;i<300;i++){const s=await snap();if(s?.renderMetrics?.truck?.loaded)break;await tick(50);}
+   await page.evaluate(()=>{const d=window.__island.games.current.session.debug,door=d.flow.building.door;Object.assign(d.model.truck,{x:door[0],z:door[2]});});
+   let s;for(let i=0;i<100;i++){await tick(100);s=await snap();if(s?.v24?.state==='ready')break;}
+   const ready=s?.v24?.state==='ready';if(ready){await page.locator('#fire-enter').tap();}
+   for(let i=0;i<300;i++){await tick(100);s=await snap();const it=s?.v24?.interior;if(it?.phase==='play')break;if((it?.tutorialOpen||it?.phase==='intro')&&i%5===4&&await page.locator('.fv24-card:visible').count())await page.locator('.fv24-card').first().tap().catch(()=>{});}
+   const inside=s?.v24?.interior?.phase==='play',fireTaps=inside?await tapAll('.fv24-tool'):0;if(inside)await capture('pickers-fire'+(q?'-voice':''));
+   const fc=await page.evaluate(()=>window.__proof.calls.filter(c=>c.kind==='speak'));
+   rows.push({game:'fireRescue',stage:9,query:q,ready,inside,taps:fireTaps,speakInPlay:fc.filter(c=>c.phase==='play').length,sample:fc.slice(0,3).map(c=>c.detail)});say(JSON.stringify(rows.at(-1)));
+   await leave().catch(()=>{});
+   // catch the criminal: the chase skipped to the throw
+   await page.evaluate(()=>{window.__proof.calls.length=0;window.__proof.game='catchCriminal';});await start('catchCriminal',1);await tick(500);
+   for(let i=0;i<20&&await page.locator('.catch-help:visible button:visible').count();i++){await page.locator('.catch-help:visible button:visible').last().tap().catch(()=>{});await tick(300);}
+   await page.evaluate(()=>window.__island.games.current.session.debug.skipChase());
+   let tools=0;for(let i=0;i<100;i++){await tick(100);tools=await page.locator('.catch-tool:visible').count();if(tools)break;}
+   const catchTaps=tools?await tapAll('.catch-tool'):0;if(tools)await capture('pickers-catch'+(q?'-voice':''));
+   const cc=await page.evaluate(()=>window.__proof.calls.filter(c=>c.kind==='speak'));
+   rows.push({game:'catchCriminal',query:q,throwPhase:tools>0,taps:catchTaps,speakInPlay:cc.filter(c=>c.phase==='play').length,sample:cc.slice(0,3).map(c=>c.detail)});say(JSON.stringify(rows.at(-1)));
+   await leave().catch(()=>{});
+   await save('pickers',{rows});
+  }
+  const get=(g,q)=>rows.find(r=>r.game===g&&r.query===q)||{};
+  for(const g of ['fireRescue','catchCriminal']){const a=get(g,''),b=get(g,'&toolVoice=1');
+   check(a.taps>=2&&a.speakInPlay===0,`${g}: ${a.taps} tool taps during play, ${a.speakInPlay} speech calls`);
+   check(b.taps>=2&&b.speakInPlay>=1,`${g} with ?toolVoice=1: ${b.taps} tool taps, ${b.speakInPlay} speech calls (the sentences are back)`);}
   return {rows};
  }
 
