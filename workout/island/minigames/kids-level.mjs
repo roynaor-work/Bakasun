@@ -31,10 +31,21 @@ export const KIDS_TUNING={
  // on "normal" they react later and take fewer steals and blocks, and the release window of the shot is wider (0.28 to 0.38 s).
  streetSlam(b){b.league.baseLevel=66;b.league.stageLevel=.4;Object.assign(b.ai.difficulty.normal,{reaction:.46,stealRate:.05,blockRate:.12});b.shot.window=.38;b.shot.assistBonus=.24;},
 };
+/** Second pass (29/11/2026, the stages the first measurement left red), new names only, applied after KIDS_TUNING. Measured with
+ * 30 seeded runs a cell for the seven, nine and twelve-year-old bots (tools/kids-level-sim.mjs); the report has the table. */
+export const KIDS_RED=Object.freeze({
+ // Tennis, "easy": the seven-year-old lost the ball wide (it reacts in 0.6 s, the rival's corners from stage 20 are 70-97%). A longer reach
+ // on "easy" helps the late reaction most: stage 25 at seven 7% -> 50%, stage 30 7% -> 33%; at twelve stage 30 60% -> 63%.
+ tennisEasyReach:2.8,
+});
+export const KIDS_TUNING_RED={
+ tennis(b){b.difficulties.easy.reach=KIDS_RED.tennisEasyReach;},
+};
 /** Apply the tuning to a decoded config (data/config.json). Idempotent; returns the same object. */
 export function applyKidsLevel(config,search){
  const games=config?.minigames;if(!games||games.kidsLevel||!kidsLevelEnabled(search))return config;
  for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);
+ for(const [id,tune] of Object.entries(KIDS_TUNING_RED))if(games[id])tune(games[id],round);
  games.kidsLevel=1;return config;
 }
 /** Small adaptive step, pure: from the recent results of one game (newest last, true = win) to an ease step.

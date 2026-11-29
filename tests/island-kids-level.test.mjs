@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_SKI,KIDS_RACING} from '../workout/island/minigames/kids-level.mjs';
+import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_TUNING_RED,KIDS_RED,KIDS_SKI,KIDS_RACING} from '../workout/island/minigames/kids-level.mjs';
 import {measure} from '../workout/island/tools/kids-level-sim.mjs';
 import {PROFILES} from '../workout/island/tools/kids-level-bots.mjs';
 import {createAlpineRunner} from '../workout/island/minigames/alpine-runner-engine.mjs';
@@ -23,6 +23,7 @@ test('the flag: on by default, ?kidsLevel=0 turns every change off',()=>{
 test('the changes are the measured ones, only in the games that asked for them',()=>{
  const before=file().minigames,after=applyKidsLevel(file(),'').minigames;
  assert.deepEqual(Object.keys(KIDS_TUNING).sort(),['alienDefense','fireRescue','navalDuel','streetSlam','tennis']);
+ assert.deepEqual(Object.keys(KIDS_TUNING_RED).sort(),['tennis'],'the second pass (29/11) touches only these');
  for(const id of ['soccer','catchCriminal','islandRacing','alpineRush','boarDefense'])assert.deepEqual(after[id],before[id],id+' is not touched in the config');
  // Aliens: two more hits to take on stages 1-10 and one more after, less fire; the aliens' own hit points stay.
  after.alienDefense.levels.forEach((l,i)=>{const b=before.alienDefense.levels[i];assert.equal(l.lives,b.lives+(i<10?2:1),`stage ${i+1} lives`);assert.deepEqual({...l,lives:0},{...b,lives:0});});
@@ -34,7 +35,7 @@ test('the changes are the measured ones, only in the games that asked for them',
  // Tennis: stage 1 keeps its speed, the climb is gentler and still a climb; normal and hard keep their factors.
  const ta=after.tennis,tb=before.tennis;assert.equal(ta.levels[0].speed,tb.levels[0].speed);
  for(let i=1;i<30;i++){assert.ok(ta.levels[i].speed<tb.levels[i].speed);assert.ok(ta.levels[i].speed>ta.levels[i-1].speed,'still harder stage by stage');assert.ok(ta.levels[i].missChance<=ta.levels[i-1].missChance+1e-9);}
- assert.deepEqual(ta.difficulties.normal,tb.difficulties.normal);assert.deepEqual(ta.difficulties.hard,tb.difficulties.hard);assert.ok(ta.difficulties.easy.miss>tb.difficulties.easy.miss);
+ assert.deepEqual(ta.difficulties.normal,tb.difficulties.normal);assert.deepEqual(ta.difficulties.hard,tb.difficulties.hard);assert.ok(ta.difficulties.easy.miss>tb.difficulties.easy.miss);assert.equal(ta.difficulties.easy.reach,KIDS_RED.tennisEasyReach);assert.ok(KIDS_RED.tennisEasyReach<=3,'a reach a racket can still show');
  // Basketball: weaker rivals, a wider release window; easy and hard keep their computer.
  const ha=after.streetSlam,hb=before.streetSlam;assert.ok(ha.league.baseLevel<hb.league.baseLevel&&ha.league.stageLevel<hb.league.stageLevel&&ha.league.stageLevel>0);
  assert.ok(ha.shot.window>hb.shot.window&&ha.shot.window<=.4);assert.deepEqual(ha.ai.difficulty.easy,hb.ai.difficulty.easy);assert.deepEqual(ha.ai.difficulty.hard,hb.ai.difficulty.hard);
@@ -88,6 +89,9 @@ test('targets, tennis (easy): a seven-year-old wins stage 1 in 80% and stage 5 i
  const s1=await measure('tennis',1,'k7',true,16),s5=await measure('tennis',5,'k7',true,16),old5=await measure('tennis',5,'k7',false,16),k12=await measure('tennis',1,'k12',true,12),late=await measure('tennis',30,'k12',true,16),oldLate=await measure('tennis',30,'k12',false,16);
  assert.ok(s1.win>=80,`stage 1: ${s1.win}%`);assert.ok(s5.win>=60,`stage 5: ${s5.win}%`);assert.ok(old5.win<=40,`before: ${old5.win}%`);assert.ok(k12.win>=90);
  assert.ok(late.win>=40&&late.win<=80,`stage 30 at twelve: ${late.win}%`);assert.ok(oldLate.win<=15,`before: ${oldLate.win}%`);
+ // 29/11: the longer reach on "easy" (KIDS_RED.tennisEasyReach) brings stage 25 at seven from 0-7% to 30% or more; twelve stays under 90%.
+ const late7=await measure('tennis',25,'k7',true,16),late12=await measure('tennis',25,'k12',true,16);
+ assert.ok(late7.win>=30,`stage 25 at seven: ${late7.win}%`);assert.ok(late12.win<90,`stage 25 at twelve: ${late12.win}%`);
 });
 
 test('targets, fire: a seven-year-old that bought nothing still finishes stage 2',async()=>{
