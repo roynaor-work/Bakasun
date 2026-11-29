@@ -134,7 +134,7 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     for(let i=0;i<300&&!await page.evaluate(()=>Boolean(window.__island.games.current?.session?.snapshot));i++)await tick(100);
     for(const sel of ['[data-action=racing-intro-go]'])if(await page.locator(sel+':visible').count()){await page.evaluate(()=>{window.__proof.trigger='intro go';});await page.locator(sel).first().tap();await tick(100);}
    }catch(e){started=false;err=e.message.slice(0,160);}
-   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false;
+   const limit=id==='navalDuel'?navalSecs:secs;let t0=null,t=0,k=0,taps=0,lastTime=0,shotDone=false,stall=0;
    while(started){
     const s=await snap().catch(()=>null);if(!s||s.result)break;
     const now=Number(s.time)||0;if(t0===null)t0=now;t=now-t0;if(t>=limit)break;
@@ -144,12 +144,16 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
       if(/pause|exit|close|sound|mute|again|next-stage|understood|hand|credit|fullscreen/i.test(a))continue;const r=b.getBoundingClientRect();if(r.width<4||r.height<4)continue;out.push({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),label:a.trim().slice(0,50)});}
      return out;});
     const field=[{x:420,y:200,label:'field centre'},{x:560,y:150,label:'field right'},{x:300,y:170,label:'field left'}];
-    const list=[...targets,...field],p=list[k++%list.length];
+    let list=[...targets,...field];
+    // ships: the battle needs Lock and Fire most of the time; every other control (the weapon picker included) gets one tap in eight
+    if(id==='navalDuel'){const main=targets.filter(b=>/lock|shoot|fire/i.test(b.label));if(main.length&&k%8!==7)list=main;}
+    const p=list[k++%list.length];
     await page.evaluate(l=>{window.__proof.trigger=l;},p.label);
     await touch('touchStart',[{x:p.x,y:p.y,id:7}]);await tick(id==='navalDuel'&&/shoot|fire|lock/i.test(p.label)?380:120);await touch('touchEnd',[]);taps++;
     await tick(260);
     if(!shotDone&&t>6){shotDone=true;await capture(`speech-${id}-play`);}
-    if(now===lastTime&&k>40)break;lastTime=now;
+    // the game clock stood still: close an open weapon menu or a pause sheet; give up after a long stall
+    if(now===lastTime){stall++;if(stall>=3){if(await page.locator('[data-action=game-resume]:visible').count())await page.locator('[data-action=game-resume]:visible').first().tap().catch(()=>{});else if(await page.locator('[data-weapon-menu=true] .naval-weapon-picker').count())await page.locator('.naval-weapon-picker').first().tap().catch(()=>{});await tick(300);}if(stall>=14)break;}else stall=0;lastTime=now;
    }
    const final=await snap().catch(()=>null);
    if(final?.result){await page.evaluate(()=>{window.__proof.trigger='result';});for(let i=0;i<20&&!await page.locator('[data-action=game-again]:visible').count();i++)await tick(300);await tick(2500);await capture(`speech-${id}-result`);}
@@ -163,7 +167,7 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
     playSpeakSample:playSpeak.slice(0,6).map(c=>({at:c.time,text:c.detail,trigger:c.trigger})),cardSpeakSample:cardSpeak.slice(0,4).map(c=>({phase:c.phase,text:c.detail,trigger:c.trigger})),
     voiceFileSample:playVoiceFiles.slice(0,6),soundFiles:files};
    rows.push(row);say(JSON.stringify({game:id,started,t:row.gameSeconds,speakInPlay:row.speakInPlay,speakInCards:row.speakInCards,voiceFiles:row.voiceFilesInPlay,result:row.result,sample:row.playSpeakSample.slice(0,2)}));
-   await save('speech'+(QUERY?'-'+QUERY.replace(/[^a-z0-9=]/gi,'_'):''),{query:QUERY,rows});
+   await save('speech-'+(process.env.SPEECH_GAMES?games.join('_'):'all')+(QUERY?'-'+QUERY.replace(/[^a-z0-9=]/gi,'_'):''),{query:QUERY,rows});
    await leave().catch(()=>{});await tick(400);
   }
   if(!QUERY){const n=rows.find(r=>r.game==='navalDuel');if(n){check(n.started&&n.gameSeconds>=60,`ships: the battle ran ${n.gameSeconds} s (${n.result||'no result'})`);check(n.speakInPlay===0&&n.utterancesInPlay===0&&n.voiceFilesInPlay===0,`ships: no speech while playing (${n.speakInPlay} speak, ${n.utterancesInPlay} utterances, ${n.voiceFilesInPlay} voice files)`);}}
