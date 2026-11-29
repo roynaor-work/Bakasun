@@ -1,0 +1,926 @@
+{
+ "oldCommit": "5a838974d",
+ "oldVersion": "island-v2-20261107-22",
+ "newVersion": "island-v2-20261107-28",
+ "nextVersion": "island-v2-20261107-29 (mock)",
+ "viewport": "844x390 touch mobile, headless Chromium, SwiftShader",
+ "when": "2026-11-29T08:48:53.364Z",
+ "scenarios": {
+  "manual": {
+   "name": "manual",
+   "timeline": [
+    {
+     "at": 4114,
+     "caches": {
+      "22": 1881
+     },
+     "active": "22",
+     "waiting": false,
+     "installing": false
+    },
+    {
+     "at": 6464,
+     "worker": "?v=island-v2-20261107-22&v25=1"
+    },
+    {
+     "at": 7787,
+     "caches": {
+      "22": 1881
+     },
+     "active": "22",
+     "waiting": true,
+     "installing": false
+    },
+    {
+     "at": 25047,
+     "caches": {
+      "22": 1881,
+      "28": 0
+     },
+     "active": "22",
+     "waiting": true,
+     "installing": false
+    },
+    {
+     "at": 307606,
+     "caches": {
+      "22": 1881
+     },
+     "active": "22",
+     "waiting": false,
+     "installing": false
+    },
+    {
+     "at": 709373,
+     "worker": "?v=island-v2-20261107-28&v25=1"
+    },
+    {
+     "at": 709643,
+     "caches": {
+      "22": 1881
+     },
+     "active": "28",
+     "waiting": false,
+     "installing": false
+    },
+    {
+     "at": 736803,
+     "caches": {
+      "28": 17
+     },
+     "active": "28",
+     "waiting": false,
+     "installing": false
+    }
+   ],
+   "cityReadyMs": 16433,
+   "atOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "codeFromNetworkAtOpen": 0,
+   "saveAtOpen": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4373.200000000032,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": []
+   },
+   "panelVersionLine": "גרסה: island-v2-20261107-22",
+   "hasFullUpdateButton": false,
+   "checkMs": 663961,
+   "panelText": "שמור לגרסה הזו: כל המשחקים במכשיר (105.1 MB). אפשר לשחק גם בלי רשת. גרסה חדשה תיפתח בחזרה לעיר.",
+   "afterCheck": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": {
+     "version": "island-v2-20261107-28",
+     "copied": 1610,
+     "total": 1947,
+     "downloaded": {
+      "fresh": 337,
+      "bytes": 6120120,
+      "failed": 0
+     }
+    },
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 1,
+    "hasUpdateNow": false
+   },
+   "switchAfterCloseMs": 27585,
+   "switchAfterOpenMs": 736786,
+   "afterSwitch": {
+    "running": "island-v2-20261107-28",
+    "search": "?release=island-v2-20261107-28",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 516
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "avatarAskedAgain": false,
+   "saveAfterSwitch": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4580.200000000157,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.offline.status"
+    ]
+   },
+   "panelOnNew": "האפליקציה: 530 מתוך 818 קבצים · 0 מתוך 13 משחקים מוכנים · 11.3 מתוך 111.4 MB",
+   "fullUpdate": {
+    "row": "הגרסה שרצה: island-v2-20261107-28 · הגרסה העדכנית: island-v2-20261107-29 · יש גרסה חדשה",
+    "button": "עדכון מלא לגרסה העדכנית",
+    "ms": 54777,
+    "totalMs": 82479,
+    "after": {
+     "running": "island-v2-20261107-29",
+     "search": "?release=island-v2-20261107-29",
+     "worker": "?v=island-v2-20261107-29&v25=1",
+     "caches": [
+      "island-assets-island-v2-20261107-29"
+     ],
+     "cachedFiles": {
+      "island-assets-island-v2-20261107-29": 824
+     },
+     "prefetch": null,
+     "switched": null,
+     "avatarAsked": false,
+     "modals": 0,
+     "hasUpdateNow": false
+    },
+    "save": {
+     "ok": true,
+     "problems": [],
+     "moneyBefore": 4580.200000000157,
+     "moneyAfter": 4626.700000000185,
+     "changedSaveFields": [
+      "money",
+      "playSeconds",
+      "updatedAt"
+     ],
+     "otherKeysChangedOrAdded": []
+    },
+    "saveAgainstBaseline": {
+     "ok": true,
+     "problems": [],
+     "moneyBefore": 4372.300000000031,
+     "moneyAfter": 4626.700000000185,
+     "changedSaveFields": [
+      "money",
+      "playSeconds",
+      "updatedAt"
+     ],
+     "otherKeysChangedOrAdded": [
+      "island.offline.status"
+     ]
+    },
+    "rowAfter": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-29 · מעודכן"
+   },
+   "tookMs": 965029,
+   "serverLog": {
+    "files": 1420,
+    "key": [
+     "7527 new offline-sw.js?v=island-v2-20261107-22&v25=1",
+     "17515 new release.json?check",
+     "22348 new offline-manifest.json?v=island-v2-20261107-28",
+     "27166 new release.json?check",
+     "27375 new offline-manifest.json?v=island-v2-20261107-28",
+     "32556 new release.json?check",
+     "32582 new offline-manifest.json?v=island-v2-20261107-28",
+     "32713 new release.json?check",
+     "32724 new offline-sw.js?v=island-v2-20261107-22&v25=1",
+     "77468 new release.json?check",
+     "137473 new release.json?check",
+     "175894 new offline-manifest.json?v=island-v2-20261107-28",
+     "197467 new release.json?check",
+     "257471 new release.json?check",
+     "317477 new release.json?check",
+     "377468 new release.json?check",
+     "437467 new release.json?check",
+     "497469 new release.json?check",
+     "557468 new release.json?check",
+     "587382 new offline-manifest.json?v25fresh=1",
+     "617467 new release.json?check",
+     "677470 new release.json?check",
+     "710493 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "744246 new release.json?check",
+     "753517 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "775524 new release.json?check",
+     "775525 new release.json?check",
+     "775762 new offline-manifest.json?v=island-v2-20261107-28",
+     "804249 new release.json?check",
+     "817382 next release.json?check",
+     "817383 next release.json?check",
+     "817629 next offline-manifest.json?v=island-v2-20261107-29",
+     "850597 next release.json?check",
+     "850608 next offline-manifest.json?v=island-v2-20261107-29",
+     "864245 next release.json?check",
+     "864273 next offline-manifest.json?v=island-v2-20261107-29",
+     "872633 next offline-manifest.json?v25fresh=1",
+     "903694 next offline-sw.js?v=island-v2-20261107-29&v25=1",
+     "932892 next release.json?check",
+     "936880 next offline-sw.js?v=island-v2-20261107-29&v25=1",
+     "942896 next release.json?check",
+     "942930 next release.json?check"
+    ]
+   }
+  },
+  "auto": {
+   "name": "auto",
+   "cityReadyMs": 17436,
+   "atOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "codeFromNetworkAtOpen": 0,
+   "switchAfterCityReadyMs": 412349,
+   "switchAfterOpenMs": 438112,
+   "afterSwitch": {
+    "running": "island-v2-20261107-28",
+    "search": "?release=island-v2-20261107-28",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "saveAfterSwitch": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4486.6000000001,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.quality.auto"
+    ]
+   },
+   "reopen": {
+    "running": "island-v2-20261107-28",
+    "search": "",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false,
+    "codeFromNetwork": 0,
+    "cityReadyMs": 33338,
+    "save": {
+     "ok": true,
+     "problems": [],
+     "moneyBefore": 4372.300000000031,
+     "moneyAfter": 4493.200000000104,
+     "changedSaveFields": [
+      "money",
+      "playSeconds",
+      "updatedAt"
+     ],
+     "otherKeysChangedOrAdded": [
+      "island.quality.auto"
+     ]
+    }
+   },
+   "tookMs": 570259,
+   "serverLog": {
+    "files": 352,
+    "key": [
+     "8416 new offline-sw.js?v=island-v2-20261107-22&v25=1",
+     "18709 new release.json?check",
+     "26934 new offline-manifest.json?v=island-v2-20261107-28",
+     "78765 new release.json?check",
+     "138706 new release.json?check",
+     "198912 new release.json?check",
+     "258792 new release.json?check",
+     "318715 new release.json?check",
+     "369552 new offline-manifest.json?v25fresh=1",
+     "378720 new release.json?check",
+     "402713 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "448087 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "460971 new release.json?check",
+     "532528 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "544656 new release.json?check"
+    ]
+   }
+  },
+  "modal": {
+   "name": "modal",
+   "atOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "panelVersionLine": "גרסה: island-v2-20261107-22",
+   "hasFullUpdateButton": false,
+   "checkMs": 661839,
+   "panelText": "שמור לגרסה הזו: כל המשחקים במכשיר (105.1 MB). אפשר לשחק גם בלי רשת. גרסה חדשה תיפתח בחזרה לעיר.",
+   "afterCheck": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881,
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": {
+     "version": "island-v2-20261107-28",
+     "copied": 1610,
+     "total": 1947,
+     "downloaded": {
+      "fresh": 337,
+      "bytes": 6120120,
+      "failed": 0
+     }
+    },
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 1,
+    "hasUpdateNow": false
+   },
+   "switchWithPanelOpenMs": null,
+   "afterWaitWithPanelOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881,
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": {
+     "version": "island-v2-20261107-28",
+     "copied": 1610,
+     "total": 1947,
+     "downloaded": {
+      "fresh": 337,
+      "bytes": 6120120,
+      "failed": 0
+     }
+    },
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 1,
+    "hasUpdateNow": false
+   },
+   "saveBeforeKill": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4606.900000000173,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.offline.status"
+    ]
+   },
+   "reopenFirstRunning": "island-v2-20261107-22",
+   "reopenSwitchMs": 51502,
+   "afterSwitch": {
+    "running": "island-v2-20261107-28",
+    "search": "?release=island-v2-20261107-28",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "saveAfterSwitch": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4609.000000000175,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.offline.status"
+    ]
+   },
+   "tookMs": 942224
+  },
+  "race": {
+   "name": "race",
+   "cityReadyMs": 19025,
+   "atOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "codeFromNetworkAtOpen": 0,
+   "switchAfterCityReadyMs": 389421,
+   "switchAfterOpenMs": 415083,
+   "afterSwitch": {
+    "running": "island-v2-20261107-28",
+    "search": "?release=island-v2-20261107-28",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 516
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "saveAfterSwitch": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4483.600000000099,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.quality.auto"
+    ]
+   },
+   "offlineStatus": {
+    "version": "island-v2-20261107-22",
+    "at": "2026-11-29T07:20:01.927Z",
+    "games": {
+     "soccer": {
+      "total": 141,
+      "missing": 0,
+      "ok": true
+     },
+     "hoops": {
+      "total": 175,
+      "missing": 0,
+      "ok": true
+     },
+     "alpine": {
+      "total": 88,
+      "missing": 0,
+      "ok": true
+     },
+     "alpineLeague": {
+      "total": 56,
+      "missing": 0,
+      "ok": true
+     },
+     "tennis": {
+      "total": 107,
+      "missing": 0,
+      "ok": true
+     },
+     "racing": {
+      "total": 245,
+      "missing": 0,
+      "ok": true
+     },
+     "naval": {
+      "total": 27,
+      "missing": 0,
+      "ok": true
+     },
+     "boar": {
+      "total": 24,
+      "missing": 0,
+      "ok": true
+     },
+     "fire": {
+      "total": 110,
+      "missing": 0,
+      "ok": true
+     },
+     "alien": {
+      "total": 24,
+      "missing": 0,
+      "ok": true
+     },
+     "city": {
+      "total": 85,
+      "missing": 0,
+      "ok": true
+     },
+     "catch": {
+      "total": 66,
+      "missing": 0,
+      "ok": true
+     }
+    },
+    "failed": []
+   },
+   "panelOnNew": "האפליקציה: 511 מתוך 818 קבצים · 0 מתוך 13 משחקים מוכנים · 10.8 מתוך 111.4 MB",
+   "reopen": {
+    "running": "island-v2-20261107-28",
+    "search": "",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 536
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false,
+    "codeFromNetwork": 0,
+    "cityReadyMs": 9112,
+    "save": {
+     "ok": true,
+     "problems": [],
+     "moneyBefore": 4372.300000000031,
+     "moneyAfter": 4491.100000000103,
+     "changedSaveFields": [
+      "money",
+      "playSeconds",
+      "updatedAt"
+     ],
+     "otherKeysChangedOrAdded": [
+      "island.quality.auto"
+     ]
+    }
+   },
+   "swDelayMs": 45000,
+   "candidateWorker": false,
+   "tookMs": 464471,
+   "serverLog": {
+    "files": 899,
+    "key": [
+     "7557 new offline-sw.js?v=island-v2-20261107-22&v25=1",
+     "19783 new release.json?check",
+     "24938 new offline-manifest.json?v=island-v2-20261107-28",
+     "79757 new release.json?check",
+     "139745 new release.json?check",
+     "199842 new release.json?check",
+     "259745 new release.json?check",
+     "319762 new release.json?check",
+     "358265 new offline-manifest.json?v25fresh=1",
+     "379746 new release.json?check",
+     "391775 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "422215 new release.json?check",
+     "429276 new release.json?check",
+     "429276 new release.json?check",
+     "429375 new offline-manifest.json?v=island-v2-20261107-28",
+     "431817 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "456986 new release.json?check"
+    ]
+   }
+  },
+  "raceFixed": {
+   "name": "raceFixed",
+   "cityReadyMs": 16780,
+   "atOpen": {
+    "running": "island-v2-20261107-22",
+    "search": "",
+    "worker": "?v=island-v2-20261107-22&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-22",
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-22": 1881
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "codeFromNetworkAtOpen": 0,
+   "switchAfterCityReadyMs": 357888,
+   "switchAfterOpenMs": 379386,
+   "afterSwitch": {
+    "running": "island-v2-20261107-28",
+    "search": "?release=island-v2-20261107-28",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false
+   },
+   "saveAfterSwitch": {
+    "ok": true,
+    "problems": [],
+    "moneyBefore": 4372.300000000031,
+    "moneyAfter": 4474.300000000093,
+    "changedSaveFields": [
+     "money",
+     "playSeconds",
+     "updatedAt"
+    ],
+    "otherKeysChangedOrAdded": [
+     "island.quality.auto"
+    ]
+   },
+   "offlineStatus": {
+    "version": "island-v2-20261107-22",
+    "at": "2026-11-29T07:20:01.927Z",
+    "games": {
+     "soccer": {
+      "total": 141,
+      "missing": 0,
+      "ok": true
+     },
+     "hoops": {
+      "total": 175,
+      "missing": 0,
+      "ok": true
+     },
+     "alpine": {
+      "total": 88,
+      "missing": 0,
+      "ok": true
+     },
+     "alpineLeague": {
+      "total": 56,
+      "missing": 0,
+      "ok": true
+     },
+     "tennis": {
+      "total": 107,
+      "missing": 0,
+      "ok": true
+     },
+     "racing": {
+      "total": 245,
+      "missing": 0,
+      "ok": true
+     },
+     "naval": {
+      "total": 27,
+      "missing": 0,
+      "ok": true
+     },
+     "boar": {
+      "total": 24,
+      "missing": 0,
+      "ok": true
+     },
+     "fire": {
+      "total": 110,
+      "missing": 0,
+      "ok": true
+     },
+     "alien": {
+      "total": 24,
+      "missing": 0,
+      "ok": true
+     },
+     "city": {
+      "total": 85,
+      "missing": 0,
+      "ok": true
+     },
+     "catch": {
+      "total": 66,
+      "missing": 0,
+      "ok": true
+     }
+    },
+    "failed": []
+   },
+   "panelOnNew": "האפליקציה שמורה · 12 מתוך 13 משחקים מוכנים · 106.6 מתוך 111.4 MB",
+   "reopen": {
+    "running": "island-v2-20261107-28",
+    "search": "",
+    "worker": "?v=island-v2-20261107-28&v25=1",
+    "caches": [
+     "island-assets-island-v2-20261107-28"
+    ],
+    "cachedFiles": {
+     "island-assets-island-v2-20261107-28": 1947
+    },
+    "prefetch": null,
+    "switched": null,
+    "avatarAsked": false,
+    "modals": 0,
+    "hasUpdateNow": false,
+    "codeFromNetwork": 0,
+    "cityReadyMs": 25897,
+    "save": {
+     "ok": true,
+     "problems": [],
+     "moneyBefore": 4372.300000000031,
+     "moneyAfter": 4483.900000000099,
+     "changedSaveFields": [
+      "money",
+      "playSeconds",
+      "updatedAt"
+     ],
+     "otherKeysChangedOrAdded": [
+      "island.quality.auto"
+     ]
+    }
+   },
+   "swDelayMs": 45000,
+   "candidateWorker": true,
+   "tookMs": 473697,
+   "serverLog": {
+    "files": 353,
+    "key": [
+     "7578 new offline-sw.js?v=island-v2-20261107-22&v25=1",
+     "17343 new release.json?check",
+     "20512 new offline-manifest.json?v=island-v2-20261107-28",
+     "77333 new release.json?check",
+     "137327 new release.json?check",
+     "197327 new release.json?check",
+     "257330 new release.json?check",
+     "317447 new release.json?check",
+     "327219 new offline-manifest.json?v25fresh=1",
+     "357364 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "386363 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "397933 new release.json?check",
+     "406447 new release.json?check",
+     "406447 new release.json?check",
+     "442658 new offline-sw.js?v=island-v2-20261107-28&v25=1",
+     "453018 new release.json?check"
+    ]
+   }
+  }
+ },
+ "build": {
+  "running": "island-v2-20261107-22",
+  "backgroundDownload": {
+   "state": "weak-device"
+  },
+  "backgroundDownloadMs": 37004,
+  "panelBefore": "האפליקציה: 484 מתוך 775 קבצים · 0 מתוך 12 משחקים מוכנים · 10.5 מתוך 105.1 MB",
+  "panelAfter": "שמור לגרסה הזו: כל המשחקים במכשיר (105.1 MB). אפשר לשחק גם בלי רשת. 94.1 MB הורדו עכשיו.",
+  "versionLine": "גרסה: island-v2-20261107-22",
+  "worker": "?v=island-v2-20261107-22&v25=1",
+  "caches": [
+   "island-assets-island-v2-20261107-22"
+  ],
+  "save": {
+   "keys": [
+    "island.offline.status",
+    "island.quality.auto",
+    "island.test.marker",
+    "island.v1"
+   ],
+   "money": 4372.300000000031,
+   "avatarCreated": true,
+   "avatar": "{\"created\":true,\"nameId\":\"avatar.name.hero\",\"gender\":\"boy\",\"skinColor\":\"#e9b88b\",\"hairColor\":\"#543326\",\"hairstyle\":\"short\",\"shirtColor\":\"#4d9ddb\",\"pantsColor\":\"#385274\"}",
+   "buildings": 103,
+   "marker": "keep",
+   "saveBytes": 44018,
+   "saveTopKeys": [
+    "alienUpgrades",
+    "avatar",
+    "buildings",
+    "city",
+    "cityDepthVersion",
+    "cityManagement",
+    "cityMissions",
+    "claimedRewards",
+    "completedEpisodes",
+    "completedMissions",
+    "createdAt",
+    "events",
+    "fireCertificates",
+    "hangar",
+    "highScores",
+    "hoops",
+    "instructionsSeen",
+    "islandRacingLeague",
+    "learning",
+    "minigameEquipment",
+    "minigameLevels",
+    "minigameProgress",
+    "minigameWins",
+    "money",
+    "nextId",
+    "parts",
+    "playSeconds",
+    "players",
+    "readyPlan",
+    "resources",
+    "soccerCard",
+    "soccerRoster",
+    "team",
+    "tennisDifficulty",
+    "tutorial",
+    "updatedAt",
+    "version",
+    "world"
+   ]
+  }
+ }
+}
