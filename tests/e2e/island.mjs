@@ -37,7 +37,8 @@ if (!process.env.ISLAND_BASE_URL) {
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
 }
 const baseUrl = new URL(process.env.ISLAND_BASE_URL || `http://127.0.0.1:${server.address().port}/`);
-const target = new URL('workout/island/?dev=1', baseUrl).href;
+// v25.5: these suites were written for the stage locks and the daily mission, so they run with both restored.
+const target = new URL('workout/island/?dev=1&openStages=0&morningLearning=1', baseUrl).href;
 const appPath = new URL('.', target).pathname;
 let executablePath = process.env.ISLAND_BROWSER;
 if (!executablePath && process.platform === 'win32') {
