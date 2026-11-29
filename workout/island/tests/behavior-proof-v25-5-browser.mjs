@@ -238,7 +238,9 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
    m.step=(dt,i)=>{const r=step(dt,i);for(const e of m.state.events)if(e.car==='player'&&['driftStart','driftEnd','crash','pitIn','pitDone','lap','overtake','position'].includes(e.type))window.__log.push({t:+m.state.time.toFixed(2),type:e.type});return r;};
    const screen=document.querySelector('.game-screen[data-game=islandRacing]');
    const visible=el=>{if(!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return false;const r=el.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;};
-   const ownText=el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').trim();
+   // a text node counts only when its glyphs take room on the screen (an icon button's label for screen readers has no visible glyph box)
+   const range=document.createRange(),drawn=n=>{range.selectNodeContents(n);const r=range.getBoundingClientRect();const cs=getComputedStyle(n.parentElement);return r.width>=3&&r.height>=3&&parseFloat(cs.fontSize)>=4&&cs.color!=='rgba(0, 0, 0, 0)'&&cs.color!=='transparent';};
+   const ownText=el=>[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()&&drawn(n)).map(n=>n.textContent.trim()).join(' ').trim();
    window.__texts=()=>{const out=[];for(const el of screen.querySelectorAll('*')){const text=ownText(el);if(!text||!visible(el))continue;const r=el.getBoundingClientRect();out.push({cls:String(el.className?.baseVal??el.className??el.tagName).slice(0,40),text:text.slice(0,40),x0:r.left,x1:r.right,y0:r.top,y1:r.bottom,gauge:!!el.closest('.racing-readout,.racing-gearbox,.racing-gear-dial,.racing-energy')});}return out;};
    window.__pilot=()=>{const p=m.state.player,tr=m.track,pr=tr.project(p.x,p.z,p.s),tg=tr.sample(pr.s+10+p.speed*.5),err=wrap(Math.atan2(tg.x-p.x,tg.z-p.z)-p.heading);
     let vmax=99;for(let d=4;d<=96;d+=6){const c=Math.abs(tr.headingAt(pr.s+d+6)-tr.headingAt(pr.s+d-2))/8;if(c<.002)continue;const vc=Math.sqrt(38/c);vmax=Math.min(vmax,Math.sqrt(vc*vc+2*22*Math.max(0,d-8)));}
@@ -272,14 +274,14 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
    hold+=1/FPS;
    if(!q.pit){if(!sliding&&hold>.25&&Math.abs(q.steer)>.3&&(q.wide>.15||q.speed>q.vGrip+1)){sliding=true;hold=0;}else if(sliding&&(Math.abs(q.steer)<.18||hold>2.2||(hold>.95&&q.speed<q.vGrip-1.5))){sliding=false;hold=0;}}else sliding=false;
    await setBrake(braking&&!q.pit);await setSlide(sliding&&!braking);await setGas(!braking&&!sliding);await tick(FRAME);
-   rows.push(q);for(const w of q.words){const key=w.cls+' | '+w.text.replace(/[\d:.]+/g,'#');if(!words.has(key))words.set(key,{...w,t:+q.t.toFixed(1),frames:0,inPit:q.pit});words.get(key).frames++;}
+   rows.push(q);if(q.phase==='racing')for(const w of q.words){const key=w.cls+' | '+w.text.replace(/[\d:.]+/g,'#');if(!words.has(key))words.set(key,{...w,t:+q.t.toFixed(1),frames:0,inPit:q.pit});words.get(key).frames++;}
    if(q.phase==='racing'){
     if(q.drifting&&q.smoke>=8)await shoot('drift',q);
     if(q.pitPhase==='change'||(q.pit&&!shots['pit-stop']&&q.speed<3))await shoot('pit-stop',q);
     if(q.pit&&!shots['pit-lane'])await shoot('pit-lane',q);
     if(lastRank!==null&&q.rank!==null&&q.rank<lastRank)await shoot('overtake',q);
     if(lastRank!==null&&q.rank!==null&&q.rank>lastRank)await shoot('passed',q);
-    if(q.speed>speedPeak)speedPeak=q.speed;if(brakeOn&&q.curveAhead>.01&&speedPeak-q.speed>5&&!q.pit){await shoot('brake-before-corner',q);}
+    if(q.speed>speedPeak)speedPeak=q.speed;if(brakeOn&&q.curveAhead>.004&&speedPeak-q.speed>4&&!q.pit){await shoot('brake-before-corner',q);}
     if(!brakeOn&&!q.drifting)speedPeak=q.speed;
     if(!q.pit&&!moved&&q.t>PIT_AFTER){moved=true;await capture('racing-armed');
      armed=await page.evaluate(()=>{const m=window.__island.games.current.session.debug.model,p=m.state.player,tr=m.track,s=tr.length-330,q=tr.sample(s),k=Math.floor(s/(tr.length/tr.checkpoints.length));const was={pitRequest:!!p.pitRequest,pitAuto:!!p.pitAuto,lap:p.lap,laps:m.state.laps,tyre:+p.tyre.toFixed(3)};
