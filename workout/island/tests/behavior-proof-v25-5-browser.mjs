@@ -179,9 +179,11 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
   const rows=[];
   const tapAll=async sel=>{let n=0;for(let round=0;round<2;round++){const pts=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(b=>!b.disabled&&b.checkVisibility?.()).map(b=>{const r=b.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),label:b.dataset.tool||b.className};}),sel);
    for(const p of pts){await page.evaluate(l=>{window.__proof.trigger=l;},p.label);await touch('touchStart',[{x:p.x,y:p.y,id:5}]);await tick(80);await touch('touchEnd',[]);await tick(700);n++;}}return n;};
-  for(const q of ['','&toolVoice=1']){
+  const PICK=(process.env.PICK_GAME||'fireRescue,catchCriminal').split(','),QS=process.env.PROOF_QUERY!==undefined?[QUERY]:['','&toolVoice=1'];
+  for(const q of QS){
+   await setSearch(q);
    // fire rescue, stage 9
-   await setSearch(q);await page.evaluate(()=>{window.__proof.calls.length=0;window.__proof.game='fireRescue';});await start('fireRescue',9);
+   if(PICK.includes('fireRescue')){await page.evaluate(()=>{window.__proof.calls.length=0;window.__proof.game='fireRescue';});await start('fireRescue',9);
    for(let i=0;i<300;i++){const s=await snap();if(s?.renderMetrics?.truck?.loaded)break;await tick(50);}
    await page.evaluate(()=>{const d=window.__island.games.current.session.debug,door=d.flow.building.door;Object.assign(d.model.truck,{x:door[0],z:door[2]});});
    let s;for(let i=0;i<100;i++){await tick(100);s=await snap();if(s?.v24?.state==='ready')break;}
@@ -190,22 +192,23 @@ await verify('behavior-proof-v25-5/'+PROOF,[{width:844,height:390,isMobile:true}
    const inside=s?.v24?.interior?.phase==='play',fireTaps=inside?await tapAll('.fv24-tool'):0;if(inside)await capture('pickers-fire'+(q?'-voice':''));
    const fc=await page.evaluate(()=>window.__proof.calls.filter(c=>c.kind==='speak'));
    rows.push({game:'fireRescue',stage:9,query:q,ready,inside,taps:fireTaps,speakInPlay:fc.filter(c=>c.phase==='play').length,sample:fc.slice(0,3).map(c=>c.detail)});say(JSON.stringify(rows.at(-1)));
-   await leave().catch(()=>{});
+   await leave().catch(()=>{});}
    // catch the criminal: the chase skipped to the throw
+   if(PICK.includes('catchCriminal')){
    await page.evaluate(()=>{window.__proof.calls.length=0;window.__proof.game='catchCriminal';});await start('catchCriminal',1);await tick(500);
    for(let i=0;i<20&&await page.locator('.catch-help:visible button:visible').count();i++){await page.locator('.catch-help:visible button:visible').last().tap().catch(()=>{});await tick(300);}
-   await page.evaluate(()=>window.__island.games.current.session.debug.skipChase());
+   const before=await page.evaluate(()=>{const g=window.__island.games.current,d=g?.session?.debug;const r={snap:Object.keys(g?.session?.snapshot||{}).slice(0,30),mode:g?.session?.snapshot?.mode,phase:g?.session?.snapshot?.phase,help:[...document.querySelectorAll('.catch-help')].map(n=>n.hidden)};try{d.skipChase();r.skipped=true;}catch(e){r.err=e.message;}r.after=g?.session?.snapshot?.mode;return r;});say('catch '+JSON.stringify(before));
    let tools=0;for(let i=0;i<100;i++){await tick(100);tools=await page.locator('.catch-tool:visible').count();if(tools)break;}
    const catchTaps=tools?await tapAll('.catch-tool'):0;if(tools)await capture('pickers-catch'+(q?'-voice':''));
    const cc=await page.evaluate(()=>window.__proof.calls.filter(c=>c.kind==='speak'));
    rows.push({game:'catchCriminal',query:q,throwPhase:tools>0,taps:catchTaps,speakInPlay:cc.filter(c=>c.phase==='play').length,sample:cc.slice(0,3).map(c=>c.detail)});say(JSON.stringify(rows.at(-1)));
-   await leave().catch(()=>{});
-   await save('pickers',{rows});
+   await leave().catch(()=>{});}
+   await save('pickers'+(process.env.PICK_GAME?'-'+process.env.PICK_GAME:'')+(q?'-voice':''),{rows});
   }
   const get=(g,q)=>rows.find(r=>r.game===g&&r.query===q)||{};
-  for(const g of ['fireRescue','catchCriminal']){const a=get(g,''),b=get(g,'&toolVoice=1');
-   check(a.taps>=2&&a.speakInPlay===0,`${g}: ${a.taps} tool taps during play, ${a.speakInPlay} speech calls`);
-   check(b.taps>=2&&b.speakInPlay>=1,`${g} with ?toolVoice=1: ${b.taps} tool taps, ${b.speakInPlay} speech calls (the sentences are back)`);}
+  for(const g of PICK)for(const q of QS){const a=get(g,q);
+   if(!q)check(a.taps>=2&&a.speakInPlay===0,`${g}: ${a.taps} tool taps during play, ${a.speakInPlay} speech calls`);
+   else check(a.taps>=2&&a.speakInPlay>=1,`${g} with ${q}: ${a.taps} tool taps, ${a.speakInPlay} speech calls (the sentences are back)`);}
   return {rows};
  }
 
