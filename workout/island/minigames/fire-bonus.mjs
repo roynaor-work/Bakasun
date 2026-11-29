@@ -5,6 +5,7 @@
  * They are shown after the campaign (stage numbers 31+ on screen only), live in no save field and pay coins only: the engine runs
  * them on stage 1 data and never records stars, stage progress, certificates, wins or a high score for them.
  * `?fireTargets=0` and `?fireInterior=0` take each mode out entirely (the previous game). Pure: no DOM. */
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-28';
 import {polishValue} from './polish-flag.mjs';
 
 export const FIRE_BONUS_MODES=Object.freeze(['targets','interior']);
@@ -46,7 +47,7 @@ export const INTERIOR_STAGES=Object.freeze([
 
 const STAGES={targets:TARGET_STAGES,interior:INTERIOR_STAGES};
 /** A bonus stage opens with campaign progress (the saved current stage), so it needs no save field of its own. */
-export function fireBonusUnlocked(mode,level,progressStage){const def=STAGES[mode]?.[level-1];return Boolean(def&&Number.isInteger(progressStage)&&progressStage>=def.unlock);}
+export function fireBonusUnlocked(mode,level,progressStage){const def=STAGES[mode]?.[level-1];return Boolean(def&&Number.isInteger(progressStage)&&(progressStage>=def.unlock||openStagesOn()));} // v25.5: open with the stages, `?openStages=0` restores the gate
 /** Shown after the campaign: targets 31-35, interior 36. Display only. */
 export function fireBonusNumber(mode,level,campaignLength=30){return campaignLength+(mode==='targets'?level:TARGET_STAGES.length+level);}
 /** Engine gate: a launch request for a bonus mission. */

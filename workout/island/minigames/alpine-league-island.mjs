@@ -1,4 +1,5 @@
-import {leagueEnabled,leagueSummary,stageSetup,applyStage,buyGear,stageInfo,engineStageOf,STAGE_COUNT} from './alpine-league-core.mjs?v=island-v2-20261107-28';
+import {leagueEnabled,leagueSummary,stageSetup,applyStage,buyGear,stageInfo,engineStageOf,STAGE_COUNT,isStageOpen,leagueComplete,COIN_VALUE,STAR_COINS} from './alpine-league-core.mjs?v=island-v2-20261107-28';
+import {openStagesOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-28';
 import {createLeagueStore} from './alpine-league-store.mjs?v=island-v2-20261107-28';
 import {alpineLeagueResult} from './alpine-league-result.mjs?v=island-v2-20261107-28';
 import {stageGoals,courseFacts} from './alpine-league-stages.mjs?v=island-v2-20261107-28';
@@ -22,6 +23,9 @@ export function installAlpineLeague(engine, {storage, config, flags = {}, busy =
     }
     return spaces.get(n);
   }
+  const EARLY_KEY = 'alpineLeague';
+  const earlyBest = n => { const stars = openStagesOn() ? readOpenStars(storage)[EARLY_KEY]?.[n] : 0; return stars ? {stars, ms: 0, place: 0} : null; };
+  const withEarly = (best, n) => { const early = best?.stars > 0 ? null : earlyBest(n); return early ? {...early, ...best, stars: early.stars} : best; };
   function stageBest(n) {
     const previous = store.state.best[n] || null;
     if (!scopedTimes) return previous;
@@ -34,16 +38,27 @@ export function installAlpineLeague(engine, {storage, config, flags = {}, busy =
     status: () => store.status,
     summary: () => leagueSummary(store.state),
     /** Goals and course facts of a stage for the screens (any stage, open or not). */
-    stage(n) { const info = stageInfo(n); return info ? {...info, goals: stageGoals(base, n), facts: courseFacts(base, n), best: stageBest(n), open: n <= store.state.stage} : null; },
+    stage(n) { const info = stageInfo(n); return info ? {...info, goals: stageGoals(base, n), facts: courseFacts(base, n), best: withEarly(stageBest(n), n), open: n <= store.state.stage} : null; },
     /** The setup of a run of stage n (the frontier when omitted), or null when the league is off or the stage is closed. */
     setup(n = store.state.stage) {
       if (!api.enabled()) return null;
-      const s = stageSetup(store.state, n); if (!s) return null;
+      // v25.5 open stages: a stage past the frontier runs as an early run (never a first pass); `?openStages=0` refuses it as before.
+      const early = openStagesOn() && !!stageInfo(n) && !isStageOpen(store.state, n);
+      const s = early ? {...stageSetup({...store.state, stage: STAGE_COUNT}, n), firstPass: false, early: true} : stageSetup(store.state, n); if (!s) return null;
       return Object.freeze({...s, goals: stageGoals(base, s.n), total: STAGE_COUNT});
     },
     /** Checks and applies one finished league run. Null when the result does not add up (the engine then rejects it). */
     finish(raw, ctx) {
       const v = alpineLeagueResult(raw, ctx, base); if (!v) return null;
+      if (!isStageOpen(store.state, v.n)) {
+        // Early run: the league (frontier, table, bests, history) stays as saved. Course coins and the coins of new stars are paid;
+        // the stars are kept beside the save.
+        if (!ctx.alpineLeague?.early || !openStagesOn()) return null;
+        const newStars = v.passed ? recordOpenStars(storage, EARLY_KEY, v.n, v.stars) : 0, coins = v.coins * COIN_VALUE + newStars * STAR_COINS;
+        store.state.coins += coins;
+        const kept = store.save();
+        return {...v, n: v.n, firstPass: false, newStars, coins, points: 0, season: null, stage: store.state.stage, complete: leagueComplete(store.state), saved: kept.ok, setup: ctx.alpineLeague, early: true};
+      }
       const previousMs = store.state.best[v.n]?.ms || 0;
       let applied; try { applied = applyStage(store.state, v); } catch { return null; }
       if (scopedTimes) {

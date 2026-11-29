@@ -1,3 +1,4 @@
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-28';
 import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-28';
 import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-28';
 import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-28';
@@ -239,15 +240,17 @@ export class ActivityInterface {
   /** Three leagues of five matches. Chips switch between opened leagues; only one
    * league's five matches are on screen. Saved progress keeps its 30-stage arrays. */
   soccerLeague(id,p){
-    const c=this.data.config.minigames.soccer,L=c.league,per=L.matchesPerLeague,total=L.leagues.length*per,open=Math.min(total,p.stage);
-    const current=Math.floor((open-1)/per);let shown=Number.isInteger(this.soccerLeagueShown)&&this.soccerLeagueShown<=current?this.soccerLeagueShown:current;
+    const c=this.data.config.minigames.soccer,L=c.league,per=L.matchesPerLeague,total=L.leagues.length*per,reached=Math.min(total,p.stage);
+    // v25.5 open stages: every league and match can be picked; the league the progress reached is still the one shown first. Early stars come from beside the save.
+    const openAll=openStagesOn(),early=this.engine.openStages?.stars(id)||{},open=openAll?total:reached;
+    const current=Math.floor((open-1)/per);let shown=Number.isInteger(this.soccerLeagueShown)&&this.soccerLeagueShown<=current?this.soccerLeagueShown:Math.floor((reached-1)/per);
     const box=el('section','soccer-league');box.dataset.league=String(shown+1);
     const chips=el('div','soccer-league-chips');chips.setAttribute('role','tablist');
     L.leagues.forEach((row,i)=>{const done=p.stars.slice(i*per,i*per+per).every(n=>n>0),locked=i>current;
       const chip=kitStageLabel(button('','soccer-league-chip',()=>{this.soccerLeagueShown=i;this.stages(id);}),this.t(row.nameId),{locked,done:!locked&&done,stars:null});
       chip.classList.add('soccer-league-chip');chip.dataset.league=String(i+1);chip.disabled=locked;chip.setAttribute('role','tab');chip.setAttribute('aria-selected',String(i===shown));chips.append(chip);});
     const matches=el('div','stage-map soccer-league-matches');
-    for(let m=1;m<=per;m++){const stage=shown*per+m,stars=p.stars[stage-1]||0,locked=stage>open;
+    for(let m=1;m<=per;m++){const stage=shown*per+m,stars=Math.max(p.stars[stage-1]||0,early[stage]||0),locked=stage>open;
       const node=kitStageLabel(button('','stage-play',()=>this.start(id,undefined,stage)),this.t('soccer.league.match',{match:m}),{locked,stars});
       node.dataset.stage=String(stage);node.disabled=locked;node.setAttribute('aria-label',this.t(locked?'minigame.stageLocked':'minigame.stageStars',{stage,stars}));matches.append(node);}
     box.append(chips,matches);
@@ -260,7 +263,7 @@ export class ActivityInterface {
     const game=this.engine.registry.minigames.get(id),p=this.engine.state.minigameProgress[id];
     const outer=this.modal(game.title,'minigame.progressHint');outer.dataset.stageMap=id;let dialog=outer;
     // Racing is a league now (racing-v11): no level or stage picker. The saved stages stay in the save untouched; ?racingLevels=1 shows the old map again.
-    if(id==='islandRacing'&&this.racingLeagueOnly()){this.racingLeagueCard(outer);outer.append(button('חזרה למשחק','game-home-back',()=>this.gameHome(id),'adventure-back'));return;}
+    if(id==='islandRacing'&&this.racingLeagueOnly()&&!openStagesOn()){this.racingLeagueCard(outer);outer.append(button('חזרה למשחק','game-home-back',()=>this.gameHome(id),'adventure-back'));return;}
     let clubLayout;
     // basketball: one card and one button; the club, the stages and the stars fold away
     if(id==='streetSlam'&&this.engine.hoops){
@@ -293,8 +296,10 @@ export class ActivityInterface {
     for(const bonus of this.data.config.minigames.starBonuses)dialog.append(el('p','',this.t('minigame.starBonus',{stars:bonus.stars,level:bonus.upgradeLevel})));
     if(id==='soccer'&&this.data.config.minigames.soccer.league?.leagues?.length){outer.append(button('חזרה למשחק','game-home-back',()=>this.gameHome(id),'adventure-back'));return;}
     const map=el('div','stage-map'),runner=id==='alpineRush'&&alpineRunnerEnabled();
-    p.stars.forEach((stars,i)=>{
-      const stage=i+1,locked=stage>p.stage;
+    // v25.5 open stages (`?openStages=0` restores the locks): every stage is a button; stars of early stages are read from beside the save.
+    const openAll=openStagesOn(),early=this.engine.openStages?.stars(id)||{};map.dataset.openStages=String(openAll);
+    p.stars.forEach((saved,i)=>{
+      const stage=i+1,locked=!openAll&&stage>p.stage,stars=Math.max(saved,early[stage]||0);
       const node=kitStageLabel(button('','stage-play',()=>this.start(id,undefined,stage)),this.t('minigame.stage',{stage}),{locked,stars});
       node.title=runner?this.t(`minigame.alpineRush.runner.stage.${stage}`,{distance:alpineRunnerGoals(stage)[0]}):this.t(this.data.config.minigames[id].levels[i].feature);if(id==='islandRacing')node.title=racingStageFeature(stage,node.title);node.append(el('small','stage-feature',node.title));node.dataset.stage=stage;node.disabled=locked;node.setAttribute('aria-label',this.t(locked?'minigame.stageLocked':'minigame.stageStars',{stage,stars}));map.append(node);
     });dialog.append(map);if(id==='fireRescue')fireBonusMap(this,dialog);(clubLayout?.actions||outer).append(button('חזרה למשחק','game-home-back',()=>this.gameHome(id),'adventure-back'));
@@ -509,7 +514,7 @@ export class ActivityInterface {
     if(id==='soccer')dialog.insertBefore(playerCard(this.engine.state,this.data.config.minigames.soccer,this.t,{starsAdded:result.trainingStars}),panel);
     if(id==='soccer'&&result.penalties){const line=el('p','soccer-penalty-result',this.t('soccer.penalties.result',{hits:result.penalties.hits,attempts:result.penalties.attempts,money:result.penalties.money}));line.dataset.penalties=`${result.penalties.hits}/${result.penalties.attempts}`;dialog.insertBefore(line,panel);}
     dialog.append(button(this.t('minigame.stages'),'game-stages',()=>this.stages(id)),button(this.t('equipment.shop'),'equipment-shop',()=>this.equipment(id)));
-    if(result.outcome==='win'&&result.stage<this.engine.state.minigameProgress[id].stage&&!(id==='soccer'&&this.data.config.minigames.soccer.league&&result.stage>=this.data.config.minigames.soccer.league.leagues.length*this.data.config.minigames.soccer.league.matchesPerLeague))dialog.append(button(this.t('minigame.continue'),'game-next-stage',()=>id==='navalDuel'?this.stages(id):this.start(id,undefined,result.stage+1),'primary-button'));
+    if(result.outcome==='win'&&result.stage<(openStagesOn()?this.engine.state.minigameProgress[id].stars.length:this.engine.state.minigameProgress[id].stage)&&!(id==='soccer'&&this.data.config.minigames.soccer.league&&result.stage>=this.data.config.minigames.soccer.league.leagues.length*this.data.config.minigames.soccer.league.matchesPerLeague))dialog.append(button(this.t('minigame.continue'),'game-next-stage',()=>id==='navalDuel'?this.stages(id):this.start(id,undefined,result.stage+1),'primary-button'));
     if(id==='alienDefense')dialog.append(button(this.t('hangar.title'),'open-hangar',()=>this.hangar()));
     pinResultActions(dialog,()=>this.ui.closeModal());
     this.offerUpgrade(id,result,host=>{if(panel.isConnected)panel.after(host);});

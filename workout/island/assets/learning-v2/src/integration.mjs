@@ -1,5 +1,6 @@
 import { LearningInterface } from '../../../learning/interface.mjs?v=island-v2-20261107-28';
 import { questionsForAge } from '../../../learning/state.mjs?v=island-v2-20261107-28';
+import { morningLearningOn } from '../../../kids-tonight.mjs?v=island-v2-20261107-28';
 import { CITY_BUILD_REWARD, V2_STATIONS } from './integration-runtime.mjs?v=island-v2-20261107-28';
 
 export { installLearningV2 } from './integration-runtime.mjs?v=island-v2-20261107-28';
@@ -122,6 +123,7 @@ export class LearningV2Interface extends LearningInterface {
   beforeBuild(target, onComplete) {
     const { engine, ui } = this;
     const v2 = engine.learningV2;
+    if (!morningLearningOn()) return false; // v25.5: building asks no question by default; ?morningLearning=1 restores it
     if (!v2.needsBuildingQuestion(target.typeId)
       || !engine.validatePlacement(target.typeId, target.x, target.z).ok) return false;
     const type = ui.getBuilding(target.typeId);

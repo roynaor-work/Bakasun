@@ -1,3 +1,4 @@
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-28';
 /** Ski league screens (v23, 13/11/2026): the league card on the ski stage map (themes, the five stages of a theme with their stars,
  * the next stage and its goals), the season screen (the theme's table, the rival, the six themes), the gear shop and the result of a
  * league stage (place, the three goals as stars, coins, table, record ghost, season podium at a boss).
@@ -32,7 +33,7 @@ function chip(id) { const c = el('span', 'al-chip'); c.style.background = colorO
 function stageStrip(engine, sum, themeIndex, go) {
   const theme = sum.themes[themeIndex - 1], list = el('ol', 'al-stages'); accent(list, theme.id); list.setAttribute('aria-label', `שלבי ${theme.name}`);
   for (let k = 0; k < PER_THEME; k++) {
-    const n = theme.from + k, info = stageInfo(n), best = engine.alpineLeague.stage(n)?.best, open = n <= sum.stage, item = el('li', 'al-stage');
+    const n = theme.from + k, info = stageInfo(n), best = engine.alpineLeague.stage(n)?.best, open = n <= sum.stage || openStagesOn(), item = el('li', 'al-stage');
     item.dataset.n = String(n); item.dataset.state = best?.stars ? 'done' : open ? 'next' : 'locked'; if (info.boss) item.dataset.boss = 'true';
     const b = button('', 'alpine-league-stage', () => go(n), 'al-stage-button'); b.disabled = !open; b.dataset.n = String(n);
     b.setAttribute('aria-label', `שלב ${info.number}${info.boss ? ', שלב בוס' : ''}${open ? `, כוכבים: ${best?.stars || 0}` : ', נעול'}`);
@@ -46,8 +47,8 @@ function stageStrip(engine, sum, themeIndex, go) {
 function themeChips(sum, shown, pick) {
   const row = el('div', 'al-themes'); row.setAttribute('role', 'tablist');
   for (const t of sum.themes) {
-    const c = button('', 'alpine-league-theme', () => pick(t.index), 'al-theme'); accent(c, t.id); c.disabled = !t.open; c.setAttribute('role', 'tab'); c.setAttribute('aria-selected', String(t.index === shown)); c.dataset.index = String(t.index);
-    c.append(el('b', '', t.name), el('small', '', t.open ? `כוכבים: ${t.totalStars}/15${t.result?.rank === 1 ? ' · גביע' : ''}` : 'נעול'));
+    const c = button('', 'alpine-league-theme', () => pick(t.index), 'al-theme'); accent(c, t.id); c.disabled = !(t.open || openStagesOn()); c.setAttribute('role', 'tab'); c.setAttribute('aria-selected', String(t.index === shown)); c.dataset.index = String(t.index);
+    c.append(el('b', '', t.name), el('small', '', t.open || openStagesOn() ? `כוכבים: ${t.totalStars}/15${t.result?.rank === 1 ? ' · גביע' : ''}` : 'נעול'));
     row.append(c);
   }
   return row;

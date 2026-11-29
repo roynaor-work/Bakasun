@@ -38,7 +38,7 @@ export function fireBonusMap(activity,dialog){
 /** Two shortcuts on the fire game's home screen (the next open target stage, and the building). */
 export function fireBonusHome(activity,actions){
   const progress=activity.engine.state.minigameProgress.fireRescue?.stage;
-  if(fireBonusOn('targets')){const open=TARGET_STAGES.filter(s=>fireBonusUnlocked('targets',s.level,progress)),level=open.length?open[open.length-1].level:1;
+  if(fireBonusOn('targets')){const open=TARGET_STAGES.filter(s=>fireBonusUnlocked('targets',s.level,progress)),reached=TARGET_STAGES.filter(s=>progress>=s.unlock),level=reached.length?reached[reached.length-1].level:1;
     const b=button(activity.t('fire.v23.targetsHome'),'fire-bonus-targets',()=>launchFireBonus(activity,'targets',level));b.disabled=!open.length;actions.append(b);}
   if(fireBonusOn('interior')){const ok=fireBonusUnlocked('interior',1,progress);const b=button(activity.t('fire.v23.interiorHome'),'fire-bonus-interior',()=>launchFireBonus(activity,'interior',1));b.disabled=!ok;if(!ok)b.title=activity.t('fire.v23.unlockAt',{stage:INTERIOR_STAGES[0].unlock});actions.append(b);}
 }

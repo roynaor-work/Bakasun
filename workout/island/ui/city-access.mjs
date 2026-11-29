@@ -1,3 +1,4 @@
+import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-28';
 const node=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const button=(text,action,fn,cls='secondary-button')=>{const n=node('button',cls,text);n.type='button';n.dataset.action=action;n.onclick=fn;return n;};
 const icons={games:'M3 8h18l2 10-4 2-4-4H9l-4 4-4-2 2-10Zm3 2v6m-3-3h6m7-2h.01m3 3h.01',scores:'M7 3h10v6c0 6-10 6-10 0V3Zm0 2H3v3c0 3 2 4 5 4m9-7h4v3c0 3-2 4-5 4m-4 3v6m-4 0h8',training:'m3 8 5-5m8 18 5-5M1 6l5-5m12 22 5-5M5 11l8 8m-2-14 8 8m-11 3 8-8',learning:'M12 6C8 3 4 3 1 4v15c4-1 7-1 11 2 4-3 7-3 11-2V4c-3-1-7-1-11 2Zm0 0v15'};
@@ -14,7 +15,7 @@ export class CityAccess{
     Object.assign(this,{ui,engine,games,learning});this.events=new AbortController();
     this.bar=node('nav','city-quick-access');this.bar.setAttribute('aria-label','הפעולות שלי');
     for(const [id,label,fn]of [['games','משחקים',()=>games.menu()],['scores','הדירוג שלי',()=>this.scores()],['training','אימון',()=>this.training()],['learning','למידה',()=>learning.daily()]]){
-      const b=button('',`quick-${id}`,()=>{this.prepare();fn();},'city-quick-button');b.append(icon(id),node('strong','',label));b.setAttribute('aria-label',label);if(id==='games')b.hidden=ui.data.featureFlags.minigames===false;this.bar.append(b);
+      const b=button('',`quick-${id}`,()=>{this.prepare();fn();},'city-quick-button');b.append(icon(id),node('strong','',label));b.setAttribute('aria-label',label);if(id==='games')b.hidden=ui.data.featureFlags.minigames===false;if(id==='learning'&&!morningLearningOn())b.hidden=true;/* v25.5: the button opens the daily mission; ?morningLearning=1 shows it again */this.bar.append(b);
     }
     ui.root.append(this.bar);
     this.controls=node('div','city-map-controls');

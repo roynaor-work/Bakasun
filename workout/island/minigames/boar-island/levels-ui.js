@@ -1,6 +1,9 @@
 import { WEAPONS } from './chain.mjs';
 import { LEVELS, WEATHERS, WEAPON_UPGRADES, upgradeStatus } from './levels.mjs';
 
+// v25.5: the island passes ?openStages=1 unless it was opened with ?openStages=0; then every level card is a button.
+const OPEN_STAGES = new URLSearchParams(globalThis.location?.search || '').get('openStages') === '1';
+
 function element(tag, className, label) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -9,7 +12,7 @@ function element(tag, className, label) {
 }
 
 function levelButton(level, progress, selected, onSelect) {
-  const locked = level.id > progress.unlocked;
+  const locked = !OPEN_STAGES && level.id > progress.unlocked;
   const cleared = progress.cleared.includes(level.id);
   const button = element('button', 'levels-choice');
   button.type = 'button';
