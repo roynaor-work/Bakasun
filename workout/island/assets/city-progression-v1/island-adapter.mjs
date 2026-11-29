@@ -1,11 +1,11 @@
-import {BUILDINGS} from './catalog.mjs?v=island-v2-20261107-28';
+import {BUILDINGS} from './catalog.mjs?v=island-v2-20261107-29';
 import {
   advanceProgress, cancelProgressProject, constructionStage, initProgress, isOperational, operatingState,
   progressAvailability, progressIncome, progressMetrics, progressPartTarget, progressReport,
   secondsUntilProgressEvent, startProgressProject, upgradeProgressAvailability, validProgress,
-} from './progression.mjs?v=island-v2-20261107-28';
+} from './progression.mjs?v=island-v2-20261107-29';
 
-export {cityProgressEnabled, cityProgressStorage} from './storage.mjs?v=island-v2-20261107-28';
+export {cityProgressEnabled, cityProgressStorage} from './storage.mjs?v=island-v2-20261107-29';
 
 const CATEGORIES = {
   basic: 'basic', commercial: 'basic', transport: 'basic', transit: 'basic', coastal: 'basic',
