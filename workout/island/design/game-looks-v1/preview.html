@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>כיווני מראה למשחקי האי</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <h1>כיווני מראה למשחקי האי</h1>
+        <p>בחרו משחק וכיוון, ואז השוו מול צילום המקור.</p>
+      </div>
+      <nav aria-label="משחקים" id="games"></nav>
+    </header>
+    <section aria-labelledby="direction-title">
+      <div class="scene-bar">
+        <div>
+          <p id="game-name" class="game-name"></p>
+          <h2 id="direction-title"></h2>
+        </div>
+        <button type="button" id="compare" aria-pressed="false">צילום המקור</button>
+      </div>
+      <div id="scene" class="scene" role="img"></div>
+      <div class="caption">
+        <p id="direction-note"></p>
+        <span class="viewport" dir="ltr">844 × 390</span>
+      </div>
+      <nav id="directions" aria-label="כיוונים אמנותיים"></nav>
+      <details>
+        <summary>נכסי הכיוון והתיעוד</summary>
+        <div class="links">
+          <a id="background">רקע</a>
+          <a id="texture">טקסטורה</a>
+          <a id="effects">אפקטים</a>
+          <a id="baseline">צילום מקורי להורדה</a>
+          <a href="REPORT.md">דוח בדיקה</a>
+        </div>
+      </details>
+    </section>
+    <noscript>יש להפעיל תמיכה בסקריפטים כדי להחליף בין הכיוונים.</noscript>
+  </main>
+</body>
+</html>
