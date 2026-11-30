@@ -10,12 +10,16 @@
 | [יומן לכל שאלה](verification/questions.jsonl) | שיטת בדיקה, מקור, תשובה צפויה ותוצאה לכל מזהה |
 | [מדידות CSV](verification/counts.csv) | גיל, תחום ונושא. כוכבית מציינת סיכום תחום בגיל |
 | [מקורות נעולים](verification/sources.json) | קומיטי קלט וסכומי ביקורת |
+| [אימות מסירה](verification/delivery.json), [בדיקת איות](verification/english-orthography.json) | תוצאות הרצה מקומית |
 | [רישוי](LICENSES.md) | מקוריות ותנאים של חומר המקור והתוספות |
 
 מתוך שורש הריפו, עם Python 3.10 ומעלה ו־Node.js מותקן. הקומיטים הרשומים חייבים להיות זמינים ב־Git המקומי.
 
 ```sh
 python3 -B workout/island/design/learning-banks-audit-v1/tools/audit.py
+python3 -B workout/island/design/learning-banks-audit-v1/tools/verify_delivery.py
 ```
 
 הוספת `--write` מפיקה מחדש את קובצי ה־JSON, ה־CSV וה־JSONL של הביקורת. הפקודה קוראת אובייקטים מקומיים בלבד. הקבצים מיועדים לסקירה ולחיבור עתידי לצרכן הבנקים.
+
+הפקת מדידת האיות בנפרד דורשת מילון Hunspell אמריקאי מותקן ואת הספרייה המקומית בגרסה 1.7. חותמות הקבצים של ההרצה מתועדות לצד המדידה.

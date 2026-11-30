@@ -29,8 +29,8 @@ SOURCES = {
 PREFIX = 'workout/island/design/learning-'
 FIELDS = {'id','domain','topic','age','difficulty','prompt','options',
           'hint','explanation','answer','speech','followUps'}
-Arabic = re.compile(r'[\u0600-\u06ff\u0750-\u077f\u0870-\u08ff\ufb50-\ufdff\ufe70-\ufeff'
-                    r'\U00010e60-\U00010e7f\U0001ee00-\U0001eeff]')
+ARABIC = re.compile(r'[\u0600-\u06ff\u0750-\u077f\u0870-\u08ff\ufb50-\ufdff\ufe70-\ufeff'
+                    r'\U00010e60-\U00010eff\U0001ee00-\U0001eeff]')
 SENSITIVE = re.compile(r'\b(?:נשק|רובה|פצצה|נהרג|מתאבד|התאבדות|מלחמה|התעללות|הימור|הימורים|סמים|'
                        r'gun|bomb|suicide|abuse|gambling|drug|war)\b', re.I)
 
@@ -105,7 +105,7 @@ def text_check(q):
     elif not all(isinstance(field, str) and field.strip()
                  for field in [speech['prompt'],speech['hint'],speech['explanation'],*speech['options']]):
         raise ValueError(f'{q["id"]}: invalid Hebrew speech strings')
-    if any(Arabic.search(s) or re.search(r'[!！]', s) for s in strings(q)):
+    if any(ARABIC.search(s) or re.search(r'[!！]', s) for s in strings(q)):
         raise ValueError(f'{q["id"]}: script or punctuation')
     if not isinstance(q['answer'], int) or not 0 <= q['answer'] < 4:
         raise ValueError(f'{q["id"]}: invalid answer index')
@@ -158,6 +158,11 @@ def audit(banks, refs):
             if item_id in ledger:
                 raise ValueError(f'Duplicate ID {item_id}')
             age, topic, question = q['age'], q['topic'], canon(q['prompt'])
+            reading_load = {
+                'promptChars':len(q['prompt']),
+                'promptWords':len(re.findall(r"[\w]+", unpoint(q['prompt']))),
+                'longestOptionWords':max(len(x.split()) for x in q['options']),
+            }
             remove = None
             near = None
             reasons = []
@@ -207,6 +212,8 @@ def audit(banks, refs):
                 reasons = english_edits(q, glossary, exercise)
                 if pair and pair[1] and pair[0]['en'] in glossary:
                     revised_key = glossary[pair[0]['en']][1]
+                if key == 'warmup':
+                    revised_key = 'warm-up'
                 if item_id == 'english-7-156':
                     revised_key = 'in a tree'
             if len(matches) != 1 and not remove:
@@ -230,6 +237,7 @@ def audit(banks, refs):
                 'id':item_id, 'domain':domain, 'age':age, 'topic':topic, 'difficulty':q['difficulty'],
                 'method':method, 'reference':source, 'expected':key,
                 'originalAnswer':original['answer'], 'matchingIndices':matches,
+                'originalReadingLoad':reading_load,
                 'outcome':'removed' if remove else 'corrected' if reasons else 'valid',
                 'reasons':[{'code':code,'reason':why} for code,why in ([remove] if remove else reasons)],
             }
@@ -253,18 +261,22 @@ def repair_links(final, ledger):
         for q in bank:
             level = q['difficulty']
             peers = [p for p in group[q['age'],q['topic']] if p['id'] != q['id']]
-            for event, required in [('correct',min(3,level+1)),('incorrect',max(1,level-1))]:
+            for event, direction in [('correct',1),('incorrect',-1)]:
                 previous = q['followUps'][event]
-                if previous in by_id:
+                eligible = [p for p in peers if direction * (p['difficulty']-level) >= 0]
+                assigned = by_id.get(previous)
+                if assigned in eligible:
                     continue
-                order = sorted(peers, key=lambda p: (abs(p['difficulty']-required),p['id']))
+                # Prefer an adjacent level in the requested direction, then same-level review.
+                order = sorted(eligible, key=lambda p: (abs(p['difficulty']-(level+direction)),p['id']))
                 next_id = order[0]['id'] if order else None
                 q['followUps'][event] = next_id
                 record = ledger[q['id']]
                 record['outcome'] = 'corrected'
                 record['reasons'].append({'code':'follow-up',
-                    'reason':'קישור ההמשך עודכן לאחר הסרת יעד.',
+                    'reason':'קישור ההמשך עודכן לאחר הסרת יעד. ללא יעד מתאים נשמר ערך ריק.',
                     'event':event,'from':previous,'to':next_id})
+
 
 
 def emit(final, original, ledger, hashes):
