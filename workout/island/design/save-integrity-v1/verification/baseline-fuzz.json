@@ -1,0 +1,240 @@
+{
+  "version": 19,
+  "seed": 1365123110,
+  "corpus": 1200,
+  "paths": 1052,
+  "counts": {
+    "reason.invalid": 1067,
+    "accepted": 133
+  },
+  "proposalCounts": {
+    "invalid-save": 1099,
+    "accepted": 101
+  },
+  "acceptedRegressions": 0,
+  "loaderErrors": {},
+  "engineAccessErrors": {
+    "TypeError: r.games is not iterable": {
+      "count": 21,
+      "firstPath": "hoops.season.schedule.10"
+    },
+    "TypeError: Cannot read properties of null (reading 'games')": {
+      "count": 3,
+      "firstPath": "hoops.season.schedule.2"
+    }
+  },
+  "manual": [
+    {
+      "scenario": "malformed JSON",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "NaN literal",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "NaN serialized as null",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "negative currency",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "number overflow to Infinity",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "missing resources",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "missing schema with modern shape",
+      "load": "accepted",
+      "routedToFreshWorld": false,
+      "backup": false,
+      "save": "written",
+      "exactOriginal": false,
+      "probe": {
+        "hangarCoins": 0
+      }
+    },
+    {
+      "scenario": "future world schema",
+      "load": "reason.future",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.future",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "v18 future nested racing schema",
+      "load": "accepted",
+      "routedToFreshWorld": false,
+      "backup": false,
+      "save": "written",
+      "exactOriginal": false,
+      "probe": {
+        "league": 1,
+        "coins": 0
+      }
+    },
+    {
+      "scenario": "v19 future nested racing schema",
+      "load": "reason.invalid",
+      "routedToFreshWorld": true,
+      "backup": true,
+      "save": "reason.invalid",
+      "exactOriginal": true
+    },
+    {
+      "scenario": "corrupt hoops schedule round",
+      "error": "TypeError: Cannot read properties of null (reading 'games')"
+    },
+    {
+      "scenario": "write after transient getItem refusal",
+      "save": true,
+      "priorMoney": 4871,
+      "persistedMoney": 1200
+    },
+    {
+      "scenario": "quota on normal save and fresh boot",
+      "save": {
+        "ok": false,
+        "reason": "reason.storage"
+      },
+      "originalExact": true,
+      "memory": 5648,
+      "reload": 4871
+    },
+    {
+      "scenario": "quota after reset removes active value",
+      "reset": {
+        "ok": false,
+        "reason": "reason.storage"
+      },
+      "activePresent": false,
+      "attempts": 2
+    },
+    {
+      "scenario": "two tabs with stale world snapshots",
+      "aSaved": true,
+      "bSaved": true,
+      "persisted": [
+        "fixture",
+        "tab-b"
+      ]
+    },
+    {
+      "scenario": "open stars future schema on next win",
+      "awarded": 2,
+      "persisted": {
+        "version": 1,
+        "stars": {
+          "tennis": {
+            "2": 2
+          }
+        }
+      }
+    },
+    {
+      "scenario": "open stars damaged JSON and missing stars",
+      "cases": [
+        {
+          "loaded": {},
+          "written": 2,
+          "unchanged": false
+        },
+        {
+          "loaded": {},
+          "written": 2,
+          "unchanged": false
+        },
+        {
+          "loaded": {
+            "soccer": {
+              "6": 3
+            }
+          },
+          "written": 2,
+          "unchanged": false
+        }
+      ]
+    },
+    {
+      "scenario": "open stars interleaved read/write",
+      "persisted": {
+        "soccer": {
+          "2": 3
+        }
+      }
+    },
+    {
+      "scenario": "ski league two cached tabs",
+      "coins": 0,
+      "runs": 1
+    },
+    {
+      "scenario": "ski league corrupt with quota during backup",
+      "status": "corrupt",
+      "save": {
+        "ok": true
+      },
+      "originalRetained": false,
+      "backup": false
+    },
+    {
+      "scenario": "ski records legacy load then write",
+      "status": "migrated",
+      "recorded": true,
+      "originalRetained": false,
+      "best": {
+        "ice-peak": {
+          "ms": 62000,
+          "rank": 1
+        }
+      }
+    },
+    {
+      "scenario": "ghost quota retries by evicting other records",
+      "result": {
+        "saved": true,
+        "best": 42000
+      },
+      "attempts": 2,
+      "stages": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "scenario": "progress board quota after successful probe",
+      "rejects": true,
+      "error": "QuotaExceededError"
+    }
+  ]
+}

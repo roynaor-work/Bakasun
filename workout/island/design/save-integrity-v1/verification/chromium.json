@@ -1,0 +1,36 @@
+{
+  "browser": "Chrome/151.0.7922.173",
+  "features": {
+    "locks": true,
+    "secure": true
+  },
+  "baseline": [
+    "tab-b"
+  ],
+  "concurrent": [
+    "saved",
+    "writer-busy"
+  ],
+  "merged": {
+    "soccer": {
+      "1": 3
+    },
+    "tennis": {
+      "1": 2
+    }
+  },
+  "quota": {
+    "code": "quota",
+    "attempts": [
+      "island.saveIntegrity.v1",
+      "stars",
+      "world",
+      "stars",
+      "island.saveIntegrity.v1"
+    ],
+    "paddingLimit": 5192862,
+    "stars": "1",
+    "worldUnchanged": true,
+    "copies": 1
+  }
+}
