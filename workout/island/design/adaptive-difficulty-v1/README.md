@@ -1,6 +1,6 @@
 # קושי אדפטיבי באי
 
-אב־טיפוס עצמאי למשחקי גיל 7 עד 12. התוסף מיובא ביוזמת המשחק המארח. הוא מקבל תוצאה מספרית אחרי שהניסיון הסתיים ומחזיר ערך אחד לתחילת הניסיון הבא.
+אב־טיפוס עצמאי למשחקי גיל 7 עד 12. `adaptive-difficulty.mjs` מחשב מצב וערך בממשק טהור, ו־`storage.mjs` עוטף אותו למחזור חיי ניסיון ולשמירה. המארח מעביר תוצאה מספרית בסוף הניסיון ומקבל ערך אחד לניסיון הבא.
 
 ## הכלל
 
@@ -22,13 +22,20 @@
 - המארח מעביר את `localStorage` ל־`createAdaptiveDifficulty`. ב־`island.adaptiveDifficulty.v1` נשמרים גרסת מבנה, צעד ותוצאה ממתינה לכל משחק. המצב כולל מזהי משחקים בלבד. במקרה של גישה חסומה נשמר כוונון בזיכרון למשך ההפעלה.
 - התוסף מפיק ערך מספרי בלבד. אין הודעה, המלצה לשינוי רמה, צליל או ממשק חדש. מחילים את הערך בעת בניית ניסיון, על עותק מקומי של מאזן המשחק.
 
+דוגמה למצב שנשמר אחרי הקלה קודמת וכישלון אחד נוסף.
+
+```json
+{"version":1,"games":{"tennis":{"step":1,"pending":"loss"}}}
+```
+
 ## הרצה מקומית
 
-משורש המאגר, עם גרסת Node שתומכת ב־ESM וב־`node:test`.
+משורש המאגר עם Node 24. הכלים משתמשים בקבצים המקומיים של המאגר ובמודולים של Node.
 
 ```sh
 node --test workout/island/design/adaptive-difficulty-v1/adaptive-difficulty.test.mjs
 node workout/island/design/adaptive-difficulty-v1/tools/simulate.mjs > /tmp/adaptive-difficulty-simulation.json
+node workout/island/design/adaptive-difficulty-v1/tools/table.mjs /tmp/adaptive-difficulty-simulation.json
 ```
 
 אפשר להעביר לכלי הסימולציה מזהי משחק כדי להריץ חלק מהמטריצה. פלט ההתקדמות נכתב לערוץ השגיאות והנתונים נכתבים לערוץ הפלט. [דוח מדידה](REPORT.md) · [נקודות חיבור](INTEGRATION.md) · [מקור ורישוי](LICENSES.md)

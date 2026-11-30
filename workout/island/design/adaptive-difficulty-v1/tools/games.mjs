@@ -1,11 +1,16 @@
 import {levels7} from '../../../minigames/catch-assist.mjs';
 import {seededRandom} from '../../../minigames/context.mjs';
-import {createLeague, raceSetup} from '../../../minigames/racing-league.mjs';
+import {createLeague, raceSetup, SEASONS} from '../../../minigames/racing-league.mjs';
 import {createRacing} from '../../../minigames/racing-physics.mjs';
 import {getRacingStage} from '../../../minigames/racing-tracks.mjs';
 import {leagueMatch} from '../../../minigames/soccer-campaign.mjs';
+import {applySoccerFull} from '../../../minigames/soccer-full.mjs';
+import {expandSoccerConfig} from '../../../minigames/soccer-squad.mjs';
+import {applySoccerControlV23, applySoccerPitchV23} from '../../../minigames/soccer-v23.mjs';
+import {createSoccer} from '../../../minigames/soccer.mjs';
 import {GAMES as BOTS, PROFILES} from '../../../tools/kids-level-bots.mjs';
 import {loadConfig} from '../../../tools/kids-level-sim.mjs';
+import {createHumanBot} from '../../../tools/soccer-gameplay-metrics.mjs';
 import {playBoarStage} from './boar-sim.mjs';
 
 export const STAGES = {
@@ -13,7 +18,7 @@ export const STAGES = {
   alienDefense: [20, 29],
   tennis: [30],
   islandRacing: [3],
-  navalDuel: [15],
+  navalDuel: [5],
   fireRescue: [2],
   streetSlam: [30],
   soccer: [6],
@@ -35,10 +40,10 @@ function stageWith(balance, stage, fields) {
   return {...balance, levels};
 }
 
-function playRace({stage, seed, runSeed, profile, scale}) {
+function playRace({stage, seed, profile, scale}) {
   const league = createLeague();
   league.season = stage;
-  league.race = (runSeed * 5) % 12;
+  league.race = (seed * 5) % 12;
   const setup = raceSetup(league, {kids: true});
   const aiCorner = setup.stageOverride.aiCorner ?? getRacingStage(setup.stage).aiCorner;
   const game = createRacing({stage: setup.stage, seed, config: {
@@ -73,14 +78,43 @@ function playRace({stage, seed, runSeed, profile, scale}) {
   }
   const result = state.result;
   const margin = player.finished && result?.rank === 1 ? 1 - player.finishTime / game.stage.timeLimit : 0;
+  const leagueRankWin = player.finished && result?.rank <= (SEASONS[stage - 1].minRank || 10);
   game.dispose();
-  return result ? {won: result.won, margin} : {censored: true};
+  return result ? {won: result.won, margin, leagueRankWin} : {censored: true};
 }
 
-export async function playAttempt({game, stage, seed, runSeed, age, scale}) {
+function playSoccer({stage, seed, profile, scale}) {
+  const base = baseConfig.minigames.soccer;
+  const match = leagueMatch(base, stage);
+  const difficulty = match.difficulty || 'normal';
+  const factors = base.difficulties[difficulty];
+  const balance = {...base, difficulties: {
+    ...base.difficulties, [difficulty]: {...factors, keeper: factors.keeper * scale},
+  }};
+  const full = applySoccerFull(balance, {formation: '4-4-2', v241: true});
+  const config = applySoccerControlV23(applySoccerPitchV23(expandSoccerConfig(full), 'v23'), 'v23');
+  const game = createSoccer({
+    config, seed: 1000 + seed, stage: Math.round(match.tuning), difficulty, role: 'field',
+    airVersion: 'v23', v241: true, v249: true, v250: true,
+  });
+  // The existing proxy accepts a custom latency only for its typical profile.
+  const bot = createHumanBot(1000 + seed, {latency: Math.round(profile.reaction * 30)});
+  const dt = config.match.fixedStep;
+  for (let tick = 0; tick * dt < 400 && !game.result; tick++) {
+    game.update(dt, bot(game, dt, config));
+    game.drainEvents();
+  }
+  const result = game.result;
+  return result
+    ? {won: result.won, margin: result.goalsFor - result.goalsAgainst}
+    : {censored: true};
+}
+
+export async function playAttempt({game, stage, seed, age, scale}) {
   const profile = PROFILES[age];
   if (game === 'boarDefense') return playBoarStage({stage, seed, profile, enemyHpScale: scale});
-  if (game === 'islandRacing') return playRace({stage, seed, runSeed, profile, scale});
+  if (game === 'islandRacing') return playRace({stage, seed, profile, scale});
+  if (game === 'soccer') return playSoccer({stage, seed, profile, scale});
 
   const b = baseConfig.minigames[game];
   const row = b.levels?.[stage - 1];
@@ -113,14 +147,6 @@ export async function playAttempt({game, stage, seed, runSeed, age, scale}) {
       balance = {...b, league: {...b.league, baseLevel: b.league.baseLevel * scale}};
       margin = r => scoreMargin(r.note);
       break;
-    case 'soccer': {
-      bot = 'soccer';
-      const difficulty = leagueMatch(b, stage).difficulty || 'normal';
-      const factors = b.difficulties[difficulty];
-      balance = {...b, difficulties: {...b.difficulties, [difficulty]: {...factors, keeper: factors.keeper * scale}}};
-      margin = r => scoreMargin(r.note);
-      break;
-    }
     case 'catchCriminal': {
       bot = 'catch';
       const radiusScale = levels7(b)[stage - 1].radiusScale || 1;

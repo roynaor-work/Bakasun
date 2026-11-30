@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  adaptiveDifficultyEnabled, adjustedValue, classifyAttempt, createAdaptiveDifficulty,
-  GAMES, MAX_STEP, MIN_STEP, nextDifficulty, STORAGE_KEY,
+  adaptiveDifficultyEnabled, adjustedValue, classifyAttempt,
+  GAMES, MAX_STEP, MIN_STEP, nextDifficulty,
 } from './adaptive-difficulty.mjs';
+import {createAdaptiveDifficulty, STORAGE_KEY} from './storage.mjs';
 
 const loss = {won: false};
 const easyTennis = {won: true, margin: 2};
@@ -106,6 +107,19 @@ test('duplicate callbacks, cancellation and an old attempt cannot advance the st
   assert.equal(cancelled.finish(loss), false);
   assert.equal(storage.writes, 1);
   assert.equal(adaptive.startAttempt('tennis', 10).value, 10);
+});
+
+test('a close win separates easy wins, and two easy wins harden the next attempt', () => {
+  const storage = memoryStorage();
+  const adaptive = createAdaptiveDifficulty({enabled: true, storage});
+  adaptive.startAttempt('tennis', 10).finish(easyTennis);
+  adaptive.startAttempt('tennis', 10).finish({won: true, margin: 1});
+  adaptive.startAttempt('tennis', 10).finish(easyTennis);
+  const fourth = adaptive.startAttempt('tennis', 10);
+  assert.equal(fourth.value, 10);
+  fourth.finish(easyTennis);
+  assert.ok(adaptive.startAttempt('tennis', 10).value < 10);
+  assert.deepEqual(JSON.parse(storage.raw).games.tennis, {step: -1, pending: null});
 });
 
 test('corrupt, blocked and unknown storage entries cannot break attempts', () => {
