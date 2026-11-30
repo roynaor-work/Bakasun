@@ -713,3 +713,12 @@ Codex עצר נכון (PR #338 נסגר): אין לו קול עברי מאומת
 - נבנה סבב חמישי: 12 משימות בשלושה גלים (דף: https://claude.ai/artifact/NjaKuWtg7a6xbndg4sJwyz): גל 1 engine-bots, economy-sim, save-integrity, offline-robustness, soak-leaks; גל 2 boar-diet, texture-diet, parent-gate, hud-consistency; גל 3 sticker-album, avatar-wardrobe, logic-puzzles. סבב רביעי (גרפיקת שחקנים): athlete-body-v5, foot-contact-v1, kits-v1.
 - סוכני חיבור הלילה (Opus, בלי Fable): wire-howto, wire-aliens-look, wire-learning, wire-adaptive (דגלים; learning ו-adaptive כבויים כברירת מחדל). אין PR עד סיכום.
 - דיסק: נוקו 4 worktrees שהסתיימו (12GB פנוי).
+
+## v25.7 חי (01/12/2026, לילה)
+- `island-v2-20261107-31` חי (PR 485, מזוג אחרי `test` ו-`alpine-csp` ירוקים). נכנסו ארבעה ענפי חיבור:
+  - הדגמות בלי מלל: דלוק, `?howTo=0` מבטל. לא חובר: הדגמה בתוך משחק ו-catchCriminal (אין הדגמה).
+  - מראה חלליות "ליקוי נחושת": דלוק, `?alienLook=0` מבטל. ספינות וחזירים נשארו במקור.
+  - בנקי למידה v3 (4,176 שאלות): כבוי, `?learningV3=1`.
+  - קושי אדפטיבי `?adaptiveEase=1` וטלאי חזירים `?boarBalance=1`: כבויים. לפי הסימולציה של Codex הטלאי מקשה על החזירים (בן 7, שלבים 31-40: 88% ל-25%), לא להפעיל לפני הכרעה.
+- החלטה לבוקר: האם ההדגמות דלוקות כברירת מחדל (כ-9 שניות בכניסה הראשונה לכל משחק).
+- נקו 4 worktrees שהסתיימו. Codex גל 1 רץ אצל רועי, בדיקה ב-22:35 UTC. גל 2 וגל 3 בדפים נפרדים.
