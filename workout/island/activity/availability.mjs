@@ -1,4 +1,4 @@
-import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-30';
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-31';
 /** One requirement for the menu, building cards, engine and event launcher. */
 export function gameAvailability(state, config, id) {
   const buildingId=config.minigames[id]?.requiresBuilding;

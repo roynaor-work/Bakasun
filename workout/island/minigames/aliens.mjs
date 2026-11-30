@@ -1,6 +1,6 @@
-import {drawAlienEffects,drawAlienBolts} from './g2m-effects.mjs?v=island-v2-20261107-30';
+import {drawAlienEffects,drawAlienBolts} from './g2m-effects.mjs?v=island-v2-20261107-31';
 import {drawUltraAlienEffects,drawAlienFallbackFeedback} from './ultra-alien-effects.mjs';
-import {createAlienView} from './alien-view.mjs?v=island-v2-20261107-30';
+import {createAlienView} from './alien-view.mjs?v=island-v2-20261107-31';
 import {runAlienSession} from './alien-session.mjs';
 import {createAlienModel} from './alien-flight-model.mjs';
 import './alien-ui.mjs';
@@ -8,10 +8,11 @@ import {drawV14Heat} from './alien-v14-draw.mjs';
 import {drawV12Cannons} from './alien-v12-draw.mjs';
 import {drawV11Laser,drawV11Blasts,drawV11BonusTimer,drawV11Tells} from './alien-v11-draw.mjs';
 import {drawV10Bolts,drawV10Missile,drawV10WingTimer,wingVisible} from './alien-v10-draw.mjs';
-import {oval,drawHealthBar} from './art.mjs?v=island-v2-20261107-30';
-import {drawV25Shot} from './alien-v25-draw.mjs?v=island-v2-20261107-30';
-import {drawLaserBeam,drawLaserHits,drawLaserTimer} from './alien-laser.mjs?v=island-v2-20261107-30';
-import {drawLaserBurst} from './alien-laser-burst.mjs?v=island-v2-20261107-30';
+import {oval,drawHealthBar} from './art.mjs?v=island-v2-20261107-31';
+import {drawV25Shot} from './alien-v25-draw.mjs?v=island-v2-20261107-31';
+import {drawLaserBeam,drawLaserHits,drawLaserTimer} from './alien-laser.mjs?v=island-v2-20261107-31';
+import {drawLaserBurst} from './alien-laser-burst.mjs?v=island-v2-20261107-31';
+import {alienLook} from './alien-look.mjs?v=island-v2-20261107-31';
 export {createAlienModel};
 export {createAlienEntity,separateAliens,alienStack} from './alien-flight-combat.mjs';
 const TAU=Math.PI*2;
@@ -19,7 +20,7 @@ export function drawAliens(p,m,{config,balance,art,quality,view,pixelAspect=1}) 
   if(view?.draw(p)){drawUltraAlienEffects(p,m,balance,pixelAspect,config);return;}
   const palette=config.visuals.palette;
   const {width:w,height:h,art:a,visuals:v}=config;
-  p.drawImage(art.backdrop,0,0);p.fillStyle=a.creamColor;
+  if(!alienLook()?.paint(p))p.drawImage(art.backdrop,0,0);/* v25.7: copper eclipse, ?alienLook=0 = the earlier backdrop */p.fillStyle=a.creamColor;
   const count=quality.low?balance.starCount:v.stars;
   for(let i=0;i<count;i++){const depth=1+i%3,x=(i*a.starStrideX+a.starOffsetX)%w,y=(i*a.starStrideY+m.time*balance.starSpeed*depth)%h;p.globalAlpha=a.starOpacity+(i%a.starVariants)*a.starOpacityStep;p.fillRect(x,y,a.starSize*depth/2,a.starSize*depth/2);}p.globalAlpha=1;
   for(const e of m.aliens){if(e.shield>0){p.strokeStyle=palette.shieldGlow;p.lineWidth=3;p.beginPath();p.ellipse(e.x,e.y,e.radius+7,e.radius+5,0,0,TAU);p.stroke();}const modelScale=art.modelScales?.enemies[e.kind]||1,regularScale=modelScale!==1?(balance.models.enemies[e.kind]?.regularScale??modelScale):1,size=balance.alienRadius*3*(modelScale!==1&&e.boss?modelScale:e.scale*regularScale);p.save();p.translate(e.x,e.y);p.scale(1/pixelAspect,1);p.rotate(Math.sin(e.age*2+e.phase)*.09);p.drawImage(art.aliens[e.kind],-size/2,-size/2,size,size*.88);if(e.hitTime>0){p.globalCompositeOperation='screen';p.globalAlpha=e.hitTime/balance.hitFlashSeconds;p.drawImage(art.aliens[e.kind],-size/2,-size/2,size,size*.88);}p.restore();if(e.maxHp>2)drawHealthBar(p,e.x-size/3,e.y-size*.5,size*2/3,3,e.hp,e.maxHp,config);}

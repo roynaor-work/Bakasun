@@ -1,0 +1,5512 @@
+{
+  "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "node": "v24.19.0",
+  "runsPerCell": 30,
+  "attemptsPerRun": 5,
+  "seedOffset": 7,
+  "stepFactor": 1.09,
+  "minStep": -4,
+  "maxStep": 4,
+  "staticKidsLevel": true,
+  "fireNoGear": false,
+  "games": [
+    "boarDefense",
+    "alienDefense",
+    "tennis",
+    "islandRacing",
+    "navalDuel",
+    "fireRescue",
+    "streetSlam",
+    "soccer",
+    "catchCriminal"
+  ],
+  "rows": [
+    {
+      "game": "boarDefense",
+      "stage": 17,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 17,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 17,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 18,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 18,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 61,
+      "before": {
+        "winsByAttempt": [
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 140,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          29,
+          29,
+          23,
+          23,
+          20
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 87,
+        "censored": 0,
+        "eased": 1,
+        "hardened": 31,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 18,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 19,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 19,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 19,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 81,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          5,
+          5,
+          23
+        ],
+        "firstWins": [
+          0,
+          0,
+          5,
+          4,
+          21
+        ],
+        "easyWins": 20,
+        "censored": 0,
+        "eased": 51,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 4.533333333333333
+      },
+      "beforeOnly": 0,
+      "afterOnly": 30
+    },
+    {
+      "game": "boarDefense",
+      "stage": 20,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 20,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 20,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 21,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 88,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 142,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 58,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 21,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 21,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 22,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 22,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 22,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 23,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 149,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 23,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 23,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 24,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 146,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 24,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 24,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 25,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 43,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 75,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          29,
+          29,
+          28
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 65,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 13,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 25,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 25,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 26,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 82,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 145,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          29
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 134,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 52,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 26,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 26,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 27,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 59,
+      "before": {
+        "winsByAttempt": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "firstWins": [
+          8,
+          7,
+          5,
+          4,
+          3
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 27,
+        "noWin": 3,
+        "meanAttemptsToWin": 2.5185185185185186
+      },
+      "after": {
+        "winsByAttempt": [
+          8,
+          8,
+          10,
+          13,
+          14
+        ],
+        "firstWins": [
+          8,
+          7,
+          7,
+          4,
+          3
+        ],
+        "easyWins": 9,
+        "censored": 0,
+        "eased": 29,
+        "hardened": 0,
+        "winsWithin5": 29,
+        "noWin": 1,
+        "meanAttemptsToWin": 2.5517241379310347
+      },
+      "beforeOnly": 0,
+      "afterOnly": 2
+    },
+    {
+      "game": "boarDefense",
+      "stage": 27,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 149,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 27,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 28,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 46,
+      "before": {
+        "winsByAttempt": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 80,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "after": {
+        "winsByAttempt": [
+          26,
+          26,
+          24,
+          21,
+          19
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 67,
+        "censored": 0,
+        "eased": 3,
+        "hardened": 19,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 28,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 28,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 29,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 82,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 145,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          29,
+          29,
+          25
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 130,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 52,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 29,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 29,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 30,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 1,
+        "noWin": 29,
+        "meanAttemptsToWin": 5
+      },
+      "beforeOnly": 0,
+      "afterOnly": 1
+    },
+    {
+      "game": "boarDefense",
+      "stage": 30,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 30,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 30,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 148,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 31,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 84,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          26
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 133,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 54,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 31,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 31,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 32,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 51,
+      "before": {
+        "winsByAttempt": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "firstWins": [
+          9,
+          6,
+          4,
+          3,
+          2
+        ],
+        "easyWins": 30,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 24,
+        "noWin": 6,
+        "meanAttemptsToWin": 2.2916666666666665
+      },
+      "after": {
+        "winsByAttempt": [
+          9,
+          9,
+          17,
+          19,
+          19
+        ],
+        "firstWins": [
+          9,
+          6,
+          12,
+          3,
+          0
+        ],
+        "easyWins": 50,
+        "censored": 0,
+        "eased": 23,
+        "hardened": 4,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 2.3
+      },
+      "beforeOnly": 0,
+      "afterOnly": 6
+    },
+    {
+      "game": "boarDefense",
+      "stage": 32,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 32,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 33,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 54,
+      "before": {
+        "winsByAttempt": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 105,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "after": {
+        "winsByAttempt": [
+          26,
+          26,
+          23,
+          20,
+          20
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 90,
+        "censored": 0,
+        "eased": 3,
+        "hardened": 27,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 33,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 33,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 34,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 41,
+      "before": {
+        "winsByAttempt": [
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "firstWins": [
+          15,
+          8,
+          2,
+          1,
+          1
+        ],
+        "easyWins": 10,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 27,
+        "noWin": 3,
+        "meanAttemptsToWin": 1.7037037037037037
+      },
+      "after": {
+        "winsByAttempt": [
+          15,
+          15,
+          19,
+          20,
+          20
+        ],
+        "firstWins": [
+          15,
+          8,
+          6,
+          1,
+          0
+        ],
+        "easyWins": 16,
+        "censored": 0,
+        "eased": 11,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.7666666666666666
+      },
+      "beforeOnly": 0,
+      "afterOnly": 3
+    },
+    {
+      "game": "boarDefense",
+      "stage": 34,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 34,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 35,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 35,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 35,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          29
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          29
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 29,
+        "noWin": 1,
+        "meanAttemptsToWin": 5
+      },
+      "beforeOnly": 0,
+      "afterOnly": 29
+    },
+    {
+      "game": "boarDefense",
+      "stage": 36,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 36,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 70,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          15,
+          15,
+          19
+        ],
+        "firstWins": [
+          0,
+          0,
+          15,
+          5,
+          8
+        ],
+        "easyWins": 11,
+        "censored": 0,
+        "eased": 40,
+        "hardened": 0,
+        "winsWithin5": 28,
+        "noWin": 2,
+        "meanAttemptsToWin": 3.75
+      },
+      "beforeOnly": 0,
+      "afterOnly": 28
+    },
+    {
+      "game": "boarDefense",
+      "stage": 36,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 79,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          16
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 117,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 49,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 37,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 37,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 37,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 30,
+      "before": {
+        "winsByAttempt": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "after": {
+        "winsByAttempt": [
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWins": [
+          26,
+          4,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1333333333333333
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 38,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 38,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 81,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          5,
+          5,
+          17
+        ],
+        "firstWins": [
+          0,
+          0,
+          5,
+          4,
+          15
+        ],
+        "easyWins": 8,
+        "censored": 0,
+        "eased": 51,
+        "hardened": 0,
+        "winsWithin5": 24,
+        "noWin": 6,
+        "meanAttemptsToWin": 4.416666666666667
+      },
+      "beforeOnly": 0,
+      "afterOnly": 24
+    },
+    {
+      "game": "boarDefense",
+      "stage": 38,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 78,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          29,
+          29,
+          25
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 117,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 48,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 39,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 39,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 59,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 135,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          24,
+          23,
+          20
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 85,
+        "censored": 0,
+        "eased": 1,
+        "hardened": 30,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 39,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 40,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "boarDefense",
+      "stage": 40,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 76,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          8,
+          8,
+          16
+        ],
+        "firstWins": [
+          0,
+          0,
+          8,
+          6,
+          13
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 46,
+        "hardened": 0,
+        "winsWithin5": 27,
+        "noWin": 3,
+        "meanAttemptsToWin": 4.185185185185185
+      },
+      "beforeOnly": 0,
+      "afterOnly": 27
+    },
+    {
+      "game": "boarDefense",
+      "stage": 40,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 56,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 115,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          29,
+          29,
+          29
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 70,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 26,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "alienDefense",
+      "stage": 20,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 59,
+      "before": {
+        "winsByAttempt": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "firstWins": [
+          8,
+          6,
+          5,
+          3,
+          2
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 24,
+        "noWin": 6,
+        "meanAttemptsToWin": 2.375
+      },
+      "after": {
+        "winsByAttempt": [
+          8,
+          8,
+          9,
+          11,
+          9
+        ],
+        "firstWins": [
+          8,
+          6,
+          6,
+          6,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 30,
+        "hardened": 0,
+        "winsWithin5": 26,
+        "noWin": 4,
+        "meanAttemptsToWin": 2.3846153846153846
+      },
+      "beforeOnly": 2,
+      "afterOnly": 4
+    },
+    {
+      "game": "alienDefense",
+      "stage": 20,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 39,
+      "before": {
+        "winsByAttempt": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "firstWins": [
+          21,
+          6,
+          3,
+          0,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.4
+      },
+      "after": {
+        "winsByAttempt": [
+          21,
+          21,
+          20,
+          19,
+          20
+        ],
+        "firstWins": [
+          21,
+          6,
+          2,
+          0,
+          1
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 10,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.4666666666666666
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "alienDefense",
+      "stage": 20,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 38,
+      "before": {
+        "winsByAttempt": [
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWins": [
+          18,
+          8,
+          2,
+          1,
+          1
+        ],
+        "easyWins": 20,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.6333333333333333
+      },
+      "after": {
+        "winsByAttempt": [
+          18,
+          18,
+          18,
+          18,
+          19
+        ],
+        "firstWins": [
+          18,
+          8,
+          2,
+          2,
+          0
+        ],
+        "easyWins": 24,
+        "censored": 0,
+        "eased": 8,
+        "hardened": 1,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.6
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "alienDefense",
+      "stage": 29,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 81,
+      "before": {
+        "winsByAttempt": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "firstWins": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 9,
+        "noWin": 21,
+        "meanAttemptsToWin": 2.7777777777777777
+      },
+      "after": {
+        "winsByAttempt": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "firstWins": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 52,
+        "hardened": 0,
+        "winsWithin5": 9,
+        "noWin": 21,
+        "meanAttemptsToWin": 2.7777777777777777
+      },
+      "beforeOnly": 2,
+      "afterOnly": 2
+    },
+    {
+      "game": "alienDefense",
+      "stage": 29,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 49,
+      "before": {
+        "winsByAttempt": [
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "firstWins": [
+          15,
+          5,
+          2,
+          2,
+          1
+        ],
+        "easyWins": 10,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 25,
+        "noWin": 5,
+        "meanAttemptsToWin": 1.76
+      },
+      "after": {
+        "winsByAttempt": [
+          15,
+          15,
+          15,
+          13,
+          13
+        ],
+        "firstWins": [
+          15,
+          5,
+          2,
+          1,
+          3
+        ],
+        "easyWins": 9,
+        "censored": 0,
+        "eased": 21,
+        "hardened": 0,
+        "winsWithin5": 26,
+        "noWin": 4,
+        "meanAttemptsToWin": 1.9230769230769231
+      },
+      "beforeOnly": 3,
+      "afterOnly": 4
+    },
+    {
+      "game": "alienDefense",
+      "stage": 29,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 54,
+      "before": {
+        "winsByAttempt": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "firstWins": [
+          11,
+          9,
+          6,
+          3,
+          1
+        ],
+        "easyWins": 15,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 2.1333333333333333
+      },
+      "after": {
+        "winsByAttempt": [
+          11,
+          11,
+          11,
+          11,
+          8
+        ],
+        "firstWins": [
+          11,
+          9,
+          6,
+          1,
+          1
+        ],
+        "easyWins": 11,
+        "censored": 0,
+        "eased": 25,
+        "hardened": 0,
+        "winsWithin5": 28,
+        "noWin": 2,
+        "meanAttemptsToWin": 2
+      },
+      "beforeOnly": 2,
+      "afterOnly": 0
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 81,
+      "before": {
+        "winsByAttempt": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "firstWins": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 10,
+        "noWin": 20,
+        "meanAttemptsToWin": 3
+      },
+      "after": {
+        "winsByAttempt": [
+          2,
+          2,
+          2,
+          2,
+          6
+        ],
+        "firstWins": [
+          2,
+          2,
+          2,
+          2,
+          6
+        ],
+        "easyWins": 1,
+        "censored": 0,
+        "eased": 52,
+        "hardened": 0,
+        "winsWithin5": 14,
+        "noWin": 16,
+        "meanAttemptsToWin": 3.5714285714285716
+      },
+      "beforeOnly": 4,
+      "afterOnly": 8
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 48,
+      "before": {
+        "winsByAttempt": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "firstWins": [
+          16,
+          9,
+          3,
+          1,
+          1
+        ],
+        "easyWins": 30,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.7333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          16,
+          16,
+          17,
+          18,
+          16
+        ],
+        "firstWins": [
+          16,
+          9,
+          3,
+          1,
+          1
+        ],
+        "easyWins": 32,
+        "censored": 0,
+        "eased": 11,
+        "hardened": 5,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.7333333333333334
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 37,
+      "before": {
+        "winsByAttempt": [
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWins": [
+          18,
+          9,
+          2,
+          1,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.5333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWins": [
+          18,
+          9,
+          2,
+          1,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 7,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.5333333333333334
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "islandRacing",
+      "stage": 3,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "leagueRankWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "leagueRankWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "islandRacing",
+      "stage": 3,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "leagueRankWins": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "easyWins": 1,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "leagueRankWins": [
+          2,
+          2,
+          9,
+          9,
+          10
+        ],
+        "winsWithin5": 1,
+        "noWin": 29,
+        "meanAttemptsToWin": 5
+      },
+      "beforeOnly": 0,
+      "afterOnly": 1
+    },
+    {
+      "game": "islandRacing",
+      "stage": 3,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "leagueRankWins": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "after": {
+        "winsByAttempt": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "firstWins": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 0,
+        "censored": 0,
+        "eased": 60,
+        "hardened": 0,
+        "leagueRankWins": [
+          4,
+          4,
+          7,
+          7,
+          10
+        ],
+        "winsWithin5": 0,
+        "noWin": 30,
+        "meanAttemptsToWin": null
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "navalDuel",
+      "stage": 5,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 33,
+      "before": {
+        "winsByAttempt": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "firstWins": [
+          23,
+          6,
+          1,
+          0,
+          0
+        ],
+        "easyWins": 10,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.2666666666666666
+      },
+      "after": {
+        "winsByAttempt": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "firstWins": [
+          23,
+          6,
+          1,
+          0,
+          0
+        ],
+        "easyWins": 10,
+        "censored": 0,
+        "eased": 3,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.2666666666666666
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "navalDuel",
+      "stage": 5,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 30,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "navalDuel",
+      "stage": 5,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 34,
+      "before": {
+        "winsByAttempt": [
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 4,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "fireRescue",
+      "stage": 2,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 46,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 75,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          29,
+          29
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 65,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 16,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "fireRescue",
+      "stage": 2,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 88,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 144,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 58,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "fireRescue",
+      "stage": 2,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 90,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 150,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 60,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "streetSlam",
+      "stage": 30,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 57,
+      "before": {
+        "winsByAttempt": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "firstWins": [
+          7,
+          5,
+          2,
+          2,
+          2
+        ],
+        "easyWins": 20,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 18,
+        "noWin": 12,
+        "meanAttemptsToWin": 2.2777777777777777
+      },
+      "after": {
+        "winsByAttempt": [
+          7,
+          7,
+          14,
+          14,
+          10
+        ],
+        "firstWins": [
+          7,
+          5,
+          8,
+          6,
+          0
+        ],
+        "easyWins": 34,
+        "censored": 0,
+        "eased": 25,
+        "hardened": 5,
+        "winsWithin5": 26,
+        "noWin": 4,
+        "meanAttemptsToWin": 2.5
+      },
+      "beforeOnly": 1,
+      "afterOnly": 9
+    },
+    {
+      "game": "streetSlam",
+      "stage": 30,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 48,
+      "before": {
+        "winsByAttempt": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "firstWins": [
+          13,
+          8,
+          5,
+          4,
+          0
+        ],
+        "easyWins": 15,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 2
+      },
+      "after": {
+        "winsByAttempt": [
+          13,
+          13,
+          14,
+          15,
+          15
+        ],
+        "firstWins": [
+          13,
+          8,
+          6,
+          2,
+          1
+        ],
+        "easyWins": 26,
+        "censored": 0,
+        "eased": 20,
+        "hardened": 2,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 2
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "streetSlam",
+      "stage": 30,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 54,
+      "before": {
+        "winsByAttempt": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "firstWins": [
+          14,
+          7,
+          5,
+          1,
+          1
+        ],
+        "easyWins": 45,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 28,
+        "noWin": 2,
+        "meanAttemptsToWin": 1.8571428571428572
+      },
+      "after": {
+        "winsByAttempt": [
+          14,
+          14,
+          13,
+          12,
+          13
+        ],
+        "firstWins": [
+          14,
+          7,
+          6,
+          3,
+          0
+        ],
+        "easyWins": 40,
+        "censored": 0,
+        "eased": 22,
+        "hardened": 8,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.9333333333333333
+      },
+      "beforeOnly": 0,
+      "afterOnly": 2
+    },
+    {
+      "game": "soccer",
+      "stage": 6,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 56,
+      "before": {
+        "winsByAttempt": [
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "firstWins": [
+          17,
+          6,
+          5,
+          2,
+          0
+        ],
+        "easyWins": 65,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.7333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          17,
+          17,
+          16,
+          15,
+          15
+        ],
+        "firstWins": [
+          17,
+          6,
+          4,
+          3,
+          0
+        ],
+        "easyWins": 65,
+        "censored": 0,
+        "eased": 17,
+        "hardened": 11,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.7666666666666666
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "soccer",
+      "stage": 6,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 74,
+      "before": {
+        "winsByAttempt": [
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 130,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "after": {
+        "winsByAttempt": [
+          29,
+          29,
+          29,
+          29,
+          28
+        ],
+        "firstWins": [
+          29,
+          1,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 126,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 44,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.0333333333333334
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "soccer",
+      "stage": 6,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 86,
+      "before": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 145,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "after": {
+        "winsByAttempt": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "firstWins": [
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 144,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 56,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "catchCriminal",
+      "stage": 10,
+      "age": "k7",
+      "runs": 30,
+      "modelExecutions": 49,
+      "before": {
+        "winsByAttempt": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "firstWins": [
+          13,
+          8,
+          4,
+          3,
+          1
+        ],
+        "easyWins": 15,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 29,
+        "noWin": 1,
+        "meanAttemptsToWin": 2
+      },
+      "after": {
+        "winsByAttempt": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "firstWins": [
+          13,
+          8,
+          4,
+          3,
+          1
+        ],
+        "easyWins": 15,
+        "censored": 0,
+        "eased": 19,
+        "hardened": 0,
+        "winsWithin5": 29,
+        "noWin": 1,
+        "meanAttemptsToWin": 2
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "catchCriminal",
+      "stage": 10,
+      "age": "k9",
+      "runs": 30,
+      "modelExecutions": 40,
+      "before": {
+        "winsByAttempt": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "firstWins": [
+          23,
+          3,
+          3,
+          1,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.4
+      },
+      "after": {
+        "winsByAttempt": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "firstWins": [
+          23,
+          3,
+          3,
+          1,
+          0
+        ],
+        "easyWins": 5,
+        "censored": 0,
+        "eased": 10,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.4
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    },
+    {
+      "game": "catchCriminal",
+      "stage": 10,
+      "age": "k12",
+      "runs": 30,
+      "modelExecutions": 36,
+      "before": {
+        "winsByAttempt": [
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "firstWins": [
+          27,
+          3,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 45,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 0,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1
+      },
+      "after": {
+        "winsByAttempt": [
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "firstWins": [
+          27,
+          3,
+          0,
+          0,
+          0
+        ],
+        "easyWins": 45,
+        "censored": 0,
+        "eased": 0,
+        "hardened": 6,
+        "winsWithin5": 30,
+        "noWin": 0,
+        "meanAttemptsToWin": 1.1
+      },
+      "beforeOnly": 0,
+      "afterOnly": 0
+    }
+  ]
+}

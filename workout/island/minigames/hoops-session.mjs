@@ -1,23 +1,24 @@
 /** Island Pro Basketball session: connects the 5 on 5 engine, the arena view, input, sound
  * and the icon HUD to the island game shell. One RAF, fixed 1/60 s steps with interpolation;
  * pause and hidden tabs freeze the simulation and the input. No words on the game screen. */
-import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-30';
-import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-30';
+import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-31';
+import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-31';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
-import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-30';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-31';
 import {createHoopsScreens} from './hoops-screens.mjs';
-import {gameContext} from './context.mjs?v=island-v2-20261107-30';
-import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-30';
-import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-30';
+import {gameContext} from './context.mjs?v=island-v2-20261107-31';
+import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-31';
+import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-31';
 import {loadHoopsTactics} from './hoops-tactics.mjs';
 import {createHoopsRoleLabels} from './hoops-role-labels.mjs';
-import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-30';
-import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-30';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-30';
-import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-30';
-import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-30';
-import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-30';
-import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-30';
+import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-31';
+import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-31';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-31';
+import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-31';
+import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-31';
+import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-31';
+import {adaptHoops} from './adaptive-ease.mjs?v=island-v2-20261107-31';
+import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-31';
 import {showEnabled,SHOW,replayTriggers} from './hoops-show.mjs';
 import {engineStopClips} from './hoops-stop-clips.mjs';
 import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
@@ -43,7 +44,7 @@ export function startHoops(ctx){
  const params=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
  const polish=readHoopsPolish(params);
  const storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})();
- const setup=matchTeams(balance,ctx.hoops,{stage,equipment:ctx.equipment||{},power:ctx.power||1,game:ctx.hoopsGame});
+ const setup=matchTeams(adaptHoops(balance,ctx.adaptive),ctx.hoops,{stage,equipment:ctx.equipment||{},power:ctx.power||1,game:ctx.hoopsGame});
  const profile=params.get('hoopsProfile')||setup.profile||'standard';
  // M4 presentation (11/11): automatic replay after dunks, alley-oops and buzzer/winning threes, reactions, crowd moods, HUD polish; `?hoopsShow=0` restores today
  const show=showEnabled(params),showCounts={dunks:0,alleyoops:0,buzzer:0,winner:0,triggers:0,replays:0,replaysDone:0,replayWall:[],skipped:0};let autoReplay=null;
@@ -69,7 +70,7 @@ export function startHoops(ctx){
  const canvas=ctx.canvas;if(!canvas)return session;
  const doc=canvas.ownerDocument,screenEl=canvas.closest('.game-screen'),stageEl=canvas.parentElement,root=ctx.controls;
  try{void screen.orientation?.unlock?.();}catch{}
- const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-30',import.meta.url).href;screenEl.append(css);
+ const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-31',import.meta.url).href;screenEl.append(css);
  screenEl.dataset.hoopsShow=show?'v1':'0';
  // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the game is played.
  const quiet=quietUiOn();abort.signal.addEventListener('abort',quietMark(screenEl,'streetSlam',quiet),{once:true});
@@ -158,7 +159,7 @@ export function startHoops(ctx){
   const court=createCourt(balance.court);
   const assetBase=new URL('../',import.meta.url);
   const quality=ctx.lite?0:Number(params.get('hoopsQuality')||setup.quality||2);
-  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-30');
+  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-31');
   Promise.all([viewModule,loadHoopsControlsProfile({signal:abort.signal}),loadHoopsTactics()]).then(([m,profile,tactics])=>{if(disposed)return null;controls.setProfile(profile);engine.setTacticsData(tactics);cur=engine.snapshot();prev=cur;const characterVersion=Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1);return m.createHoopsView(canvas,{...balance,assets:{...balance.assets,characterVersion},view:{...balance.view,preserve:dev}},{court,teams:setup.teams,quality,assetBase,polish,onFeelAudio:(name,options)=>audio.play(name,options),onProgress:p=>ringEl.style.setProperty('--p',String(p))});}).then(loaded=>{
    if(!loaded)return;
    if(disposed){loaded.dispose();return;}
@@ -279,7 +280,7 @@ export function startHoops(ctx){
    const sc=r.score,won=sc[0]>sc[1];
    const box=r.box[0].map(p=>({id:p.id,pts:p.pts,reb:p.reb,ast:p.ast,stl:p.stl,blk:p.blk,sec:p.sec,fgm:p.fgm,fga:p.fga,tpm:p.tpm,tpa:p.tpa,ftm:p.ftm,fta:p.fta,pf:p.pf,tov:p.tov}));
    const prof=balance.rules.profiles[profile],gameSeconds=4*prof.quarterSeconds+r.overtime*prof.overtimeSeconds;
-   ctx.finish({outcome:won?'win':'lose',score:sc[0],streetSlam:{won,scoreFor:sc[0],scoreAgainst:sc[1],quarters:r.quarters,overtime:r.overtime,profile,stage,seed,gameSeconds,gameId:ctx.hoopsGame?.id??null,opponent:setup.teams[1].id,box,mvp:r.mvp}});
+   ctx.adaptive?.margin(sc[0]-sc[1]);ctx.finish({outcome:won?'win':'lose',score:sc[0],streetSlam:{won,scoreFor:sc[0],scoreAgainst:sc[1],quarters:r.quarters,overtime:r.overtime,profile,stage,seed,gameSeconds,gameId:ctx.hoopsGame?.id??null,opponent:setup.teams[1].id,box,mvp:r.mvp}});
   }
  }
  return session;

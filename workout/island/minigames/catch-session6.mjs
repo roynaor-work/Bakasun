@@ -1,11 +1,12 @@
-import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-30';
-import {catchPracticeStyle, mountCatchPractice} from './catch-kid-practice.mjs?v=island-v2-20261107-30';
-import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-30';
-import {createChaseEngine6, STRINGS as CHASE_STRINGS} from './catch-chase6.mjs?v=island-v2-20261107-30';
-import {STRINGS as TYRE_STRINGS} from './catch-tyres.mjs?v=island-v2-20261107-30';
-import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-30';
-import {STRINGS as WEAPON_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-30';
-import {assistRelease, levels7} from './catch-assist.mjs?v=island-v2-20261107-30';
+import {kidUx, kidUxStyle, kidSpeak} from '../kid-ux.mjs?v=island-v2-20261107-31';
+import {catchPracticeStyle, mountCatchPractice} from './catch-kid-practice.mjs?v=island-v2-20261107-31';
+import {createCatchEngine} from './catch-engine.mjs?v=island-v2-20261107-31';
+import {createChaseEngine6, STRINGS as CHASE_STRINGS} from './catch-chase6.mjs?v=island-v2-20261107-31';
+import {STRINGS as TYRE_STRINGS} from './catch-tyres.mjs?v=island-v2-20261107-31';
+import {createCatchAudio} from './catch-audio.mjs?v=island-v2-20261107-31';
+import {STRINGS as WEAPON_STRINGS} from './catch-weapons.mjs?v=island-v2-20261107-31';
+import {assistRelease, levels7} from './catch-assist.mjs?v=island-v2-20261107-31';
+import {adaptCatch} from './adaptive-ease.mjs?v=island-v2-20261107-31';
 
 /** v7 (13/11, Roy after v22): a softer siren, tools from the first second, aim assist. Flags:
  * ?catchSiren=v6 the v6 siren, ?catchWeapons=0 the v6 tyre gun (armed after 14 s), ?catchAssist=0 the v6/v22 hitting
@@ -128,7 +129,8 @@ export function runCatchSession6(ctx) {
   const sirenScale = (ctx.v7?.siren ?? params.get('catchSiren')) === 'v6' ? 1 : SIREN7;
   const assets7 = (v7.weapons || v7.elements) && (ctx.v7?.assets ?? params.get('catchAssets') !== '0'); // the Codex prop and sound packs
   const v8 = flags8(params, ctx), chase8 = v8.weaponsFix && v7.weapons ? {weaponsFix: true} : null, audio8 = {intro: v8.intro, engine: v8.engine, siren: v8.siren, burst: v8.burst, pack: v8.pack};
-  const balance6 = {...balance, levels: v7.assist ? levels7(balance) : balance.levels.map(l => ({...l, obstacles: [], movers: [], ...(l.v6 || {})}))};
+  // Adaptive ease (?adaptiveEase=1 only): the catch radius of this stage, on a copy; without the flag balance6 is exactly as before.
+  const balance6 = adaptCatch({...balance, levels: v7.assist ? levels7(balance) : balance.levels.map(l => ({...l, obstacles: [], movers: [], ...(l.v6 || {})}))}, stage, ctx.adaptive);
   const makeThrow = mods => createCatchEngine({balance: balance6, stage, seed: ctx.seed, equipment: ctx.equipment, city, v2: true, mods, feel: true, arch: true});
   const withChase = Boolean(ctx.canvas);
   const chase = withChase ? createChaseEngine6({balance, stage, seed: ctx.seed, equipment: ctx.equipment, v8: chase8, v7: (v7.weapons || v7.elements) ? v7 : null}) : null;
@@ -153,7 +155,7 @@ export function runCatchSession6(ctx) {
   const {canvas, controls} = ctx, stageEl = canvas.parentElement, doc = canvas.ownerDocument;
   try { audio = createCatchAudio({sirenScale, pack: assets7 ? 'v7' : null, v8: audio8, muted: () => { try { return globalThis.localStorage?.getItem('island.sound') === 'off'; } catch { return false; } }}); } catch { audio = null; }
   controls?.setAttribute('hidden', '');
-  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-30', import.meta.url).href; stageEl.append(css);
+  const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./catch.css?v=island-v2-20261107-31', import.meta.url).href; stageEl.append(css);
   const style6 = doc.createElement('style'); style6.textContent = STYLE6; stageEl.append(style6);
   canvas.setAttribute('aria-label', t('catch.canvas'));
 
@@ -322,7 +324,7 @@ export function runCatchSession6(ctx) {
   /** The archery HUD of catch-bow-hud.mjs when it exists; otherwise the v5 drag aim stays usable. */
   async function installBow() {
     try {
-      const m = await import('./catch-bow-hud.mjs?v=island-v2-20261107-30');
+      const m = await import('./catch-bow-hud.mjs?v=island-v2-20261107-31');
       bowHud = m.installBowHud({hud, stageEl, doc, t, engine: () => engine, balance, onRelease: release, audio, stage: () => view?.bow, project: (x, y, z) => view.project(x, y, z), level: stage, assist: v7.assist ? {} : null});
       bowHud.show?.(true);
     } catch { bowHud = null; }
@@ -360,6 +362,7 @@ export function runCatchSession6(ctx) {
     if (sum.outcome === 'win' && city.prison) score = Math.min(balance.maximumScore, Math.round(score * (1 + city.prison)));
     const report = () => {
       if (disposed) return;
+      if (ctx.adaptive && sum.throws > 0) ctx.adaptive.margin(sum.catches / sum.throws);
       const settled = ctx.finish({outcome: sum.outcome, score, performance: sum.performance, catchCriminal: {perfect: sum.perfect, throws: sum.throws, tools: sum.tools, v2: true, v6: true, catches: sum.catches, crew: sum.crew, boss: sum.boss, closeness: chase ? chase.result().closeness : null, byTyres: chase ? chase.result().byTyres : null}});
       if (settled && settled.ok === false && !disposed) { ctx.onError?.(settled.reason); ctx.cancel(); }
     };
@@ -498,13 +501,13 @@ export function runCatchSession6(ctx) {
     refreshHud();
   }
 
-  import('./catch-view6.mjs?v=island-v2-20261107-30').then(async ({createCatchView6}) => {
+  import('./catch-view6.mjs?v=island-v2-20261107-31').then(async ({createCatchView6}) => {
     const quality = params.get('quality') === 'low' || ctx.lite ? 'low' : 'high';
     view = await createCatchView6({canvas, balance, stage, chase, quality, assets7, burst8: v8.burst, maxDpr: balance.render.maxDpr, lowDpr: balance.render.lowDpr, signal: abort.signal, onProgress: p => { loading.dataset.progress = String(Math.round(p * 100)); }});
     if (disposed) { view.dispose(); view = null; return; }
     try {
-      if (chase.v7?.weapons) { const m = await import('./catch-arsenal-hud.mjs?v=island-v2-20261107-30'); fireHud = m.installArsenalHud({hud: chaseBox, stageEl, t, chase: () => chase, project: (x, y, z) => view.project(x, y, z), onFire: fireNow, onCycle: cycleNow, active: () => chase.state.phase === 'run', fix8: Boolean(chase8)}); }
-      else { const m = await import('./catch-fire-hud.mjs?v=island-v2-20261107-30'); fireHud = m.installFireHud({hud: chaseBox, stageEl, t, gun: () => chase.gun, project: (x, y, z) => view.project(x, y, z), crimWorld: () => view.crimWorld(), onFire: fireNow, active: () => chase.state.phase === 'run'}); }
+      if (chase.v7?.weapons) { const m = await import('./catch-arsenal-hud.mjs?v=island-v2-20261107-31'); fireHud = m.installArsenalHud({hud: chaseBox, stageEl, t, chase: () => chase, project: (x, y, z) => view.project(x, y, z), onFire: fireNow, onCycle: cycleNow, active: () => chase.state.phase === 'run', fix8: Boolean(chase8)}); }
+      else { const m = await import('./catch-fire-hud.mjs?v=island-v2-20261107-31'); fireHud = m.installFireHud({hud: chaseBox, stageEl, t, gun: () => chase.gun, project: (x, y, z) => view.project(x, y, z), crimWorld: () => view.crimWorld(), onFire: fireNow, active: () => chase.state.phase === 'run'}); }
       fireButton.hidden = true; ammo.hidden = true; reticle.hidden = true;
     } catch { fireHud = null; }
     loading.hidden = true;

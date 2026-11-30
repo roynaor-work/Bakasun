@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>מדע, גיאוגרפיה והיסטוריה | שאלות לדוגמה</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.55; color: #142b31; background: #eaf1ed; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #133f43; color: #f8faf3; padding: clamp(1.5rem, 6vw, 4rem) 1rem 1.5rem; }
+.wrap { width: min(100%, 58rem); margin-inline: auto; }
+h1 { margin: 0 0 .55rem; font-size: clamp(1.65rem, 4vw, 3rem); line-height: 1.15; }
+header p { margin: 0 0 1.1rem; color: #d5ece7; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+button { cursor: pointer; font: inherit; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #a55317; outline-offset: 3px; }
+nav button { min-height: 2.75rem; min-width: 3.75rem; padding: .35rem .8rem; border: 1px solid #9dbfb9; border-radius: .55rem; background: transparent; color: #fff; }
+nav button[aria-pressed="true"] { color: #143f43; background: #ecf5e6; border-color: #ecf5e6; font-weight: 700; }
+nav button:focus-visible { outline-color: #f0b06e; }
+main { padding: 1rem 1rem 3rem; }
+#sample { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+article { min-width: 0; background: #fff; border: 1px solid #c7d8d2; border-radius: .85rem; padding: clamp(.85rem, 3vw, 1.25rem); }
+.topic { margin: 0; color: #335e5a; font-size: .9rem; font-weight: 700; }
+.geo .topic { color: #735020; }
+h2 { margin: .45rem 0 1rem; font-size: 1.18rem; line-height: 1.45; }
+.options { display: grid; gap: .4rem; }
+.options button { display: flex; gap: .65rem; align-items: center; text-align: start; background: #f3f7f4; color: #183133; border: 1px solid #c6d6d1; border-radius: .5rem; min-height: 2.75rem; padding: .45rem .65rem; width: 100%; overflow-wrap: anywhere; }
+.options button:hover { background: #e5f0eb; }
+.options button[data-result="correct"] { background: #d6f0df; border-color: #397d53; }
+.options button[data-result="wrong"] { background: #f8e8dd; border-color: #a55317; }
+.option-key { display: grid; place-items: center; align-self: flex-start; flex: 0 0 1.6rem; border-radius: .2rem; background: #dbe8e3; font-weight: 650; }
+.feedback { margin: .65rem 0; color: #214139; }
+.feedback:empty { margin: 0; }
+details { margin-top: .75rem; color: #3b5859; font-size: .93rem; }
+summary { width: fit-content; cursor: pointer; }
+details p { margin: .35rem 0 0; overflow-wrap: anywhere; }
+@media (max-width: 680px) { #sample { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>מדע, גיאוגרפיה והיסטוריה</h1>
+    <p>בחרו גיל ונסו עשר שאלות.</p>
+    <nav aria-label="בחירת גיל" id="ages"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="sample" aria-label="שאלות לדוגמה"></div>
+  <noscript>נדרש להפעיל את הסקריפט המקומי כדי להציג את השאלות.</noscript>
+</main>
+<script id="sample-data" type="application/json">/* BANK_SAMPLES */</script>
+<script>
+'use strict';
+const samples = JSON.parse(document.querySelector('#sample-data').textContent);
+const ages = /* BANK_AGES */;
+const labels = /* CHOICE_LABELS */;
+const nav = document.querySelector('#ages');
+const sample = document.querySelector('#sample');
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function makeCard(q) {
+  const card = element('article', undefined, q.domain);
+  card.dataset.id = q.id;
+  const heading = element('h2', q.prompt);
+  heading.id = q.id;
+  card.setAttribute('aria-labelledby', heading.id);
+  const options = element('div', undefined, 'options');
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', 'אפשרויות תשובה');
+  const feedback = element('p', undefined, 'feedback');
+  feedback.setAttribute('role', 'status');
+  const buttons = q.options.map((option, i) => {
+    const button = element('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', 'false');
+    const key = element('span', labels[i], 'option-key');
+    key.setAttribute('aria-hidden', 'true');
+    button.append(key, element('span', option));
+    button.addEventListener('click', () => {
+      buttons.forEach((item, j) => {
+        delete item.dataset.result;
+        item.setAttribute('aria-pressed', String(i === j));
+      });
+      button.dataset.result = i === q.answer ? 'correct' : 'wrong';
+      feedback.textContent = i === q.answer ? 'נכון. ' + q.explanation : 'אפשר לנסות שוב. ' + q.hint;
+    });
+    return button;
+  });
+  options.append(...buttons);
+  const source = element('details');
+  source.append(element('summary', 'מקור'), element('p', q.source));
+  card.append(element('p', q.topic, 'topic'), heading, options, feedback, source);
+  return card;
+}
+
+function show(age) {
+  for (const button of nav.children) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.age) === age));
+  }
+  sample.setAttribute('aria-label', 'שאלות לדוגמה לגיל ' + age);
+  sample.replaceChildren(...samples.filter(q => q.age === age).map(makeCard));
+}
+
+for (const age of ages) {
+  const button = element('button', 'גיל ' + age);
+  button.type = 'button';
+  button.dataset.age = age;
+  button.addEventListener('click', () => show(age));
+  nav.append(button);
+}
+show(ages[0]);
+</script>
+</body>
+</html>

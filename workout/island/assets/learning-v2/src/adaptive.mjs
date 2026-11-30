@@ -1,4 +1,4 @@
-import {DOMAINS, MIN_AGE, MAX_AGE} from './data.mjs?v=island-v2-20261107-30';
+import {DOMAINS, MIN_AGE, MAX_AGE} from './data.mjs?v=island-v2-20261107-31';
 
 export const RECENT_LIMIT = 24;
 const DIFFICULTIES = 3;
@@ -11,7 +11,7 @@ const integerIn = (value, min, max) => Number.isInteger(value) && value >= min &
  * Keeps each subject's level independent and uses an age band of one year
  * on either side of the recommended age. State is JSON serializable.
  */
-export function createAdaptiveSelector(bank, {age, state, random = Math.random} = {}) {
+export function createAdaptiveSelector(bank, {age, state, random = Math.random, domains: subjectDomains = DOMAINS} = {}) {
   if (!integerIn(age, MIN_AGE, MAX_AGE)) throw new RangeError('learning age');
   const min = tierFor(Math.max(MIN_AGE, age - 1), 1);
   const max = tierFor(Math.min(MAX_AGE, age + 1), DIFFICULTIES);
@@ -21,7 +21,7 @@ export function createAdaptiveSelector(bank, {age, state, random = Math.random} 
   const recent = Array.isArray(state?.recent)
     ? [...new Set(state.recent.filter(id => byId.has(id)).reverse())].slice(0, RECENT_LIMIT).reverse()
     : [];
-  const subjects = Object.fromEntries(DOMAINS.map(domain => {
+  const subjects = Object.fromEntries(subjectDomains.map(domain => {
     const saved = state?.age === age ? state.subjects?.[domain] : null;
     const followUp = byId.get(saved?.followUp);
     return [domain, {
@@ -33,7 +33,7 @@ export function createAdaptiveSelector(bank, {age, state, random = Math.random} 
   const pending = new Set();
 
   return {
-    select({domains = DOMAINS, followUp = true} = {}) {
+    select({domains = subjectDomains, followUp = true} = {}) {
       const available = eligible.filter(question => domains.includes(question.domain) && !recent.includes(question.id));
       if (!available.length) return null;
 

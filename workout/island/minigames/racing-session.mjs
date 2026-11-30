@@ -1,22 +1,24 @@
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-30';
-import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-30';
-import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-30';
-import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-30';
-import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-30';
-import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-30';
-import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-30';
-import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-30';
-import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-30';
-import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-30';
-import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-30';
-import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-30';
-import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-30';
-import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-30';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-31';
+import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-31';
+import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-31';
+import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-31';
+import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-31';
+import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-31';
+import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-31';
+import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-31';
+import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-31';
+import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-31';
+import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-31';
+import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-31';
+import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-31';
+import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-31';
 import {createRacingTower, towerEnabled} from './racing-tower.mjs';
-import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-30';
-import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-30';
-import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-30';
-import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-30';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-31';
+import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-31';
+import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-31';
+import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-31';
+import {getRacingStage} from './racing-tracks.mjs?v=island-v2-20261107-31';
+import {adaptRacingStage} from './adaptive-ease.mjs?v=island-v2-20261107-31';
 
 /** Finishing order of the whole grid and the car with the fastest lap, for the league result path only. */
 export function leagueOrder(cars){
@@ -34,13 +36,13 @@ export function runRacingSession(ctx){
  let lastRank=0;
  // racing-v24 (Roy after v23): the flags of this round (racing-v24.mjs); every one has an address value that brings v23 back
  const v24=racingV24Flags(),v244=racingV244Flags(),v245=racingV245Flags(),v246=racingV246Flags(),v247=racingV247Flags(),v249=racingV249Flags(),v252=racingV252Flags(),slideOn=driftOn(v249,v24.turbo),cornerText=v249.text!=='old';   // racing-v24.9 (racing-v24-9.mjs): no tyre caption outside the pits, messages as a corner chip, the drift button   // racing-v24.7 (racing-v24-7.mjs): no automatic lift, tight corners, the v6 sounds   // racing-v24.4 (racing-v24-4.mjs): the pit sequence, the v5 edge/pit sounds, the idle engine, the overtake
- const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
+ const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:{}),...(ctx.adaptive?{stage:adaptRacingStage(getRacingStage(ctx.level||1),ctx.league?.stageOverride,ctx.adaptive)}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
  const {canvas,controls,status,t}=ctx;let lastInput={},frame,view,input,last=0,paused=false,disposed=false,finished=false,messageUntil=0,toastText='',renderError=null;
  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};
  if(!canvas)return session;
- const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-30',import.meta.url).href;screen.append(css);
- const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-30',import.meta.url).href;screen.append(css24);
+ const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-31',import.meta.url).href;screen.append(css);
+ const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-31',import.meta.url).href;screen.append(css24);
  const node=(tag,cls,text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
  // Quiet screen (?quietUi=0 restores the words): a chip is its icon and its number, the labels of the HUD are icons.
  const quiet=quietUiOn(),chipLine=c=>quiet?(c.icon+' '+String(c.text).replace(/[^\d:.+\/-]+/g,' ').trim()).trim():c.icon+' '+c.text;abort.signal.addEventListener('abort',quietMark(screen,'islandRacing',quiet),{once:true});
@@ -133,6 +135,7 @@ export function runRacingSession(ctx){
   }else{toast.hidden=!(p.offroad||s.time<messageUntil);toast.textContent=p.offroad?t('racing.offroad'):toastText;}
   if(driftTip){const {show,done}=driftTipStep(tipState,{racing:s.phase==='racing',time:s.time,steer:p.steer,speed:p.speed,drifting:p.drifting,pit:!!p.pit},v252.driftTip);if(done){try{globalThis.localStorage?.setItem(tipKey,'1');}catch{}driftTip.remove();driftTip=null;}else{if(driftTip.hidden===show)driftTip.hidden=!show;const a=controls.dataset.racingAutomatic||'false';if(driftTip.dataset.auto!==a)driftTip.dataset.auto=a;}}
   if(s.result&&!finished){finished=true;ctx.onRacingSummary?.(s.result);
+   if(ctx.adaptive){const p=s.player;ctx.adaptive.margin(s.result.rank===1&&Number.isFinite(p?.finishTime)?1-p.finishTime/model.stage.timeLimit:0);}
    // racing-deep-fable (Roy, v21 phone: "finished track 2, it froze with engine noise after showing first place"): the engine falls silent at the finish,
    // and a result the engine refuses (ok:false) no longer leaves a frozen screen: a message and a way back to the city.
    audio.sync(0,false,{throttle:0});

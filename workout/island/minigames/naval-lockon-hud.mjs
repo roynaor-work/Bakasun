@@ -3,8 +3,8 @@
  * tap will hit), an arrow on the edge when the locked hull is out of the picture, a one-word reason when the shot cannot land on the
  * hull now (too far, another hull in the way, a submarine under water), and, until the first lock of a stage, a small "hold to lock"
  * hint over the nearest hull. Nothing is drawn unless lock-on is on (`?navalLock=0` keeps the v22 screen). */
-import {kidUx} from '../kid-ux.mjs?v=island-v2-20261107-30';
-import {navalEdgeHint} from './naval-aim-flag.mjs?v=island-v2-20261107-30';
+import {kidUx} from '../kid-ux.mjs?v=island-v2-20261107-31';
+import {navalEdgeHint} from './naval-aim-flag.mjs?v=island-v2-20261107-31';
 /** v25.3 quiet UI (Roy 28/11/2026: no words over the game while playing; icons, numbers, bars and rings stay). ?quietUi=0 brings the words back.
  * Read locally in this module; without a page address (unit tests of the drawing) the words stay. */
 let quietSearch,quietOn=false;

@@ -37,7 +37,9 @@ export function applyKidsLevel(config,search){
  for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);
  games.kidsLevel=1;return config;
 }
-/** Small adaptive step, pure: from the recent results of one game (newest last, true = win) to an ease step.
+/** Not wired (30/11/2026): the island's adaptive step is minigames/adaptive-ease.mjs (`?adaptiveEase=1`, the Codex adaptive-difficulty-v1
+ * state machine). This helper stays for its tests and is not called by any game.
+ * Small adaptive step, pure: from the recent results of one game (newest last, true = win) to an ease step.
  * Two losses in a row ease by one step (at most `max`); three wins in a row take one step back. Returns the new step (0 = the stage as written). */
 export function adaptiveEase(step,results,{max=2}={}){
  const r=results||[],n=r.length,s=Math.max(0,Math.min(max,Math.round(step)||0));

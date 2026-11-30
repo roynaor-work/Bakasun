@@ -1,6 +1,6 @@
-import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-30';
-import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-30';
-import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-30';
+import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-31';
+import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-31';
+import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-31';
 
 const STEP = 1 / 120;
 const LEAD_IN = 32;
@@ -18,7 +18,8 @@ const laneX = lane => (lane - 1) * LANE_WIDTH;
 const jumpHeightAt = remaining => remaining > 0 && remaining < JUMP_SECONDS
   ? 1.5 * Math.sin(Math.PI * remaining / JUMP_SECONDS) : 0;
 
-export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled()} = {}) {
+// Adaptive ease (30/11/2026): `collisionHalfWidthScale` scales only the obstacle crash test (lower = easier); 1 (the default) is the engine as it was.
+export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled(), collisionHalfWidthScale = 1} = {}) {
   const options = {seed, difficulty, theme};
   const {physics} = generateCourse({...options, segmentCount: 0});
   let seedForEra = seed, currentEra = 0;
@@ -122,7 +123,7 @@ export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, them
         const end = event.endDistance + length + physics.longitudinalClearanceM;
         if (end < distance) continue;
         const start = event.startDistance - length - physics.longitudinalClearanceM;
-        const collisionWidth = event.halfWidth + width + physics.lateralClearanceM;
+        const collisionWidth = collisionHalfWidthScale === 1 ? event.halfWidth + width + physics.lateralClearanceM : (event.halfWidth + width + physics.lateralClearanceM) * collisionHalfWidthScale;
         if (touches(previousX, nextX, event, start, end, collisionWidth, nextDistance)) {
           const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= .38;
           const clearsSlide = event.kind === 'slide' && slide > 0;

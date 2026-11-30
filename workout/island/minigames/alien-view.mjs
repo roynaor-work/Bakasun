@@ -1,11 +1,12 @@
 import {wingVisible} from './alien-v10-draw.mjs';
 import {alienV13Enabled,V13_SHIP_URL,fitScale} from './alien-v13.mjs';
 import * as T from '../vendor/three.module.js';
-import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-30';
+import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-31';
 import {alienModelSpecs,alienAppearance} from './alien-assets.mjs';
 import {alienEnvironment} from './ultra-alien-environment.mjs';
 import {modelTriangles,fleetModel,liveFleetIds,bakeFleet} from './ultra-alien-fleet.mjs';
 import {defenseV7Enabled,v7Specs,createV7Loader} from './alien-v7.mjs';
+import {alienLook} from './alien-look.mjs?v=island-v2-20261107-31';
 
 /** Every transform projects the unchanged collision plane. Source GLBs retain
  * their geometry, texture resolution, proportions and authored material maps. */
@@ -16,6 +17,7 @@ export function createAlienView(ctx,model,adapters={}){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(r.fov,config.width/config.height,.1,180),surface=renderer.domElement;
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
  renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio||1,1.5));renderer.setSize(r.width,r.height,false);
+ const look=adapters.createRenderer?null:alienLook();/* v25.7 copper eclipse; null with ?alienLook=0 */
  let models=new LocalModels(adapters);const environment=alienEnvironment(scene),entities=new Map(),ownedG=[],ownedM=[],impostors=[];
  const geo=g=>(ownedG.push(g),g),mat=m=>(ownedM.push(m),m);
  const fallbackTextures=(ctx.art?.aliens||[]).map(c=>new T.CanvasTexture(c));
@@ -70,7 +72,7 @@ export function createAlienView(ctx,model,adapters={}){
   renderer.setPixelRatio(low?1:Math.min(globalThis.devicePixelRatio||1,1.5));renderer.setSize(w*(low?.8:1),h*(low?.8:1),false);
  }
  function dispose(){
-  if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',lost);environment.dispose();models.dispose();v7Loader?.dispose();
+  if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',lost);environment.dispose();look?.release();models.dispose();v7Loader?.dispose();
   for(const g of ownedG)g.dispose();for(const m of ownedM)m.dispose();for(const t of fallbackTextures)t.dispose();
   fallbackPlayer?.material.map.dispose();for(const i of impostors)if(i){i.material.dispose();i.texture.dispose();}
   if(ship13){ship13.wrap.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [].concat(o.material||[]))m.dispose();}});ship13=null;model.shipV13=false;}ship13Loader?.dispose();ship13Loader=null;
@@ -94,11 +96,11 @@ export function createAlienView(ctx,model,adapters={}){
   if(boxTmp.isEmpty())return null;boxCorner.copy(player.position).project(camera);const sx=v=>(v+1)/2*currentWidth,sy=v=>(1-v)/2*currentHeight;
   return {left:sx(boxTmp.min.x),right:sx(boxTmp.max.x),top:sy(boxTmp.max.y),bottom:sy(boxTmp.min.y),cx:sx(boxCorner.x),cy:sy(boxCorner.y)};
  }
- return {ready,playerBox,resize,dispose,get mode(){return failed?'canvas':'three';},
+ return {ready,playerBox,resize,dispose,get mode(){return failed?'canvas':'three';},get look(){return look?look.metrics():null;},
   metrics(){return {shipV13:Boolean(ship13),defenseV7:v7Active,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,memory:{...renderer.info.memory},models:models.metrics(),playerLoaded,liveModels:liveCount,impostors:lodCount,sourceTexturesUnmodified:true,lodTextureSize:512,low,disposed,appearances:[...entities.values()].map(e=>({...e.appearance,representation:e.representation})),elevationDegrees:Math.atan2(camera.position.y,camera.position.z)*180/Math.PI};},
   degrade(fallback=false){if(fallback){failed=true;dispose();}else{low=true;resize();}},targetAt(x,y){return {x,y};},
   draw(p){if(disposed||failed)return false;try{
-   environment.update(model.time,currentWidth/currentHeight);
+   environment.update(model.time,currentWidth/currentHeight);environment.setSky(!look?.paint(p));
    const fit=(x,y,pixels)=>worldLength(x,y,pixels),playerPixels=Math.min(76,currentHeight*.18);
    player.position.set(...world(model.player.x,model.player.y+(model.recoilOffset||0)));player.scale.setScalar(fit(model.player.x,model.player.y,playerPixels*(ship13?ctx.balance.v13?.shipScale||1:1)));
    player.rotation.z=-(model.player.bank||0)*.25;player.rotation.y=(model.player.bank||0)*.18;

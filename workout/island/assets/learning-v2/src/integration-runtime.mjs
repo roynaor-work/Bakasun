@@ -1,6 +1,6 @@
-import { completeDailyRound, dailyStatus, questionsForAge, roundReward, STATIONS, syncLearningDay } from '../../../learning/state.mjs?v=island-v2-20261107-30';
-import { createAdaptiveSelector } from './adaptive.mjs?v=island-v2-20261107-30';
-import { loadBank } from './data.mjs?v=island-v2-20261107-30';
+import { completeDailyRound, dailyStatus, questionsForAge, roundReward, STATIONS, syncLearningDay } from '../../../learning/state.mjs?v=island-v2-20261107-31';
+import { createAdaptiveSelector } from './adaptive.mjs?v=island-v2-20261107-31';
+import { loadBank } from './data.mjs?v=island-v2-20261107-31';
 
 export const V2_STATIONS = Object.freeze({
   language: { ...STATIONS.language, domain: 'hebrew', title: 'עברית' },
@@ -16,7 +16,7 @@ const invalid = () => ({ ok: false, reason: 'reason.invalid' });
 const rewardId = typeId => 'learning-v2.building.' + typeId;
 const busy = () => ({ ok: false, reason: 'reason.gameBusy' });
 
-function buildingDomains(type) {
+export function buildingDomains(type) {
   const station = V2_STATIONS[type.learningStation];
   if (station) return [station.domain];
   if (type.id === 'park') return ['science'];
@@ -25,7 +25,8 @@ function buildingDomains(type) {
   return ['math', 'general'];
 }
 
-export function installLearningV2(engine, { changed, load = loadBank, random = Math.random }) {
+// v3 (?learningV3=1) passes its own banks, domains, stations and answer arranger; without them nothing changes.
+export function installLearningV2(engine, { changed, load = loadBank, random = Math.random, domains, stations = V2_STATIONS, arrange, stateKey = 'adaptive', selectorAge = a => a, cityDomains = buildingDomains }) {
   const { state } = engine;
   let bank, selector, session, permit;
   const age = () => validAge(state.learning.v2?.age) ? state.learning.v2.age : state.learning.age;
@@ -34,9 +35,9 @@ export function installLearningV2(engine, { changed, load = loadBank, random = M
     if (!validAge(state.learning.v2?.age)) state.learning.v2 = { age: age() };
     return state.learning.v2;
   };
-  const getSelector = () => selector ??= createAdaptiveSelector(bank, { age: age(), state: profile().adaptive, random });
+  const getSelector = () => selector ??= createAdaptiveSelector(bank, { age: selectorAge(age()), state: profile()[stateKey], random, ...(domains ? { domains } : {}) });
   const persist = (type, detail) => {
-    profile().adaptive = getSelector().snapshot();
+    profile()[stateKey] = getSelector().snapshot();
     changed(type, detail);
   };
   const needsBuildingQuestion = typeId => {
@@ -66,7 +67,8 @@ export function installLearningV2(engine, { changed, load = loadBank, random = M
   engine.learningStatus = () => dailyStatus({ ...state.learning, age: age() }, engine.now());
 
   function select(followUp) {
-    const question = getSelector().select({ domains: session.domains, followUp });
+    const picked = getSelector().select({ domains: session.domains, followUp });
+    const question = picked && arrange ? arrange(picked) : picked;
     if (!question) {
       session = null;
       return { ok: false, reason: 'learning.v2.noQuestion' };
@@ -75,13 +77,14 @@ export function installLearningV2(engine, { changed, load = loadBank, random = M
     persist('learning-v2-question', { questionId: question.id });
     return { ok: true };
   }
-  function startRound(station) {
-    if (!bank || age() < 6 || !Object.hasOwn(V2_STATIONS, station)) return invalid();
+  function startRound(station, domain) {
+    if (!bank || age() < 6 || !Object.hasOwn(stations, station)) return invalid();
+    if (domain !== undefined && !domains?.includes(domain)) return invalid();
     if (engine.isMinigameActive() || session) return busy();
-    const record = V2_STATIONS[station];
+    const record = stations[station];
     if (!state.buildings.some(building => building.typeId === record.building)) return invalid();
     syncLearningDay(state.learning, engine.now());
-    session = { mode: 'round', station, domains: [record.domain], index: 0, total: questionsForAge(age()), firstTry: 0, retried: 0, startedAt: engine.now() };
+    session = { mode: 'round', station, domains: [domain ?? record.domain], index: 0, total: questionsForAge(age()), firstTry: 0, retried: 0, startedAt: engine.now() };
     return select(false);
   }
   function startBuild({ typeId, x, z, plotId }) {
@@ -93,7 +96,7 @@ export function installLearningV2(engine, { changed, load = loadBank, random = M
       const plot = engine.readyPlots().find(row => row.id === plotId);
       if (!plot?.ok || plot.typeId !== typeId || plot.x !== x || plot.z !== z) return invalid();
     }
-    session = { mode: 'city', domains: buildingDomains(engine.registry.buildings.get(typeId)), target: { typeId, x, z, plotId } };
+    session = { mode: 'city', domains: cityDomains(engine.registry.buildings.get(typeId)), target: { typeId, x, z, plotId } };
     return select(false);
   }
   function answer(index) {

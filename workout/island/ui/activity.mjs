@@ -1,45 +1,46 @@
-import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-30';
-import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-30';
-import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-30';
-import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-30';
-import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-30';
-import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-30';
-import {hangarAction} from '../activity/hangar.mjs?v=island-v2-20261107-30';
-import {hangarPreview} from './hangar-preview.mjs?v=island-v2-20261107-30';
-import {createSound} from '../minigames/sound.mjs?v=island-v2-20261107-30';
-import {soccerQuietButton} from '../minigames/soccer-v23.mjs?v=island-v2-20261107-30';
-import {gameIcon,upgradeCard} from '../minigames/icons.mjs?v=island-v2-20261107-30';
-import {availableAlienUpgrades} from '../activity/alien-upgrades.mjs?v=island-v2-20261107-30';
-import {createAmmoVisual} from '../minigames/art.mjs?v=island-v2-20261107-30';
-import {equipmentOffer} from '../activity/equipment.mjs?v=island-v2-20261107-30';
-import {racingStageFeature} from '../minigames/racing-v24-7.mjs?v=island-v2-20261107-30';
-import {gameContext} from '../minigames/context.mjs?v=island-v2-20261107-30';
-import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-30';
-import {GameNavigation,GameShell,gamePresentation} from './game-shell.mjs?v=island-v2-20261107-30';
-import {playerCard,rosterCard} from './soccer-card.mjs?v=island-v2-20261107-30';
-import {offlinePanel} from './offline-panel.mjs?v=island-v2-20261107-30';
-import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-30';
-import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-30';
-import {soccerTeam} from '../activity/soccer-team.mjs?v=island-v2-20261107-30';
-import {hoopsClubPanel,hoopsStartCard,prepareHoopsClubLayout} from './hoops-club.mjs?v=island-v2-20261107-30';
-import {watchLoading,RESCUE_GAMES} from './load-rescue.mjs?v=island-v2-20261107-30';
-import {noteManualRestart} from './load-report.mjs?v=island-v2-20261107-30';
-import {clearGameAssets} from './offline.mjs?v=island-v2-20261107-30';
-import {isLowQuality,sampleGameFps} from './device-tier.mjs?v=island-v2-20261107-30';
-import {fireBonusMap,fireBonusHome,fireBonusHeading,fireBonusResult} from './fire-bonus-ui.mjs?v=island-v2-20261107-30';
-import { kidUx } from '../kid-ux.mjs?v=island-v2-20261107-30';
-import { gameGuide, helpReplay } from './kid-ux-help.mjs?v=island-v2-20261107-30';
-import './kid-ux-library.mjs?v=island-v2-20261107-30';
-import { pinResultActions, wrapResultOffer } from './kid-ux-result.mjs?v=island-v2-20261107-30';
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-31';
+import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-31';
+import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-31';
+import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-31';
+import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-31';
+import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-31';
+import {hangarAction} from '../activity/hangar.mjs?v=island-v2-20261107-31';
+import {hangarPreview} from './hangar-preview.mjs?v=island-v2-20261107-31';
+import {createSound} from '../minigames/sound.mjs?v=island-v2-20261107-31';
+import {soccerQuietButton} from '../minigames/soccer-v23.mjs?v=island-v2-20261107-31';
+import {gameIcon,upgradeCard} from '../minigames/icons.mjs?v=island-v2-20261107-31';
+import {availableAlienUpgrades} from '../activity/alien-upgrades.mjs?v=island-v2-20261107-31';
+import {createAmmoVisual} from '../minigames/art.mjs?v=island-v2-20261107-31';
+import {equipmentOffer} from '../activity/equipment.mjs?v=island-v2-20261107-31';
+import {racingStageFeature} from '../minigames/racing-v24-7.mjs?v=island-v2-20261107-31';
+import {gameContext} from '../minigames/context.mjs?v=island-v2-20261107-31';
+import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-31';
+import {GameNavigation,GameShell,gamePresentation} from './game-shell.mjs?v=island-v2-20261107-31';
+import {playerCard,rosterCard} from './soccer-card.mjs?v=island-v2-20261107-31';
+import {offlinePanel} from './offline-panel.mjs?v=island-v2-20261107-31';
+import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-31';
+import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-31';
+import {soccerTeam} from '../activity/soccer-team.mjs?v=island-v2-20261107-31';
+import {hoopsClubPanel,hoopsStartCard,prepareHoopsClubLayout} from './hoops-club.mjs?v=island-v2-20261107-31';
+import {watchLoading,RESCUE_GAMES} from './load-rescue.mjs?v=island-v2-20261107-31';
+import {noteManualRestart} from './load-report.mjs?v=island-v2-20261107-31';
+import {clearGameAssets} from './offline.mjs?v=island-v2-20261107-31';
+import {isLowQuality,sampleGameFps} from './device-tier.mjs?v=island-v2-20261107-31';
+import {fireBonusMap,fireBonusHome,fireBonusHeading,fireBonusResult} from './fire-bonus-ui.mjs?v=island-v2-20261107-31';
+import { kidUx } from '../kid-ux.mjs?v=island-v2-20261107-31';
+import { gameGuide, helpReplay } from './kid-ux-help.mjs?v=island-v2-20261107-31';
+import './kid-ux-library.mjs?v=island-v2-20261107-31';
+import { pinResultActions, wrapResultOffer } from './kid-ux-result.mjs?v=island-v2-20261107-31';
+import {howToOn,howToGate,markHowToSeen,howToAll,hasHowTo,showHowTo,howToButton} from './how-to.mjs?v=island-v2-20261107-31';
 
-import {pitAutoEnabled,racingV24Flags} from '../minigames/racing-v24.mjs?v=island-v2-20261107-30';
-import {navalRadarV241,navalAirEndV241} from '../minigames/naval-v241.mjs?v=island-v2-20261107-30';
-import {navalAimV24} from '../minigames/naval-v24.mjs?v=island-v2-20261107-30';
-import {navalLockOn} from '../minigames/naval-lockon.mjs?v=island-v2-20261107-30';
-import {navalAirEnabled} from '../minigames/naval-air.mjs?v=island-v2-20261107-30';
-import {polishValue} from '../minigames/polish-flag.mjs?v=island-v2-20261107-30';
+import {pitAutoEnabled,racingV24Flags} from '../minigames/racing-v24.mjs?v=island-v2-20261107-31';
+import {navalRadarV241,navalAirEndV241} from '../minigames/naval-v241.mjs?v=island-v2-20261107-31';
+import {navalAimV24} from '../minigames/naval-v24.mjs?v=island-v2-20261107-31';
+import {navalLockOn} from '../minigames/naval-lockon.mjs?v=island-v2-20261107-31';
+import {navalAirEnabled} from '../minigames/naval-air.mjs?v=island-v2-20261107-31';
+import {polishValue} from '../minigames/polish-flag.mjs?v=island-v2-20261107-31';
 
-import {alpineRunnerEnabled,alpineRunnerGoals} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-30';
+import {alpineRunnerEnabled,alpineRunnerGoals} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-31';
 /** Phone fixes B/D (v24.3) changed the naval lock and the racing pit; `.v241` keys keep the v24.1 text for ?phoneFixB=0 / ?phoneFixD=0 (or ?phoneFixes=0). */
 const phoneFixOn=letter=>polishValue('phoneFixes')!=='0'&&polishValue('phoneFix'+letter)!=='0';
 /** One key selection for written and spoken instructions; ?reviewHelp=0 restores the v24.1 help. */
@@ -177,6 +178,7 @@ export class ActivityInterface {
     hero.append(el('p','adventure-game-category',art.category));dialog.append(hero);
     const actions=el('div','adventure-home-actions');
     actions.append(kitPrimary(this.playButton(id,'game-play',()=>this.stages(id))),button('איך לשחק','game-help',()=>this.intro(id)),button('שדרוגים','equipment-shop',()=>this.gameUpgrades(id)));
+    if(howToOn()&&hasHowTo(id))actions.append(this.howToReplay(id));
     if(id==='fireRescue')fireBonusHome(this,actions); // 13/11/2026 fire v23: water targets and inside the building (`?fireTargets=0`, `?fireInterior=0`)
     dialog.append(actions,button('כל המשחקים','game-library-back',()=>this.menu(),'adventure-back'));
   }
@@ -360,6 +362,7 @@ export class ActivityInterface {
       details.append(el('summary','','הוראות נוספות'),this.helpLines(id,rescue),this.quietHelp(id,rescue));
       const actions=el('div','kid-ux-intro-actions');
       actions.append(play,again);
+      if(howToOn()&&hasHowTo(id))actions.append(this.howToReplay(id));
       dialog.append(guide.node,details,actions);
     }else{
       const opening=kitIntro(id);
@@ -368,6 +371,7 @@ export class ActivityInterface {
         card.append(opening);dialog.append(card);
       }
       dialog.append(this.helpLines(id,rescue),this.quietHelp(id,rescue),play,again);
+      if(howToOn()&&hasHowTo(id))dialog.append(this.howToReplay(id));
     }
     if(kidUx('006')){
       const stop=helpReplay({
@@ -390,9 +394,24 @@ export class ActivityInterface {
     if(this.requireBuilding(id))return;
     if(!this.engine.state.instructionsSeen.includes(id))this.intro(id,eventId,stage);else this.launch(id,eventId,stage);
   }
+  /** How-to demos without words (ui/how-to.mjs, ?howTo=0 off): before a stage whose demos were not seen yet, a looping
+   * demo player covers the screen and the game launches when it ends or is skipped. Not for restarts, drills or fire bonus modes. */
+  howToBefore(id,eventId,stageNumber,drill,rescue){
+    if(!howToOn()||drill||rescue?.attempts||rescue?.howToDone)return false;
+    const league=Boolean(rescue?.alpineLeague);
+    const stage=league?rescue.alpineLeague:rescue?.league?1:(stageNumber??this.engine.state.minigameProgress?.[id]?.stage??1);
+    const {ids,key}=howToGate(id,stage,{league});
+    if(!ids.length)return false;
+    markHowToSeen(key);
+    this.stopHelp?.();this.stopHelp=null;
+    this.howToShown=showHowTo({root:this.ui.modalRoot,ids,onDone:()=>{this.howToShown=null;this.launch(id,eventId,stageNumber,drill,{...rescue,howToDone:true});}});
+    return true;
+  }
+  howToReplay(id){return howToButton(id,()=>{this.howToShown?.close?.();this.howToShown=showHowTo({root:this.ui.modalRoot,ids:howToAll(id),replay:true,onDone:()=>{this.howToShown=null;}});});}
   launch(id,eventId,stageNumber,drill,rescue={attempts:0,lite:false}) {
     if(id==='navalDuel')ensureNavalTheme();
     if(this.requireBuilding(id))return;
+    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return;
     // Switching from instructions must retain the event's playing state.
     this.stopHelp?.();
     this.stopHelp=null;
@@ -524,12 +543,12 @@ export class ActivityInterface {
   }
   /** Upgrade offer after a stage (ui/upgrade-offer.mjs, loaded on first use). Silent on any failure; ?upgradeOffer=0 turns it off. */
   offerUpgrade(id,result,place){
-    import('./upgrade-offer.mjs?v=island-v2-20261107-30').then(m=>m.offerUpgrade({engine:this.engine,activity:this.activity,data:this.data,t:this.t,gameId:id,result,place:host=>place(wrapResultOffer(host)),sound:e=>this.sound.play(e)})).catch(()=>{});
+    import('./upgrade-offer.mjs?v=island-v2-20261107-31').then(m=>m.offerUpgrade({engine:this.engine,activity:this.activity,data:this.data,t:this.t,gameId:id,result,place:host=>place(wrapResultOffer(host)),sound:e=>this.sound.play(e)})).catch(()=>{});
   }
   /** Racing league (ui/racing-league.mjs, loaded on first use). ?racingLeague=0 removes every entry point. */
   racingLeagueOnly(){return this.leagueOn()&&new URLSearchParams(globalThis.location?.search||'').get('racingLevels')!=='1';}
     leagueOn(){return Boolean(this.engine.racingLeague?.enabled())&&this.data.featureFlags.minigames;}
-  leagueModule(){return this.leagueLoad??=import('./racing-league.mjs?v=island-v2-20261107-30').catch(error=>{this.leagueLoad=null;throw error;});}
+  leagueModule(){return this.leagueLoad??=import('./racing-league.mjs?v=island-v2-20261107-31').catch(error=>{this.leagueLoad=null;throw error;});}
   leagueActions(){return {go:()=>this.racingLeagueGo(),season:()=>this.racingLeagueScreen('season'),shop:()=>this.racingLeagueScreen('shop'),refresh:()=>this.stages('islandRacing')};}
   racingLeagueGo(){
     if(this.requireBuilding('islandRacing'))return;
@@ -565,7 +584,7 @@ export class ActivityInterface {
   }
   /** Ski league (ui/alpine-league.mjs, loaded on first use). ?alpineLeague=0 removes every entry point: the ski game is then v22.1. */
   alpineLeagueOn(){return Boolean(this.engine.alpineLeague?.enabled())&&this.data.featureFlags.minigames;}
-  alpineLeagueModule(){return this.alpineLeagueLoad??=import('./alpine-league.mjs?v=island-v2-20261107-30').catch(error=>{this.alpineLeagueLoad=null;throw error;});}
+  alpineLeagueModule(){return this.alpineLeagueLoad??=import('./alpine-league.mjs?v=island-v2-20261107-31').catch(error=>{this.alpineLeagueLoad=null;throw error;});}
   alpineLeagueActions(){return {go:n=>this.alpineLeagueGo(n),season:()=>this.alpineLeagueScreen('season'),shop:()=>this.alpineLeagueScreen('shop'),refresh:()=>this.stages('alpineRush')};}
   alpineLeagueGo(n){
     if(this.requireBuilding('alpineRush'))return;
@@ -603,7 +622,7 @@ export class ActivityInterface {
     }
     // Design result card: rank medal, time, peak speed, trick score, coins and the course record.
     const time=ms=>{const c=Math.round(ms/10);return `${String(Math.floor(c/6000)).padStart(2,'0')}:${String(Math.floor(c/100)%60).padStart(2,'0')}.${String(c%100).padStart(2,'0')}`;};
-    const css=el('link');css.rel='stylesheet';css.href=new URL('../minigames/alpine.css?v=island-v2-20261107-30',import.meta.url).href;dialog.append(css);
+    const css=el('link');css.rel='stylesheet';css.href=new URL('../minigames/alpine.css?v=island-v2-20261107-31',import.meta.url).href;dialog.append(css);
     dialog.classList.add('alpine-result');const medal=el('div','alpine-medal',String(a.rank).padStart(2,'0'));medal.setAttribute('aria-label',this.t('alpine.result.rank')+' '+a.rank);dialog.append(medal);
     const rows=[['rank',`${a.rank} / ${a.totalRiders}`],['time',time(a.elapsedMs)],['peak',String(a.peakKmh)],['trickScore',(a.trickScore||0).toLocaleString('en-US')],['coins',`${a.coins||0} / ${a.coinTotal??'-'}`]];
     if(a.bestMs)rows.push([a.newBest?'newBest':'best',time(a.bestMs)]);

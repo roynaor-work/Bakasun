@@ -1,9 +1,10 @@
-import {createAlpineRunner} from './alpine-runner-engine.mjs?v=island-v2-20261107-30';
-import {alpineRunnerGoals, alpineRunnerProgress, alpineRunnerScore, alpineThemesEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-30';
-import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-30';
+import {createAlpineRunner} from './alpine-runner-engine.mjs?v=island-v2-20261107-31';
+import {adaptSkiScale} from './adaptive-ease.mjs?v=island-v2-20261107-31';
+import {alpineRunnerGoals, alpineRunnerProgress, alpineRunnerScore, alpineThemesEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-31';
+import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-31';
 import {createQualityGovernor} from './alpine-quality.mjs';
-import {quietMark, quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-30';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-30';
+import {quietMark, quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-31';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-31';
 
 const BEST_KEY = 'island.alpine.runner.best.v1';
 const THEME_KEY = 'island.alpine.runner.theme.v1';
@@ -72,6 +73,8 @@ export function runAlpineRunnerSession(ctx) {
     start() {
       if (disposed || paused || !session.ready || phase !== 'menu') return false;
       phase = 'racing';
+      // Adaptive ease (?adaptiveEase=1 only): this run's engine with the eased crash width (the theme already chosen); without the flag the menu's engine runs.
+      if (ctx.adaptive) engine = createAlpineRunner({seed, difficulty, theme, collisionHalfWidthScale: adaptSkiScale(ctx.adaptive)});
       lastFrame = undefined;
       if (screen) screen.dataset.alpinePhase = phase;
       if (dom) { dom.menu.hidden = true; dom.hud.hidden = false; dom.buttons.hidden = false; }
@@ -258,7 +261,8 @@ export function runAlpineRunnerSession(ctx) {
       try { storage?.setItem(BEST_KEY, JSON.stringify(best)); } catch {}
     }
     ctx.onAlpineSummary?.({mode: 'runner', ...result, best: best && {...best}, newBest});
-    const {outcome} = alpineRunnerProgress(result.distance, difficulty);
+    const {outcome, stars} = alpineRunnerProgress(result.distance, difficulty);
+    ctx.adaptive?.margin(stars);
     const settled = ctx.finish({outcome, score, runner: result});
     if (settled?.ok === false && !disposed) {
       ctx.onError?.(settled.reason);
@@ -310,7 +314,7 @@ export function runAlpineRunnerSession(ctx) {
 
   const loadStart = performance.now();
   loadingTimer = setTimeout(() => fail('timeout'), 25000);
-  import('./alpine-runner-view.mjs?v=island-v2-20261107-30').then(({createAlpineRunnerView}) =>
+  import('./alpine-runner-view.mjs?v=island-v2-20261107-31').then(({createAlpineRunnerView}) =>
     createAlpineRunnerView(stage, {canvas, quality, theme: THEMES[theme][0], themes: packs, goal: goals[0], isDisposed: () => disposed || Boolean(error)})
   ).then(loaded => {
     clearTimeout(loadingTimer);

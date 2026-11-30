@@ -1,5 +1,5 @@
-import {DATA_VERSION} from '../release.mjs?v=island-v2-20261107-30';
-import { pinBoarResults } from '../ui/kid-ux-result.mjs?v=island-v2-20261107-30';
+import {DATA_VERSION} from '../release.mjs?v=island-v2-20261107-31';
+import { pinBoarResults } from '../ui/kid-ux-result.mjs?v=island-v2-20261107-31';
 
 /** A local frame preserves the original game's CSS, Three.js and campaign.
  * The island still owns fullscreen, Back, visibility, pause, mute and exit. */
@@ -39,6 +39,8 @@ export function runBoarSession(ctx) {
   if(boarFlags.length)url.searchParams.set('kidUx',boarFlags.join(','));
   if(urlFlags.get('dev')==='1')url.searchParams.set('qa','1');
   if(new URLSearchParams(globalThis.location?.search).get('boar')==='v1')url.searchParams.set('boar','v1');
+  // 30/11/2026 `?boarBalance=1` on the island URL: the Codex difficulty patch for the 40 stages (boar-island/levels.mjs). Off by default.
+  if(new URLSearchParams(globalThis.location?.search).get('boarBalance')==='1')url.searchParams.set('boarBalance','1');
   // 11/11/2026 kill switch: `?boarFire=v20` on the island URL restores the v20 touch layout and firing paths inside the frame.
   if(new URLSearchParams(globalThis.location?.search).get('boarFire')==='v20')url.searchParams.set('boarFire','v20');
   if(new URLSearchParams(globalThis.location?.search).get('boarHud')==='v20')url.searchParams.set('boarHud','v20');
@@ -58,6 +60,8 @@ export function runBoarSession(ctx) {
     bridge.onExit=()=>ctx.cancel();
     pinBoarResults(frame.contentDocument,bridge.onExit);
     bridge.onPause=()=>ctx.dialog.querySelector('[data-action=game-pause]')?.click();
+    // Adaptive ease (`?adaptiveEase=1` only): each stage attempt in the frame takes one enemy hit-point scale from the island and reports back.
+    if(ctx.adaptive)bridge.adaptiveStart=base=>ctx.adaptive.raw(base);
     bridge.setPaused(paused);syncSound();if(!paused)frame.contentWindow.focus();
   });
   listen(frame,'error',failed);
