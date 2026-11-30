@@ -1,0 +1,161 @@
+{
+ "report": {
+  "flag": true,
+  "setup": {
+   "age": 9,
+   "library": "building-7"
+  },
+  "atStart": {
+   "css": true,
+   "screen": "LearningV3Interface",
+   "requests": []
+  },
+  "questions": [
+   {
+    "id": "hebrew-9-140",
+    "domain": "hebrew",
+    "age": 9,
+    "source": "Codex audit v1 · authored-language-reference · lexicon.mjs + RULES.md / agreement / 28",
+    "answer": 2,
+    "title": "📖 עברית",
+    "prompt": "הַשְׁלִימוּ שֵׁם תֹּאַר: ״מִרְפָּסוֹת ___״.",
+    "answers": [
+     "חֲשׁוּבִים",
+     "חֲשׁוּבָה",
+     "חֲשׁוּבוֹת",
+     "חָשׁוּב"
+    ],
+    "counter": "1/8",
+    "feedback": {
+     "state": "correct",
+     "next": "ממשיכים"
+    }
+   },
+   {
+    "id": "math-9-47",
+    "domain": "math",
+    "age": 9,
+    "source": "Codex audit v1 · exact-rational · displayed prompt",
+    "answer": 3,
+    "title": "🧮 חשבון",
+    "prompt": "אֵיזֶה מִסְפָּר מַשְׁלִים: 7 × ? = 49?",
+    "answers": [
+     "49",
+     "8",
+     "42",
+     "7"
+    ],
+    "counter": "1/8",
+    "feedback": {
+     "state": "correct",
+     "next": "ממשיכים"
+    }
+   },
+   {
+    "id": "english-9-32",
+    "domain": "english",
+    "age": 9,
+    "source": "Codex audit v1 · bilingual-reference · lexicon.mjs / 9 / food / beetroot",
+    "answer": 0,
+    "title": "🔤 English",
+    "prompt": "בְּנוֹשֵׂא אֹכֶל, אֵיךְ אוֹמְרִים סֶלֶק בְּאַנְגְּלִית?",
+    "answers": [
+     "beetroot",
+     "pepper",
+     "mushroom",
+     "olive"
+    ],
+    "counter": "1/8",
+    "feedback": {
+     "state": "correct",
+     "next": "ממשיכים"
+    }
+   },
+   {
+    "id": "science-9-010",
+    "domain": "science",
+    "age": 9,
+    "source": "OpenStax, Anatomy and Physiology 2e · פרקים 7–8, השלד הצירי ושלד הגפיים",
+    "answer": 1,
+    "title": "🔬 מדע",
+    "prompt": "בנושא גוף האדם, איזה תיאור מתאים ל״עמוד השדרה״?",
+    "answers": [
+     "מבנה עצמות שעוטף את המוח",
+     "טור של חוליות לאורך הגב",
+     "מבנה עצמות המחבר את בסיס עמוד השדרה אל הגפיים התחתונות",
+     "עצמות מעוקלות בבית החזה"
+    ],
+    "counter": "1/8",
+    "feedback": {
+     "state": "correct",
+     "next": "ממשיכים"
+    }
+   },
+   {
+    "id": "geo-9-027",
+    "domain": "geo",
+    "age": 9,
+    "source": "Encyclopaedia Britannica, Britannica · ערכי Greenland, Madagascar, Iceland ו־Sri Lanka",
+    "answer": 0,
+    "title": "🌍 גיאוגרפיה",
+    "prompt": "בנושא יבשות והעולם הפיזי, איזה תיאור מתאים ל״גרינלנד״?",
+    "answers": [
+     "אי גדול המכוסה ברובו במעטה קרח, מצפון־מזרח לקנדה",
+     "אי בצפון האוקיינוס האטלנטי עם הרי געש פעילים",
+     "אי מדרום־מזרח לקצה הודו",
+     "אי גדול ממזרח לחלקה הדרומי של אפריקה"
+    ],
+    "counter": "1/8",
+    "feedback": {
+     "state": "correct",
+     "next": "ממשיכים"
+    }
+   }
+  ],
+  "pick": [
+   {
+    "domain": "hebrew",
+    "text": "📖עברית",
+    "w": 154,
+    "h": 96,
+    "inside": true
+   },
+   {
+    "domain": "math",
+    "text": "🧮חשבון",
+    "w": 154,
+    "h": 96,
+    "inside": true
+   },
+   {
+    "domain": "english",
+    "text": "🔤English",
+    "w": 154,
+    "h": 96,
+    "inside": true
+   },
+   {
+    "domain": "science",
+    "text": "🔬מדע",
+    "w": 154,
+    "h": 96,
+    "inside": true
+   },
+   {
+    "domain": "geo",
+    "text": "🌍גיאוגרפיה",
+    "w": 154,
+    "h": 96,
+    "inside": true
+   }
+  ],
+  "requests": [
+   "assets/learning-v3/data/math.json",
+   "assets/learning-v3/data/hebrew.json",
+   "assets/learning-v3/data/english.json",
+   "assets/learning-v3/data/science.json",
+   "assets/learning-v3/data/geo.json"
+  ]
+ },
+ "failures": []
+}
