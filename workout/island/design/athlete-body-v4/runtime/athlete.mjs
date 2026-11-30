@@ -92,7 +92,10 @@ export async function loadAthleteV4(load, {T, bodies = ['soccer'], hair = V4_HAI
 function ownColors(T, mesh) {
   const src = mesh.geometry, geometry = new T.BufferGeometry();
   for (const [name, attr] of Object.entries(src.attributes)) geometry.setAttribute(name, name === 'color' ? attr.clone() : attr);
-  if (src.index) geometry.setIndex(src.index);
+  if (src.index) {
+    geometry.setIndex(src.index.clone());
+    mesh.userData.v4BaseIndex = src.index.array.slice();
+  }
   for (const [name, list] of Object.entries(src.morphAttributes || {})) geometry.morphAttributes[name] = list;
   geometry.morphTargetsRelative = src.morphTargetsRelative;
   for (const group of src.groups) geometry.addGroup(group.start, group.count, group.materialIndex);
@@ -227,17 +230,32 @@ export function createAthleteV4Instance(T, source, opts = {}) {
 
 /** Number and glove colours update the player's own colour copy, for both authored LODs. */
 export function decorateAthleteV4(inst, {number = null, gloves = false} = {}) {
-  const targets = inst.meshes.full.filter(m => !m.userData.v22Hair).map(mesh => ({mesh, seg: attribute(mesh.geometry, '_seg') || attribute(mesh.geometry, '_segment')}));
+  const targets = inst.meshes.full.filter(m => !m.userData.v22Hair).map(mesh => ({mesh, seg: attribute(mesh.geometry, '_seg') || attribute(mesh.geometry, '_segment'), baseIndex: mesh.userData.v4BaseIndex}));
   if (targets.some(t => !t.seg)) throw Error('Athlete v4: number/glove segments missing');
-  let shown = null, wearing = false;
+  let shown, wearing = null;
   const apply = () => {
     const on = new Set(v4NumberSegments(shown));
-    for (const {mesh, seg} of targets) {
+    for (const {mesh, seg, baseIndex} of targets) {
       const regions = mesh.userData.v22Regions;
       for (let i = 0; i < seg.count; i++) {
         const id = seg.getX(i);
         if (id >= 1 && id <= 42) regions[i] = on.has(id) ? V4_REGION.trim : V4_REGION.shirt;
         else if (id === V4_HAND_SEG) regions[i] = wearing ? V4_REGION.trim : V4_REGION.skin;
+      }
+      // Inactive centre/tens/ones geometry must not occlude the selected slots.
+      // Degenerate its triangles in this player's own index buffer instead of
+      // painting overlapping polygons with the shirt colour.
+      const triangles = mesh.geometry.index;
+      if (triangles && baseIndex) {
+        const indices = triangles.array;
+        for (let t = 0; t < baseIndex.length; t += 3) {
+          const id = seg.getX(baseIndex[t]);
+          const hidden = id >= 1 && id <= 42 && !on.has(id);
+          indices[t] = baseIndex[t];
+          indices[t + 1] = hidden ? baseIndex[t] : baseIndex[t + 1];
+          indices[t + 2] = hidden ? baseIndex[t] : baseIndex[t + 2];
+        }
+        triangles.needsUpdate = true;
       }
       const index = mesh.morphTargetDictionary?.gloves;
       if (index !== undefined) mesh.morphTargetInfluences[index] = Number(wearing);
@@ -245,9 +263,9 @@ export function decorateAthleteV4(inst, {number = null, gloves = false} = {}) {
     inst.paint();
   };
   const controller = {
-    setNumber(n) { shown = Number.isInteger(n) && n >= 0 && n <= 99 ? n : null; apply(); },
-    setGloves(value) { wearing = Boolean(value); apply(); },
-    get number() { return shown; }, get gloves() { return wearing; }, dispose() { targets.length = 0; },
+    setNumber(n) { const next = Number.isInteger(n) && n >= 0 && n <= 99 ? n : null; if (shown === next) return; shown = next; apply(); },
+    setGloves(value) { const next = Boolean(value); if (wearing === next) return; wearing = next; apply(); },
+    get number() { return shown ?? null; }, get gloves() { return Boolean(wearing); }, dispose() { targets.length = 0; },
   };
   controller.setGloves(gloves); controller.setNumber(number);
   return controller;

@@ -1,0 +1,40 @@
+{
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "node": "v24.19.0",
+  "repositorySuite": {
+    "command": "npm test",
+    "exitCode": 1,
+    "tests": 4990,
+    "passed": 4868,
+    "failed": 1,
+    "skipped": 121,
+    "durationMs": 1325974.79188,
+    "failure": {
+      "file": "tests/workout-camera-v1.test.mjs",
+      "line": 204,
+      "name": "the pack replay: its own 140 checks pass against the wired modules",
+      "message": "The nested process exits 0, but its spec reporter output does not match /# pass 140/.",
+      "testAndImportedModulesUnchangedFromBase": true,
+      "defaultReporterFocusedReproductionExitCode": 1
+    }
+  },
+  "focusedReporterCheck": {
+    "command": "NODE_OPTIONS=--test-reporter=tap node --test --test-name-pattern='the pack replay' tests/workout-camera-v1.test.mjs",
+    "exitCode": 0,
+    "passed": 1,
+    "failed": 0,
+    "nestedReplayChecks": 140,
+    "assertionsModified": false,
+    "repositoryFilesModifiedForCheck": false,
+    "fullSuiteRepeatedWithTap": false
+  },
+  "v4Checks": {
+    "geometryAudit": "passed; verification/geometry.json",
+    "runtime": "passed; verification/runtime.json",
+    "originalV3Checker": "exited 0; diagnostic residuals in verification/original-checkers.json",
+    "originalV2Checkers": "failed on retained-topology assumptions; exact errors preserved",
+    "finiteMotionFrames": 52206,
+    "motionLimitations": "Existing floor penetration and standalone contact travel remain; verification/motion.json",
+    "syntax": "All new Python sources parsed and node --check passed for every new .mjs"
+  }
+}

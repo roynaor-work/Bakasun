@@ -1,0 +1,639 @@
+{
+  "browser": "151.0.7922.173",
+  "renderer": "ANGLE SwiftShader",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "externalRequests": [],
+  "roles": [
+    {
+      "id": "soccer",
+      "height": 1.8,
+      "defaultMorphs": {
+        "height": 1.8,
+        "width": 1,
+        "depth": 1,
+        "file": "soccer"
+      },
+      "isolated": true,
+      "levels": [
+        {
+          "level": 0,
+          "triangles": 4522,
+          "visible": [
+            "AthleteFull",
+            "hair-crop"
+          ],
+          "visibleOtherLevel": 0
+        },
+        {
+          "level": 1,
+          "triangles": 2390,
+          "visible": [
+            "AthleteLOD",
+            "hair-crop-lod"
+          ],
+          "visibleOtherLevel": 0
+        }
+      ],
+      "widths": {
+        "regular": 0.46759377795133394,
+        "slim": 0.4480065763723844,
+        "broad": 0.5100695400732658,
+        "athletic": 0.4740443143879758
+      },
+      "hairstyles": [
+        {
+          "hair": "buzz",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "crop",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "side-part",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "quiff",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "curls",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "afro",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "swept-back",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "bun",
+          "fullTriangles": 4570,
+          "lowTriangles": 2438
+        }
+      ],
+      "boneCount": 18
+    },
+    {
+      "id": "goalkeeper",
+      "height": 1.9,
+      "defaultMorphs": {
+        "height": 1.9,
+        "width": 1,
+        "depth": 1,
+        "file": "goalkeeper"
+      },
+      "isolated": true,
+      "levels": [
+        {
+          "level": 0,
+          "triangles": 4522,
+          "visible": [
+            "AthleteFull",
+            "hair-crop"
+          ],
+          "visibleOtherLevel": 0
+        },
+        {
+          "level": 1,
+          "triangles": 2390,
+          "visible": [
+            "AthleteLOD",
+            "hair-crop-lod"
+          ],
+          "visibleOtherLevel": 0
+        }
+      ],
+      "widths": {
+        "regular": 0.4724050685544698,
+        "slim": 0.45490460939978866,
+        "broad": 0.5076774563417069,
+        "athletic": 0.47805627926026656
+      },
+      "hairstyles": [
+        {
+          "hair": "buzz",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "crop",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "side-part",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "quiff",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "curls",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "afro",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "swept-back",
+          "fullTriangles": 4522,
+          "lowTriangles": 2390
+        },
+        {
+          "hair": "bun",
+          "fullTriangles": 4570,
+          "lowTriangles": 2438
+        }
+      ],
+      "boneCount": 18
+    },
+    {
+      "id": "guard",
+      "height": 1.84,
+      "defaultMorphs": {
+        "height": 1.84,
+        "width": 1,
+        "depth": 1,
+        "file": "guard",
+        "slim": 0.75
+      },
+      "isolated": true,
+      "levels": [
+        {
+          "level": 0,
+          "triangles": 4276,
+          "visible": [
+            "AthleteFull",
+            "hair-crop"
+          ],
+          "visibleOtherLevel": 0
+        },
+        {
+          "level": 1,
+          "triangles": 2216,
+          "visible": [
+            "AthleteLOD",
+            "hair-crop-lod"
+          ],
+          "visibleOtherLevel": 0
+        }
+      ],
+      "widths": {
+        "regular": 0.44360274176546594,
+        "slim": 0.42873757028043846,
+        "broad": 0.511557734771349,
+        "athletic": 0.4526914880605404
+      },
+      "hairstyles": [
+        {
+          "hair": "buzz",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "crop",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "side-part",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "quiff",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "curls",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "afro",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "swept-back",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "bun",
+          "fullTriangles": 4324,
+          "lowTriangles": 2264
+        }
+      ],
+      "boneCount": 18
+    },
+    {
+      "id": "wing",
+      "height": 1.98,
+      "defaultMorphs": {
+        "height": 1.98,
+        "width": 1,
+        "depth": 1,
+        "file": "wing"
+      },
+      "isolated": true,
+      "levels": [
+        {
+          "level": 0,
+          "triangles": 4276,
+          "visible": [
+            "AthleteFull",
+            "hair-crop"
+          ],
+          "visibleOtherLevel": 0
+        },
+        {
+          "level": 1,
+          "triangles": 2216,
+          "visible": [
+            "AthleteLOD",
+            "hair-crop-lod"
+          ],
+          "visibleOtherLevel": 0
+        }
+      ],
+      "widths": {
+        "regular": 0.4642969868052089,
+        "slim": 0.45025949049971525,
+        "broad": 0.48344838904194853,
+        "athletic": 0.4686175381080518
+      },
+      "hairstyles": [
+        {
+          "hair": "buzz",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "crop",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "side-part",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "quiff",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "curls",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "afro",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "swept-back",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "bun",
+          "fullTriangles": 4324,
+          "lowTriangles": 2264
+        }
+      ],
+      "boneCount": 18
+    },
+    {
+      "id": "center",
+      "height": 2.12,
+      "defaultMorphs": {
+        "height": 2.12,
+        "width": 1,
+        "depth": 1,
+        "file": "center",
+        "broad": 0.75
+      },
+      "isolated": true,
+      "levels": [
+        {
+          "level": 0,
+          "triangles": 4276,
+          "visible": [
+            "AthleteFull",
+            "hair-crop"
+          ],
+          "visibleOtherLevel": 0
+        },
+        {
+          "level": 1,
+          "triangles": 2216,
+          "visible": [
+            "AthleteLOD",
+            "hair-crop-lod"
+          ],
+          "visibleOtherLevel": 0
+        }
+      ],
+      "widths": {
+        "regular": 0.48081439869125364,
+        "slim": 0.4682311023402979,
+        "broad": 0.49675324035548285,
+        "athletic": 0.48279989867888407
+      },
+      "hairstyles": [
+        {
+          "hair": "buzz",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "crop",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "side-part",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "quiff",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "curls",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "afro",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "swept-back",
+          "fullTriangles": 4276,
+          "lowTriangles": 2216
+        },
+        {
+          "hair": "bun",
+          "fullTriangles": 4324,
+          "lowTriangles": 2264
+        }
+      ],
+      "boneCount": 18
+    }
+  ],
+  "numberImages": {
+    "front": {
+      "distinct": 100,
+      "hashes": [
+        "89124bbf",
+        "dbfcd572",
+        "21880f8e",
+        "98e1d819",
+        "536855e3",
+        "c8cdbda",
+        "b8514683",
+        "edf12eec",
+        "5c4be200",
+        "4ec1d461",
+        "51677a35",
+        "71f4c10b",
+        "10610271",
+        "bc74b8ba",
+        "2bf9ebe0",
+        "433971d0",
+        "12d9fd08",
+        "35273723",
+        "e4cbc335",
+        "5fe0472d",
+        "fdf1eb5f",
+        "7b150ed5",
+        "98808de3",
+        "ac77b18c",
+        "792b5fbe",
+        "ba62e1b6",
+        "6ae71d36",
+        "225672a9",
+        "78cacb5f",
+        "f285c0df",
+        "d879331c",
+        "567cf03a",
+        "802872a8",
+        "6abbaadf",
+        "aab646ad",
+        "c07d8f65",
+        "20faf729",
+        "5ded553a",
+        "74534c64",
+        "ffc74db8",
+        "aa32ecc2",
+        "445119d8",
+        "72cc4fa2",
+        "99535325",
+        "4da4f48b",
+        "c0cd4427",
+        "ad17564b",
+        "c8f08d28",
+        "ba0e3a9e",
+        "25d476c2",
+        "27b4979f",
+        "7907ae5d",
+        "fbcae39f",
+        "4425979c",
+        "692970ba",
+        "b73885ae",
+        "528aae02",
+        "c1fae45d",
+        "9d27ea33",
+        "4b695e97",
+        "afc8acd",
+        "a1bdbcbb",
+        "f4a08311",
+        "2c3203c6",
+        "9ab8caf8",
+        "e2e4a1d8",
+        "4e24e194",
+        "8446c17b",
+        "93e358f5",
+        "cb9d7be1",
+        "b7f1a169",
+        "67a898bb",
+        "c57c224d",
+        "b70f712e",
+        "b4b57978",
+        "8d422eac",
+        "4e301f24",
+        "19a279d7",
+        "4b55ea69",
+        "4e71b941",
+        "780abb67",
+        "5741db1",
+        "e7366d6f",
+        "b5d2b634",
+        "6e914d3e",
+        "e8880e96",
+        "917ccb62",
+        "5907171",
+        "69932e3",
+        "703ad4cf",
+        "b4fc1611",
+        "5904bbdb",
+        "945aee2d",
+        "fc4b72ea",
+        "4321d578",
+        "ee53b79c",
+        "afdb4520",
+        "c6e559c3",
+        "6f51be39",
+        "a164d68d"
+      ]
+    },
+    "back": {
+      "distinct": 100,
+      "hashes": [
+        "b9c038bb",
+        "e616c9ac",
+        "b52f8ae6",
+        "7a89bd3",
+        "3390a79e",
+        "d6acab0d",
+        "669ddc80",
+        "a72b0b80",
+        "a04af117",
+        "20f26a3a",
+        "5859cbac",
+        "293b1a8d",
+        "450d37a",
+        "4197416",
+        "cdb455ae",
+        "a33a70c5",
+        "778111bb",
+        "759a86b3",
+        "82233eed",
+        "ecf5e457",
+        "2fb503d7",
+        "a997c87e",
+        "cd3bc2b5",
+        "278402b1",
+        "f5cb956d",
+        "5b16bf66",
+        "6869279c",
+        "4e493c40",
+        "cd55e536",
+        "4d22bfd0",
+        "41969499",
+        "d625c93c",
+        "25a35097",
+        "92afaf37",
+        "60ca79f",
+        "9d0c3710",
+        "367b7a6a",
+        "ebef80a",
+        "b10fd9bc",
+        "8f91d802",
+        "ce933b44",
+        "cb77b991",
+        "d43e2abe",
+        "e668a86a",
+        "6fdf937e",
+        "a8785055",
+        "779c3793",
+        "ba1afca7",
+        "76cfc25",
+        "ccea0007",
+        "5672b8e6",
+        "90187a2b",
+        "63301e4c",
+        "16619390",
+        "4f6fb4c4",
+        "d39fc2f3",
+        "a2e7f159",
+        "d98b5d4d",
+        "e002cc3",
+        "47aa2285",
+        "709c06e4",
+        "748825f9",
+        "7ac88bf6",
+        "aa485fce",
+        "59e8ec52",
+        "7fd8f8f5",
+        "d91e78c7",
+        "5dcaaa3f",
+        "dd1593f1",
+        "96843f77",
+        "f5c91fd7",
+        "6dc1a2fa",
+        "61ec06ed",
+        "83a5501",
+        "b65564fd",
+        "de3f3886",
+        "f1ad1528",
+        "4647418c",
+        "5c7c30ce",
+        "7b9fe5dc",
+        "99af6a71",
+        "4b147450",
+        "3641d5b7",
+        "5a2ef65f",
+        "c8756b4b",
+        "46427df4",
+        "b4c0577e",
+        "c39da74e",
+        "e54e230c",
+        "9490a79a",
+        "5a2124db",
+        "f17226d2",
+        "c132dded",
+        "1e113c69",
+        "6dad4595",
+        "e8c787e2",
+        "d2918510",
+        "9f9fcc9c",
+        "12efdc3e",
+        "f25a7698"
+      ]
+    }
+  },
+  "keeperSelection": {
+    "requested": "soccer",
+    "selected": "goalkeeper",
+    "gloves": true,
+    "bones": 18
+  },
+  "controllerFinal": {
+    "initialHidden": true,
+    "numberAppears": true,
+    "unchangedUpdatesSkipped": true,
+    "hiddenAgain": true,
+    "restoredAgain": true
+  }
+}

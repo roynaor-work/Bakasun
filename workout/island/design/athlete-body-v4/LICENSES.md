@@ -22,7 +22,7 @@ SPDX-License-Identifier: CC0-1.0
 נקודת הבסיס לכל קלט היא קומיט `6806a715a5507a62b6e07193e89c91b2519187be` של `main`.
 
 - כלי בנייה בסיסיים נקראים מ־[athlete-body-v3/tools/build.py](../athlete-body-v3/tools/build.py), תחת [רישיון CC0 של v3](../athlete-body-v3/LICENSES.md). v4 מגדיר פרופילי גפיים משלו ומתקן במעטפת החדשה את סדר דגימות האינטרפולציה; קובץ v3 נשאר ללא שינוי.
-- שמות העצמות, סדרן, ההורות, תרגומי המנוחה ומטריצות inverse bind נקראים מהשלד הקיים ב־[athlete-body-v22/models/soccer.glb](../../assets/athlete-body-v22/models/soccer.glb). שרשרת ה־CC0 מתועדת ב־[athlete-body-v1/LICENSES.md](../athlete-body-v1/LICENSES.md) וב־[athlete-body-v2/LICENSES.md](../athlete-body-v2/LICENSES.md). אין העתקה של גאומטריית הגוף או אטלס v22.
+- שמות העצמות, סדרן, ההורות, תרגומי המנוחה ומטריצות inverse bind נקראים מהשלד הקיים ב־[athlete-body-v22/models/soccer.glb](../../assets/athlete-body-v22/models/soccer.glb). שרשרת ה־CC0 מתועדת ב־[רישיון v1 בקומיט המקור](https://github.com/roynaor-work/Bakasun/blob/5075ff850f6a1c9dab8e557eb95745b45d785df5/workout/island/design/athlete-body-v1/LICENSES.md) וב־[athlete-body-v2/LICENSES.md](../athlete-body-v2/LICENSES.md). אין העתקה של גאומטריית הגוף או אטלס v22.
 - תנועה ותצוגת השוואה משתמשות בקובצי התנועה הקיימים במאגר לקריאה בלבד, לרבות [athlete-body-v2/runtime/motion.mjs](../athlete-body-v2/runtime/motion.mjs). מקור התנועה ורישיונו מתועדים ב־[רישוי v2](../athlete-body-v2/LICENSES.md). לא נוצרה תנועה על בסיס אדם מצולם ולא הוקלט שמע.
 
 ## ספריות וכלים שאינם מוכרזים CC0

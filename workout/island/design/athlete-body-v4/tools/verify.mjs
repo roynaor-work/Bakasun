@@ -61,6 +61,10 @@ function installWrapper(chromium, mode, temporary) {
       // Original v2 screenshots would overwrite its committed evidence. Keep
       // any produced images in a temporary directory outside the repository.
       if (mode === 'v2') {
+        page.on('pageerror', error => process.stderr.write('Browser pageerror: ' + error.message + '\n'));
+        page.on('console', message => {
+          if (message.type() === 'error') process.stderr.write('Browser console: ' + message.text() + '\n');
+        });
         const screenshot = page.screenshot.bind(page);
         page.screenshot = options => screenshot({...options, path: redirect(options.path)});
         const locator = page.locator.bind(page);
@@ -107,7 +111,10 @@ for (const mode of ['v3', 'v4']) {
     ISLAND_PLAYWRIGHT: esmShim, CHROMIUM_PATH: chromiumPath, PREVIEW_ORIGIN: origin, VERIFY_MODE: mode});
   let result = null;
   try {result = JSON.parse(await readFile(destination, 'utf8'));} catch {}
-  original.runs.push({body: mode, adapter: mode === 'v4' ?
+  const finite = execution.exitCode === 0 && result && !result.errors?.length &&
+    Object.values(result.result || {}).every(item => item.nonFinite === 0);
+  if (!finite) process.exitCode = 1;
+  original.runs.push({body: mode, finiteExecutionPassed: Boolean(finite), adapter: mode === 'v4' ?
     'Read-only HTTP export alias and v4 preview URL. Unchanged test logic.' : 'Network guard only.',
     execution, result});
   console.log(mode, execution.exitCode, result?.result || execution.stderr);
@@ -217,13 +224,20 @@ try {
           });
           const penetration = Math.max(0, -Math.min(...feet.map(f => f.minY)));
           if (penetration > .01) stats.belowFloorFrames++;
-          stats.worstPenetrationM = Math.max(stats.worstPenetrationM, penetration);
+          if (penetration > stats.worstPenetrationM) {
+            stats.worstPenetrationM = penetration;
+            stats.worstPenetrationCase = {clip: id, frame, timeSeconds: action.time};
+          }
           if (previousFeet) for (let side = 0; side < 2; side++) {
             const a = previousFeet[side], b = feet[side];
             if (Math.abs(a.minY) <= .03 && Math.abs(b.minY) <= .03) {
               const slide = Math.hypot(b.anchor.x - a.anchor.x, b.anchor.z - a.anchor.z);
               stats.contactIntervals++; stats.temporalSlideSumM += slide;
-              stats.temporalSlideMaxM = Math.max(stats.temporalSlideMaxM, slide);
+              if (slide > stats.temporalSlideMaxM) {
+                stats.temporalSlideMaxM = slide;
+                stats.worstTemporalSlideCase = {clip: id, frame, side, timeSeconds: action.time,
+                  intervalSeconds: clip.duration / 32};
+              }
               if (slide > .03) stats.temporalSlideOver3cmIntervals++;
             }
           }

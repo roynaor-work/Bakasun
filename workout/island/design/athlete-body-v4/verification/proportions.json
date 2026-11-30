@@ -1,0 +1,937 @@
+{
+  "license": "CC0-1.0",
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "method": {
+    "space": "Canonical bind positions plus named morph deltas, uniformly scaled to identical role height in v3 and v4; floor translation does not change dimensions.",
+    "legSelection": "All triangle vertices have >.99 cumulative LeftUpLeg/LeftLeg/LeftFoot weight; selected leg has positive mean x. Medial faces crossing x=0 are retained to avoid truncation. Footwear, soles, laces and nonleg faces excluded.",
+    "crossSections": "Exact intersections of indexed triangles with canonical horizontal planes: thigh .68, knee .445, ankle .11 metres.",
+    "thighCaveat": "No hidden skin thigh exists at .68: thighSkin is null. thighClothed is the exact outer shorts surface and calf/thigh ratios use that disclosed denominator.",
+    "footballCaveat": "Football calf/ankle include sock thickness and sock trim. Basketball uses exposed skin at the measured calf planes.",
+    "calfMaximum": "Maximum width/depth over .18..40 canonical metres, evaluated at interval bounds and every selected triangle vertex height. Within each such interval piecewise linear edges make width/depth convex, so an endpoint attains the maximum. The knee at .445 is excluded.",
+    "morphs": "v4 guard slim=.75, center broad=.75, others neutral. v3 neutral baseline for all roles; both versions use identical target height for each row.",
+    "limits": "Rest-pose mesh measurements, not clinical anthropometry or proof of readability. Hair excluded from body stature and eye dimensions."
+  },
+  "roles": {
+    "soccer": {
+      "v3": {
+        "source": "assets/athlete-body-v3/models/soccer.glb",
+        "sha256": "e28dac5c23d2a49b5997c63d147a34a3d33cc5a214951f6ee22ceea7d25fde51",
+        "targetHeightMeters": 1.8,
+        "canonicalHeightMeters": 1.7304999944753945,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.0401618062678322,
+          1.0401618062678322,
+          1.0401618062678322
+        ],
+        "scaleApplied": 1.0401618062678322,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 70.2005,
+          "widthCm": 25.6785,
+          "depthCm": 26.1237,
+          "intersectedTriangles": 32
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 45.7567,
+          "widthCm": 21.8143,
+          "depthCm": 22.2595,
+          "intersectedTriangles": 32
+        },
+        "calfMaximum": {
+          "widthCm": 22.5424,
+          "depthCm": 23.0916,
+          "widthCanonicalY": 0.23,
+          "depthCanonicalY": 0.23,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 10.9113,
+          "widthCm": 21.1153,
+          "depthCm": 21.6354,
+          "intersectedTriangles": 32
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.9367,
+          "widthCalfToClothedThigh": 0.8779,
+          "depthAnkleToCalf": 0.9369,
+          "depthCalfToClothedThigh": 0.8839
+        },
+        "eyeWhite": {
+          "widthCm": 2.9349,
+          "heightCm": 2.1275,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "v4": {
+        "source": "design/athlete-body-v4/runtime/soccer.glb",
+        "sha256": "90658147e57258ab409858ef86144ed55f520c3aa47f48c0fc6b52273ae4a998",
+        "targetHeightMeters": 1.8,
+        "canonicalHeightMeters": 1.7304999828338623,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.0401618132652766,
+          1.0401618132652766,
+          1.0401618132652766
+        ],
+        "scaleApplied": 1.0401618132652766,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 70.2005,
+          "widthCm": 20.2786,
+          "depthCm": 21.5117,
+          "intersectedTriangles": 24
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 45.7567,
+          "widthCm": 10.2818,
+          "depthCm": 11.6176,
+          "intersectedTriangles": 24
+        },
+        "calfMaximum": {
+          "widthCm": 13.3731,
+          "depthCm": 14.8127,
+          "widthCanonicalY": 0.33,
+          "depthCanonicalY": 0.33,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 10.9113,
+          "widthCm": 6.345,
+          "depthCm": 7.6972,
+          "intersectedTriangles": 24
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.4745,
+          "widthCalfToClothedThigh": 0.6595,
+          "depthAnkleToCalf": 0.5196,
+          "depthCalfToClothedThigh": 0.6886
+        },
+        "eyeWhite": {
+          "widthCm": 4.6272,
+          "heightCm": 2.9928,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "same18BoneRestTransforms": true
+    },
+    "goalkeeper": {
+      "v3": {
+        "source": "assets/athlete-body-v3/models/soccer.glb",
+        "sha256": "e28dac5c23d2a49b5997c63d147a34a3d33cc5a214951f6ee22ceea7d25fde51",
+        "targetHeightMeters": 1.9,
+        "canonicalHeightMeters": 1.7304999944753945,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.0401618062678322,
+          1.0401618062678322,
+          1.0401618062678322
+        ],
+        "scaleApplied": 1.0979485732827117,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 74.1005,
+          "widthCm": 27.1051,
+          "depthCm": 27.575,
+          "intersectedTriangles": 32
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 48.2988,
+          "widthCm": 23.0262,
+          "depthCm": 23.4961,
+          "intersectedTriangles": 32
+        },
+        "calfMaximum": {
+          "widthCm": 23.7947,
+          "depthCm": 24.3745,
+          "widthCanonicalY": 0.23,
+          "depthCanonicalY": 0.23,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 11.5175,
+          "widthCm": 22.2884,
+          "depthCm": 22.8373,
+          "intersectedTriangles": 32
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.9367,
+          "widthCalfToClothedThigh": 0.8779,
+          "depthAnkleToCalf": 0.9369,
+          "depthCalfToClothedThigh": 0.8839
+        },
+        "eyeWhite": {
+          "widthCm": 3.098,
+          "heightCm": 2.2457,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "v4": {
+        "source": "design/athlete-body-v4/runtime/goalkeeper.glb",
+        "sha256": "1fc073ff7463dbbee9ebb429b8d2a732633ef62cde7bf1f9acd8e3f26125cec7",
+        "targetHeightMeters": 1.9,
+        "canonicalHeightMeters": 1.7304999828338623,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.0979485806689029,
+          1.0979485806689029,
+          1.0979485806689029
+        ],
+        "scaleApplied": 1.0979485806689029,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 74.1005,
+          "widthCm": 21.4052,
+          "depthCm": 22.7068,
+          "intersectedTriangles": 24
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 48.2988,
+          "widthCm": 10.8531,
+          "depthCm": 12.2631,
+          "intersectedTriangles": 24
+        },
+        "calfMaximum": {
+          "widthCm": 14.116,
+          "depthCm": 15.6356,
+          "widthCanonicalY": 0.33,
+          "depthCanonicalY": 0.33,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 11.5175,
+          "widthCm": 6.6975,
+          "depthCm": 8.1248,
+          "intersectedTriangles": 24
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.4745,
+          "widthCalfToClothedThigh": 0.6595,
+          "depthAnkleToCalf": 0.5196,
+          "depthCalfToClothedThigh": 0.6886
+        },
+        "eyeWhite": {
+          "widthCm": 4.8843,
+          "heightCm": 3.159,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "same18BoneRestTransforms": true
+    },
+    "guard": {
+      "v3": {
+        "source": "assets/athlete-body-v3/models/hoops.glb",
+        "sha256": "671bda85977d6596c7e29c7f4d8901ac946127598f025d0338681b89eb1d9972",
+        "targetHeightMeters": 1.84,
+        "canonicalHeightMeters": 1.7304999944753945,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.1210632800886635,
+          1.1210632800886635,
+          1.1210632800886635
+        ],
+        "scaleApplied": 1.063276513073784,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 71.7605,
+          "widthCm": 26.1173,
+          "depthCm": 26.5724,
+          "intersectedTriangles": 32
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 46.7735,
+          "widthCm": 22.299,
+          "depthCm": 22.7541,
+          "intersectedTriangles": 32
+        },
+        "calfMaximum": {
+          "widthCm": 22.299,
+          "depthCm": 22.7541,
+          "widthCanonicalY": 0.23,
+          "depthCanonicalY": 0.23,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 11.1538,
+          "widthCm": 20.8402,
+          "depthCm": 21.2655,
+          "intersectedTriangles": 32
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.9346,
+          "widthCalfToClothedThigh": 0.8538,
+          "depthAnkleToCalf": 0.9346,
+          "depthCalfToClothedThigh": 0.8563
+        },
+        "eyeWhite": {
+          "widthCm": 3.0001,
+          "heightCm": 2.1748,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "v4": {
+        "source": "design/athlete-body-v4/runtime/guard.glb",
+        "sha256": "474d82f2f64cfdadc5037ef8bb4ad049a5ffa3bce5c40c13be30f8f2d42e6990",
+        "targetHeightMeters": 1.84,
+        "canonicalHeightMeters": 1.7304999828338623,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.0632765202267271,
+          1.0632765202267271,
+          1.0632765202267271
+        ],
+        "scaleApplied": 1.0632765202267271,
+        "defaultMorphs": {
+          "slim": 0.75
+        },
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 71.7605,
+          "widthCm": 17.5,
+          "depthCm": 19.2088,
+          "intersectedTriangles": 24
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 46.7735,
+          "widthCm": 9.3279,
+          "depthCm": 10.8738,
+          "intersectedTriangles": 24
+        },
+        "calfMaximum": {
+          "widthCm": 11.4718,
+          "depthCm": 13.0854,
+          "widthCanonicalY": 0.33,
+          "depthCanonicalY": 0.33,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 11.1538,
+          "widthCm": 5.7417,
+          "depthCm": 7.0176,
+          "intersectedTriangles": 24
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.5005,
+          "widthCalfToClothedThigh": 0.6555,
+          "depthAnkleToCalf": 0.5363,
+          "depthCalfToClothedThigh": 0.6812
+        },
+        "eyeWhite": {
+          "widthCm": 4.73,
+          "heightCm": 3.0593,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "same18BoneRestTransforms": true
+    },
+    "wing": {
+      "v3": {
+        "source": "assets/athlete-body-v3/models/hoops.glb",
+        "sha256": "671bda85977d6596c7e29c7f4d8901ac946127598f025d0338681b89eb1d9972",
+        "targetHeightMeters": 1.98,
+        "canonicalHeightMeters": 1.7304999944753945,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.1210632800886635,
+          1.1210632800886635,
+          1.1210632800886635
+        ],
+        "scaleApplied": 1.1441779868946154,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 77.2206,
+          "widthCm": 28.1045,
+          "depthCm": 28.5942,
+          "intersectedTriangles": 32
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 50.3324,
+          "widthCm": 23.9957,
+          "depthCm": 24.4854,
+          "intersectedTriangles": 32
+        },
+        "calfMaximum": {
+          "widthCm": 23.9957,
+          "depthCm": 24.4854,
+          "widthCanonicalY": 0.23,
+          "depthCanonicalY": 0.23,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 12.0024,
+          "widthCm": 22.4259,
+          "depthCm": 22.8836,
+          "intersectedTriangles": 32
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.9346,
+          "widthCalfToClothedThigh": 0.8538,
+          "depthAnkleToCalf": 0.9346,
+          "depthCalfToClothedThigh": 0.8563
+        },
+        "eyeWhite": {
+          "widthCm": 3.2284,
+          "heightCm": 2.3403,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "v4": {
+        "source": "design/athlete-body-v4/runtime/wing.glb",
+        "sha256": "e3749869ca058b365129487649970177c17e4689a5f0a3e9817692600939381b",
+        "targetHeightMeters": 1.98,
+        "canonicalHeightMeters": 1.7304999828338623,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.144177994591804,
+          1.144177994591804,
+          1.144177994591804
+        ],
+        "scaleApplied": 1.144177994591804,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 77.2206,
+          "widthCm": 21.2187,
+          "depthCm": 22.5751,
+          "intersectedTriangles": 24
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 50.3324,
+          "widthCm": 11.31,
+          "depthCm": 12.7794,
+          "intersectedTriangles": 24
+        },
+        "calfMaximum": {
+          "widthCm": 13.9095,
+          "depthCm": 15.3786,
+          "widthCanonicalY": 0.33,
+          "depthCanonicalY": 0.33,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 12.0024,
+          "widthCm": 6.1786,
+          "depthCm": 7.5516,
+          "intersectedTriangles": 24
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.4442,
+          "widthCalfToClothedThigh": 0.6555,
+          "depthAnkleToCalf": 0.491,
+          "depthCalfToClothedThigh": 0.6812
+        },
+        "eyeWhite": {
+          "widthCm": 5.0899,
+          "heightCm": 3.292,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "same18BoneRestTransforms": true
+    },
+    "center": {
+      "v3": {
+        "source": "assets/athlete-body-v3/models/hoops.glb",
+        "sha256": "671bda85977d6596c7e29c7f4d8901ac946127598f025d0338681b89eb1d9972",
+        "targetHeightMeters": 2.12,
+        "canonicalHeightMeters": 1.7304999944753945,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.1210632800886635,
+          1.1210632800886635,
+          1.1210632800886635
+        ],
+        "scaleApplied": 1.225079460715447,
+        "defaultMorphs": {},
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 82.6806,
+          "widthCm": 30.0916,
+          "depthCm": 30.616,
+          "intersectedTriangles": 32
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 53.8912,
+          "widthCm": 25.6924,
+          "depthCm": 26.2167,
+          "intersectedTriangles": 32
+        },
+        "calfMaximum": {
+          "widthCm": 25.6924,
+          "depthCm": 26.2167,
+          "widthCanonicalY": 0.23,
+          "depthCanonicalY": 0.23,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 12.8511,
+          "widthCm": 24.0116,
+          "depthCm": 24.5016,
+          "intersectedTriangles": 32
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.9346,
+          "widthCalfToClothedThigh": 0.8538,
+          "depthAnkleToCalf": 0.9346,
+          "depthCalfToClothedThigh": 0.8563
+        },
+        "eyeWhite": {
+          "widthCm": 3.4567,
+          "heightCm": 2.5057,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "v4": {
+        "source": "design/athlete-body-v4/runtime/center.glb",
+        "sha256": "5c374c357cf6a07e9b7f9e9b11f127a56c6119775a4221175bd2634ab1c67ccf",
+        "targetHeightMeters": 2.12,
+        "canonicalHeightMeters": 1.7304999828338623,
+        "measuredCanonicalHeightMeters": 1.7304999944753945,
+        "authoredWrapperScale": [
+          1.2250794689568811,
+          1.2250794689568811,
+          1.2250794689568811
+        ],
+        "scaleApplied": 1.2250794689568811,
+        "defaultMorphs": {
+          "broad": 0.75
+        },
+        "thighSkin": null,
+        "thighClothed": {
+          "canonicalY": 0.68,
+          "worldYcm": 82.6806,
+          "widthCm": 25.9564,
+          "depthCm": 26.7547,
+          "intersectedTriangles": 24
+        },
+        "knee": {
+          "canonicalY": 0.445,
+          "worldYcm": 53.8912,
+          "widthCm": 13.8354,
+          "depthCm": 15.1454,
+          "intersectedTriangles": 24
+        },
+        "calfMaximum": {
+          "widthCm": 17.0152,
+          "depthCm": 18.2258,
+          "widthCanonicalY": 0.33,
+          "depthCanonicalY": 0.33,
+          "planesEvaluated": 7
+        },
+        "ankle": {
+          "canonicalY": 0.11,
+          "worldYcm": 12.8511,
+          "widthCm": 6.6154,
+          "depthCm": 8.0855,
+          "intersectedTriangles": 24
+        },
+        "ratios": {
+          "widthAnkleToCalf": 0.3888,
+          "widthCalfToClothedThigh": 0.6555,
+          "depthAnkleToCalf": 0.4436,
+          "depthCalfToClothedThigh": 0.6812
+        },
+        "eyeWhite": {
+          "widthCm": 5.4498,
+          "heightCm": 3.5248,
+          "method": "positive-x eye-white region vertex bounding box; front projection, not a readability score"
+        }
+      },
+      "same18BoneRestTransforms": true
+    }
+  },
+  "canonicalBonesFromGLBs": [
+    {
+      "name": "Root",
+      "parent": null,
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "rest": [
+        0,
+        0.86,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "rest": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "rest": [
+        0,
+        0.18,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "rest": [
+        0,
+        0.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "rest": [
+        0,
+        0.13,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftArm",
+      "parent": "Chest",
+      "rest": [
+        0.16,
+        0.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftForeArm",
+      "parent": "LeftArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightArm",
+      "parent": "Chest",
+      "rest": [
+        -0.16,
+        0.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightForeArm",
+      "parent": "RightArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftUpLeg",
+      "parent": "Hips",
+      "rest": [
+        0.1,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftLeg",
+      "parent": "LeftUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightUpLeg",
+      "parent": "Hips",
+      "rest": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightLeg",
+      "parent": "RightUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "generated": "2026-11-30T08:46:12.878Z",
+  "browser": "151.0.7922.173",
+  "renderer": "ANGLE SwiftShader",
+  "rootCorrectionApplied": false,
+  "clipsModified": false,
+  "method": "World-space feet, 33 samples per clip, fixed material sole vertex per foot. Temporal sliding is XZ displacement between adjacent samples when both lowest sole heights are within 3 cm of floor. Continuity deltas describe inherited motion; large fast clip steps are not automatically labelled failures.",
+  "limitation": "Finite animated vertices checked exhaustively for foot-bound vertices; static audit covers all input attributes and morphs, all canonical bone world poses checked at each sampled time. No microphone or phone hardware test.",
+  "blockedExternalRequests": [],
+  "pageErrors": [],
+  "result": [
+    {
+      "role": "soccer",
+      "version": "v3",
+      "clips": 136,
+      "frames": 4488,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 406,
+      "worstPenetrationM": 0.102582,
+      "contactIntervals": 5820,
+      "temporalSlideMaxM": 0.427059,
+      "temporalSlideSumM": 136.751597,
+      "temporalSlideOver3cmIntervals": 1477,
+      "maxBonePositionDeltaM": 0.473435,
+      "maxBoneQuaternionAngularDeltaRad": 1.862856,
+      "byLibrary": {
+        "soccer-v9": 17,
+        "soccer-v10": 30,
+        "soccer-v11": 22,
+        "soccer-v12": 67
+      },
+      "worstPenetrationCase": {
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "frame": 10,
+        "timeSeconds": 0.5
+      },
+      "worstTemporalSlideCase": {
+        "clip": "soccer-v11/dribble_medium",
+        "frame": 15,
+        "side": 0,
+        "timeSeconds": 1.73371875,
+        "intervalSeconds": 0.11558125
+      },
+      "temporalSlideMeanM": 0.023497
+    },
+    {
+      "role": "soccer",
+      "version": "v4",
+      "clips": 136,
+      "frames": 4488,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 406,
+      "worstPenetrationM": 0.102582,
+      "contactIntervals": 5790,
+      "temporalSlideMaxM": 0.427059,
+      "temporalSlideSumM": 135.488427,
+      "temporalSlideOver3cmIntervals": 1450,
+      "maxBonePositionDeltaM": 0.473435,
+      "maxBoneQuaternionAngularDeltaRad": 1.862856,
+      "byLibrary": {
+        "soccer-v9": 17,
+        "soccer-v10": 30,
+        "soccer-v11": 22,
+        "soccer-v12": 67
+      },
+      "worstPenetrationCase": {
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "frame": 10,
+        "timeSeconds": 0.5
+      },
+      "worstTemporalSlideCase": {
+        "clip": "soccer-v11/dribble_medium",
+        "frame": 15,
+        "side": 0,
+        "timeSeconds": 1.73371875,
+        "intervalSeconds": 0.11558125
+      },
+      "temporalSlideMeanM": 0.0234
+    },
+    {
+      "role": "goalkeeper",
+      "version": "v3",
+      "clips": 136,
+      "frames": 4488,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 423,
+      "worstPenetrationM": 0.108281,
+      "contactIntervals": 5735,
+      "temporalSlideMaxM": 0.450785,
+      "temporalSlideSumM": 139.329903,
+      "temporalSlideOver3cmIntervals": 1503,
+      "maxBonePositionDeltaM": 0.499737,
+      "maxBoneQuaternionAngularDeltaRad": 1.862856,
+      "byLibrary": {
+        "soccer-v9": 17,
+        "soccer-v10": 30,
+        "soccer-v11": 22,
+        "soccer-v12": 67
+      },
+      "worstPenetrationCase": {
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "frame": 10,
+        "timeSeconds": 0.5
+      },
+      "worstTemporalSlideCase": {
+        "clip": "soccer-v11/dribble_medium",
+        "frame": 15,
+        "side": 0,
+        "timeSeconds": 1.73371875,
+        "intervalSeconds": 0.11558125
+      },
+      "temporalSlideMeanM": 0.024295
+    },
+    {
+      "role": "goalkeeper",
+      "version": "v4",
+      "clips": 136,
+      "frames": 4488,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 423,
+      "worstPenetrationM": 0.108281,
+      "contactIntervals": 5712,
+      "temporalSlideMaxM": 0.450785,
+      "temporalSlideSumM": 138.272867,
+      "temporalSlideOver3cmIntervals": 1480,
+      "maxBonePositionDeltaM": 0.499737,
+      "maxBoneQuaternionAngularDeltaRad": 1.862856,
+      "byLibrary": {
+        "soccer-v9": 17,
+        "soccer-v10": 30,
+        "soccer-v11": 22,
+        "soccer-v12": 67
+      },
+      "worstPenetrationCase": {
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "frame": 10,
+        "timeSeconds": 0.5
+      },
+      "worstTemporalSlideCase": {
+        "clip": "soccer-v11/dribble_medium",
+        "frame": 15,
+        "side": 0,
+        "timeSeconds": 1.73371875,
+        "intervalSeconds": 0.11558125
+      },
+      "temporalSlideMeanM": 0.024207
+    },
+    {
+      "role": "guard",
+      "version": "v3",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 35,
+      "worstPenetrationM": 0.060342,
+      "contactIntervals": 8238,
+      "temporalSlideMaxM": 0.2775,
+      "temporalSlideSumM": 147.923988,
+      "temporalSlideOver3cmIntervals": 1871,
+      "maxBonePositionDeltaM": 0.420545,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/guard/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "temporalSlideMeanM": 0.017956
+    },
+    {
+      "role": "guard",
+      "version": "v4",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 35,
+      "worstPenetrationM": 0.060342,
+      "contactIntervals": 8238,
+      "temporalSlideMaxM": 0.2775,
+      "temporalSlideSumM": 147.923988,
+      "temporalSlideOver3cmIntervals": 1871,
+      "maxBonePositionDeltaM": 0.420545,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/guard/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "temporalSlideMeanM": 0.017956
+    },
+    {
+      "role": "wing",
+      "version": "v3",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 19,
+      "worstPenetrationM": 0.060626,
+      "contactIntervals": 8163,
+      "temporalSlideMaxM": 0.298615,
+      "temporalSlideSumM": 154.375265,
+      "temporalSlideOver3cmIntervals": 1891,
+      "maxBonePositionDeltaM": 0.452543,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "temporalSlideMeanM": 0.018912
+    },
+    {
+      "role": "wing",
+      "version": "v4",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 19,
+      "worstPenetrationM": 0.060626,
+      "contactIntervals": 8163,
+      "temporalSlideMaxM": 0.298615,
+      "temporalSlideSumM": 154.375265,
+      "temporalSlideOver3cmIntervals": 1891,
+      "maxBonePositionDeltaM": 0.452543,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "temporalSlideMeanM": 0.018912
+    },
+    {
+      "role": "center",
+      "version": "v3",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 9,
+      "worstPenetrationM": 0.060745,
+      "contactIntervals": 8060,
+      "temporalSlideMaxM": 0.319729,
+      "temporalSlideSumM": 160.16927,
+      "temporalSlideOver3cmIntervals": 1910,
+      "maxBonePositionDeltaM": 0.484541,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "temporalSlideMeanM": 0.019872
+    },
+    {
+      "role": "center",
+      "version": "v4",
+      "clips": 173,
+      "frames": 5709,
+      "samplesPerClip": 33,
+      "nonFiniteBones": 0,
+      "nonFiniteVertices": 0,
+      "belowFloorFrames": 9,
+      "worstPenetrationM": 0.060745,
+      "contactIntervals": 8060,
+      "temporalSlideMaxM": 0.319729,
+      "temporalSlideSumM": 160.16927,
+      "temporalSlideOver3cmIntervals": 1910,
+      "maxBonePositionDeltaM": 0.484541,
+      "maxBoneQuaternionAngularDeltaRad": 1.595057,
+      "byLibrary": {
+        "hoops-tall-v12": 83,
+        "hoops-v11": 90
+      },
+      "worstTemporalSlideCase": {
+        "clip": "hoops-v11/guard/dribble_sprint",
+        "frame": 19,
+        "side": 1,
+        "timeSeconds": 1.425,
+        "intervalSeconds": 0.075
+      },
+      "worstPenetrationCase": {
+        "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+        "frame": 9,
+        "timeSeconds": 0.6749999999999999
+      },
+      "temporalSlideMeanM": 0.019872
+    }
+  ],
+  "finalCuffVerification": {
+    "change": "Goalkeeper lower forearm colour region only",
+    "fullAndLodFootAttributesUnchanged": true,
+    "comparedAttributes": [
+      "POSITION",
+      "JOINTS_0",
+      "WEIGHTS_0",
+      "all POSITION morphs"
+    ],
+    "beforeSha256": "849d77babad0d10b986f23cf52d33ae2db52ed9caf55c8e2e220c3e49783bd09",
+    "afterSha256": "1fc073ff7463dbbee9ebb429b8d2a732633ef62cde7bf1f9acd8e3f26125cec7"
+  }
+}

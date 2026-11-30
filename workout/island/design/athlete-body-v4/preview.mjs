@@ -29,7 +29,7 @@ line([[-7.5,-5],[-7.5,5],[7.5,5],[7.5,-5],[-7.5,-5]]);line([[-7.5,0],[7.5,0]]);
 const ring=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;ring.push([Math.cos(a)*1.6,Math.sin(a)*1.6]);}line(ring);
 const shadow=new T.Mesh(new T.CircleGeometry(.32,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x142c1e,transparent:true,opacity:.35,depthWrite:false}));shadow.position.y=.004;scene.add(shadow);
 const directions=[[.02,.17,1],[.74,.17,1],[1,.17,.015],[-.02,.17,-1]];
-let source,oldSource,clips,body='soccer',version=query.get('version')||'compare',angle=0,pixels=Number(query.get('pixels')||65),view='game',time=0,clip,playing=false,last=performance.now(),dirty=true;
+let source,oldSource,clips,body='soccer',version=query.get('version')||'compare',angle=0,pixels=Number(query.get('pixels')||65),view='game',detailHeadAngle=0,time=0,clip,playing=false,last=performance.now(),dirty=true;
 const players={},mixers={},actions={};
 const camera=new T.OrthographicCamera(-1,1,1,-1,.01,100),detailCamera=new T.PerspectiveCamera(27,1,.01,100);
 let building=Promise.resolve();
@@ -48,14 +48,18 @@ async function build(id){
   players.v3=createAthleteV3Instance(T,oldSource,{...opts,bodyId:oldId});
   for(const key of ['v3','v4']){scene.add(players[key].root);mixers[key]=new T.AnimationMixer(players[key].root);}
   players.v4.setLod?.(Number($('lod').value));
-  const defaultClip=style==='soccer'?'soccer-v9/run':'hoops-tall-v12/'+id+'/idle';
-  setClip(clips.has(clip?.name)?clip.name:defaultClip);
+  const defaultClip=style==='soccer'?'soccer-v9/run':'hoops-tall-v12/'+id+'/idle_ready';
+  let selected=clip?.name;
+  if(style==='soccer'&&!selected?.startsWith('soccer'))selected=defaultClip;
+  if(style==='basketball'&&!selected?.startsWith('hoops'))selected=defaultClip;
+  if(selected?.startsWith('hoops-tall-v12/'))selected=selected.replace(/^hoops-tall-v12\/[^/]+\//,'hoops-tall-v12/'+id+'/');
+  setClip(clips.has(selected)?selected:defaultClip);
   $('status').textContent=`מוכן · ${clips.size} קליפים מקומיים · ${height.toFixed(2)} מ׳ · ארבע זוויות צילום`;
   dirty=true;render();return players.v4;
 }
 function setBody(id){return building=building.then(()=>{if(id==='goalkeeper')$('keeper').checked=true;else $('keeper').checked=false;return build(id);});}
 function setClip(id){
-  clip=clips.get(id)||clips.get(body==='soccer'||body==='goalkeeper'?'soccer-v9/idle':'hoops-tall-v12/'+body+'/idle')||clips.values().next().value;
+  clip=clips.get(id)||clips.get(body==='soccer'||body==='goalkeeper'?'soccer-v9/idle':'hoops-tall-v12/'+body+'/idle_ready')||clips.values().next().value;
   $('clip').value=clip.name;
   for(const key of ['v3','v4']){mixers[key].stopAllAction();const a=mixers[key].clipAction(clip);a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true;a.play();actions[key]=a;}
   time=0;dirty=true;return clip;
@@ -65,7 +69,7 @@ function showOnly(key){for(const [k,p]of Object.entries(players))p.root.visible=
 function target(kind='body'){
   const p=players.v4,s=p.scale||currentHeight()/1.8,b=p.bones,t=new T.Vector3();
   if(kind==='body'){b.Hips.getWorldPosition(t);t.y=currentHeight()*.49;}
-  else if(kind==='head'){b.Head.getWorldPosition(t);t.y+=.09*s;}
+  else if(kind==='head'){b.Head.getWorldPosition(t);t.y+=.13*s;}
   else if(kind==='hand'){b.LeftHand.getWorldPosition(t);t.y-=.055*s;}
   else if(kind==='leg'){b.LeftLeg.getWorldPosition(t);t.y-=.16*s;}
   else{b.Chest.getWorldPosition(t);t.y-=.02*s;}
@@ -95,7 +99,8 @@ function renderDetails(){
   const el=$('detail-stage'),r=el.parentElement.getBoundingClientRect(),width=Math.max(1,Math.round(r.width)),height=Math.max(1,Math.round(r.height));
   if(el.width!==width||el.height!==height)detailRenderer.setSize(width,height,false);
   detailRenderer.setScissorTest(false);detailRenderer.clear();detailRenderer.setScissorTest(true);
-  const specs=[['head',[.22,.02,1],.37],['hand',[.5,.12,1],.30],['leg',[.55,.14,1],.72],['chest',[-.12,.05,-1],.70]];
+  const headDirections=[[.22,.02,1],[.75,.04,1],[1,.06,.1],[.65,.06,-1]];
+  const specs=[['head',headDirections[detailHeadAngle],.44],['hand',[.5,.12,1],.30],['leg',[.55,.14,1],.72],['chest',[-.12,.05,-1],.70]];
   floor.visible=false;court.visible=false;shadow.visible=false;scene.background.set('#24352c');showOnly('v4');
   specs.forEach(([kind,dir,span],i)=>{
     const t=target(kind),w=width/4;detailCamera.aspect=w/height;
@@ -105,17 +110,18 @@ function renderDetails(){
   });
   detailRenderer.setScissorTest(false);floor.visible=true;court.visible=true;shadow.visible=true;
 }
+function setDetailAngle(value){detailHeadAngle=((Number(value)%4)+4)%4;dirty=true;render();}
 function setTime(seconds){playing=false;$('play').textContent='ניגון';time=seconds;render();return time;}
 function setVersion(value){version=['v3','v4','compare'].includes(value)?value:'v4';$('labels').style.display=version==='compare'?'flex':'none';for(const b of document.querySelectorAll('[data-version]'))b.classList.toggle('active',b.dataset.version===version);dirty=true;render();}
 function setAngle(value){angle=((Number(value)%4)+4)%4;for(const b of document.querySelectorAll('[data-angle]'))b.classList.toggle('active',Number(b.dataset.angle)===angle);dirty=true;render();}
 function setPlayerPixels(value){pixels=Number(value);view='game';$('scale-label').textContent=`גובה דמות נומינלי ${pixels} פיקסלים`;for(const b of document.querySelectorAll('[data-pixels]'))b.classList.toggle('active',Number(b.dataset.pixels)===pixels);dirty=true;render();}
-function setView(value){view=value==='closeup'?'closeup':'game';dirty=true;render();}
+function setView(value){view=value==='closeup'?'closeup':'game';$('scale-label').textContent=view==='closeup'?'תקריב לבדיקת מבנה · אינו קנה מידה של משחק':`גובה דמות נומינלי ${pixels} פיקסלים`;for(const b of document.querySelectorAll('[data-pixels]'))b.classList.toggle('active',view==='game'&&Number(b.dataset.pixels)===pixels);for(const b of document.querySelectorAll('[data-view]'))b.classList.toggle('active',view===b.dataset.view);dirty=true;render();}
 async function setAppearance(patch={}){
   const map={number:'number',primary:'primary',secondary:'trim',shorts:'shorts',skin:'skin',hair:'hairColor',hairStyle:'hair',height:'height',build:'build',lod:'lod'};
   for(const[k,id]of Object.entries(map))if(patch[k]!==undefined)$(id).value=String(patch[k]);
   if(typeof patch.skin==='number')$('skin').value=SKIN[patch.skin]||SKIN[2];
   if(patch.gloves!==undefined)$('keeper').checked=Boolean(patch.gloves);
-  const rebuild=patch.hairStyle!==undefined||patch.height!==undefined||patch.build!==undefined;
+  const rebuild=patch.hairStyle!==undefined||patch.height!==undefined||patch.build!==undefined||patch.gloves!==undefined;
   if(rebuild)await build(body);
   else{
     for(const p of Object.values(players)){p.paint({skin:$('skin').value,hair:$('hairColor').value,kit:kitOf(),style:body==='soccer'||body==='goalkeeper'?'soccer':'basketball'});const ctl=p.v4||p.v3;ctl?.setNumber(Number($('number').value));ctl?.setGloves($('keeper').checked);}
@@ -138,13 +144,13 @@ try{
   $('keeper').checked=query.get('body')==='goalkeeper';await build(query.get('body')||'soccer');
   if(query.has('clip'))setClip(query.get('clip'));if(query.has('angle'))angle=Number(query.get('angle'));
   setVersion(version);setTime(Number(query.get('time')||0));
-  window.v4Preview={THREE:T,source,clips,renderer,detailRenderer,scene,players,mixers,get player(){return players.v4;},get clip(){return clip;},get time(){return time;},get body(){return body;},get version(){return version;},setBody,build:setBody,setClip,setTime,setAngle,setPlayerPixels,setView,setVersion,setAppearance,render,measure,ready:Promise.resolve()};
+  window.v4Preview={THREE:T,source,clips,renderer,detailRenderer,scene,players,mixers,get player(){return players.v4;},get clip(){return clip;},get time(){return time;},get body(){return body;},get version(){return version;},setBody,build:setBody,setClip,setTime,setAngle,setPlayerPixels,setView,setVersion,setDetailAngle,setAppearance,render,measure,ready:Promise.resolve()};
   window.previewReady=true;
 }catch(error){$('status').textContent='התצוגה לא נטענה: '+error.message;window.previewError=error.stack;console.error(error);}
 $('body').addEventListener('change',()=>setBody($('body').value));$('clip').addEventListener('change',()=>{setClip($('clip').value);render();});
 $('time').addEventListener('input',()=>setTime(Number($('time').value)*clip.duration));$('play').addEventListener('click',()=>{playing=!playing;$('play').textContent=playing?'עצירה':'ניגון';});
-for(const id of ['primary','trim','shorts','skin','hairColor','number','keeper','lod'])$(id).addEventListener('input',()=>setAppearance());
-for(const id of ['hair','build','height'])$(id).addEventListener('change',()=>{building=building.then(()=>build(body));});
+for(const id of ['primary','trim','shorts','skin','hairColor','number','lod'])$(id).addEventListener('input',()=>setAppearance());
+for(const id of ['hair','build','height','keeper'])$(id).addEventListener('change',()=>{building=building.then(()=>build(body));});
 for(const b of document.querySelectorAll('[data-angle]'))b.addEventListener('click',()=>setAngle(b.dataset.angle));
 for(const b of document.querySelectorAll('[data-pixels]'))b.addEventListener('click',()=>setPlayerPixels(b.dataset.pixels));
 for(const b of document.querySelectorAll('[data-version]'))b.addEventListener('click',()=>setVersion(b.dataset.version));

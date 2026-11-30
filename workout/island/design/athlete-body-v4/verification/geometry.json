@@ -1,0 +1,2063 @@
+{
+  "schema": 1,
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "reference": "assets/athlete-body-v22/models/soccer.glb",
+  "hairTriangles": {
+    "buzz": 198,
+    "buzz-lod": 84,
+    "crop": 198,
+    "crop-lod": 84,
+    "side-part": 198,
+    "side-part-lod": 84,
+    "quiff": 198,
+    "quiff-lod": 84,
+    "curls": 198,
+    "curls-lod": 84,
+    "afro": 198,
+    "afro-lod": 84,
+    "swept-back": 198,
+    "swept-back-lod": 84,
+    "bun": 246,
+    "bun-lod": 132
+  },
+  "results": [
+    {
+      "role": "soccer",
+      "bytes": 458060,
+      "sha256": "90658147e57258ab409858ef86144ed55f520c3aa47f48c0fc6b52273ae4a998",
+      "canonicalBones": [
+        {
+          "name": "Root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Hips",
+          "parent": "Root",
+          "translation": [
+            0,
+            0.86,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Spine",
+          "parent": "Hips",
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chest",
+          "parent": "Spine",
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Neck",
+          "parent": "Chest",
+          "translation": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck",
+          "translation": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftArm",
+          "parent": "Chest",
+          "translation": [
+            0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftForeArm",
+          "parent": "LeftArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftHand",
+          "parent": "LeftForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightArm",
+          "parent": "Chest",
+          "translation": [
+            -0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightForeArm",
+          "parent": "RightArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftUpLeg",
+          "parent": "Hips",
+          "translation": [
+            0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftLeg",
+          "parent": "LeftUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftFoot",
+          "parent": "LeftLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightUpLeg",
+          "parent": "Hips",
+          "translation": [
+            -0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightLeg",
+          "parent": "RightUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightFoot",
+          "parent": "RightLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "canonicalRestAndParentsIdentical": true,
+      "inverseBindMatricesByteIdentical": true,
+      "extensionsUsed": [],
+      "meshes": [
+        {
+          "name": "AthleteFull",
+          "vertices": 2904,
+          "bodyTriangles": 4324,
+          "withLargestHairTriangles": 4570,
+          "budget": 6000,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        },
+        {
+          "name": "AthleteLOD",
+          "vertices": 1760,
+          "bodyTriangles": 2306,
+          "withLargestHairTriangles": 2438,
+          "budget": 2500,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "goalkeeper",
+      "bytes": 459828,
+      "sha256": "1fc073ff7463dbbee9ebb429b8d2a732633ef62cde7bf1f9acd8e3f26125cec7",
+      "canonicalBones": [
+        {
+          "name": "Root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Hips",
+          "parent": "Root",
+          "translation": [
+            0,
+            0.86,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Spine",
+          "parent": "Hips",
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chest",
+          "parent": "Spine",
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Neck",
+          "parent": "Chest",
+          "translation": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck",
+          "translation": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftArm",
+          "parent": "Chest",
+          "translation": [
+            0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftForeArm",
+          "parent": "LeftArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftHand",
+          "parent": "LeftForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightArm",
+          "parent": "Chest",
+          "translation": [
+            -0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightForeArm",
+          "parent": "RightArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftUpLeg",
+          "parent": "Hips",
+          "translation": [
+            0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftLeg",
+          "parent": "LeftUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftFoot",
+          "parent": "LeftLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightUpLeg",
+          "parent": "Hips",
+          "translation": [
+            -0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightLeg",
+          "parent": "RightUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightFoot",
+          "parent": "RightLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "canonicalRestAndParentsIdentical": true,
+      "inverseBindMatricesByteIdentical": true,
+      "extensionsUsed": [],
+      "meshes": [
+        {
+          "name": "AthleteFull",
+          "vertices": 2924,
+          "bodyTriangles": 4324,
+          "withLargestHairTriangles": 4570,
+          "budget": 6000,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        },
+        {
+          "name": "AthleteLOD",
+          "vertices": 1760,
+          "bodyTriangles": 2306,
+          "withLargestHairTriangles": 2438,
+          "budget": 2500,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "guard",
+      "bytes": 435660,
+      "sha256": "474d82f2f64cfdadc5037ef8bb4ad049a5ffa3bce5c40c13be30f8f2d42e6990",
+      "canonicalBones": [
+        {
+          "name": "Root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Hips",
+          "parent": "Root",
+          "translation": [
+            0,
+            0.86,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Spine",
+          "parent": "Hips",
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chest",
+          "parent": "Spine",
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Neck",
+          "parent": "Chest",
+          "translation": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck",
+          "translation": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftArm",
+          "parent": "Chest",
+          "translation": [
+            0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftForeArm",
+          "parent": "LeftArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftHand",
+          "parent": "LeftForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightArm",
+          "parent": "Chest",
+          "translation": [
+            -0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightForeArm",
+          "parent": "RightArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftUpLeg",
+          "parent": "Hips",
+          "translation": [
+            0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftLeg",
+          "parent": "LeftUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftFoot",
+          "parent": "LeftLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightUpLeg",
+          "parent": "Hips",
+          "translation": [
+            -0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightLeg",
+          "parent": "RightUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightFoot",
+          "parent": "RightLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "canonicalRestAndParentsIdentical": true,
+      "inverseBindMatricesByteIdentical": true,
+      "extensionsUsed": [],
+      "meshes": [
+        {
+          "name": "AthleteFull",
+          "vertices": 2778,
+          "bodyTriangles": 4078,
+          "withLargestHairTriangles": 4324,
+          "budget": 6000,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        },
+        {
+          "name": "AthleteLOD",
+          "vertices": 1660,
+          "bodyTriangles": 2132,
+          "withLargestHairTriangles": 2264,
+          "budget": 2500,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "wing",
+      "bytes": 435656,
+      "sha256": "e3749869ca058b365129487649970177c17e4689a5f0a3e9817692600939381b",
+      "canonicalBones": [
+        {
+          "name": "Root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Hips",
+          "parent": "Root",
+          "translation": [
+            0,
+            0.86,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Spine",
+          "parent": "Hips",
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chest",
+          "parent": "Spine",
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Neck",
+          "parent": "Chest",
+          "translation": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck",
+          "translation": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftArm",
+          "parent": "Chest",
+          "translation": [
+            0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftForeArm",
+          "parent": "LeftArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftHand",
+          "parent": "LeftForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightArm",
+          "parent": "Chest",
+          "translation": [
+            -0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightForeArm",
+          "parent": "RightArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftUpLeg",
+          "parent": "Hips",
+          "translation": [
+            0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftLeg",
+          "parent": "LeftUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftFoot",
+          "parent": "LeftLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightUpLeg",
+          "parent": "Hips",
+          "translation": [
+            -0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightLeg",
+          "parent": "RightUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightFoot",
+          "parent": "RightLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "canonicalRestAndParentsIdentical": true,
+      "inverseBindMatricesByteIdentical": true,
+      "extensionsUsed": [],
+      "meshes": [
+        {
+          "name": "AthleteFull",
+          "vertices": 2778,
+          "bodyTriangles": 4078,
+          "withLargestHairTriangles": 4324,
+          "budget": 6000,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        },
+        {
+          "name": "AthleteLOD",
+          "vertices": 1660,
+          "bodyTriangles": 2132,
+          "withLargestHairTriangles": 2264,
+          "budget": 2500,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "center",
+      "bytes": 435660,
+      "sha256": "5c374c357cf6a07e9b7f9e9b11f127a56c6119775a4221175bd2634ab1c67ccf",
+      "canonicalBones": [
+        {
+          "name": "Root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Hips",
+          "parent": "Root",
+          "translation": [
+            0,
+            0.86,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Spine",
+          "parent": "Hips",
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chest",
+          "parent": "Spine",
+          "translation": [
+            0,
+            0.18,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Neck",
+          "parent": "Chest",
+          "translation": [
+            0,
+            0.1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck",
+          "translation": [
+            0,
+            0.13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftArm",
+          "parent": "Chest",
+          "translation": [
+            0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftForeArm",
+          "parent": "LeftArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftHand",
+          "parent": "LeftForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightArm",
+          "parent": "Chest",
+          "translation": [
+            -0.16,
+            0.06,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightForeArm",
+          "parent": "RightArm",
+          "translation": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightHand",
+          "parent": "RightForeArm",
+          "translation": [
+            0,
+            -0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftUpLeg",
+          "parent": "Hips",
+          "translation": [
+            0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftLeg",
+          "parent": "LeftUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "LeftFoot",
+          "parent": "LeftLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightUpLeg",
+          "parent": "Hips",
+          "translation": [
+            -0.1,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightLeg",
+          "parent": "RightUpLeg",
+          "translation": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "RightFoot",
+          "parent": "RightLeg",
+          "translation": [
+            0,
+            -0.37,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "canonicalRestAndParentsIdentical": true,
+      "inverseBindMatricesByteIdentical": true,
+      "extensionsUsed": [],
+      "meshes": [
+        {
+          "name": "AthleteFull",
+          "vertices": 2778,
+          "bodyTriangles": 4078,
+          "withLargestHairTriangles": 4324,
+          "budget": 6000,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        },
+        {
+          "name": "AthleteLOD",
+          "vertices": 1660,
+          "bodyTriangles": 2132,
+          "withLargestHairTriangles": 2264,
+          "budget": 2500,
+          "withinBudget": true,
+          "maxWeightSumError": 0,
+          "morphTargets": [
+            "slim",
+            "broad",
+            "athletic"
+          ]
+        }
+      ]
+    }
+  ],
+  "originalV2Measure": {
+    "path": "design/athlete-body-v2/tools/measure.py",
+    "sha256": "1d6559a2e27c30ff3313d7a360f428d31d087267833fe85c8d2fa4e193f7c4ff",
+    "originalBuildDependencySha256": "87c102e3c1d04a609d15000ea6ed3c403948ce0df06a95c96cda7af7ea8d5adf",
+    "sourceUnchanged": true,
+    "pathAdapterOnly": true,
+    "results": [
+      {
+        "role": "soccer",
+        "status": "failed",
+        "exception": "ValueError",
+        "message": "operands could not be broadcast together with shapes (3944,3) (2904,3) ",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v4/tools/audit.py\", line 143, in main\n    value = namespace['measure'](role)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v2/tools/measure.py\", line 21, in measure\n    differences[attr] = float(np.max(np.abs(a.astype(float)-b.astype(float))))\n                                            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (3944,3) (2904,3) \n"
+      },
+      {
+        "role": "guard",
+        "status": "failed",
+        "exception": "ValueError",
+        "message": "operands could not be broadcast together with shapes (3944,3) (2778,3) ",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v4/tools/audit.py\", line 143, in main\n    value = namespace['measure'](role)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v2/tools/measure.py\", line 21, in measure\n    differences[attr] = float(np.max(np.abs(a.astype(float)-b.astype(float))))\n                                            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (3944,3) (2778,3) \n"
+      },
+      {
+        "role": "wing",
+        "status": "failed",
+        "exception": "ValueError",
+        "message": "operands could not be broadcast together with shapes (3944,3) (2778,3) ",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v4/tools/audit.py\", line 143, in main\n    value = namespace['measure'](role)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v2/tools/measure.py\", line 21, in measure\n    differences[attr] = float(np.max(np.abs(a.astype(float)-b.astype(float))))\n                                            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (3944,3) (2778,3) \n"
+      },
+      {
+        "role": "center",
+        "status": "failed",
+        "exception": "ValueError",
+        "message": "operands could not be broadcast together with shapes (3944,3) (2778,3) ",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v4/tools/audit.py\", line 143, in main\n    value = namespace['measure'](role)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/Bakasun/workout/island/design/athlete-body-v2/tools/measure.py\", line 21, in measure\n    differences[attr] = float(np.max(np.abs(a.astype(float)-b.astype(float))))\n                                            ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (3944,3) (2778,3) \n"
+      }
+    ],
+    "limitation": "v2 requires original vertices and morphs byte-for-byte. New v4 geometry intentionally does not satisfy that invariant; the separate rest/bind/weights/budget assertions above apply to v4."
+  }
+}

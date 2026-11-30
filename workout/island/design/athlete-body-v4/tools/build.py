@@ -65,6 +65,24 @@ v.Sport = Sport
 
 
 def loft(mesh, rings, n, region, weights, **kw):
+    # The canonical shoulder pivot is at y=1.30. The old primitive's cap
+    # reached 1.405 and stood free above the sloping torso like a pointed tab.
+    # Refit the garment/body shoulder cap around that unchanged pivot.
+    if rings and abs(abs(rings[0]['c'][0])-.162)<.001 and rings[0]['c'][1]>1.39:
+        rings=copy.deepcopy(rings)
+        for r in rings:
+            x,y,z=r['c']
+            if y>1.25:r['c']=(x,1.25+(y-1.25)*.58,z)
+    # Tuck the separate shorts tubes into the pelvis. Their upper open rings
+    # must be inside the continuous torso, rather than exposed at the waist.
+    if rings and abs(abs(rings[0]['c'][0])-.10)<.001 and rings[0]['c'][1]>.95:
+        rings=copy.deepcopy(rings)
+        for r in rings:
+            y=r['c'][1]
+            if y>.86:
+                t=min(1.,(y-.86)/.10)
+                r['a']*=1-.73*t
+                r['b']*=1-.55*t
     n = ({24: 16, 16: 12, 14: 10, 12: 8, 10: 8, 8: 6}.get(n, min(n, 12))
          if QUALITY == 'full' else min(n, 6))
     if QUALITY == 'lod' and len(rings) > 8:
@@ -144,13 +162,27 @@ def body(sport, quality, keeper=False):
     QUALITY, KEEPER = quality, keeper
     m, sp = v.build_body(sport)
     if sport == 'hoops':
-        for i,(a,b,c,r) in enumerate(m.T[:m.torso_end]):
-            x,y,z = np.mean([m.P[a],m.P[b],m.P[c]],axis=0)
+        # Classify entire loft quads, not separate triangle centroids. Splitting
+        # a uniform panel diagonally into skin/trim produced a torn saw edge.
+        for i in range(0,m.torso_end,2):
+            pair=m.T[i:i+2]
+            ids=sorted({n for tri in pair for n in tri[:3]})
+            x,y,z = np.mean([m.P[n] for n in ids],axis=0)
+            r=pair[0][3]
             margin = float(v.pchip([1.15,1.22,1.28,1.33,1.4],[.205,.179,.157,.142,.120],y))
             neck = y>1.355 and abs(x)<.065
             if r==v.R_SHIRT and (abs(x)>margin or neck): r=v.R_SKIN
             elif r==v.R_SHIRT and (abs(abs(x)-margin)<.011 or (y>1.335 and abs(x)<.077)):r=v.R_TRIM
-            m.T[i]=(a,b,c,r)
+            for j,(a,b,c,_) in enumerate(pair):m.T[i+j]=(a,b,c,r)
+    if keeper:
+        # The larger rigid palm overlaps the blended wrist. Extend the glove
+        # colour over the final complete forearm band, leaving a straight
+        # cuff instead of exposing alternating skin wedges at that overlap.
+        for i,(a,b,c,r) in enumerate(m.T):
+            points=np.array([m.P[n] for n in (a,b,c)])
+            if r==v.R_SKIN and points[:,1].min()>=.7849 and points[:,1].max()<=.8301:
+                names={bone for n in (a,b,c) for bone in m.W[n]}
+                if any('ForeArm' in name for name in names):m.T[i]=(a,b,c,v.R_TRIM)
     normals=m.normals()
     m.PN.update({i:n for i,n in enumerate(normals)})
     v.add_numbers(m,sp,16,(0,m.torso_end))

@@ -38,9 +38,15 @@ def accessor(doc, binary, index):
     view = doc['bufferViews'][a['bufferView']]
     dtype = np.dtype(DTYPES[a['componentType']])
     width = SIZES[a['type']]
-    return np.ndarray((a['count'], width), dtype, buffer=binary,
+    values = np.ndarray((a['count'], width), dtype, buffer=binary,
                       offset=view.get('byteOffset', 0) + a.get('byteOffset', 0),
                       strides=(view.get('byteStride', dtype.itemsize * width), dtype.itemsize)).copy()
+    if a.get('normalized'):
+        if a['componentType'] in (5121, 5123):
+            values = values.astype(float) / np.iinfo(dtype).max
+        elif a['componentType'] in (5120, 5122):
+            values = np.maximum(values.astype(float) / np.iinfo(dtype).max, -1)
+    return values
 
 
 def joint_signature(doc):
@@ -80,6 +86,8 @@ def main():
             count, vertices, maximum_weight_error = 0, 0, 0
             for primitive in mesh['primitives']:
                 attrs = primitive['attributes']
+                for index in attrs.values():
+                    assert np.isfinite(accessor(doc, buf, index)).all(), (role, 'nonfinite attribute', index)
                 pos = accessor(doc, buf, attrs['POSITION'])
                 weights = accessor(doc, buf, attrs['WEIGHTS_0'])
                 joints = accessor(doc, buf, attrs['JOINTS_0'])
@@ -97,7 +105,10 @@ def main():
                 vertices += len(pos)
             name = mesh.get('name', '')
             budget = 2500 if 'LOD' in name.upper() else 6000
-            total = count + max(hair_counts.values(), default=0)
+            low_detail = 'LOD' in name.upper()
+            matching_hair = [triangles for hair_name, triangles in hair_counts.items()
+                             if hair_name.endswith('-lod') == low_detail]
+            total = count + max(matching_hair, default=0)
             record['meshes'].append({'name': name, 'vertices': vertices, 'bodyTriangles': count,
                                      'withLargestHairTriangles': total, 'budget': budget,
                                      'withinBudget': total <= budget,
@@ -109,15 +120,19 @@ def main():
     # original checker assumes runtime/models and retained original vertices.
     original_path = V2 / 'tools/measure.py'
     source = original_path.read_text()
+    original_build_path = V2 / 'tools/build.py'
+    specification = importlib.util.spec_from_file_location('original_v2_builder', original_build_path)
+    original_build = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(original_build)
     build_adapter = types.ModuleType('build')
     build_adapter.HERE = HERE
     build_adapter.SOURCE = ISLAND / 'assets/athlete-body-v22'
-    build_adapter.accessor = accessor
+    build_adapter.accessor = original_build.accessor
     def adapted_read(path):
         path = Path(path)
         if path.parent == HERE / 'runtime/models':
             path = HERE / 'runtime' / path.name
-        return read_glb(path)
+        return original_build.read_glb(path)
     build_adapter.read_glb = adapted_read
     sys.modules['build'] = build_adapter
     namespace = {'__name__': 'original_v2_measure', '__file__': str(original_path)}
@@ -135,6 +150,7 @@ def main():
               'hairTriangles': hair_counts, 'results': results,
               'originalV2Measure': {'path': str(original_path.relative_to(ISLAND)),
                   'sha256': hashlib.sha256(original_path.read_bytes()).hexdigest(),
+                  'originalBuildDependencySha256': hashlib.sha256(original_build_path.read_bytes()).hexdigest(),
                   'sourceUnchanged': True, 'pathAdapterOnly': True, 'results': original,
                   'limitation': 'v2 requires original vertices and morphs byte-for-byte. '
                                 'New v4 geometry intentionally does not satisfy that invariant; '
