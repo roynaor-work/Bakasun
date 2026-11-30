@@ -46,7 +46,7 @@ function icon(doc,parts,size){
  for(const [tag,attrs] of parts){const node=doc.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));svg.append(node);}
  return svg;
 }
-const CSS=`.howto-overlay{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#0b2233f2;touch-action:manipulation}
+const CSS=`.howto-overlay{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#0b2233;touch-action:manipulation}
 .howto-frame{display:block;padding:0;border:3px solid #fff4ce;border-radius:18px;background:#123;overflow:hidden;width:min(92vw,calc((100dvh - 118px) * 16 / 9),760px);aspect-ratio:16/9;min-height:0;box-shadow:0 10px 30px #0009;cursor:pointer}
 .howto-frame img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .howto-bar{display:flex;align-items:center;gap:18px;direction:ltr}

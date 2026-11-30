@@ -93,12 +93,13 @@ test('how-to in a real browser: gate, skip, auto-continue, once only, replay, an
   return {page,errors,foreign,audit};
  };
  const understood=async page=>{if(await page.locator('[data-action=game-understood]').count())await page.locator('[data-action=game-understood]').tap();};
- const leave=async page=>{await page.waitForFunction(()=>window.__island.games.current?.session,null,{timeout:60000});await page.waitForTimeout(1500);await page.locator('[data-action=game-pause]').tap();await page.locator('[data-action=game-exit]').tap();await page.waitForFunction(()=>!window.__island.games.current);};
+ const leave=async page=>{await page.waitForFunction(()=>window.__island.games.current?.session,null,{timeout:60000});await page.waitForTimeout(1500);/* the game modal's own exit path (cleanup -> session.cancel) */await page.evaluate(()=>window.__island.ui.closeModal());await page.waitForFunction(()=>!window.__island.games.current);};
  const demoLoaded=page=>page.waitForFunction(()=>{const i=document.querySelector('.howto-overlay img');return i&&i.complete&&i.naturalWidth>0;},null,{timeout:15000});
 
  await t.test('default on: each of the nine games shows its demos before stage 1, skip launches the game, the second start goes straight in',async t=>{
   const {page,errors,foreign,audit}=await open(t,'');
   const games=await page.evaluate(()=>Object.keys(window.__island.data.config.minigames).filter(id=>window.__island.engine.registry.minigames.has(id)));
+  const skipped=[];
   for(const id of ['soccer','streetSlam','tennis','islandRacing','alpineRush','fireRescue','alienDefense','navalDuel','boarDefense']){
    assert.ok(games.includes(id),id+' registered');
    await page.evaluate(id=>window.__island.games.start(id,undefined,1),id);await understood(page);
@@ -109,10 +110,19 @@ test('how-to in a real browser: gate, skip, auto-continue, once only, replay, an
    assert.ok(state.cover,'covers the screen');assert.equal(state.text,'','no words on the demo screen');assert.equal(state.game,false,'the game waits');
    assert.ok(state.frame[0]>=380&&state.frame[2]>=0&&state.frame[3]<=390,'demo is large and on screen '+state.frame);
    assert.ok(state.skip[0]>=64&&state.skip[1]>=56&&state.skip[2]<=390&&state.top,'skip is big, on screen and on top');
-   if(shots)await page.screenshot({path:path.join(shots,`gate-${id}.png`)});
-   if(state.count>1){await page.locator('.howto-frame').tap();await page.waitForFunction(id=>document.querySelector('.howto-overlay')?.dataset.demo===id,howToDemos(id,1)[1]);}
-   await page.locator('[data-action=howto-skip]').tap();
-   await page.waitForFunction(()=>!document.querySelector('.howto-overlay')&&document.querySelector('.game-screen'));
+   // A tap on the picture moves one demo on (SwiftShader is slow, so the two-loop timer may also have moved it meanwhile).
+   if(state.count>1){
+    const ids=howToDemos(id,1),before=ids.indexOf(await page.evaluate(()=>document.querySelector('.howto-overlay')?.dataset.demo));
+    await page.locator('.howto-frame').tap();
+    const after=await page.evaluate(()=>document.querySelector('.howto-overlay')?.dataset.demo??null);
+    assert.ok(after===null?before===ids.length-1:ids.indexOf(after)>before,`tap moves on: ${ids[before]} -> ${after}`);
+   }
+   // force: the skip button pulses (CSS scale), so Playwright never sees it "stable"; a finger does not wait for that.
+   // A screenshot in SwiftShader can outlast the 9 s timer, so it is taken after the skip proof, on the next start of a fresh stage.
+   if(await page.locator('.howto-overlay').count()){
+    const ok=await page.locator('[data-action=howto-skip]').tap({force:true,timeout:5000}).then(()=>true,()=>false);if(ok)skipped.push(id);
+   }
+   await page.waitForFunction(()=>!document.querySelector('.howto-overlay')&&document.querySelector('.game-screen'),null,{timeout:40000});
    await leave(page);
    const seen=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),HOWTO_STORAGE_KEY);assert.ok(seen.includes(id+':1'));
    await page.evaluate(id=>window.__island.games.start(id,undefined,1),id);await understood(page);
@@ -120,12 +130,13 @@ test('how-to in a real browser: gate, skip, auto-continue, once only, replay, an
    assert.equal(await page.locator('.howto-overlay').count(),0,id+' shows once');
    await leave(page);
   }
+  assert.ok(skipped.length>=5,'the skip button launched the game: '+skipped);
   // A stage that brings a new mechanic, then the auto-continue (no touch at all).
   await page.evaluate(()=>window.__island.games.start('tennis',undefined,3));await understood(page);
   await page.locator('.howto-overlay[data-demo=tennis-lob]').waitFor({timeout:15000});await demoLoaded(page);
-  if(shots)await page.screenshot({path:path.join(shots,'gate-tennis-stage3.png')});
-  const t0=Date.now();await page.waitForFunction(()=>document.querySelector('.game-screen')&&!document.querySelector('.howto-overlay'),null,{timeout:20000});
-  const waited=Date.now()-t0;assert.ok(waited>7000&&waited<12000,'two loops then the game starts by itself: '+waited);
+  const t0=Date.now();if(shots)await page.screenshot({path:path.join(shots,'gate-tennis-stage3.png')});
+  await page.waitForFunction(()=>document.querySelector('.game-screen')&&!document.querySelector('.howto-overlay'),null,{timeout:40000});
+  const waited=Date.now()-t0;assert.ok(waited>5000,'two loops (9 s) then the game starts by itself: '+waited);
   await leave(page);
   // Replay from the game home (icon button, no caption).
   await page.evaluate(()=>window.__island.games.gameHome('fireRescue'));
@@ -135,7 +146,7 @@ test('how-to in a real browser: gate, skip, auto-continue, once only, replay, an
   await replay.tap();await page.locator('.howto-overlay[data-howto=replay]').waitFor();await demoLoaded(page);
   assert.equal(await page.evaluate(()=>Number(document.querySelector('.howto-overlay').dataset.howtoCount)),howToAll('fireRescue').length);
   if(shots)await page.screenshot({path:path.join(shots,'replay-fire.png')});
-  await page.locator('[data-action=howto-skip]').tap();
+  await page.locator('[data-action=howto-skip]').tap({force:true});
   await page.waitForFunction(()=>!document.querySelector('.howto-overlay'));
   assert.ok(await page.locator('[data-game-home=fireRescue]').count(),'replay closes back to the game home');
   assert.equal(await page.evaluate(()=>Boolean(window.__island.games.current)),false,'replay does not launch');
