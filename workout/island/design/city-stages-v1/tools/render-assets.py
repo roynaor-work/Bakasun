@@ -84,10 +84,16 @@ def atmosphere(art, palette, level, rng):
     art.gradient(278, H, water, deep)
     sun = [(173, 129), (218, 126), (274, 109), (910, 150), (1018, 119)][level]
     sx, sy = sun
-    for radius, opacity in ((58, .19), (48, .34), (38, .65), (31, .98)):
-        art.oval(sx-radius, sy-radius, 2*radius, 2*radius, blend(sky, accent, opacity))
     if level == 4:
-        art.oval(sx-12, sy-34, 54, 54, sky)
+        # Paint a crescent with a transparent cutout above the scene's sky gradient.
+        moon = Art()
+        moon.oval(sx-35, sy-35, 70, 70, "#fbe19b28")
+        moon.oval(sx-25, sy-25, 50, 50, accent)
+        moon.oval(sx-7, sy-28, 48, 42, (0, 0, 0, 0))
+        art.image.alpha_composite(moon.image)
+    else:
+        for radius, opacity in ((58, .19), (48, .34), (38, .65), (31, .98)):
+            art.oval(sx-radius, sy-radius, 2*radius, 2*radius, blend(sky, accent, opacity))
     for _ in range(26 if level == 4 else 10):
         x, y = rng.randrange(44, W-30), rng.randrange(26, 207)
         if abs(x-sx) > 58 or abs(y-sy) > 60:
@@ -237,17 +243,29 @@ def building(art, x, y, w, h, depth, kind, level, tone=0):
             art.poly([(left,y-h*.45),(left+stripe,y-h*.45),(left+stripe-4,y-h*.45+9),
                       (left-4,y-h*.45+9)], roof if i%2 else "#f4d49e")
     if kind == "hall":
-        art.line([(x+w*.5+dx*.4,y-h-w*.32-dy*.4),(x+w*.5+dx*.4,y-h-w*.32-dy*.4-15)], edge, 2)
-        art.poly([(x+w*.5+dx*.4,y-h-w*.32-dy*.4-15), (x+w*.5+dx*.4+15,y-h-w*.32-dy*.4-12),
-                  (x+w*.5+dx*.4,y-h-w*.32-dy*.4-7)], "#efb86e")
-    if kind in ("school", "museum", "station"):
+        ax, ay = x+w*.5, y-h-w*.32
+        art.line([(ax,ay),(ax,ay-27)],edge,2)
+        art.poly([(ax,ay-28),(ax+23,ay-24),(ax+19,ay-18),(ax,ay-19)],"#f0b65c")
+    if kind in ("school", "museum"):
         for i in range(1, 5):
             art.box(x+w*.14*i+5, y-24, 4, 23, blend(wall, "#fff0cd", .52), 1)
         art.box(x+w*.1, y-26, w*.75, 4, roof, 1)
+    if kind == "station":
+        art.box(x+2, y-16, w-3, 19, "#f4cc96", 2)
+        for i in range(5):
+            xx = x+8+i*(w-11)/5
+            art.box(xx, y-22, 13, 16, edge, 5)
+            art.box(xx, y-11, 13, 9, edge, 1)
+        art.poly([(x-7,y-27),(x+w+3,y-27),(x+w+7,y-19),(x-12,y-19)],"#527f83")
+        art.oval(x+w*.5-7,y-h+3,14,14,"#f8dfab")
+        art.line([(x+w*.5,y-h+6),(x+w*.5,y-h+10),(x+w*.55,y-h+11)],edge,1.5)
     if kind == "theatre":
-        art.box(x+w*.12, y-h*.47, w*.76, 8, "#fbc682", 3)
-        for dx_lamp in range(0, int(w*.65), 7):
-            art.oval(x+w*.17+dx_lamp, y-h*.47+2, 3, 3, "#fff0ac")
+        art.box(x+w*.26,y-36,w*.48,35,"#4e4566",11)
+        for i in range(3):
+            art.box(x+w*(.31+i*.13), y-25, w*.11, 23, "#f4ca97", 4)
+        art.poly([(x+w*.11,y-43),(x+w*.89,y-43),(x+w*.95,y-35),(x+w*.06,y-35)],"#fbc682")
+        for dx_lamp in range(0, int(w*.78), 7):
+            art.oval(x+w*.12+dx_lamp, y-40, 3, 3, "#fff0ac")
 
 
 def lighthouse(art, x, y, pal, level):
@@ -288,6 +306,20 @@ def park(art, x, y, pal, level):
     art.oval(x-3,y-22,6,16,blend(pal[1],pal[2],.3))
     for dx in (-39, 37):
         tree(art,x+dx,y-5,.53,pal,level)
+
+
+def rail(art):
+    track = [(596,534), (666,522), (759,513), (856,507), (916,491)]
+    art.line(track,"#777179",9)
+    for offset in (-2, 2):
+        art.line([(x,y+offset) for x,y in track],"#f2c9a4",1)
+    for x,y in [(653,524),(672,521),(693,519),(711,517),(734,515),(759,513),(782,512),
+                (804,510),(826,509),(851,507),(874,503),(895,497)]:
+        art.line([(x-1,y-4),(x+1,y+4)],"#b69a86",1)
+    art.poly([(853,500),(860,491),(901,482),(908,485),(911,491),(857,504)],"#65a4a8")
+    art.line([(859,496),(904,486)],"#c9e1bd",2)
+    for x,y in ((870,493),(883,490),(895,487)):
+        art.box(x,y-2,5,3,"#f4d49e",1)
 
 
 # Each row is a front-left anchor, footprint width, facade height, depth, kind, and paint.
@@ -333,8 +365,7 @@ def scene(level):
     if level >= 2:
         park(art, 854, 511, pal, level)
     if level >= 3:
-        art.line([(668,489),(826,463),(932,454)], "#68617a", 6)
-        art.line([(668,489),(826,463),(932,454)], pal[8], 1)
+        rail(art)
     rows = list(HAMLET) + [row for group in ADDITIONS[:level+1] for row in group]
     rows += LANDMARKS[:level]
     subjects = [(row[1], "building", row) for row in rows]

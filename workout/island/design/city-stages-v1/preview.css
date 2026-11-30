@@ -40,6 +40,7 @@ h1 {
   display: grid;
   grid-template-columns: minmax(205px, .32fr) minmax(0, 1fr);
   gap: 12px;
+  scroll-margin-block-start: 12px;
 }
 
 .stage-info {
@@ -55,7 +56,6 @@ h1 {
 }
 
 .stage-sign {
-  appearance: none;
   width: clamp(66px, 7.7vw, 94px);
   height: auto;
   margin: -5px -10px 7px 0;
@@ -127,11 +127,11 @@ button:focus-visible {
   height: 100%;
 }
 
-.panorama[data-stage="0"] { --x: 39.53%; --y: 69.58%; --base: 70.5%; }
-.panorama[data-stage="1"] { --x: 52.19%; --y: 73.33%; --base: 74.3%; }
-.panorama[data-stage="2"] { --x: 34.14%; --y: 83.89%; --base: 85.3%; }
-.panorama[data-stage="3"] { --x: 61.64%; --y: 70.14%; --base: 71.5%; }
-.panorama[data-stage="4"] { --x: 49.30%; --y: 78.33%; --base: 79.8%; }
+.panorama[data-stage="0"] { --x: 39.53%; --y: 69.58%; --base: 70.5%; --roof: 54.3%; }
+.panorama[data-stage="1"] { --x: 52.19%; --y: 73.33%; --base: 74.3%; --roof: 63.7%; }
+.panorama[data-stage="2"] { --x: 34.14%; --y: 83.89%; --base: 85.3%; --roof: 72.6%; }
+.panorama[data-stage="3"] { --x: 61.64%; --y: 70.14%; --base: 71.5%; --roof: 60.4%; }
+.panorama[data-stage="4"] { --x: 49.30%; --y: 78.33%; --base: 79.8%; --roof: 62.9%; }
 
 .cue {
   position: absolute;
@@ -175,7 +175,7 @@ button:focus-visible {
   clip-path: polygon(50% 0, 60% 37%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 37%);
 }
 
-.celebrating .scene-building { animation: build 1.75s ease-out both; }
+.celebrating .scene-building { animation: build 1.75s linear both; }
 .celebrating .cue-light { animation: glow 1.75s ease-out both; }
 .celebrating .cue-foundation { animation: foundation 1.75s ease-out both; }
 .celebrating .cue-ring { animation: settle 1.75s ease-out both; }
@@ -183,7 +183,7 @@ button:focus-visible {
 
 @keyframes build {
   0%, 24% { clip-path: inset(var(--base) 0 0 0); }
-  62%, 100% { clip-path: inset(0); }
+  62%, 100% { clip-path: inset(var(--roof) 0 0 0); }
 }
 
 @keyframes glow {

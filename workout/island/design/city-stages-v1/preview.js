@@ -25,7 +25,7 @@ const template = document.querySelector("#stage-card");
 let celebrationTimer;
 
 const asset = (stage, suffix = "") => `assets/${stage.id}${suffix}.png`;
-const starText = stage => `מ־${stage.stars} כוכבים`;
+const starText = stage => stage.stars === 0 ? "שלב פתיחה" : `${stage.stars} כוכבים ומעלה`;
 
 function stopCelebration() {
   clearTimeout(celebrationTimer);
@@ -56,7 +56,13 @@ for (const [index, stage] of stages.entries()) {
   card.querySelector(".card-name").textContent = stage.title;
   card.querySelector(".card-stars").textContent = starText(stage);
   card.setAttribute("aria-pressed", String(index === 0));
-  card.addEventListener("click", () => showStage(index));
+  card.addEventListener("click", event => {
+    showStage(index);
+    const bounds = featured.getBoundingClientRect();
+    if (event.detail > 0 && bounds.bottom < 64) {
+      featured.closest(".stage").scrollIntoView({ block: "start" });
+    }
+  });
   list.append(entry);
 }
 
@@ -65,5 +71,10 @@ document.querySelector("#replay").addEventListener("click", () => {
   // Commit the resting frame so another press starts every CSS track at zero.
   void featured.offsetWidth;
   featured.classList.add("celebrating");
-  celebrationTimer = setTimeout(stopCelebration, 1750);
+  // The fallback also clears the static ring when CSS skips the animation.
+  celebrationTimer = setTimeout(stopCelebration, 1900);
+});
+
+featured.addEventListener("animationend", event => {
+  if (event.animationName === "build") stopCelebration();
 });
