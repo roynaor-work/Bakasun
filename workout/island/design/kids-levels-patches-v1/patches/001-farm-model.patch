@@ -1,0 +1,363 @@
+diff --git a/workout/island/tools/boar-headless.mjs b/workout/island/tools/boar-headless.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/tools/boar-headless.mjs
+@@ -0,0 +1,149 @@
++/** Headless farm campaign. Executes the production combat functions and hit-zone transforms.
++ * Only meshes, effects, DOM, sound and persistence are replaced. Node built-ins and the local
++ * Three math implementation are used; no WebGL context, WASM, timers or audio input. */
++import {readFileSync} from 'node:fs';
++import * as THREE from '../minigames/boar-island/vendor/three.module.js';
++import * as chain from '../minigames/boar-island/chain.mjs';
++import * as levels from '../minigames/boar-island/levels.mjs';
++import * as aim from '../minigames/boar-island/aim-v24.mjs';
++import * as fx from '../minigames/boar-island/weapon-fx.mjs';
++import {seededRandom} from '../minigames/context.mjs';
++import {createKidBot} from '../tests/boar-kid-bot.mjs';
++const sourceURL=new URL('../minigames/boar-island/game.js',import.meta.url);
++const read=url=>readFileSync(url,'utf8');
++const stripImports=s=>s.replace(/^import\s+[\s\S]*?\sfrom\s+['"][^'"]+['"];?\s*\n/gm,'');
++const gameText=read(sourceURL),marker='const sceneIgnores=';
++if(!gameText.includes(marker))throw Error('Farm source boundary changed');
++let source=stripImports(gameText.slice(0,gameText.indexOf(marker)));
++// The smoke emitter's muzzle lookup is drawing-only; old upgraded guns can lack that model key.
++// Omit that exact effect in both arms while leaving heat transitions and combat untouched.
++const smokeStatement=/for\(let i=0;i<8;i\+\+\)sprite\(TEX\.smoke,muzzleWorld\(gunModels\[[^\n]+?color:'#cfd6da'\}\);/g;
++if((source.match(smokeStatement)||[]).length!==1)throw Error('Farm smoke effect boundary changed');
++source=source.replace(smokeStatement,'');
++const sharedGeometry=new THREE.BoxGeometry(1,1,1),materials=new Map();
++function mat(color='#ffffff',metal=.2,rough=.6,emissive=null,ei=1.8){const key=[color,metal,rough,emissive,ei].join();if(!materials.has(key))materials.set(key,new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,...(emissive?{emissive,emissiveIntensity:ei}:{})}));return materials.get(key);}
++function mesh(parent,geometry,material,pos=[0,0,0],scale=null,rot=null){const m=new THREE.Mesh(sharedGeometry,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);parent.add(m);return m;}
++const kit={clamp:THREE.MathUtils.clamp,damp:(a,b,h,dt)=>b+(a-b)*2**(-dt/h),TOUCH:true,QUALITY:'normal',HIGH:false,setQuality(){},setRenderer(){},mat,mesh,
++ geo:(key,make)=>key.startsWith('hm')?make():sharedGeometry,rb:()=>sharedGeometry,cyl:()=>sharedGeometry,cylZ:()=>sharedGeometry,cylX:()=>sharedGeometry,sph:()=>sharedGeometry,torus:()=>sharedGeometry,plate:()=>sharedGeometry,
++ radial:()=>null,T:()=>null,worn:(color,metal,rough,opts={})=>mat(color,metal,rough,opts.emissive,opts.ei),compact(){},compactTree(){},
++ shoreZ:x=>-12+Math.sin(x*.07)*3+Math.sin(x*.19+1.3)*1.2,
++ seaWave:(x,z,t)=>Math.sin(x*.14+t*1.3)*.22+Math.cos(z*.18-t)*.2+Math.sin(x*.4+z*.24+t*1.9)*.06};
++kit.groundY=(x,z)=>{const d=z-kit.shoreZ(x);return Math.max(-3.5,(d>0?d*.075:d*.09)+Math.sin(x*.31+z*.17)*.08+Math.max(0,z-14)*.05);};
++const creatureText=stripImports(read(new URL('../minigames/boar-island/creatures.js',import.meta.url))).replaceAll('export function','function');
++const creatureBindings={THREE,...kit};
++const factories=new Function(...Object.keys(creatureBindings),creatureText+'\nreturn {makeShark,makeManta,makeCrab,makeTurtle,makeLeviathan};')(...Object.values(creatureBindings));
++const noop=()=>{};
++function node(){const n={dataset:{},style:{setProperty:noop},classList:{add:noop,remove:noop,toggle:noop},children:[],append:noop,remove:noop,setAttribute:noop,removeAttribute:noop,focus:noop,addEventListener:noop,querySelector:()=>n,querySelectorAll:()=>[],replaceChildren:noop};return n;}
++const overrides=`
++// Rendering effects consume no simulation randomness. Combat geometry keeps all transforms and zones.
++function emit(){} function sprite(){} function ring(){} function tracer(){} function bolt(){}
++function floatText(){} function explode(){} function splash(){} function splashSmall(){} function sandPuff(){}
++function shatter(){} function flashMuzzle(){} function ejectCasing(){} function fxRound(){}
++function fxNote(){} function announce(){} function toast(){} function buildWeaponBar(){} function showWeapon(){}
++function persist(){} function setMode(value){mode=value;} function completeWave(){mode='win';}
++function defeat(){releaseFire();mode='dead';}
++let modelFirstFail=null,modelHazards=0;
++const originalSpawn=spawn;
++spawn=function(...args){modelHazards++;return originalSpawn(...args);};
++sfx.play=()=>{};TEX={fire:null,smoke:null,flash:null,glow:null};
++scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,1600);
++camera.rotation.order='YXZ';camera.position.set(0,8.6,24);camera.rotation.x=-.075;scene.add(camera);
++weather={set(){}};explosionLight=new THREE.PointLight();muzzleLight=new THREE.PointLight();
++for(const key of BASE_WEAPONS){const g=new THREE.Group(),muzzle=new THREE.Object3D();muzzle.position.set(0,-.7,-3);camera.add(muzzle);gunModels[key]={group:g,muzzles:[muzzle],flashes:[],port:muzzle,glow:new THREE.Object3D(),levelParts:[],muzzleIndex:0};}
++createTurrets();
++return {
++ get stickParams(){return {...AIM241,SPEED_X:AIM_SPEED_X,SPEED_Y:AIM_SPEED_Y};},
++ get anchor(){return aimStick?{x:aimStick.ox,y:aimStick.oy}:null;},
++ get time(){return waveTime;},get result(){return mode==='win'?'win':mode==='dead'?'lose':null;},
++ start(stage,raw){loadSave(raw);beginWave(stage);camera.updateMatrixWorld(true);},
++ step(dt,input={}){
++  if(mode!=='battle')return;
++  if('thumb' in input){if(input.thumb){const {x,y}=input.thumb;aimStick??={ox:x,oy:y,lx:x,ly:y,sx:0,sy:0,precise:null};const {dx,dy,d}=followAnchor(aimStick,x,y,STICK_R),mag=stickMag(d/STICK_R);aimStick.vx=d?dx/d*mag:0;aimStick.vy=d?dy/d*mag:0;}else {aimStick=null;aim24?.reset();}}
++  else if(input.aim){pointer.x=clamp(input.aim[0],-.95,.95);pointer.y=clamp(input.aim[1],-.85,.85);aimStick=null;}
++  else if(input.stick){const [x,y]=input.stick,mag=Math.min(1,Math.hypot(x,y)),v=stickMag(mag);aimStick??={sx:0,sy:0,precise:null};aimStick.vx=mag?x/mag*v:0;aimStick.vy=mag?y/mag*v:0;}
++  else aimStick=null;
++  if(input.weapon)switchWeapon(input.weapon);
++  setFiring(Boolean(input.firing),'button');
++  if(input.rocket)rocket();if(input.frost)frost();if(input.fury)activateFury();
++  elapsed+=dt;const before=hp;updateBattle(dt);if(hp<before&&modelFirstFail===null)modelFirstFail=waveTime;
++  camera.rotation.y=damp(camera.rotation.y,-pointer.x*.1,.12,dt);camera.rotation.x=damp(camera.rotation.x,-.075+pointer.y*.045,.12,dt);camera.updateMatrixWorld(true);
++ },
++ snapshot(){camera.updateMatrixWorld(true);return {stage:wave,seconds:waveTime,phase:mode,result:mode==='win'?'win':mode==='dead'?'lose':null,hp,maxHp:stats(save).hp,damage:damageTaken,firstFail:modelFirstFail,hazards:modelHazards,remaining:remaining(),shots:roundShots,hits:roundHits,killed,fury,
++  aim:[(pointer.x*.5+.5)*innerWidth,(-pointer.y*.5+.5)*innerHeight],
++  targets:screenTargets().map(({id,kind,x,y,zones})=>({id,kind,x,y,zones})),
++  weapons:WEAPON_ORDER.filter(k=>save.weapons[k]).map(key=>({key,family:fam(key),...wstate[key]})),current,
++  rocketCooldown,frostCooldown,frostTimer,furyTimer,save:JSON.parse(JSON.stringify(save))};},
++ debug:{spawn:(kind)=>spawn(kind),hurt:amount=>hurtPlayer(amount,null),killAll(){for(const e of [...enemies])damageEnemy(e,1e9,{explosive:true});},damage:(enemy,amount,opts)=>damageEnemy(enemy,amount,opts),heat:()=>wstate[current],weapon:()=>wsCache[current]}
++};`;
++const baseBindings={THREE,...kit,...chain,...levels,...aim,...fx,...factories,kidUx:()=>false,kidUxStyle:noop,kidSpeak:noop};
++let farmTuning={farmEnemyStats:s=>s,farmPlayerHp:hp=>hp,farmPlan:p=>p,farmAimAssist:a=>a};
++try{farmTuning={...farmTuning,...await import('../minigames/boar-island/kids-farm.mjs')};}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;}
++try{farmTuning={...farmTuning,...await import('../minigames/boar-island/boar-adaptive.mjs')};}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;}
++/** Creates an isolated battle. Three geometry drawing is removed, while hit spheres and their hierarchy
++ * remain the production builders. The controlled input is the same stick/fire/weapon/ability interface. */
++export function createFarmModel({stage=1,seed=1,search='',save=chain.freshSave(),width=844,height=390}={}){
++ const r=seededRandom(seed),nodes=new Map(),document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:()=>node()},memory=new Map();
++ const scopeMath=Object.create(Math);scopeMath.random=r;
++ const tuning=Object.fromEntries(Object.entries(farmTuning).map(([key,fn])=>[key,(...args)=>fn(...args,search)]));
++ const bindings={...baseBindings,...tuning,Math:scopeMath,rand:(a,b)=>a+r()*(b-a),location:{search},window:{},document,localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},innerWidth:width,innerHeight:height,performance:{now:()=>0},structuredClone};
++ const m=new Function(...Object.keys(bindings),source+overrides)(...Object.values(bindings));m.start(stage,structuredClone(save));return m;
++}
++/** Fixed, conservative shopping policy: first-clear scripted rewards only, no boss reinforcements,
++ * replay income or medal assumptions. Starting 250 coins and each prior stage buy the next MG rank,
++ * then armor/cooling/rocket/turret in rotating order. All spend happens at production prices. */
++export function farmGear(stage){
++ const save=chain.freshSave();
++ for(let level=0;level<stage;level++){
++  if(level){for(const e of levels.levelPlan(level))save.coins+=levels.levelEnemyStats(e.kind,level).reward;save.coins+=chain.waveBonus(level);}
++  const mg=save.weapons.mg<10?'mg':save.weapons.mg2<10?'mg2':'mg3';
++  chain.buyWeapon(save,mg);
++  for(const key of ['armor','cooling','rocket','turret','frost'])chain.buyUpgrade(save,key);
++ }
++ return save;
++}
++export const FIRE_PRESS_MODEL='edge-triggered-retry-v1';
++/** A physical fire-button press may be missed. Once accepted it remains held until release.
++ * A missed press can be retried only after the profile's reaction delay. */
++export function createFarmFirePress({miss,reaction},random){
++ let firing=false,wanted=false,retryAt=0,attempts=0,lostTaps=0;
++ return {
++  get attempts(){return attempts;},get lostTaps(){return lostTaps;},get firing(){return firing;},
++  update(want,time){
++   if(!want){firing=false;wanted=false;retryAt=0;return false;}
++   const rising=!wanted;wanted=true;
++   if(firing)return true;
++   if(rising||time>=retryAt){
++    attempts++;
++    if(random()<miss){lostTaps++;retryAt=time+reaction;return false;}
++    firing=true;
++   }
++   return firing;
++  }
++ };
++}
++/** The existing real-touch child controller (tests/boar-kid-bot.mjs), with the shared profiles.
++ * New-target reaction differs from the 120ms thumb feedback loop, as in the browser-validated model. */
++export function playFarm({stage,seed,profile:p,search='',maxSeconds=600,save=farmGear(stage)}={}){
++ const m=createFarmModel({stage,seed,search,save}),r=seededRandom(seed*3167+19),dt=1/60,firePress=createFarmFirePress(p,r);
++ const bot=createKidBot({seed,speedOf:(ux,uy)=>aim.topSpeed(ux,uy,844,390,m.stickParams),curve:v=>aim.stickCurve(v,aim.AIM241),R:80,anchor:()=>m.anchor,
++  sigmaDeg:8+4*p.noise,sizeSigma:.12+.1*p.noise,tremor:.3+.4*p.noise,perceive:.08+.06*p.noise,react:[.8*p.reaction,1.2*p.reaction],plan:[.16+.04*p.noise,.24+.06*p.noise],step:.12});
++ let next=0,nextAbilities=0,targetId=null,held={thumb:null,firing:false};
++ for(let frame=0;frame<maxSeconds*60;frame++){
++  if(m.result)break;
++  if(m.time>=next){next=m.time+bot.step;const s=m.snapshot(),visible=s.targets.filter(t=>t.x>=0&&t.x<=844&&t.y>=0&&t.y<=390);
++   let target=visible.find(t=>t.id===targetId);if(!target){target=visible.sort((a,b)=>b.y-a.y)[0];targetId=target?.id??null;}
++   const rv=target?Math.max(...target.zones.map(z=>z.r))/1.35:0;
++   const o=bot.tick({t:s.seconds,cx:s.aim[0],cy:s.aim[1],target:target?{id:target.id,x:target.x,y:target.y,rv}:null});
++   held={thumb:o.thumb,firing:firePress.update(o.fire,s.seconds)};
++   if(s.seconds>=nextAbilities){nextAbilities=s.seconds+p.reaction;
++    held.rocket=visible.length>=4&&s.rocketCooldown<=0&&r()>p.miss;
++    held.frost=visible.filter(t=>t.y>240).length>=3&&s.frostCooldown<=0&&r()>p.miss;
++    held.fury=s.fury>=100&&r()>p.miss;
++    const current=s.weapons.find(w=>w.key===s.current);
++    if(current?.overheated||current?.reload>0){const alt=s.weapons.filter(w=>w.key!==s.current&&!w.overheated&&w.reload<=0).at(-1);if(alt&&r()>p.miss)held.weapon=alt.key;}
++   }
++  }
++  m.step(dt,held);delete held.rocket;delete held.frost;delete held.fury;delete held.weapon;
++ }
++ const s=m.snapshot();return {win:s.result==='win',seconds:+s.seconds.toFixed(1),failAt:s.firstFail,errors:Math.round(s.damage/Math.max(1,s.maxHp)*10),hazards:s.hazards,note:s.result||'timeout',hp:s.hp,shots:s.shots,hits:s.hits,lostTaps:firePress.lostTaps,firePresses:firePress.attempts};
++}
+diff --git a/workout/island/minigames/boar-island/kids-farm.mjs b/workout/island/minigames/boar-island/kids-farm.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/boar-island/kids-farm.mjs
+@@ -0,0 +1,59 @@
++/** Farm balance proposal, reversible through either island URL flag. No save or profile reads. */
++export function farmPatchesEnabled(search=globalThis.location?.search||''){
++ const q=new URLSearchParams(search);return q.get('kidsPatches')!=='0'&&q.get('kidsLevel')!=='0'&&q.get('boar')!=='v1';
++}
++const ANCHORS=[
++ [1,1,1,1,1,1],
++ [3,2.5,1,1.5,1,1],
++ [10,1,1,1,1,1.5],
++ [25,3.3,1.3,2,.8,2.5],
++ [30,2.8,1.2,1.5,.9,2.5],
++ [40,2.5,1.1,1.25,1,2.5],
++];
++export function farmFactors(stage,search){
++ if(!farmPatchesEnabled(search))return {hp:1,speed:1,damage:1,gap:1,wall:1,aim:1};
++ const level=Math.max(1,Math.min(40,Number(stage)||1));
++ const upper=ANCHORS.findIndex(a=>a[0]>=level),hi=ANCHORS[upper],lo=ANCHORS[Math.max(0,upper-1)],t=hi[0]===lo[0]?0:(level-lo[0])/(hi[0]-lo[0]);
++ const values=lo.map((value,i)=>i?value+(hi[i]-value)*t:level);
++ return {hp:values[1],speed:values[2],damage:values[3],gap:values[4],wall:1,aim:values[5]};
++}
++export function farmEnemyStats(stats,kind,stage,search){const f=farmFactors(stage,search);return {...stats,hp:Math.max(1,Math.round(stats.hp*f.hp)),speed:stats.speed*f.speed,damage:stats.damage*f.damage};}
++export function farmPlayerHp(hp,stage,search){return Math.round(hp*farmFactors(stage,search).wall);}
++export function farmPlan(plan,stage,search){const f=farmFactors(stage,search);return plan.map(e=>({...e,time:Math.round(e.time*f.gap*100)/100}));}
++
++export function farmAimAssist(assist,stage,search){return assist*farmFactors(stage,search).aim;}
++
++
++export function farmStickSpeed(speed,search){return speed*(farmPatchesEnabled(search)?.55:1);}
++
++import {createAimAssist,edgeDistance} from './aim-v24.mjs';
++/** A short follow window after the player's crosshair has entered a visible body while firing.
++ * Keep the acquired offset rather than moving the crosshair to a weak point. */
++export function createFarmAimAssist(base,search){
++ const original=createAimAssist(base);if(!farmPatchesEnabled(search))return original;
++ let lock=null,elapsed=0,used=null;
++ return {get info(){return original.info;},get target(){return original.target;},
++  reset(){lock=null;used=null;elapsed=0;original.reset();},
++  step(input){
++   const out=original.step(input);elapsed+=input.dt||0;
++   if(!input.held||!input.firing){lock=null;used=null;return out;}
++   const visible=input.targets.filter(t=>t.x>=0&&t.x<=(input.width||844)&&t.y>=0&&t.y<=(input.height||390));
++   if(lock){const t=visible.find(t=>t.id===lock.id);if(!t||elapsed>=lock.until){lock=null;return out;}
++    const dx=t.x+lock.dx-input.cx,dy=t.y+lock.dy-input.cy,d=Math.hypot(dx,dy),speed=Math.min(360,d/Math.max(1e-6,input.dt));
++    return {...out,vx:d?dx/d*speed:0,vy:d?dy/d*speed:0};}
++   const t=visible.find(t=>t.id===original.target);
++   if(t&&t.id!==used&&edgeDistance(t,input.cx,input.cy)<=0){lock={id:t.id,dx:input.cx-t.x,dy:input.cy-t.y,until:elapsed+.6};used=t.id;}
++   else if(!t||edgeDistance(t,input.cx,input.cy)>12)used=null;
++   return out;
++  }
++ };
++}
++export function farmCritMultiplier(base,stage,search){return farmPatchesEnabled(search)&&stage>=20?1+(base-1)*.25:base;}
++export function farmWeaponStats(stats,stage,search){return farmPatchesEnabled(search)&&stage>=20?{...stats,heatPerShot:stats.heatPerShot*4}:stats;}
++/** Ease is selected by saved outcomes, never by age or bot profile. */
++export function farmAdaptiveEnemy(stats,step,search,stage=1){
++ if(!farmPatchesEnabled(search))return stats;
++ const n=Math.max(0,Math.min(2,Math.round(step)||0));
++ const hpScale=stage<=10?1:stage>=35?.7**Math.min(1,n)*.533**Math.max(0,n-1):stage>=30?.85**Math.min(1,n)*.67**Math.max(0,n-1):.85**n;
++ return {...stats,hp:Math.max(1,Math.round(stats.hp*hpScale)),speed:stats.speed*.97**n,damage:stats.damage*(stage<=10?.9:.96)**n};
++}
+diff --git a/workout/island/minigames/boar-island/game.js b/workout/island/minigames/boar-island/game.js
+--- a/workout/island/minigames/boar-island/game.js
++++ b/workout/island/minigames/boar-island/game.js
+@@ -2,6 +2,7 @@
+ // Fixed first-person beach turret vs. robot boars. All models, textures and sounds are generated in code.
+ import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-29';
+ import * as THREE from './vendor/three.module.js';
++import {farmPatchesEnabled,farmEnemyStats,farmPlayerHp,farmPlan,farmAimAssist,farmStickSpeed,createFarmAimAssist,farmCritMultiplier,farmWeaponStats} from './kids-farm.mjs';
+ import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
+ import {createWorld} from './world.js';
+ import {createGuns} from './guns.js';
+@@ -53,7 +54,7 @@
+ const STICK_V21=AIMSTICK&&new URLSearchParams(location.search).get('boarStick')!=='v20';
+ // 11/11/2026 (Roy, v21 on the phone: "עדיין לא זז חלק"): the response starts linear (slope STICK_LIN at the dead-zone edge, no jump) and grows to the full speed at full tilt;
+ // the crosshair moves with a compositor transform, and the adaptive resolution never changes while the stick is held (each change re-sizes the renderer = a hitch).
+-const STICK_R=STICK_V21?80:62,STICK_DZ=STICK_V21?.08:.12,STICK_LIN=.3,STICK_TAU=.045,STICK_PRECISE=.35,AIM_SPEED_X=1.6,AIM_SPEED_Y=1.3;
++const STICK_R=STICK_V21?80:62,STICK_DZ=STICK_V21?.08:.12,STICK_LIN=.3,STICK_TAU=.045,STICK_PRECISE=.35,AIM_SPEED_X=farmStickSpeed(1.6),AIM_SPEED_Y=farmStickSpeed(1.3);
+ let trace=null,moveCount=0,resChanges=0;
+ // 14/11/2026 (Roy after v22.1: "היכולת להזיז את הכיוון ירי לא מספיק טובה ... לכוון מדויק יותר ולהזיז בקלות יותר"): v24 aim, see aim-v24.mjs. `?boarAim=v23` restores v23.
+ const AIM_V24=STICK_V21&&AIM_TRUE&&new URLSearchParams(location.search).get('boarAim')!=='v23';
+@@ -61,7 +62,7 @@
+ // (AIM241 in aim-v24.mjs). `?boarAim=v24` keeps the v24 stick (AIM24).
+ const AIM_V241=AIM_V24&&new URLSearchParams(location.search).get('boarAim')!=='v24';
+ const AIM_MODE=AIM_V241?'v241':AIM_V24?'v24':STICK_V21?(AIM_TRUE?'v23':'axes'):AIMSTICK?'v20':'mouse';
+-const aim24=AIM_V24?createAimAssist(AIM_V241?AIM241:AIM24):null;let aim24State=null;
++const aim24=AIM_V24?createFarmAimAssist(AIM_V241?AIM241:AIM24):null;let aim24State=null;
+ // 14/11/2026 (v24.1, Roy: "לכל נשק צריך שיהיה משהו שונה / נגיד לקלע כדורים של ירי / בתותח פגזים"): every weapon its own round, look and sound
+ // (weapon-fx.mjs: bullets, pellets, shells on an arc, bolts). Only the look and the sound change. `?boarFx=v24` keeps the v24 tracers and sounds.
+ const FX_V241=!LEGACY&&new URLSearchParams(location.search).get('boarFx')!=='v24';const fxLog=[];
+@@ -439,7 +440,7 @@
+   boss=null;$('boss-hud').hidden=true;
+ }
+ function spawn(kind,at=null,lane=null){
+-  const e=makeEnemy(kind),s=CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave);
++  const e=makeEnemy(kind),s=farmEnemyStats(CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave),kind,wave);
+   Object.assign(e,s,{maxHp:s.hp,phase:rand(0,6.28),chill:0,attack:1.2,baseX:rand(-26,26),stride:0,fireTimer:rand(2,4),dmgAcc:0,lastNum:0,hurtUntil:0,state:'advance'});
+   if(e.turrets)for(const t of e.turrets)t.hp=t.maxHp=e.maxHp*.08;
+   const sc=e.root.scale.x;e.stopZ=kind==='mortar'?rand(-36,-28):kind==='drone'?rand(-16,-8):kind==='king'?-6:kind==='shark'?rand(-34,-24):kind==='manta'?rand(-46,-36):kind==='crab'?rand(-2.5,.5):kind==='turtle'?-9:kind==='leviathan'?-62:rand(-.5,1.5);
+@@ -642,7 +643,7 @@
+ 
+ // ---------- damage & death ----------
+ function damageEnemy(e,amount,{crit=false,explosive=false,point=null,quiet=false,shield=false}={}){
+-  if(e.dead)return 0;if(shield)amount*=explosive?.7:.25;const critMul=perk==='eagle'?3:2;const dealt=computeDamage(amount*(perk==='pierce'?1.3:1),{armor:e.armor,crit,explosive,critMul});
++  if(e.dead)return 0;if(shield)amount*=explosive?.7:.25;const critMul=farmCritMultiplier(perk==='eagle'?3:2,wave);const dealt=computeDamage(amount*(perk==='pierce'?1.3:1),{armor:e.armor,crit,explosive,critMul});
+   e.hp-=dealt;e.hurtUntil=elapsed+2.5;if(perk==='chill')e.chill=1.6;if(e.body&&!isBoss(e.kind))e.body.rotation.z=rand(-.12,.12);
+   if(e.turrets&&point)hitTurret(e,point,dealt,explosive);
+   e.dmgAcc+=dealt;const p=point||e.root.position;if(!quiet&&(crit||elapsed-e.lastNum>.14||e.hp<=0)){floatText(p,Math.round(e.dmgAcc).toString(),crit?'crit':(e.armor>.3&&!explosive)?'armor':'');e.dmgAcc=0;e.lastNum=elapsed;}
+@@ -689,7 +690,7 @@
+ // included), and the aim point the bot and the turret pick (eyes first). Used by the v24 aim assist and, read-only, by the QA view.
+ const camUp=new THREE.Vector3(),zoneP=new THREE.Vector3();let qaSeq=0;
+ function screenTargets(){
+-  const W=innerWidth,H=innerHeight,assist=TOUCH?1.35:1,out=[];camUp.set(0,1,0).applyQuaternion(camera.quaternion);
++  const W=innerWidth,H=innerHeight,assist=farmAimAssist(TOUCH?1.35:1,wave),out=[];camUp.set(0,1,0).applyQuaternion(camera.quaternion);
+   for(const e of enemies){if(e.dead||e.state==='retreat')continue;const sc=e.root.scale.x,zs=[];
+     for(const z of e.zones){if(!zoneHittable(e,z))continue;z.obj.getWorldPosition(zoneP);projected.copy(zoneP).project(camera);if(projected.z>1||projected.z<-1)continue;
+       const x=(projected.x*.5+.5)*W,y=(-projected.y*.5+.5)*H,rr=z.r*sc*(z.crit?Math.min(assist,1.15):assist);projected.copy(zoneP).addScaledVector(camUp,rr).project(camera);
+@@ -715,7 +716,7 @@
+ function fireWeapon(){
+   const ws=wsCache[current],model=gunModels[fam(current)],st=wstate[current];shotCount++;roundShots++;lastShotAt=elapsed;firedSince++;
+   {const src=pointer.down?fireSource:keys.has('KeyF')?'keyboard':'unknown';shotsBy[src in shotsBy?src:'unknown']++;if(aimStick&&firePointer===null)stickNoButton++;}
+-  const furyMul=furyTimer>0?1.5:1;const assist=TOUCH?1.35:1;
++  const furyMul=furyTimer>0?1.5:1;const assist=farmAimAssist(TOUCH?1.35:1,wave);
+   if(fam(current)==='cannon'){
+     const ray=aimRay(ws.spread);const from=muzzleWorld(model,0);const target=castShot(ray,assist).point;const dir=target.clone().sub(from).normalize();
+     // v24.1: a real shell on a visible arc that is solved to land where the crosshair points (weapon-fx.mjs); v24's capsule flew straight.
+@@ -826,7 +827,7 @@
+ function updateQualityLabel(){$('quality').textContent=`איכות גרפיקה: ${HIGH?'גבוהה':'רגילה'}${resScale<.99?` · חדות ${Math.round(resScale*100)}%`:''}${shadowsOff?' · צללים חסכוניים':''}`;}
+ function equippedWeaponStats(key){
+   const base=weaponStats(save,key);
+-  return CAMPAIGN_ENABLED?applyWeaponUpgrades(base,campaignProgress,key):base;
++  return farmWeaponStats(CAMPAIGN_ENABLED?applyWeaponUpgrades(base,campaignProgress,key):base,wave);
+ }
+ function refreshWeaponCache(){for(const k of WEAPON_ORDER){wsCache[k]=equippedWeaponStats(k);if(wsCache[k].chain)wsCache[k].chain+=battleWeather[weatherKind].chain;}}
+ function resetWeaponState(){refreshWeaponCache();for(const k of WEAPON_ORDER)wstate[k]={heat:0,overheated:false,ammo:wsCache[k].mag,reload:0,cool:0};}
+@@ -836,7 +837,7 @@
+   const st=stats(save);const firingInput=(pointer.down||(!FIRE_V21&&keys.has('KeyF')))&&swapTimer<=0;
+   for(const k of WEAPON_ORDER){const s=wstate[k],ws=wsCache[k];if(!save.weapons[k])continue;s.cool-=dt;
+     if(ws.mode==='heat'){const firing=k===current&&firingInput&&!s.overheated;const ht=tickHeat(s.heat,dt,firing,st.cooling*battleWeather[weatherKind].cooling,furyTimer>0,perk,ws.heatPerShot*ws.rate);s.heat=ht.heat;
+-      if(ht.overheated&&!s.overheated){s.overheated=true;if(k===current){toast('הנשק התחמם · תנו לו להתקרר');sfx.play('overheat');for(let i=0;i<8;i++)sprite(TEX.smoke,muzzleWorld(gunModels[k],i),.6,.8,{additive:false,grow:2.5,rise:1.5,opacity:.4,color:'#cfd6da'});}}
++      if(ht.overheated&&!s.overheated){s.overheated=true;if(k===current){toast('הנשק התחמם · תנו לו להתקרר');sfx.play('overheat');for(let i=0;i<8;i++)sprite(TEX.smoke,muzzleWorld(gunModels[farmPatchesEnabled()?fam(k):k],i),.6,.8,{additive:false,grow:2.5,rise:1.5,opacity:.4,color:'#cfd6da'});}}
+       if(s.overheated&&s.heat<25)s.overheated=false;}
+     else if(s.reload>0){s.reload-=dt;if(s.reload<=0){s.reload=0;s.ammo=ws.mag;}}
+   }
+@@ -851,8 +852,8 @@
+ // ---------- battle loop ----------
+ function beginWave(number=save.nextWave){
+   sandbox=false;
+-  clearBattlefield();for(const e of showcase)e.root.visible=false;wave=number;hp=stats(save).hp;lastStandUsed=false;lowWarned=false;fury=0;furyTimer=0;rocketCooldown=0;frostCooldown=0;frostTimer=0;waveTime=0;spawnIndex=0;killed=0;roundCoins=0;roundShots=0;roundHits=0;roundCrits=0;damageTaken=0;clearTimer=-1;turretTimers=[1,1.5];
+-  perk=selectedPerk;selectedPerk='';plan=CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
++  clearBattlefield();for(const e of showcase)e.root.visible=false;wave=number;hp=farmPlayerHp(stats(save).hp,wave);lastStandUsed=false;lowWarned=false;fury=0;furyTimer=0;rocketCooldown=0;frostCooldown=0;frostTimer=0;waveTime=0;spawnIndex=0;killed=0;roundCoins=0;roundShots=0;roundHits=0;roundCrits=0;damageTaken=0;clearTimer=-1;turretTimers=[1,1.5];
++  perk=selectedPerk;selectedPerk='';plan=farmPlan(CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave),wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
+   camera.position.set(0,8.6,24);$('scene').focus({preventScroll:true});
+   $('battle-hint').hidden=wave>2;
+   if(!LEGACY&&TOUCH)$('battle-hint').innerHTML=(AIMSTICK?(FIRE_V21?'מכוונים בג׳ויסטיק משמאל · יורים בכפתור הימני':'גררו משמאל כדי לכוון · לחצו על ירי')+' <span>מגע על המסך לא יורה</span>':'גררו כדי לכוון · החזיקו כדי לירות <span>הכפתורים למטה: נשק, טילים והקפאה</span>');$('battle-hint').classList.toggle('touch-hint',!LEGACY&&TOUCH);
+@@ -951,7 +952,7 @@
+ function aimStep24(dt,g){
+   const s=aimStick,W=Math.max(1,innerWidth/2),H=Math.max(1,innerHeight/2),m=Math.hypot(s.sx,s.sy);let vx=0,vy=0;
+   if(m>1e-6){const ux=s.sx/m,uy=s.sy/m,sp=Math.hypot(AIM_SPEED_X*W*ux,AIM_SPEED_Y*H*uy)*m*g;vx=ux*sp;vy=uy*sp;}
+-  const o=aim24.step({dt,cx:(pointer.x*.5+.5)*innerWidth,cy:(-pointer.y*.5+.5)*innerHeight,vx,vy,held:true,tilt:m,targets:screenTargets()});aim24State=o.info;
++  const o=aim24.step({dt,cx:(pointer.x*.5+.5)*innerWidth,cy:(-pointer.y*.5+.5)*innerHeight,vx,vy,held:true,firing:pointer.down,width:innerWidth,height:innerHeight,tilt:m,targets:screenTargets()});aim24State=o.info;
+   pointer.x=clamp(pointer.x+o.vx*dt/W,-.95,.95);pointer.y=clamp(pointer.y-o.vy*dt/H,-.85,.85);
+ }
+ function stickMove24(e,ring,knob,R){
+@@ -1121,7 +1122,7 @@
+   // crosshair state
+   const cx=(pointer.x*.5+.5)*innerWidth,cy=(-pointer.y*.5+.5)*innerHeight;for(const id of ['crosshair','hit-marker']){if(STICK_V21)$(id).style.transform=`translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0) translate(-50%,-50%)`;else{$(id).style.left=`${cx}px`;$(id).style.top=`${cy}px`;}}
+   if(trace&&trace.length<6000)trace.push({t:+t.toFixed(1),dt:+dt.toFixed(4),x:+pointer.x.toFixed(5),y:+pointer.y.toFixed(5),m:moveCount,s:aimStick?1:0,v:aimStick?+Math.hypot(STICK_V21?aimStick.sx:aimStick.vx,STICK_V21?aimStick.sy:aimStick.vy).toFixed(4):0,r:resChanges});
+-  if(mode==='battle'&&Math.floor(elapsed*20)!==Math.floor((elapsed-dt)*20)){const h=castShot(aimRay(),TOUCH?1.35:1);$('crosshair').classList.toggle('on-target',!!(h.e||h.shell));$('crosshair').classList.toggle('crit',!!h.crit);}
++  if(mode==='battle'&&Math.floor(elapsed*20)!==Math.floor((elapsed-dt)*20)){const h=castShot(aimRay(),farmAimAssist(TOUCH?1.35:1,wave));$('crosshair').classList.toggle('on-target',!!(h.e||h.shell));$('crosshair').classList.toggle('crit',!!h.crit);}
+   if(elapsed>bannerUntil)$('banner').style.opacity=0;if(elapsed>toastUntil)$('toast').style.opacity=0;if(elapsed>hitUntil)$('hit-marker').style.opacity=0;if(elapsed>damageUntil)$('damage-flash').style.opacity=lowPulse();
+   if(mode==='battle'||mode==='paused')updateLabels();
+   if(elapsed-lastHud>.08){updateHud();lastHud=elapsed;}
+@@ -1244,8 +1245,8 @@
+     fx(){const streaks={};for(const t of tracers){const c='#'+t.m.material.color.getHexString();streaks[c]=(streaks[c]||0)+1;}return {on:FX_V241,log:fxLog.slice(-40),streaks,shells:projectiles.map(p=>({fx:!!p.fx,y:+p.mesh.position.y.toFixed(2),z:+p.mesh.position.z.toFixed(1),vy:+p.vel.y.toFixed(1)}))};},
+     // 14/11/2026 (v24): read-only eyes for the touch bot (what a child sees: the crosshair and the boars on the screen); nothing here changes the game.
+     // hold(true) stops the frame loop (no update, no render; input events still arrive), so a slow test machine adds no input delay in game time
+-    hold(on){qaHold=!!on;},clock(){return {t:elapsed,frames,mode};},hit(){const h=castShot(aimRay(),TOUCH?1.35:1);return h.e?(h.e.qa||(h.e.qa=++qaSeq)):0;},
+-    view(){camera.updateMatrixWorld();const h=castShot(aimRay(),TOUCH?1.35:1),W=innerWidth,H=innerHeight,f=v=>+v.toFixed(1);
++    hold(on){qaHold=!!on;},clock(){return {t:elapsed,frames,mode};},hit(){const h=castShot(aimRay(),farmAimAssist(TOUCH?1.35:1,wave));return h.e?(h.e.qa||(h.e.qa=++qaSeq)):0;},
++    view(){camera.updateMatrixWorld();const h=castShot(aimRay(),farmAimAssist(TOUCH?1.35:1,wave)),W=innerWidth,H=innerHeight,f=v=>+v.toFixed(1);
+       return {t:+elapsed.toFixed(4),frames,mode,shots:roundShots,hits:roundHits,crits:roundCrits,killed,heat:+(wstate[current]?.heat||0).toFixed(1),overheated:!!wstate[current]?.overheated,cx:+((pointer.x*.5+.5)*W).toFixed(2),cy:+((-pointer.y*.5+.5)*H).toFixed(2),
+         on:h.e?(h.e.qa||(h.e.qa=++qaSeq)):0,crit:!!h.crit,fireHeld:firePointer!==null,stick:aimStick?{ox:f(aimStick.ox),oy:f(aimStick.oy)}:null,aimMode:AIM_MODE,assist:aim24State?{...aim24State}:null,alive:enemies.filter(e=>!e.dead).map(e=>e.qa||(e.qa=++qaSeq)),
+         targets:screenTargets().map(t=>({id:t.id,kind:t.kind,x:f(t.x),y:f(t.y),hp:Math.round(t.e.hp),z:+t.e.root.position.z.toFixed(1),zones:t.zones.map(z=>({x:f(z.x),y:f(z.y),r:f(z.r),c:z.crit?1:0,s:z.shield?1:0}))}))};},
+diff --git a/workout/island/minigames/boar-session.mjs b/workout/island/minigames/boar-session.mjs
+--- a/workout/island/minigames/boar-session.mjs
++++ b/workout/island/minigames/boar-session.mjs
+@@ -32,6 +32,7 @@
+   // Forward F's kill switches into the embedded campaign, including when launched from the island URL.
+   {const q=new URLSearchParams(globalThis.location?.search);for(const key of ['phoneFixes','phoneFixF'])if(q.has(key))url.searchParams.set(key,q.get(key));}
+   const urlFlags=new URLSearchParams(globalThis.location?.search);
++  for(const key of ['kidsPatches','kidsLevel'])if(urlFlags.has(key))url.searchParams.set(key,urlFlags.get(key));
+   // v25.3 quiet UI: the frame hides its words in battle unless the island URL says ?quietUi=0
+   if(urlFlags.get('quietUi')==='0')url.searchParams.set('quietUi','0');
+   const kidValue=urlFlags.get('kidUx'),selected=kidValue?.split(',')||[];
+diff --git a/workout/island/tools/kids-level-bots.mjs b/workout/island/tools/kids-level-bots.mjs
+--- a/workout/island/tools/kids-level-bots.mjs
++++ b/workout/island/tools/kids-level-bots.mjs
+@@ -191,4 +191,7 @@
+  const res=s.result||m.result;
+  return {win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
+ }};
++// ---- Farm defense (the embedded forty-stage campaign) ---------------------------------------------------------------
++import {playFarm} from './boar-headless.mjs';
++GAMES.farm={stages:[1,3,10,25,30,40],play:playFarm};
+ //@@NEXT
