@@ -42,6 +42,7 @@ class Body:
                 self.array(attr['POSITION']), self.array(attr['NORMAL']),
                 self.array(attr['COLOR_0']), self.array(attr['_REGION']).ravel(),
                 self.array(prim['indices']).reshape(-1, 3),
+                self.array(attr['_SEG']).ravel(),
                 self.array(attr['TEXCOORD_0']) if 'TEXCOORD_0' in attr else None,
             )
 
@@ -82,7 +83,8 @@ class Writer:
             ids = unique[:, 0].astype(int)
         else:
             ids, remap = np.unique(triangles.ravel(), return_inverse=True)
-        a = {name: self.copy_accessor(index, ids, 34962) for name, index in source['attributes'].items()}
+        a = {name: self.copy_accessor(index, ids, 34962) for name, index in source['attributes'].items()
+             if not (garment and name == 'COLOR_0')}
         if garment:
             a['TEXCOORD_0'] = self.accessor(uv[order], 5126, 'VEC2', 34962)
             # White vertex albedo lets the texture supply the exact authored colours.
@@ -123,12 +125,15 @@ class Writer:
         return header + doc + struct.pack('<I4s', len(self.data), b'BIN\0') + self.data
 
 
-def build_body(role, sport, default_number, source_dir=None):
+def read_body(role, source_dir=None):
     if source_dir:
         content = (source_dir / f'{role}.glb').read_bytes()
     else:
         content = subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{BODY_COMMIT}:{BODY_PATH}/{role}.glb'])
-    body = Body(content)
+    return Body(content)
+
+
+def build_body(body, role, sport, default_number):
     adapted = Writer(body).adapt(f'../textures/{sport}-01-a.png', default_number)
     (ROOT / 'models' / f'{role}.glb').write_bytes(adapted)
     return Body(adapted)

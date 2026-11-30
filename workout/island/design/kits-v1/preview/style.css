@@ -84,9 +84,9 @@ body.gray .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 .versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
 .versions figcaption { text-align: center; margin-top: 4px; }
-.comparison .modes { gap: 12px; }
-@media (max-width: 790px) {
-  .comparison .modes, body.gray .comparison .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison .modes, body.gray .comparison .modes {
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(4 * var(--sprite-w) + 8px)), 1fr));
 }
 @media (max-width: 680px) {
   .masthead { display: grid; gap: 9px; }

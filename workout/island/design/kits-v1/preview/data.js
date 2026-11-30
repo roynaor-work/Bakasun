@@ -91,7 +91,7 @@ window.KIT_DATA = {
             "#371a23",
             "#67404b",
             "sash",
-            5
+            37
           ]
         ],
         [
@@ -115,7 +115,7 @@ window.KIT_DATA = {
             "#fff2df",
             "#bcab93",
             "gate",
-            3
+            26
           ],
           [
             "#272131",
@@ -166,7 +166,7 @@ window.KIT_DATA = {
             "#f7eaff",
             "#b6a6c4",
             "sash",
-            5
+            24
           ],
           [
             "#30172b",
@@ -232,7 +232,7 @@ window.KIT_DATA = {
             "#30221d",
             "#654b3b",
             "gate",
-            2
+            51
           ]
         ],
         [
@@ -272,15 +272,15 @@ window.KIT_DATA = {
   ],
   "rows": {
     "48": {
-      "width": 29,
+      "width": 24,
       "y": 0
     },
     "65": {
-      "width": 39,
+      "width": 32,
       "y": 720
     },
     "85": {
-      "width": 51,
+      "width": 42,
       "y": 1695
     }
   },

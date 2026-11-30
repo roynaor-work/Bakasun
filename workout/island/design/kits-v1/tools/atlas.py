@@ -34,6 +34,8 @@ DIGITS = (
 
 
 def digit_mask(x, y, number):
+    if number is None:
+        return np.zeros_like(x, dtype=bool)
     digits = [np.array([list(row) for row in DIGITS[int(d)]]) == '1' for d in str(number)]
     cells = np.concatenate(digits if len(digits) == 1 else [digits[0], np.zeros((7, 1), bool), digits[1]], axis=1)
     width = .84 if len(digits) == 1 else 1.35
@@ -42,16 +44,16 @@ def digit_mask(x, y, number):
     return bounds & cells[np.clip(v.astype(int), 0, 6), np.clip(u.astype(int), 0, cells.shape[1] - 1)]
 
 
-def texture(kit, side, baseline=False):
+def texture(kit, side):
     primary, accent, pattern, number = kit
     axis = (np.arange(TILE) + .5 - PAD) / SPAN
     x, y = np.meshgrid(np.clip(axis * 2 - 1, -1, 1), np.clip(axis, 0, 1))
     base, panel = rgb(primary), rgb(accent)
     cloth = np.empty((SIZE, SIZE, 3), dtype=np.uint8)
     labels = np.zeros((SIZE, SIZE), dtype=np.uint8)
-    motif = PATTERNS[pattern][1](x, y) if not baseline else y < .12
-    digits = digit_mask(x, y, number) if not baseline else digit_mask(x * 1.6, (y - .25) * 1.7 + .24, number)
-    ink = rgb(INK[side] if not baseline else '#ffffff')
+    motif = PATTERNS[pattern][1](x, y)
+    digits = digit_mask(x, y, number)
+    ink = rgb(INK[side])
     torso = np.where(motif[..., None], panel, base)
     torso[digits] = ink
     for i in range(2):

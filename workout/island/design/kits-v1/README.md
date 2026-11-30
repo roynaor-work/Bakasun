@@ -19,8 +19,17 @@
 ```sh
 python3 tools/build.py
 python3 tools/measure.py --check
+python3 tools/verify.py
 ```
 
 הבנייה קוראת את דגמי הייחוס מאובייקטי Git מקומיים. כאשר מאגר מקומי אינו מכיל את קומיט הייחוס אפשר למסור תיקיית דגמים מקומית עם `--bodies`. התצוגה וקובצי הנכסים מוכנים לשימוש מהדיסק. החיבור למשחק עצמו הוא שלב נפרד.
+
+ליצירת אטלס ממוספר מחוץ למאגר:
+
+```sh
+python3 tools/number.py soccer 3 b 23 /tmp/soccer-03-b-23.png
+```
+
+לשחזור הצילומים והחלפת האטלס בדפדפן, עם Playwright ו־Chromium מקומיים, הריצו `python3 tools/capture.py`. ניתן לבחור נתיב דפדפן דרך `CHROMIUM_PATH`. בדיקת ה־GLB קוראת את Three.js ואת GLTFLoader מעותקי המאגר הקיימים. [רישיון MIT](../../vendor/LICENSE.three)
 
 [רישוי ומקורות](LICENSES.md) · [אימות](verification/README.md)

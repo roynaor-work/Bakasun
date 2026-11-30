@@ -1,0 +1,66 @@
+{
+  "browser": "151.0.7922.173",
+  "offline": true,
+  "dpr": 1,
+  "viewports": [
+    1120,
+    390,
+    320
+  ],
+  "sizes": [
+    48,
+    65,
+    85
+  ],
+  "angles": [
+    "front",
+    "quarter",
+    "back"
+  ],
+  "sports": 2,
+  "pairs": 16,
+  "localRoutes": [
+    "/models/soccer.glb",
+    "/models/wing.glb",
+    "/preview.html",
+    "/preview/data.js",
+    "/preview/hoops.png",
+    "/preview/page.js",
+    "/preview/soccer.png",
+    "/preview/style.css",
+    "/textures/hoops-01-a.png",
+    "/textures/hoops-01-b.png",
+    "/textures/soccer-01-a.png",
+    "/textures/soccer-01-b.png",
+    "/vendor/BufferGeometryUtils.js",
+    "/vendor/GLTFLoader.js",
+    "/vendor/three.module.js"
+  ],
+  "externalRequests": [],
+  "browserErrors": [],
+  "modelLoadAndSwap": {
+    "stats": [
+      {
+        "role": "soccer",
+        "lod": "AthleteFull",
+        "changedChannels": 459
+      },
+      {
+        "role": "soccer",
+        "lod": "AthleteLOD",
+        "changedChannels": 432
+      },
+      {
+        "role": "wing",
+        "lod": "AthleteFull",
+        "changedChannels": 435
+      },
+      {
+        "role": "wing",
+        "lod": "AthleteLOD",
+        "changedChannels": 384
+      }
+    ],
+    "wasm": "undefined"
+  }
+}
