@@ -9,7 +9,9 @@ import {
 } from '../../../minigames/boar-island/levels.mjs';
 
 const PURCHASE_WEIGHT = { mg: 1, shotgun: 1.4, cannon: 1, tesla: 1.4 };
-const WEAPON_WEIGHT = { mg: 0.85, shotgun: 0.52, cannon: 0.92, tesla: 0.71 };
+// The single-target shop estimate is adjusted for aiming and a projected
+// 1.25 targets per successful cannon splash.
+const WEAPON_WEIGHT = { mg: 0.85, shotgun: 0.52, cannon: 0.92 * 1.25, tesla: 0.71 };
 const PERK_ORDER = ['pierce', 'cool', 'eagle', 'chill', 'charge', 'chain', 'bounty'];
 
 function checkStage(stage) {
