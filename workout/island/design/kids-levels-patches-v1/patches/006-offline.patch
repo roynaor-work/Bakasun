@@ -1,0 +1,342 @@
+--- a/workout/island/offline-manifest.json
++++ b/workout/island/offline-manifest.json
+@@ -362,12 +362,14 @@
+   "minigames/athletes-core.mjs",
+   "minigames/athletes-gait.mjs",
+   "minigames/boar-island/aim-v24.mjs",
++  "minigames/boar-island/boar-adaptive.mjs",
+   "minigames/boar-island/chain.mjs",
+   "minigames/boar-island/core.mjs",
+   "minigames/boar-island/creatures.js",
+   "minigames/boar-island/game.js",
+   "minigames/boar-island/guns.js",
+   "minigames/boar-island/index.html",
++  "minigames/boar-island/kids-farm.mjs",
+   "minigames/boar-island/kit.js",
+   "minigames/boar-island/levels-ui.css",
+   "minigames/boar-island/levels-ui.js",
+@@ -520,7 +522,10 @@
+   "minigames/hoops.css",
+   "minigames/icons.mjs",
+   "minigames/kid-hoops-pass-demo.mjs",
++  "minigames/kids-adaptive.mjs",
+   "minigames/kids-level.mjs",
++  "minigames/kids-patches-sports.mjs",
++  "minigames/kids-rackets-space.mjs",
+   "minigames/model-art.mjs",
+   "minigames/naval-aim-flag.mjs",
+   "minigames/naval-aim-view.mjs",
+@@ -595,6 +600,7 @@
+   "minigames/racing-recover.mjs",
+   "minigames/racing-result.mjs",
+   "minigames/racing-roadside.mjs",
++  "minigames/racing-runtime-config.mjs",
+   "minigames/racing-samples.mjs",
+   "minigames/racing-scenery.mjs",
+   "minigames/racing-session.mjs",
+@@ -8198,8 +8204,8 @@
+    3804
+   ],
+   "engine/engine.mjs": [
+-   "a871854c7aee65ba",
+-   44067
++   "0bf0ef7f898ba23e",
++   44694
+   ],
+   "engine/episodes.mjs": [
+    "fbc9c1bebf54a287",
+@@ -8222,8 +8228,8 @@
+    2081
+   ],
+   "engine/persistence.mjs": [
+-   "e959d26714509413",
+-   26989
++   "7d6dd1c7aaebf6b6",
++   27753
+   ],
+   "engine/placement-help.mjs": [
+    "7bf8a1c0f8283186",
+@@ -8254,20 +8260,20 @@
+    364
+   ],
+   "extensions/alien-defense.mjs": [
+-   "2142dab6c6ef0c32",
+-   867
++   "6da9ed2ed58f0a23",
++   896
+   ],
+   "extensions/alpine-rush.mjs": [
+-   "53eeaf5a31f1d729",
+-   760
++   "90a406eec32cf17f",
++   879
+   ],
+   "extensions/boar-defense.mjs": [
+    "95ce411faa6301a3",
+    415
+   ],
+   "extensions/catch-criminal.mjs": [
+-   "8bf750d3997e6afa",
+-   2198
++   "d35d4434b277e1e2",
++   2256
+   ],
+   "extensions/example-building.mjs": [
+    "5d6a2f0d9d106f1f",
+@@ -8290,32 +8296,32 @@
+    93
+   ],
+   "extensions/fire-rescue.mjs": [
+-   "a9c8306e4552344b",
+-   521
++   "093b43b2ededeede",
++   550
+   ],
+   "extensions/island-events.mjs": [
+    "7f85d317afa41c95",
+    759
+   ],
+   "extensions/naval-duel.mjs": [
+-   "7243ff806c5acbad",
+-   512
++   "1adf8267cbf96bfd",
++   541
+   ],
+   "extensions/racing.mjs": [
+    "7ba4a58e427a3f05",
+    519
+   ],
+   "extensions/soccer.mjs": [
+-   "70a0b7b9500618bb",
+-   414
++   "e135583218f3b08e",
++   443
+   ],
+   "extensions/street-slam.mjs": [
+-   "ba5f3296ab6346a4",
+-   569
++   "15de112849be0289",
++   598
+   ],
+   "extensions/tennis.mjs": [
+-   "8babc1d45a236b79",
+-   400
++   "bde97aac1c32eb3c",
++   429
+   ],
+   "index.html": [
+    "06f3d7afbe53c5ab",
+@@ -8382,8 +8388,8 @@
+    6082
+   ],
+   "minigames/alien-flight-model.mjs": [
+-   "728d89a7fc2ac197",
+-   54373
++   "c81f6e2d6abe085d",
++   54729
+   ],
+   "minigames/alien-hull.mjs": [
+    "facffe98204fbeeb",
+@@ -8626,8 +8632,8 @@
+    2121
+   ],
+   "minigames/alpine-league-stages.mjs": [
+-   "9149cc77823fcdb5",
+-   14897
++   "13803066aa52f51a",
++   14927
+   ],
+   "minigames/alpine-league-store.mjs": [
+    "c12048de3821d808",
+@@ -8662,8 +8668,8 @@
+    3042
+   ],
+   "minigames/alpine-runner-engine.mjs": [
+-   "ef8d17ee120bbeb9",
+-   9259
++   "160cffbc6b8ca96d",
++   9565
+   ],
+   "minigames/alpine-runner-generator/generate.mjs": [
+    "fac6596ecac6ecb0",
+@@ -8686,8 +8692,8 @@
+    2949
+   ],
+   "minigames/alpine-runner-session.mjs": [
+-   "a41e996dc168f951",
+-   15475
++   "a13a2540f94ff5b4",
++   15535
+   ],
+   "minigames/alpine-runner-themes.mjs": [
+    "f505d081d3550c83",
+@@ -8789,9 +8795,13 @@
+    "13bb137c6b23c23d",
+    9415
+   ],
++  "minigames/boar-island/boar-adaptive.mjs": [
++   "4c70b2c51688140e",
++   1343
++  ],
+   "minigames/boar-island/chain.mjs": [
+-   "984041b68763dae1",
+-   5700
++   "1042ed81e514552b",
++   5808
+   ],
+   "minigames/boar-island/core.mjs": [
+    "bb2ca38f4ab3bb30",
+@@ -8802,8 +8812,8 @@
+    20402
+   ],
+   "minigames/boar-island/game.js": [
+-   "5ad7f7d74b75f7b5",
+-   152589
++   "3ae4aa035eb76e69",
++   153576
+   ],
+   "minigames/boar-island/guns.js": [
+    "14a972a0df710e2b",
+@@ -8813,6 +8823,10 @@
+    "0f7aa021c1940e47",
+    9115
+   ],
++  "minigames/boar-island/kids-farm.mjs": [
++   "34feb32c63efd561",
++   3712
++  ],
+   "minigames/boar-island/kit.js": [
+    "5eb913afd656067c",
+    15476
+@@ -8874,8 +8888,8 @@
+    23262
+   ],
+   "minigames/boar-session.mjs": [
+-   "891d96b91861a096",
+-   6295
++   "935ece57bd3f2908",
++   6423
+   ],
+   "minigames/canvas-session.mjs": [
+    "f967d08003d81f31",
+@@ -9230,16 +9244,16 @@
+    1952
+   ],
+   "minigames/hoops-engine.mjs": [
+-   "d28dd6131b40b04d",
+-   74539
++   "0058bdcec08a8017",
++   74768
+   ],
+   "minigames/hoops-feel.mjs": [
+    "7d59f78d5d63028d",
+    4256
+   ],
+   "minigames/hoops-franchise.mjs": [
+-   "3f68599d8a8f2543",
+-   9251
++   "9fe0e3b49a1d6b67",
++   9598
+   ],
+   "minigames/hoops-gltf.mjs": [
+    "dee1f34365a4d8f9",
+@@ -9330,8 +9344,8 @@
+    5458
+   ],
+   "minigames/hoops-session.mjs": [
+-   "0a0eff53baa36fcb",
+-   29331
++   "a74767c3592def9a",
++   29428
+   ],
+   "minigames/hoops-show.mjs": [
+    "caf45c3a7bea9c51",
+@@ -9421,9 +9435,21 @@
+    "8b41d9c5d78f2ba8",
+    6989
+   ],
++  "minigames/kids-adaptive.mjs": [
++   "5c2e82322a7946d1",
++   3460
++  ],
+   "minigames/kids-level.mjs": [
+-   "77e24dc46ba61506",
+-   4481
++   "c53080b32d66ac72",
++   4849
++  ],
++  "minigames/kids-patches-sports.mjs": [
++   "0c8094f10d354ddd",
++   1613
++  ],
++  "minigames/kids-rackets-space.mjs": [
++   "11ac81ebe4a54e9c",
++   1416
+   ],
+   "minigames/model-art.mjs": [
+    "e2ed8c3e75e1a1f3",
+@@ -9458,8 +9484,8 @@
+    6104
+   ],
+   "minigames/naval-ballistics.mjs": [
+-   "2569ac20386ad313",
+-   7741
++   "76c0d398e84d7cf5",
++   9502
+   ],
+   "minigames/naval-base-view.mjs": [
+    "0425c6303ebd5353",
+@@ -9674,16 +9700,16 @@
+    2714
+   ],
+   "minigames/racing-league.mjs": [
+-   "3506427ec796805a",
+-   4152
++   "0e688a7a57429ac7",
++   4452
+   ],
+   "minigames/racing-offtrack.mjs": [
+    "fe992e0ac05600c9",
+    3140
+   ],
+   "minigames/racing-physics.mjs": [
+-   "c5a713f8510eea05",
+-   61890
++   "2b2ee3e726299872",
++   62444
+   ],
+   "minigames/racing-pit-crew.mjs": [
+    "15dff830d53c1d88",
+@@ -9721,6 +9747,10 @@
+    "97bd62324e4de4e1",
+    14625
+   ],
++  "minigames/racing-runtime-config.mjs": [
++   "fddd7eccbc1a33ce",
++   1904
++  ],
+   "minigames/racing-samples.mjs": [
+    "f1a847fa0d3212a2",
+    30241
+@@ -9730,8 +9760,8 @@
+    7256
+   ],
+   "minigames/racing-session.mjs": [
+-   "8fb5bd070f30fa5f",
+-   28275
++   "44eb9ccf8d6b13cf",
++   26991
+   ],
+   "minigames/racing-speedometer.mjs": [
+    "589c478a61dba093",
+@@ -10198,8 +10228,8 @@
+    23654
+   ],
+   "minigames/tennis.mjs": [
+-   "bdc386789e62dbc7",
+-   50261
++   "562553b0ae338331",
++   51561
+   ],
+   "minigames/ultra-alien-effects.mjs": [
+    "855ac802ce5ad96e",

@@ -2,20 +2,20 @@ diff --git a/workout/island/minigames/kids-patches-sports.mjs b/workout/island/m
 new file mode 100644
 --- /dev/null
 +++ b/workout/island/minigames/kids-patches-sports.mjs
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,32 @@
 +/** Additional sports balance over the existing kids config. Values are resolved once by applyKidsLevel.
 + * The data retains the same objectives, rewards, controls, fleet and league grid. */
 +export function tuneSports(games){
 + const h=games.streetSlam;
-+ if(h)h.league.openingDiscount=6;
++ if(h)Object.assign(h.league,{openingDiscount:12,lateDiscount:1.5,lateTimingEase:.6});
 + const n=games.navalDuel;
 + if(n){
 +  for(const stage of [25,30]){
 +   const level=n.levels[stage-1],row=n.battleV1.profiles.find(p=>p.throughStage===stage);
-+   level.enemyLives=+(level.enemyLives*.72).toFixed(3);
++   level.enemyLives=+(level.enemyLives*.45).toFixed(3);
 +   if(stage===25)level.base.armor=.32;
-+   row.timerScale=1;
-+   row.enemyDamageScale=+(row.enemyDamageScale/Math.sqrt(.72)).toFixed(3);
++   row.timerScale=stage===25?.543:.46;
++   row.enemyDamageScale=1.25;
 +  }
 + }
 + return games;
@@ -24,22 +24,35 @@ new file mode 100644
 +export function sportsRacingCorner(season,previous,search=globalThis.location?.search||''){
 + const q=new URLSearchParams(search);
 + if(q.get('kidsLevel')==='0'||q.get('kidsPatches')==='0')return previous;
-+ return season === 2 ? .755 : previous;
++ return season === 1 ? .6 : season === 2 ? .6 : previous;
 +}
++/** The current model also applies ratings on straights, so corner-only tuning is insufficient. */
++export function sportsRacingRating(season,rating,search=globalThis.location?.search||''){
++ const q=new URLSearchParams(search);
++ if(q.get('kidsLevel')==='0'||q.get('kidsPatches')==='0')return rating;
++ return season===1?+(rating*.66).toFixed(6):season===2?+(rating*.68).toFixed(6):rating;
++}
++
++/** Refund a bounded share of timing loss; perfect release stays perfect. */
++export function kidsShotQuality(quality,ease=0){const e=Math.max(0,Math.min(1,ease));return quality+e*(1-quality); }
 diff --git a/workout/island/minigames/hoops-franchise.mjs b/workout/island/minigames/hoops-franchise.mjs
 --- a/workout/island/minigames/hoops-franchise.mjs
 +++ b/workout/island/minigames/hoops-franchise.mjs
-@@ -86,7 +86,9 @@
+@@ -86,9 +86,12 @@
   });
   const lineup=h.lineup.slice();
   const ordered=[...lineup.map(id=>cards.find(c=>c.id===id)),...cards.filter(c=>!lineup.includes(c.id))];
 - const oppCards=generateRoster(opp.id,teamLevel(opp.id,c)+(c.league?.stageLevel??0.6)*(stage-1));
-+ // Opening help fades out by stage 6; later opponents keep their existing ratings.
-+ const opening=(c.league?.openingDiscount??0)*Math.max(0,1-(stage-1)/5);
-+ const oppCards=generateRoster(opp.id,teamLevel(opp.id,c)+(c.league?.stageLevel??0.6)*(stage-1)-opening);
++ // Opening help fades out by stage 3; later opponents keep their existing ratings.
++ const opening=(c.league?.openingDiscount??0)*Math.max(0,1-(stage-1)/2);
++ const late=(c.league?.lateDiscount??0)*Math.max(0,Math.min(1,(stage-25)/5));
++ const oppCards=generateRoster(opp.id,teamLevel(opp.id,c)+(c.league?.stageLevel??0.6)*(stage-1)-opening-late);
   const diff=h.difficulty;
-  return {profile:h.profile,difficulty:diff,assist:diff==='easy'?0.6:diff==='normal'?0.25:0,autoSub:h.autoSub,quality:2,game:g,chemistry:chem,
+- return {profile:h.profile,difficulty:diff,assist:diff==='easy'?0.6:diff==='normal'?0.25:0,autoSub:h.autoSub,quality:2,game:g,chemistry:chem,
++ return {qualityAssist:diff==='normal'?(c.league?.lateTimingEase??0)*Math.max(0,Math.min(1,(stage-25)/5)):0,profile:h.profile,difficulty:diff,assist:diff==='easy'?0.6:diff==='normal'?0.25:0,autoSub:h.autoSub,quality:2,game:g,chemistry:chem,
    teams:[{id:me.id,name:me.name,look:me,players:ordered,lineup,tactics:{...h.tactics}},
+          {id:opp.id,name:opp.name,look:opp,players:oppCards,lineup:oppCards.slice(0,5).map(p=>p.id),tactics:{offense:hash(opp.id)%2?'pnr':'motion',defense:hash(opp.id)%3?'man':'zone'}}]};
+ }
 diff --git a/workout/island/minigames/racing-league.mjs b/workout/island/minigames/racing-league.mjs
 --- a/workout/island/minigames/racing-league.mjs
 +++ b/workout/island/minigames/racing-league.mjs
@@ -47,7 +60,7 @@ diff --git a/workout/island/minigames/racing-league.mjs b/workout/island/minigam
   * this file adds the race setup that needs the track list and re-exports everything, so tests and tools keep one import. */
  import {RACING_STAGES,createTrack} from './racing-tracks.mjs?v=island-v2-20261107-29';
  import {SEASONS,DRIVERS,LONG,CIRCUITS,seasonCalendar,equipmentFor} from './racing-league-core.mjs?v=island-v2-20261107-29';
-+import {sportsRacingCorner} from './kids-patches-sports.mjs';
++import {sportsRacingCorner,sportsRacingRating} from './kids-patches-sports.mjs';
  import { kidsLevelEnabled, KIDS_RACING } from './kids-level.mjs?v=island-v2-20261107-29';
  export * from './racing-league-core.mjs?v=island-v2-20261107-29';
  
@@ -61,7 +74,8 @@ diff --git a/workout/island/minigames/racing-league.mjs b/workout/island/minigam
    if (!season || !entry) return null;
    const base = RACING_STAGES[entry.stage - 1], laps = entry.laps, info = describeRace(entry);
    // drivers get the season's name and rating (plus a small race-by-race form in the long league), equipment follows the player's upgrades
-   const drivers = DRIVERS.map((d, i) => ({ name: d.name, rating: d.rating + season.rating + (LONG ? formOf(state.season, state.race, i + 1) : 0) }));
+-  const drivers = DRIVERS.map((d, i) => ({ name: d.name, rating: d.rating + season.rating + (LONG ? formOf(state.season, state.race, i + 1) : 0) }));
++  const drivers = DRIVERS.map((d, i) => ({ name: d.name, rating: kids ? sportsRacingRating(state.season,d.rating + season.rating + (LONG ? formOf(state.season, state.race, i + 1) : 0),search) : d.rating + season.rating + (LONG ? formOf(state.season, state.race, i + 1) : 0) }));
    return { stage: entry.stage, laps, season: season.id, race: state.race, track: base.name, equipment: equipmentFor(state.upgrades), drivers,
 -    stageOverride: { laps, timeLimit: Math.min(295, Math.ceil(base.timeLimit / base.laps * laps)), ...(LONG ? { opponents: DRIVERS.length, aiCorner: +(base.aiCorner * (season.corner || 1) * (kids ? KIDS_RACING.corner[state.season - 1] ?? 1 : 1)).toFixed(3) } : {}) },
 +    stageOverride: { laps, timeLimit: Math.min(295, Math.ceil(base.timeLimit / base.laps * laps)), ...(LONG ? { opponents: DRIVERS.length, aiCorner: +(base.aiCorner * (season.corner || 1) * (kids ? sportsRacingCorner(state.season,KIDS_RACING.corner[state.season - 1] ?? 1,search) : 1)).toFixed(3) } : {}) },
@@ -70,26 +84,121 @@ diff --git a/workout/island/minigames/racing-league.mjs b/workout/island/minigam
 diff --git a/workout/island/tools/kids-level-bots.mjs b/workout/island/tools/kids-level-bots.mjs
 --- a/workout/island/tools/kids-level-bots.mjs
 +++ b/workout/island/tools/kids-level-bots.mjs
-@@ -87,10 +87,10 @@
+@@ -87,11 +87,12 @@
  
  // ---- Racing (a league: the "stage" is the season, one race of its calendar per seed, stock car) -----------------------------------------
  import {createRacing} from '../minigames/racing-physics.mjs';
 -import {createLeague,raceSetup,SEASONS} from '../minigames/racing-league.mjs';
++import {racingRuntimeConfig} from '../minigames/racing-runtime-config.mjs';
 +import {createLeague,raceSetup,SEASONS,calendar} from '../minigames/racing-league.mjs';
  const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
 -GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids}){
 - const L=createLeague();L.season=stage;L.race=(seed*5)%12;const setup=raceSetup(L,{kids:!!kids}),r=seededRandom(seed*611+5);
+- const model=createRacing({stage:setup.stage,seed,config:{countdown:0,equipment:setup.equipment,drivers:setup.drivers,extraRivals:setup.extraRivals??5,stage:setup.stageOverride}}),tr=model.track,pl=model.state.player,q=[];
 +GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids,search}){
 + const L=createLeague();L.season=stage;L.race=((seed-1)*5)%calendar(stage).length;const setup=raceSetup(L,{kids:!!kids,search}),r=seededRandom(seed*611+5);
-  const model=createRacing({stage:setup.stage,seed,config:{countdown:0,equipment:setup.equipment,drivers:setup.drivers,extraRivals:setup.extraRivals??5,stage:setup.stageOverride}}),tr=model.track,pl=model.state.player,q=[];
++ const model=createRacing({stage:setup.stage,seed,config:racingRuntimeConfig({equipment:setup.equipment,league:setup},{search,countdown:0})}),tr=model.track,pl=model.state.player,q=[];
   // The thumb follows the road late (about half the reaction: a driver looks ahead) and wanders; a seven-year-old never brakes or boosts.
   const lag=Math.round(p.reaction*.45*60),brakes=p.age>=9,nitro=p.age>=9;let wob=0,wobTo=0,nextWob=0,walls0=0,failAt=null;
-@@ -102,7 +102,7 @@
+  for(let n=0;n<(model.stage.timeLimit+2)*60&&model.state.phase!=='finished';n++){
+@@ -101,8 +102,8 @@
+   model.step(1/60,{steer,throttle:1,autoAccelerate:true,brake:brakes&&curv>.62-.12*(1-p.noise)&&pl.speed>24,drift:false,nitro:nitro&&pl.nitro>70&&Math.abs(err)<.08&&r()>p.miss});
    if(failAt===null&&pl.wallHits>walls0)failAt=t;
   }
-  const cars=[...model.state.cars].filter(c=>c.scoring!==false).sort((a,b)=>a.rank-b.rank),place=cars.indexOf(pl)+1,gate=SEASONS[stage]?.minRank||10,time=model.state.time,walls=pl.wallHits,finished=pl.finished;model.dispose();
+- const cars=[...model.state.cars].filter(c=>c.scoring!==false).sort((a,b)=>a.rank-b.rank),place=cars.indexOf(pl)+1,gate=SEASONS[stage]?.minRank||10,time=model.state.time,walls=pl.wallHits,finished=pl.finished;model.dispose();
 - return {win:finished&&place<=gate,seconds:+time.toFixed(1),failAt,errors:walls,hazards:0,note:`place ${place}/${cars.length}${finished?'':' cut'}`};
-+ return {win:finished&&place<=gate,seconds:+time.toFixed(1),failAt,errors:walls,hazards:0,place,field:cars.length,finished,gate,race:L.race,note:`place ${place}/${cars.length}${finished?'':' cut'}`};
++ const cars=[...model.state.cars].filter(c=>c.scoring!==false).sort((a,b)=>a.rank-b.rank),place=cars.indexOf(pl)+1,gate=SEASONS[stage]?.minRank||10,time=model.state.time,walls=pl.wallHits,finished=pl.finished,actualRaceWin=Boolean(model.state.result?.won),targetRank=model.stage.targetRank;model.dispose();
++ return {win:actualRaceWin,seconds:+time.toFixed(1),failAt,errors:walls,hazards:0,place,field:cars.length,finished,actualRaceWin,targetRank,promotionProxyWin:finished&&place<=gate,promotionGate:gate,race:L.race,note:`place ${place}/${cars.length}${finished?'':' cut'}`};
  }};
  
  // ---- Ski (the three-lane runner; three stages, a win = the first distance goal) ------------------------------------------------------
+diff --git a/workout/island/minigames/racing-runtime-config.mjs b/workout/island/minigames/racing-runtime-config.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/racing-runtime-config.mjs
+@@ -0,0 +1,19 @@
++/** The current session's pure model options. Shared with headless measurements. */
++import {racingV24Flags,v24PhysicsConfig,pitAutoEnabled} from './racing-v24.mjs';
++import {racingV244Flags} from './racing-v24-4.mjs';
++import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs';
++import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs';
++import {racingV249Flags,v249PhysicsConfig} from './racing-v24-9.mjs';
++import {racingV252Flags,v252PhysicsConfig} from './racing-v25-2.mjs';
++import {racingWallsOn,racingOffTrackOn,offTrackConfig} from './racing-offtrack.mjs';
++export function racingRuntimeConfig(ctx,{search=globalThis.location?.search||'',countdown}={}){
++ const q=new URLSearchParams(search),on=key=>q.get(key)!=='0';
++ const v24=racingV24Flags(search),v244=racingV244Flags(search),v245=racingV245Flags(search),v247=racingV247Flags(search),v249=racingV249Flags(search),v252=racingV252Flags(search);
++ const field=q.get('racingField'),total=field!==null&&field!==''?Number(field):ctx.lite?8:10;
++ return {equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:ctx.adaptiveRace?{stage:ctx.adaptiveRace}:{}),
++  walls:racingWallsOn(search),offTrack:racingOffTrackOn(search)?offTrackConfig(search):false,feel:on('racingFeel'),engine:on('racingEngine'),
++  extraRivals:ctx.league?.extraRivals??Math.max(0,Math.min(7,(Number.isFinite(total)?Math.round(total):10)-5)),
++  crash:on('racingCrash'),shiftMap:on('racingShiftMap'),ers:on('racingErs'),ai:on('racingAi'),grid:on('racingGrid'),grind:on('racingGrind'),topCap:on('racingTopCap'),revShift:on('racingRevShift'),crashFx:on('racingCrashFx'),
++  ...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(search),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252),
++  ...(countdown===undefined?{}:{countdown})};
++}
+diff --git a/workout/island/minigames/racing-session.mjs b/workout/island/minigames/racing-session.mjs
+--- a/workout/island/minigames/racing-session.mjs
++++ b/workout/island/minigames/racing-session.mjs
+@@ -1,3 +1,4 @@
++import {racingRuntimeConfig} from './racing-runtime-config.mjs';
+ import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-29';
+ import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-29';
+ import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-29';
+@@ -34,7 +35,7 @@
+  let lastRank=0;
+  // racing-v24 (Roy after v23): the flags of this round (racing-v24.mjs); every one has an address value that brings v23 back
+  const v24=racingV24Flags(),v244=racingV244Flags(),v245=racingV245Flags(),v246=racingV246Flags(),v247=racingV247Flags(),v249=racingV249Flags(),v252=racingV252Flags(),slideOn=driftOn(v249,v24.turbo),cornerText=v249.text!=='old';   // racing-v24.9 (racing-v24-9.mjs): no tyre caption outside the pits, messages as a corner chip, the drift button   // racing-v24.7 (racing-v24-7.mjs): no automatic lift, tight corners, the v6 sounds   // racing-v24.4 (racing-v24-4.mjs): the pit sequence, the v5 edge/pit sounds, the idle engine, the overtake
+- const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
++ const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:racingRuntimeConfig(ctx)});
+  const {canvas,controls,status,t}=ctx;let lastInput={},frame,view,input,last=0,paused=false,disposed=false,finished=false,messageUntil=0,toastText='',renderError=null;
+  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
+  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};
+diff --git a/workout/island/minigames/hoops-engine.mjs b/workout/island/minigames/hoops-engine.mjs
+--- a/workout/island/minigames/hoops-engine.mjs
++++ b/workout/island/minigames/hoops-engine.mjs
+@@ -1,3 +1,4 @@
++import {kidsShotQuality} from './kids-patches-sports.mjs';
+ /** Island Pro Basketball — 5 on 5 match engine.
+  * Deterministic fixed step (1/60 s): same seed + same inputs = same game. No DOM, no Three.js.
+  * The engine is the only source of truth for positions, possession, clocks, fouls, scoring and
+@@ -397,7 +398,8 @@
+   let pr=base*(0.35+0.9*skill);
+   if(type!=='ft'){pr*=1-C.shot.contestWeight*contest*(type==='dunk'?0.4:1);if(type==='pullup')pr*=C.shot.pullupFactor;}
+   // timing: perfect release adds, bad release removes (a human's skill matters most)
+-  pr*=C.shot.timingBase+C.shot.timingWeight*quality;
++  const effectiveQuality=p.team===S.userTeam&&p.shot?.human?kidsShotQuality(quality,C.shot.kidsWeakAssist||0):quality;
++  pr*=C.shot.timingBase+C.shot.timingWeight*effectiveQuality;
+   pr+=S.assist*C.shot.assistBonus*(p.team===S.userTeam?1:0);
+   return clamp(pr,0.02,type==='dunk'?0.98:0.95);
+  }
+diff --git a/workout/island/minigames/hoops-session.mjs b/workout/island/minigames/hoops-session.mjs
+--- a/workout/island/minigames/hoops-session.mjs
++++ b/workout/island/minigames/hoops-session.mjs
+@@ -44,6 +44,7 @@
+  const polish=readHoopsPolish(params);
+  const storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})();
+  const setup=matchTeams(balance,ctx.hoops,{stage,equipment:ctx.equipment||{},power:ctx.power||1,game:ctx.hoopsGame});
++ const matchBalance={...balance,shot:{...balance.shot,kidsWeakAssist:setup.qualityAssist}};
+  const profile=params.get('hoopsProfile')||setup.profile||'standard';
+  // M4 presentation (11/11): automatic replay after dunks, alley-oops and buzzer/winning threes, reactions, crowd moods, HUD polish; `?hoopsShow=0` restores today
+  const show=showEnabled(params),showCounts={dunks:0,alleyoops:0,buzzer:0,winner:0,triggers:0,replays:0,replaysDone:0,replayWall:[],skipped:0};let autoReplay=null;
+@@ -52,7 +53,7 @@
+  // v25.0 (24/11): shot meter, quiet HUD, tap pass, rebound timing, auto-stick, basket replay, special meter; `?hoopsV250=0` restores v24.9
+  const v252=hoopsV252Flags(params);   // v25.2 interface fixes (hoops-v252.mjs): ?hoopsMeterPos=old, ?hoopsBtnPos=old
+  const v250=hoopsV250Flags(params),basketReplay={lastWall:null,green:new Set()};let v250Hud=null;
+- const engine=createHoopsEngine({config:balance,seed,teams:setup.teams,userTeam:0,profile,difficulty:setup.difficulty,assist:setup.assist,autopilot:params.get('hoopsAuto')==='1',aiVersion:params.get('hoopsAI')==='v1'?'v1':'v2',play:params.get('hoopsPlay')==='0'?false:(params.get('hoopsV249')==='0'||params.get('hoopsMotion249')==='0')&&balance.play?{...balance.play,motion:null}:undefined,
++ const engine=createHoopsEngine({config:matchBalance,seed,teams:setup.teams,userTeam:0,profile,difficulty:setup.difficulty,assist:setup.assist,autopilot:params.get('hoopsAuto')==='1',aiVersion:params.get('hoopsAI')==='v1'?'v1':'v2',play:params.get('hoopsPlay')==='0'?false:(params.get('hoopsV249')==='0'||params.get('hoopsMotion249')==='0')&&balance.play?{...balance.play,motion:null}:undefined,
+   rimPhysics:polish.physics,impactDetails:polish.rim||polish.net||polish.audio,timeoutFeedback,v250:engineV250(v250),stopClips:engineStopClips(params)});
+  engine.setAutoSub(setup.autoSub!==false);
+  let screens=null,roleLabels=null,kitPaused=false,selectedKit=null,view=null,controls=null,frame,last=0,paused=false,disposed=false,finished=false,prev=engine.snapshot(),cur=prev,error=null,stepsRun=0,replayOffer=0,dribbleClock=0,finalDisplay=0;
+diff --git a/workout/island/tools/hoops-v250-sim.mjs b/workout/island/tools/hoops-v250-sim.mjs
+--- a/workout/island/tools/hoops-v250-sim.mjs
++++ b/workout/island/tools/hoops-v250-sim.mjs
+@@ -72,6 +72,7 @@
+  const t0=Date.now();let steps=0;
+  for(let g=0;g<games;g++){
+   const config=structuredClone(base),clubs=matchTeams(config,initialHoops(config),{stage});
++  config.shot={...config.shot,kidsWeakAssist:clubs.qualityAssist};
+   const e=createHoopsEngine({config,seed:seedBase+g*37,teams:clubs.teams,userTeam:0,profile,difficulty:clubs.difficulty,assist:clubs.assist,autopilot:false,aiVersion:'v2',v250:engineV250(flags)});
+   e.setTacticsData(tacticsData);
+   const S=e.debug.state,kid=child(seedBase*7+g,{v250:flags.tapPass,timingSd}),teamOf=id=>{for(const t of S.teams)for(const p of t.roster)if(p.id===id)return p.team;return null;};

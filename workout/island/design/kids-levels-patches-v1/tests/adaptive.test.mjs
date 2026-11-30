@@ -105,3 +105,88 @@ test('effective balances preserve economy and identity while reducing opponent p
  }
  const race=adaptive.adaptiveRace(null,1,1);assert.ok(race.adaptiveRace.aiCorner>0);
 });
+
+const boar=await import(url('workout/island/minigames/boar-island/boar-adaptive.mjs'));
+const chain=await import(url('workout/island/minigames/boar-island/chain.mjs'));
+const gameSource=await readFile(url('workout/island/minigames/boar-island/game.js'),'utf8');
+const {runInNewContext}=await import('node:vm');
+
+test('boar old save migrates without wallet, weapons or campaign changes; rollback preserves streak',()=>{
+ const old=chain.freshSave();delete old.kidsAdaptive;old.coins=1234;old.kills=55;
+ const migrated=chain.sanitizeSave(old),{kidsAdaptive,...rest}=migrated;
+ assert.deepEqual(rest,old);assert.deepEqual(kidsAdaptive,{v:1,games:{}});
+ for(let i=0;i<2;i++)boar.recordBoarOutcome(migrated,'lose','');
+ const roundtrip=chain.sanitizeSave(JSON.parse(JSON.stringify(migrated)));assert.equal(boar.boarEase(roundtrip,''),1);
+ for(const search of ['?kidsAdaptive=0','?kidsPatches=0','?kidsLevel=0','?boar=v1']){
+  const kept=boar.migrateBoarAdaptive({...old},migrated,search);assert.equal(boar.boarEase(kept,search),0);
+  assert.equal(boar.recordBoarOutcome(kept,'win',search),false);assert.deepEqual(kept.kidsAdaptive,migrated.kidsAdaptive);
+  assert.equal(Object.hasOwn(boar.migrateBoarAdaptive({...old},old,search),'kidsAdaptive'),false);
+ }
+});
+
+function liveBoarHooks(){
+ const save=chain.freshSave(),writes=[],el={};
+ const context={save,writes,el,CAMPAIGN_ENABLED:false,LEGACY:false,wave:1,waveTime:30,hp:100,killed:4,roundCoins:0,mode:'battle',
+  recordBoarOutcome:(s,outcome)=>boar.recordBoarOutcome(s,outcome,''),
+  levelFor:()=>null,completeLevel:()=>true,stats:()=>({hp:100}),waveBonus:()=>10,toast(){},releaseFire(){},sfx:{play(){}},
+  persist(){writes.push(structuredClone(save));},openShop(){context.mode='win';},setMode(m){context.mode=m;},$:()=>el};
+ const hooks=gameSource.slice(gameSource.indexOf('function completeWave(){'),gameSource.indexOf('function remaining(){'));
+ runInNewContext(hooks+';this.win=completeWave;this.lose=defeat;',context);return context;
+}
+
+test('live boar completeWave and defeat hooks commit each outcome once and clear consumed streaks',()=>{
+ const c=liveBoarHooks();c.lose();c.lose();assert.equal(c.writes.length,1);assert.equal(c.save.kidsAdaptive.games.boarDefense.losses,1);
+ c.mode='battle';c.lose();assert.equal(c.save.kidsAdaptive.games.boarDefense.step,1);
+ for(let i=0;i<3;i++){c.mode='battle';c.win();c.win();}
+ assert.deepEqual(c.save.kidsAdaptive.games.boarDefense,{step:0,losses:0,wins:0});assert.equal(c.writes.length,5);
+ const stats={speed:3,damage:10,hp:100};boar.recordBoarOutcome(c.save,'lose','');boar.recordBoarOutcome(c.save,'lose','');
+ const eased=boar.easeBoarEnemy(stats,c.save,'');assert.ok(eased.speed<stats.speed);assert.ok(eased.damage<stats.damage);assert.ok(eased.hp<=stats.hp);
+ assert.equal(boar.easeBoarEnemy(stats,c.save,'?kidsAdaptive=0'),stats);
+ const late=boar.easeBoarEnemy(stats,c.save,40,'');assert.ok(late.hp<=eased.hp);
+ assert.equal(boar.easeBoarEnemy(stats,c.save,40,'?kidsAdaptive=0'),stats);assert.match(gameSource,/easeBoarEnemy\(s,save,wave\)/);
+});
+
+test('live boar persistence leaves original bytes intact for a damaged adaptive subformat',()=>{
+ const save=chain.sanitizeSave({...chain.freshSave(),kidsAdaptive:{v:99,games:{}}});let writes=0;
+ const source=gameSource.slice(gameSource.indexOf('function persist(){'),gameSource.indexOf('// ---------- state ----------'));
+ const context={save,benchActive:false,CAMPAIGN_ENABLED:false,CAMPAIGN_KEY:'campaignLevelsV1',SAVE_KEY:'boar-island-v1',
+  validBoarAdaptive:boar.validBoarAdaptive,readSave:()=>null,localStorage:{setItem(){writes++;}},$:()=>({})};
+ runInNewContext(source+';persist();',context);assert.equal(writes,0);assert.equal(boar.boarEase(save,''),0);
+ assert.equal(boar.recordBoarOutcome(save,'lose',''),false);
+});
+
+test('boar iframe forwards the adaptive rollback flag',async()=>{
+ const source=await readFile(url('workout/island/minigames/boar-session.mjs'),'utf8');
+ assert.match(source,/\['kidsPatches','kidsLevel','kidsAdaptive'\]/);
+});
+
+test('default ski runner consumes reserve shields and URL rollback reproduces unassisted physics',async()=>{
+ const {createAlpineRunner}=await import(url('workout/island/minigames/alpine-runner-engine.mjs'));
+ const play=(step,search)=>{
+  changeSearch(search);const run=createAlpineRunner({seed:'adaptive-check',difficulty:3,kids:false,adaptiveStep:step});
+  const initial=run.snapshot();for(let f=0;f<120*90&&run.snapshot().status==='running';f++)run.step(1/120);
+  return {initial,last:run.snapshot()};
+ };
+ const plain=play(0,''),eased=play(1,'');assert.equal(plain.last.status,'crashed');
+ assert.equal(eased.initial.adaptiveShields,1);assert.ok(eased.last.distance>plain.last.distance);
+ assert.equal(eased.last.adaptiveShields,0);assert.equal(eased.initial.speed,plain.initial.speed);
+ for(const search of ['?kidsAdaptive=0','?kidsPatches=0','?kidsLevel=0']){
+  const off=play(2,search);assert.equal(off.initial.adaptiveShields,0);assert.equal(off.last.distance,plain.last.distance);assert.equal(off.last.elapsed,plain.last.elapsed);
+ }
+ changeSearch('');
+});
+
+test('optional ski league regenerated rivals use steps one and two; rollback restores exact base AI',async()=>{
+ const {leagueBalance}=await import(url('workout/island/minigames/alpine-league-stages.mjs'));
+ const base=data.config.minigames.alpineRush,original=leagueBalance(base,30),originalAi=original.levels.at(-1).ai;
+ assert.equal(leagueBalance(adaptive.adaptiveBalance('alpineRush',base,0),30),original);
+ const one=leagueBalance(adaptive.adaptiveBalance('alpineRush',base,1),30),two=leagueBalance(adaptive.adaptiveBalance('alpineRush',base,2),30);
+ one.levels.at(-1).ai.forEach((ai,i)=>assert.ok(ai.speed<originalAi[i].speed));
+ two.levels.at(-1).ai.forEach((ai,i)=>assert.ok(ai.speed<one.levels.at(-1).ai[i].speed));
+ assert.deepEqual(one.tracks,original.tracks);assert.deepEqual(one.physics,original.physics);
+ assert.equal(one.levels.at(-1).targetRank,original.levels.at(-1).targetRank);assert.equal(one.levels.at(-1).winMoney,original.levels.at(-1).winMoney);
+ const state={kidsAdaptive:{v:1,games:{alpineRush:{step:2,losses:0,wins:0}}}};
+ for(const search of ['?kidsAdaptive=0','?kidsPatches=0','?kidsLevel=0']){
+  const balance=adaptive.adaptiveBalance('alpineRush',base,adaptive.easeFor(state,'alpineRush',search));assert.equal(balance,base);assert.deepEqual(leagueBalance(balance,30).levels.at(-1).ai,originalAi);
+ }
+});

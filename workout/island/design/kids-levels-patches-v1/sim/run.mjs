@@ -1,6 +1,5 @@
 import {spawn} from 'node:child_process';
 import {resolve,dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {prepare,bundle} from './prepare.mjs';
 const a=Object.fromEntries(process.argv.slice(2).map(x=>x.split('=')));
@@ -12,13 +11,13 @@ const rows=[];
 // At most two CPU workers by default, with independent module caches and URL globals.
 let cursor=0;
 async function work(){while(cursor<jobs.length){const game=jobs[cursor++];if(!cases[game])throw Error('Unknown game '+game);
- const args=[resolve(bundle,'sim/worker.mjs'),`root=${root}`,`game=${game}`,`stages=${a.stages||cases[game].join(',')}`,`n=${n}`,`seed0=${seed0}`,`arms=${a.arms||'before,after'}`];
+ const args=[resolve(bundle,'sim/worker.mjs'),`root=${root}`,`game=${game}`,`stages=${a.stages||cases[game].join(',')}`,`n=${n}`,`seed0=${seed0}`,`arms=${a.arms||'before,after'}`,`profiles=${a.profiles||'k7,k9,k12'}`];
  const child=spawn(process.execPath,args,{stdio:['ignore','pipe','inherit']});let pending='';
  child.stdout.on('data',chunk=>{pending+=chunk;let index;while((index=pending.indexOf('\n'))>=0){const line=pending.slice(0,index);pending=pending.slice(index+1);if(!line)continue;const row=JSON.parse(line);rows.push(row);process.stderr.write(`${game} ${row.stage} ${row.profile} ${row.arm}: ${row.wins}/${row.n}, ${row.meanSeconds}s\n`);}});
  await new Promise((ok,no)=>{child.on('error',no);child.on('exit',code=>code===0?ok():no(Error(`${game} exit ${code}`)));});
 }}
 await Promise.all(Array.from({length:Math.min(Number(a.jobs||2),jobs.length)},work));
 rows.sort((x,y)=>x.game.localeCompare(y.game)||x.stage-y.stage||x.profile.localeCompare(y.profile)||x.arm.localeCompare(y.arm));
-const output=resolve(a.out||resolve(bundle,'sim/results.json'));mkdirSync(dirname(output),{recursive:true});
+const output=resolve(a.out||resolve(root,'kids-replay.json'));mkdirSync(dirname(output),{recursive:true});
 writeFileSync(output,JSON.stringify({base:'6806a715a5507a62b6e07193e89c91b2519187be',n,seed0,rows},null,2)+'\n');
 console.log(output);

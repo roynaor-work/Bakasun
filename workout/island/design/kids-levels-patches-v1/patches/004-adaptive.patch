@@ -31,8 +31,8 @@ new file mode 100644
 +export function adaptiveBalance(id,base,step){
 + const s=Math.max(0,Math.min(2,Math.round(step)||0));if(!s||!base)return base;
 + const b=structuredClone(base),levels=b.levels||[];
-+ if(id==='tennis')for(const l of levels){l.speed*=.96**s;l.missChance=Math.min(.45,l.missChance+.015*s);l.timingWindow+=.025*s;}
-+ if(id==='alienDefense')for(const l of levels){l.boltSeconds*=1.12**s;l.boltSpeed*=.96**s;}
++ if(id==='tennis')for(const l of levels)for(const tune of l.kidsEasy?[l,l.kidsEasy]:[l]){if(Number.isFinite(tune.speed))tune.speed*=.96**s;if(Number.isFinite(tune.missChance))tune.missChance=Math.min(.45,tune.missChance+.015*s);if(Number.isFinite(tune.timingWindow))tune.timingWindow+=.025*s;if(Number.isFinite(tune.kidsReturnErrorScale))tune.kidsReturnErrorScale*=.96**s;}
++ if(id==='alienDefense'){for(const l of levels){l.boltSeconds*=1.12**s;l.boltSpeed*=.96**s;}for(const behavior of b.stageBehaviors||[])if(Number.isFinite(behavior.fireCadence))behavior.fireCadence*=1.12**s;}
 + if(id==='navalDuel'){
 +  b.combat.enemyFireSeconds*=1.12**s;
 +  for(const l of levels){l.enemyAimError*=1.08**s;if(l.enemyTactics)l.enemyTactics.fireSeconds*=1.12**s;}
@@ -40,7 +40,7 @@ new file mode 100644
 + if(id==='streetSlam')b.league.baseLevel-=3*s;
 + if(id==='fireRescue')for(const l of levels)l.growthPerSecond*=.94**s;
 + if(id==='soccer')for(const l of levels){l.speed*=.97**s;l.pressure*=.95**s;l.keeper*=.96**s;}
-+ if(id==='alpineRush')for(const l of levels)for(const ai of l.ai||[])ai.speed*=.98**s;
++ if(id==='alpineRush'){b.aiCaps={...b.aiCaps,kidsAdaptiveSpeed:.98**s};for(const l of levels)for(const ai of l.ai||[])ai.speed*=.98**s;}
 + if(id==='catchCriminal')for(const l of levels){l.flee*=.95**s;l.aimHelp+=.1*s;if(l.chase)l.chase.crimSpeed*=.97**s;}
 + return b;
 +}
@@ -244,15 +244,189 @@ diff --git a/workout/island/extensions/catch-criminal.mjs b/workout/island/exten
      },
      onResult:(raw,ctx)=>gameResult(raw,ctx,balance)});
  }
-diff --git a/workout/island/minigames/racing-session.mjs b/workout/island/minigames/racing-session.mjs
---- a/workout/island/minigames/racing-session.mjs
-+++ b/workout/island/minigames/racing-session.mjs
-@@ -34,7 +34,7 @@
-  let lastRank=0;
-  // racing-v24 (Roy after v23): the flags of this round (racing-v24.mjs); every one has an address value that brings v23 back
-  const v24=racingV24Flags(),v244=racingV244Flags(),v245=racingV245Flags(),v246=racingV246Flags(),v247=racingV247Flags(),v249=racingV249Flags(),v252=racingV252Flags(),slideOn=driftOn(v249,v24.turbo),cornerText=v249.text!=='old';   // racing-v24.9 (racing-v24-9.mjs): no tyre caption outside the pits, messages as a corner chip, the drift button   // racing-v24.7 (racing-v24-7.mjs): no automatic lift, tight corners, the v6 sounds   // racing-v24.4 (racing-v24-4.mjs): the pit sequence, the v5 edge/pit sounds, the idle engine, the overtake
-- const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
-+ const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:ctx.adaptiveRace?{stage:ctx.adaptiveRace}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
-  const {canvas,controls,status,t}=ctx;let lastInput={},frame,view,input,last=0,paused=false,disposed=false,finished=false,messageUntil=0,toastText='',renderError=null;
-  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
-  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};
+diff --git a/workout/island/minigames/boar-island/boar-adaptive.mjs b/workout/island/minigames/boar-island/boar-adaptive.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/boar-island/boar-adaptive.mjs
+@@ -0,0 +1,20 @@
++/** Boar campaign has its own save key. The streak is committed with its existing wallet write. */
++import {adaptiveEnabled,initialAdaptive,validAdaptive,easeFor,recordAdaptive} from '../kids-adaptive.mjs';
++import {farmAdaptiveEnemy} from './kids-farm.mjs';
++const ids=['boarDefense'];
++export const validBoarAdaptive=value=>validAdaptive(value,ids);
++const on=search=>adaptiveEnabled(search)&&new URLSearchParams(search??globalThis.location?.search??'').get('boar')!=='v1';
++export function migrateBoarAdaptive(save,raw,search){
++ if(raw&&Object.hasOwn(raw,'kidsAdaptive'))save.kidsAdaptive=structuredClone(raw.kidsAdaptive);
++ else if(on(search))save.kidsAdaptive=initialAdaptive();
++ return save;
++}
++export function boarEase(save,search){return on(search)&&validBoarAdaptive(save.kidsAdaptive)?easeFor(save,'boarDefense',search):0;}
++export function recordBoarOutcome(save,outcome,search){
++ if(!on(search)||Object.hasOwn(save,'kidsAdaptive')&&!validBoarAdaptive(save.kidsAdaptive))return false;
++ return recordAdaptive(save,'boarDefense',outcome,search);
++}
++export function easeBoarEnemy(stats,save,stageOrSearch,maybeSearch){
++ const stage=typeof stageOrSearch==='number'?stageOrSearch:1,search=typeof stageOrSearch==='number'?maybeSearch:stageOrSearch;
++ const step=boarEase(save,search);return step?farmAdaptiveEnemy(stats,step,search,stage):stats;
++}
+diff --git a/workout/island/minigames/boar-island/chain.mjs b/workout/island/minigames/boar-island/chain.mjs
+--- a/workout/island/minigames/boar-island/chain.mjs
++++ b/workout/island/minigames/boar-island/chain.mjs
+@@ -2,6 +2,7 @@
+ // every base weapon continues into two more once it reaches the last upgrade (10, was 6).
+ // `family` picks the model, sound and firing branch; `prev` is the weapon that must be fully upgraded first.
+ import * as core from './core.mjs';
++import {migrateBoarAdaptive} from './boar-adaptive.mjs';
+ export * from './core.mjs';
+ const {WEAPONS}=core;
+ // Phone review F: URL kill switches are read once per game load. Saves retain their schema and balances.
+@@ -40,11 +41,11 @@
+ export const weaponMax=()=>legacy?LEGACY_WEAPON_MAX:WEAPON_MAX;
+ export const fam=key=>WEAPONS[key]?.family||key;
+ export function weaponLocked(save,key){const p=WEAPONS[key]?.prev;return Boolean(p)&&(save.weapons[p]||0)<weaponMax();}
+-export function freshSave(){const s=core.freshSave();for(const k of WEAPON_ORDER)s.weapons[k]??=0;return s;}
++export function freshSave(){const s=core.freshSave();for(const k of WEAPON_ORDER)s.weapons[k]??=0;return migrateBoarAdaptive(s,null);}
+ export function sanitizeSave(raw){
+   const s=core.sanitizeSave(raw);
+   if(raw?.version===core.VERSION)for(const k of WEAPON_ORDER){const v=Math.floor(Number(raw.weapons?.[k])||0);s.weapons[k]=Math.max(0,Math.min(WEAPON_MAX,v));}
+-  s.weapons.mg=Math.max(1,s.weapons.mg);for(const k of WEAPON_ORDER)s.weapons[k]??=0;return s;
++  s.weapons.mg=Math.max(1,s.weapons.mg);for(const k of WEAPON_ORDER)s.weapons[k]??=0;return migrateBoarAdaptive(s,raw);
+ }
+ export function weaponCost(save,key){
+   const w=WEAPONS[key],lv=save.weapons[key]||0;
+diff --git a/workout/island/minigames/boar-island/game.js b/workout/island/minigames/boar-island/game.js
+--- a/workout/island/minigames/boar-island/game.js
++++ b/workout/island/minigames/boar-island/game.js
+@@ -6,3 +6,4 @@
++import {recordBoarOutcome,validBoarAdaptive,easeBoarEnemy} from './boar-adaptive.mjs';
+ import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
+ import {createWorld} from './world.js';
+ import {createGuns} from './guns.js';
+@@ -99,6 +100,8 @@
+ loadSave(readSave());
+ function persist(){
+   if(benchActive)return;
++  // Preserve original bytes if the optional streak subformat is damaged.
++  if(Object.hasOwn(save,'kidsAdaptive')&&!validBoarAdaptive(save.kidsAdaptive)){$('save-note').textContent='לא הצלחנו לשמור את המשחק';return;}
+   try{
+     // One write commits the wallet and its purchases. A flag-off session preserves the extension.
+     const campaign=CAMPAIGN_ENABLED?campaignProgress:readSave()?.[CAMPAIGN_KEY];
+@@ -441,6 +444,7 @@
+ }
+ function spawn(kind,at=null,lane=null){
+   const e=makeEnemy(kind),s=farmEnemyStats(CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave),kind,wave);
++  Object.assign(s,easeBoarEnemy(s,save,wave));
+   Object.assign(e,s,{maxHp:s.hp,phase:rand(0,6.28),chill:0,attack:1.2,baseX:rand(-26,26),stride:0,fireTimer:rand(2,4),dmgAcc:0,lastNum:0,hurtUntil:0,state:'advance'});
+   if(e.turrets)for(const t of e.turrets)t.hp=t.maxHp=e.maxHp*.08;
+   const sc=e.root.scale.x;e.stopZ=kind==='mortar'?rand(-36,-28):kind==='drone'?rand(-16,-8):kind==='king'?-6:kind==='shark'?rand(-34,-24):kind==='manta'?rand(-46,-36):kind==='crab'?rand(-2.5,.5):kind==='turtle'?-9:kind==='leviathan'?-62:rand(-.5,1.5);
+@@ -867,6 +871,7 @@
+ function waveHint(w){return {1:'זוהתה פלישה · כוונו לעיניים הזוהרות',2:'רצים מהירים בדרך',3:'רחפנים באוויר',4:'רפסודות ומשוריינים · נסו את התותח',6:'כרישי פלדה במים · הפילו את הטורפדו לפני החוף',7:'סרטני מצור · הצבת בולעת כדורים, כוונו לעיניים',8:'מנטות צוללות לעמדה · הפילו אותן באוויר',9:'כל הכוחות יחד',11:'פרק 2 · כרישים ורפסודות מתוך הערפל',12:'מצור בגשם · סרטנים ומרגמות',13:'נחיל מהיר · רצים, רחפנים ומנטות',14:'סערה ראשונה · הכול בבת אחת',16:'האוויר מלא · מנטות ורחפנים בערפל',17:'קו מצור כבד · התותח עובר את הצבתות',18:'להקת כרישים בסערה · הפילו טורפדו',19:'הגל האחרון לפני הלווייתן'}[w]||'זוהתה פלישה · הגנו על החוף';}
+ function returnToMenu(){clearBattlefield();weatherKind='clear';weather.set('clear');refreshWeaponCache();for(const e of showcase)e.root.visible=true;setMode('menu');updateStartLabel();}
+ function completeWave(){
++  if(mode!=='battle')return;recordBoarOutcome(save,'win');
+   const level=CAMPAIGN_ENABLED?levelFor(wave):null;
+   const firstClear=!level||completeLevel(campaignProgress,wave);
+   const medal=level?.objective?.medal;
+@@ -881,7 +886,7 @@
+   }
+   persist();sfx.play('buy');openShop('win');
+ }
+-function defeat(){releaseFire();if(!CAMPAIGN_ENABLED)save.bestWave=Math.max(save.bestWave,wave-1);persist();$('result').textContent=`הפלתם ${killed} רובוטים בגל ${wave} וצברתם ${roundCoins} מטבעות. המטבעות והשדרוגים נשמרו. נסו לשדרג נשק או לפתוח את התותח.`;setMode('dead');sfx.play('boom');}
++function defeat(){if(mode!=='battle')return;recordBoarOutcome(save,'lose');releaseFire();if(!CAMPAIGN_ENABLED)save.bestWave=Math.max(save.bestWave,wave-1);persist();$('result').textContent=`הפלתם ${killed} רובוטים בגל ${wave} וצברתם ${roundCoins} מטבעות. המטבעות והשדרוגים נשמרו. נסו לשדרג נשק או לפתוח את התותח.`;setMode('dead');sfx.play('boom');}
+ function remaining(){return plan.length-spawnIndex+enemies.filter(e=>!e.dead&&e.state!=='retreat').length;}
+ function updateBattle(dt){
+   for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].fn;timers.splice(i,1);f();}}
+diff --git a/workout/island/minigames/alpine-league-stages.mjs b/workout/island/minigames/alpine-league-stages.mjs
+--- a/workout/island/minigames/alpine-league-stages.mjs
++++ b/workout/island/minigames/alpine-league-stages.mjs
+@@ -105,7 +105,7 @@
+   const info = stageInfo(n), s = Math.max(0, Math.min(1, strength)), a = curve.ai, at = ([x, y]) => lerp(x, y, s);
+   const gear = (curve.gearPerTheme || 0) * (info.themeIndex - 1);
+   return RIVALS.map((_, i) => ({
+-    speed: Math.round(Math.min(caps.maxSpeed + gear, at(a.speed) - i * at(a.spread) + (info.boss && i === 0 ? .005 : 0) + gear) * 1000) / 1000,
++    speed: Math.round(Math.min(caps.maxSpeed + gear, at(a.speed) - i * at(a.spread) + (info.boss && i === 0 ? .005 : 0) + gear) * (caps.kidsAdaptiveSpeed??1) * 1000) / 1000,
+     reaction: r2(Math.max(caps.minReaction, at(a.reaction) + i * .02)), lookahead: Math.round(Math.min(caps.maxLookahead, at(a.lookahead) - i * 2)),
+     error: r2(at(a.error) + i * .05), mistakeRate: r2(at(a.mistake) + i * .008), margin: r2(Math.max(.05, at(a.margin) - i * .02)), boostChance: r2(at(a.boostChance) - i * .03), boostTank: r2(at(a.boostTank)),
+     padDesire: r2(at(a.padDesire)), rampDesire: r2(at(a.rampDesire)), gateDesire: r2(at(a.gateDesire)), trickChance: r2(at(a.trickChance)), trickMargin: r2(at(a.trickMargin)), windComp: r2(at(a.windComp))
+diff --git a/workout/island/minigames/alpine-runner-engine.mjs b/workout/island/minigames/alpine-runner-engine.mjs
+--- a/workout/island/minigames/alpine-runner-engine.mjs
++++ b/workout/island/minigames/alpine-runner-engine.mjs
+@@ -1,6 +1,8 @@
+ import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-29';
+ import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-29';
+ import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-29';
++
++import {adaptiveEnabled} from './kids-adaptive.mjs';
+ 
+ const STEP = 1 / 120;
+ const LEAD_IN = 32;
+@@ -18,7 +20,7 @@
+ const jumpHeightAt = remaining => remaining > 0 && remaining < JUMP_SECONDS
+   ? 1.5 * Math.sin(Math.PI * remaining / JUMP_SECONDS) : 0;
+ 
+-export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled()} = {}) {
++export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled(), adaptiveStep = 0} = {}) {
+   const options = {seed, difficulty, theme};
+   const {physics} = generateCourse({...options, segmentCount: 0});
+   let seedForEra = seed, currentEra = 0;
+@@ -30,6 +32,7 @@
+   // the run: a seven-year-old bot reached the first goal of stage 2 in under half of its runs). ?kidsLevel=0 starts without it.
+   // `kids` defaults to the address flag in the app; a headless engine (no location) keeps the plain start.
+   const powerups = {shield: kids && KIDS_SKI.startShield[difficulty - 1] === true, magnet: 0, double: 0};
++  let adaptiveShields=adaptiveEnabled()?Math.max(0,Math.min(2,Math.round(adaptiveStep)||0)):0;
+   const pending = [];
+   const notifications = [];
+   let courseEvents = [], segments = [];
+@@ -127,8 +130,8 @@
+           const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= .38;
+           const clearsSlide = event.kind === 'slide' && slide > 0;
+           if (!clearsJump && !clearsSlide && status === 'running') {
+-            const shielded = powerups.shield;
+-            powerups.shield = false;
++            const shielded = powerups.shield||adaptiveShields>0;
++            if(powerups.shield)powerups.shield=false;else if(adaptiveShields>0)adaptiveShields--;
+             notifications.push({type: shielded ? 'shield' : 'crash', event: {...event}});
+             if (shielded) continue;
+             status = 'crashed';
+@@ -170,7 +173,7 @@
+       status, distance, elapsed, speed, lane, lanePosition, jumpHeight: jumpHeightAt(jump), sliding: slide > 0,
+       jumpProgress: jump ? 1 - jump / JUMP_SECONDS : 0, slideProgress: slide ? 1 - slide / SLIDE_SECONDS : 0,
+       stance: jump > 0 ? 'jump' : slide > 0 ? 'slide' : 'stand',
+-      coins, score: alpineRunnerScore(distance, coins), difficulty, theme, powerups: {...powerups},
++      coins, score: alpineRunnerScore(distance, coins), difficulty, theme, adaptiveShields, powerups: {...powerups,shield:powerups.shield||adaptiveShields>0},
+       nextEvents: courseEvents.filter(event => event.distance < distance + LOOKAHEAD).map(event => ({...event})),
+       segments: segments.map(segment => ({...segment}))
+     };
+diff --git a/workout/island/minigames/alpine-runner-session.mjs b/workout/island/minigames/alpine-runner-session.mjs
+--- a/workout/island/minigames/alpine-runner-session.mjs
++++ b/workout/island/minigames/alpine-runner-session.mjs
+@@ -50,7 +50,7 @@
+     const savedTheme = storage?.getItem(THEME_KEY);
+     if (Object.hasOwn(THEMES, savedTheme)) theme = savedTheme;
+   } catch {}
+-  let engine = createAlpineRunner({seed, difficulty, theme});
++  let engine = createAlpineRunner({seed, difficulty, theme,adaptiveStep:ctx.adaptiveStep});
+   let phase = 'menu', paused = false, disposed = false, error = null;
+   let view, audio, frame, loadingTimer, lastFrame, dom, pointer;
+   let quality = params.get('quality') === 'low' || ctx.lite ? 'low' : 'high';
+@@ -157,7 +157,7 @@
+   function selectTheme(id) {
+     if (phase !== 'menu' || id === theme) return;
+     theme = id;
+-    engine = createAlpineRunner({seed, difficulty, theme});
++    engine = createAlpineRunner({seed, difficulty, theme,adaptiveStep:ctx.adaptiveStep});
+     view?.setTheme(THEMES[theme][0]);
+     for (const item of themePicker.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item.dataset.theme === theme));
+     try { storage?.setItem(THEME_KEY, theme); } catch {}
+diff --git a/workout/island/minigames/boar-session.mjs b/workout/island/minigames/boar-session.mjs
+--- a/workout/island/minigames/boar-session.mjs
++++ b/workout/island/minigames/boar-session.mjs
+@@ -32,7 +32,7 @@
+   // Forward F's kill switches into the embedded campaign, including when launched from the island URL.
+   {const q=new URLSearchParams(globalThis.location?.search);for(const key of ['phoneFixes','phoneFixF'])if(q.has(key))url.searchParams.set(key,q.get(key));}
+   const urlFlags=new URLSearchParams(globalThis.location?.search);
+-  for(const key of ['kidsPatches','kidsLevel'])if(urlFlags.has(key))url.searchParams.set(key,urlFlags.get(key));
++  for(const key of ['kidsPatches','kidsLevel','kidsAdaptive'])if(urlFlags.has(key))url.searchParams.set(key,urlFlags.get(key));
+   // v25.3 quiet UI: the frame hides its words in battle unless the island URL says ?quietUi=0
+   if(urlFlags.get('quietUi')==='0')url.searchParams.set('quietUi','0');
+   const kidValue=urlFlags.get('kidUx'),selected=kidValue?.split(',')||[];

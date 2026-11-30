@@ -2,28 +2,136 @@ diff --git a/workout/island/minigames/kids-rackets-space.mjs b/workout/island/mi
 new file mode 100644
 --- /dev/null
 +++ b/workout/island/minigames/kids-rackets-space.mjs
-@@ -0,0 +1,24 @@
+@@ -0,0 +1,28 @@
 +/** Follow-up balance values, applied after the original kids-level values.
 + * No age or bot state enters this function. The common URL gate owns rollback. */
 +export function tuneRacketsSpace(games) {
 + const tennis=games.tennis;
++ const late={cornerChance:.4,power:.4,rallyPace:.65,dropChance:.05,speed:10,missChance:.1,
++  kidsReturnAssist:true,kidsReturnAutoAim:true,kidsReturnErrorScale:3.3,kidsFatigueMissPerHit:.015,
++  kidsPlayerSpeedMult:9/6.4,kidsPlayerReachMult:3.2/2.1,shotDepth:6.8,accuracy:.985,reaction:.03,netChance:.42};
 + if(tennis)for(const l of tennis.levels){
-+  if(l.stage<21)continue;
-+  // A return needs time for the thumb to cross the court after reading the ball.
-+  l.cornerChance=Math.min(l.cornerChance,.58);
-+  l.power=Math.min(l.power,.62);
-+  l.rallyPace=Math.min(l.rallyPace,.83);
-+  l.dropChance=Math.min(l.dropChance,.12);
-+  l.missChance=.10;
++  if(l.stage===1)l.kidsEasy={missChance:.5};
++  else if(l.stage>=6&&l.stage<=20)l.kidsEasy={...late,kidsReturnErrorScale:2.3,
++   kidsPlayerSpeedMult:9/(l.stage<7?4.8:l.stage<11?5.6:6.4),speed:7,reaction:.1,netChance:.2,lobChance:.4};
++  else if(l.stage>=21)l.kidsEasy={...late,lobChance:Math.max(l.lobChance,.4)};
 + }
 + const aliens=games.alienDefense;
 + if(aliens)aliens.levels.forEach((l,i)=>{
++  if(i===9){l.kidsInvulnerableSeconds=2.4;l.kidsWaveHealthFloor=6;return;}
 +  if(i<27)return;
-+  l.boltSpeed=Math.round(l.boltSpeed*.85);
-+  l.lives+=1;
++  l.boltSpeed=Math.round(l.boltSpeed*.65);
++  l.kidsInvulnerableSeconds=2.4;
++  l.kidsWaveHealthFloor=4;
++  if(i===27)l.kidsWaveHealthCheckpoints=[3,5];
++  if(i===28)l.kidsWaveHealthCheckpoints=[3,5,7];
 +  const behavior=aliens.stageBehaviors[i];
-+  behavior.fireCadence=+(behavior.fireCadence*1.12).toFixed(3);
-+  behavior.warningSeconds=Math.max(behavior.warningSeconds,1.2);
++  behavior.fireCadence=+(behavior.fireCadence*.8).toFixed(3);
++  behavior.warningSeconds=1.3;
 + });
 + return games;
 +}
+diff --git a/workout/island/minigames/tennis.mjs b/workout/island/minigames/tennis.mjs
+--- a/workout/island/minigames/tennis.mjs
++++ b/workout/island/minigames/tennis.mjs
+@@ -43,10 +43,10 @@
+   // `returnMeter` (v15) stays off at the model level so the v9-v14 measurements and tests keep their meaning; the session turns it on from config.v9.returnMeter.enabled (?tennisReturn=v14 turns it off).
+   stage = clamp(Math.trunc(Number(stage) || 1), 1, config.levels.length);
+   seed = Number(seed) >>> 0;
+-  const rng = seededRandom(seed), selected=config.levels[stage-1],d=config.difficulties?.[difficulty]||{speed:1,timing:1,miss:0},level={...selected,speed:selected.speed*d.speed,timingWindow:selected.timingWindow*d.timing,missChance:clamp(selected.missChance+d.miss,0,config.opponent.maximumMissChance)}, p = config.player, c = config.ball, court = config.court, rules = config.rules;
++  const rng = seededRandom(seed), selectedBase=config.levels[stage-1],selected=difficulty==='easy'&&selectedBase.kidsEasy?{...selectedBase,...selectedBase.kidsEasy}:selectedBase,d=config.difficulties?.[difficulty]||{speed:1,timing:1,miss:0},level={...selected,speed:selected.speed*d.speed,timingWindow:selected.timingWindow*d.timing,missChance:clamp(selected.missChance+d.miss,0,config.opponent.maximumMissChance)}, p = config.player, c = config.ball, court = config.court, rules = config.rules;
+   const safeRanks = Object.fromEntries(['speed', 'hit', 'serve'].map(k => [k, clamp(Math.trunc(Number(ranks[k]) || p.defaults[k]), p.rankMin, p.rankMax)]));
+   const contactConfig={bufferSeconds:.24,minHeight:.32,maxHeight:2.25,assistRadius:2.05,assistSpeed:1.65,assistMaxStep:.55,edgePowerPenalty:.22,edgeSpread:.3,...p.contact};
+-  const attributes = { speed: p.speedByRank[safeRanks.speed - 1], hitPower: p.hitPowerByRank[safeRanks.hit - 1], servePower: p.servePowerByRank[safeRanks.serve - 1], reach: p.reach * (d.reach || 1) };
++  const attributes = { speed: p.speedByRank[safeRanks.speed - 1]*(difficulty==='easy'?(selected.kidsPlayerSpeedMult||1):1), hitPower: p.hitPowerByRank[safeRanks.hit - 1], servePower: p.servePowerByRank[safeRanks.serve - 1], reach: p.reach * (d.reach || 1)*(difficulty==='easy'?(selected.kidsPlayerReachMult||1):1) };
+   const score = createScore();
+   const V9=Boolean(v9&&config.v9),M=Boolean(V9&&meter&&config.v9.meter),H=Boolean(M&&hold&&config.v9.hold),D=Boolean(V9&&deep&&config.v9.deep),K=Boolean(H&&carry&&config.v9.hold.carry),DFF=config.v9?.dropFix?clamp((config.v9.dropFix.fadeToStage-stage)/Math.max(1,config.v9.dropFix.fadeToStage-config.v9.dropFix.fadeFromStage),0,1):0,DF=Boolean(V9&&dropFix&&config.v9.dropFix&&DFF>0),v9c=config.v9||{},v9d=(k,fallback)=>v9c[k]?.[difficulty]??fallback;
+   // v15 return meter (?tennisReturn=v14 turns it off): on every incoming ball the needle sweeps by itself like the serve bar and one tap is judged by where it is.
+@@ -76,6 +76,7 @@
+   if(D)level.missChance=clamp(level.missChance*(config.v9.deep.aiMissScale[difficulty]??1),0,config.opponent.maximumMissChance);
+   const assistCfg=D?(config.v9.deep.assist[difficulty]||config.v9.deep.assist.normal):{radius:contactConfig.assistRadius,step:contactConfig.assistMaxStep,speed:contactConfig.assistSpeed,idle:false};
+   const state = { stage, seed, ranks: safeRanks, attributes, timingWindow: level.timingWindow, faults:0,serveMeter:0,serveZone:'red',serveSide:1,phase: 'serve', elapsed: 0, phaseTime: 0, server: 0, score, pointLabels: [0, 0], players: [{ x: 0, z: p.readyZ, swing: 0, running: false }, { x: 0, z: -p.readyZ, swing: 0, running: false }], ball: { x: 0, y: c.serveHeight, z: p.readyZ, vx: 0, vy: 0, vz: 0, bounces: 0, lastHitter: 0 }, landing: null, contact: null, charge: 0, rallyHits: 0, pointNumber: 0, event: { id: 0, type: 'ready' }, result: null, shot: null,contactWindow:null,assist:{active:false,distance:0},feedback:{kind:'ready',age:0} };
++  let returnTapped=false;
+   let lob=false,drop=false,aim=null,needle=null,serveWasDown=false,serveHeld=0,pendingShot=null;let accumulator = 0, inputWasSwing = false, pendingTap = null, pendingUntil=0, cooldown = 0, rallyTime = 0, shotTime = 0, aiMiss = false, aiOffset = 0;
+   // v9 power <-> length: the stick decides how deep the shot is meant to be, and a deeper shot needs more charge.
+   // Too little = short (or net), too much = long (out). `need` is the charge that lands exactly on the intended depth.
+@@ -207,7 +208,7 @@
+     k.soft={reach,readAt:now+readAfter,fake,target,speed,fakeSpeed,hitVy,firstAt:now+T1,hitAt:now+T1+uHit,secondAt:now+T1+u2};
+   }
+   function shoot(side, timing = 0, charge = 0) {
+-    const b = state.ball, serving = ['serve','toss'].includes(state.phase);
++    const b = state.ball, serving = ['serve','toss'].includes(state.phase);if(side===1)returnTapped=false;
+     if(side===0&&pendingShot){({lob,drop,aim,charge,needle=null}=pendingShot);pendingShot=null;}else needle=null;
+     // v15: the tap rule covers the drop and the lob too (in v14 a tapped drop was judged as an empty hold: 'early' and 15% weaker).
+     let tapped=false,needleAcc=1,held=false;if(((H&&!lob&&!drop&&charge<config.v9.hold.tapSeconds/config.v9.hold.seconds)||R)&&side===0&&!serving){charge=Math.min(powerGuide(aim).need,config.v9.hold.needDefault);tapped=true;}
+@@ -268,8 +269,8 @@
+     }
+     if(V9&&!serving&&side===0&&!isDrop&&!isLob){
+       const pw=v9c.power,q=v9c.quality,guide=powerGuide(aim),dev=charge-guide.need,timeAbs=Math.min(1,Math.abs(timing));
+-      const baseScore=1-q.timingWeight*timeAbs-(1-q.timingWeight)*(1-quality),score=held?baseScore*(1-config.v9.hold.carry.needleWeight)+needleAcc*config.v9.hold.carry.needleWeight:baseScore,grade=judged?ZONE_GRADE[judged.zone]:score>=q.good?'good':score>=q.medium?'medium':'weak';
+-      const rank=1-q.rankRelief*(safeRanks.hit-1),dm=D?(config.v9.deep.errorScale?.[difficulty]??v9d('errorScale',1)):v9d('errorScale',1),sigma=q.sigma[grade]*dm*rank,tri=()=>(rng()+rng()-1);
++      const baseScore=1-q.timingWeight*timeAbs-(1-q.timingWeight)*(1-quality),score=held?baseScore*(1-config.v9.hold.carry.needleWeight)+needleAcc*config.v9.hold.carry.needleWeight:baseScore,grade=judged?(judged.assist?'good':ZONE_GRADE[judged.zone]):score>=q.good?'good':score>=q.medium?'medium':'weak';
++      const rank=1-q.rankRelief*(safeRanks.hit-1),dm=D?(difficulty==='easy'&&selected.kidsReturnErrorScale!==undefined?selected.kidsReturnErrorScale:config.v9.deep.errorScale?.[difficulty]??v9d('errorScale',1)):v9d('errorScale',1),sigma=q.sigma[grade]*dm*rank,tri=()=>(rng()+rng()-1);
+       let landing=guide.depth,error=null;
+       if(Math.abs(dev)>guide.tol)landing+=guide.mpc*(dev-Math.sign(dev)*guide.tol);
+       landing+=tri()*sigma*1.6;targetX+=tri()*sigma*1.8;
+@@ -312,7 +313,7 @@
+     // Physics contact and the contact keyframe share the same instant. Backswing
+     // is previewed while aiming, or while an early tap waits for the incoming ball.
+     player.swing=player.swingDuration*(1-config.animation.contactFraction);
+-    const fatigue = Math.max(0, state.rallyHits - config.opponent.fatigueAfterHits) * config.opponent.fatigueMissPerHit;
++    const fatigue = Math.max(0, state.rallyHits - config.opponent.fatigueAfterHits) * (difficulty==='easy'?(selected.kidsFatigueMissPerHit??config.opponent.fatigueMissPerHit):config.opponent.fatigueMissPerHit);
+     aiMiss = rng() < Math.min(config.opponent.maximumMissChance, (level.missChance + fatigue)*(DF&&isDrop&&side===0?(1+((config.v9.dropFix.missScale[difficulty]??1)-1)*DFF):1)); aiOffset = (rng() - 0.5) * (1 - level.accuracy) * c.spread;
+     // v23: whether the opponent gets to the child's soft drop: the share for the difficulty (`reach`), more when the needle was off the green
+     // (`zoneReach`: the drop sits up) and when the child's previous stroke was a drop too (`readRepeat`: it is read, so spamming does not pay).
+@@ -347,6 +348,7 @@
+     if(cooldown>0||state.phase!=='rally')return;
+     cooldown=p.swingCooldown;
+     if(state.ball.lastHitter!==1||state.shot?.side===0||!state.contact){miss('turn');return;}
++    returnTapped=true;
+     const half=Math.max(.1,level.timingWindow/2),difference=state.elapsed-state.contact.at;
+     pendingTap=clamp(difference/half,-1,1);pendingUntil=state.elapsed+(R?(rmc.wait??1.1):K&&state.charge>=config.v9.hold.tapSeconds/config.v9.hold.seconds?config.v9.hold.carry.releaseWait:D?(config.v9.deep.buffer[difficulty]??contactConfig.bufferSeconds):contactConfig.bufferSeconds);
+     const hm=state.hitMeter;pendingShot={lob,drop,aim:aim?{...aim}:null,charge:state.charge,needle:R&&hm?.active?{value:hm.value,zone:hm.zone,greenHalf:hm.greenHalf,yellowHalf:hm.yellowHalf,perfectHalf:hm.perfectHalf}:null};state.charge=0;state.players[0].preparing=true;
+@@ -465,6 +467,12 @@
+     state.contactWindow=contactStatus();if(pendingTap!==null)tryHumanHit();
+     // v13: still holding when the ball arrives = the shot fires by itself with the charge held so far (press when the ball leaves the opponent, release in the green).
+     else if(K&&!R&&input.prepare&&state.phase==='rally'&&state.contact?.side===0&&state.ball.lastHitter===1&&state.charge>=config.v9.hold.tapSeconds/config.v9.hold.seconds&&state.contactWindow.eligible&&state.contact.eta<=0){pendingShot={lob,drop,aim:aim?{...aim}:null,charge:state.charge};state.charge=0;shoot(0,0);}
++    // Late kids mode: a missing tap gets one weak return only after the racket physically reaches the ball.
++    // Deliberate strokes keep their timing grade. This fallback has yellow power and safe automatic aim.
++    if(selected.kidsReturnAssist&&difficulty==='easy'&&R&&!returnTapped&&pendingTap===null&&state.phase==='rally'&&state.contact?.side===0&&state.ball.lastHitter===1&&state.contact.eta<=-.1&&state.contactWindow.eligible){
++      returnTapped=true;const w=returnWidths();pendingShot={lob:false,drop:false,aim:{x:0,z:0,manual:false},charge:0,needle:{value:.5+w.yellowHalf*.7,zone:'yellow',assist:true,...w}};
++      state.returnAssists=(state.returnAssists||0)+1;shoot(0,0);
++    }
+     if (state.contact?.side === 1 && shotTime>=level.reaction && contactStatus(1).eligible) {
+       // v23: a soft drop is taken after its bounce, near the top of it (never a volley), so the bounce is always seen.
+       const softReady=!state.contact.soft||(b.bounces===1&&b.vy<=state.contact.soft.hitVy&&b.y>=(sdc.aiMinHeight??.3));
+@@ -477,7 +485,7 @@
+     if (!Number.isFinite(dt) || dt < 0 || state.phase === 'complete') return state;
+     if(input.cancelCharge){state.charge=0;pendingShot=null;pendingTap=null;serveWasDown=false;serveHeld=0;inputWasSwing=false;state.players[0].preparing=false;return state;}
+     // A tap is an edge; held charge is continuous. Consume taps even below one tick.
+-    lob=Boolean(input.lob);drop=Boolean(input.drop);aim=input.aim;const down=Boolean(input.serve),serveTap=down&&!serveWasDown,released=!down&&serveWasDown;serveWasDown=down;if(serveTap){serveHeld=0;serve();}if(down)serveHeld+=Math.max(0,Math.min(dt,config.simulation.maxDelta));if(released&&serveHeld>=config.serve.holdSeconds&&state.phase==='toss')serve();const tap = Boolean(input.swing) && !inputWasSwing; inputWasSwing = Boolean(input.swing);
++    lob=Boolean(input.lob);drop=Boolean(input.drop);aim=selected.kidsReturnAutoAim&&difficulty==='easy'&&state.phase==='rally'?{x:0,z:0,manual:false}:input.aim;const down=Boolean(input.serve),serveTap=down&&!serveWasDown,released=!down&&serveWasDown;serveWasDown=down;if(serveTap){serveHeld=0;serve();}if(down)serveHeld+=Math.max(0,Math.min(dt,config.simulation.maxDelta));if(released&&serveHeld>=config.serve.holdSeconds&&state.phase==='toss')serve();const tap = Boolean(input.swing) && !inputWasSwing; inputWasSwing = Boolean(input.swing);
+ 
+     if (tap) swing();
+     accumulator += Math.min(dt, config.simulation.maxDelta);
+diff --git a/workout/island/minigames/alien-flight-model.mjs b/workout/island/minigames/alien-flight-model.mjs
+--- a/workout/island/minigames/alien-flight-model.mjs
++++ b/workout/island/minigames/alien-flight-model.mjs
+@@ -98,6 +98,8 @@
+  }
+  const pattern=()=>settings.formations?.[(wave-1)%settings.formations.length]||campaign.patterns[(wave-1)%settings.patternKinds];
+  function formation(){
++  // Clearing a wave restores a bounded health floor only when the stage opts in.
++  if(wave>1&&settings.kidsWaveHealthFloor&&(!settings.kidsWaveHealthCheckpoints||settings.kidsWaveHealthCheckpoints.includes(wave)))lives=Math.max(lives,Math.min(maxLives,settings.kidsWaveHealthFloor));
+   formationAge=0;spawned=0;diveTime=balance.tactics.firstDiveSeconds;boltTime=1.5;nextWave=0;
+   const bossWave=settings.boss&&wave===settings.waves,rows=bossWave?Math.min(2,settings.rows):settings.rows,cols=settings.columns,roster=settings.enemyRoster||Array.from({length:settings.enemyKinds},(_,i)=>i),layout=pattern();
+   for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+@@ -114,7 +116,7 @@
+  }
+  function damagePlayer(x,y){
+   if(invulnerable>0)return false;playerHits++;if(powerup===3){signal('shield-hit',x,y,0,.35);return false;}
+-  lives--;invulnerable=balance.invulnerableSeconds;burst(player.x,player.y);signal('player-hit',player.x,player.y,lives,1.1);sound('hit');return true;
++  lives--;invulnerable=settings.kidsInvulnerableSeconds??balance.invulnerableSeconds;burst(player.x,player.y);signal('player-hit',player.x,player.y,lives,1.1);sound('hit');return true;
+  }
+  /** v24: a Vulcan magazine falls from (x,y) when the drop rule allows it (big ship, boss phase, or a kill after the Vulcan was used). */
+  function dropRefill(x,y,info){

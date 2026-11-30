@@ -3,7 +3,7 @@
  * historical held-hit proxy so both measurements can be reproduced. */
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-export async function makeCurrentTennis(repo){
+export async function makeCurrentTennis(repo,{serveOnly=false}={}){
  const {createTennis}=await import(pathToFileURL(path.join(repo,'workout/island/minigames/tennis.mjs')));
  const {seededRandom}=await import(pathToFileURL(path.join(repo,'workout/island/minigames/context.mjs')));
  return function playCurrentTennis({config,stage,seed,profile:p}){
@@ -24,7 +24,7 @@ export async function makeCurrentTennis(repo){
    }else if(s.phase==='rally'&&s.contact?.side===0&&s.ball.lastHitter===1){
     const key=s.contact.at;
     if(key!==shotKey){shotKey=key;plan={see:t+p.reaction*(.8+.4*r()),off:[(r()*2-1)*.7*p.noise,(r()*2-1)*.5*p.noise],press:r()>p.miss,err:(r()+r()-1)*(.06+.16*p.noise),done:false};aimAt=null;}
-    if(t>=plan.see){
+    if(!serveOnly&&t>=plan.see){
      if(t>=nextAim||!aimAt){nextAim=t+p.reaction*.5;aimAt=[s.contact.x+plan.off[0],s.contact.z+plan.off[1]];}
      const me=s.players[0],dx=aimAt[0]-me.x,dz=aimAt[1]-me.z,d=Math.hypot(dx,dz);
      if(d>.3){input.move=dx/d;input.moveZ=dz/d;}
@@ -37,6 +37,6 @@ export async function makeCurrentTennis(repo){
    m.update(dt,input);
   }
   const res=s.result||m.result;
-  return {win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
+  return {assists:s.returnAssists||0,win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
  };
 }

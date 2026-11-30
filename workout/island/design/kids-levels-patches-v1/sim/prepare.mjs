@@ -1,4 +1,4 @@
-import {mkdtempSync, mkdirSync, rmSync} from 'node:fs';
+import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,7 +10,12 @@ export const repository=resolve(bundle,'../../../..');
 export function prepare(){
  const target=mkdtempSync(resolve(tmpdir(),'kids-patches-v1-'));
  try{
-  const paths=['package.json','workout/island/minigames','workout/island/engine','workout/island/extensions','workout/island/data','workout/island/tools','workout/island/tests','workout/island/design/tactics','tests'];
+  const tracked=execFileSync('git',['ls-tree','-r','--name-only',BASE],{cwd:repository,encoding:'utf8',maxBuffer:16*1024*1024}).trim().split('\n');
+  const paths=tracked.filter(p=>p==='package.json'||
+   (/\.(mjs|js|json|css|html)$/.test(p)&&
+    (p.startsWith('tests/')||p.startsWith('workout/js/')||
+     (p.startsWith('workout/island/')&&!p.includes('/verification/')&&
+      (!p.includes('/design/')||/\.(mjs|js)$/.test(p)||p.includes('/design/tactics/')||p.includes('/design/racing-tracks-v2/'))))));
   const archive=spawnSync('git',['archive',BASE,...paths],{cwd:repository,maxBuffer:256*1024*1024});
   if(archive.status!==0)throw Error(String(archive.stderr));
   const unpack=spawnSync('tar',['-xf','-','-C',target],{input:archive.stdout,maxBuffer:1024*1024});
@@ -18,6 +23,7 @@ export function prepare(){
   execFileSync('git',['init','-q'],{cwd:target});
   execFileSync('git',['add','.'],{cwd:target});
   execFileSync('git',['-c','user.name=Patch verifier','-c','user.email=patch-verifier@example.invalid','commit','-qm','Pinned source copy'],{cwd:target});
+  writeFileSync(resolve(target,'.git/kids-patch-base'),BASE+'\n');
   execFileSync('bash',[resolve(bundle,'apply.sh'),target,'--source-copy'],{stdio:'inherit'});
   return target;
  }catch(error){rmSync(target,{recursive:true,force:true});throw error;}
