@@ -99,7 +99,50 @@
   "assets/ui-icons-v2/pressed/resume.svg",
   "assets/ui-icons-v2/pressed/sound.svg",
   "assets/ui-icons-v2/pressed/mute.svg",
-  "assets/ui-icons-v2/pressed/coin.svg"
+  "assets/ui-icons-v2/pressed/coin.svg",
+  "assets/how-to-v1/alien-boss.svg",
+  "assets/how-to-v1/alien-fire.svg",
+  "assets/how-to-v1/alien-missile.svg",
+  "assets/how-to-v1/alien-move.svg",
+  "assets/how-to-v1/alien-vulcan.svg",
+  "assets/how-to-v1/boar-aim.svg",
+  "assets/how-to-v1/boar-boss.svg",
+  "assets/how-to-v1/boar-fire.svg",
+  "assets/how-to-v1/boar-garage.svg",
+  "assets/how-to-v1/fire-approach.svg",
+  "assets/how-to-v1/fire-ladder.svg",
+  "assets/how-to-v1/fire-moving.svg",
+  "assets/how-to-v1/fire-refill.svg",
+  "assets/how-to-v1/fire-sequence.svg",
+  "assets/how-to-v1/fire-spray.svg",
+  "assets/how-to-v1/fire-wind.svg",
+  "assets/how-to-v1/hoops-block.svg",
+  "assets/how-to-v1/hoops-pass.svg",
+  "assets/how-to-v1/hoops-shoot.svg",
+  "assets/how-to-v1/naval-aim.svg",
+  "assets/how-to-v1/naval-air.svg",
+  "assets/how-to-v1/naval-base.svg",
+  "assets/how-to-v1/naval-lock.svg",
+  "assets/how-to-v1/naval-steer.svg",
+  "assets/how-to-v1/naval-torpedo.svg",
+  "assets/how-to-v1/racing-brake.svg",
+  "assets/how-to-v1/racing-nitro.svg",
+  "assets/how-to-v1/racing-pit.svg",
+  "assets/how-to-v1/racing-steer.svg",
+  "assets/how-to-v1/ski-duck.svg",
+  "assets/how-to-v1/ski-jump.svg",
+  "assets/how-to-v1/ski-lane.svg",
+  "assets/how-to-v1/ski-league-boost.svg",
+  "assets/how-to-v1/ski-league-steer.svg",
+  "assets/how-to-v1/ski-league-trick.svg",
+  "assets/how-to-v1/soccer-move.svg",
+  "assets/how-to-v1/soccer-pass.svg",
+  "assets/how-to-v1/soccer-shoot.svg",
+  "assets/how-to-v1/soccer-slide.svg",
+  "assets/how-to-v1/tennis-drop.svg",
+  "assets/how-to-v1/tennis-hit.svg",
+  "assets/how-to-v1/tennis-lob.svg",
+  "assets/how-to-v1/tennis-serve.svg"
  ],
  "shell": [
   "",
@@ -756,6 +799,7 @@
   "ui/game-shell.mjs",
   "ui/hangar-preview.mjs",
   "ui/hoops-club.mjs",
+  "ui/how-to.mjs",
   "ui/interface.mjs",
   "ui/kid-ux-help.mjs",
   "ui/kid-ux-library.mjs",
@@ -4784,6 +4828,178 @@
   "assets/hoops-v8/motion.json": [
    "641ad2755549c80f",
    134664
+  ],
+  "assets/how-to-v1/alien-boss.svg": [
+   "6235daf855bef9cd",
+   7334
+  ],
+  "assets/how-to-v1/alien-fire.svg": [
+   "ffd35be698ef0c6e",
+   8232
+  ],
+  "assets/how-to-v1/alien-missile.svg": [
+   "290d210b503ed5e0",
+   8985
+  ],
+  "assets/how-to-v1/alien-move.svg": [
+   "d1c8efe4a4adb938",
+   5883
+  ],
+  "assets/how-to-v1/alien-vulcan.svg": [
+   "d9ed0f18c27f1f05",
+   10738
+  ],
+  "assets/how-to-v1/boar-aim.svg": [
+   "7bbfb9ee81c5ca43",
+   4211
+  ],
+  "assets/how-to-v1/boar-boss.svg": [
+   "184719386fe52e5f",
+   5803
+  ],
+  "assets/how-to-v1/boar-fire.svg": [
+   "cdb8b515b4a62ecd",
+   5404
+  ],
+  "assets/how-to-v1/boar-garage.svg": [
+   "267dbd70f4a3ca3b",
+   5503
+  ],
+  "assets/how-to-v1/fire-approach.svg": [
+   "40aac6707ce9d4ec",
+   5121
+  ],
+  "assets/how-to-v1/fire-ladder.svg": [
+   "459acd049a8a697c",
+   6270
+  ],
+  "assets/how-to-v1/fire-moving.svg": [
+   "9c420c54b176b6e8",
+   6403
+  ],
+  "assets/how-to-v1/fire-refill.svg": [
+   "423060826a0d69d2",
+   5875
+  ],
+  "assets/how-to-v1/fire-sequence.svg": [
+   "9e9871a3f7ddbe01",
+   9294
+  ],
+  "assets/how-to-v1/fire-spray.svg": [
+   "8f04397cde743b7b",
+   6134
+  ],
+  "assets/how-to-v1/fire-wind.svg": [
+   "9f3a7066b57b488a",
+   6787
+  ],
+  "assets/how-to-v1/hoops-block.svg": [
+   "4fede1444bff869c",
+   7319
+  ],
+  "assets/how-to-v1/hoops-pass.svg": [
+   "91a4e218ea157d11",
+   6868
+  ],
+  "assets/how-to-v1/hoops-shoot.svg": [
+   "7695818d734b2735",
+   8681
+  ],
+  "assets/how-to-v1/naval-aim.svg": [
+   "b2c302cbaf0ff68a",
+   5739
+  ],
+  "assets/how-to-v1/naval-air.svg": [
+   "e029aa09e096020e",
+   4873
+  ],
+  "assets/how-to-v1/naval-base.svg": [
+   "d08abb9a68acb76a",
+   5667
+  ],
+  "assets/how-to-v1/naval-lock.svg": [
+   "7a236058e457c089",
+   7081
+  ],
+  "assets/how-to-v1/naval-steer.svg": [
+   "7337cf057298ec5c",
+   4174
+  ],
+  "assets/how-to-v1/naval-torpedo.svg": [
+   "bd002ec1c95897a2",
+   5514
+  ],
+  "assets/how-to-v1/racing-brake.svg": [
+   "38f03ceba2e646cc",
+   5116
+  ],
+  "assets/how-to-v1/racing-nitro.svg": [
+   "cb2a2f901caee2b6",
+   5009
+  ],
+  "assets/how-to-v1/racing-pit.svg": [
+   "581ab5445ef77160",
+   5513
+  ],
+  "assets/how-to-v1/racing-steer.svg": [
+   "605d2a7360fce201",
+   4759
+  ],
+  "assets/how-to-v1/ski-duck.svg": [
+   "fc2ca46090e2b5cd",
+   4503
+  ],
+  "assets/how-to-v1/ski-jump.svg": [
+   "a48724eb42b0b349",
+   3821
+  ],
+  "assets/how-to-v1/ski-lane.svg": [
+   "bb70b240bab9b6db",
+   3773
+  ],
+  "assets/how-to-v1/ski-league-boost.svg": [
+   "868fe35e7e74f52d",
+   4776
+  ],
+  "assets/how-to-v1/ski-league-steer.svg": [
+   "2cf5cee911f89144",
+   4526
+  ],
+  "assets/how-to-v1/ski-league-trick.svg": [
+   "f05f669d10174fdf",
+   5418
+  ],
+  "assets/how-to-v1/soccer-move.svg": [
+   "4b26b4676f276929",
+   5067
+  ],
+  "assets/how-to-v1/soccer-pass.svg": [
+   "021fc4dc94c97a5a",
+   6687
+  ],
+  "assets/how-to-v1/soccer-shoot.svg": [
+   "d61c807883f5ae5f",
+   7153
+  ],
+  "assets/how-to-v1/soccer-slide.svg": [
+   "33e5501d60023edb",
+   7250
+  ],
+  "assets/how-to-v1/tennis-drop.svg": [
+   "e391a7e395255b2b",
+   6678
+  ],
+  "assets/how-to-v1/tennis-hit.svg": [
+   "4920bb53c473a988",
+   7728
+  ],
+  "assets/how-to-v1/tennis-lob.svg": [
+   "e7b27c915037af35",
+   6652
+  ],
+  "assets/how-to-v1/tennis-serve.svg": [
+   "4a4edd7b9955c2f5",
+   8233
   ],
   "assets/icons/apple-touch-icon.png": [
    "8662453487f5bb0d",
@@ -10278,8 +10494,8 @@
    62159
   ],
   "ui/activity.mjs": [
-   "d742b2e4766701c0",
-   65465
+   "8b01d0ea74d55ddf",
+   66955
   ],
   "ui/adventure-emblems.mjs": [
    "6e2ff4a4c44139ab",
@@ -10364,6 +10580,10 @@
   "ui/hoops-club.mjs": [
    "8165588b0cd82aa8",
    11333
+  ],
+  "ui/how-to.mjs": [
+   "57b00b9ae300a99b",
+   13538
   ],
   "ui/interface.mjs": [
    "7141794177d37a0c",

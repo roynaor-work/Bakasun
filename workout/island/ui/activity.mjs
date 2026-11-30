@@ -31,6 +31,7 @@ import { kidUx } from '../kid-ux.mjs?v=island-v2-20261107-30';
 import { gameGuide, helpReplay } from './kid-ux-help.mjs?v=island-v2-20261107-30';
 import './kid-ux-library.mjs?v=island-v2-20261107-30';
 import { pinResultActions, wrapResultOffer } from './kid-ux-result.mjs?v=island-v2-20261107-30';
+import {howToOn,howToGate,markHowToSeen,howToAll,hasHowTo,showHowTo,howToButton} from './how-to.mjs?v=island-v2-20261107-30';
 
 import {pitAutoEnabled,racingV24Flags} from '../minigames/racing-v24.mjs?v=island-v2-20261107-30';
 import {navalRadarV241,navalAirEndV241} from '../minigames/naval-v241.mjs?v=island-v2-20261107-30';
@@ -177,6 +178,7 @@ export class ActivityInterface {
     hero.append(el('p','adventure-game-category',art.category));dialog.append(hero);
     const actions=el('div','adventure-home-actions');
     actions.append(kitPrimary(this.playButton(id,'game-play',()=>this.stages(id))),button('איך לשחק','game-help',()=>this.intro(id)),button('שדרוגים','equipment-shop',()=>this.gameUpgrades(id)));
+    if(howToOn()&&hasHowTo(id))actions.append(this.howToReplay(id));
     if(id==='fireRescue')fireBonusHome(this,actions); // 13/11/2026 fire v23: water targets and inside the building (`?fireTargets=0`, `?fireInterior=0`)
     dialog.append(actions,button('כל המשחקים','game-library-back',()=>this.menu(),'adventure-back'));
   }
@@ -360,6 +362,7 @@ export class ActivityInterface {
       details.append(el('summary','','הוראות נוספות'),this.helpLines(id,rescue),this.quietHelp(id,rescue));
       const actions=el('div','kid-ux-intro-actions');
       actions.append(play,again);
+      if(howToOn()&&hasHowTo(id))actions.append(this.howToReplay(id));
       dialog.append(guide.node,details,actions);
     }else{
       const opening=kitIntro(id);
@@ -368,6 +371,7 @@ export class ActivityInterface {
         card.append(opening);dialog.append(card);
       }
       dialog.append(this.helpLines(id,rescue),this.quietHelp(id,rescue),play,again);
+      if(howToOn()&&hasHowTo(id))dialog.append(this.howToReplay(id));
     }
     if(kidUx('006')){
       const stop=helpReplay({
@@ -390,9 +394,24 @@ export class ActivityInterface {
     if(this.requireBuilding(id))return;
     if(!this.engine.state.instructionsSeen.includes(id))this.intro(id,eventId,stage);else this.launch(id,eventId,stage);
   }
+  /** How-to demos without words (ui/how-to.mjs, ?howTo=0 off): before a stage whose demos were not seen yet, a looping
+   * demo player covers the screen and the game launches when it ends or is skipped. Not for restarts, drills or fire bonus modes. */
+  howToBefore(id,eventId,stageNumber,drill,rescue){
+    if(!howToOn()||drill||rescue?.attempts||rescue?.howToDone)return false;
+    const league=Boolean(rescue?.alpineLeague);
+    const stage=league?rescue.alpineLeague:rescue?.league?1:(stageNumber??this.engine.state.minigameProgress?.[id]?.stage??1);
+    const {ids,key}=howToGate(id,stage,{league});
+    if(!ids.length)return false;
+    markHowToSeen(key);
+    this.stopHelp?.();this.stopHelp=null;
+    this.howToShown=showHowTo({root:this.ui.modalRoot,ids,onDone:()=>{this.howToShown=null;this.launch(id,eventId,stageNumber,drill,{...rescue,howToDone:true});}});
+    return true;
+  }
+  howToReplay(id){return howToButton(id,()=>{this.howToShown?.close?.();this.howToShown=showHowTo({root:this.ui.modalRoot,ids:howToAll(id),replay:true,onDone:()=>{this.howToShown=null;}});});}
   launch(id,eventId,stageNumber,drill,rescue={attempts:0,lite:false}) {
     if(id==='navalDuel')ensureNavalTheme();
     if(this.requireBuilding(id))return;
+    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return;
     // Switching from instructions must retain the event's playing state.
     this.stopHelp?.();
     this.stopHelp=null;
