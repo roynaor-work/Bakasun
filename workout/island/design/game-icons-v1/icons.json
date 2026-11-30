@@ -1,0 +1,482 @@
+[
+  {
+    "id": "pass",
+    "group": "sports",
+    "aria_label": "מסירה",
+    "recommended_use": "העברת כדור לחבר לקבוצה"
+  },
+  {
+    "id": "kick",
+    "group": "sports",
+    "aria_label": "בעיטה",
+    "recommended_use": "בעיטה לשער"
+  },
+  {
+    "id": "sprint",
+    "group": "sports",
+    "aria_label": "ריצה מהירה",
+    "recommended_use": "הפעלת ריצה מהירה"
+  },
+  {
+    "id": "tackle",
+    "group": "sports",
+    "aria_label": "תיקול",
+    "recommended_use": "ניסיון חטיפת כדור ברגל"
+  },
+  {
+    "id": "switch-player",
+    "group": "sports",
+    "aria_label": "החלפת שחקן",
+    "recommended_use": "בחירת חבר אחר בקבוצה"
+  },
+  {
+    "id": "throw",
+    "group": "sports",
+    "aria_label": "זריקה",
+    "recommended_use": "שחרור כדור מהיד"
+  },
+  {
+    "id": "jump",
+    "group": "sports",
+    "aria_label": "קפיצה",
+    "recommended_use": "ניתור מעל מכשול"
+  },
+  {
+    "id": "block",
+    "group": "sports",
+    "aria_label": "חסימה",
+    "recommended_use": "חסימת כדור בידיים"
+  },
+  {
+    "id": "dribble",
+    "group": "sports",
+    "aria_label": "כדרור",
+    "recommended_use": "כדרור בכדורסל"
+  },
+  {
+    "id": "shoot-hoop",
+    "group": "sports",
+    "aria_label": "קליעה לסל",
+    "recommended_use": "זריקה לכיוון הסל"
+  },
+  {
+    "id": "header",
+    "group": "sports",
+    "aria_label": "נגיחה",
+    "recommended_use": "נגיחה בכדורגל"
+  },
+  {
+    "id": "goal",
+    "group": "sports",
+    "aria_label": "שער",
+    "recommended_use": "סימון שער שהובקע"
+  },
+  {
+    "id": "goalkeeper",
+    "group": "sports",
+    "aria_label": "שוער",
+    "recommended_use": "בחירת תפקיד השוער"
+  },
+  {
+    "id": "slide",
+    "group": "sports",
+    "aria_label": "החלקה",
+    "recommended_use": "החלקה מתחת למכשול"
+  },
+  {
+    "id": "aim",
+    "group": "sports",
+    "aria_label": "כוונון",
+    "recommended_use": "בחירת כיוון לפני פעולה"
+  },
+  {
+    "id": "whistle",
+    "group": "sports",
+    "aria_label": "שריקה",
+    "recommended_use": "סימון התחלה או עבירה"
+  },
+  {
+    "id": "accelerate",
+    "group": "racing",
+    "aria_label": "האצה",
+    "recommended_use": "הגברת מהירות הרכב"
+  },
+  {
+    "id": "brake",
+    "group": "racing",
+    "aria_label": "בלימה",
+    "recommended_use": "האטת הרכב"
+  },
+  {
+    "id": "drift",
+    "group": "racing",
+    "aria_label": "דריפט",
+    "recommended_use": "החלקת הרכב בסיבוב"
+  },
+  {
+    "id": "boost",
+    "group": "racing",
+    "aria_label": "בוסט",
+    "recommended_use": "תוספת מהירות קצרה"
+  },
+  {
+    "id": "gear-shift",
+    "group": "racing",
+    "aria_label": "החלפת הילוך",
+    "recommended_use": "שינוי הילוך ברכב"
+  },
+  {
+    "id": "tires",
+    "group": "racing",
+    "aria_label": "צמיגים",
+    "recommended_use": "שדרוג אחיזת הכביש"
+  },
+  {
+    "id": "cargo",
+    "group": "racing",
+    "aria_label": "מטען",
+    "recommended_use": "איסוף או נשיאת ארגז"
+  },
+  {
+    "id": "fuel",
+    "group": "racing",
+    "aria_label": "דלק",
+    "recommended_use": "מילוי דלק לרכב"
+  },
+  {
+    "id": "steer",
+    "group": "racing",
+    "aria_label": "היגוי",
+    "recommended_use": "שליטה בכיוון הנסיעה"
+  },
+  {
+    "id": "reverse",
+    "group": "racing",
+    "aria_label": "נסיעה לאחור",
+    "recommended_use": "הפעלת נסיעה לאחור"
+  },
+  {
+    "id": "repair",
+    "group": "racing",
+    "aria_label": "תיקון",
+    "recommended_use": "תיקון נזק לרכב"
+  },
+  {
+    "id": "race-flag",
+    "group": "racing",
+    "aria_label": "סיום מרוץ",
+    "recommended_use": "קו הסיום של מרוץ"
+  },
+  {
+    "id": "battery-charge",
+    "group": "racing",
+    "aria_label": "טעינה",
+    "recommended_use": "טעינת סוללת הרכב"
+  },
+  {
+    "id": "fire-shot",
+    "group": "space-ships",
+    "aria_label": "ירי",
+    "recommended_use": "שיגור קליע בודד"
+  },
+  {
+    "id": "laser",
+    "group": "space-ships",
+    "aria_label": "לייזר",
+    "recommended_use": "ירי קרן רציפה"
+  },
+  {
+    "id": "shield",
+    "group": "space-ships",
+    "aria_label": "מגן",
+    "recommended_use": "הפעלת הגנה זמנית"
+  },
+  {
+    "id": "missile",
+    "group": "space-ships",
+    "aria_label": "טיל",
+    "recommended_use": "שיגור טיל מונחה"
+  },
+  {
+    "id": "switch-weapon",
+    "group": "space-ships",
+    "aria_label": "החלפת נשק",
+    "recommended_use": "מעבר לסוג ירי אחר"
+  },
+  {
+    "id": "lives",
+    "group": "space-ships",
+    "aria_label": "חיים",
+    "recommended_use": "מספר ניסיונות שנותרו"
+  },
+  {
+    "id": "bomb",
+    "group": "space-ships",
+    "aria_label": "פצצה",
+    "recommended_use": "הפעלת פיצוץ באזור"
+  },
+  {
+    "id": "rocket",
+    "group": "space-ships",
+    "aria_label": "שיגור חללית",
+    "recommended_use": "המראה או שיגור חללית"
+  },
+  {
+    "id": "spaceship",
+    "group": "space-ships",
+    "aria_label": "חללית",
+    "recommended_use": "בחירת חללית"
+  },
+  {
+    "id": "ship",
+    "group": "space-ships",
+    "aria_label": "ספינה",
+    "recommended_use": "בחירת ספינה"
+  },
+  {
+    "id": "anchor",
+    "group": "space-ships",
+    "aria_label": "עוגן",
+    "recommended_use": "עצירת הספינה במים"
+  },
+  {
+    "id": "radar",
+    "group": "space-ships",
+    "aria_label": "רדאר",
+    "recommended_use": "איתור עצמים מסביב"
+  },
+  {
+    "id": "torpedo",
+    "group": "space-ships",
+    "aria_label": "טורפדו",
+    "recommended_use": "שיגור מתחת למים"
+  },
+  {
+    "id": "reload",
+    "group": "space-ships",
+    "aria_label": "טעינה מחדש",
+    "recommended_use": "מילוי התחמושת"
+  },
+  {
+    "id": "hydrant",
+    "group": "rescue-pursuit",
+    "aria_label": "ברז כיבוי",
+    "recommended_use": "חיבור צינור למקור מים"
+  },
+  {
+    "id": "fire",
+    "group": "rescue-pursuit",
+    "aria_label": "אש",
+    "recommended_use": "סימון שריפה לכיבוי"
+  },
+  {
+    "id": "radio",
+    "group": "rescue-pursuit",
+    "aria_label": "מכשיר קשר",
+    "recommended_use": "קבלת קריאה או קשר עם הצוות"
+  },
+  {
+    "id": "track",
+    "group": "rescue-pursuit",
+    "aria_label": "מעקב",
+    "recommended_use": "עקבות למעקב אחרי פושע"
+  },
+  {
+    "id": "turn-left",
+    "group": "rescue-pursuit",
+    "aria_label": "פנייה שמאלה",
+    "recommended_use": "פנייה פיזית שמאלה בדרך"
+  },
+  {
+    "id": "turn-right",
+    "group": "rescue-pursuit",
+    "aria_label": "פנייה ימינה",
+    "recommended_use": "פנייה פיזית ימינה בדרך"
+  },
+  {
+    "id": "hose",
+    "group": "rescue-pursuit",
+    "aria_label": "צינור מים",
+    "recommended_use": "הפעלת צינור לכיבוי אש"
+  },
+  {
+    "id": "extinguisher",
+    "group": "rescue-pursuit",
+    "aria_label": "מטף",
+    "recommended_use": "כיבוי אש קטנה"
+  },
+  {
+    "id": "water-drop",
+    "group": "rescue-pursuit",
+    "aria_label": "מים",
+    "recommended_use": "כמות מים זמינה"
+  },
+  {
+    "id": "rescue",
+    "group": "rescue-pursuit",
+    "aria_label": "חילוץ",
+    "recommended_use": "הגעה לאדם שצריך עזרה"
+  },
+  {
+    "id": "pursuit",
+    "group": "rescue-pursuit",
+    "aria_label": "מרדף",
+    "recommended_use": "מעקב מהיר אחרי היעד"
+  },
+  {
+    "id": "handcuffs",
+    "group": "rescue-pursuit",
+    "aria_label": "אזיקים",
+    "recommended_use": "לכידת הפושע"
+  },
+  {
+    "id": "siren",
+    "group": "rescue-pursuit",
+    "aria_label": "צופר אזהרה",
+    "recommended_use": "קריאת חירום או התראה"
+  },
+  {
+    "id": "pause",
+    "group": "general",
+    "aria_label": "השהיה",
+    "recommended_use": "עצירת המשחק לזמן קצר"
+  },
+  {
+    "id": "resume",
+    "group": "general",
+    "aria_label": "המשך",
+    "recommended_use": "המשך המשחק לאחר השהיה"
+  },
+  {
+    "id": "sound",
+    "group": "general",
+    "aria_label": "צליל",
+    "recommended_use": "הפעלת צלילי המשחק"
+  },
+  {
+    "id": "mute",
+    "group": "general",
+    "aria_label": "השתקה",
+    "recommended_use": "כיבוי צלילי המשחק"
+  },
+  {
+    "id": "help",
+    "group": "general",
+    "aria_label": "עזרה",
+    "recommended_use": "פתיחת הדגמה חזותית"
+  },
+  {
+    "id": "home",
+    "group": "general",
+    "aria_label": "בית",
+    "recommended_use": "חזרה למסך הבית"
+  },
+  {
+    "id": "star",
+    "group": "general",
+    "aria_label": "כוכב",
+    "recommended_use": "הישג או דירוג שלב"
+  },
+  {
+    "id": "coin",
+    "group": "general",
+    "aria_label": "מטבע",
+    "recommended_use": "תגמול כספי במשחק"
+  },
+  {
+    "id": "heart",
+    "group": "general",
+    "aria_label": "לב",
+    "recommended_use": "בריאות שנותרה"
+  },
+  {
+    "id": "clock",
+    "group": "general",
+    "aria_label": "שעון",
+    "recommended_use": "הצגת זמן שנותר"
+  },
+  {
+    "id": "lock",
+    "group": "general",
+    "aria_label": "נעול",
+    "recommended_use": "תוכן שאינו זמין עדיין"
+  },
+  {
+    "id": "download",
+    "group": "general",
+    "aria_label": "הורדה",
+    "recommended_use": "שמירת תוכן לשימוש ללא חיבור"
+  },
+  {
+    "id": "update",
+    "group": "general",
+    "aria_label": "עדכון",
+    "recommended_use": "רענון לגרסה חדשה"
+  },
+  {
+    "id": "warning",
+    "group": "general",
+    "aria_label": "אזהרה",
+    "recommended_use": "מצב שדורש תשומת לב"
+  },
+  {
+    "id": "check",
+    "group": "general",
+    "aria_label": "אישור",
+    "recommended_use": "אישור בחירה או הצלחה"
+  },
+  {
+    "id": "close",
+    "group": "general",
+    "aria_label": "סגירה",
+    "recommended_use": "סגירת חלון או ביטול בחירה"
+  },
+  {
+    "id": "restart",
+    "group": "general",
+    "aria_label": "התחלה מחדש",
+    "recommended_use": "התחלת הניסיון מחדש"
+  },
+  {
+    "id": "settings",
+    "group": "general",
+    "aria_label": "הגדרות",
+    "recommended_use": "פתיחת הגדרות המשחק"
+  },
+  {
+    "id": "trophy",
+    "group": "general",
+    "aria_label": "גביע",
+    "recommended_use": "הצגת ניצחון או שיא"
+  },
+  {
+    "id": "map",
+    "group": "general",
+    "aria_label": "מפה",
+    "recommended_use": "בחירת מסלול או שלב במפה"
+  },
+  {
+    "id": "back",
+    "group": "general",
+    "aria_label": "חזרה",
+    "recommended_use": "חזרה למסך הקודם"
+  },
+  {
+    "id": "next",
+    "group": "general",
+    "aria_label": "הבא",
+    "recommended_use": "מעבר לשלב הבא"
+  },
+  {
+    "id": "tap",
+    "group": "general",
+    "aria_label": "נגיעה",
+    "recommended_use": "סימון המקום ללחיצה"
+  },
+  {
+    "id": "swipe",
+    "group": "general",
+    "aria_label": "החלקת אצבע",
+    "recommended_use": "מחוות החלקה על המסך"
+  }
+]
