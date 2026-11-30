@@ -39,9 +39,13 @@ async function ranged(request,hit){
   if(start>=size||start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+size}});
   return new Response(blob.slice(start,end+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':hit.headers.get('content-type')||'video/mp4','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+size,'Accept-Ranges':'bytes'}});
 }
-self.addEventListener('install',()=>self.skipWaiting());
+/* A worker that only replaces its own script (same URL: new worker code published while the device still runs an
+ * older release) keeps the other island caches. One of them may be the next release that the page is preparing
+ * right now; dropping it leaves the device without its game packages (upgrade proof v25.5). */
+let SAME_URL_UPDATE=false;
+self.addEventListener('install',()=>{try{SAME_URL_UPDATE=self.registration.active?.scriptURL===self.location.href;}catch{}self.skipWaiting();});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  for(const name of await caches.keys())if((name.startsWith('island-assets-')||name.startsWith('island-soccer-'))&&name!==CACHE)await caches.delete(name);
+  if(!SAME_URL_UPDATE)for(const name of await caches.keys())if((name.startsWith('island-assets-')||name.startsWith('island-soccer-'))&&name!==CACHE)await caches.delete(name);
   await self.clients.claim();
 })()));
 async function fetchWithTimeout(request,ms){
