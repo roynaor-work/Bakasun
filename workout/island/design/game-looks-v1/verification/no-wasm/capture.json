@@ -1,0 +1,76 @@
+{
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "chromium": "151.0.7922.173",
+  "playwright": "1.62.0",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "webAssembly": "unavailable",
+  "transport": "Playwright route.fulfill from disk",
+  "games": {
+    "aliens": {
+      "file": "aliens.png",
+      "bytes": 218810,
+      "sha256": "b1898d56209482340b9fd34b6566f005985d9bce88a26c37f5941ae3c6568aaf",
+      "state": {
+        "stage": 1,
+        "wave": 1,
+        "time": 2.5331,
+        "shots": 2,
+        "visibleEnemies": 12,
+        "render": "three",
+        "models": {
+          "requested": 6,
+          "loaded": 6,
+          "failed": 0
+        }
+      },
+      "external": [],
+      "blockedWasm": [],
+      "missing": [],
+      "pageErrors": [
+        "Alpine Draco requires WebAssembly"
+      ]
+    },
+    "naval-battle": {
+      "file": "naval-battle.png",
+      "bytes": 292869,
+      "sha256": "b804e21ae1a60fbd5beb9d4ae3f64094774911a407ee50aadb401d75e54a188c",
+      "state": {
+        "stage": 3,
+        "time": 0.6498999999999978,
+        "shots": 1,
+        "flight": true,
+        "render": "three",
+        "models": {
+          "requested": 2,
+          "loaded": 2,
+          "failed": 0
+        }
+      },
+      "external": [],
+      "blockedWasm": [],
+      "missing": [],
+      "pageErrors": [
+        "Basketball Draco requires WebAssembly"
+      ]
+    },
+    "boar-island": {
+      "file": "boar-island.png",
+      "bytes": 379187,
+      "sha256": "7494b19166d30ce27ec6513f3d9c1806f2031c4c311b9648a2360404eb301586",
+      "state": {
+        "stage": 1,
+        "targets": 6,
+        "time": 17.050000000000004,
+        "frostOpacity": 1,
+        "render": "three"
+      },
+      "external": [],
+      "blockedWasm": [],
+      "missing": [],
+      "pageErrors": []
+    }
+  }
+}
