@@ -9,10 +9,13 @@ export const TOPICS = ['numbers','operations','groups','geometry','measurement',
 export const LABELS = ['מִסְפָּרִים וּסְפִירָה','פְּעֻלּוֹת חֶשְׁבּוֹן','קְבוּצוֹת, כֶּפֶל וְחִלּוּק','גֵּאוֹמֶטְרִיָּה','מְדִידוֹת','שְׁבָרִים וַאֲחוּזִים','עֵרֶךְ הַמָּקוֹם','נְתוּנִים וּגְרָפִים','חֲשִׁיבָה וּתְבָנִיּוֹת','בְּעָיוֹת מִלּוּלִיּוֹת'];
 const C = (value, error) => ({value, error});
 const scalar = value => typeof value === 'object' ? value : N(value);
-const shown = value => scalar(value).display;
 const plain = s => ({display:s, speech:s});
-const plusWrong = (a,b) => [C(Math.abs(a-b),'subtract-instead-of-add'), C(a+b-1,'count-start-twice'), C(a+b+1,'one-extra-count'), C(a,'ignore-second-quantity')];
-const minusWrong = (a,b) => [C(a+b,'add-instead-of-subtract'),C(a-b+1,'include-start-in-count'),C(a-b-1,'one-extra-subtraction'),C(b,'report-removed-quantity')];
+const plusWrong = (a,b) => !Number.isInteger(a)||!Number.isInteger(b)
+  ? [C(Math.abs(a-b),'subtract-instead-of-add'),C(a+b*10,'misalign-decimal-one-place'),C(a+b*100,'misalign-decimal-two-places'),C(a,'ignore-second-quantity')]
+  : [C(Math.abs(a-b),'subtract-instead-of-add'), C(a+b-1,'count-start-twice'), C(a+b+1,'one-extra-count'), C(a,'ignore-second-quantity')];
+const minusWrong = (a,b) => !Number.isInteger(a)||!Number.isInteger(b)
+  ? [C(a+b,'add-instead-of-subtract'),C(a-b/10,'misalign-decimal-one-place'),C(a-b/100,'misalign-decimal-two-places'),C(b,'report-removed-quantity')]
+  : [C(a+b,'add-instead-of-subtract'),C(a-b+1,'include-start-in-count'),C(a-b-1,'one-extra-subtraction'),C(b,'report-removed-quantity')];
 const timesWrong = (a,b) => [C(a+b,'add-instead-of-multiply'),C((a-1)*b,'omit-one-group'),C(a*(b-1),'omit-one-in-each-group'),C((a+1)*b,'include-extra-group'),C(a*b+1,'one-extra-count')];
 const H = {
   count:'סִפְרוּ בְּסֵדֶר וּבִדְקוּ אֶת גֹּדֶל הַצַּעַד.',
@@ -33,12 +36,14 @@ function exercise(topic, family, age, d) {
     prompt=p; result=r; wrong=w; rule=op; args=values; hint=plain(h); explanation=e;
   };
   const calc = (p,a,op,b,w,h) => {
-    const r = op==='+' ? a+b : op==='−' ? a-b : op==='×' ? a*b : a/b;
-    set(p,r,w,op,[a,b],h,equation(a,op,b,r));
+    const raw = op==='+' ? a+b : op==='−' ? a-b : op==='×' ? a*b : a/b;
+    const r=Math.round(raw*1e6)/1e6;
+    const e=age<=7&&op==='×'?(a===1?R`יֵשׁ קְבוּצָה אַחַת שֶׁל ${N(b)}. בְּסַךְ הַכֹּל ${N(r)}.`:R`מְצָרְפִים ${N(a)} קְבוּצוֹת שֶׁל ${N(b)}. בְּסַךְ הַכֹּל ${N(r)}.`):age<=7&&op==='÷'?R`בּוֹדְקִים אֶת הַחֲלֻקָּה: ${N(b)} פְּעָמִים ${N(r)} הֵן ${N(a)}.`:equation(a,op,b,r);
+    set(p,r,w,op,[a,b],h,e);
   };
   const scale = [1,10,100,1000,10000,20000,50000][aIndex];
-  const x = age===6 ? 4+d+family : scale+(13+family*3)*d;
-  const y = age===6 ? d+1 : (age===7 ? 5+2*d : 17+3*d);
+  const x = topic==='operations'&&age>=11 ? (age===11?3:12)+family+d/10 : age===6 ? 4+d+family : scale+(13+family*3)*d;
+  const y = topic==='operations'&&age>=11 ? (d+1)/100 : age===6 ? d+1 : (age===7 ? 5+2*d : 17+3*d);
 
   if (topic==='numbers') {
     const b = [3,27,113,1207,12317,123407,523417][aIndex]+d*(age===6?2:11)+family;
@@ -70,9 +75,9 @@ function exercise(topic, family, age, d) {
     if(family===1) set(R`בַּמִּסְפָּר ${N(n)}, אֵיזוֹ סִפְרָה מְצַיֶּנֶת קְבוּצוֹת שֶׁל ${N(p)}?`,digit,[C(units,'read-units-instead'),C(digit*p,'confuse-digit-and-value'),C(digit+1,'advance-digit'),C(n,'report-whole-number')],'digit',[n,p],H.place,R`מְחַלְּקִים לִקְבוּצוֹת שֶׁל ${N(p)}. הַסִּפְרָה בַּמָּקוֹם הַמְּבֻקָּשׁ הִיא ${N(digit)}.`);
     if(family===2) calc(R`בַּמִּסְפָּר ${N(n)}, מָה עֵרֶךְ הַסִּפְרָה בִּמְקוֹם הַ־${N(p)}?`,digit,'×',p,[C(digit,'ignore-place'),C(p,'ignore-digit'),C(digit*p*10,'shift-place-left'),C(digit+p,'add-instead-of-place')],H.place);
     if(family===3) {
-      const t=age===6?1:2+aIndex+d, u=age===6?d:d+2;
+      const t=age===6?1:2+aIndex+d, u=age===6?d+1:d+2;
       const r=t*10+u;
-      set(R`כַּמָּה הֵן ${N(t)} עֲשָׂרוֹת וְעוֹד ${N(u)} אֲחָדוֹת?`,r,[C(t+u,'add-digits-without-place'),C(u*10+t,'swap-tens-and-units'),C(t*10,'omit-units'),C(u,'omit-tens')],'compose',[t,10,u],H.place,R`כָּל עֲשֶׂרֶת הִיא ${N(10)}. מְצָרְפִים ${N(t*10)} וְעוֹד ${N(u)} וּמְקַבְּלִים ${N(r)}.`);
+      set((t===1?R`כַּמָּה הֵן עֲשֶׂרֶת אַחַת וְעוֹד ${N(u)} אֲחָדוֹת?`:R`כַּמָּה הֵן ${N(t)} עֲשָׂרוֹת וְעוֹד ${N(u)} אֲחָדוֹת?`),r,[C(t+u,'add-digits-without-place'),C(u*10+t,'swap-tens-and-units'),C(t*10,'omit-units'),C(u,'omit-tens')],'compose',[t,10,u],H.place,R`כָּל עֲשֶׂרֶת הִיא ${N(10)}. מְצָרְפִים ${N(t*10)} וְעוֹד ${N(u)} וּמְקַבְּלִים ${N(r)}.`);
     }
     if(family===4) {
       const step=age===6?1:p;
@@ -114,16 +119,16 @@ function exercise(topic, family, age, d) {
       calc(R`מְסַדְּרִים ${N(c)} שׁוּרוֹת, וּבְכָל שׁוּרָה ${N(a)} קֻבִּיּוֹת. כַּמָּה קֻבִּיּוֹת יֵשׁ?`,c,'×',a,timesWrong(c,a),H.group);
     }
     if(family===5) {
-      if(age<=8) { const count=(age-6)*3+d; calc(R`בַּקֻּפְסָה ${N(count)} שְׁלָשׁוֹת שֶׁל חֲרוּזִים. כַּמָּה חֲרוּזִים בַּקֻּפְסָה?`,count,'×',3,timesWrong(count,3),H.group); }
+      if(age<=8) { const count=(age-6)*3+d+1; calc(R`בַּקֻּפְסָה ${N(count)} שְׁלָשׁוֹת שֶׁל חֲרוּזִים. כַּמָּה חֲרוּזִים בַּקֻּפְסָה?`,count,'×',3,timesWrong(count,3),H.group); }
       else {
-        const remainder=d, total=a*b+remainder;
-        set(R`מְחַלְּקִים ${N(total)} קֻבִּיּוֹת לִקְבוּצוֹת שֶׁל ${N(b)}. כַּמָּה קֻבִּיּוֹת יִשָּׁאֲרוּ?`,remainder,[C(a,'report-quotient-not-remainder'),C(b-remainder,'report-shortfall-to-next-group'),C(total-b,'remove-one-group-only'),C(0,'ignore-remainder')],'remainder',[total,b],H.divide,R`יוֹצְרוֹת ${N(a)} קְבוּצוֹת שְׁלֵמוֹת. נִשְׁאֲרוֹת ${N(remainder)} קֻבִּיּוֹת.`);
+        const remainder=d+1, total=a*b+remainder;
+        set(R`מְחַלְּקִים ${N(total)} קֻבִּיּוֹת לִקְבוּצוֹת שֶׁל ${N(b)}. כַּמָּה קֻבִּיּוֹת יִשָּׁאֲרוּ?`,remainder,[C(a,'report-quotient-not-remainder'),C(b-remainder,'report-shortfall-to-next-group'),C(total-b,'remove-one-group-only'),C(0,'ignore-remainder')],'remainder',[total,b],H.divide,R`נוֹצָרוֹת ${N(a)} קְבוּצוֹת שְׁלֵמוֹת. נִשְׁאֲרוֹת ${N(remainder)} קֻבִּיּוֹת.`);
       }
     }
   }
   if(topic==='parts') {
     const den=age<=7?2:age===8?4:age===9?6:age===10?8:10;
-    const total=(age-5+d)*den*2;
+    const total=(age<=7?(age-6)*3+d+1:age-5+d)*den*2;
     if(family===0) {
       if(age===12) {
         const amount=100+100*d, percent=10*d;
@@ -139,7 +144,7 @@ function exercise(topic, family, age, d) {
         const wholes=(age-6)*3+d+1;
         calc(R`כַּמָּה חֲצָאִים יֵשׁ בְּ־${N(wholes)} עוּגוֹת שְׁלֵמוֹת?`,wholes,'×',2,timesWrong(wholes,2),H.part);
       } else {
-        const a=d, b=d+1, denom=age===9?8:age===10?12:20;
+        const a=d, b=d+1, denom=age===9?8:age===10?12:age===11?20:24;
         set(R`חַשְּׁבוּ: ${F(a,denom)} + ${F(b,denom)}.`,F(a+b,denom),[C(F(a+b,2*denom),'add-denominators'),C(F(b-a,denom),'subtract-numerators'),C(F(a+b+1,denom),'extra-numerator-unit')],'fraction-add',[a,b,denom],H.part,R`הַמְּכַנֶּה נִשְׁאָר ${N(denom)}. מְחַבְּרִים אֶת הַמּוֹנִים וּמְקַבְּלִים ${F(a+b,denom)}.`);
       }
     }
@@ -187,29 +192,29 @@ function exercise(topic, family, age, d) {
       else calc(R`כַּמָּה גְּרָמִים יֵשׁ בְּ־${N(k)} קִילוֹגְרָמִים?`,k,'×',1000,[C(k*100,'kilogram-as-hundred-grams'),C(k*10,'kilogram-as-ten-grams'),C(k,'do-not-convert')],'בְּקִילוֹגְרָם אֶחָד יֵשׁ אֶלֶף גְּרָמִים.');
     }
     if(family===2) {
-      if(age<=8) calc(R`כַּד מֵכִיל ${N(k+4)} כּוֹסוֹת מַיִם. מָזְגוּ ${N(d)} כּוֹסוֹת. כַּמָּה כּוֹסוֹת נוֹתְרוּ?`,k+4,'−',d,minusWrong(k+4,d),H.sub);
+      if(age<=8) calc(R`כַּד מֵכִיל ${N(k+4)} כּוֹסוֹת מַיִם. מָזְגוּ ${d===1?plain('כּוֹס אַחַת'):R`${N(d)} כּוֹסוֹת`}. כַּמָּה כּוֹסוֹת נוֹתְרוּ?`,k+4,'−',d,minusWrong(k+4,d),H.sub);
       else calc(R`כַּמָּה מִילִילִיטְרִים יֵשׁ בְּ־${N(k)} לִיטְרִים?`,k,'×',1000,[C(k*100,'liter-as-hundred-milliliters'),C(k*10,'liter-as-ten-milliliters'),C(k,'do-not-convert')],'בְּלִיטֶר אֶחָד יֵשׁ אֶלֶף מִילִילִיטְרִים.');
     }
     if(family===3) {
-      if(age<=8) calc(R`מִשְׂחָק נִמְשָׁךְ ${N(k+2)} דַּקּוֹת וְעוֹד ${N(d)} דַּקּוֹת. כַּמָּה דַּקּוֹת בְּסַךְ הַכֹּל?`,k+2,'+',d,plusWrong(k+2,d),H.add);
+      if(age<=8) calc(R`מִשְׂחָק נִמְשָׁךְ ${N(k+2)} דַּקּוֹת וְעוֹד ${d===1?plain('דַּקָּה אַחַת'):R`${N(d)} דַּקּוֹת`}. כַּמָּה דַּקּוֹת בְּסַךְ הַכֹּל?`,k+2,'+',d,plusWrong(k+2,d),H.add);
       else calc(R`כַּמָּה דַּקּוֹת יֵשׁ בְּ־${N(k)} שָׁעוֹת?`,k,'×',60,[C(k*100,'hour-as-hundred-minutes'),C(k*10,'hour-as-ten-minutes'),C(k+60,'add-unit-factor')],'בְּשָׁעָה אַחַת יֵשׁ שִׁשִּׁים דַּקּוֹת.');
     }
     if(family===4) {
       const price=age===6?d+2:age===7?11+d:age===8?24+2*d:37+age*d;
       const pay=age===6?10:age<=8?50:200;
-      calc(R`כַּדּוּר עוֹלֶה ${N(price,'m')} שְׁקָלִים. שִׁלַּמְתֶּם ${N(pay)}. כַּמָּה שְׁקָלִים עֹדֶף תְּקַבְּלוּ?`,pay,'−',price,minusWrong(pay,price),H.sub);
+      calc(R`כַּדּוּר עוֹלֶה ${N(price,'m')} שְׁקָלִים. שִׁלַּמְתֶּם ${N(pay,'m')}. כַּמָּה שְׁקָלִים עֹדֶף תְּקַבְּלוּ?`,pay,'−',price,minusWrong(pay,price),H.sub);
     }
     if(family===5) {
       const start=age===6?5+d:age===7?8+d:age===8?12+d:age+d, duration=age<=8?1:2+d;
       const end=start+duration;
       // Whole hours, less than 24: no ambiguous overnight clock arithmetic.
-      calc(R`הַמִּשְׂחָק הֵחֵל בְּשָׁעָה ${N(start)} וְנִמְשַׁךְ ${N(duration)} שָׁעוֹת. בְּאֵיזוֹ שָׁעָה הִסְתַּיֵּם?`,start,'+',duration,[C(start-duration,'move-clock-backward'),C(duration,'report-duration'),C(end+1,'include-start-hour-twice')],H.add);
+      calc((duration===1?R`הַמִּשְׂחָק הֵחֵל בְּשָׁעָה ${N(start)} וְנִמְשַׁךְ שָׁעָה אַחַת. בְּאֵיזוֹ שָׁעָה הִסְתַּיֵּם?`:R`הַמִּשְׂחָק הֵחֵל בְּשָׁעָה ${N(start)} וְנִמְשַׁךְ ${N(duration)} שָׁעוֹת. בְּאֵיזוֹ שָׁעָה הִסְתַּיֵּם?`),start,'+',duration,[C(start-duration,'move-clock-backward'),C(duration,'report-duration'),C(end+1,'include-start-hour-twice')],H.add);
     }
   }
   if(topic==='geometry') {
     const k=(age-6)*3+d;
     if(age<=7) {
-      const count=d+(age===7?3:0);
+      const count=d+1+(age===7?3:0);
       if(family===0) calc(R`לְמְשֻׁלָּשׁ ${N(3)} צְלָעוֹת. כַּמָּה צְלָעוֹת בְּ־${N(count)} מְשֻׁלָּשִׁים נִפְרָדִים?`,count,'×',3,timesWrong(count,3),H.group);
       if(family===1) calc(R`לְרִבּוּעַ ${N(4)} קָדְקֳדִים. כַּמָּה קָדְקֳדִים בְּ־${N(count)} רִבּוּעִים נִפְרָדִים?`,count,'×',4,timesWrong(count,4),H.group);
       if(family===2) calc(R`לְמְחֻמָּשׁ ${N(5)} צְלָעוֹת. כַּמָּה צְלָעוֹת בְּ־${N(count)} מְחֻמָּשִׁים נִפְרָדִים?`,count,'×',5,timesWrong(count,5),H.group);
@@ -252,9 +257,8 @@ function exercise(topic, family, age, d) {
     if(family===3) set(R`בַּטַּבְלָה ${N(b)}, ${N(a)}, ${N(c)}: מָה הָעֵרֶךְ הַנָּמוּךְ בְּיוֹתֵר?`,a,[C(b,'choose-middle'),C(c,'choose-maximum'),C(c-a,'range-instead-of-minimum')],'min',[b,a,c],H.data,R`מַשְׁוִים אֶת הָעֲרָכִים. ${N(a)} הוּא הַנָּמוּךְ בְּיוֹתֵר.`);
     if(family===4) {
       const bars=d+2, unit=age<=8?1:age-6;
-      const display=`כָּל ▮ מְיַצֵּג ${unit}. בַּגְּרָף: ${'▮'.repeat(bars)}. מָה הַכַּמּוּת?`;
-      const p={display,speech:R`בַּגְּרָף ${N(bars)} סִימָנִים. כָּל סִימָן מְיַצֵּג ${N(unit)}. מָה הַכַּמּוּת?`.speech};
-      // Age 6..8 use different scales only when age 8; otherwise add a second row.
+      const p={};
+      // Distinct bar counts for the three younger ages, with a unit key.
       const extra=age<=8?(age-6)*3:0;
       p.display=`כָּל ▮ מְיַצֵּג ${unit}. שׁוּרָה: ${'▮'.repeat(bars+extra)}. מָה הַכַּמּוּת?`;
       p.speech=R`בַּגְּרָף ${N(bars+extra)} סִימָנִים. כָּל סִימָן מְיַצֵּג ${N(unit)}. מָה הַכַּמּוּת?`.speech;
@@ -302,23 +306,23 @@ function exercise(topic, family, age, d) {
     if(family===1) calc(R`בַּקְּעָרָה ${N(a+b)} תּוּתִים. אָכְלוּ ${N(b)}. כַּמָּה תּוּתִים נִשְׁאֲרוּ?`,a+b,'−',b,minusWrong(a+b,b),H.sub);
     if(family===2) calc(R`בַּסִּבּוּב הָרִאשׁוֹן נִצְבְּרוּ ${N(a)} נְקֻדּוֹת וּבַשֵּׁנִי ${N(b)}. כַּמָּה נְקֻדּוֹת בְּיַחַד?`,a,'+',b,plusWrong(a,b),H.add);
     if(family===3) {
-      const groups=age<=7?2:(age-8)*3+d+2, each=age<=7?d+2:age+d;
+      const groups=age<=7?2:(age-8)*3+d+2, each=age<=7?d+2+3*(age-6):age+d;
       calc(R`מְחַלְּקִים ${N(groups*each)} פְּלָחִים בְּשָׁוֶה לְ־${N(groups)} צַלָּחוֹת. כַּמָּה בְּכָל צַלַּחַת?`,groups*each,'÷',groups,[C(groups,'report-plates'),C(groups*each-groups,'subtract-plates-once'),C(groups*each,'report-whole'),C(each+1,'one-extra-per-plate')],H.divide);
     }
     if(family===4) {
       const initial=age===6?10:age===7?20:age*10, cost1=age<=7?d+1:age+d, cost2=age<=7?2:2*d+3;
       const r=initial-cost1-cost2;
-      set(R`יֵשׁ ${N(initial,'m')} שְׁקָלִים. פְּרִי עוֹלֶה ${N(cost1)} וּמִיץ ${N(cost2)}. כַּמָּה שְׁקָלִים נִשְׁאֲרוּ אַחֲרֵי הַקְּנִיָּה?`,r,[C(initial-cost1,'ignore-second-purchase'),C(initial-cost2,'ignore-first-purchase'),C(initial+cost1+cost2,'add-costs-to-budget'),C(cost1+cost2,'spending-instead-of-change')],'subtract-two',[initial,cost1,cost2],'חַשְּׁבוּ אֶת מְחִיר שְׁנֵי הַפְּרִיטִים וְהַחְסִירוּ מִן הַכֶּסֶף.',R`שְׁנֵי הַפְּרִיטִים עוֹלִים ${N(cost1+cost2,'m')} שְׁקָלִים. נִשְׁאֲרוּ ${N(r,'m')} שְׁקָלִים.`);
+      set(R`יֵשׁ ${N(initial,'m')} שְׁקָלִים. פְּרִי עוֹלֶה ${N(cost1,'m')} וּמִיץ ${N(cost2,'m')}. כַּמָּה שְׁקָלִים נִשְׁאֲרוּ אַחֲרֵי הַקְּנִיָּה?`,r,[C(initial-cost1,'ignore-second-purchase'),C(initial-cost2,'ignore-first-purchase'),C(initial+cost1+cost2,'add-costs-to-budget'),C(cost1+cost2,'spending-instead-of-change')],'subtract-two',[initial,cost1,cost2],'חַשְּׁבוּ אֶת מְחִיר שְׁנֵי הַפְּרִיטִים וְהַחְסִירוּ מִן הַכֶּסֶף.',R`שְׁנֵי הַפְּרִיטִים עוֹלִים ${N(cost1+cost2,'m')} שְׁקָלִים. נִשְׁאֲרוּ ${N(r,'m')} שְׁקָלִים.`);
     }
     if(family===5) {
-      const rounds=age<=7?2:(age-8)*3+d+2, score=age<=7?d+1:age+d;
+      const rounds=age<=7?2:(age-8)*3+d+2, score=age<=7?d+1+3*(age-6):age+d;
       calc(R`בְּכָל סִבּוּב נִצְבְּרוּ ${N(score)} נְקֻדּוֹת. כַּמָּה נְקֻדּוֹת נִצְבְּרוּ בְּ־${N(rounds)} סִבּוּבִים?`,rounds,'×',score,timesWrong(rounds,score),H.group);
     }
   }
   if(!prompt || result===undefined) throw new Error(`Missing family ${topic}/${family}/${age}/${d}`);
   // All operator glyphs in templates have a spoken, pointed equivalent.
-  const speakMath=s=>s.replaceAll('+','וְעוֹד').replaceAll('−','פָּחוֹת').replaceAll('×','כָּפוּל').replaceAll('=','שָׁוֶה').replaceAll('?/', 'הַמּוֹנֶה הֶחָסֵר חֶלְקֵי ').replaceAll('־','').replace(/\?(?!$)/gu,'הַמִּסְפָּר הֶחָסֵר');
-  prompt.speech=speakMath(prompt.speech);
+  const speakMath=s=>s.replaceAll('לְשְׁ','לִשְׁ').replaceAll('בְּשְׁ','בִּשְׁ').replaceAll('+','וְעוֹד').replaceAll('−','פָּחוֹת').replaceAll('×','כָּפוּל').replaceAll('=','שָׁוֶה').replaceAll('?/', 'הַמּוֹנֶה הֶחָסֵר חֶלְקֵי ').replaceAll('־','').replace(/\?(?!$)/gu,'הַמִּסְפָּר הֶחָסֵר').replaceAll('לְשְׁ','לִשְׁ').replaceAll('בְּשְׁ','בִּשְׁ');
+  for(const pair of [prompt,hint,explanation]) pair.speech=speakMath(pair.speech);
   return {topic,family,age,d,rule,args,result:scalar(result),wrong,hint,explanation,prompt};
 }
 
@@ -365,7 +369,8 @@ export function writeBank() {
   const families=[0,5,1,4,4,0,2,4,5,4];
   const sample=questions.filter(q=>{
     const i=TOPICS.indexOf(q.topic);
-    return Number(q.id.split('-').at(-1))===i*18+families[i]*3+(i%3)+1;
+    const family=q.topic==='parts'&&q.age>=9&&q.age<12?2:families[i];
+    return Number(q.id.split('-').at(-1))===i*18+family*3+(i%3)+1;
   });
   const payload={bank:sample,labels:Object.fromEntries(TOPICS.map((t,i)=>[t,LABELS[i]]))};
   const template=readFileSync(resolve(ROOT,'tools/sample-template.html'),'utf8');

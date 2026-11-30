@@ -65,22 +65,24 @@ export function validate(bank) {
     check(q.domain==='math',id,'domain');
     check(TOPICS.includes(q.topic),id,'unknown topic');
     check(Number.isInteger(q.age)&&q.age>=6&&q.age<=12,id,'age');
-    check(id.startsWith(`math-${q.age}-`),id,'id/age mismatch');
+    check(typeof id==='string'&&id.startsWith(`math-${q.age}-`),id,'id/age mismatch');
     check([1,2,3].includes(q.difficulty),id,'difficulty');
     const options=Array.isArray(q.options)?q.options:[];
+    const speechOptions=Array.isArray(q.speech?.options)?q.speech.options:[];
     check(options.length===4,id,'four options required');
     check(new Set(options.filter(s=>typeof s==='string').map(canonical)).size===4,id,'options must be distinct');
     const answerOK=Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4;
     check(answerOK,id,'answer index'); if(answerOK)positions[q.answer]++;
     check(keys(q.speech,speechFields)&&Array.isArray(q.speech?.options)&&q.speech.options.length===4,id,'speech schema');
     check(keys(q.followUps,['correct','incorrect']),id,'followUps schema');
-    const text=[q.prompt,...options,q.hint,q.explanation,q.speech?.prompt,...(q.speech?.options??[]),q.speech?.hint,q.speech?.explanation];
+    const text=[q.prompt,...options,q.hint,q.explanation,q.speech?.prompt,...speechOptions,q.speech?.hint,q.speech?.explanation];
     for(const t of text) {
       if(typeof t!=='string'||!t.trim()) {check(false,id,'nonempty text required');continue;}
+      check(!/\d\.\d{7,}/u.test(t),id,'floating-point tail in teaching text');
       check(!/[!\u061C\u0620-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/u.test(t),id,'forbidden character');
       for(const word of t.match(/[א-ת][א-ת\u0591-\u05C7]*/gu)??[]) check(/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/u.test(word),id,`unpointed word: ${word}`);
     }
-    for(const t of [q.speech?.prompt,...(q.speech?.options??[]),q.speech?.hint,q.speech?.explanation]) {
+    for(const t of [q.speech?.prompt,...speechOptions,q.speech?.hint,q.speech?.explanation]) {
       if(typeof t==='string') check(!/[0-9A-Za-z+−×÷=/%▮]/u.test(t),id,'unspoken numeral or symbol in speech');
     }
     if(typeof q.prompt==='string') {

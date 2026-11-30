@@ -4,9 +4,10 @@ const male = ['אֶפֶס','אֶחָד','שְׁנַיִם','שְׁלוֹשָׁה
 const tens = ['','','עֶשְׂרִים','שְׁלוֹשִׁים','אַרְבָּעִים','חֲמִשִּׁים','שִׁשִּׁים','שִׁבְעִים','שְׁמוֹנִים','תִּשְׁעִים'];
 const hundreds = ['','מֵאָה','מָאתַיִם','שְׁלוֹשׁ מֵאוֹת','אַרְבַּע מֵאוֹת','חֲמֵשׁ מֵאוֹת','שֵׁשׁ מֵאוֹת','שְׁבַע מֵאוֹת','שְׁמוֹנֶה מֵאוֹת','תְּשַׁע מֵאוֹת'];
 const thousands = ['','אֶלֶף','אַלְפַּיִם','שְׁלֹשֶׁת אֲלָפִים','אַרְבַּעַת אֲלָפִים','חֲמֵשֶׁת אֲלָפִים','שֵׁשֶׁת אֲלָפִים','שִׁבְעַת אֲלָפִים','שְׁמוֹנַת אֲלָפִים','תִּשְׁעַת אֲלָפִים'];
-const and = s => (/^(שְׁ|שִׁ|שְׁמוֹ|מ[ְֵ]|בְּ|פְּ)/u.test(s) ? 'וּ' : 'וְ') + s;
+const and = s => (/^(שְׁ|מ[ְֵ]|בְּ|פְּ)/u.test(s) ? 'וּ' : 'וְ') + s;
 export function words(n, gender = 'f') {
   if (!Number.isFinite(Number(n))) throw new Error(`Not a number: ${n}`);
+  if(typeof n==='number') n=Number(n.toFixed(6));
   const raw = String(n);
   if (raw.startsWith('-')) return `מִינוּס ${words(raw.slice(1), gender)}`;
   if (raw.includes('.')) {
@@ -36,13 +37,28 @@ export function words(n, gender = 'f') {
   }
   throw new RangeError(`Number outside documented vocabulary: ${n}`);
 }
-export const N = (n, gender = 'f') => ({display: String(n), speech: words(n, gender)});
+export const N = (n, gender) => {
+  if(typeof n==='number')n=Number(n.toFixed(6));
+  return {display:String(n),speech:words(n,gender??'f'),number:n,gender};
+};
 export const F = (a, b) => ({display: `${a}/${b}`, speech: `${words(a, 'm')} חֶלְקֵי ${words(b, 'm')}`});
+const masculine = new Set(['חרוזים','תפוחים','כדורים','סלים','ילדים','זוגות','משלשים','מחמשים','מששים','מתמנים','מלבנים','רבועים','רבועי','קדקדים','חלקים','חצאים','תותים','פלחים','מטרים','סנטימטרים','מיליליטרים','ליטרים','גרמים','קילוגרמים','שקלים','סבובים','סימנים','משחקים']);
+const feminine = new Set(['קביות','קפסאות','שקיות','שורות','פסות','צלחות','עוגות','כוסות','דקות','שעות','צלעות','עשיריות','עשרות','אחדות','שכבות','נקדות','קבוצות','פעמים']);
 export function R(strings, ...values) {
-  const join = key => strings.reduce((s, part, i) => s + part + (i < values.length ? (values[i]?.[key] ?? String(values[i])) : ''), '');
+  const join = key => strings.reduce((s, part, i) => {
+    if(i>=values.length)return s+part;
+    const v=values[i];
+    let rendered=v?.[key]??String(v);
+    if(key==='speech'&&typeof v?.number==='number') {
+      const next=(strings[i+1].trim().match(/^[א-ת\u0591-\u05C7]+/u)?.[0]??'').replace(/[\u0591-\u05C7]/gu,'');
+      const gender=v.gender??(masculine.has(next)?'m':'f');
+      rendered=v.number===2&&(masculine.has(next)||feminine.has(next))?(gender==='m'?'שְׁנֵי':'שְׁתֵּי'):words(v.number,gender);
+    }
+    return s+part+rendered;
+  }, '');
   return {display: join('display'), speech: join('speech')};
 }
 export function equation(a, op, b, result) {
   const spoken = {'+':'וְעוֹד','−':'פָּחוֹת','×':'כָּפוּל','÷':'חֶלְקֵי'}[op];
-  return {display:`${a} ${op} ${b} = ${result}.`, speech:`${words(a)} ${spoken} ${words(b)} שָׁוֶה ${words(result)}.`};
+  return {display:`${N(a).display} ${op} ${N(b).display} = ${N(result).display}.`, speech:`${words(a)} ${spoken} ${words(b)} שָׁוֶה ${words(result)}.`};
 }

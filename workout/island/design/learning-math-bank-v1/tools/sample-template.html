@@ -20,6 +20,16 @@
 const payload=/*__SAMPLE_DATA__*/;
 const ages=document.getElementById('ages'),questions=document.getElementById('questions');
 function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function mathText(el,text){
+  // Keep mathematical expressions and number lists in their logical order.
+  const pattern=/\d+(?:\.\d+)?(?:\/\d+)?(?:\s*[+−×÷=,]\s*(?:\d+(?:\.\d+)?(?:\/\d+)?|\?(?:\/\d+)?))+/gu;
+  let cursor=0;el.replaceChildren();
+  for(const match of text.matchAll(pattern)){
+    el.append(document.createTextNode(text.slice(cursor,match.index)));
+    const span=element('bdi',match[0]);span.dir='ltr';el.append(span);cursor=match.index+match[0].length;
+  }
+  el.append(document.createTextNode(text.slice(cursor)));return el;
+}
 function show(age){
   for(const button of ages.children)button.setAttribute('aria-pressed',String(Number(button.dataset.age)===age));
   questions.replaceChildren();
@@ -27,7 +37,7 @@ function show(age){
   for(const q of payload.bank.filter(q=>q.age===age)){
     const card=element('article',undefined,'card');card.dataset.id=q.id;
     const meta=element('div',undefined,'meta');meta.append(element('span',payload.labels[q.topic]),element('code',q.id));
-    const prompt=element('h2',q.prompt,'prompt');prompt.id=q.id;
+    const prompt=mathText(element('h2',undefined,'prompt'),q.prompt);prompt.id=q.id;
     const choices=element('div',undefined,'options');choices.setAttribute('role','group');choices.setAttribute('aria-labelledby',q.id);
     const feedback=element('p','','feedback');feedback.setAttribute('aria-live','polite');
     for(const [index,option] of q.options.entries()){
@@ -36,10 +46,10 @@ function show(age){
         for(const peer of choices.children){delete peer.dataset.state;peer.setAttribute('aria-pressed','false');}
         button.setAttribute('aria-pressed','true');const correct=index===q.answer;button.dataset.state=correct?'correct':'incorrect';
         feedback.className=`feedback ${correct?'good':'retry'}`;
-        feedback.textContent=correct?`נָכוֹן. ${q.explanation}`:`נַסּוּ שׁוּב. ${q.hint}`;
+        mathText(feedback,correct?`נָכוֹן. ${q.explanation}`:`נַסּוּ שׁוּב. ${q.hint}`);
       });choices.append(button);
     }
-    const details=element('details');details.append(element('summary','רֶמֶז וְהֶסְבֵּר'),element('p',q.hint),element('p',q.explanation));
+    const details=element('details');details.append(element('summary','רֶמֶז וְהֶסְבֵּר'),mathText(element('p'),q.hint),mathText(element('p'),q.explanation));
     card.append(meta,prompt,choices,feedback,details);questions.append(card);
   }
 }
