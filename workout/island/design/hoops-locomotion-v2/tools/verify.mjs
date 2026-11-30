@@ -9,7 +9,7 @@ import {initialHoops, matchTeams} from '../../../minigames/hoops-franchise.mjs';
 import {definitions, instantiate} from '../runtime/planner.mjs';
 import * as player from '../runtime/player.mjs';
 import {createSlidePlayer} from '../runtime/slide.mjs';
-import {replayCurve, sampleCurve} from './engine-curves.mjs';
+import {sampleCurve} from './engine-curves.mjs';
 
 const base = new URL('../', import.meta.url);
 const read = p => fs.readFile(new URL(p, base));
@@ -71,12 +71,13 @@ function decodeGLB(bytes) {
   }
   const parents=new Map();doc.nodes.forEach((n,i)=>(n.children??[]).forEach(j=>parents.set(j,i)));
   const rig=expectedRig.map(([name,parent,rest])=>{const i=doc.nodes.findIndex(n=>n.name===name),node=doc.nodes[i];if(i<0)throw Error('Missing bone '+name);if((doc.nodes[parents.get(i)]?.name??null)!==parent)throw Error('Parent mismatch '+name);if(distance(node.translation??[0,0,0],rest)>1e-7)throw Error('Rest mismatch '+name);return [name,parent,node.translation??[0,0,0]];});
-  if(!doc.meshes?.length||!doc.skins?.some(s=>s.joints.length===18))throw Error('GLB needs its embedded diagnostic skinned mesh');
+  if(!doc.meshes?.length||!doc.skins?.some(s=>s.joints.length===18&&s.joints.every((j,i)=>doc.nodes[j]?.name===names[i])))throw Error('GLB needs its embedded diagnostic skinned mesh and canonical joint order');
   const a=doc.animations?.[0];if(!a)throw Error('Missing animation');
   const tracks=a.channels.map(c=>{const s=a.samplers[c.sampler];if((s.interpolation??'LINEAR')!=='LINEAR')throw Error('Unsupported interpolation');return {bone:doc.nodes[c.target.node].name,path:c.target.path,times:accessor(s.input).values,out:accessor(s.output)};});
   const rootTrack=tracks.find(t=>t.bone==='Root'&&t.path==='translation'),hipsTrack=tracks.find(t=>t.bone==='Hips'&&t.path==='translation');
   if(!rootTrack||!hipsTrack||tracks.filter(t=>t.path==='rotation').length!==18)throw Error('Missing canonical animation channels');
   const times=rootTrack.times;
+  for(const track of tracks)if(track.times.length!==times.length||track.times.some((t,i)=>Math.abs(t-times[i])>1e-9))throw Error('Animation channel time mismatch');
   for(let i=0;i<times.length;i++)if(Math.abs(times[i]-i/30)>2e-6)throw Error('Animation is not native 30 Hz');
   const frames=times.map((time,i)=>({time,root:rootTrack.out.values.slice(i*3,i*3+3),hips:hipsTrack.out.values.slice(i*3,i*3+3),rotations:Object.fromEntries(tracks.filter(t=>t.path==='rotation').map(t=>[t.bone,t.out.values.slice(i*4,i*4+4)]))}));
   return {doc,rig,clip:{id:a.name,duration:times.at(-1),frames}};
@@ -99,6 +100,41 @@ function measure(clip,sample) {
     windows.push({bone,start,end,samples:times.length,driftCm:drift*100,floorCm:floor*100,peakMps:peak,rmsMps:Math.sqrt(speed2/Math.max(1,count))});
   }
   return {maxCm:Math.max(0,...windows.map(w=>w.driftCm)),floorCm:Math.max(0,...windows.map(w=>w.floorCm)),supportSeconds:windows.reduce((s,w)=>s+w.end-w.start,0),windows};
+}
+/** Separate scalar implementation of the movement equations. This never
+ * reads clip frames, path samples, support anchors or the author's curve.
+ */
+const engineConfig=JSON.parse(await fs.readFile(new URL('../../../data/config.json',import.meta.url),'utf8')).minigames.streetSlam;
+function independentTrajectory({kind,entrySpeed=0,targetSpeed=entrySpeed,angle=Math.PI/2,direction=kind==='slide'||kind==='defense_stop'?Math.PI/2:0,duration=.6,dt=1/60,skill=.75,user=true,stopTime=null}) {
+  const cfg=engineConfig.player,factor=(.75+.35*skill)*(user?cfg.userAccel:1);
+  let vx=kind==='start'||kind==='pivot'?0:Math.sin(direction)*entrySpeed,vz=kind==='start'||kind==='pivot'?0:Math.cos(direction)*entrySpeed,x=0,z=0,yaw=0;
+  const samples=[{t:0,x,z,vx,vz,speed:Math.hypot(vx,vz),yaw}];
+  for(let i=1;i<=Math.ceil(duration/dt-1e-10);i++) {
+    const moving=['slide','start','cut'].includes(kind),heading=direction+(kind==='cut'?angle:0),wx=moving?Math.sin(heading)*targetSpeed:0,wz=moving?Math.cos(heading)*targetSpeed:0;
+    const wanted=Math.hypot(wx,wz),speed=Math.hypot(vx,vz),decel=stopTime==null?cfg.decel*factor:entrySpeed/stopTime;
+    let acc=wanted>speed?cfg.accel*factor:decel;
+    if(user&&wanted>.3) {
+      if(speed<cfg.userKickBelow){const k=Math.min(wanted,cfg.userKick)/wanted;vx=wx*k;vz=wz*k;}
+      else if(vx*wx+vz*wz<0)acc*=cfg.userBrake;
+    }
+    const dx=wx-vx,dz=wz-vz,remaining=Math.hypot(dx,dz),step=acc*dt;
+    if(remaining<=step){vx=wx;vz=wz;}else{vx+=dx/remaining*step;vz+=dz/remaining*step;}
+    x+=vx*dt;z+=vz*dt;
+    const currentSpeed=Math.hypot(vx,vz),face=kind==='pivot'?angle:kind==='slide'||kind==='defense_stop'?0:currentSpeed>.6?Math.atan2(vx,vz):yaw;
+    const delta=((face-yaw+Math.PI*3)%(Math.PI*2))-Math.PI,maxTurn=(user?cfg.userTurn:cfg.turnRate)*dt;
+    yaw+=Math.max(-maxTurn,Math.min(maxTurn,delta));
+    samples.push({t:i*dt,x,z,vx,vz,speed:currentSpeed,yaw});
+  }
+  return {samples,at(t){
+    if(t<=0)return samples[0];if(t>=samples.at(-1).t)return samples.at(-1);
+    const i=Math.min(samples.length-2,Math.floor(t/dt)),a=samples[i],b=samples[i+1],u=(t-a.t)/(b.t-a.t),out={t};
+    for(const key of ['x','z','vx','vz','speed','yaw'])out[key]=a[key]+(b[key]-a[key])*u;
+    return out;
+  }};
+}
+function trajectoryFor(clip) {
+  const v=clip.variant;
+  return independentTrajectory({...clip.definition,entrySpeed:v.entrySpeedMps,targetSpeed:v.targetSpeedMps,angle:v.angleDegrees*Math.PI/180,dt:v.physicsDt,duration:clip.duration,skill:v.skill,user:v.user,stopTime:v.stopTime});
 }
 function poseDifference(a,b) {return {degrees:Math.max(...names.map(n=>angle(a.rotations[n],b.rotations[n]))),rootMeters:distance(a.root??[0,0,0],b.root??[0,0,0]),hipsMeters:distance(a.hips,b.hips)};}
 const round=(v,n=6)=>Number(v.toFixed(n));
@@ -135,7 +171,7 @@ async function actualEngineChecks() {
     const p=api.onCourt(0)[0];e.debug.give(p.id);s.controlled=p.id;s.frontcourtSet=false;p.x=0;p.z=-4;p.face=0;
     const direction=['slide','defense_stop'].includes(scenario.kind)?Math.PI/2:0;
     p.vx=scenario.kind==='start'?0:Math.sin(direction)*scenario.entrySpeed;p.vz=scenario.kind==='start'?0:Math.cos(direction)*scenario.entrySpeed;
-    const curve=replayCurve({...scenario,dt:1/60,direction});
+    const curve=independentTrajectory({...scenario,dt:1/60,direction}).samples;
     const cap=cfg.player.speed*(.72+.38*.75)*cfg.player.dribbleFactor;
     const wanted=['slide','cut','start'].includes(scenario.kind)?scenario.targetSpeed??scenario.entrySpeed:0;
     const dir=direction+(scenario.kind==='cut'?scenario.angle:0);
@@ -163,8 +199,8 @@ async function listFiles(dir) {
   return output;
 }
 
-// Runner appended below when the planner/player interfaces are available.
 const data=await json('runtime/motions.json'),catalog=await json('runtime/catalog.json');
+check(catalog.sourceMotionSha256===hash(await read('runtime/motions.json')),'Canonical motions SHA-256');
 const nominal=data.clips,byId=new Map(nominal.map(c=>[c.id,c]));
 const canonicalMatches=data.skeleton?.length===18&&expectedRig.every(([n,p,r],i)=>data.skeleton[i]?.name===n&&data.skeleton[i]?.parent===p&&distance(data.skeleton[i]?.rest??[],r)<1e-9);
 check(canonicalMatches,'Canonical skeleton must match soccer-clips-v13');
@@ -173,12 +209,15 @@ for(const clip of nominal) {
   check(clip.frames.length===Math.round(clip.duration*30)+1,'Native frame count '+clip.id);
   check(clip.supports.length>0,'Nonempty support windows '+clip.id);
   check(clip.events.some(e=>e.type==='plant'),'Plant events '+clip.id);
+  if(['stop','defense_stop'].includes(clip.category))check(['LeftFoot','RightFoot'].every(b=>clip.supports.some(s=>s.bone===b&&s.end>=clip.duration-1e-9&&s.end-s.start>=1/30-1e-9)),'Both terminal stop feet supported '+clip.id);
+  check(clip.events.every(e=>e.frame===Math.round(e.time*30)&&e.time>=0&&e.time<=clip.duration+1e-8),'Event frame/time '+clip.id);
   let quaternionError=0;for(const f of clip.frames)for(const n of names)quaternionError=Math.max(quaternionError,Math.abs(Math.hypot(...f.rotations[n])-1));
   check(quaternionError<1e-6,'Finite normalized quaternions '+clip.id);
   const entry=catalog.clips.find(e=>e.id===clip.id),asset=entry.asset??entry.glb;
   const assetPath=asset.startsWith('runtime/')?asset:'runtime/'+asset;
   const bytes=await read(assetPath),decoded=decodeGLB(bytes),g={...decoded.clip,supports:clip.supports};
   check(hash(bytes)===entry.sha256,'GLB SHA-256 '+clip.id);
+  check(bytes.length===entry.bytes,'Catalog GLB byte length '+clip.id);
   let maxRotation=0,maxRoot=0,maxHips=0;
   for(let i=0;i<clip.frames.length;i++) {
     const d=poseDifference(g.frames[i],clip.frames[i]);maxRotation=Math.max(maxRotation,d.degrees);maxRoot=Math.max(maxRoot,d.rootMeters);maxHips=Math.max(maxHips,d.hipsMeters);
@@ -187,10 +226,12 @@ for(const clip of nominal) {
   const raw=measure(g,t=>sampleFrames(g,t));
   check(raw.maxCm<2,'Nominal GLB planted sole '+clip.id);
   check(raw.floorCm<2,'Nominal GLB support floor '+clip.id);
+  let nativeAdapterDelta=0;for(const frame of clip.frames){const p=player.sampleForEngine(clip,frame.time,{root:frame.root,yaw:2*Math.atan2(frame.rotations.Root[1],frame.rotations.Root[3])});nativeAdapterDelta=Math.max(nativeAdapterDelta,poseDifference(p,frame).degrees);}
+  check(nativeAdapterDelta<.01,'Native key adapter quaternion match '+clip.id);
   const reach=Math.max(...clip.frames.map(f=>f.reachError??0));check(reach<.02,'Leg/arm reach '+clip.id);
   let rootPathError=0;clip.frames.forEach((f,i)=>{rootPathError=Math.max(rootPathError,Math.hypot(f.root[0]-clip.path.samples[i][0],f.root[2]-clip.path.samples[i][1]));});
   check(rootPathError<1e-8,'Root path/frames '+clip.id);
-  glbs.push({id:clip.id,entrySpeedMps:clip.variant.entrySpeedMps,duration:clip.duration,bytes:bytes.length,sha256:hash(bytes),maxRotationErrorDegrees:maxRotation,maxRootErrorMeters:maxRoot,maxHipsErrorMeters:maxHips,maxReachErrorCm:reach*100,rawSoleCm:raw.maxCm,floorCm:raw.floorCm,supportSeconds:raw.supportSeconds,windows:raw.windows});
+  glbs.push({id:clip.id,entrySpeedMps:clip.variant.entrySpeedMps,duration:clip.duration,bytes:bytes.length,sha256:hash(bytes),maxRotationErrorDegrees:maxRotation,maxRootErrorMeters:maxRoot,maxHipsErrorMeters:maxHips,maxReachErrorCm:reach*100,maxNativeAdapterDeltaDegrees:nativeAdapterDelta,rawSoleCm:raw.maxCm,floorCm:raw.floorCm,supportSeconds:raw.supportSeconds,windows:raw.windows});
 }
 const actualEngine=await actualEngineChecks();
 const sweeps=[];
@@ -199,15 +240,21 @@ for(const def of definitions) {
   for(const speed of [...values].sort((a,b)=>a-b))for(const dt of [1/30,1/60,1/120]) {
     const opts={entrySpeed:speed,dt};if(def.kind==='start')opts.targetSpeed=speed;
     const clip=instantiate(def,opts);
-    const body=t=>sampleCurve(clip.curve,t);
-    const raw=measure(clip,t=>{const p=sampleFrames(clip,t),r=body(t);p.root=[r.x,0,r.z];if(def.kind!=='pivot')p.rotations.Root=[0,Math.sin(r.yaw/2),0,Math.cos(r.yaw/2)];return p;});
+    const independent=trajectoryFor(clip),body=t=>independent.at(t);
+    let rootResidual=0,velocityResidual=0,yawResidual=0,nativeAdapterDelta=0;for(let i=0;i<clip.frames.length;i++){const frame=clip.frames[i],external=body(frame.time);rootResidual=Math.max(rootResidual,Math.hypot(frame.root[0]-external.x,frame.root[2]-external.z));const delta=clip.path.yaws[i]-external.yaw;yawResidual=Math.max(yawResidual,Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta))));const p=player.sampleForEngine(clip,frame.time,{root:[external.x,0,external.z],yaw:external.yaw});nativeAdapterDelta=Math.max(nativeAdapterDelta,poseDifference(p,frame).degrees);}
+    for(const authored of clip.curve){const external=body(authored.t);velocityResidual=Math.max(velocityResidual,Math.hypot(authored.vx-external.vx,authored.vz-external.vz));}
+    check(rootResidual<1e-6&&velocityResidual<1e-6&&yawResidual<1e-6,'Independent body trajectory/yaw '+def.id+' '+speed+' '+dt);
+    check(nativeAdapterDelta<.01,'Native key adapter quaternion match '+def.id+' '+speed+' '+dt);
+    check(clip.events.every(e=>e.frame===Math.round(e.time*30)&&e.time>=0&&e.time<=clip.duration+1e-8),'Event frame/time '+def.id+' '+speed+' '+dt);
+    if(['stop','defense_stop'].includes(def.kind))check(['LeftFoot','RightFoot'].every(b=>clip.supports.some(s=>s.bone===b&&s.end>=clip.duration-1e-9&&s.end-s.start>=1/30-1e-9)),'Both terminal stop feet supported '+def.id+' '+speed+' '+dt);
+    const raw=measure(clip,t=>{const p=sampleFrames(clip,t),r=body(t);p.root=[r.x,0,r.z];p.rotations.Root=[0,Math.sin(r.yaw/2),0,Math.cos(r.yaw/2)];return p;});
     let maxReach=0;
-    const pinned=measure(clip,t=>{const r=body(t),p=player.sampleForEngine(clip,t,{root:[r.x,0,r.z],...(def.kind==='pivot'?{}:{yaw:r.yaw})});maxReach=Math.max(maxReach,p.reachError??0);return p;});
+    const pinned=measure(clip,t=>{const r=body(t),p=player.sampleForEngine(clip,t,{root:[r.x,0,r.z],yaw:r.yaw});maxReach=Math.max(maxReach,p.reachError??0);return p;});
     check(pinned.maxCm<2,'Engine sole drift '+def.id+' '+speed+' '+dt);
     check(pinned.floorCm<2,'Engine support floor '+def.id+' '+speed+' '+dt);
     check(maxReach<.02,'Engine reach '+def.id+' '+speed+' '+dt);
     check(pinned.supportSeconds>=Math.min(.06,clip.duration*.2),'Substantive support coverage '+def.id+' '+speed);
-    sweeps.push({id:def.id,speedMps:speed,physicsHz:Math.round(1/dt),duration:clip.duration,cadenceHz:clip.cadenceHz,rawCm:raw.maxCm,pinnedCm:pinned.maxCm,floorCm:pinned.floorCm,maxReachCm:maxReach*100,supportSeconds:pinned.supportSeconds,windows:pinned.windows.length});
+    sweeps.push({id:def.id,speedMps:speed,physicsHz:Math.round(1/dt),duration:clip.duration,cadenceHz:clip.cadenceHz,rawCm:raw.maxCm,pinnedCm:pinned.maxCm,floorCm:pinned.floorCm,maxReachCm:maxReach*100,rootResidualMeters:rootResidual,velocityResidualMps:velocityResidual,yawResidualRadians:yawResidual,maxNativeAdapterDeltaDegrees:nativeAdapterDelta,supportSeconds:pinned.supportSeconds,windows:pinned.windows.length});
   }
 }
 const parameterChecks=[];
@@ -289,13 +336,16 @@ const files=await listFiles(fileURLToPath(base));let bytes=0;for(const f of file
 // Include outputs created by this runner in the final post-write count below.
 check(files.length<=60,'File budget before measurement outputs');check(bytes<=15_000_000,'Byte budget before measurement outputs');
 const byDefinition=definitions.map(d=>{const rows=sweeps.filter(r=>r.id===d.id);return {id:d.id,cases:rows.length,speedMin:d.domain[0],speedMax:d.domain[1],rawCm:Math.max(...rows.map(r=>r.rawCm)),pinnedCm:Math.max(...rows.map(r=>r.pinnedCm)),floorCm:Math.max(...rows.map(r=>r.floorCm)),reachCm:Math.max(...rows.map(r=>r.maxReachCm))};});
-const output={schemaVersion:1,baseCommit:'6806a715a5507a62b6e07193e89c91b2519187be',seed:4242,method:{nodeOnly:true,rateHz:RATE,physicsHz:[30,60,120],nativeRateHz:30,speedStepMps:.1,solePoints,slideLimitCm:2,bridgeJumpLimitDegrees:3,independentGLBDecoder:true,independentFK:true,actualUntouchedEngine:true,frozenEffectiveSpeedRating:.75,notes:['Real game runs at 60 Hz; 30/120 Hz are movement-model sensitivity checks.','Raw is 30 Hz quaternion interpolation with engine root; pinned includes the proposed support IK contract.','Support drift is the largest horizontal heel/toe displacement from the first sample in each support interval.','Bridge jump measures endpoint continuity; maxStep120 reports motion during the bridge separately.','Generated synthetic roster, fatigue frozen, AI thinking suppressed and collision partners moved away for isolated engine probes.','No match integration, original feet=1 browser benchmark, phone performance, audio or perceptual animation validation was run.']},glbs,actualEngine,sweeps,byDefinition,parameterChecks,bridges,supportedBridges,loops,variableSlides,controls,summary:{clips:nominal.length,sweepCases:sweeps.length,glbs:glbs.length,actualEngineCases:actualEngine.length,maxNominalGLBCm:Math.max(...glbs.map(g=>g.rawSoleCm)),maxRawSweepCm:Math.max(...sweeps.map(r=>r.rawCm)),maxPinnedSweepCm:Math.max(...sweeps.map(r=>r.pinnedCm)),maxFloorCm:Math.max(...sweeps.map(r=>r.floorCm)),maxReachCm:Math.max(...sweeps.map(r=>r.maxReachCm)),maxBridgeJumpDegrees:Math.max(...bridges.flatMap(b=>[b.startJumpDegrees,b.endJumpDegrees])),bridgeCases:bridges.length,supportedBridgeCases:supportedBridges.length,filesBeforeOutputs:files.length,bytesBeforeOutputs:bytes},failures,passed:failures.length===0};
+const output={schemaVersion:1,baseCommit:'6806a715a5507a62b6e07193e89c91b2519187be',seed:4242,method:{nodeOnly:true,rateHz:RATE,physicsHz:[30,60,120],nativeRateHz:30,speedStepMps:.1,solePoints,slideLimitCm:2,bridgeJumpLimitDegrees:3,independentGLBDecoder:true,independentFK:true,actualUntouchedEngine:true,frozenEffectiveSpeedRating:.75,notes:['Real game runs at 60 Hz; 30/120 Hz are movement-model sensitivity checks.','Raw is 30 Hz quaternion interpolation with engine root; pinned includes the proposed support IK contract.','Support drift is the largest horizontal heel/toe displacement from the first sample in each support interval.','Bridge jump measures endpoint continuity; maxStep120 reports motion during the bridge separately.','Generated synthetic roster, fatigue frozen, AI thinking suppressed and collision partners moved away for isolated engine probes.','No match integration, original feet=1 browser benchmark, phone performance, audio or perceptual animation validation was run.']},glbs,actualEngine,sweeps,byDefinition,parameterChecks,bridges,supportedBridges,loops,variableSlides,controls,summary:{clips:nominal.length,sweepCases:sweeps.length,glbs:glbs.length,actualEngineCases:actualEngine.length,maxNominalGLBCm:Math.max(...glbs.map(g=>g.rawSoleCm)),maxRawSweepCm:Math.max(...sweeps.map(r=>r.rawCm)),rawSweepWithin2cm:sweeps.every(r=>r.rawCm<2),pinnedSweepWithin2cm:sweeps.every(r=>r.pinnedCm<2),maxPinnedSweepCm:Math.max(...sweeps.map(r=>r.pinnedCm)),maxFloorCm:Math.max(...sweeps.map(r=>r.floorCm)),maxNativeAdapterDeltaDegrees:Math.max(...sweeps.map(r=>r.maxNativeAdapterDeltaDegrees)),maxBodyYawResidualRadians:Math.max(...sweeps.map(r=>r.yawResidualRadians)),maxReachCm:Math.max(...sweeps.map(r=>r.maxReachCm)),maxBridgeJumpDegrees:Math.max(...bridges.flatMap(b=>[b.startJumpDegrees,b.endJumpDegrees])),bridgeCases:bridges.length,supportedBridgeCases:supportedBridges.length,filesBeforeOutputs:files.length,bytesBeforeOutputs:bytes},failures,passed:failures.length===0};
+const speedRows=[];
+for(const def of definitions)for(const speed of [...new Set(sweeps.filter(r=>r.id===def.id).map(r=>r.speedMps))]){const rows=sweeps.filter(r=>r.id===def.id&&r.speedMps===speed);speedRows.push(`| ${def.id} | ${speed} | ${Math.max(...rows.map(r=>r.rawCm)).toFixed(3)} | ${Math.max(...rows.map(r=>r.pinnedCm)).toFixed(6)} | ${Math.max(...rows.map(r=>r.floorCm)).toFixed(6)} |`);}
 const table=['| Clip | Speed m/s | Cases | Raw cm | Pinned cm | Floor cm | Reach cm |','|---|---:|---:|---:|---:|---:|---:|',...byDefinition.map(r=>`| ${r.id} | ${r.speedMin}–${r.speedMax} | ${r.cases} | ${r.rawCm.toFixed(3)} | ${r.pinnedCm.toFixed(3)} | ${r.floorCm.toFixed(3)} | ${r.reachCm.toFixed(3)} |`)];
-const markdown=['# Headless locomotion measurements','',`Base: ${output.baseCommit}. Seed: 4242. Heel/toe FK at ${RATE} Hz.`, '', 'Raw: native 30 Hz interpolation with independently replayed body root. Pinned: support IK adapter with the same body root. Physics 60 Hz matches the game; 30/120 Hz check movement-model sensitivity.','',...table,'','| Variable slide | Physics Hz | Lifetimes | Cadence Hz | Drift cm | Reach cm |','|---|---:|---:|---:|---:|---:|',...variableSlides.map(r=>`| ${r.side} | ${r.physicsHz} | ${r.plantedLifetimes} | ${r.minCadenceHz.toFixed(2)}–${r.maxCadenceHz.toFixed(2)} | ${r.driftCm.toFixed(3)} | ${r.maxReachCm.toFixed(3)} |`),'','| Negative control | Drift cm |','|---|---:|',...controls.map(c=>`| ${c.id} | ${c.driftCm.toFixed(3)} |`),'',`GLB maximum: ${output.summary.maxNominalGLBCm.toFixed(3)} cm. Pinned sweep maximum: ${output.summary.maxPinnedSweepCm.toFixed(3)} cm. Bridge endpoint maximum: ${output.summary.maxBridgeJumpDegrees.toFixed(6)} degrees.`, '',`Actual engine probes: ${actualEngine.filter(r=>r.passed).length}/${actualEngine.length}. Sweep cases: ${sweeps.length}. Directed bridges: ${bridges.length}. Supported stop bridges: ${supportedBridges.length}.`,'','## Limits','','Full game integration, the original browser feet=1 benchmark, visual rendering in a browser, phone performance, perceptual motion quality and audio were not tested. The animation is an original analytical diagnostic motion set. No measured percentage improvement in the live game is claimed.','','## Result','',output.passed?'PASS':`FAIL: ${failures.length} checks`,...failures.map(f=>'- '+f),''].join('\n');
+const markdown=['# Headless locomotion measurements','',`Base: ${output.baseCommit}. Seed: 4242. Heel/toe FK at ${RATE} Hz.`, '', 'Raw: native 30 Hz interpolation with independently replayed body root. Pinned: support IK adapter with the same body root. Physics 60 Hz matches the game; 30/120 Hz check movement-model sensitivity.','',...table,'','| Variable slide | Physics Hz | Lifetimes | Cadence Hz | Drift cm | Reach cm |','|---|---:|---:|---:|---:|---:|',...variableSlides.map(r=>`| ${r.side} | ${r.physicsHz} | ${r.plantedLifetimes} | ${r.minCadenceHz.toFixed(2)}–${r.maxCadenceHz.toFixed(2)} | ${r.driftCm.toFixed(3)} | ${r.maxReachCm.toFixed(3)} |`),'','| Negative control | Drift cm |','|---|---:|',...controls.map(c=>`| ${c.id} | ${c.driftCm.toFixed(3)} |`),'',`GLB maximum: ${output.summary.maxNominalGLBCm.toFixed(3)} cm. Pinned sweep maximum: ${output.summary.maxPinnedSweepCm.toFixed(3)} cm. Bridge endpoint maximum: ${output.summary.maxBridgeJumpDegrees.toFixed(6)} degrees.`, '',`Actual engine probes: ${actualEngine.filter(r=>r.passed).length}/${actualEngine.length}. Sweep cases: ${sweeps.length}. Directed bridges: ${bridges.length}. Supported stop bridges: ${supportedBridges.length}.`,'','## Every tested entry speed','','Each row includes the maximum of physics 30, 60 and 120 Hz. The JSON contains every separate case.','','| Clip | Entry m/s | Raw cm | Pinned cm | Floor cm |','|---|---:|---:|---:|---:|',...speedRows,'','## Limits','','Full game integration, the original browser feet=1 benchmark, visual rendering in a browser, phone performance, perceptual motion quality and audio were not tested. The animation is an original analytical diagnostic motion set. No measured percentage improvement in the live game is claimed.','','## Result','',output.passed?'PASS':`FAIL: ${failures.length} checks`,...failures.map(f=>'- '+f),''].join('\n');
 await fs.mkdir(new URL('verification/',base),{recursive:true});
 await fs.writeFile(new URL('verification/metrics.json',base),JSON.stringify(output,(_k,v)=>typeof v==='number'?round(v,9):v,1)+'\n');
 await fs.writeFile(new URL('verification/metrics.md',base),markdown);
 const finalFiles=await listFiles(fileURLToPath(base));let finalBytes=0;for(const f of finalFiles)finalBytes+=(await fs.stat(f)).size;
 if(finalFiles.length>60||finalBytes>15_000_000)throw Error('Final output budget exceeded');
+console.log(table.join('\n'));
 console.log(JSON.stringify({...output.summary,files:finalFiles.length,bytes:finalBytes,passed:output.passed,failures:failures.slice(0,30)},null,2));
 if(!output.passed)process.exitCode=1;

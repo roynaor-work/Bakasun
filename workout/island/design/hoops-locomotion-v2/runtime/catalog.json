@@ -324,6 +324,20 @@
         {
           "type": "release",
           "event": "release",
+          "bone": "RightFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
           "bone": "LeftFoot",
           "time": 0.4,
           "frame": 12
@@ -366,6 +380,32 @@
         {
           "bone": "RightFoot",
           "start": 0,
+          "end": 0.3,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.3333333333333333,
           "end": 0.4,
           "local": [
             0,
@@ -492,8 +532,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/ready.glb",
-      "bytes": 328844,
-      "sha256": "653728ba7d73dfa5969b570f7056ac876256068b927b63f32edf0dba598e1dea",
+      "bytes": 329480,
+      "sha256": "0b2c7bbf288d5487415f49cca06a9dafc5d80649656b6248f6f01f1cf8a057c5",
       "compression": "none"
     },
     {
@@ -537,7 +577,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.347,
       "events": [
         {
           "type": "plant",
@@ -557,29 +597,28 @@
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.06666666666666667,
-          "frame": 2
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.16666666666666666,
-          "frame": 5
+          "time": 0.1,
+          "frame": 3
         },
         {
           "type": "release",
           "event": "release",
           "bone": "RightFoot",
-          "time": 0.16666666666666666,
-          "frame": 5
+          "time": 0.2,
+          "frame": 6
         },
         {
           "type": "plant",
           "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.3833333333333333,
+          "frame": 12
         },
         {
           "type": "release",
@@ -591,9 +630,16 @@
         {
           "type": "plant",
           "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.4666666666666667,
+          "frame": 14
+        },
+        {
+          "type": "plant",
+          "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.6,
-          "frame": 18
+          "time": 0.5666666666666667,
+          "frame": 17
         },
         {
           "type": "release",
@@ -608,12 +654,6 @@
           "bone": "RightFoot",
           "time": 0.6333333333333333,
           "frame": 19
-        },
-        {
-          "type": "stop",
-          "event": "stop",
-          "time": 0.3833333333333333,
-          "frame": 11
         }
       ],
       "supports": [
@@ -629,7 +669,7 @@
           "anchor": [
             0.14,
             0,
-            0.315
+            0.33675
           ],
           "yaw": 0,
           "heel": [
@@ -645,7 +685,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.16666666666666666,
+          "start": 0.23333333333333334,
           "end": 0.43333333333333335,
           "local": [
             0,
@@ -655,7 +695,7 @@
           "anchor": [
             0.14,
             0,
-            1.3650000000000002
+            1.5922499999999997
           ],
           "yaw": 0,
           "heel": [
@@ -671,7 +711,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.6,
+          "start": 0.5666666666666667,
           "end": 0.6333333333333333,
           "local": [
             0,
@@ -697,8 +737,8 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.06666666666666667,
-          "end": 0.16666666666666666,
+          "start": 0.1,
+          "end": 0.2,
           "local": [
             0,
             -0.08,
@@ -707,7 +747,7 @@
           "anchor": [
             -0.14,
             0,
-            0.8400000000000001
+            1.01025
           ],
           "yaw": 0,
           "heel": [
@@ -723,7 +763,7 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.3333333333333333,
+          "start": 0.4666666666666667,
           "end": 0.6333333333333333,
           "local": [
             0,
@@ -892,8 +932,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/stop_sprint.glb",
-      "bytes": 333808,
-      "sha256": "8b10bd522290a78004af23874cfdc6d5358a323be94d50102c99846ca24b9c37",
+      "bytes": 333720,
+      "sha256": "85f929c45606e5b5edc146621044331ae816c96a4a72d7e186bed33b11d4d9b9",
       "compression": "none"
     },
     {
@@ -938,7 +978,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.347,
       "events": [
         {
           "type": "plant",
@@ -958,61 +998,40 @@
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.06666666666666667,
-          "frame": 2
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
+          "time": 0.1,
+          "frame": 3
         },
         {
           "type": "release",
           "event": "release",
           "bone": "RightFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
+          "time": 0.16666666666666666,
+          "frame": 5
         },
         {
-          "type": "release",
-          "event": "release",
+          "type": "plant",
+          "event": "plant",
           "bone": "LeftFoot",
           "time": 0.2,
           "frame": 6
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
           "type": "release",
           "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
           "bone": "RightFoot",
           "time": 0.3,
           "frame": 9
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
           "type": "release",
           "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
-        },
-        {
-          "type": "plant",
-          "event": "plant",
           "bone": "RightFoot",
           "time": 0.43333333333333335,
           "frame": 13
@@ -1021,28 +1040,49 @@
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.8666666666666667,
-          "frame": 26
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.9666666666666667,
-          "frame": 29
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.9666666666666667,
-          "frame": 29
+          "time": 0.4666666666666667,
+          "frame": 14
         },
         {
           "type": "stop",
           "event": "stop",
           "time": 0.7,
           "frame": 21
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.7666666666666667,
+          "frame": 23
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.8,
+          "frame": 24
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.9,
+          "frame": 27
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.9666666666666667,
+          "frame": 29
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.9666666666666667,
+          "frame": 29
         }
       ],
       "supports": [
@@ -1058,7 +1098,7 @@
           "anchor": [
             0.14,
             0,
-            0.315
+            0.33675
           ],
           "yaw": 0,
           "heel": [
@@ -1074,8 +1114,8 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.13333333333333333,
-          "end": 0.2,
+          "start": 0.2,
+          "end": 0.26666666666666666,
           "local": [
             0,
             -0.08,
@@ -1084,7 +1124,7 @@
           "anchor": [
             0.14,
             0,
-            1.3650000000000002
+            1.6837499999999999
           ],
           "yaw": 0,
           "heel": [
@@ -1100,8 +1140,8 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3333333333333333,
-          "end": 0.43333333333333335,
+          "start": 0.4666666666666667,
+          "end": 0.7666666666666667,
           "local": [
             0,
             -0.08,
@@ -1110,7 +1150,7 @@
           "anchor": [
             0.14,
             0,
-            2.415
+            3.03075
           ],
           "yaw": 0,
           "heel": [
@@ -1126,7 +1166,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.8666666666666667,
+          "start": 0.9,
           "end": 0.9666666666666667,
           "local": [
             0,
@@ -1152,8 +1192,8 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.06666666666666667,
-          "end": 0.13333333333333333,
+          "start": 0.1,
+          "end": 0.16666666666666666,
           "local": [
             0,
             -0.08,
@@ -1162,7 +1202,7 @@
           "anchor": [
             -0.14,
             0,
-            0.8400000000000001
+            1.01025
           ],
           "yaw": 0,
           "heel": [
@@ -1178,8 +1218,8 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.23333333333333334,
-          "end": 0.3,
+          "start": 0.3,
+          "end": 0.43333333333333335,
           "local": [
             0,
             -0.08,
@@ -1188,7 +1228,7 @@
           "anchor": [
             -0.14,
             0,
-            1.89
+            2.35725
           ],
           "yaw": 0,
           "heel": [
@@ -1204,7 +1244,7 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.43333333333333335,
+          "start": 0.8,
           "end": 0.9666666666666667,
           "local": [
             0,
@@ -1214,7 +1254,7 @@
           "anchor": [
             -0.14,
             0,
-            2.94
+            3.075
           ],
           "yaw": 0,
           "heel": [
@@ -1433,8 +1473,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/stop_sprint_long.glb",
-      "bytes": 338544,
-      "sha256": "a598741389d6d868c88cf31207bf6473da10aeff290e8999c90593334585fe97",
+      "bytes": 338348,
+      "sha256": "95f55d5c1d5a618471979c383a3f0a90fd558bfdd9fe4cadfc02f03ed3beb556",
       "compression": "none"
     },
     {
@@ -1478,7 +1518,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.215,
       "events": [
         {
           "type": "plant",
@@ -1488,52 +1528,52 @@
           "frame": 0
         },
         {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.26666666666666666,
-          "frame": 8
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.26666666666666666,
-          "frame": 8
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.4666666666666667,
-          "frame": 14
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.4666666666666667,
-          "frame": 14
-        },
-        {
           "type": "stop",
           "event": "stop",
           "time": 0.21666666666666667,
-          "frame": 6
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4666666666666667,
+          "frame": 14
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.4666666666666667,
+          "frame": 14
         }
       ],
       "supports": [
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.26666666666666666,
+          "end": 0.23333333333333334,
           "local": [
             0,
             -0.08,
@@ -1542,7 +1582,7 @@
           "anchor": [
             0.14,
             0,
-            0.315
+            0.30375
           ],
           "yaw": 0,
           "heel": [
@@ -1558,7 +1598,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.43333333333333335,
+          "start": 0.4,
           "end": 0.4666666666666667,
           "local": [
             0,
@@ -1723,8 +1763,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/stop_run.glb",
-      "bytes": 330744,
-      "sha256": "68a411d36e4e14f6df82076dc38e79bd47549a4192752621cd4dc2a93c1eddc8",
+      "bytes": 330684,
+      "sha256": "a702e142284908baa42792845c6e76153e5d6f3dd028bdf5ec69fa9879fb426a",
       "compression": "none"
     },
     {
@@ -1768,7 +1808,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.1407500000000002,
       "events": [
         {
           "type": "plant",
@@ -1778,66 +1818,52 @@
           "frame": 0
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0,
-          "frame": 0
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.03333333333333333,
-          "frame": 1
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
           "type": "stop",
           "event": "stop",
           "time": 0.11666666666666667,
-          "frame": 3
+          "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
         }
       ],
       "supports": [
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.23333333333333334,
+          "end": 0.16666666666666666,
           "local": [
             0,
             -0.08,
@@ -1862,7 +1888,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3333333333333333,
+          "start": 0.3,
           "end": 0.36666666666666664,
           "local": [
             0,
@@ -1888,33 +1914,7 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0,
-          "end": 0.03333333333333333,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.14,
-            0,
-            -0.21000000000000002
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.23333333333333334,
+          "start": 0.2,
           "end": 0.36666666666666664,
           "local": [
             0,
@@ -2035,8 +2035,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/slow_jog.glb",
-      "bytes": 330444,
-      "sha256": "6873ea53965edc49e39262a4156b605399fe806963133ad198be1fec08838e70",
+      "bytes": 329652,
+      "sha256": "bd7438cd3fb672a47684e445c2b606b76e7d50d535d5c5e4ae86693e7cdb1891",
       "compression": "none"
     },
     {
@@ -2529,7 +2529,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 2.173913043478261,
       "events": [
         {
           "type": "plant",
@@ -2549,13 +2549,6 @@
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
           "time": 0.23333333333333334,
           "frame": 7
         },
@@ -2563,57 +2556,22 @@
           "type": "release",
           "event": "release",
           "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
+          "time": 0.36666666666666664,
+          "frame": 11
         },
         {
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
+          "time": 0.4666666666666667,
+          "frame": 14
         },
         {
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
-          "time": 0.5333333333333333,
-          "frame": 16
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
           "time": 0.5666666666666667,
           "frame": 17
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.6,
-          "frame": 18
         }
       ],
       "supports": [
@@ -2627,11 +2585,11 @@
             0
           ],
           "anchor": [
-            0.08341479725851211,
+            0.07207136089356692,
             0,
-            0.34572940472754504
+            0.3805297262458948
           ],
-          "yaw": -0.2584257268960537,
+          "yaw": -0.2854521464275314,
           "heel": [
             0,
             -0.08,
@@ -2645,121 +2603,43 @@
         },
         {
           "bone": "LeftFoot",
+          "start": 0.4666666666666667,
+          "end": 0.5666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.3915504054365442,
+            0,
+            2.0568545833886787
+          ],
+          "yaw": -0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
           "start": 0.23333333333333334,
-          "end": 0.3333333333333333,
+          "end": 0.36666666666666664,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            -0.57361232224228,
+            -0.8209459767920961,
             0,
-            1.238916500194415
-          ],
-          "yaw": -0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "LeftFoot",
-          "start": 0.43333333333333335,
-          "end": 0.5333333333333333,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -1.316074442488154,
-            0,
-            1.9813786204402888
-          ],
-          "yaw": -0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.13333333333333333,
-          "end": 0.23333333333333334,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.4133556318295656,
-            0,
-            0.6774424511231454
-          ],
-          "yaw": -0.6813878939047016,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.3333333333333333,
-          "end": 0.43333333333333335,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -1.1428332810974506,
-            0,
-            1.4121576615851184
-          ],
-          "yaw": -0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.5666666666666667,
-          "end": 0.6,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -1.8852954013433239,
-            0,
-            2.1546197818309927
+            1.0902703572797638
           ],
           "yaw": -0.7853981633974492,
           "heel": [
@@ -2912,8 +2792,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/cut_right_45.glb",
-      "bytes": 334924,
-      "sha256": "d6f9379d91b42609d08626b8ec8d6ad820f7f51ce907c5d96150e0f829ed30fc",
+      "bytes": 332604,
+      "sha256": "648bf0d5ebf61052cdf66344e4436fc68555b01630c178bc6792099b416ef957",
       "compression": "none"
     },
     {
@@ -2962,7 +2842,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 2.173913043478261,
       "events": [
         {
           "type": "plant",
@@ -2975,40 +2855,19 @@
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
+          "time": 0.16666666666666666,
+          "frame": 5
         },
         {
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.26666666666666666,
-          "frame": 8
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
           "time": 0.3,
           "frame": 9
         },
         {
           "type": "release",
           "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.4,
-          "frame": 12
-        },
-        {
-          "type": "plant",
-          "event": "plant",
           "bone": "RightFoot",
           "time": 0.4,
           "frame": 12
@@ -3017,15 +2876,8 @@
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.5,
-          "frame": 15
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.5,
-          "frame": 15
+          "time": 0.5333333333333333,
+          "frame": 16
         },
         {
           "type": "release",
@@ -3039,18 +2891,18 @@
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.13333333333333333,
+          "end": 0.16666666666666666,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            0.09079716640339008,
+            0.08056605478638504,
             0,
-            0.3440004863385034
+            0.3796392518486913
           ],
-          "yaw": -0.23788538774618617,
+          "yaw": -0.26827124436847927,
           "heel": [
             0,
             -0.08,
@@ -3064,33 +2916,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3,
-          "end": 0.4,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.7989468936510531,
-            0,
-            1.0514747768694728
-          ],
-          "yaw": -1.4435501467400134,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "LeftFoot",
-          "start": 0.5,
+          "start": 0.5333333333333333,
           "end": 0.6,
           "local": [
             0,
@@ -3098,7 +2924,7 @@
             0
           ],
           "anchor": [
-            -1.8664142570430535,
+            -1.9731533874778366,
             0,
             1.0613431614684825
           ],
@@ -3116,45 +2942,19 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.13333333333333333,
-          "end": 0.26666666666666666,
+          "start": 0.3,
+          "end": 0.4,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            -0.4147730611917257,
+            -0.8976985255783296,
             0,
-            0.6329014985022685
+            0.7784919544338591
           ],
-          "yaw": -0.8929778905349035,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.4,
-          "end": 0.5,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -1.3414142570430523,
-            0,
-            0.7813431614684825
-          ],
-          "yaw": -1.5707963267948966,
+          "yaw": -1.4890625516415703,
           "heel": [
             0,
             -0.08,
@@ -3305,8 +3105,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/cut_right_90.glb",
-      "bytes": 333868,
-      "sha256": "b117bf27eea962ec5a95f13baafdf6ff62e18dea2984708e8da80efe09ed824d",
+      "bytes": 332460,
+      "sha256": "fea4bad6bb7bd6aaccdd525ba321211a375b0a10356d850c8e8298768fda1de7",
       "compression": "none"
     },
     {
@@ -3355,7 +3155,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 2.173913043478261,
       "events": [
         {
           "type": "plant",
@@ -3375,13 +3175,6 @@
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
           "time": 0.23333333333333334,
           "frame": 7
         },
@@ -3389,57 +3182,22 @@
           "type": "release",
           "event": "release",
           "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
+          "time": 0.36666666666666664,
+          "frame": 11
         },
         {
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.43333333333333335,
-          "frame": 13
+          "time": 0.4666666666666667,
+          "frame": 14
         },
         {
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
-          "time": 0.5333333333333333,
-          "frame": 16
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
           "time": 0.5666666666666667,
           "frame": 17
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.6,
-          "frame": 18
         }
       ],
       "supports": [
@@ -3453,11 +3211,11 @@
             0
           ],
           "anchor": [
-            0.187287381466519,
+            0.19659827957074194,
             0,
-            0.2741729205103804
+            0.3016841538097775
           ],
-          "yaw": 0.2584257268960537,
+          "yaw": 0.2854521464275314,
           "heel": [
             0,
             -0.08,
@@ -3471,121 +3229,43 @@
         },
         {
           "bone": "LeftFoot",
+          "start": 0.4666666666666667,
+          "end": 0.5666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            1.5895403041687775,
+            0,
+            1.8588646846564454
+          ],
+          "yaw": 0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
           "start": 0.23333333333333334,
-          "end": 0.3333333333333333,
+          "end": 0.36666666666666664,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            0.7716022209745133,
+            0.6229560780598629,
             0,
-            1.0409266014621812
-          ],
-          "yaw": 0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "LeftFoot",
-          "start": 0.43333333333333335,
-          "end": 0.5333333333333333,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            1.5140643412203874,
-            0,
-            1.783388721708055
-          ],
-          "yaw": 0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.13333333333333333,
-          "end": 0.23333333333333334,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            0.19587983563419045,
-            0,
-            0.8538065009439286
-          ],
-          "yaw": 0.6813878939047016,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.3333333333333333,
-          "end": 0.43333333333333335,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            0.9448433823652174,
-            0,
-            1.610147560317352
-          ],
-          "yaw": 0.7853981633974492,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.5666666666666667,
-          "end": 0.6,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            1.6873055026110906,
-            0,
-            2.352609680563226
+            1.2882602560119976
           ],
           "yaw": 0.7853981633974492,
           "heel": [
@@ -3738,8 +3418,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/cut_left_45.glb",
-      "bytes": 334860,
-      "sha256": "56aed354f7ada69c00b5a1f4ebc21310555e8da9a55ec46553a60dfaebffe759",
+      "bytes": 332556,
+      "sha256": "4bfe83e1d61a59fb3be7abb0387bbec5f338990e9f72f3c7069af1b7d52196b9",
       "compression": "none"
     },
     {
@@ -3788,7 +3468,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 2.173913043478261,
       "events": [
         {
           "type": "plant",
@@ -3801,40 +3481,19 @@
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
+          "time": 0.16666666666666666,
+          "frame": 5
         },
         {
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.13333333333333333,
-          "frame": 4
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.26666666666666666,
-          "frame": 8
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
           "time": 0.3,
           "frame": 9
         },
         {
           "type": "release",
           "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.4,
-          "frame": 12
-        },
-        {
-          "type": "plant",
-          "event": "plant",
           "bone": "RightFoot",
           "time": 0.4,
           "frame": 12
@@ -3843,15 +3502,8 @@
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.5,
-          "frame": 15
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.5,
-          "frame": 15
+          "time": 0.5333333333333333,
+          "frame": 16
         },
         {
           "type": "release",
@@ -3865,18 +3517,18 @@
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.13333333333333333,
+          "end": 0.16666666666666666,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            0.1813176000599226,
+            0.18941850465930957,
             0,
-            0.2780190202088633
+            0.30542107576685673
           ],
-          "yaw": 0.23788538774618617,
+          "yaw": 0.26827124436847927,
           "heel": [
             0,
             -0.08,
@@ -3890,33 +3542,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3,
-          "end": 0.4,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            0.8344797537017636,
-            0,
-            0.7737385425452192
-          ],
-          "yaw": 1.4435501467400134,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "LeftFoot",
-          "start": 0.5,
+          "start": 0.5333333333333333,
           "end": 0.6,
           "local": [
             0,
@@ -3924,7 +3550,7 @@
             0
           ],
           "anchor": [
-            1.8664142570430535,
+            1.9731533874778366,
             0,
             0.7813431614684825
           ],
@@ -3942,45 +3568,19 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0.13333333333333333,
-          "end": 0.26666666666666666,
+          "start": 0.3,
+          "end": 0.4,
           "local": [
             0,
             -0.08,
             0
           ],
           "anchor": [
-            0.23918640389424267,
+            0.8748385407316908,
             0,
-            0.851005431935612
+            1.0575572175763925
           ],
-          "yaw": 0.8929778905349035,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.4,
-          "end": 0.5,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            1.3414142570430523,
-            0,
-            1.0613431614684825
-          ],
-          "yaw": 1.5707963267948966,
+          "yaw": 1.4890625516415703,
           "heel": [
             0,
             -0.08,
@@ -4131,8 +3731,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/cut_left_90.glb",
-      "bytes": 333808,
-      "sha256": "c729fa1bbde765a01aba2decc3d1f20be925f6d45dbb83d46da0bd43d95f9d79",
+      "bytes": 332416,
+      "sha256": "1ceccfb41ef586b3a12231c6d6686c05cfbb6d5d92968225e88363867796ac83",
       "compression": "none"
     },
     {
@@ -4188,9 +3788,37 @@
           "frame": 0
         },
         {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
           "time": 0.6,
           "frame": 18
         }
@@ -4199,7 +3827,7 @@
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.6,
+          "end": 0.06666666666666667,
           "local": [
             0,
             -0.08,
@@ -4207,6 +3835,58 @@
           ],
           "anchor": [
             0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.5,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.13999999999999996,
+            0,
+            0.28
+          ],
+          "yaw": -1.5707963267948966,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
             0,
             0
           ],
@@ -4328,23 +4008,23 @@
         ],
         "yaws": [
           0,
-          -0.014005734473961067,
-          -0.0538681927915744,
-          -0.11635528544061675,
-          -0.19823492709948312,
-          -0.2962750237069339,
-          -0.40724348827834234,
-          -0.5279082313017112,
-          -0.6550371490002601,
-          -0.785398160949388,
-          -0.9157591720559353,
-          -1.0428880890675498,
-          -1.163552839439365,
-          -1.2745213005237233,
-          -1.3725613959851581,
-          -1.4544410515316228,
-          -1.516928147082668,
-          -1.556790590773454,
+          -0.6000000058622861,
+          -1.1999999999403386,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
+          -1.5707963267948966,
           -1.5707963267948966
         ]
       },
@@ -4361,8 +4041,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/pivot_right.glb",
-      "bytes": 330572,
-      "sha256": "59fb4bd3ae292b8c1c23e95f3d7d681ab51cffc50def0979e585ef4e0b75a902",
+      "bytes": 331840,
+      "sha256": "55e1ae3d5fd1d0505cbcc732643636255bfcba0f12454dd49ff733f3e14d4791",
       "compression": "none"
     },
     {
@@ -4418,9 +4098,37 @@
           "frame": 0
         },
         {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
           "time": 0.6,
           "frame": 18
         }
@@ -4441,6 +4149,58 @@
             0
           ],
           "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.06666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.5,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.13999999999999996,
+            0,
+            0.28
+          ],
+          "yaw": 1.5707963267948966,
           "heel": [
             0,
             -0.08,
@@ -4558,23 +4318,23 @@
         ],
         "yaws": [
           0,
-          0.014005734473961067,
-          0.0538681927915744,
-          0.11635528544061675,
-          0.19823492709948312,
-          0.2962750237069339,
-          0.40724348827834234,
-          0.5279082313017112,
-          0.6550371490002601,
-          0.785398160949388,
-          0.9157591720559353,
-          1.0428880890675498,
-          1.163552839439365,
-          1.2745213005237233,
-          1.3725613959851581,
-          1.4544410515316228,
-          1.516928147082668,
-          1.556790590773454,
+          0.6000000058622861,
+          1.1999999999403386,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
+          1.5707963267948966,
           1.5707963267948966
         ]
       },
@@ -4591,8 +4351,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/pivot_left.glb",
-      "bytes": 330552,
-      "sha256": "f998eb3ec4e7b398248cc797658accf280a9fe114df8a8f7674df12c8d0bb464",
+      "bytes": 331824,
+      "sha256": "faf571b452db39b2cc64bab0ca39521ca63f3377b1e902354640a4b060f6cbdd",
       "compression": "none"
     },
     {
@@ -4639,7 +4399,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 2.173913043478261,
       "events": [
         {
           "type": "plant",
@@ -4649,20 +4409,6 @@
           "frame": 0
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0,
-          "frame": 0
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.03333333333333333,
-          "frame": 1
-        },
-        {
           "type": "release",
           "event": "release",
           "bone": "LeftFoot",
@@ -4673,13 +4419,6 @@
           "type": "plant",
           "event": "plant",
           "bone": "RightFoot",
-          "time": 0.2,
-          "frame": 6
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
           "time": 0.3,
           "frame": 9
         },
@@ -4687,36 +4426,15 @@
           "type": "release",
           "event": "release",
           "bone": "RightFoot",
-          "time": 0.3,
-          "frame": 9
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.4,
-          "frame": 12
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.4,
-          "frame": 12
+          "time": 0.43333333333333335,
+          "frame": 13
         },
         {
           "type": "plant",
           "event": "plant",
           "bone": "LeftFoot",
-          "time": 0.5,
-          "frame": 15
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.5,
-          "frame": 15
+          "time": 0.5333333333333333,
+          "frame": 16
         },
         {
           "type": "release",
@@ -4739,7 +4457,7 @@
           "anchor": [
             0.14,
             0,
-            0.315
+            0.3478260869565218
           ],
           "yaw": 0,
           "heel": [
@@ -4755,33 +4473,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3,
-          "end": 0.4,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            0.14,
-            0,
-            1.3650000000000002
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "LeftFoot",
-          "start": 0.5,
+          "start": 0.5333333333333333,
           "end": 0.6,
           "local": [
             0,
@@ -4791,7 +4483,7 @@
           "anchor": [
             0.14,
             0,
-            2.415
+            2.5217391304347827
           ],
           "yaw": 0,
           "heel": [
@@ -4807,8 +4499,8 @@
         },
         {
           "bone": "RightFoot",
-          "start": 0,
-          "end": 0.03333333333333333,
+          "start": 0.3,
+          "end": 0.43333333333333335,
           "local": [
             0,
             -0.08,
@@ -4817,59 +4509,7 @@
           "anchor": [
             -0.14,
             0,
-            -0.21000000000000002
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.2,
-          "end": 0.3,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.14,
-            0,
-            0.8400000000000001
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0.4,
-          "end": 0.5,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.14,
-            0,
-            1.89
+            1.434782608695652
           ],
           "yaw": 0,
           "heel": [
@@ -5022,8 +4662,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/launch.glb",
-      "bytes": 333460,
-      "sha256": "e9bb8941f0bb8c222a1a686f256e6ce629938d9aa91515e0a12c88c823e08b44",
+      "bytes": 331788,
+      "sha256": "920629175c23c0ca421c944b6d885f6169b3aded77184f0de2ef02273bdc85b8",
       "compression": "none"
     },
     {
@@ -5068,7 +4708,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.149,
       "events": [
         {
           "type": "plant",
@@ -5078,66 +4718,52 @@
           "frame": 0
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0,
-          "frame": 0
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.03333333333333333,
-          "frame": 1
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
           "type": "stop",
           "event": "stop",
           "time": 0.13333333333333333,
           "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
         }
       ],
       "supports": [
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.23333333333333334,
+          "end": 0.2,
           "local": [
             0,
             -0.08,
@@ -5162,7 +4788,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3333333333333333,
+          "start": 0.3,
           "end": 0.36666666666666664,
           "local": [
             0,
@@ -5173,32 +4799,6 @@
             -0.020999999999999935,
             0,
             9.858406733136192e-18
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0,
-          "end": 0.03333333333333333,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            0.07,
-            0,
-            -1.285879139104721e-17
           ],
           "yaw": 0,
           "heel": [
@@ -5335,8 +4935,8 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/defense_stop_right.glb",
-      "bytes": 330560,
-      "sha256": "79e338768ffeefa52e46ae5364182cd4829c3a3d1081c815188b60df07f19b5d",
+      "bytes": 329768,
+      "sha256": "b3d15a2efdac0f55aa3e3250da990aced1d73dfbd6a010171149441de805067f",
       "compression": "none"
     },
     {
@@ -5381,7 +4981,7 @@
         ]
       },
       "cadenceHz": null,
-      "strideMeters": 1.05,
+      "strideMeters": 1.149,
       "events": [
         {
           "type": "plant",
@@ -5391,66 +4991,52 @@
           "frame": 0
         },
         {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0,
-          "frame": 0
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.03333333333333333,
-          "frame": 1
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "RightFoot",
-          "time": 0.23333333333333334,
-          "frame": 7
-        },
-        {
-          "type": "plant",
-          "event": "plant",
-          "bone": "LeftFoot",
-          "time": 0.3333333333333333,
-          "frame": 10
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "LeftFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
-          "type": "release",
-          "event": "release",
-          "bone": "RightFoot",
-          "time": 0.36666666666666664,
-          "frame": 11
-        },
-        {
           "type": "stop",
           "event": "stop",
           "time": 0.13333333333333333,
           "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
         }
       ],
       "supports": [
         {
           "bone": "LeftFoot",
           "start": 0,
-          "end": 0.23333333333333334,
+          "end": 0.2,
           "local": [
             0,
             -0.08,
@@ -5475,7 +5061,7 @@
         },
         {
           "bone": "LeftFoot",
-          "start": 0.3333333333333333,
+          "start": 0.3,
           "end": 0.36666666666666664,
           "local": [
             0,
@@ -5486,32 +5072,6 @@
             0.30099999999999993,
             0,
             9.858406733136192e-18
-          ],
-          "yaw": 0,
-          "heel": [
-            0,
-            -0.08,
-            -0.08
-          ],
-          "toe": [
-            0,
-            -0.08,
-            0.16
-          ]
-        },
-        {
-          "bone": "RightFoot",
-          "start": 0,
-          "end": 0.03333333333333333,
-          "local": [
-            0,
-            -0.08,
-            0
-          ],
-          "anchor": [
-            -0.35000000000000003,
-            0,
-            -1.285879139104721e-17
           ],
           "yaw": 0,
           "heel": [
@@ -5648,10 +5208,10 @@
         "curve": "cubic-smoothstep-support-IK"
       },
       "asset": "clips/defense_stop_left.glb",
-      "bytes": 330572,
-      "sha256": "e5718d4239839dc25b4879d8cf1d64a5e83e6850e8a795e6396dfbe5d18e2925",
+      "bytes": 329744,
+      "sha256": "6e61f9a661ec91fa26b48a2ae1ad4e3a63810f4a4b504492d19e30b93a6d5cd5",
       "compression": "none"
     }
   ],
-  "sourceMotionSha256": "8909fb0a2dfdc99255171a99c386a8120c74f37478b3f7d3da55b0158b285740"
+  "sourceMotionSha256": "9cca90ffda7402f8c5ab873fce311bc6a69a0ce9b9687efb510cc84ecb91c9a1"
 }

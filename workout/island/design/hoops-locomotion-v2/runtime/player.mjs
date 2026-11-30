@@ -1,5 +1,5 @@
 /** Renderer-free canonical player and support-aware integration adapter. CC0. */
-import {bones,I,mix,slerp,euler,solve,clamp,smooth} from './math.mjs';
+import {bones,I,mix,slerp,euler,solve,clamp,smooth,rotate} from './math.mjs';
 export function sampleMotion(clip,time,{loop=clip.loop??false}={}) {
  const duration=clip.duration,cycles=loop?Math.floor(Math.max(0,time)/duration):0;
  const t=loop?((time%duration)+duration)%duration:clamp(time,0,duration);
@@ -22,7 +22,7 @@ export function pinPose(p,anchors={}) {
  let reachError=0;
  for(const [bone,a] of Object.entries(anchors)){
   const side=bone.replace('Foot',''),target=[a.position[0],a.position[1]+.08,a.position[2]];
-  const result=solve(p,side+'UpLeg',side+'Leg',bone,target,[0,0,1],euler(0,(a.yaw??0)*180/Math.PI,0));
+  const result=solve(p,side+'UpLeg',side+'Leg',bone,target,rotate(p.rotations.Root,[0,0,1]),euler(0,(a.yaw??0)*180/Math.PI,0));
   reachError=Math.max(reachError,result.error);
  }
  p.reachError=reachError;return p;

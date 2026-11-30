@@ -44,11 +44,13 @@ export function instantiate(idOrDef, options={}) {
   let lo=0,hi=curve.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(curve[mid].distance>s)hi=mid;else lo=mid;}
   const a=curve[lo],b=curve[hi],u=(s-a.distance)/(b.distance-a.distance||1);return {x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u,yaw:a.yaw+(b.yaw-a.yaw)*u};
  };
- const stride=slide?speed*cycleSeconds:1.05;
- const phaseEnd=distance/stride, gatherPhase=Math.ceil(phaseEnd)+.05;
- const phase=t=>slide?t/cycleSeconds:stop&&t>brakeTime?phaseEnd+(gatherPhase-phaseEnd)*smooth((t-brakeTime)/(duration-brakeTime)):sample(t).distance/stride;
+ const stride=slide?speed*cycleSeconds:stop?1.05+.033*speed:Math.max(1.05,speed/(1.4+.18*speed));
+ const duty=slide?.54:stop?.50:.32;
+ const phaseEnd=distance/stride, gatherPhase=Math.ceil(phaseEnd);
+ // Finish gathering two native frames before the end, with both feet down.
+ const phase=t=>slide?t/cycleSeconds:stop&&t>brakeTime?phaseEnd+(gatherPhase-phaseEnd)*smooth((t-brakeTime)/Math.max(1/30,duration-brakeTime-2/30)):sample(t).distance/stride;
  const foot=(side,t)=>{
-  const offset=side==='Left'?0:.5, sign=side==='Left'?1:-1,q=phase(t)+offset,k=Math.floor(q),u=q-k,duty=slide?.54:.60;
+  const offset=side==='Left'?0:.5, sign=side==='Left'?1:-1,q=phase(t)+offset,k=Math.floor(q),u=q-k;
   const width=slide?Math.max(.22,stride*.28):.14;
   const anchor=cycle=>{
    const s=(cycle+duty/2-offset)*stride,p=atDistance(s),yaw=slide?0:p.yaw;
@@ -61,20 +63,18 @@ export function instantiate(idOrDef, options={}) {
  };
  const frames=[],states=[];
  for(let i=0;i<=Math.round(duration*30);i++){
-  const t=i/30,body=sample(t),root=[body.x,0,body.z],rq=euler(0,body.yaw*180/Math.PI,0),feet={};
+  const t=i/30,body=sample(t),root=[body.x,0,body.z],feet={};
   for(const side of ['Left','Right'])feet[side]=foot(side,t);
   if(d.kind==='pivot'){
-   const ready=d.id==='ready';
-   feet.Left={position:[.14,.08,0],yaw:0,contact:true,key:0};
-   const a=ready?0:(d.angle??0)*smooth(t/duration),v=rotate(euler(0,a*180/Math.PI,0),[-.14,0,0]);
-   feet.Right={position:[v[0],.08+(ready?0:.10*Math.sin(Math.PI*t/duration)),v[2]],yaw:a,contact:ready||i===0||i===Math.round(duration*30),key:0};
-   body.yaw=ready?0:(d.angle??0)*smooth(t/duration);root[0]=.14*(1-Math.cos(body.yaw));root[2]=.14*Math.sin(body.yaw);
-   // Pivot has stationary physical root; the lateral pelvis offset is local.
-   root[0]=0;root[2]=0;
+   const ready=d.id==='ready',planted=(d.angle??0)>=0?'Left':'Right',free=planted==='Left'?'Right':'Left',sign=planted==='Left'?1:-1;
+   feet[planted]={position:[sign*.14,.08,0],yaw:0,contact:true,key:0};
+   const u=smooth(clamp((t-.0666666667)/(duration-.1666666667))),a=ready?0:(d.angle??0)*u;
+   const v=rotate(euler(0,a*180/Math.PI,0),[-sign*.28,0,0]),contact=ready||t<=.0666666667||t>=duration-.1;
+   feet[free]={position:[sign*.14+v[0],.08+(contact?0:.10*Math.sin(Math.PI*u)),v[2]],yaw:a,contact,key:t<duration-.1?0:1};
   }
   const yaw=euler(0,body.yaw*180/Math.PI,0),local=p=>rotate(qi(yaw),sub(p,root));
   const slideWidth=slide?Math.max(.22,stride*.28):.14;
-  const h=slide?Math.max(.48,.70-(slideWidth-.22)*1.25):.70;
+  const h=slide?Math.max(.48,.70-(slideWidth-.22)*1.25):Math.min(.70,.08+Math.sqrt(Math.max(.10,.73**2-(stride*duty/2+.02)**2-.04**2))-.025);
   const lean=stop?-10*smooth(t/Math.max(.1,brakeTime))*(1-smooth((t-brakeTime)/.24)):d.kind==='start'?12*(1-t/duration):d.kind==='cut'?6:0;
   const p=pose({hips:[0,h+.012*Math.sin(phase(t)*Math.PI*2),0],lean,
    leftFoot:local(feet.Left.position),rightFoot:local(feet.Right.position),
@@ -92,7 +92,8 @@ export function instantiate(idOrDef, options={}) {
   states.forEach((f,i)=>{const s=f[side];if(s.contact){if(start==null){start=i;key=s.key;}else if(s.key!==key){finish(i-1);start=i;key=s.key;}}else finish(i-1);});finish(states.length-1);
  }
  const events=supports.flatMap(s=>[{type:'plant',event:'plant',bone:s.bone,time:s.start,frame:Math.round(s.start*30)},{type:'release',event:'release',bone:s.bone,time:s.end,frame:Math.round(s.end*30)}]).sort((a,b)=>a.time-b.time);
- if(stop)events.push({type:'stop',event:'stop',time:Math.ceil(brakeTime/dt)*dt,frame:Math.round(brakeTime*30)});
+ if(stop){const time=Math.ceil(brakeTime/dt)*dt;events.push({type:'stop',event:'stop',time,frame:Math.round(time*30)});}
+ events.sort((a,b)=>a.time-b.time);
  const path={frame:'clip',unit:'meters',rate:30,samples:frames.map(f=>[f.root[0],f.root[2]]),speeds:frames.map(f=>round(sample(f.time).speed)),yaws:frames.map(f=>round(sample(f.time).yaw))};
  if(d.kind==='pivot')path.yaws=frames.map(f=>2*Math.atan2(f.rotations.Root[1],f.rotations.Root[3]));
  return {id:d.id,label:d.label,category:d.kind,role:'basketball',duration,durationSeconds:duration,nativeRate:30,frameCount:frames.length,loop:slide,rootMotion:true,license:'CC0-1.0',coreRange:{start:0,end:stop?Math.min(duration,Math.ceil(brakeTime/dt)*dt):duration,duration:stop?Math.min(duration,Math.ceil(brakeTime/dt)*dt):duration},variant:{entrySpeedMps:speed,targetSpeedMps:d.targetSpeed??(stop?0:speed),angleDegrees:(d.angle??0)*180/Math.PI,physicsDt:dt,skill:d.skill??.75,user:d.user??true,stopTime:d.stopTime??null},domain:def.domain,definition:copy(def),cadenceHz:slide?1/cycleSeconds:null,strideMeters:stride,events,supports,path,curve,entry:{reference:'displayed',phase:0,blendSeconds:.12,curve:'cubic-smoothstep-support-IK'},exit:{reference:'ready',phase:0,blendSeconds:.12,curve:'cubic-smoothstep-support-IK'},frames};
