@@ -186,6 +186,7 @@ export async function openBrowser({ root, release, repeatReady = false }) {
     const blockedWasm = new Set();
     const converted = new Set();
     const missing = new Set();
+    const assetErrors = new Set();
     const errors = new Set();
     let fixtures = 0;
     let draws = 0;
@@ -213,7 +214,10 @@ export async function openBrowser({ root, release, repeatReady = false }) {
         result = await files.get(file);
       } catch (error) {
         missing.add(pathname);
-        if (!['ENOENT', 'EISDIR'].includes(error.code)) errors.add(`${pathname}: ${error.message}`);
+        if (!['ENOENT', 'EISDIR'].includes(error.code)) {
+          const message = String(error.stderr ?? error.message).trim().split('\n').at(-1);
+          assetErrors.add(`${pathname}: ${message || error.message}`);
+        }
         return route.fulfill({ status: 404, body: '' }).catch(() => {});
       }
       if (result.decoded) converted.add(pathname);
@@ -242,7 +246,7 @@ export async function openBrowser({ root, release, repeatReady = false }) {
       return {
         localFixtureResponses: fixtures, renderedTrials: draws, externalRequests: [...external].sort(),
         blockedWasm: [...blockedWasm].sort(), decodedDraco: [...converted].sort(),
-        missingLocalFiles: [...missing].sort(), pageErrors: [...errors].sort(),
+        missingLocalFiles: [...missing].sort(), assetErrors: [...assetErrors].sort(), pageErrors: [...errors].sort(),
       };
     }
 
@@ -352,6 +356,11 @@ export async function openBrowser({ root, release, repeatReady = false }) {
       if (!evidence.wasmDisabled) throw new Error('WebAssembly לא כובה בדפדפן הבדיקה');
       if (!evidence.debug) throw new Error(`נקודת הבדיקה חסרה במשחק ${game}`);
       evidence.browserRenderer = evidence.renderer || await browserRenderer();
+      if (evidence.shellStage !== stage) throw new Error(`Requested ${game}/${stage}, mounted stage ${evidence.shellStage}`);
+      if (evidence.viewport.width !== viewport.width || evidence.viewport.height !== viewport.height ||
+        evidence.viewport.touchPoints < 1 || !/SwiftShader/.test(evidence.browserRenderer ?? '')) {
+        throw new Error('The browser must report the 844×390 touch viewport and SwiftShader');
+      }
       startedGames.add(game);
       if (!modelOnlyWait) {
         draws++;

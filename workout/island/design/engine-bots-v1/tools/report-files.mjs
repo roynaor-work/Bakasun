@@ -48,6 +48,8 @@ function methodNotes({metadata, runs, audit}) {
   const legacyDecodeErrors = errors.filter(line => line.includes('decode-draco.py'));
   const assetErrors = new Set([...legacyDecodeErrors, ...audit.flatMap(worker => worker.assetErrors ?? [])]);
   const pageErrors = errors.length - legacyDecodeErrors.length;
+  const tennisFallback = audit.some(worker => (worker.missingLocalFiles ?? [])
+    .some(path => path.includes('/assets/tennis-v7/')));
   const decoded = new Set(audit.flatMap(worker => worker.decodedDraco ?? [])).size;
   const external = new Set(audit.flatMap(worker => worker.externalRequests ?? [])).size;
   const wasm = new Set(audit.flatMap(worker => worker.blockedWasm ?? [])).size;
@@ -56,12 +58,12 @@ function methodNotes({metadata, runs, audit}) {
 ## מסלול המדידה
 
 - נדגמו תחילת הקמפיין, האמצע והסוף מתוך תשעת המשחקים שבקטלוג הבסיס. במרוצים נדגמו שלבים רגילים ובסקי המסלול האינסופי עד יעד המרחק הראשון. תועדו ${runs.length} מתוך ${planned} הניסיונות בתוכנית של מצב ההרצה.
-- זרעי המנוע היו זהים בין הגילים. יישום ההשהיה, הרעש והחמצת הלחיצה מותאם לפעולות בכל משחק.
+- זרעי המנוע היו זהים בין הגילים. הפרופיל התחיל משמירה נקייה וציוד התחלתי. יישום ההשהיה, הרעש והחמצת הלחיצה מותאם לפעולות בכל משחק.
 - הופעלו ${mounted.length} סשנים עם נקודת בדיקה קיימת. התצוגה הייתה 844×390 במצב מגע ב־Chromium עם SwiftShader. נרשם מגע מהימן בפתיחה או במשחק ב־${actualTouch} ניסיונות. את שאר פעולות המשחק העבירו המתאמים דרך קלט המנוע או מאזיני מגע של המשחק, לפי המתאם.
 - ב־${liveEngine} חזרות על שלבים בכדורגל, בכדורסל או בטניס, המדידה החלה כשהמנוע המותקן והנתונים הנדרשים לו היו מוכנים. פריים הפתיחה נבדק קודם באותו שלב ובאותו חלון בדיקה.
 - זמני הניצחון נמדדו בשעון הסימולציה של הסשן. טעינה וספירת הפתיחה של מעטפת האי לא נכללו. בכדורגל נכללות הפסקות המשחק, ובטניס נכללת ההמתנה להגשה.
 - לכדורגל נבחרה דרגת תצוגה קלה עם האצטדיון המקורי, בלי שכבות המגרש, חבילת האפקטים והקהל התלת־ממדי. באותו שלב וזרע התקבל אותו מצב מנוע התחלתי עם הגדרות התצוגה הרגילות.
-- דפי המשחק נטענו מקבצים מקומיים דרך ניתוב בדפדפן. מספר כתובות החוץ שנחסמו היה ${external}, מספר נתיבי WebAssembly שנחסמו היה ${wasm}, ומספר קובצי Draco שהומרו בזיכרון בספרייה מקומית היה ${decoded}. ביומן תועדו ${pageErrors} שגיאות דף ו־${assetErrors.size} שגיאות נכס ייחודיות.
+- דפי המשחק נטענו מקבצים מקומיים דרך ניתוב בדפדפן. מספר כתובות החוץ שנחסמו היה ${external}, מספר נתיבי WebAssembly שנחסמו היה ${wasm}, ומספר קובצי Draco שהומרו בזיכרון בספרייה מקומית היה ${decoded}. ביומן תועדו ${pageErrors} שגיאות דף ו־${assetErrors.size} שגיאות נכס ייחודיות.${tennisFallback ? '\n- בטניס, קובצי התצוגה הדחוסים של חבילת v7 נכשלו בפענוח המקומי. הסשן השתמש בתצוגת התלת־ממד החלופית המובנית והמשיך עם מנוע הטניס של הגרסה הנבדקת.' : ''}
 
 ## מה לא נבדק
 

@@ -88,7 +88,7 @@ async function save(path, content) {
 }
 
 async function toolFingerprint() {
-  const paths = ['browser.mjs', 'catalog.mjs', 'decode-draco.py',
+  const paths = ['run.mjs', 'browser.mjs', 'catalog.mjs', 'decode-draco.py',
     ...new Set(Object.values(GAMES).map(({adapter}) => `adapters/${adapter}.mjs`))];
   const inputs = await Promise.all(paths.map(path => readFile(new URL(path, import.meta.url))));
   const hash = createHash('sha256');
@@ -96,7 +96,13 @@ async function toolFingerprint() {
   return hash.digest('hex');
 }
 
-const trialKey = ({game, stage, age, seed}) => `${game}/${stage}/${age}/${seed}`;
+function trialKey({game, stage, age, seed}) {
+  return `${game}/${stage}/${age}/${seed}`;
+}
+
+function browserAuditFailed(worker) {
+  return Boolean(worker.externalRequests?.length || worker.blockedWasm?.length || worker.pageErrors?.length);
+}
 
 async function main() {
   const gameIds = select(args.games, Object.keys(GAMES), '--games');
@@ -147,10 +153,11 @@ async function main() {
       for (const field of ['engineCommit', 'release', 'browser', 'seed', 'toolFingerprint']) {
         if (earlier.metadata[field] !== metadata[field]) throw new Error(`Incompatible earlier run: ${field}`);
       }
-      if (earlier.audit.some(worker => worker.externalRequests?.length || worker.pageErrors?.length)) {
+      if (earlier.audit.some(browserAuditFailed)) {
         throw new Error('Earlier run has browser audit errors');
       }
-      const saved = new Map(earlier.runs.filter(run => run.outcome !== 'error')
+      const saved = new Map(earlier.runs.filter(run => run.outcome !== 'error' &&
+          (args['repeat-ready'] || run.setup?.renderCheck === 'rendered'))
         .map(run => [trialKey(run), run]));
       for (const [index, trial] of queue.entries()) {
         const entry = saved.get(trialKey({...trial, age: trial.profile.age}));
@@ -207,5 +214,9 @@ async function main() {
   }
   const counts = Object.groupBy(runs, run => run.outcome);
   console.log(JSON.stringify(Object.fromEntries(Object.entries(counts).map(([key, rows]) => [key, rows.length]))));
+  if (audit.some(browserAuditFailed)) {
+    console.error('Browser audit found external requests, WASM requests or uncaught page errors');
+    process.exitCode = 1;
+  }
   if (counts.error?.length || counts.impossible?.length) process.exitCode = 1;
 }
