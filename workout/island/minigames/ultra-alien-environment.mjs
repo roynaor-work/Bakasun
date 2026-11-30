@@ -29,5 +29,5 @@ export function alienEnvironment(scene){
  const sky=new T.Mesh(geometry,material);sky.frustumCulled=false;sky.renderOrder=-100;scene.add(sky);
  const hemi=new T.HemisphereLight('#c5e4ff','#13172c',1.1),key=new T.DirectionalLight('#ffe7ce',2.1),rim=new T.DirectionalLight('#5bc6ff',2.8),fill=new T.DirectionalLight('#b7a1ff',.7);
  key.position.set(-12,22,8);rim.position.set(8,10,-18);fill.position.set(20,5,12);scene.add(hemi,key,rim,fill);
- return {update(t,aspect){uniforms.time.value=t;uniforms.aspect.value=aspect;},dispose(){for(const o of [sky,hemi,key,rim,fill])o.removeFromParent();geometry.dispose();material.dispose();}};
+ return {update(t,aspect){uniforms.time.value=t;uniforms.aspect.value=aspect;},/* v25.7: hidden while the copper look is painted behind the WebGL layer */setSky(visible){sky.visible=visible!==false;},dispose(){for(const o of [sky,hemi,key,rim,fill])o.removeFromParent();geometry.dispose();material.dispose();}};
 }

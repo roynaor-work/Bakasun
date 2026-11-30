@@ -264,6 +264,7 @@
   "minigames/alien-hull.mjs",
   "minigames/alien-laser-burst.mjs",
   "minigames/alien-laser.mjs",
+  "minigames/alien-look.mjs",
   "minigames/alien-move.mjs",
   "minigames/alien-session.mjs",
   "minigames/alien-ui.mjs",
@@ -2038,7 +2039,9 @@
    "assets/alien-v25/overheat.ogg",
    "assets/alien-v25/overheat.mp3",
    "assets/alien-v25/cooldown.ogg",
-   "assets/alien-v25/cooldown.mp3"
+   "assets/alien-v25/cooldown.mp3",
+   "assets/alien-look-v1/copper-eclipse-background.svg",
+   "assets/alien-look-v1/copper-eclipse-texture.svg"
   ],
   "city": [
    "assets/models/city/01-small-house-red-roof.glb",
@@ -2252,6 +2255,14 @@
   "app.mjs": [
    "ba2377f78e1bbaa5",
    11971
+  ],
+  "assets/alien-look-v1/copper-eclipse-background.svg": [
+   "a0f6e49937b6df91",
+   9621
+  ],
+  "assets/alien-look-v1/copper-eclipse-texture.svg": [
+   "6c21b9074ae48aa0",
+   2569
   ],
   "assets/alien-v24/overheat.ogg": [
    "6d01d7168b98edda",
@@ -8397,6 +8408,10 @@
    "cec62b6bdcfb0939",
    6315
   ],
+  "minigames/alien-look.mjs": [
+   "34771e55e7d463af",
+   4773
+  ],
   "minigames/alien-move.mjs": [
    "53a7a7ffff270407",
    5313
@@ -8526,16 +8541,16 @@
    840
   ],
   "minigames/alien-view.mjs": [
-   "3787de6cacb1f9a5",
-   11986
+   "f2cce2f1afcf2c6f",
+   12255
   ],
   "minigames/alien.css": [
    "219caa3ccee23f3d",
    15027
   ],
   "minigames/aliens.mjs": [
-   "0d04a508dad6fcd6",
-   5794
+   "f22bcef8498141f3",
+   5952
   ],
   "minigames/alpine-arrows.mjs": [
    "40f56b772d468469",
@@ -10206,8 +10221,8 @@
    7863
   ],
   "minigames/ultra-alien-environment.mjs": [
-   "18b7982ca8ec56e3",
-   2839
+   "d82cd8f756d6a52f",
+   2960
   ],
   "minigames/ultra-alien-feedback.mjs": [
    "d23a102ccc978b80",
