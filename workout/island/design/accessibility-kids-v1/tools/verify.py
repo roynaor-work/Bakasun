@@ -28,6 +28,10 @@ def validate(root):
         for line in git("diff", "--name-status", "--no-renames", ref).splitlines():
             status, path = line.split("\t")
             assert status == "A" and path.startswith(subtree + "/"), (ref, status, path)
+    assert all(
+        path.startswith(subtree + "/")
+        for path in git("ls-files", "--others", "--exclude-standard").splitlines()
+    )
     files = [path for path in root.rglob("*") if path.is_file()]
     bytes_used = sum(path.stat().st_size for path in files)
     assert 0 < len(files) <= 60 and bytes_used <= 15_000_000, (len(files), bytes_used)
@@ -40,21 +44,23 @@ def validate(root):
         if path.parent.name == "verification":
             assert not re.search(r"[\u0590-\u05ff][^\S\r\n]*!", content), path
 
-    proposals = json.loads((root / "patches.json").read_text())
-    assert proposals["base"] == BASE
-    anchors = 0
+    anchors = proposals = 0
     source = {}
-    for finding in proposals["findings"]:
-        assert finding["edits"]
-        for edit in finding["edits"]:
-            file = edit["file"]
-            if file not in source:
-                source[file] = git("show", f"{BASE}:{file}").splitlines()
-            assert 0 < edit["line"] <= len(source[file]), edit
-            snippet = "\n".join(source[file][edit["line"]-1:])
-            assert snippet.startswith(edit["find"]) or edit["find"] in snippet.splitlines()[0], edit
-            assert edit["find"] != edit["replace"]
-            anchors += 1
+    for filename in ("patches.json", "supplemental-patches.json"):
+        document = json.loads((root / filename).read_text())
+        assert document["base"] == BASE
+        proposals += len(document["findings"])
+        for finding in document["findings"]:
+            assert finding["edits"]
+            for edit in finding["edits"]:
+                file = edit["file"]
+                if file not in source:
+                    source[file] = git("show", f"{BASE}:{file}").splitlines()
+                assert 0 < edit["line"] <= len(source[file]), edit
+                snippet = "\n".join(source[file][edit["line"]-1:])
+                assert snippet.startswith(edit["find"]) or edit["find"] in snippet.splitlines()[0], edit
+                assert edit["find"] != edit["replace"]
+                anchors += 1
 
     evidence = root / "verification"
     bundle = json.loads((evidence / "measurements.json").read_text())
@@ -76,17 +82,24 @@ def validate(root):
                 tiles += 1
             if game == "library":
                 continue
-            for mode, matrix in MATRICES.items():
-                for state in ("play", "meter"):
-                    if (state, mode) in surfaces:
-                        assert np.array_equal(simulate(surfaces[state, "original"], matrix), surfaces[state, mode]), (game, mode, state)
+            assert all(("play", mode) in surfaces for mode in ("original", *MATRICES)), game
+            for (state, mode), pixels in surfaces.items():
+                if mode != "original":
+                    expected = simulate(surfaces[state, "original"], MATRICES[mode])
+                    assert np.array_equal(expected, pixels), (game, mode, state)
+        if auxiliary := record.get("auxiliarySheet"):
+            with Image.open(evidence / auxiliary["file"]) as aux:
+                for tile in auxiliary["tiles"]:
+                    x, y, w, h = tile["rect"]
+                    assert (w, h) == SIZE and x + w <= aux.width and y + h <= aux.height
+                    tiles += 1
     assert bundle["icons24"]
     with Image.open(evidence / "icons-24.webp") as sheet:
         for icon in bundle["icons24"]:
             x, y = icon["sheetXY"]
             assert 0 <= x <= sheet.width - 24 and 0 <= y <= sheet.height - 24
     return {"games": len(GAMES), "states": states, "tiles": tiles, "icons24": len(bundle["icons24"]),
-            "proposals": len(proposals["findings"]), "anchors": anchors,
+            "proposals": proposals, "anchors": anchors,
             "files": len(files), "bytes": bytes_used}
 
 

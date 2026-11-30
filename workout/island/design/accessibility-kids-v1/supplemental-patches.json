@@ -1,0 +1,24 @@
+{
+  "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "format": "line-addressed source proposals",
+  "findings": [
+    {
+      "id": "BOA-I02",
+      "priority": "P2",
+      "edits": [
+        {
+          "file": "workout/island/minigames/boar-island/index.html",
+          "line": 23,
+          "find": "<button id=\"rocket\" class=\"ability\">",
+          "replace": "<button id=\"rocket\" class=\"ability\" aria-label=\"מטח טילים\">"
+        },
+        {
+          "file": "workout/island/minigames/boar-island/index.html",
+          "line": 23,
+          "find": "<span class=\"ability-icon\">↗</span>",
+          "replace": "<svg class=\"ability-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 15c1-6 4-9 11-10-1 7-4 10-10 11l-1-1Z\"/><path d=\"m9 12-4 4h4m3-1-4 5v-4m-2 1-2 3\"/><circle cx=\"14.5\" cy=\"9.5\" r=\"1\"/></svg>"
+        }
+      ]
+    }
+  ]
+}
