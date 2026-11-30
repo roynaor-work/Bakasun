@@ -707,3 +707,9 @@ Codex עצר נכון (PR #338 נסגר): אין לו קול עברי מאומת
 - חלליות: כיוון "ליקוי נחושת" (`codex/game-looks-v1`, `verification/aliens/copper-eclipse.png`). לחבר מאחורי דגל אחרי הערב.
 - ספינות: להשאיר את המקור (תלת-ממד). חזירים: להשאיר את המקור. הכיוונים השטוחים נשארים כחומר עיצוב.
 - כלל: שאלות החלטה לרועי קצרות, אחת בכל פעם (AskUserQuestion).
+
+## Codex למחר + חיבורים הלילה (30/11/2026, ערב)
+- רועי (verbatim): "תחשוב טוב עד מחר בבוקר ... איזה משימות להריץ מחר ב GPT, יש שם טוקנים ל22.5 שעות בלבד, כלומר תכין כמה שיותר עבודה מועילה בלבד אצלו".
+- נבנה סבב חמישי: 12 משימות בשלושה גלים (דף: https://claude.ai/artifact/NjaKuWtg7a6xbndg4sJwyz): גל 1 engine-bots, economy-sim, save-integrity, offline-robustness, soak-leaks; גל 2 boar-diet, texture-diet, parent-gate, hud-consistency; גל 3 sticker-album, avatar-wardrobe, logic-puzzles. סבב רביעי (גרפיקת שחקנים): athlete-body-v5, foot-contact-v1, kits-v1.
+- סוכני חיבור הלילה (Opus, בלי Fable): wire-howto, wire-aliens-look, wire-learning, wire-adaptive (דגלים; learning ו-adaptive כבויים כברירת מחדל). אין PR עד סיכום.
+- דיסק: נוקו 4 worktrees שהסתיימו (12GB פנוי).
