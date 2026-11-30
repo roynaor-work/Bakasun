@@ -1,0 +1,73 @@
+{
+  "browser": "Chrome/151.0.7922.173",
+  "localResources": 101,
+  "externalRequests": 0,
+  "patchedDifficulty": {
+    "hp": 2.354,
+    "speed": 1.012,
+    "damage": 0.695,
+    "gap": 0.818
+  },
+  "patchTrials": [
+    {
+      "stage": 20,
+      "profile": "younger",
+      "condition": "before",
+      "seed": 9421,
+      "mode": "shop",
+      "shots": 360,
+      "hits": 252,
+      "hp": 225,
+      "killed": 27,
+      "current": "mg",
+      "walletGain": 1964,
+      "seconds": 36.1,
+      "interruptedTicks": 0
+    },
+    {
+      "stage": 20,
+      "profile": "younger",
+      "condition": "after",
+      "seed": 9421,
+      "mode": "shop",
+      "shots": 576,
+      "hits": 431,
+      "hp": 225,
+      "killed": 29,
+      "current": "mg",
+      "walletGain": 2036,
+      "seconds": 44.267,
+      "interruptedTicks": 0
+    },
+    {
+      "stage": 20,
+      "profile": "older",
+      "condition": "before",
+      "seed": 9421,
+      "mode": "shop",
+      "shots": 300,
+      "hits": 285,
+      "hp": 225,
+      "killed": 27,
+      "current": "mg",
+      "walletGain": 1958,
+      "seconds": 36.1,
+      "interruptedTicks": 0
+    },
+    {
+      "stage": 20,
+      "profile": "older",
+      "condition": "after",
+      "seed": 9421,
+      "mode": "shop",
+      "shots": 489,
+      "hits": 472,
+      "hp": 225,
+      "killed": 25,
+      "current": "mg",
+      "walletGain": 1939,
+      "seconds": 37.367,
+      "interruptedTicks": 0
+    }
+  ]
+}

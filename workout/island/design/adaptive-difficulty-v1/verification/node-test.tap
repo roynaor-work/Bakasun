@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a pair moves one step and consumes the streak
+ok 1 - a pair moves one step and consumes the streak
+  ---
+  duration_ms: 3.026473
+  type: 'test'
+  ...
+# Subtest: a close win resets the streak and an ignored attempt preserves it
+ok 2 - a close win resets the streak and an ignored attempt preserves it
+  ---
+  duration_ms: 0.506492
+  type: 'test'
+  ...
+# Subtest: all game variables obey the floor, ceiling, direction and relative step limit
+ok 3 - all game variables obey the floor, ceiling, direction and relative step limit
+  ---
+  duration_ms: 1.244668
+  type: 'test'
+  ...
+# Subtest: the kill switch leaves the input and storage untouched
+ok 4 - the kill switch leaves the input and storage untouched
+  ---
+  duration_ms: 0.701186
+  type: 'test'
+  ...
+# Subtest: a reload preserves the pending result and step for each game
+ok 5 - a reload preserves the pending result and step for each game
+  ---
+  duration_ms: 0.733441
+  type: 'test'
+  ...
+# Subtest: duplicate callbacks, cancellation and an old attempt cannot advance the streak
+ok 6 - duplicate callbacks, cancellation and an old attempt cannot advance the streak
+  ---
+  duration_ms: 0.345321
+  type: 'test'
+  ...
+# Subtest: a close win separates easy wins, and two easy wins harden the next attempt
+ok 7 - a close win separates easy wins, and two easy wins harden the next attempt
+  ---
+  duration_ms: 0.390425
+  type: 'test'
+  ...
+# Subtest: corrupt, blocked and unknown storage entries cannot break attempts
+ok 8 - corrupt, blocked and unknown storage entries cannot break attempts
+  ---
+  duration_ms: 0.442032
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.559824
