@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>גוף אתלט v5</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101c1d; color: #e8f0e9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { margin: 0 auto; max-width: 1150px; padding: 28px clamp(12px, 4vw, 36px); }
+    header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.3rem); }
+    a { color: #a9d9b7; }
+    form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 0 16px; }
+    label { display: grid; gap: 5px; min-width: 94px; font-size: .85rem; color: #bccdca; }
+    .clip { flex: 1; min-width: min(220px, 100%); }
+    select, button { border: 1px solid #49615e; border-radius: 6px; background: #202f31; color: #eff6f1; min-height: 40px; padding: 7px 10px; font: inherit; }
+    select { width: 100%; }
+    button { min-width: 85px; cursor: pointer; }
+    :focus-visible { outline: 2px solid #c2e7af; outline-offset: 2px; }
+    .stage { position: relative; overflow: hidden; background: #28383c; border: 1px solid #485856; border-radius: 10px; }
+    .sides { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); direction: ltr; pointer-events: none; }
+    .sides span { padding: 12px 14px; background: linear-gradient(#121d20b3, transparent); text-align: center; }
+    .sides span + span { border-left: 1px solid #ffffff26; }
+    canvas { display: block; width: 100%; height: clamp(260px, 55vw, 525px); }
+    .timeline { display: flex; align-items: center; gap: 12px; margin-block: 12px 0; }
+    input { accent-color: #b0d8a9; flex: 1; min-width: 0; }
+    output { min-width: 6ch; direction: ltr; font-variant-numeric: tabular-nums; }
+    #status { color: #bccdca; margin: 12px 0 0; }
+    .capture main { padding: 0; max-width: unset; }
+    .capture header, .capture form, .capture .sides, .capture .timeline, .capture #status { display: none; }
+    .capture .stage { border: 0; border-radius: 0; }
+    .capture canvas { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>גוף אתלט v5</h1><a href="verification/index.html">גיליונות צילום</a></header>
+  <form id="controls">
+    <label>תפקיד
+      <select id="role">
+        <option value="soccer">כדורגל</option><option value="goalkeeper">שוער</option>
+        <option value="guard">רכז</option><option value="wing">כנף</option><option value="center">סנטר</option>
+      </select>
+    </label>
+    <label class="clip">קליפ<select dir="ltr" id="clip"></select></label>
+    <label>זווית
+      <select id="angle"><option value="0">מלפנים</option><option value="1">אלכסון</option><option value="2">צד</option><option value="3">מאחור</option></select>
+    </label>
+    <label>גודל
+      <select id="scale"><option value="full">כל הגוף</option><option value="legs">ברך ונעל</option><option value="48">48 פיקסלים</option><option value="65">65 פיקסלים</option><option value="85">85 פיקסלים</option></select>
+    </label>
+    <label>פירוט<select id="lod"><option value="0">מלא</option><option value="1">נמוך</option></select></label>
+    <button type="button" id="play">ניגון</button>
+  </form>
+  <div class="stage">
+    <div class="sides"><span>v4</span><span>v5</span></div>
+    <canvas id="stage" aria-label="השוואת התנועה לפני ואחרי"></canvas>
+  </div>
+  <div class="timeline" dir="ltr">
+    <input aria-label="זמן בקליפ" id="time" type="range" min="0" max="1" step=".001" value="0">
+    <output id="seconds" for="time">0.000s</output>
+  </div>
+  <p id="status" role="status">טוען גופים וקליפים מקומיים</p>
+</main>
+<script type="module" src="preview.mjs"></script>
+</body>
+</html>

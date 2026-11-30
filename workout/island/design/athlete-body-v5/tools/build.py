@@ -31,6 +31,7 @@ def load_builder():
 v4 = load_builder()
 v3 = v4.v
 original_document = v4.document
+original_shoe = v3.shoe
 
 
 def hand(mesh, side, glove_seg=100):
@@ -50,7 +51,23 @@ def hand(mesh, side, glove_seg=100):
         rings.append(dict(c=(side * (.16 + curl * size), .79 + (y - .79) * size, z * size),
                           a=thickness * size, b=width * size, n=contour))
     v3.add_lofts(mesh, rings, 10, lambda *_: v3.R_SKIN,
-                 lambda p: {joint: 1.0}, seg=glove_seg, cap_end=v3.R_SKIN)
+                 lambda p: {joint: 1.0}, seg=glove_seg, cap_start=v3.R_SKIN, cap_end=v3.R_SKIN)
+
+
+def shoe(mesh, side, mirror, sport):
+    """Orient the heel and toe caps outward without moving a shoe vertex."""
+    first = len(mesh.T)
+    original_shoe(mesh, side, mirror, sport)
+    for i in range(first, len(mesh.T)):
+        a, b, c, region = mesh.T[i]
+        if region != v3.R_SHOE:
+            continue
+        p, q, r = (mesh.P[index] for index in (a, b, c))
+        if abs(p[2] - q[2]) < 1e-10 and abs(p[2] - r[2]) < 1e-10 and (
+                abs(p[2] + .072) < 1e-10 or abs(p[2] - .224) < 1e-10):
+            signed_z = np.cross(q - p, r - p)[2]
+            if signed_z * p[2] < 0:
+                mesh.T[i] = (a, c, b, region)
 
 
 def shoe_support(full, lod, ibm):
@@ -73,13 +90,14 @@ def shoe_support(full, lod, ibm):
 
 def document(buffer, nodes, meshes, roots):
     data = original_document(buffer, nodes, meshes, roots)
-    data['asset']['generator'] = 'Bakasun athlete-body-v5 / CC0'
+    data['asset']['generator'] = 'Original athlete-body-v5 offline CC0 builder'
     if len(meshes) == 2:
         data['scenes'][0]['extras'] = {'shoeSupport': support}
     return data
 
 
 v3.hand = hand
+v3.shoe = shoe
 v4.document = document
 
 

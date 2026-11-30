@@ -199,7 +199,7 @@ export function createAthleteV5Instance(T, source, opts = {}) {
   const palms = {};
   for (const [side, key] of [['Left', 'l'], ['Right', 'r']]) {
     const anchor = new T.Object3D(); anchor.name = side + 'Palm';
-    anchor.position.set(side === 'Left' ? 0.03 : -0.03, -0.10, 0.03);
+    anchor.position.set(side === 'Left' ? -0.008 : 0.008, -0.107, 0.003);
     bones[side + 'Hand'].add(anchor); palms[key] = anchor; palms[key + 'Wrist'] = bones[side + 'Hand'];
   }
   const inst = {
@@ -224,7 +224,7 @@ export function createAthleteV5Instance(T, source, opts = {}) {
   };
   setMorphs(morphs); setHair(appearance.hairStyle || 'crop'); setLod(0); paint();
   inst.v5 = decorateAthleteV5(inst, {number: opts.number ?? null, gloves: opts.gloves ?? bodyId === 'goalkeeper'});
-  inst.v3 = inst.v5; // Compatibility controller for read-only v3 game capture adapters.
+  inst.v3 = inst.v5; // Preserve the appearance controller shape used by the older asset tools.
   return inst;
 }
 

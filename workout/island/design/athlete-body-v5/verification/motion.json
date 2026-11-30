@@ -1,0 +1,1438 @@
+{
+  "units": "m / rad / s",
+  "baseSamplesPerClip": 33,
+  "additionalSamplesPerSecondOnCapturedClips": 120,
+  "plantedMetric": "XZ diameter of the same material point over identical source-defined windows",
+  "result": [
+    {
+      "role": "soccer",
+      "clips": 136,
+      "samples": 6494,
+      "wholeBodySamples": 4938,
+      "sourceInAirSamples": 253,
+      "retainedInAirSamples": 250,
+      "highFlight": 111,
+      "retainedHighFlight": 111,
+      "worstPoseCorrectionM": {
+        "value": 0.3327792241737544,
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "timeSec": 0,
+        "stepSec": null,
+        "dense": false
+      },
+      "bindLengthErrorM": {
+        "value": 4.7176192008446804e-8,
+        "clip": "soccer-v12/v10/first_touch_thigh_standing_quick",
+        "timeSec": 0.3,
+        "stepSec": 0.003124999999999989,
+        "dense": false,
+        "bone": "RightFoot"
+      },
+      "v4": {
+        "nonFinite": 0,
+        "belowFloorFrames": 4504,
+        "plantedWindows": 358,
+        "plantedSamples": 7094,
+        "windowsOver20mm": 201,
+        "penetrationM": {
+          "value": 0.10258154918106716,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.5,
+          "stepSec": 0.04999999999999999,
+          "dense": false,
+          "side": "Right",
+          "mode": "AthleteFull",
+          "joint": "RightFoot",
+          "region": 4,
+          "weight": 1,
+          "worldVertex": [
+            -0.2595183091121113,
+            -0.10258154918106716,
+            -0.09464218285461913
+          ],
+          "footPivotY": 0.13552746199026458
+        },
+        "plantDriftM": {
+          "value": 0.21590802393261369,
+          "clip": "soccer-v12/v8/slide",
+          "side": "Left",
+          "window": {
+            "start": 2.0951644736842105,
+            "end": 3.37,
+            "wrap": false,
+            "point": 147,
+            "x": 0.16092215349606262,
+            "z": 0.18826063068609805,
+            "rigid": [
+              0.0009242794954534835,
+              -0.0008508908729016022,
+              0.00040236834944445564,
+              0.9999991298955454
+            ],
+            "maximum": 0.13367574721441308
+          },
+          "samples": 28
+        },
+        "plantAdjacentM": {
+          "value": 0.05965867760646075,
+          "clip": "soccer-v12/v8/slide",
+          "side": "Right",
+          "window": {
+            "start": 2.6272697368421056,
+            "end": 3.37,
+            "wrap": false,
+            "point": 108,
+            "x": -0.16051406077839186,
+            "z": 0.08361619525498028,
+            "rigid": [
+              0.00044709138900652946,
+              -0.0006799442387841768,
+              0.0005359124029791131,
+              0.9999995252913965
+            ],
+            "maximum": 0.06733163473894477
+          },
+          "samples": 15
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0.28260890552943874,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0,
+          "stepSec": null,
+          "dense": false
+        },
+        "proximityAdjacentM": {
+          "value": 0.42705935646161414,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "side": "Left"
+        },
+        "bodyBelowFloorFrames": 3487,
+        "contactBandPairs": 5787,
+        "boneJumpM": {
+          "value": 0.47343545619558264,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "boneTurnRad": {
+          "value": 1.8628562053546553,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "LeftArm"
+        },
+        "legJumpM": {
+          "value": 0.4274553510074379,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.0416816481695401,
+          "clip": "soccer-v12/v8/keeper_dive_low_left",
+          "timeSec": 0.9601875,
+          "stepSec": 0.09601874999999993,
+          "dense": false,
+          "joint": "LeftUpLeg"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.07167693935557598,
+          "clip": "soccer-v12/v9/sprint",
+          "timeSec": 0.9142399999999999,
+          "stepSec": 0.015533203883495106,
+          "dense": false,
+          "side": "Left"
+        },
+        "markedPointHeightM": {
+          "value": 0.17208406197109802,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.7111111111111111,
+          "stepSec": 0.011111111111111072,
+          "dense": false,
+          "side": "Left"
+        },
+        "legJumpDenseM": {
+          "value": 0.03160291410180365,
+          "clip": "soccer-v12/v9/run",
+          "timeSec": 0.008323529411764705,
+          "stepSec": 0.008323529411764705,
+          "dense": true,
+          "joint": "LeftFoot"
+        }
+      },
+      "v5": {
+        "nonFinite": 0,
+        "belowFloorFrames": 0,
+        "plantedWindows": 358,
+        "plantedSamples": 7094,
+        "windowsOver20mm": 0,
+        "penetrationM": {
+          "value": 0
+        },
+        "plantDriftM": {
+          "value": 7.668648156332933e-9,
+          "clip": "soccer-v12/v9/cut_180",
+          "side": "Left",
+          "window": {
+            "start": 0,
+            "end": 0.07735466666666667,
+            "wrap": false,
+            "point": 219,
+            "x": 0.17069361564930213,
+            "z": 0.025038553674071436,
+            "rigid": [
+              0.20527689700790633,
+              0.04672038276427587,
+              0.02673806821986547,
+              0.9772224296939948
+            ],
+            "maximum": 0.025766907989298527
+          },
+          "samples": 7
+        },
+        "plantAdjacentM": {
+          "value": 2.538529174427627e-9,
+          "clip": "soccer-v12/v9/cut_180",
+          "side": "Left",
+          "window": {
+            "start": 0,
+            "end": 0.07735466666666667,
+            "wrap": false,
+            "point": 219,
+            "x": 0.17069361564930213,
+            "z": 0.025038553674071436,
+            "rigid": [
+              0.20527689700790633,
+              0.04672038276427587,
+              0.02673806821986547,
+              0.9772224296939948
+            ],
+            "maximum": 0.025766907989298527
+          },
+          "samples": 7
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0
+        },
+        "proximityAdjacentM": {
+          "value": 0.42705940427372563,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "side": "Left"
+        },
+        "bodyBelowFloorFrames": 0,
+        "contactBandPairs": 6084,
+        "boneJumpM": {
+          "value": 0.4734354713738851,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "boneTurnRad": {
+          "value": 1.8628561807287527,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "LeftArm"
+        },
+        "legJumpM": {
+          "value": 0.4270216577258585,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.0416816872119887,
+          "clip": "soccer-v12/v8/keeper_dive_low_left",
+          "timeSec": 0.9601875,
+          "stepSec": 0.09601874999999993,
+          "dense": false,
+          "joint": "LeftUpLeg"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.00002502677430633871,
+          "clip": "soccer-v12/v9/cut_135",
+          "timeSec": 0.015455395683453239,
+          "stepSec": 0.015455395683453239,
+          "dense": false,
+          "side": "Left"
+        },
+        "markedPointHeightM": {
+          "value": 0.00002502677430633871,
+          "clip": "soccer-v12/v9/cut_135",
+          "timeSec": 0.015455395683453239,
+          "stepSec": 0.015455395683453239,
+          "dense": false,
+          "side": "Left"
+        },
+        "legJumpDenseM": {
+          "value": 0.04804198427554954,
+          "clip": "soccer-v12/v9/run",
+          "timeSec": 0.08323529411764706,
+          "stepSec": 0.008323529411764716,
+          "dense": true,
+          "joint": "LeftFoot"
+        }
+      }
+    },
+    {
+      "role": "goalkeeper",
+      "clips": 136,
+      "samples": 6178,
+      "wholeBodySamples": 4656,
+      "sourceInAirSamples": 265,
+      "retainedInAirSamples": 259,
+      "highFlight": 113,
+      "retainedHighFlight": 113,
+      "worstPoseCorrectionM": {
+        "value": 0.3512651859926727,
+        "clip": "soccer-v12/v9/goalkeeper_getup",
+        "timeSec": 0,
+        "stepSec": null,
+        "dense": true
+      },
+      "bindLengthErrorM": {
+        "value": 4.979709178343228e-8,
+        "clip": "soccer-v12/v10/first_touch_thigh_standing_quick",
+        "timeSec": 0.3,
+        "stepSec": 0.003124999999999989,
+        "dense": false,
+        "bone": "RightFoot"
+      },
+      "v4": {
+        "nonFinite": 0,
+        "belowFloorFrames": 4265,
+        "plantedWindows": 351,
+        "plantedSamples": 6796,
+        "windowsOver20mm": 190,
+        "penetrationM": {
+          "value": 0.11327557626765754,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.4833333333333334,
+          "stepSec": 0.00833333333333336,
+          "dense": true,
+          "side": "Right",
+          "mode": "AthleteFull",
+          "joint": "RightFoot",
+          "region": 4,
+          "weight": 1,
+          "worldVertex": [
+            -0.2767252317396541,
+            -0.11327557626765754,
+            -0.15164403569294443
+          ],
+          "footPivotY": 0.1405498213832967
+        },
+        "plantDriftM": {
+          "value": 0.23325695122461151,
+          "clip": "soccer-v12/v9/cut_135",
+          "side": "Right",
+          "window": {
+            "start": 0.5740575539568346,
+            "end": 0.9494028776978418,
+            "wrap": false,
+            "point": 435,
+            "x": 0.10497204197801945,
+            "z": 0.11952792984436328,
+            "rigid": [
+              -0.0004040408307658442,
+              0.7729243376126429,
+              0.00038229561230470135,
+              0.6344979581741212
+            ],
+            "maximum": 0.13158895493220327
+          },
+          "samples": 18
+        },
+        "plantAdjacentM": {
+          "value": 0.058971503762925606,
+          "clip": "soccer-v12/v8/keeper_dive_middle_left",
+          "side": "Left",
+          "window": {
+            "start": 2.3280101694915256,
+            "end": 3.2703,
+            "wrap": false,
+            "point": 579,
+            "x": 0.2820438962153891,
+            "z": 0.12781042212562987,
+            "rigid": [
+              0.0008832629262867991,
+              0.002279136468747419,
+              -0.0021669536584528666,
+              0.999994664833469
+            ],
+            "maximum": 0.08145755793616549
+          },
+          "samples": 20
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0.29830940028107417,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0,
+          "stepSec": null,
+          "dense": true
+        },
+        "proximityAdjacentM": {
+          "value": 0.45078487626503705,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "side": "Left"
+        },
+        "bodyBelowFloorFrames": 3271,
+        "contactBandPairs": 5709,
+        "boneJumpM": {
+          "value": 0.49973742598422616,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "boneTurnRad": {
+          "value": 1.8628562053546553,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "LeftArm"
+        },
+        "legJumpM": {
+          "value": 0.45120287050785096,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.0416816481695401,
+          "clip": "soccer-v12/v8/keeper_dive_low_left",
+          "timeSec": 0.9601875,
+          "stepSec": 0.09601874999999993,
+          "dense": false,
+          "joint": "LeftUpLeg"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.07645292968547773,
+          "clip": "soccer-v12/v9/sprint",
+          "timeSec": 0.9098019417475728,
+          "stepSec": 0.011095145631067949,
+          "dense": false,
+          "side": "Left"
+        },
+        "markedPointHeightM": {
+          "value": 0.1816442876361589,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.7111111111111111,
+          "stepSec": 0.002777777777777768,
+          "dense": true,
+          "side": "Left"
+        },
+        "legJumpDenseM": {
+          "value": 0.018001610286646666,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.6333333333333334,
+          "stepSec": 0.008333333333333415,
+          "dense": true,
+          "joint": "RightLeg"
+        }
+      },
+      "v5": {
+        "nonFinite": 0,
+        "belowFloorFrames": 0,
+        "plantedWindows": 351,
+        "plantedSamples": 6796,
+        "windowsOver20mm": 0,
+        "penetrationM": {
+          "value": 0
+        },
+        "plantDriftM": {
+          "value": 8.09468451221214e-9,
+          "clip": "soccer-v12/v9/cut_180",
+          "side": "Left",
+          "window": {
+            "start": 0,
+            "end": 0.07735466666666667,
+            "wrap": false,
+            "point": 219,
+            "x": 0.18017659429648553,
+            "z": 0.026429584433742066,
+            "rigid": [
+              0.20527689700790627,
+              0.04672038276427586,
+              0.02673806821986547,
+              0.977222429693995
+            ],
+            "maximum": 0.027198402877592818
+          },
+          "samples": 7
+        },
+        "plantAdjacentM": {
+          "value": 2.6795588599534803e-9,
+          "clip": "soccer-v12/v9/cut_180",
+          "side": "Left",
+          "window": {
+            "start": 0,
+            "end": 0.07735466666666667,
+            "wrap": false,
+            "point": 219,
+            "x": 0.18017659429648553,
+            "z": 0.026429584433742066,
+            "rigid": [
+              0.20527689700790627,
+              0.04672038276427586,
+              0.02673806821986547,
+              0.977222429693995
+            ],
+            "maximum": 0.027198402877592818
+          },
+          "samples": 7
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0
+        },
+        "proximityAdjacentM": {
+          "value": 0.45078492673337694,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "side": "Left"
+        },
+        "bodyBelowFloorFrames": 0,
+        "contactBandPairs": 6006,
+        "boneJumpM": {
+          "value": 0.4997374420057675,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "boneTurnRad": {
+          "value": 1.8628561807287527,
+          "clip": "soccer-v10/brake_reaccelerate",
+          "timeSec": 1.55,
+          "stepSec": 0.050000000000000044,
+          "dense": false,
+          "joint": "LeftArm"
+        },
+        "legJumpM": {
+          "value": 0.45074508315507267,
+          "clip": "soccer-v11/dribble_medium",
+          "timeSec": 1.73371875,
+          "stepSec": 0.11558124999999997,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.0416816872119883,
+          "clip": "soccer-v12/v8/keeper_dive_low_left",
+          "timeSec": 0.9601875,
+          "stepSec": 0.09601874999999993,
+          "dense": false,
+          "joint": "LeftUpLeg"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.000025028261767881536,
+          "clip": "soccer-v12/v9/cut_135",
+          "timeSec": 0.061821582733812955,
+          "stepSec": 0.013868457733812956,
+          "dense": false,
+          "side": "Left"
+        },
+        "markedPointHeightM": {
+          "value": 0.000025028261767881536,
+          "clip": "soccer-v12/v9/cut_135",
+          "timeSec": 0.061821582733812955,
+          "stepSec": 0.013868457733812956,
+          "dense": false,
+          "side": "Left"
+        },
+        "legJumpDenseM": {
+          "value": 0.04090763571721411,
+          "clip": "soccer-v12/v9/goalkeeper_getup",
+          "timeSec": 0.5750000000000001,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "RightLeg"
+        }
+      }
+    },
+    {
+      "role": "guard",
+      "clips": 173,
+      "samples": 8687,
+      "wholeBodySamples": 6269,
+      "sourceInAirSamples": 581,
+      "retainedInAirSamples": 558,
+      "highFlight": 512,
+      "retainedHighFlight": 512,
+      "worstPoseCorrectionM": {
+        "value": 0.03675042418093218,
+        "clip": "hoops-tall-v12/guard/dunk_two_hands",
+        "timeSec": 0.8961206896551724,
+        "stepSec": 0.013829022988505746,
+        "dense": false
+      },
+      "bindLengthErrorM": {
+        "value": 4.649405427326059e-8,
+        "clip": "hoops-v11/center/lane_intercept",
+        "timeSec": 1.0355555555555556,
+        "stepSec": 0.060555555555555585,
+        "dense": false,
+        "bone": "RightHand"
+      },
+      "v4": {
+        "nonFinite": 0,
+        "belowFloorFrames": 7057,
+        "plantedWindows": 560,
+        "plantedSamples": 11194,
+        "windowsOver20mm": 322,
+        "penetrationM": {
+          "value": 0.06034154579963246,
+          "clip": "hoops-tall-v12/guard/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "side": "Right",
+          "mode": "AthleteFull",
+          "joint": "RightFoot",
+          "region": 5,
+          "weight": 1,
+          "worldVertex": [
+            -0.2521149564908415,
+            -0.06034154579963246,
+            0.07397167768087282
+          ],
+          "footPivotY": 0.15335850044968796
+        },
+        "plantDriftM": {
+          "value": 0.4099158306847247,
+          "clip": "hoops-v11/wing/dribble_spin",
+          "side": "Left",
+          "window": {
+            "start": 0.5777777777777778,
+            "end": 0.9111111111111111,
+            "wrap": false,
+            "point": 258,
+            "x": 0.07145191831100366,
+            "z": 0.3098563527986591,
+            "rigid": [
+              0.00015010442708516113,
+              -0.26961063369023447,
+              -0.0002187181457897379,
+              0.9629693846806263
+            ],
+            "maximum": 0.1339309935950815
+          },
+          "samples": 11
+        },
+        "plantAdjacentM": {
+          "value": 0.08541345917674473,
+          "clip": "hoops-v11/center/hook_shot",
+          "side": "Right",
+          "window": {
+            "start": 0,
+            "end": 1.1111111111111112,
+            "wrap": false,
+            "point": 228,
+            "x": -0.2491888945596615,
+            "z": -0.011213456827026172,
+            "rigid": [
+              -0.000013774454176023319,
+              0.09963258022144965,
+              -0.0000609952809285133,
+              0.9950242936975241
+            ],
+            "maximum": 0.129059677073553
+          },
+          "samples": 25
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0.06034154579963246,
+          "clip": "hoops-tall-v12/guard/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false
+        },
+        "proximityAdjacentM": {
+          "value": 0.2775004846262386,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 4977,
+        "contactBandPairs": 8238,
+        "boneJumpM": {
+          "value": 0.4205446573239477,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572491259736,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.330148397067901,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200746188196045,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.06034154579963246,
+          "clip": "hoops-tall-v12/guard/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.19049686863299403,
+          "clip": "hoops-tall-v12/guard/get_up_back",
+          "timeSec": 1.8999999999999997,
+          "stepSec": 0.026666666666666616,
+          "dense": false,
+          "side": "Left"
+        },
+        "legJumpDenseM": {
+          "value": 0.022450719484921024,
+          "clip": "hoops-tall-v12/guard/jump_shot",
+          "timeSec": 1.5750000000000002,
+          "stepSec": 0.008333333333333526,
+          "dense": true,
+          "joint": "LeftFoot"
+        }
+      },
+      "v5": {
+        "nonFinite": 0,
+        "belowFloorFrames": 0,
+        "plantedWindows": 560,
+        "plantedSamples": 11194,
+        "windowsOver20mm": 0,
+        "penetrationM": {
+          "value": 0
+        },
+        "plantDriftM": {
+          "value": 1.1103748879001587e-8,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9555555555555556,
+            "end": 1.2333333333333334,
+            "wrap": false,
+            "point": 258,
+            "x": -0.30778495650061843,
+            "z": -0.04714702816520271,
+            "rigid": [
+              6.118216506905916e-9,
+              -0.535645387100631,
+              1.3455667307196056e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.11374645680653199
+          },
+          "samples": 10
+        },
+        "plantAdjacentM": {
+          "value": 2.383198936060388e-9,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9555555555555556,
+            "end": 1.2333333333333334,
+            "wrap": false,
+            "point": 258,
+            "x": -0.30778495650061843,
+            "z": -0.04714702816520271,
+            "rigid": [
+              6.118216506905916e-9,
+              -0.535645387100631,
+              1.3455667307196056e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.11374645680653199
+          },
+          "samples": 10
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0
+        },
+        "proximityAdjacentM": {
+          "value": 0.2775005059705155,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 0,
+        "contactBandPairs": 8425,
+        "boneJumpM": {
+          "value": 0.4260647018386811,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572664741576,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.3301484272161123,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200754416219894,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.000025002534351712718,
+          "clip": "hoops-tall-v12/guard/cut_180_left",
+          "timeSec": 1.8911111111111112,
+          "stepSec": 0.006736111111111054,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.000025002534351712718,
+          "clip": "hoops-tall-v12/guard/cut_180_left",
+          "timeSec": 1.8911111111111112,
+          "stepSec": 0.006736111111111054,
+          "dense": false,
+          "side": "Right"
+        },
+        "legJumpDenseM": {
+          "value": 0.02793246828587992,
+          "clip": "hoops-tall-v12/guard/jump_shot",
+          "timeSec": 0.875,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "LeftLeg"
+        }
+      }
+    },
+    {
+      "role": "wing",
+      "clips": 173,
+      "samples": 8245,
+      "wholeBodySamples": 5874,
+      "sourceInAirSamples": 551,
+      "retainedInAirSamples": 522,
+      "highFlight": 461,
+      "retainedHighFlight": 461,
+      "worstPoseCorrectionM": {
+        "value": 0.03873820859350309,
+        "clip": "hoops-tall-v12/wing/dunk_two_hands",
+        "timeSec": 0.8961206896551724,
+        "stepSec": 0.013829022988505746,
+        "dense": false
+      },
+      "bindLengthErrorM": {
+        "value": 5.003164532668691e-8,
+        "clip": "hoops-v11/center/lane_intercept",
+        "timeSec": 1.0422222222222222,
+        "stepSec": 0.06722222222222218,
+        "dense": false,
+        "bone": "RightHand"
+      },
+      "v4": {
+        "nonFinite": 0,
+        "belowFloorFrames": 3699,
+        "plantedWindows": 549,
+        "plantedSamples": 10801,
+        "windowsOver20mm": 297,
+        "penetrationM": {
+          "value": 0.060626111501819756,
+          "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "side": "Right",
+          "mode": "AthleteFull",
+          "joint": "RightFoot",
+          "region": 5,
+          "weight": 1,
+          "worldVertex": [
+            -0.2712976162238402,
+            -0.060626111501819756,
+            0.07959995750441744
+          ],
+          "footPivotY": 0.1693337208751663
+        },
+        "plantDriftM": {
+          "value": 0.3587921241414021,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9777777777777779,
+            "end": 1.2222222222222223,
+            "wrap": false,
+            "point": 258,
+            "x": -0.33539107461373596,
+            "z": -0.05580812156698722,
+            "rigid": [
+              6.118216464440309e-9,
+              -0.535645387100631,
+              1.3455667294315864e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.09706737971781305
+          },
+          "samples": 9
+        },
+        "plantAdjacentM": {
+          "value": 0.07883552124213514,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9777777777777779,
+            "end": 1.2222222222222223,
+            "wrap": false,
+            "point": 258,
+            "x": -0.33539107461373596,
+            "z": -0.05580812156698722,
+            "rigid": [
+              6.118216464440309e-9,
+              -0.535645387100631,
+              1.3455667294315864e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.09706737971781305
+          },
+          "samples": 9
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0.060626111501819756,
+          "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false
+        },
+        "proximityAdjacentM": {
+          "value": 0.2986146519347567,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 2544,
+        "contactBandPairs": 8163,
+        "boneJumpM": {
+          "value": 0.4525426203812047,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572491259731,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.35526838380132836,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200746188196047,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.060626111501819756,
+          "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.1785491722784343,
+          "clip": "hoops-tall-v12/wing/loose_ball_dive_left",
+          "timeSec": 0.7111111111111111,
+          "stepSec": 0.033333333333333326,
+          "dense": false,
+          "side": "Right"
+        },
+        "legJumpDenseM": {
+          "value": 0.010823188621984777,
+          "clip": "hoops-tall-v12/wing/rebound_land",
+          "timeSec": 0.5083333333333333,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "RightLeg"
+        }
+      },
+      "v5": {
+        "nonFinite": 0,
+        "belowFloorFrames": 0,
+        "plantedWindows": 549,
+        "plantedSamples": 10801,
+        "windowsOver20mm": 0,
+        "penetrationM": {
+          "value": 0
+        },
+        "plantDriftM": {
+          "value": 1.0725020998352051e-8,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9777777777777779,
+            "end": 1.2222222222222223,
+            "wrap": false,
+            "point": 258,
+            "x": -0.33539107461373596,
+            "z": -0.05580812156698722,
+            "rigid": [
+              6.118216464440309e-9,
+              -0.535645387100631,
+              1.3455667294315864e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.09706737971781305
+          },
+          "samples": 9
+        },
+        "plantAdjacentM": {
+          "value": 2.2602253535364084e-9,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9777777777777779,
+            "end": 1.2222222222222223,
+            "wrap": false,
+            "point": 258,
+            "x": -0.33539107461373596,
+            "z": -0.05580812156698722,
+            "rigid": [
+              6.118216464440309e-9,
+              -0.535645387100631,
+              1.3455667294315864e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.09706737971781305
+          },
+          "samples": 9
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0
+        },
+        "proximityAdjacentM": {
+          "value": 0.29861467490305466,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 0,
+        "contactBandPairs": 8316,
+        "boneJumpM": {
+          "value": 0.4567226075481039,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572664741578,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.3552684162434252,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200752812102269,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.000025002727182855264,
+          "clip": "hoops-tall-v12/wing/cut_180_left",
+          "timeSec": 1.9311111111111112,
+          "stepSec": 0.008888888888888946,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.000025002727182855264,
+          "clip": "hoops-tall-v12/wing/cut_180_left",
+          "timeSec": 1.9311111111111112,
+          "stepSec": 0.008888888888888946,
+          "dense": false,
+          "side": "Right"
+        },
+        "legJumpDenseM": {
+          "value": 0.011127670831746397,
+          "clip": "hoops-tall-v12/wing/rebound_land",
+          "timeSec": 0.5083333333333333,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "RightLeg"
+        }
+      }
+    },
+    {
+      "role": "center",
+      "clips": 173,
+      "samples": 8300,
+      "wholeBodySamples": 6039,
+      "sourceInAirSamples": 660,
+      "retainedInAirSamples": 635,
+      "highFlight": 567,
+      "retainedHighFlight": 567,
+      "worstPoseCorrectionM": {
+        "value": 0.041547842401801344,
+        "clip": "hoops-tall-v12/center/dunk_two_hands",
+        "timeSec": 0.9000000000000001,
+        "stepSec": 0.003879310344827691,
+        "dense": true
+      },
+      "bindLengthErrorM": {
+        "value": 5.586172624472141e-8,
+        "clip": "hoops-v11/guard/floater",
+        "timeSec": 0.6333333333333333,
+        "stepSec": 0.013333333333333308,
+        "dense": false,
+        "bone": "LeftHand"
+      },
+      "v4": {
+        "nonFinite": 0,
+        "belowFloorFrames": 3652,
+        "plantedWindows": 535,
+        "plantedSamples": 10528,
+        "windowsOver20mm": 280,
+        "penetrationM": {
+          "value": 0.06120355542139583,
+          "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+          "timeSec": 0.6666666666666667,
+          "stepSec": 0.06666666666666676,
+          "dense": false,
+          "side": "Right",
+          "mode": "AthleteFull",
+          "joint": "RightFoot",
+          "region": 5,
+          "weight": 1,
+          "worldVertex": [
+            -0.28686349885266704,
+            -0.06120355542139583,
+            0.0935059555686545
+          ],
+          "footPivotY": 0.18241816745477096
+        },
+        "plantDriftM": {
+          "value": 0.32089177144195985,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9888888888888889,
+            "end": 1.2,
+            "wrap": false,
+            "point": 258,
+            "x": -0.36150644179477986,
+            "z": -0.04820735373854179,
+            "rigid": [
+              6.118216481242741e-9,
+              -0.535645387100631,
+              1.3455667278106261e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.08660696730307846
+          },
+          "samples": 8
+        },
+        "plantAdjacentM": {
+          "value": 0.0791475530395889,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9888888888888889,
+            "end": 1.2,
+            "wrap": false,
+            "point": 258,
+            "x": -0.36150644179477986,
+            "z": -0.04820735373854179,
+            "rigid": [
+              6.118216481242741e-9,
+              -0.535645387100631,
+              1.3455667278106261e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.08660696730307846
+          },
+          "samples": 8
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0.06074500108836468,
+          "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+          "timeSec": 0.6749999999999999,
+          "stepSec": 0.008333333333333193,
+          "dense": false
+        },
+        "proximityAdjacentM": {
+          "value": 0.3197288192432748,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 2527,
+        "contactBandPairs": 8060,
+        "boneJumpM": {
+          "value": 0.48454058343846124,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572491259731,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.3803883705347554,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200746188196045,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.06120355542139583,
+          "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+          "timeSec": 0.6666666666666667,
+          "stepSec": 0.06666666666666676,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.18056103690336628,
+          "clip": "hoops-tall-v12/center/loose_ball_dive_left",
+          "timeSec": 0.6888888888888889,
+          "stepSec": 0.01388888888888895,
+          "dense": false,
+          "side": "Right"
+        },
+        "legJumpDenseM": {
+          "value": 0.03230140728498893,
+          "clip": "hoops-tall-v12/center/dunk_two_hands",
+          "timeSec": 0.8666666666666667,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "RightLeg"
+        }
+      },
+      "v5": {
+        "nonFinite": 0,
+        "belowFloorFrames": 0,
+        "plantedWindows": 535,
+        "plantedSamples": 10528,
+        "windowsOver20mm": 0,
+        "penetrationM": {
+          "value": 0
+        },
+        "plantDriftM": {
+          "value": 9.77379886079561e-9,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9888888888888889,
+            "end": 1.2,
+            "wrap": false,
+            "point": 258,
+            "x": -0.36150644179477986,
+            "z": -0.04820735373854179,
+            "rigid": [
+              6.118216481242741e-9,
+              -0.535645387100631,
+              1.3455667278106261e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.08660696730307846
+          },
+          "samples": 8
+        },
+        "plantAdjacentM": {
+          "value": 2.0980976717400127e-9,
+          "clip": "hoops-v11/center/dribble_spin",
+          "side": "Right",
+          "window": {
+            "start": 0.9888888888888889,
+            "end": 1.2,
+            "wrap": false,
+            "point": 258,
+            "x": -0.36150644179477986,
+            "z": -0.04820735373854179,
+            "rigid": [
+              6.118216481242741e-9,
+              -0.535645387100631,
+              1.3455667278106261e-8,
+              0.8444430231092059
+            ],
+            "maximum": 0.08660696730307846
+          },
+          "samples": 8
+        },
+        "wholeBodyPenetrationM": {
+          "value": 0
+        },
+        "proximityAdjacentM": {
+          "value": 0.3197288438355939,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 1.425,
+          "stepSec": 0.07500000000000018,
+          "dense": false,
+          "side": "Right"
+        },
+        "bodyBelowFloorFrames": 0,
+        "contactBandPairs": 8210,
+        "boneJumpM": {
+          "value": 0.48698353660797256,
+          "clip": "hoops-v11/guard/hook_shot",
+          "timeSec": 1.2375,
+          "stepSec": 0.11250000000000004,
+          "dense": false,
+          "joint": "RightForeArm"
+        },
+        "boneTurnRad": {
+          "value": 1.5950572664741576,
+          "clip": "hoops-v11/center/hook_shot",
+          "timeSec": 1.575,
+          "stepSec": 0.11249999999999982,
+          "dense": false,
+          "joint": "RightHand"
+        },
+        "legJumpM": {
+          "value": 0.38038840527073803,
+          "clip": "hoops-v11/guard/dribble_sprint",
+          "timeSec": 0.375,
+          "stepSec": 0.07500000000000001,
+          "dense": false,
+          "joint": "LeftFoot"
+        },
+        "legTurnRad": {
+          "value": 1.4200749623018452,
+          "clip": "hoops-v11/center/dribble_spin",
+          "timeSec": 1.3499999999999999,
+          "stepSec": 0.07499999999999996,
+          "dense": false,
+          "joint": "RightFoot"
+        },
+        "plantedSoleClearanceM": {
+          "value": 0.00002500285109825404,
+          "clip": "hoops-tall-v12/center/cut_180_left",
+          "timeSec": 1.9422222222222223,
+          "stepSec": 0.01333333333333342,
+          "dense": false,
+          "side": "Right"
+        },
+        "markedPointHeightM": {
+          "value": 0.00002500285109825404,
+          "clip": "hoops-tall-v12/center/cut_180_left",
+          "timeSec": 1.9422222222222223,
+          "stepSec": 0.01333333333333342,
+          "dense": false,
+          "side": "Right"
+        },
+        "legJumpDenseM": {
+          "value": 0.03852779666222487,
+          "clip": "hoops-tall-v12/center/dunk_two_hands",
+          "timeSec": 0.9583333333333334,
+          "stepSec": 0.008333333333333304,
+          "dense": true,
+          "joint": "LeftFoot"
+        }
+      }
+    }
+  ]
+}
