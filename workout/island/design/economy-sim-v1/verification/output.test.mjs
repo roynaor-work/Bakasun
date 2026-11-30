@@ -56,6 +56,13 @@ test('benchmark data cover the default library and all six fire bonus stages wit
   assert.deepEqual(results.grantLimits.map(row => [row.id, row.track, row.rank, row.maxStars, row.stars]), ['shoes', 'touch', 'spring'].map(track => ['streetSlam', track, 4, 30, 36]));
 });
 
+test('the CSV contains the same measurements as the JSON artifact', async () => {
+  const [header, ...rows] = (await file('rates.csv')).trimEnd().split('\n');
+  assert.equal(header, 'age,game,mode,attempts,wins,coins,coins_per_minute,reached_stage');
+  assert.deepEqual(rows, results.rates.map(({age, id, mode, attempts, wins, coins, coinsPerMinute, stage}) =>
+    [age, id, mode, attempts, wins, coins, coinsPerMinute, stage].join(',')));
+});
+
 test('price patch checks current values, changes only costs, and preserves optional rank gates', async () => {
   const original = await loadWorldData();
   const next = await loadWorldData(patch);
