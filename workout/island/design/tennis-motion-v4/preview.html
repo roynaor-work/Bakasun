@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<title>טניס · תנועה v4</title><link rel="icon" href="data:,"><link rel="stylesheet" href="preview.css">
+<header><div><span class="tag">TENNIS / MOTION 04</span><h1>בין הצעד למגע</h1><p>22 קליפים מקוריים · שלד קנוני · 30 הרץ · תצוגה מקומית</p></div>
+<nav><a href="README.md">שימוש</a><a href="REPORT.md">מדידות</a><a href="MIRROR.md">צירים</a><a href="INTEGRATION.md">חיבור למנוע</a></nav></header>
+<main><section class="toolbar" aria-label="פקדי תצוגה">
+<label>קליפ<select id="clip"></select></label><button id="play" type="button">ניגון</button>
+<label>קצב<select id="speed"><option value="1">רגיל</option><option value="0.5">חצי</option><option value="0.25">רבע</option></select></label>
+<label>זווית<select id="view"><option value="0">חזית</option><option value="1">שמאל</option><option value="2">גב</option><option value="3">ימין</option></select></label>
+<button id="sheet" type="button">8 פריימים × 4 זוויות</button><button id="contact" type="button">רגע המגע</button>
+</section><section id="stage" aria-label="תצוגת תנועה בתלת ממד"><canvas id="canvas"></canvas><div id="labels"></div></section>
+<section class="timeline"><input id="time" type="range" min="0" max="1" step="0.03333333333333333" value="0" aria-label="זמן הקליפ"><output id="stamp"></output></section>
+<section class="details"><div id="info"></div><p>תכלת: רגל שמאל · כתום: רגל ימין · כדור צהוב. המחבט עובר ליד הדומיננטית. שורש השלד נשאר קבוע.</p><div id="events"></div><p id="status" role="status">טעינת הנכסים המקומיים</p></section></main>
+<script type="module" src="preview.mjs"></script>
+</html>
