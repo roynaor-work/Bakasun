@@ -1,0 +1,907 @@
+{
+  "pillow": "12.3.0",
+  "resize": [
+    {
+      "path": "assets/soccer-realism/turf-normal-gl-1k.jpg",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 478627,
+      "afterBytes": 72343,
+      "savedBytes": 406284,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/soccer-realism/turf-albedo-1k.jpg",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 356383,
+      "afterBytes": 91861,
+      "savedBytes": 264522,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/soccer-v24/pitch/atlas.png",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 398211,
+      "afterBytes": 115222,
+      "savedBytes": 282989,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/hoops-v8/arena/parquet-orm.webp",
+      "beforePixels": [
+        1024,
+        640
+      ],
+      "afterPixels": [
+        512,
+        320
+      ],
+      "beforeBytes": 397678,
+      "afterBytes": 75228,
+      "savedBytes": 322450,
+      "logicalRgbaBaseLevelBytesSaved": 1966080
+    },
+    {
+      "path": "assets/alpine-rush/granite-v5.webp",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 443746,
+      "afterBytes": 104250,
+      "savedBytes": 339496,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/textures/city-asphalt.jpg",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 266017,
+      "afterBytes": 81951,
+      "savedBytes": 184066,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/textures/city-pavers.jpg",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 182900,
+      "afterBytes": 63859,
+      "savedBytes": 119041,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/game-naval/fx/underwater-explosion.png",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 388121,
+      "afterBytes": 113833,
+      "savedBytes": 274288,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/game-naval/fx/sonar-ring.png",
+      "beforePixels": [
+        1024,
+        768
+      ],
+      "afterPixels": [
+        512,
+        384
+      ],
+      "beforeBytes": 253132,
+      "afterBytes": 65523,
+      "savedBytes": 187609,
+      "logicalRgbaBaseLevelBytesSaved": 2359296
+    },
+    {
+      "path": "assets/game-naval/fx/bubble-trail.png",
+      "beforePixels": [
+        1024,
+        512
+      ],
+      "afterPixels": [
+        512,
+        256
+      ],
+      "beforeBytes": 163306,
+      "afterBytes": 46365,
+      "savedBytes": 116941,
+      "logicalRgbaBaseLevelBytesSaved": 1572864
+    },
+    {
+      "path": "assets/racing-v7/textures/asphalt-color.webp",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 245406,
+      "afterBytes": 10540,
+      "savedBytes": 234866,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    },
+    {
+      "path": "assets/textures/naval-waternormals.jpg",
+      "beforePixels": [
+        1024,
+        1024
+      ],
+      "afterPixels": [
+        512,
+        512
+      ],
+      "beforeBytes": 248813,
+      "afterBytes": 78774,
+      "savedBytes": 170039,
+      "logicalRgbaBaseLevelBytesSaved": 3145728
+    }
+  ],
+  "resizeSavedBytes": 2902591,
+  "embeddedDuplicates": [
+    {
+      "sha256": "81a105f1e5c0865135de7df4c36bdca309329360329ec1699f83a3e6901a467d",
+      "copies": [
+        {
+          "path": "assets/fire-v7/models/apartment-burning-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/apartment-burning.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/apartment-intact-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/apartment-scorched-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/bystander-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/bystander.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/corner-store-burning-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/corner-store-burning.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/corner-store-intact-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/corner-store-scorched-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/hydrant.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/row-house-burning-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/row-house-burning.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/row-house-intact-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/row-house-scorched-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/warehouse-burning-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/warehouse-burning.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/warehouse-intact-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/warehouse-scorched-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/workshop-burning-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/workshop-burning.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/workshop-intact-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/fire-v7/models/workshop-scorched-lod.glb",
+          "index": 0,
+          "bytes": 74094,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 1630068
+    },
+    {
+      "sha256": "c2dab32aa9a541d4375fbf825e6747f944bb80aa656f1745832dc1dd62bcfec3",
+      "copies": [
+        {
+          "path": "assets/hoops-v7/c.glb",
+          "index": 1,
+          "bytes": 214782,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/hoops-v7/pf.glb",
+          "index": 1,
+          "bytes": 214782,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/hoops-v7/pg.glb",
+          "index": 1,
+          "bytes": 214782,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/hoops-v7/sf.glb",
+          "index": 1,
+          "bytes": 214782,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/hoops-v7/sg.glb",
+          "index": 1,
+          "bytes": 214782,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 859128
+    },
+    {
+      "sha256": "c93cbb79758ae47e9b785a531cde860260625617402a7778b0b8326299bddcb9",
+      "copies": [
+        {
+          "path": "assets/hoops-tall/center.glb",
+          "index": 0,
+          "bytes": 402004,
+          "mime": "image/webp"
+        },
+        {
+          "path": "assets/hoops-tall/guard.glb",
+          "index": 0,
+          "bytes": 402004,
+          "mime": "image/webp"
+        },
+        {
+          "path": "assets/hoops-tall/wing.glb",
+          "index": 0,
+          "bytes": 402004,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 804008
+    },
+    {
+      "sha256": "216998d6b716ba61817e5bafb6556523138d0ed4fe3242237e69e35843bb877a",
+      "copies": [
+        {
+          "path": "assets/alpine-v7/characters/ski-male-lod1.glb",
+          "index": 0,
+          "bytes": 299226,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/alpine-v7/characters/ski-male-lod2.glb",
+          "index": 0,
+          "bytes": 299226,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/alpine-v7/characters/ski-male.glb",
+          "index": 0,
+          "bytes": 299226,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 598452
+    },
+    {
+      "sha256": "d66dfc9b6ef29b38fc2860750d0c6086ce1a1282c0eb49cb8f65ac5a1d09f0a9",
+      "copies": [
+        {
+          "path": "assets/catch-v7/models/civilian-hatchback.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/civilian-sedan.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/construction-barrier.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/guardrail.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/jump-bridge.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/motorcycle.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/nitro-bottle.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/oil-slick-a.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/oil-slick-b.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/police-barrel.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/police-barrier.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/police-helicopter.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/puddle-a.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/puddle-b.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/short-ramp.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/taxi.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/traffic-cone.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        },
+        {
+          "path": "assets/catch-v7/models/warning-sign.glb",
+          "index": 0,
+          "bytes": 11270,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 191590
+    },
+    {
+      "sha256": "db97d95ab3ffa6daef999e4d375f92089b215e5f153ac0682d69f600f437472e",
+      "copies": [
+        {
+          "path": "design/hoops/lod/hoops-big-lod.glb",
+          "index": 4,
+          "bytes": 57280,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-forward-lod.glb",
+          "index": 3,
+          "bytes": 57280,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-guard-lod.glb",
+          "index": 3,
+          "bytes": 57280,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-wing-lod.glb",
+          "index": 3,
+          "bytes": 57280,
+          "mime": "image/jpeg"
+        }
+      ],
+      "redundantBytes": 171840
+    },
+    {
+      "sha256": "2a7e11a4e8ecb2460d4bd81255fa9ee392fbbe5348d687e1b914cde8a0aff047",
+      "copies": [
+        {
+          "path": "assets/models/adult-man-512.glb",
+          "index": 0,
+          "bytes": 102457,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "assets/models/adult-man-rigged-512.glb",
+          "index": 0,
+          "bytes": 102457,
+          "mime": "image/jpeg"
+        }
+      ],
+      "redundantBytes": 102457
+    },
+    {
+      "sha256": "a08294dc087d6c8b0d081c502d71c06a1467e7901822790178305ede4f1788a9",
+      "copies": [
+        {
+          "path": "assets/models/adult-woman-512.glb",
+          "index": 0,
+          "bytes": 88305,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "assets/models/adult-woman-rigged-512.glb",
+          "index": 0,
+          "bytes": 88305,
+          "mime": "image/jpeg"
+        }
+      ],
+      "redundantBytes": 88305
+    },
+    {
+      "sha256": "caa1b5cf366bef6abd57050a2451f9b8a3a0b7d85e7b81bb96432e4bd6fe7db7",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 4,
+          "bytes": 13116,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 4,
+          "bytes": 13116,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pg-lod.glb",
+          "index": 3,
+          "bytes": 13116,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sf-lod.glb",
+          "index": 2,
+          "bytes": 13116,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sg-lod.glb",
+          "index": 3,
+          "bytes": 13116,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 52464
+    },
+    {
+      "sha256": "65ea85fb9bd978f87c5258945848e989bea7b0b97138b5e1ffac211c0af4a331",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 0,
+          "bytes": 31688,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 0,
+          "bytes": 31688,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 31688
+    },
+    {
+      "sha256": "c8fb0de7328d0b9635eb43c02e7348f838a8644a037f412e352bbca767d02b07",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 2,
+          "bytes": 6892,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 2,
+          "bytes": 6892,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pg-lod.glb",
+          "index": 1,
+          "bytes": 6892,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sf-lod.glb",
+          "index": 0,
+          "bytes": 6892,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sg-lod.glb",
+          "index": 1,
+          "bytes": 6892,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 27568
+    },
+    {
+      "sha256": "c9151974625c3244c7d6afde3e7b87e56cb0db30a2d8f956ae07ea5920c3ad2e",
+      "copies": [
+        {
+          "path": "assets/soccer-v7/goalkeeper-far.glb",
+          "index": 0,
+          "bytes": 26316,
+          "mime": "image/webp"
+        },
+        {
+          "path": "assets/soccer-v7/goalkeeper-near.glb",
+          "index": 2,
+          "bytes": 26316,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 26316
+    },
+    {
+      "sha256": "0dd2c4ffafaf426301d71a74e442d9cb99961b6bdafdbc1401d6a0c9b607fcdb",
+      "copies": [
+        {
+          "path": "design/hoops/lod/hoops-big-lod.glb",
+          "index": 2,
+          "bytes": 8564,
+          "mime": "image/png"
+        },
+        {
+          "path": "design/hoops/lod/hoops-forward-lod.glb",
+          "index": 1,
+          "bytes": 8564,
+          "mime": "image/png"
+        },
+        {
+          "path": "design/hoops/lod/hoops-guard-lod.glb",
+          "index": 1,
+          "bytes": 8564,
+          "mime": "image/png"
+        },
+        {
+          "path": "design/hoops/lod/hoops-wing-lod.glb",
+          "index": 1,
+          "bytes": 8564,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 25692
+    },
+    {
+      "sha256": "cfb82887d3fcbe3b052a98517f13ec2007d8ba6fa4329eb63bdd33745ec908f2",
+      "copies": [
+        {
+          "path": "assets/soccer-v7/player-01-far.glb",
+          "index": 0,
+          "bytes": 25666,
+          "mime": "image/webp"
+        },
+        {
+          "path": "assets/soccer-v7/player-01-near.glb",
+          "index": 2,
+          "bytes": 25666,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 25666
+    },
+    {
+      "sha256": "feaff9486fe1fa14a96e5bc1c43c960c53a04efcf357947e81b9c70aae1f1b02",
+      "copies": [
+        {
+          "path": "assets/soccer-v7/player-04-far.glb",
+          "index": 0,
+          "bytes": 25634,
+          "mime": "image/webp"
+        },
+        {
+          "path": "assets/soccer-v7/player-04-near.glb",
+          "index": 2,
+          "bytes": 25634,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 25634
+    },
+    {
+      "sha256": "069c8e059804066d760c52da05db2595616a7823c773dd6deea85a38c6e36234",
+      "copies": [
+        {
+          "path": "design/hoops/lod/hoops-big-lod.glb",
+          "index": 3,
+          "bytes": 5631,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-forward-lod.glb",
+          "index": 2,
+          "bytes": 5631,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-guard-lod.glb",
+          "index": 2,
+          "bytes": 5631,
+          "mime": "image/jpeg"
+        },
+        {
+          "path": "design/hoops/lod/hoops-wing-lod.glb",
+          "index": 2,
+          "bytes": 5631,
+          "mime": "image/jpeg"
+        }
+      ],
+      "redundantBytes": 16893
+    },
+    {
+      "sha256": "79f22475d37cb1342323bcbf84a5bdb9ad0964d5f281dd4607188400ccf367bf",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 5,
+          "bytes": 9996,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 5,
+          "bytes": 9996,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 9996
+    },
+    {
+      "sha256": "67744ca4e5900533fc53d33c2e5f4d0dda68d172be3eede474199e58e0a4ab75",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 3,
+          "bytes": 2476,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 3,
+          "bytes": 2476,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pg-lod.glb",
+          "index": 2,
+          "bytes": 2476,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sf-lod.glb",
+          "index": 1,
+          "bytes": 2476,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-sg-lod.glb",
+          "index": 2,
+          "bytes": 2476,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 9904
+    },
+    {
+      "sha256": "9b6a1b90a03e56d829d3e3f97c6541a5b3e938edbff034fafe8df5971d296da1",
+      "copies": [
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-c-lod.glb",
+          "index": 1,
+          "bytes": 5632,
+          "mime": "image/webp"
+        },
+        {
+          "path": "design/hoops/lod-v4/hoops-v4-pf-lod.glb",
+          "index": 1,
+          "bytes": 5632,
+          "mime": "image/webp"
+        }
+      ],
+      "redundantBytes": 5632
+    },
+    {
+      "sha256": "66cf5cbd8e0b0719448622e4f9f676133189fe34949e687cdf49dc823a0cfb06",
+      "copies": [
+        {
+          "path": "design/racing-environment-v2/runtime/sponsor-board.glb",
+          "index": 0,
+          "bytes": 2365,
+          "mime": "image/png"
+        },
+        {
+          "path": "design/racing-environment-v2/runtime/start-gantry.glb",
+          "index": 0,
+          "bytes": 2365,
+          "mime": "image/png"
+        }
+      ],
+      "redundantBytes": 2365
+    }
+  ],
+  "simplify": {
+    "path": "assets/fire-levels-v1/interiors/building-floors.glb",
+    "fileBytes": 687560,
+    "triangles": 14519,
+    "indexBytes": 40338,
+    "vertexBytes": 534780,
+    "targetTriangles": 7260,
+    "savedTriangles": 7259,
+    "savedBytesLow": 20169,
+    "savedBytesHigh": 287559
+  },
+  "tennisCrowdPack": {
+    "paths": 38,
+    "exclusivePaths": 38,
+    "totalBytes": 381085,
+    "exclusiveBytes": 381085
+  }
+}

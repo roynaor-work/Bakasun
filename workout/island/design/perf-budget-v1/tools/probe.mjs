@@ -7,6 +7,7 @@ export function installProbe({city, seed}) {
   let frames = [];
   let frame = null;
   let pending = new Map();
+  let blitted = new Set();
   let lastStamp;
   let number = seed;
   Math.random = () => {
@@ -33,7 +34,7 @@ export function installProbe({city, seed}) {
 
   const counters = () => ({triangles: 0, calls: 0, offscreenTriangles: 0, offscreenCalls: 0, canvas2d: 0});
   function record(canvas, surface, count = 0, instances = 1, mode = 0) {
-    if (!selected(canvas) || count < 0 || instances < 1) return;
+    if (!(selected(canvas) || (!canvas.isConnected && states.has(canvas))) || count < 0 || instances < 1) return;
     const row = pending.get(canvas) ?? counters();
     const triangles = (mode === 4 ? Math.floor(count / 3) : mode === 5 || mode === 6 ? Math.max(0, count - 2) : 0) * instances;
     if (surface === '2d') row.canvas2d++;
@@ -46,12 +47,16 @@ export function installProbe({city, seed}) {
       }
     }
     pending.set(canvas, row);
-    firstDraw ??= performance.now();
+    if (selected(canvas)) {
+      const state = states.get(canvas);
+      if (state) state.used = true;
+      firstDraw ??= performance.now();
+    }
   }
 
   function snapshotFrame(stamp) {
     if (lastStamp !== undefined && pending.size) {
-      const current = [...pending].filter(([canvas]) => selected(canvas));
+      const current = [...pending].filter(([canvas]) => selected(canvas) || blitted.has(canvas));
       const gl = current.filter(([canvas]) => states.has(canvas));
       const sources = gl.length ? gl : current;
       if (sources.length) {
@@ -59,13 +64,14 @@ export function installProbe({city, seed}) {
         for (const [, row] of sources) for (const key of Object.keys(data)) data[key] += row[key];
         let textureBytes = 0;
         for (const [canvas, state] of states) {
-          if (selected(canvas) && !state.context.isContextLost()) textureBytes += state.textureBytes;
+          if ((selected(canvas) || blitted.has(canvas)) && !state.context.isContextLost()) textureBytes += state.textureBytes;
         }
         frame = {stamp: lastStamp, ...data, textureBytes, mode: gl.length ? 'WebGL' : 'Canvas2D'};
         frames.push(frame);
       }
     }
     pending = new Map();
+    blitted = new Set();
     lastStamp = stamp;
     requestAnimationFrame(snapshotFrame);
   }
@@ -117,8 +123,8 @@ export function installProbe({city, seed}) {
       }
       if (name === 'WEBGL_multi_draw') {
         for (const [method, countAt, instancesAt, drawsAt] of [
-          ['multiDrawArraysWEBGL',3,null,5],['multiDrawElementsWEBGL',1,null,5],
-          ['multiDrawArraysInstancedWEBGL',3,5,7],['multiDrawElementsInstancedWEBGL',1,5,9]
+          ['multiDrawArraysWEBGL',3,null,5],['multiDrawElementsWEBGL',1,null,6],
+          ['multiDrawArraysInstancedWEBGL',3,5,7],['multiDrawElementsInstancedWEBGL',1,6,8]
         ]) {
           patch(extension, method, (_, args) => {
             for (let i = 0; i < args[drawsAt]; i++) {
@@ -187,9 +193,17 @@ export function installProbe({city, seed}) {
   patch(HTMLCanvasElement.prototype, 'getContext', (canvas, [kind], context) => {
     if (context && /^(webgl2?|experimental-webgl)$/.test(kind) && !states.has(canvas)) trackContext(context, canvas, kind);
   });
-  for (const method of ['fill','stroke','fillRect','clearRect','drawImage','putImageData','strokeRect','fillText']) {
+  for (const method of ['fill','stroke','fillRect','clearRect','putImageData','strokeRect','fillText']) {
     patch(CanvasRenderingContext2D.prototype, method, context => record(context.canvas, '2d'));
   }
+
+  patch(CanvasRenderingContext2D.prototype, 'drawImage', (context, [source]) => {
+    if (selected(context.canvas) && states.has(source)) {
+      states.get(source).composited = true;
+      blitted.add(source);
+    }
+    record(context.canvas, '2d');
+  });
 
   performance.setResourceTimingBufferSize(4000);
   requestAnimationFrame(snapshotFrame);
@@ -199,13 +213,15 @@ export function installProbe({city, seed}) {
       firstDraw = null;
       this.reset();
     },
-    reset() { frames = []; frame = null; pending.clear(); },
-    status() { return {firstDraw, frame}; },
+    reset() { frames = []; frame = null; pending.clear(); blitted.clear(); },
+    status() {
+      return {firstDraw, frame, frameCount: frames.length, spanMs: frames.length ? frames.at(-1).stamp - frames[0].stamp : 0};
+    },
     result() {
       return {
         frames,
-        contexts: [...states].filter(([canvas]) => selected(canvas)).map(([canvas, {kind, renderer}]) => ({
-          kind, renderer, width: canvas.width, height: canvas.height, cssWidth: canvas.clientWidth, cssHeight: canvas.clientHeight
+        contexts: [...states].filter(([canvas, state]) => (selected(canvas) || state.used || state.composited)).map(([canvas, {kind, renderer, composited}]) => ({
+          kind, renderer, composited: Boolean(composited), width: canvas.width, height: canvas.height, cssWidth: canvas.clientWidth, cssHeight: canvas.clientHeight
         })),
         unknownFormats: [...unknown]
       };

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const island = new URL('../../../', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('offline-manifest.json', island)));
@@ -41,7 +41,7 @@ const output = {
   totalRedundantBytes: duplicates.reduce((sum, group) => sum + group.redundantBytes, 0)
 };
 const destination = process.argv[2] ? pathToFileURL(process.argv[2]) : new URL('../verification/assets.json', import.meta.url);
-await mkdir(dirname(destination.pathname), {recursive: true});
+await mkdir(dirname(fileURLToPath(destination)), {recursive: true});
 await writeFile(destination, JSON.stringify(output, null, 2) + '\n');
 console.log(JSON.stringify({total: output.total, packs: output.packs, missingInventory, mismatches: mismatches.length}));
 if (mismatches.length) process.exitCode = 1;

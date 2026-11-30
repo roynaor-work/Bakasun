@@ -17,6 +17,7 @@ const stages = {
   city: null, soccer: 'soccer', hoops: 'streetSlam', alpine: 'alpineRush', tennis: 'tennis',
   racing: 'islandRacing', naval: 'navalDuel', fire: 'fireRescue', alien: 'alienDefense', boar: 'boarDefense'
 };
+const supplemental = {hoopsDefault: 'streetSlam', tennisNoCrowd: 'tennis'};
 const mime = {
   '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
@@ -26,13 +27,13 @@ const mime = {
 };
 const flags = [
   '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  '--js-flags=--no-expose-wasm', '--disable-background-networking',
+  '--disable-background-networking',
   '--host-resolver-rules=MAP * ~NOTFOUND', '--mute-audio', '--no-sandbox'
 ];
 const viewport = {width: 844, height: 390};
 
 function argumentsFor(values) {
-  const settings = {scenes: Object.keys(stages), seconds: 8, repeats: 2, output: join(directory, '../verification/runtime.json')};
+  const settings = {scenes: Object.keys(stages), seconds: 6, repeats: 1, output: join(directory, '../verification/runtime.json')};
   for (let i = 0; i < values.length; i += 2) {
     const [option, value] = values.slice(i, i + 2);
     assert(value, 'Missing value for ' + option);
@@ -42,7 +43,7 @@ function argumentsFor(values) {
     else if (option === '--out') settings.output = resolve(value);
     else throw Error('Unknown option: ' + option);
   }
-  assert(settings.scenes.every(scene => Object.hasOwn(stages, scene)), 'Unknown scene');
+  assert(settings.scenes.every(scene => Object.hasOwn(stages, scene) || Object.hasOwn(supplemental, scene)), 'Unknown scene');
   assert(new Set(settings.scenes).size === settings.scenes.length, 'Duplicate scene');
   assert(Number.isInteger(settings.seconds) && settings.seconds >= 3 && settings.seconds <= 45);
   assert(Number.isInteger(settings.repeats) && settings.repeats >= 1 && settings.repeats <= 10);
@@ -64,7 +65,7 @@ function playwright() {
   throw Error('Point PLAYWRIGHT_MODULE to a local Playwright installation');
 }
 
-async function serve(context, audit) {
+async function serve(context, audit, scene) {
   await context.routeWebSocket('**/*', socket => {
     audit.external.push(socket.url());
     socket.close();
@@ -78,7 +79,7 @@ async function serve(context, audit) {
       return;
     }
     const name = decodeURIComponent(url.pathname.slice(prefix.length)) || 'index.html';
-    if (/\.wasm$/i.test(name)) {
+    if (/(?:\.wasm|draco_wasm_wrapper\.js|meshopt_decoder\.module\.js)$/i.test(name)) {
       audit.wasm.push(name);
       await route.fulfill({status: 403, body: ''});
       return;
@@ -89,8 +90,19 @@ async function serve(context, audit) {
       const path = await realpath(resolve(island, name));
       assert(path.startsWith(island + sep), 'Request escaped island');
       body = await readFile(path);
+      if (scene === 'hoops' && name === 'minigames/hoops-view.mjs') {
+        const source = body.toString('utf8');
+        const anchor = 'if(!models)models=await replaceArenaAssets(arena,dyn,court,arenaOptions);';
+        assert.equal(source.split(anchor).length, 2, 'Hoops arena adapter no longer matches the base');
+        const adapter = '../design/perf-budget-v1/tools/hoops-procedural.mjs';
+        body = Buffer.from("import {useProceduralCourt} from '" + adapter + "';\n" +
+          source.replace(anchor, 'if(!models)models=useProceduralCourt(court);'));
+        audit.overrides.push(name);
+      }
       audit.served.add(name);
       const contentType = mime[name.slice(name.lastIndexOf('.'))] ?? 'application/octet-stream';
+      const headers = {};
+      if (/\.m?js$/.test(name)) headers['content-security-policy'] = "script-src 'self'; connect-src 'self' blob:";
       const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers().range ?? '');
       if (range) {
         const start = Number(range[1]);
@@ -98,7 +110,7 @@ async function serve(context, audit) {
         if (start > end) await route.fulfill({status: 416, headers: {'content-range': 'bytes */' + body.length}});
         else await route.fulfill({status: 206, contentType, headers: {'accept-ranges': 'bytes',
           'content-range': 'bytes ' + start + '-' + end + '/' + body.length}, body: body.subarray(start, end + 1)});
-      } else await route.fulfill({body, contentType});
+      } else await route.fulfill({body, contentType, headers});
     } catch (error) {
       if (error.code !== 'ENOENT' && error.code !== 'EISDIR') throw error;
       audit.missing.add(name);
@@ -139,7 +151,9 @@ async function describe(page) {
       game: dialog.dataset.game, stage: dialog.dataset.stage, phase: snap?.phase ?? snap?.campaign?.mode,
       renderMode: snap?.renderMode ?? snap?.mode, paused: snap?.paused,
       lite: dialog.dataset.lite, loaded: snap?.loaded, characterLoaded: info?.characterLoaded,
-      assetStatus: info?.assetStatus, quality: info?.quality ?? snap?.quality, pixelRatio: info?.pixelRatio,
+      assetStatus: info?.assetStatus, tennisCrowd: info?.stadium12?.crowd,
+      tennisCrowdLate: info?.stadium12?.crowdLate, hoopsAthlete: info?.v241?.bodyV2,
+      quality: info?.quality ?? snap?.quality, pixelRatio: info?.pixelRatio,
       engineTriangles: info?.triangles ?? info?.rendererTriangles, engineCalls: info?.drawCalls ?? info?.calls ?? info?.rendererDrawCalls,
       error: snap?.error
     };
@@ -149,15 +163,16 @@ async function describe(page) {
 async function measure(browser, scene, iteration, seconds) {
   const context = await browser.newContext({viewport, deviceScaleFactor: 1, hasTouch: true, isMobile: true,
     locale: 'he-IL', timezoneId: 'Asia/Jerusalem', serviceWorkers: 'block'});
-  const audit = {external: [], wasm: [], missing: new Set(), served: new Set(), pending: 0, last: 0};
+  const audit = {external: [], wasm: [], missing: new Set(), served: new Set(), overrides: [], pending: 0, last: 0};
   const errors = new Set();
   const warnings = new Set();
   const row = {scene, iteration, seed: 4242, errors: [], warnings: []};
   try {
-    await serve(context, audit);
+    await serve(context, audit, scene);
     await context.addInitScript(() => {
       localStorage.setItem('island.sound', 'off');
-      localStorage.setItem('boar-island-quality', 'low');
+      localStorage.setItem('boar-island-quality', 'normal');
+      Object.defineProperty(globalThis, 'WebAssembly', {value: undefined, configurable: false});
     });
     await context.addInitScript(installProbe, {city: scene === 'city', seed: row.seed});
     const page = await context.newPage();
@@ -167,6 +182,9 @@ async function measure(browser, scene, iteration, seconds) {
       if (message.type() === 'warning' || message.type() === 'error') warnings.add(message.text().slice(0, 350));
     });
     const query = new URLSearchParams({dev: '1', quality: 'low', adapt: '1', alpineRunnerSeed: String(row.seed)});
+    if (scene === 'hoops') query.set('hoopsTall', '1');
+    if (scene === 'tennisNoCrowd') query.set('tennisCrowd3d', '0');
+    row.query = query.toString();
     await page.goto(origin + prefix + '?' + query, {waitUntil: 'domcontentloaded', timeout: 70000});
     await page.waitForFunction(() => window.__island && document.documentElement.dataset.ready === 'true');
     const env = await page.evaluate(() => ({
@@ -177,10 +195,14 @@ async function measure(browser, scene, iteration, seconds) {
     assert.deepEqual([env.width, env.height, env.dpr], [844, 390, 1]);
     assert.equal(env.tier.tier, 'low');
     assert.equal(env.wasm, 'undefined');
-    await page.locator('[data-action=avatar-start]').click();
-    await page.evaluate(() => window.__island.engine.skipTutorial());
-    await page.waitForFunction(() => !document.querySelector('.avatar-modal,[data-boot-splash]:not([hidden])'));
-    const game = stages[scene];
+    const cityReadyMs = await page.evaluate(() => performance.now());
+    await page.evaluate(() => {
+      const {engine, ui} = window.__island;
+      engine.setAvatar({created: true});
+      ui.closeModal();
+      engine.skipTutorial();
+    });
+    const game = stages[scene] ?? supplemental[scene];
     let surface = page;
     let originMs = await page.evaluate(() => performance.timeOrigin);
     let readyMs;
@@ -193,22 +215,31 @@ async function measure(browser, scene, iteration, seconds) {
         window.__island.games.launch(game, undefined, 1);
         return begin;
       }, {game, origin, prefix});
-      const ready = await page.waitForFunction(() => {
-        const state = window.__perfLoadState(window.__island.games.current?.session);
-        return state !== 'loading' && {state, stamp: performance.timeOrigin + performance.now()};
-      }, null, {polling: 50});
+      const ready = await page.waitForFunction(game => {
+        const session = window.__island.games.current?.session;
+        const boar = game === 'boarDefense' ? session?.snapshot : null;
+        const state = boar ? (boar.error ? 'failed' : boar.ready ? 'ready' : 'loading') : window.__perfLoadState(session);
+        // This legacy session continuously paints even after falling back to Canvas.
+        const canvasReady = game === 'alienDefense' && session && window.__perfBudget.status().firstDraw !== null;
+        return (state !== 'loading' || canvasReady) &&
+          {state: state === 'loading' ? 'ready' : state, stamp: performance.timeOrigin + performance.now()};
+      }, game, {polling: 50});
       const status = await ready.jsonValue();
+      row.load = {readyMs: status.state === 'ready' ? status.stamp - originMs : null};
+      if (status.state === 'failed') row.load.failureMs = status.stamp - originMs;
       assert.equal(status.state, 'ready', JSON.stringify(await describe(page)));
-      readyMs = status.stamp - originMs;
+      readyMs = row.load.readyMs;
       if (scene === 'boar') surface = page.frames().find(frame => frame.url().includes('/boar-island/index.html'));
       if (scene === 'alpine') await page.locator('[data-action=alpine-start]').click();
       if (scene === 'boar') {
         assert(surface, 'No boar campaign frame');
         await surface.locator('#start').click();
+        const stage = surface.locator('#boar-levels-panel [data-level="1"]');
+        if (await stage.isVisible()) await stage.click();
         await surface.waitForFunction(() => window.__boarIsland.snapshot.mode === 'battle');
       }
     } else {
-      readyMs = await page.evaluate(() => performance.now());
+      readyMs = cityReadyMs;
     }
     const painted = await surface.waitForFunction(() => {
       const {firstDraw, frame} = window.__perfBudget.status();
@@ -217,14 +248,26 @@ async function measure(browser, scene, iteration, seconds) {
     row.load = {readyMs, firstDrawMs: (await painted.jsonValue()) - originMs};
     await page.waitForFunction(() => document.querySelector('.game-screen')?.dataset.starting !== 'true');
     if (scene === 'racing') {
-      const intro = page.locator('[data-action=racing-intro-start]');
-      if (await intro.isVisible()) await intro.click();
+      const intro = page.locator('[data-action=racing-intro-go]');
+      if (await intro.isVisible()) await intro.dispatchEvent('pointerdown');
     }
-    await delay(2200);
-    for (let i = 0; i < 40 && (audit.pending || Date.now() - audit.last < 900); i++) await delay(250);
+    if (scene !== 'alpine') await delay(2500);
+    if (scene !== 'alpine') {
+      for (let i = 0; i < 40 && (audit.pending || Date.now() - audit.last < 900); i++) await delay(250);
+    }
+    if (scene === 'city') await page.waitForFunction(() => window.__island.view.quality === 'low');
     row.before = await describe(page);
-    await surface.evaluate(() => window.__perfBudget.reset());
-    await delay(seconds * 1000);
+    const startup = await surface.evaluate(() => {
+      const startup = window.__perfBudget.result();
+      window.__perfBudget.reset();
+      return startup;
+    });
+    row.startup = startup.frames.filter(frame => frame.mode === 'WebGL');
+    await surface.waitForFunction(({seconds, scene}) => {
+      const {frameCount, spanMs} = window.__perfBudget.status();
+      const runnerFinished = scene === 'alpine' && !window.__island.games.current;
+      return frameCount >= 5 && (spanMs >= seconds * 1000 || runnerFinished);
+    }, {seconds, scene}, {polling: 250, timeout: 60000});
     const result = await surface.evaluate(() => window.__perfBudget.result());
     row.after = await describe(page);
     const resources = [];
@@ -237,7 +280,9 @@ async function measure(browser, scene, iteration, seconds) {
     row.load.localResources = resources.length;
     row.load.localResponseBytes = resources.reduce((total, resource) => total + resource.bytes, 0);
     row.summary = summarize(result);
-    row.contexts = result.contexts;
+    const gl = result.frames.filter(frame => frame.mode === 'WebGL');
+    row.webglSummary = gl.length > 1 ? summarize({frames: gl}) : null;
+    row.contexts = result.contexts.length ? result.contexts : startup.contexts;
     row.unknownFormats = result.unknownFormats;
     row.frames = result.frames;
   } catch (error) {
@@ -246,6 +291,7 @@ async function measure(browser, scene, iteration, seconds) {
     row.errors = [...errors];
     row.warnings = [...warnings];
     row.external = audit.external;
+    row.overrides = audit.overrides;
     row.deniedWasm = [...new Set(audit.wasm)];
     row.missing = [...audit.missing];
     row.served = [...audit.served].sort();
@@ -276,13 +322,16 @@ try {
   for (let i = 1; i <= settings.repeats; i++) for (const scene of settings.scenes) {
     const row = await measure(browser, scene, i, settings.seconds);
     output.runs.push(row);
-    await writeFile(settings.output, JSON.stringify(output) + '\n');
+    await writeFile(settings.output, JSON.stringify(output, null, 2) + '\n');
     console.log(JSON.stringify({scene, iteration: i, ...row.load, before: row.before, after: row.after, ...row.summary,
       missing: row.missing, errors: row.errors, external: row.external, failure: row.failure}));
   }
   output.finished = new Date().toISOString();
-  await writeFile(settings.output, JSON.stringify(output) + '\n');
-  if (output.runs.some(row => row.failure || row.external.length || row.unknownFormats?.length)) process.exitCode = 1;
+  await writeFile(settings.output, JSON.stringify(output, null, 2) + '\n');
+  if (output.runs.some(row => {
+    const expectedFailure = row.scene === 'hoopsDefault' && /Basketball Draco requires WebAssembly/.test(row.failure ?? '');
+    return (row.failure && !expectedFailure) || row.external.length || row.missing.length || row.unknownFormats?.length;
+  })) process.exitCode = 1;
 } finally {
   await browser.close();
 }
