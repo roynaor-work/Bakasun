@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>האי שלי · שלבי העיר</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="stages.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div>
+        <p class="project-name">האי שלי</p>
+        <h1>שלבי העיר</h1>
+      </div>
+      <button class="replay" type="button" disabled>
+        <span aria-hidden="true">▷</span>
+        הצגת מעבר
+      </button>
+    </header>
+    <figure>
+      <div class="canvas" aria-busy="true">
+        <div class="scene" aria-hidden="true"></div>
+      </div>
+      <figcaption aria-live="polite">
+        <div class="description">
+          <h2 id="stage-name"></h2>
+          <p id="stage-caption"></p>
+        </div>
+        <p class="stars" id="stage-stars"></p>
+      </figcaption>
+    </figure>
+    <nav aria-label="בחירת שלב">
+      <ol class="stage-list"></ol>
+    </nav>
+    <p class="error" role="alert" hidden>התמונה חסרה. יש לפתוח את הדף מתוך תיקיית החבילה המלאה.</p>
+    <noscript><p>להצגת האי יש להפעיל JavaScript בדפדפן.</p></noscript>
+  </main>
+</body>
+</html>
