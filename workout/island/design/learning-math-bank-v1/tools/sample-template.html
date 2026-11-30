@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>מַעְבֶּדֶת הַחֶשְׁבּוֹן</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#1c2944;font-family:system-ui,sans-serif;line-height:1.8}header,main,footer{max-width:1160px;margin:auto;padding:24px}header{padding-top:42px}.eyebrow{color:#52618a;font-weight:700}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.35;margin:8px 0}p{margin:8px 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}button{font:inherit;cursor:pointer;min-height:48px;border:1px solid #b7c3dc;border-radius:12px;background:white;color:inherit;padding:8px 18px}button:hover{border-color:#4a55ab;background:#edf0ff}button:focus-visible,summary:focus-visible{outline:3px solid #6659e6;outline-offset:3px}nav button[aria-pressed=true]{background:#293a8c;color:white;border-color:#293a8c}#summary{margin-top:20px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{border:1px solid #dce2f0;background:white;border-radius:22px;padding:24px;min-width:0}.meta{display:flex;justify-content:space-between;gap:12px;color:#586684;font-size:.85rem}.meta code{direction:ltr;unicode-bidi:isolate}.prompt{font-size:1.25rem;white-space:pre-wrap;line-height:1.9;margin:18px 0;overflow-wrap:anywhere}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{font-size:1.15rem;direction:ltr;unicode-bidi:isolate}.option[data-state=correct]{background:#def3e8;border-color:#24875d}.option[data-state=incorrect]{background:#fff0e2;border-color:#ad6725}.feedback{min-height:2em;margin-top:14px}.feedback.good{color:#19613e}.feedback.retry{color:#804d1f}details{border-top:1px solid #e2e7f1;margin-top:14px;padding-top:10px}summary{cursor:pointer;color:#3e5090;min-height:42px}footer{color:#586684;padding-bottom:50px}@media(max-width:680px){header,main,footer{padding:18px}.grid{grid-template-columns:1fr}.card{padding:18px}nav button{flex:1;padding-inline:12px}.meta{font-size:.8rem}}
+</style>
+<header>
+  <div class="eyebrow">לוֹמְדִים בְּצַעֲדִים קְטַנִּים</div>
+  <h1>מַעְבֶּדֶת הַחֶשְׁבּוֹן</h1>
+  <p>עֶשֶׂר שְׁאֵלוֹת לְכָל גִּיל. בַּחֲרוּ תְּשׁוּבָה, בִּדְקוּ וְנַסּוּ שׁוּב.</p>
+  <nav aria-label="בְּחִירַת גִּיל" id="ages"></nav>
+  <p id="summary" aria-live="polite"></p>
+</header>
+<main><div class="grid" id="questions"></div></main>
+<footer>הַתְּצוּגָה פּוֹעֶלֶת לְלֹא חִבּוּר לָרֶשֶׁת וּלְלֹא שֵׁמַע.</footer>
+<script>
+const payload=/*__SAMPLE_DATA__*/;
+const ages=document.getElementById('ages'),questions=document.getElementById('questions');
+function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function show(age){
+  for(const button of ages.children)button.setAttribute('aria-pressed',String(Number(button.dataset.age)===age));
+  questions.replaceChildren();
+  document.getElementById('summary').textContent=`גִּיל ${age} · 10 שְׁאֵלוֹת מִתּוֹךְ 180`;
+  for(const q of payload.bank.filter(q=>q.age===age)){
+    const card=element('article',undefined,'card');card.dataset.id=q.id;
+    const meta=element('div',undefined,'meta');meta.append(element('span',payload.labels[q.topic]),element('code',q.id));
+    const prompt=element('h2',q.prompt,'prompt');prompt.id=q.id;
+    const choices=element('div',undefined,'options');choices.setAttribute('role','group');choices.setAttribute('aria-labelledby',q.id);
+    const feedback=element('p','','feedback');feedback.setAttribute('aria-live','polite');
+    for(const [index,option] of q.options.entries()){
+      const button=element('button',option,'option');button.type='button';button.setAttribute('aria-pressed','false');
+      button.addEventListener('click',()=>{
+        for(const peer of choices.children){delete peer.dataset.state;peer.setAttribute('aria-pressed','false');}
+        button.setAttribute('aria-pressed','true');const correct=index===q.answer;button.dataset.state=correct?'correct':'incorrect';
+        feedback.className=`feedback ${correct?'good':'retry'}`;
+        feedback.textContent=correct?`נָכוֹן. ${q.explanation}`:`נַסּוּ שׁוּב. ${q.hint}`;
+      });choices.append(button);
+    }
+    const details=element('details');details.append(element('summary','רֶמֶז וְהֶסְבֵּר'),element('p',q.hint),element('p',q.explanation));
+    card.append(meta,prompt,choices,feedback,details);questions.append(card);
+  }
+}
+for(let age=6;age<=12;age++){const button=element('button',String(age));button.type='button';button.dataset.age=age;button.setAttribute('aria-label',`גִּיל ${age}`);button.addEventListener('click',()=>show(age));ages.append(button);}
+show(6);
+</script>
+</html>
