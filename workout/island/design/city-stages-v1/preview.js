@@ -38,16 +38,21 @@ function prepare(index) {
   return promise;
 }
 
-function draw(index, images, showBuilding = true) {
+function createLot(index) {
   const { x, y, width, height } = cityStages[index].landmark;
-  const { sky, island, landmark } = images;
-  sky.className = island.className = 'scene-image';
   const lot = document.createElement('div');
   lot.className = 'landmark';
   lot.style.left = `${100 * x / layouts.width}%`;
   lot.style.top = `${100 * y / layouts.height}%`;
   lot.style.width = `${100 * width / layouts.width}%`;
   lot.style.height = `${100 * height / layouts.height}%`;
+  return lot;
+}
+
+function draw(index, images, showBuilding = true) {
+  const { sky, island, landmark } = images;
+  sky.className = island.className = 'scene-image';
+  const lot = createLot(index);
   const glow = document.createElement('div');
   const footprint = document.createElement('div');
   glow.className = 'glow';
@@ -88,6 +93,7 @@ function begin() {
 }
 
 function end() {
+  animations = [];
   canvas.setAttribute('aria-busy', 'false');
   replay.disabled = false;
 }
@@ -125,8 +131,17 @@ async function showTransition() {
     const previousIndex = Math.max(0, index - 1);
     const [before, after] = await Promise.all([prepare(previousIndex), prepare(index)]);
     if (request !== revision) return;
-    const previous = draw(previousIndex, before, index > 0);
-    await animate(previous.glow, [{ opacity: 0 }, { opacity: .42, offset: .62 }, { opacity: 0 }],
+    if (reducedMotion.matches) {
+      await select(index);
+      return;
+    }
+    draw(previousIndex, before, index > 0);
+    const nextLot = createLot(index);
+    const pulse = document.createElement('div');
+    pulse.className = 'glow';
+    nextLot.append(pulse);
+    scene.append(nextLot);
+    await animate(pulse, [{ opacity: 0 }, { opacity: .42, offset: .62 }, { opacity: 0 }],
                   { duration: 220, easing: 'ease-out' });
     if (request !== revision) return;
     const { glow, footprint, landmark } = draw(index, after);
