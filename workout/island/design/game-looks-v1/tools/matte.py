@@ -17,6 +17,7 @@ class Matte:
     def __init__(self):
         self.mask = Image.new('L', (SIZE[0]*AA, SIZE[1]*AA))
         self.draw = ImageDraw.Draw(self.mask)
+        self.plates = []
 
     def coords(self, points):
         return tuple(round(value * AA) for value in points)
@@ -34,6 +35,30 @@ class Matte:
         else:
             self.draw.ellipse(bounds, fill=alpha)
 
+    def patch(self, source, x, y, radius, glyph, color=(11,34,51)):
+        # Keep the captured glyph, with the control's tint remapped to a clean fill.
+        # The source's alpha-blended water is visible around these controls.
+        x0, y0, x1, y1 = glyph
+        patch = source.crop(glyph)
+        opacity = patch.convert('RGB').getchannel('R').point(
+            lambda red: max(0, min(255, round((red-65)*1.55))))
+        patch.putalpha(opacity)
+        self.plates.append((x,y,radius,patch,(x0,y0),color))
+
+    def composite_plates(self, target):
+        for x,y,radius,glyph,position,color in self.plates:
+            plate = Matte()
+            plate.circle(x,y,radius,205)
+            fill = Image.new('RGBA', SIZE, color)
+            fill.putalpha(plate.image())
+            target.alpha_composite(fill)
+            rim = Matte()
+            rim.circle(x,y,radius,151,ring=1)
+            line = Image.new('RGBA', SIZE, (177,218,225))
+            line.putalpha(rim.image())
+            target.alpha_composite(line)
+            target.alpha_composite(glyph, position)
+
     def line(self, points, width):
         self.draw.line([self.coords(point) for point in points], fill=255, width=width*AA)
 
@@ -41,7 +66,7 @@ class Matte:
         return self.mask.resize(SIZE, Image.Resampling.LANCZOS)
 
 
-def aliens(hud, actors):
+def aliens(hud, actors, paper):
     hud.box((777.8,7,836,64),13)
     hud.circle(128,316,50,205,ring=2)
     hud.circle(128,316,24)
@@ -68,7 +93,7 @@ def aliens(hud, actors):
                  (394,322),(398,322),(399,341),(410,336),(415,321)])
 
 
-def naval(hud, actors):
+def naval(hud, actors, paper):
     hud.box((15,16,213,66),12)
     hud.box((15,71,213,103),12)
     hud.box((222,24,310,58),17)
@@ -76,7 +101,7 @@ def naval(hud, actors):
     hud.box((770,15,829,73),13)
     hud.box((569,307,717,363),12)
     hud.circle(778,324,51)
-    hud.circle(696,214,31,218)
+    hud.patch(paper,696,214,30,(682,200,710,228))
     hud.box((323,146,380,157),7)
     hud.box((401,139,458,150),7)
     hud.box((442,132,499,144),7)
@@ -99,14 +124,14 @@ def naval(hud, actors):
                  (407,313),(406,289),(409,259),(418,254),(418,249),(413,248)])
 
 
-def farm(hud, actors):
+def farm(hud, actors, paper):
     hud.box((12,8,78,42),17)
     hud.box((622,8,772,39),16)
     hud.box((780,8,836,64),14)
     hud.box((399,4,444,25),5,176)
     hud.circle(772,103,27,227)
     hud.circle(772,164,27,227)
-    hud.circle(772,223,27,195)
+    hud.patch(paper,772,223,26,(763,208,782,239),(25,50,64))
     hud.circle(772,318,55)
     hud.box((642,285,711,351),15)
     hud.circle(422,205,13.6,196,ring=2)
@@ -147,7 +172,7 @@ def main():
         if photo.size != SIZE:
             raise ValueError(f'{game}: expected {SIZE}, got {photo.size}')
         hud, actors = Matte(), Matte()
-        shape(hud,actors)
+        shape(hud,actors,photo)
         alpha = actors.image()
         outline = Image.new('RGBA', SIZE, INK)
         outline.putalpha(alpha.filter(ImageFilter.MaxFilter(3)))
@@ -156,6 +181,7 @@ def main():
         outline.alpha_composite(model)
         photo.putalpha(hud.image())
         outline.alpha_composite(photo)
+        hud.composite_plates(outline)
         outline.save(directory/'foreground.png',optimize=True)
 
 

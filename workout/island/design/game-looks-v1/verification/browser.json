@@ -1,0 +1,143 @@
+{
+  "chromium": "151.0.7922.173",
+  "transport": "loopback only",
+  "webAssemblyApi": "disabled",
+  "scenes": [
+    {
+      "game": "aliens",
+      "direction": "ice-orbit",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "aliens/ice-orbit.png",
+      "sha256": "6ffc59e0cf6a4db5e43d7361b604b46ae9bceb246659cbb32a4ff1e008e78f8d"
+    },
+    {
+      "game": "aliens",
+      "direction": "copper-eclipse",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "aliens/copper-eclipse.png",
+      "sha256": "60a867505e99f5b1ffad46c9ed525157965c3486a888791aa2bdd86999b7a30e"
+    },
+    {
+      "game": "aliens",
+      "direction": "polar-aurora",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "aliens/polar-aurora.png",
+      "sha256": "bdaafc6638c002b06aee26721df97c50a8923f5820a8aa5551194d94e53dc431"
+    },
+    {
+      "game": "naval-battle",
+      "direction": "reef-channel",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "naval-battle/reef-channel.png",
+      "sha256": "92261ed41b0f2678204ec81e802e2b724a8e7a5adcd235f8371d220eb901c946"
+    },
+    {
+      "game": "naval-battle",
+      "direction": "moon-watch",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "naval-battle/moon-watch.png",
+      "sha256": "6ff2f7d07c09a1ecb4ab331c6a840b666820c6512496cab9de7a1741e32ba076"
+    },
+    {
+      "game": "naval-battle",
+      "direction": "amber-strait",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "naval-battle/amber-strait.png",
+      "sha256": "5ec7b9e337e62aff00a90beb5abd5b0dac184eec58506f13df238ddd81d29343"
+    },
+    {
+      "game": "boar-island",
+      "direction": "harvest-shore",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "boar-island/harvest-shore.png",
+      "sha256": "99f50a97cd14f75c7b4e3e06c893e71423c01bae0d182ea0a74dcf48db535f4d"
+    },
+    {
+      "game": "boar-island",
+      "direction": "reed-mist",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "boar-island/reed-mist.png",
+      "sha256": "c97941967dab0ecb6875198157775e7ccf7a6f7cb4b296cc91dbddd050df470e"
+    },
+    {
+      "game": "boar-island",
+      "direction": "lantern-bank",
+      "dimensions": [
+        844,
+        390
+      ],
+      "originalComparison": "pixel-identical interior",
+      "keyboard": true,
+      "file": "boar-island/lantern-bank.png",
+      "sha256": "89b31aff2c97885f03dda185e0beccef530ce543531412762cd4cd3f5fd53df2"
+    }
+  ],
+  "layout": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "sceneWidth": 800,
+      "sceneHeight": 369.65625,
+      "directLink": true,
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sceneWidth": 366,
+      "sceneHeight": 169.109375,
+      "directLink": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "browserEvents": {
+    "external": [],
+    "errors": [],
+    "failed": [],
+    "wasm": []
+  }
+}

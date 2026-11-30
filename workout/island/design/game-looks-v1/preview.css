@@ -69,7 +69,7 @@ h2 { margin-block-start: 2px; font-size: clamp(1.32rem, 3.1vw, 1.82rem); }
   width: 100%;
   height: 100%;
 }
-.scene .texture { background-repeat: repeat; background-size: 19% auto; opacity: .60; }
+.scene .texture { background-repeat: repeat; background-size: 19% auto; opacity: .34; }
 .scene[data-game="naval-battle"] .texture { mask-image: linear-gradient(transparent 33%, #000 64%); }
 .scene[data-game="boar-island"] .texture { mask-image: linear-gradient(transparent 62%, #000 76%); }
 .scene[data-game="aliens"] .texture { mask-image: radial-gradient(ellipse at center, transparent 18%, #000 95%); }

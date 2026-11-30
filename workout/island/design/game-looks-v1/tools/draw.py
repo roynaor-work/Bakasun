@@ -83,7 +83,7 @@ def space_backdrops():
         path('M-30 215Q110 124 303 175T691 153Q771 117 875 94V320Q705 317 535 286T172 311L-30 354Z','#224263',extra='opacity=".52"'),
         starfield(11,'#c1e6ff'),
         path('M-15 180Q234 130 481 230T865 243M-20 202Q194 153 410 245T863 274',stroke='#708da9',weight=1.5,extra='opacity=".24"'),
-        planet(61,284,99,('#cceaf1','#456b93','#10283d','#91dce9'),[
+        planet(36,299,96,('#cceaf1','#456b93','#10283d','#91dce9'),[
             path('M-115 -30Q-28 -62 14 -50T114 -81L117 -60Q40 -21 -3 -32T-112 -8Z','#f0f7ff',extra='opacity=".44"'),
             path('M-111 11Q-56 -17 -10 -6T110 -39L112 -22Q49 12 5 9T-111 33Z','#abd8f3',extra='opacity=".38"'),
             path('M-107 58Q-33 28 7 32T104 7L99 27Q58 62 7 58T-108 78Z','#182d54',extra='opacity=".49"'),
@@ -167,6 +167,9 @@ def naval_backdrops():
         sea(120),
         path('M-20 156Q135 151 252 155T503 151Q680 137 866 162V242Q683 218 540 241T240 242Q95 228-20 270Z','#55b1a2',extra='opacity=".38"'),
         path('M-12 220Q80 181 174 192T286 221Q171 222 115 253T-12 283Z','#88c9a2',extra='opacity=".27"'),
+        path('M-15 221q120-33 210-19 26 5 43 13-78-3-151 21-57 18-102 18Z','#a1d2ad',extra='opacity=".18"'),
+        path('M3 256q69-8 105-23m30-6q35-12 65-12m-41 15q27-6 51-7m-171 34q16-4 33-8',
+             stroke='#d9ead0',weight=1.4,extra='opacity=".37"'),
         path('M863 202Q779 191 688 214T561 245Q683 218 868 271Z','#88c9a2',extra='opacity=".26"'),
         coast_waves(11,120,'#dcffed'),
         bluff(-24,148,1.13,('#6c957a','#447369','#9ec098','#f2d8a0'),False),
@@ -271,6 +274,8 @@ def farm_backdrops():
     ]
     marsh = [
         coastal_sky('#415d6c','#c2d3c6','#6f9b9c','#3e6972',('#718c77','#394e50')),
+        path('M-22 93Q47 61 134 81T279 76Q339 64 398 69m155 13q62-18 143-5q81 11 174-9',
+             stroke='#a5bfc5',weight=5,extra='opacity=".20"'),
         path('M-8 125Q80 90 187 124T364 126Q473 107 559 128T855 112V167H-8Z','#bccbcc',extra='opacity=".44"'),
         path('M-20 168 26 148 49 149 63 136 73 146 96 126 115 141 143 122 158 151 192 159 252 168M577 167l51-17 40-2 20-20 15 16 32-25 16 26 34-10 15 15 54 8v13H577Z','#6f8b8b'),
         sea(165),
@@ -278,6 +283,10 @@ def farm_backdrops():
         bluff(664,179,.94,('#648684','#47676d','#89aa9c','#9aafac'),False),
         path('M-12 183Q127 166 254 182T489 180Q659 165 857 173V191Q692 188 509 196T241 195Q109 184-12 201Z','#d8e2cc',extra='opacity=".27"'),
         coast_waves(58,165,'#c5efe1'),
+        path('M-13 237Q48 234 92 245T184 248M651 238q68 10 100-2t106-6',
+             stroke='#afcdbb',weight=3,extra='opacity=".30"'),
+        path('M55 186q26 5 52 1m16 3q15 2 32 0m540 0q67 5 120-6',
+             stroke='#e1ecce',weight=2,extra='opacity=".60"'),
         *bank(('#c2d6be','#3a5950')),
         reed_beds(('#93ae78','#344b45')),
         path('M-14 318Q113 301 215 323m396 5q93-21 249-17',stroke='#6f9685',weight=2,extra='opacity=".7"'),
@@ -291,6 +300,8 @@ def farm_backdrops():
         bluff(-21,183,.89,('#5c526b','#3e435d','#867287','#ab7c79'),False),
         bluff(657,179,.86,('#62566f','#43435f','#8d758c','#ad7a7a'),True),
         path('M107 166h91l60 103-161-13Z','#f5b28d',extra='opacity=".13"'),
+        path('M-12 111q66-11 105-3m136 19q79-13 168-6t171-8m35 6q73-8 126 5t130 0',
+             stroke='#e2a9a5',weight=3,extra='opacity=".25"'),
         coast_waves(67,165,'#e7b8ba'),
         *bank(('#eab1a1','#54384c')),
         path('M-10 293Q83 269 202 300m435-8q113-19 227-17',stroke='#cd9783',weight=2,extra='opacity=".72"'),
@@ -356,8 +367,12 @@ def naval_effects(kind, colors):
         path('M-28-13l-6-5m46-6 2-5m9 14 7-4',stroke=main,weight=3),
     ]
     lane = [
-        path('M422 248Q392 275 389 321l-24 37Q417 335 422 315Q437 340 477 358l-18-34q-8-49-37-76Z',main,INK,3,extra='opacity=".67"'),
-        path('M416 253Q397 278 399 304T382 341M429 254q19 21 18 47t15 39',stroke=core,weight=3.5)
+        path('M416 251Q397 268 393 293t-12 37l-14 16 24-10q12-11 14-31t13-52ZM426 252q18 15 23 45t13 37l14 16-25-12q-11-12-14-32t-13-49Z',
+             main,INK,2.6,extra='opacity=".62"'),
+        path('M415 254q-16 18-18 39t-11 34m42-72q16 18 19 42t10 30',
+             stroke=core,weight=3),
+        path('M390 306l-6 9m-5 17-8 8m83-32 6 9m7 17 7 5',
+             stroke=core,weight=2,extra='opacity=".78"')
     ]
     designs = [
         path('M366 328q-15 2-32 14m146-14q18 3 34 14',stroke=main,weight=2),
