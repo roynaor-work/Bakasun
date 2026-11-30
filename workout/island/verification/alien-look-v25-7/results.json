@@ -1,0 +1,129 @@
+{
+ "note": "Playwright Chromium, 844x390, hasTouch/isMobile, DPR 1, --use-gl=angle --use-angle=swiftshader, CSP from index.html, external requests aborted (none attempted). Frame times are rAF intervals over 8 s of real time after load; SwiftShader is not a phone, compare only relative. Screens: seeded Math.random, page clock, 3 s of model time.",
+ "errors": {
+  "look": 0,
+  "alienLook0": 0,
+  "main": 0
+ },
+ "external": 0,
+ "filesWithFlagOff": [
+  "minigames/alien-look.mjs?v=island-v2-20261107-30"
+ ],
+ "perf": {
+  "main_c59996e": {
+   "1": [
+    {
+     "fps": 7.33,
+     "median": 100,
+     "p95": 366.6,
+     "drawCalls": 38
+    }
+   ],
+   "5": [
+    {
+     "fps": 6.65,
+     "median": 100,
+     "p95": 466.7,
+     "drawCalls": 34
+    }
+   ],
+   "10": [
+    {
+     "fps": 8.22,
+     "median": 133.3,
+     "p95": 266.7,
+     "drawCalls": 38
+    }
+   ]
+  },
+  "alienLook0": {
+   "1": [
+    {
+     "fps": 8.2,
+     "median": 116.7,
+     "p95": 283.3,
+     "drawCalls": 38
+    },
+    {
+     "fps": 4.81,
+     "median": 33.3,
+     "p95": 666.6,
+     "drawCalls": 38
+    }
+   ],
+   "5": [
+    {
+     "fps": 7.22,
+     "median": 100,
+     "p95": 316.7,
+     "drawCalls": 34
+    },
+    {
+     "fps": 6.11,
+     "median": 16.7,
+     "p95": 283.4,
+     "drawCalls": 34
+    }
+   ],
+   "10": [
+    {
+     "fps": 11.61,
+     "median": 83.3,
+     "p95": 166.7,
+     "drawCalls": 38
+    },
+    {
+     "fps": 6.96,
+     "median": 133.4,
+     "p95": 333.3,
+     "drawCalls": 38
+    }
+   ]
+  },
+  "look": {
+   "1": [
+    {
+     "fps": 13.04,
+     "median": 83.3,
+     "p95": 166.7,
+     "drawCalls": 37
+    },
+    {
+     "fps": 13.17,
+     "median": 83.2,
+     "p95": 166.6,
+     "drawCalls": 37
+    }
+   ],
+   "5": [
+    {
+     "fps": 13.76,
+     "median": 83.2,
+     "p95": 166.6,
+     "drawCalls": 33
+    },
+    {
+     "fps": 17.39,
+     "median": 66.6,
+     "p95": 100.1,
+     "drawCalls": 33
+    }
+   ],
+   "10": [
+    {
+     "fps": 13.54,
+     "median": 66.7,
+     "p95": 150,
+     "drawCalls": 37
+    },
+    {
+     "fps": 11.65,
+     "median": 83.4,
+     "p95": 166.8,
+     "drawCalls": 37
+    }
+   ]
+  }
+ },
+ "pixels": "?alienLook=0 vs main at the same model time: background region identical (0 px > 12), differences only on the animated saucers and the player (model time 3.07-3.23 s differs by a few frames between runs)."
+}
