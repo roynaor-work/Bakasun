@@ -12,8 +12,16 @@
 משורש המאגר, עם Node.js וללא התקנת חבילות לבדיקות היחידה.
 
 ```sh
-node --test workout/island/design/foot-contact-v1/foot-contact.test.mjs
+node --test workout/island/design/foot-contact-v1/*.test.mjs
 ```
+
+למדידת המשחק דרושים Chromium ו־Playwright המותקנים מראש. אפשר להגדיר `CHROMIUM_PATH` ו־`PLAYWRIGHT_MODULE` אם הם מותקנים בנתיב מותאם. הכלי קורא את קובצי המשחק המקומיים, מחיל את חיבור הניסוי בזיכרון ושומר נתונים וצילום זה לצד זה.
+
+```sh
+node workout/island/design/foot-contact-v1/tools/measure-hoops.mjs
+```
+
+אפשר למסור נתיב תיקיית פלט כארגומנט ראשון. ברירת המחדל היא `verification/` שבתיקייה זו.
 
 ## ממשק המודול
 
@@ -24,4 +32,6 @@ node --test workout/island/design/foot-contact-v1/foot-contact.test.mjs
 | `solveTwoBoneIK(input)` | פותר לברך ולקרסול ביחס לירך וליעד נתונים. יעד מחוץ לטווח מוגבל לפי אורכי העצמות. `reachError` מחזיר את המרחק שנותר ליעד. |
 | `adaptPlaybackRate(rate, frame, options?)` | מחליק ומגביל את היחס בין מהירות הגוף למהירות הייחוס של הקליפ. אפשר להשתמש באופן עצמאי לפני דגימת הקליפ. |
 
-`stepFootContact` מחזיר את `state` החדש, `playbackRate` ואת המפרקים המתוקנים לכל רגל. הסוליה נמדדת בפוזה המקורית בכל פריים. בשלב `planted` היעד נשמר במרחב העולם, ובשלב `release` משקל התיקון דועך בהדרגה. ציר Y פונה מעלה וערך ברירת המחדל של `groundY` הוא אפס.
+`stepFootContact` מחזיר את `state` החדש, `playbackRate` ואת המפרקים המתוקנים לכל רגל. הסוליה נמדדת בפוזה המקורית בכל פריים. בשלב `planted` היעד נשמר במרחב העולם עד גבול הטווח של הרגל. בשלב `release` התיקון שנצבר דועך והסוליה חוזרת לתנועת הקליפ. ציר Y פונה מעלה וערך ברירת המחדל של `groundY` הוא אפס.
+
+המתאם `canonical-foot-contact.mjs` מחבר את הפתרון לשרשראות העצמות של המשחק. המודול המתמטי עומד בפני עצמו וניתן לייבוא ללא DOM או ספריית תלת־ממד.

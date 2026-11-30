@@ -4,8 +4,11 @@ import { adaptPlaybackRate, createFootContactState, FOOT_CONTACT_DEFAULTS, stepF
 const SIDES = ['left', 'right'];
 const COMPONENTS = ['getX', 'getY', 'getZ', 'getW'];
 const LEG_NAMES = ['UpLeg', 'Leg', 'Foot'];
+const SHOE_UPPER_REGION = 4;
 const SHOE_SOLE_REGION = 5;
 const SOLE_BAND_METERS = 0.012;
+const CORRECTION_EPSILON_RADIANS = 1e-5;
+const JOINT_RADIANS_PER_SECOND = 24 * Math.PI / 180 * 60;
 
 function canonicalLegs(root) {
   const bones = new Map();
@@ -53,7 +56,7 @@ function calibrateSoles(root, chains, offsets) {
       const side = sideByJoint.get(mainJoint(skinIndex, skinWeight, i));
       if (!side || offsets[side]) continue;
       const region = regions?.[i] ?? regionAttribute?.getX(i);
-      if (region != null && region !== SHOE_SOLE_REGION && region !== 4 && region !== 13) continue;
+      if (region != null && region !== SHOE_SOLE_REGION && region !== SHOE_UPPER_REGION) continue;
       mesh.getVertexPosition(i, vertex).applyMatrix4(mesh.matrixWorld);
       points[side][region === SHOE_SOLE_REGION ? 'sole' : 'foot'].push(vertex.toArray());
     }
@@ -89,18 +92,24 @@ export function hoopsLoopClipSpeed(plan, { profileGaits, clipData, stopClips, sc
   const fallback = plan.closeout ? 0.9
     : plan.sideways && plan.dribble ? 1.05
       : plan.group === 'def' && /defensive_slide/.test(plan.clip) ? 0.55 : null;
+  const fallbackSpeed = clipData?.refSpeed > 0 ? clipData.refSpeed : fallback;
   const speed = plan.fastSlide
-    ? stopClips?.meta.slide.refSpeed * stopClips?.scale
-    : entry?.rate ?? entry?.ref ?? clipData?.refSpeed ?? fallback;
-  return Number.isFinite(speed * scale) && speed * scale > 0 ? speed * scale : null;
+    ? stopClips?.meta?.slide?.refSpeed * stopClips?.scale
+    : entry?.rate ?? entry?.ref ?? fallbackSpeed;
+  const reference = speed * scale;
+  return Number.isFinite(reference) && reference > 0 ? reference : null;
 }
 
 /**
  * One adapter per Three.js avatar with the canonical leg tree and uniform
  * scale through the leg hierarchy. Construct in bind pose, before sampling.
  * `soleOffsets` can override calibration with ankle-local metre coordinates.
+ * `lockFootRotation: false` retains the source ankle's world orientation.
  */
-export function createCanonicalFootContact(root, { soleOffsets = {}, ...settings } = {}) {
+export function createCanonicalFootContact(root, {
+  soleOffsets = {}, lockFootRotation = true,
+  maxJointRadiansPerSecond = JOINT_RADIANS_PER_SECOND, ...settings
+} = {}) {
   const chains = canonicalLegs(root);
   const offsets = calibrateSoles(root, chains, soleOffsets);
   const sole = new Vector3();
@@ -108,16 +117,26 @@ export function createCanonicalFootContact(root, { soleOffsets = {}, ...settings
   const from = new Vector3();
   const to = new Vector3();
   const delta = new Quaternion();
-  const ankleWorld = new Quaternion();
   const parentWorld = new Quaternion();
+  const adjustedRotation = new Quaternion();
+  const desiredRotation = new Quaternion();
+  const worldScale = new Vector3();
+  const orientations = Object.fromEntries(SIDES.map(side => [side, {
+    source: new Quaternion(), planted: new Quaternion(), scale: 1,
+  }]));
+  const joints = Object.fromEntries(SIDES.map(side => [side, Object.values(chains[side]).map(bone => ({
+    bone, source: new Quaternion(), previousSource: new Quaternion(), previousPose: new Quaternion(), corrected: false,
+  }))]));
   let contact = createFootContactState();
   let cadence = null;
   let cadenceClipSpeed;
+  let poseReady = false;
 
   function reset() {
     contact = createFootContactState();
     cadence = null;
     cadenceClipSpeed = undefined;
+    poseReady = false;
   }
 
   function sample() {
@@ -140,14 +159,40 @@ export function createCanonicalFootContact(root, { soleOffsets = {}, ...settings
     return legs;
   }
 
-  // Rotate the existing segment axis in its parent's frame. Translations,
-  // local bone scales and the original ankle's world orientation are retained.
+  // Rotate the existing segment axis in its parent's frame. Keep translations
+  // and local bone scales intact.
   function pointChildAt(bone, child, worldTarget) {
     from.copy(child.position).multiply(bone.scale).applyQuaternion(bone.quaternion).normalize();
     to.fromArray(worldTarget);
     bone.parent.worldToLocal(to).sub(bone.position).normalize();
     delta.setFromUnitVectors(from, to);
     bone.quaternion.premultiply(delta).normalize();
+  }
+
+  function rotationAtWeight(side, weight) {
+    const { source, planted } = orientations[side];
+    return adjustedRotation.copy(source).slerp(planted, weight);
+  }
+
+  function limitJointMotion(side, dt, continuous, correcting) {
+    let limited = false;
+    for (const joint of joints[side]) {
+      const current = joint.bone.quaternion;
+      if (continuous && (correcting || joint.corrected)) {
+        const allowed = Math.max(maxJointRadiansPerSecond * dt, joint.previousSource.angleTo(joint.source));
+        const desired = joint.previousPose.angleTo(current);
+        if (desired > allowed + CORRECTION_EPSILON_RADIANS) {
+          desiredRotation.copy(current);
+          current.copy(joint.previousPose).slerp(desiredRotation, allowed / desired).normalize();
+          limited = true;
+        }
+      }
+      joint.previousSource.copy(joint.source);
+      joint.previousPose.copy(current);
+      joint.corrected = !current.equals(joint.source)
+        && current.angleTo(joint.source) > CORRECTION_EPSILON_RADIANS;
+    }
+    return limited;
   }
 
   return {
@@ -160,27 +205,51 @@ export function createCanonicalFootContact(root, { soleOffsets = {}, ...settings
         return previousRate;
       }
       const maxGap = settings.maxFrameGap ?? FOOT_CONTACT_DEFAULTS.maxFrameGap;
-      const prior = cadence == null || dt > maxGap ? previousRate : cadence * cadenceClipSpeed / clipSpeed;
-      cadence = adaptPlaybackRate(prior, { dt: dt <= maxGap ? dt : 0, bodySpeed, clipSpeed }, settings);
+      const continuous = Number.isFinite(dt) && dt > 0 && dt <= maxGap;
+      const prior = continuous && cadence != null ? cadence * cadenceClipSpeed / clipSpeed : previousRate;
+      cadence = adaptPlaybackRate(prior, { dt: continuous ? dt : 0, bodySpeed, clipSpeed }, settings);
       cadenceClipSpeed = clipSpeed;
       return cadence;
     },
     update(frame) {
       if (frame.reset) reset();
       const source = sample();
+      for (const side of SIDES) {
+        for (const joint of joints[side]) joint.source.copy(joint.bone.quaternion);
+        const { ankle } = chains[side];
+        const orientation = orientations[side];
+        ankle.getWorldQuaternion(orientation.source);
+        if (!lockFootRotation) continue;
+        if (!contact.legs[side]?.anchor) orientation.planted.copy(orientation.source);
+        orientation.scale = worldScale.setFromMatrixScale(ankle.matrixWorld).x;
+        source[side].soleOffsetAtWeight = weight => sole.fromArray(offsets[side])
+          .multiplyScalar(orientation.scale).applyQuaternion(rotationAtWeight(side, weight)).toArray();
+      }
       const result = stepFootContact(contact, { ...frame, legs: source }, settings);
       contact = result.state;
+      const maxGap = settings.maxFrameGap ?? FOOT_CONTACT_DEFAULTS.maxFrameGap;
+      const validFrame = frame.active !== false && Number.isFinite(frame.dt) && frame.dt > 0 && frame.dt <= maxGap;
       for (const side of SIDES) {
         const solved = result.legs[side];
-        if (solved.weight <= 0 || position.fromArray(solved.ankle).distanceToSquared(to.fromArray(source[side].ankle)) < 1e-16) continue;
         const { hip, knee, ankle } = chains[side];
-        ankle.getWorldQuaternion(ankleWorld);
-        pointChildAt(hip, knee, solved.knee);
-        pointChildAt(knee, ankle, solved.ankle);
-        knee.getWorldQuaternion(parentWorld);
-        ankle.quaternion.copy(parentWorld.invert()).multiply(ankleWorld).normalize();
-        hip.updateWorldMatrix(true, true);
+        const correcting = solved.weight > 0;
+        const moved = correcting && position.fromArray(solved.ankle)
+          .distanceToSquared(to.fromArray(source[side].ankle)) >= 1e-16;
+        if (moved) {
+          pointChildAt(hip, knee, solved.knee);
+          pointChildAt(knee, ankle, solved.ankle);
+        }
+        if (moved || (correcting && lockFootRotation)) {
+          const rotation = lockFootRotation ? rotationAtWeight(side, solved.weight) : orientations[side].source;
+          knee.getWorldQuaternion(parentWorld);
+          ankle.quaternion.copy(parentWorld.invert()).multiply(rotation).normalize();
+        }
+        // Bound only the extra angle introduced by contact. The original clip
+        // may deliberately rotate faster, and incomplete release may carry over.
+        solved.limited = limitJointMotion(side, frame.dt, poseReady && validFrame, correcting);
+        if (correcting || solved.limited) hip.updateWorldMatrix(true, true);
       }
+      poseReady = validFrame;
       return result;
     },
   };

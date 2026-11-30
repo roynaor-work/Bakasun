@@ -15,22 +15,30 @@ export function attachAudit(seed) {
     },
     warmup(debug) {
       for (let i = 0; i < 32; i++) {
+        globalThis.__footAuditIndex = i - 152;
         globalThis.__footAuditMs = i * 1000 / 60;
         debug.step(1);
       }
+      globalThis.__footAuditIndex = -1;
       globalThis.__footAuditMs = 152 * 1000 / 60;
       debug.step(120);
     },
     step(debug, index) {
+      globalThis.__footAuditIndex = index;
       globalThis.__footAuditMs = (153 + index) * 1000 / 60;
       return debug.step(1);
     },
   };
 }
 
-export function sampleGame({ ticks }) {
+export function sampleGame({ ticks, recordFK = false }) {
   const debug = window.__session.debug;
   const audit = globalThis.__footAudit;
+  // Keep the regular view pose path but avoid rasterizing each sample.
+  const renderer = debug.view.renderer;
+  const draw = renderer.render;
+  renderer.render = () => {};
+  if (recordFK) globalThis.__footAuditFrames = [];
   const rows = [], engine = [], previous = new Map(), bones = new Map();
   const sides = ['left', 'right'];
   const axes = ['UpLeg', 'Leg', 'Foot'];
@@ -49,7 +57,6 @@ export function sampleGame({ ticks }) {
     return 2 * Math.acos(Math.min(1, Math.abs(dot / norm))) * 180 / Math.PI;
   };
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
-  const length = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
   audit.warmup(debug);
   for (let index = 0; index < ticks; index++) {
     const snap = audit.step(debug, index);
@@ -61,11 +68,13 @@ export function sampleGame({ ticks }) {
       const pose = avatar.footAuditSample();
       const current = { p, motion: avatar.motionState, phase: snap.phase, feet: {} };
       for (const side of sides) {
-        const { hip, knee, ankle, sole, upperLength, lowerLength } = pose[side];
-        const phase = avatar.footAuditResult?.legs?.[side]?.phase ?? null;
+        const { ankle, sole, upperLength, lowerLength } = pose[side];
+        const { phase = null, weight = 0, reachError = 0, limited = false } = avatar.footAuditResult?.legs?.[side] ?? {};
+        const bind = avatar.footAuditBind[side];
         current.feet[side] = {
-          ankle, sole, phase, q: quat(avatar, side),
-          error: Math.max(Math.abs(length(hip, knee) - upperLength), Math.abs(length(knee, ankle) - lowerLength)),
+          ankle, sole, phase, weight, reachError, limited, q: quat(avatar, side),
+          raw: avatar.footAuditResult?.state?.legs?.[side]?.sole ?? sole,
+          error: Math.max(Math.abs(bind.upperLength - upperLength), Math.abs(bind.lowerLength - lowerLength)),
         };
       }
       const prior = previous.get(p.id);
@@ -79,7 +88,9 @@ export function sampleGame({ ticks }) {
           ankleD: dist(foot.ankle, prev.ankle),
           soleY: Math.max(foot.sole[1], prev.sole[1]),
           soleD: dist(foot.sole, prev.sole),
+          rawSoleY: Math.max(foot.raw[1], prev.raw[1]), rawSoleD: dist(foot.raw, prev.raw),
           phase: foot.phase, previousPhase: prev.phase,
+          weight: foot.weight, reachError: foot.reachError, limited: foot.limited,
           angle: Math.max(...foot.q.map((q, i) => angle(q, prev.q[i]))),
           lengthError: foot.error,
         };
@@ -87,13 +98,19 @@ export function sampleGame({ ticks }) {
       rows.push({ index, id: p.id, speed: Math.hypot(p.vx, p.vz), motion: current.motion, switched: prior.motion !== current.motion, feet });
     }
   }
+  renderer.render = draw;
   const metrics = debug.view.metrics();
+  const actualBodyVersions = [...new Set([...debug.view.avatars.values()]
+    .filter(avatar => avatar.root.visible).map(avatar => avatar.root.userData.characterVersion))];
   return {
     rows, engine,
+    ...(recordFK ? { rawFrames: globalThis.__footAuditFrames } : {}),
     view: {
       characterVersion: metrics.characterVersion,
+      actualBodyVersions,
       athleteBody: metrics.athleteBody,
       motionSource: metrics.motionSource,
+      motionV13: metrics.v241?.motionV13 ?? null,
       arenaSource: metrics.arenaSource,
       bodyV2: metrics.v241?.bodyV2,
       fallbacks: metrics.v4Fallbacks,
@@ -104,15 +121,24 @@ export function sampleGame({ ticks }) {
 export function captureGame(example) {
   const debug = window.__session.debug;
   const audit = globalThis.__footAudit;
+  const renderer = debug.view.renderer;
+  const draw = renderer.render;
+  renderer.render = () => {};
   audit.warmup(debug);
-  let snap;
-  for (let i = 0; i <= example.index; i++) snap = audit.step(debug, i);
+  const marker = () => debug.view.avatars.get(example.id).footAuditSample()[example.side][example.marker];
+  let snap, prior;
+  for (let i = 0; i <= example.index; i++) {
+    if (i === example.index) prior = marker();
+    snap = audit.step(debug, i);
+  }
+  const current = marker();
+  renderer.render = draw;
   const p = snap.players.find(player => player.id === example.id);
   const view = debug.view;
   const azimuth = p.face + 1.22;
   view.setCameraOverride(
-    { x: p.x + Math.sin(azimuth) * 2.35, y: 1.15, z: p.z + Math.cos(azimuth) * 2.35 },
-    { x: p.x, y: 0.66, z: p.z }, 35,
+    { x: p.x + Math.sin(azimuth) * 2.7, y: 1.18, z: p.z + Math.cos(azimuth) * 2.7 },
+    { x: p.x, y: 0.48, z: p.z }, 35,
   );
   view.snapCamera();
   view.resize(844, 390, 1);
@@ -121,5 +147,7 @@ export function captureGame(example) {
   return {
     image: view.renderer.domElement.toDataURL('image/png'),
     signature: JSON.stringify(audit.signature(snap)),
+    speed: Math.hypot(current[0] - prior[0], current[2] - prior[2]) * 60,
+    points: [prior, current].map(point => view.project(...point)),
   };
 }

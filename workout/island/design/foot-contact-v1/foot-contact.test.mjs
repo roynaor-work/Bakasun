@@ -147,6 +147,23 @@ test('lifting releases the contact over several frames, then returns to the sour
   nearPoint(result.legs.left.sole, source.sole);
 });
 
+test('release decays the achieved offset while the source foot continues through swing', () => {
+  let result = advance(createFootContactState(), frame());
+  result = stepFootContact(result.state, frame(leg(0.06)));
+  assert.equal(result.legs.left.phase, 'planted');
+
+  let priorError = Infinity;
+  for (let i = 0; i < 12; i += 1) {
+    const source = leg(0.075 + 0.025 * i, 0.1 + 0.015 * i);
+    result = stepFootContact(result.state, frame(source));
+    const error = distance(result.legs.left.sole, source.sole);
+    assert.ok(error <= priorError + 1e-8);
+    priorError = error;
+  }
+  assert.equal(result.legs.left.phase, 'swing');
+  near(priorError, 0);
+});
+
 test('reset and action gating discard the previous world-space plant', () => {
   const planted = advance(createFootContactState(), frame());
   const teleported = leg(6);
@@ -186,6 +203,11 @@ test('IK remains finite and keeps both lengths for extended and folded singular 
   }
 });
 
+test('IK rejects invalid vectors before attempting to infer segment lengths', () => {
+  assert.throws(() => solveTwoBoneIK({hip: null, knee, ankle, target: ankle}), RangeError);
+  assert.throws(() => solveTwoBoneIK({hip, knee, ankle, target: [0, NaN, 0]}), RangeError);
+});
+
 test('playback moves toward the engine-to-clip speed ratio with bounded extremes', () => {
   let rate = 1;
   for (let i = 0; i < 120; i += 1) {
@@ -219,4 +241,14 @@ test('a frozen input and previous state can be reused deterministically across a
   assert.deepEqual(input, originalInput);
   nearPoint(a.legs.left.anchor, sole, 1e-6);
   nearPoint(other.legs.left.anchor, [1, 0, 0.03], 1e-6);
+});
+
+test('editing a returned pose anchor cannot retarget the contact history', () => {
+  const planted = advance(createFootContactState(), frame());
+  const moved = stepFootContact(planted.state, frame(leg(0.02)));
+  moved.legs.left.anchor[0] = 20;
+  nearPoint(planted.state.legs.left.anchor, sole, 1e-6);
+  nearPoint(moved.state.legs.left.anchor, sole, 1e-6);
+  const next = stepFootContact(moved.state, frame(leg(0.04)));
+  nearPoint(next.legs.left.sole, sole, 1e-6);
 });

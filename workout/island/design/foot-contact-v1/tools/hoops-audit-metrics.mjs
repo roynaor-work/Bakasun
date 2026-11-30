@@ -58,29 +58,38 @@ function official(rows) {
   };
 }
 
-function matched(before, after, marker) {
+function matched(before, after, marker, correctedMarker = marker) {
   const afterRows = new Map(after.map(row => [row.index + ':' + row.id, row]));
   const mask = limits(before, marker);
   const baseline = [], corrected = [];
-  let example = null;
+  let example = null, largestReduction = null;
   for (const row of before) {
     const other = afterRows.get(row.index + ':' + row.id);
     if (!other) continue;
     const indices = eligible(row, mask.get(row.id), marker);
     if (!indices.length) continue;
-    const pre = speed(row, indices, marker), post = speed(other, indices, marker);
+    const pre = speed(row, indices, marker), post = speed(other, indices, correctedMarker);
     baseline.push(pre);
     corrected.push(post);
-    const candidate = pre > slipLimit && post < slipLimit && row.speed > 0.4;
-    if (candidate && (!example || pre - post > example.before - example.after)) {
-      example = { index: row.index, id: row.id, motion: row.motion, marker, before: pre, after: post };
+    const sideIndex = indices.find(index => row.feet[index][marker + 'D'] * hz === pre);
+    const sample = { index: row.index, id: row.id, motion: row.motion, marker,
+      side: sideIndex === 0 ? 'left' : 'right', before: pre,
+      after: other.feet[sideIndex][correctedMarker + 'D'] * hz };
+    if (row.speed > 0.4 && (!largestReduction || pre - sample.after > largestReduction.before - largestReduction.after)) {
+      largestReduction = sample;
+    }
+    const foot = other.feet[sideIndex];
+    const candidate = pre > slipLimit && sample.after < slipLimit && row.speed > 0.4 &&
+      foot.phase === 'planted' && foot.previousPhase === 'planted';
+    if (candidate && (!example || pre - sample.after > example.before - example.after)) {
+      example = sample;
     }
   }
-  return { before: summarize(baseline), after: summarize(corrected), example };
+  return { before: summarize(baseline), after: summarize(corrected), example: example ?? largestReduction };
 }
 
 function boneJumps(rows, correctedRows) {
-  const deltas = [], transitions = [], errors = [];
+  const deltas = [], transitions = [], errors = [], byCorrectedPhase = new Map();
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i], corrected = correctedRows[i];
     for (let side = 0; side < row.feet.length; side++) {
@@ -88,6 +97,8 @@ function boneJumps(rows, correctedRows) {
       deltas.push(foot.angle);
       errors.push(foot.lengthError);
       if (reference.phase !== reference.previousPhase) transitions.push(foot.angle);
+      if (!byCorrectedPhase.has(reference.phase)) byCorrectedPhase.set(reference.phase, []);
+      byCorrectedPhase.get(reference.phase).push(foot.angle);
     }
   }
   return {
@@ -98,7 +109,31 @@ function boneJumps(rows, correctedRows) {
       n: transitions.length, above25Degrees: transitions.filter(value => value > jumpAngle).length,
       maxDegrees: transitions.reduce((a, b) => Math.max(a, b), 0),
     },
+    byCorrectedPhase: Object.fromEntries([...byCorrectedPhase].map(([phase, values]) => [phase, {
+      n: values.length, above25Degrees: values.filter(value => value > jumpAngle).length,
+      maxDegrees: values.reduce((a, b) => Math.max(a, b), 0),
+    }])),
   };
+}
+
+function contactCounts(rows) {
+  const totals = new Map();
+  for (const row of rows) {
+    if (!totals.has(row.motion)) totals.set(row.motion, { feet: 0, planted: 0, releasing: 0,
+      acquisitions: 0, reachErrorAbove2cm: 0, angularLimited: 0 });
+    const group = totals.get(row.motion);
+    for (const foot of row.feet) {
+      group.feet++;
+      if (foot.phase === 'planted') {
+        group.planted++;
+        if (foot.previousPhase !== 'planted') group.acquisitions++;
+      }
+      if (foot.phase === 'release') group.releasing++;
+      if (foot.reachError > 0.02) group.reachErrorAbove2cm++;
+      if (foot.limited) group.angularLimited++;
+    }
+  }
+  return Object.fromEntries([...totals].sort(([a], [b]) => a.localeCompare(b)));
 }
 
 export function compareRuns(baseline, corrected) {
@@ -108,14 +143,17 @@ export function compareRuns(baseline, corrected) {
   }
   const { example: ankleExample, ...ankle } = matched(before, after, 'ankle');
   const { example: soleExample, ...sole } = matched(before, after, 'sole');
+  const { before: preIkBefore, after: preIkAfter } = matched(after, after, 'rawSole', 'sole');
   const metrics = {
     officialAnkleProxy: { before: official(before), after: official(after) },
     fixedBaselineAnkleMask: ankle,
     fixedBaselineSoleMask: sole,
+    preIkCandidateSoleMask: { before: preIkBefore, after: preIkAfter },
     boneJumps: { before: boneJumps(before, after), after: boneJumps(after, after) },
+    contactCountsByClip: contactCounts(after),
   };
-  const example = ankleExample || soleExample;
-  if (!example) throw new Error('No moving stance example improved below 0.6 m/s');
+  const example = soleExample || ankleExample;
+  if (!example) return { metrics, example: null };
   const signature = JSON.stringify(baseline.engine[example.index]);
   return { metrics, example: { ...example, signature } };
 }
