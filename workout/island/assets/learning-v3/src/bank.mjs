@@ -13,11 +13,11 @@ export const DOMAIN_INFO = Object.freeze({
 });
 
 const files = {
-  math: new URL('../data/math.json?v=island-v2-20261107-30', import.meta.url),
-  hebrew: new URL('../data/hebrew.json?v=island-v2-20261107-30', import.meta.url),
-  english: new URL('../data/english.json?v=island-v2-20261107-30', import.meta.url),
-  science: new URL('../data/science.json?v=island-v2-20261107-30', import.meta.url),
-  geo: new URL('../data/geo.json?v=island-v2-20261107-30', import.meta.url),
+  math: new URL('../data/math.json?v=island-v2-20261107-31', import.meta.url),
+  hebrew: new URL('../data/hebrew.json?v=island-v2-20261107-31', import.meta.url),
+  english: new URL('../data/english.json?v=island-v2-20261107-31', import.meta.url),
+  science: new URL('../data/science.json?v=island-v2-20261107-31', import.meta.url),
+  geo: new URL('../data/geo.json?v=island-v2-20261107-31', import.meta.url),
 };
 
 export const selectionAge = age => Math.min(MAX_AGE, Math.max(MIN_AGE, Number.isInteger(age) ? age : MIN_AGE));

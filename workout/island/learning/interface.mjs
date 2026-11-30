@@ -1,9 +1,9 @@
-import {createLearningVoice} from './voice.mjs?v=island-v2-20261107-30';
-import {STATIONS,levelForAge,questionsForAge} from './state.mjs?v=island-v2-20261107-30';
-import {unpoint} from './questions.mjs?v=island-v2-20261107-30';
-import {correctVoice,retryVoice,pictureRevealVoice,feedbackVoice,roundVoice} from './spoken-copy.mjs?v=island-v2-20261107-30';
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-30';
-import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-30';
+import {createLearningVoice} from './voice.mjs?v=island-v2-20261107-31';
+import {STATIONS,levelForAge,questionsForAge} from './state.mjs?v=island-v2-20261107-31';
+import {unpoint} from './questions.mjs?v=island-v2-20261107-31';
+import {correctVoice,retryVoice,pictureRevealVoice,feedbackVoice,roundVoice} from './spoken-copy.mjs?v=island-v2-20261107-31';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-31';
+import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-31';
 
 kidUxStyle('027', `
   .learning-voice-status { color: #243e4b; background: #fff9ed; border-radius: 12px; padding: 8px; font-size: 14px; font-weight: 700; }
