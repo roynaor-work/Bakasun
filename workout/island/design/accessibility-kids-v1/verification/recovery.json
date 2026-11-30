@@ -1,0 +1,111 @@
+{
+  "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "viewport": [
+    844,
+    390
+  ],
+  "browser": "Chromium 151.0.7922.173",
+  "renderer": "ANGLE SwiftShader",
+  "wasm": false,
+  "localVerification": {
+    "files": 25,
+    "bytes": 13148029,
+    "games": 10,
+    "states": 56,
+    "tiles": 66,
+    "icons24": 117,
+    "proposals": 26,
+    "anchors": 39,
+    "unitTestsPassed": 93
+  },
+  "publishedEvidence": "recovered summary; raw screenshots and full measurements pending",
+  "games": {
+    "soccer": {
+      "states": 5,
+      "frames": 5,
+      "shirtPairs": [
+        1.275,
+        1.884,
+        1.018,
+        1.351
+      ],
+      "playButton": 2.591
+    },
+    "streetSlam": {
+      "states": 7,
+      "frames": 8,
+      "shotWindowPairs": [
+        1.114,
+        1.262,
+        1.013,
+        1.142
+      ],
+      "windowTrack": 9.722,
+      "alternate": true
+    },
+    "alpineRush": {
+      "states": 5,
+      "frames": 30,
+      "themeTargets": [
+        108,
+        31
+      ],
+      "maxPixelAlternations": 5,
+      "pixelsOver3": 869
+    },
+    "tennis": {
+      "states": 5,
+      "frames": 4,
+      "stageTargetVisible": [
+        260,
+        35.92
+      ],
+      "courtLinePair": 2.543
+    },
+    "islandRacing": {
+      "states": 6,
+      "frames": 0,
+      "nextRaceButton": 4.071,
+      "raceRank": 10.397
+    },
+    "navalDuel": {
+      "states": 5,
+      "frames": 7,
+      "fireIcon": 2.243,
+      "upgradeTargetVisible": [
+        96,
+        29.42
+      ]
+    },
+    "fireRescue": {
+      "states": 5,
+      "frames": 3,
+      "waterMeter": 7.055,
+      "joystickCross": 2.315,
+      "clockIcon": [
+        12,
+        12
+      ]
+    },
+    "alienDefense": {
+      "states": 5,
+      "frames": 7,
+      "sourceHeatCyclesPerSecond": 4,
+      "sourceShipCyclesPerSecond": 6,
+      "activeWaveDot": 6.44
+    },
+    "boarDefense": {
+      "states": 6,
+      "frames": 5,
+      "sourceMuzzleCallsPerSecond": 9,
+      "crosshair": 2.089
+    },
+    "catchCriminal": {
+      "states": 6,
+      "frames": 0,
+      "sourceBurstCount": 7,
+      "sourceBurstRoundRate": 11.5,
+      "distanceMeter": 7.099
+    }
+  }
+}

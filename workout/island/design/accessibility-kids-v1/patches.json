@@ -1,5 +1,6 @@
 {
   "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "format": "line-addressed source proposals, never applied",
   "findings": [
     {
       "id": "ALI-F01",
@@ -20,6 +21,348 @@
           "line": 701,
           "find": "function flashMuzzle(model,i,scale=1){",
           "replace": "let lastMuzzleFlash = -Infinity;\nfunction flashMuzzle(model,i,scale=1){if(elapsed < lastMuzzleFlash)lastMuzzleFlash=-Infinity;if(elapsed-lastMuzzleFlash<.4)return;lastMuzzleFlash=elapsed;"
+        }
+      ]
+    },
+    {
+      "id": "SHR-C01",
+      "edits": [
+        {
+          "file": "workout/island/ui/ui-kit-bridge.css",
+          "line": 28,
+          "find": "color:var(--ik-button-ink);font-size:17px",
+          "replace": "color:#fff;font-size:17px"
+        },
+        {
+          "file": "workout/island/presentation/adventure.css",
+          "line": 34,
+          "find": "margin:12px 0 4px;color:#c7bb98",
+          "replace": "margin:12px 0 4px;color:#fff3d6;font-size:12px"
+        }
+      ]
+    },
+    {
+      "id": "SHR-I01",
+      "edits": [
+        {
+          "file": "workout/island/ui/ui-icons.css",
+          "line": 7,
+          "find": ".ui-icons-v2 .game-screen .game-header .game-pause:active::before{background-image:url(\"../assets/ui-icons-v2/pressed/pause.svg\")}",
+          "replace": ".ui-icons-v2 .game-screen .game-header .game-pause:active::before{background-image:url(\"../assets/ui-icons-v2/pressed/pause.svg\")}\n.ui-icons-v2 .game-screen.game-screen .game-header .game-pause::before{width:24px;height:24px;min-width:24px;min-height:24px;border:0;background-size:24px 24px}"
+        },
+        {
+          "file": "workout/island/assets/ui-icons-v2/normal/pause.svg",
+          "line": 3,
+          "find": "fill=\"#294f55\" stroke=\"#7de9d3\"",
+          "replace": "fill=\"#ecf4fc\" stroke=\"#ecf4fc\""
+        }
+      ]
+    },
+    {
+      "id": "SOC-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/soccer-view.mjs",
+          "line": 126,
+          "find": "  const selector=new T.Mesh(track(new T.RingGeometry(.68,.74,40)),track(new T.MeshBasicMaterial({color:config.team.colors[0],side:T.DoubleSide})));selector.rotation.x=-Math.PI/2;scene.add(selector);",
+          "replace": "  const selector=new T.Mesh(track(new T.RingGeometry(.68,.74,40)),track(new T.MeshBasicMaterial({color:config.team.colors[0],side:T.DoubleSide})));selector.rotation.x=-Math.PI/2;scene.add(selector);\n  const teamMarks = [32, 3].map(segments => {\n    const mark = new T.InstancedMesh(track(new T.RingGeometry(.37, .55, segments)),\n      track(new T.MeshBasicMaterial({color:0xffffff, side:T.DoubleSide, depthWrite:false})), 32);\n    mark.frustumCulled = false;\n    mark.rotation.x = -Math.PI / 2;\n    scene.add(mark);\n    return mark;\n  });"
+        },
+        {
+          "file": "workout/island/minigames/soccer-view.mjs",
+          "line": 535,
+          "find": "    const controlled=s.players[s.controlled];selector.position.set(controlled.x,.055,controlled.z);selector.scale.setScalar(1+Math.max(0,s.selectionTime||0)*.35);arrow.position.set(controlled.x,(look249?look249.arrowHeight:2.4)+Math.sin(time*4)*.08,controlled.z);arrow.visible=markers;selector.visible=markers&&!fx?.ringActive;if(!markers)requests.count=0;fx?.update(s,dt,{quality,camera,markers,kitGoals:kitReady,controlled,calm,ringScale:look249?look249.ringScale:1}); // v24: the soccer-fx-v1 selection ring replaces the plain one",
+          "replace": "    const controlled=s.players[s.controlled];selector.position.set(controlled.x,.055,controlled.z);selector.scale.setScalar(1+Math.max(0,s.selectionTime||0)*.35);arrow.position.set(controlled.x,(look249?look249.arrowHeight:2.4)+Math.sin(time*4)*.08,controlled.z);arrow.visible=markers;selector.visible=markers&&!fx?.ringActive;if(!markers)requests.count=0;fx?.update(s,dt,{quality,camera,markers,kitGoals:kitReady,controlled,calm,ringScale:look249?look249.ringScale:1}); // v24: the soccer-fx-v1 selection ring replaces the plain one\n    const markCount = [0, 0];\n    for (const p of s.players) {\n      if (p.id === controlled.id) continue;\n      dummy.position.set(p.x, -p.z, .056);\n      dummy.rotation.set(0, 0, 0);\n      dummy.scale.setScalar(1);\n      dummy.updateMatrix();\n      teamMarks[p.team].setMatrixAt(markCount[p.team]++, dummy.matrix);\n    }\n    for (const [i, mark] of teamMarks.entries()) {\n      mark.count = markCount[i];\n      mark.instanceMatrix.needsUpdate = true;\n    }"
+        }
+      ]
+    },
+    {
+      "id": "HOO-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/hoops-v250.css",
+          "line": 9,
+          "find": ".game-screen[data-game=streetSlam] .hv250-green{position:absolute;left:0;right:0;background:#2ee27a;box-shadow:0 0 12px 2px #2ee27a}",
+          "replace": ".game-screen[data-game=streetSlam] .hv250-green{position:absolute;left:0;right:0;background:#2ee27a;box-shadow:0 0 12px 2px #2ee27a}\n.game-screen[data-game=streetSlam] .hv250-green::before,.game-screen[data-game=streetSlam] .hv250-green::after{content:\"\";position:absolute;inset-inline:1px;height:2px;background:#fff;box-shadow:0 0 0 1px #101725;pointer-events:none}\n.game-screen[data-game=streetSlam] .hv250-green::before{top:1px}.game-screen[data-game=streetSlam] .hv250-green::after{bottom:1px}"
+        }
+      ]
+    },
+    {
+      "id": "HOO-R01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/hoops-view.mjs",
+          "line": 67,
+          "find": " if(!models)models=await replaceArenaAssets(arena,dyn,court,arenaOptions);",
+          "replace": " if(!models){\n  try{models=await replaceArenaAssets(arena,dyn,court,arenaOptions);}\n  catch(error){\n   if(typeof WebAssembly==='object')throw error;\n   onFallback('procedural arena',error);\n   const ball=new THREE.Mesh(new THREE.SphereGeometry(court.ballR,20,14),new THREE.MeshStandardMaterial({color:'#c46b35',roughness:.85}));\n   models={ball,dispose(){ball.geometry.dispose();ball.material.dispose();}};\n  }\n }"
+        },
+        {
+          "file": "workout/island/minigames/hoops-players.mjs",
+          "line": 22,
+          "find": "if((cfg.characterVersion??1)===2)return loadPlayerAssetsV2(cfg,base,onProgress);",
+          "replace": "if(typeof WebAssembly!==\"object\"||(cfg.characterVersion??1)===2)return loadPlayerAssetsV2(cfg,base,onProgress);"
+        }
+      ]
+    },
+    {
+      "id": "ALP-T01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alpine-runner.css",
+          "line": 147,
+          "find": "min-height: 31px;",
+          "replace": "min-height: 44px;"
+        },
+        {
+          "file": "workout/island/minigames/alpine-runner.css",
+          "line": 58,
+          "find": "  min-height: 38px;",
+          "replace": "  min-height: 44px;"
+        }
+      ]
+    },
+    {
+      "id": "ALP-I01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alpine-runner.css",
+          "line": 137,
+          "find": "font: 700 1.22rem/1 system-ui, sans-serif;",
+          "replace": "font: 800 24px/1 system-ui, sans-serif;"
+        },
+        {
+          "file": "workout/island/minigames/alpine-runner-session.mjs",
+          "line": 18,
+          "find": "['slide', '↓', 'החלקה מתחת למכשול', 'ArrowDown']",
+          "replace": "['slide', '⤓', 'החלקה מתחת למכשול', 'ArrowDown']"
+        }
+      ]
+    },
+    {
+      "id": "ALP-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alpine-runner.css",
+          "line": 73,
+          "find": ".alpine-runner-start.primary-button {",
+          "replace": ".alpine-runner-themes button[aria-pressed=\"true\"]::before{content:\"✓ \";font-weight:800}\n.alpine-runner-start.primary-button {"
+        }
+      ]
+    },
+    {
+      "id": "TEN-T01",
+      "edits": [
+        {
+          "file": "workout/island/presentation/adventure.css",
+          "line": 47,
+          "find": ".modal[data-stage-map] .stage-feature{color:#bad6d5}.modal[data-stage-map] .stage-map button:disabled{opacity:.4}",
+          "replace": ".modal[data-stage-map] .stage-feature{color:#bad6d5}.modal[data-stage-map] .stage-map button:disabled{opacity:.4}\n@media (orientation:landscape) and (max-height:500px){.modal[data-stage-map=tennis] .soccer-difficulties{padding-block:2px}.modal[data-stage-map=tennis]>.stage-map{margin-block-start:4px;scroll-padding-block:8px}}"
+        }
+      ]
+    },
+    {
+      "id": "TEN-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/tennis.css",
+          "line": 120,
+          "find": ".game-screen[data-game=tennis] .tennis-serve-meter[data-mode=hit][data-grade=good] .tennis-serve-needle{background:#fff}",
+          "replace": ".game-screen[data-game=tennis] .tennis-serve-meter[data-mode=hit][data-grade=good] .tennis-serve-needle{background:#fff}\n.game-screen[data-game=tennis] .tennis-serve-meter[data-mode=hit][data-grade=good] .tennis-serve-needle{outline:2px solid #14202e;box-shadow:0 0 0 4px #fff}\n.game-screen[data-game=tennis] .tennis-serve-meter[data-mode=hit][data-grade=weak] .tennis-serve-needle{outline:2px dashed #fff;outline-offset:1px}"
+        }
+      ]
+    },
+    {
+      "id": "TEN-C01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/ultra-tennis-court.mjs",
+          "line": 24,
+          "find": "line=mat('#fff8e6')",
+          "replace": "line=keep(new T.MeshBasicMaterial({color:'#fffaf2',toneMapped:false}))"
+        },
+        {
+          "file": "workout/island/minigames/ultra-tennis-court.mjs",
+          "line": 31,
+          "find": "box(line,x,.084,0,.065,.008,cl*2+.065);",
+          "replace": "box(line,x,.084,0,.09,.008,cl*2+.09);"
+        },
+        {
+          "file": "workout/island/minigames/ultra-tennis-court.mjs",
+          "line": 32,
+          "find": "box(line,0,.084,z,cw*2,.008,.065);",
+          "replace": "box(line,0,.084,z,cw*2,.008,.09);"
+        },
+        {
+          "file": "workout/island/minigames/ultra-tennis-court.mjs",
+          "line": 33,
+          "find": "box(line,0,.084,0,.065,.008,sl*2);",
+          "replace": "box(line,0,.084,0,.09,.008,sl*2);"
+        }
+      ]
+    },
+    {
+      "id": "RAC-C01",
+      "edits": [
+        {
+          "file": "workout/island/ui/racing-league.css",
+          "line": 15,
+          "find": ".rl-race[data-state=locked]{opacity:.6}",
+          "replace": ".rl-race[data-state=locked]{opacity:1;border-style:dashed;border-color:#4c5e59}"
+        },
+        {
+          "file": "workout/island/ui/racing-league.css",
+          "line": 16,
+          "find": ".rl-race-no{font-weight:900;font-size:.8rem;color:#986d24}",
+          "replace": ".rl-race-no{font-weight:900;font-size:.8rem;color:#694711}"
+        },
+        {
+          "file": "workout/island/ui/racing-league.css",
+          "line": 16,
+          "find": ".rl-race-result{font-size:.8rem}",
+          "replace": ".rl-race-result{font-size:.8rem;color:#234640}"
+        }
+      ]
+    },
+    {
+      "id": "RAC-C02",
+      "edits": [
+        {
+          "file": "workout/island/ui/racing-league.css",
+          "line": 14,
+          "find": ".rl-race[data-state=next]{background:#fff3d9;",
+          "replace": "[data-stage-map=islandRacing] [data-action=racing-league-go]{background:#1b675e;color:#fff}\n.rl-race[data-state=next]{background:#fff3d9;"
+        }
+      ]
+    },
+    {
+      "id": "NAV-C01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/naval-aim.css",
+          "line": 23,
+          "find": ".game-screen[data-game=navalDuel] .naval-weapon-hint{display:none}",
+          "replace": ".game-screen[data-game=navalDuel] .naval-weapon-hint{display:none}\n.game-screen[data-game=navalDuel] .game-controls.game-controls #shoot>.game-icon{color:#3b160f;stroke:#3b160f}"
+        }
+      ]
+    },
+    {
+      "id": "NAV-T01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/naval-upgrades.css",
+          "line": 12,
+          "find": "background:#fff0cd;color:#173e55;font-weight:700;font-size:12px",
+          "replace": "background:#fff0cd;color:#173e55;font-weight:700;font-size:14px;min-width:44px;min-height:44px;line-height:1.25"
+        }
+      ]
+    },
+    {
+      "id": "FIR-I01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/fire.css",
+          "line": 29,
+          "find": "width:12px;height:12px;opacity:.72",
+          "replace": "width:24px;height:24px;opacity:1"
+        },
+        {
+          "file": "workout/island/minigames/fire.css",
+          "line": 28,
+          "find": ".fire-counter[data-counter=clock]{width:44px;min-width:44px;height:44px",
+          "replace": ".fire-counter[data-counter=clock]{width:48px;min-width:48px;height:48px"
+        }
+      ]
+    },
+    {
+      "id": "FIR-C01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/g2o-fire.css",
+          "line": 4,
+          "find": "width:1px;background:linear-gradient(#cfddd338 0 8%,transparent 8% 92%,#cfddd338 92%);",
+          "replace": "width:2px;background:linear-gradient(#f1fff7 0 8%,transparent 8% 92%,#f1fff7 92%);filter:drop-shadow(0 0 1px #101d29);"
+        }
+      ]
+    },
+    {
+      "id": "ALI-F02",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alien-view.mjs",
+          "line": 107,
+          "find": "player.visible=!model.invulnerable||Math.floor(model.time*12)%2===0;",
+          "replace": "player.visible=true;"
+        }
+      ]
+    },
+    {
+      "id": "ALI-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alien-v24.css",
+          "line": 19,
+          "find": ".game-screen[data-game=alienDefense] .alien-controls.alien-controls.alien-controls[data-alien-fire=v23][data-alien-hud=v24] #vulcan[data-level=lock]{--alien-ring:#ff4a30;color:#ffb3a6}",
+          "replace": ".game-screen[data-game=alienDefense] .alien-controls.alien-controls.alien-controls[data-alien-fire=v23][data-alien-hud=v24] #vulcan[data-level=lock]{--alien-ring:#ff4a30;color:#ffb3a6}\n.game-screen[data-game=alienDefense] .alien-controls #vulcan[data-level=\"lock\"]::after{content:\"חם\";position:absolute;inset-inline-start:100%;top:0;padding:2px 4px;border-radius:4px;background:#172431;color:#fff;font:700 14px/1.1 system-ui;pointer-events:none}"
+        }
+      ]
+    },
+    {
+      "id": "ALI-C01",
+      "edits": [
+        {
+          "file": "workout/island/presentation/adventure.css",
+          "line": 48,
+          "find": ".modal[data-stage-map]>.modal-subtitle,.modal[data-stage-map]>p,.modal[data-intro]>.modal-subtitle{color:#c5e0dc}",
+          "replace": ".modal[data-stage-map]>.modal-subtitle,.modal[data-stage-map]>p,.modal[data-intro]>.modal-subtitle{color:#c5e0dc}\n.modal[data-stage-map=alienDefense] .stage-feature{color:#f7fbff;font-weight:600}"
+        }
+      ]
+    },
+    {
+      "id": "BOA-C01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/boar-island/game.js",
+          "line": 1298,
+          "find": "'@media(max-height:450px){#menu .menu-content{padding-block:6px}",
+          "replace": "'@media(max-height:450px){#menu .version{display:none}#menu .menu-content{padding-block:6px}"
+        }
+      ]
+    },
+    {
+      "id": "BOA-C02",
+      "edits": [
+        {
+          "file": "workout/island/minigames/boar-island/style.css",
+          "line": 27,
+          "find": "#crosshair.crit span{border-color:#ff7a4f}",
+          "replace": "#crosshair.crit span{border-color:#ff7a4f}\n#crosshair{filter:drop-shadow(1px 0 #081822) drop-shadow(-1px 0 #081822) drop-shadow(0 1px #081822) drop-shadow(0 -1px #081822)}\n#crosshair.crit span{border-style:dashed;border-width:2px}"
+        }
+      ]
+    },
+    {
+      "id": "CAT-F01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/catch-burst8.mjs",
+          "line": 49,
+          "find": "flash.visible = true; flashT = B.flash;",
+          "replace": "if (q.first) { flash.visible = true; flashT = B.flash; }"
+        },
+        {
+          "file": "workout/island/minigames/catch-burst8.mjs",
+          "line": 69,
+          "find": "for (const q of burstPlan({rounds: n, hit})) queue.push({...q, at: time + q.t, target});",
+          "replace": "for (const [i, q] of burstPlan({rounds: n, hit}).entries()) queue.push({...q, first:i===0, at:time+q.t, target});"
+        }
+      ]
+    },
+    {
+      "id": "CAT-V01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/catch-arsenal-hud.mjs",
+          "line": 84,
+          "find": ".catch-reticle[data-q=yellow]{border-color:#ffe08a;color:#ffe08a}",
+          "replace": ".catch-reticle[data-q=yellow]{border-color:#ffe08a;color:#ffe08a;border-style:dotted;border-width:3px}"
         }
       ]
     }
