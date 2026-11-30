@@ -26,7 +26,7 @@ function levelButton(level, progress, selected, onSelect) {
   button.append(header, element('strong', 'levels-name', level.name),
     element('span', 'levels-weather', level.chapter ? `${level.chapter} · ${WEATHERS[level.weather].name}` : WEATHERS[level.weather].name));
 
-  const strength = Math.round((level.difficulty.hp - 1) * 1000) / 10;
+  const strength = Math.round(((level.labelHp ?? level.difficulty.hp) - 1) * 1000) / 10;
   const difficulty = strength === 0 ? 'עמידות אויבים רגילה' : `עמידות האויבים ${strength > 0 ? 'גבוהה' : 'נמוכה'} ב־${Math.abs(strength)}%`;
   button.append(element('span', 'levels-detail', difficulty));
   if (!locked) button.addEventListener('click', () => onSelect(level.id));

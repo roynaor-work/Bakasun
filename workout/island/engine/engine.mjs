@@ -24,6 +24,7 @@ import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-202611
 import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-30';
 import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-30';
 import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-30';
+import {adaptiveSlot} from '../minigames/adaptive-ease.mjs?v=island-v2-20261107-30';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
@@ -565,8 +566,17 @@ export function createEngine(data, options = {}) {
       context.onFinish?.(cancelled ? { cancelled: true } : result);
       return { ok: true, ...(cancelled ? { cancelled: true } : { result }) };
     };
+    // Adaptive ease (30/11/2026, `?adaptiveEase=1` only, minigames/adaptive-ease.mjs): the game takes one eased value from ctx.adaptive when it builds
+    // the attempt, and the result the island accepted (win/lose, the game's margin) or a cancel closes it. Without the flag nothing changes here.
+    const adaptive = adaptiveSlot(id, { storage });
+    if (adaptive) {
+      ctx.adaptive = adaptive;
+      ctx.finish = raw => { const margin = adaptive.readMargin(), settled = finish(raw); if (settled.ok && settled.result && !settled.result.drill) adaptive.end(settled.result.outcome === 'win', margin); return settled; };
+      ctx.cancel = () => { const settled = finish(null, true); adaptive.end(null); return settled; };
+    } else {
     ctx.finish = raw => finish(raw);
     ctx.cancel = () => finish(null, true);
+    }
     activeMinigame = token;
     try {
       session = minigame.start(ctx);

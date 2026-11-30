@@ -438,8 +438,14 @@ function clearBattlefield(){
   for(const e of enemies){scene.remove(e.root);e.label?.remove();}enemies=[];for(const s of shells)scene.remove(s.mesh);shells=[];for(const p of projectiles)scene.remove(p.mesh);projectiles=[];
   boss=null;$('boss-hud').hidden=true;
 }
+// Adaptive ease (30/11/2026, island `?adaptiveEase=1` only): the island bridge hands one enemy hit-point scale per stage attempt
+// (adaptiveStart, from beginWave) and takes the result (completeWave / defeat / back to the menu). Without the bridge methods the scale is 1
+// and spawn() uses the stats object exactly as before.
+let adaptiveHpScale=1,adaptiveDone=null;
+function adaptiveBegin(){const start=window.__boarIsland?.adaptiveStart;adaptiveDone?.(null);adaptiveDone=null;adaptiveHpScale=1;if(typeof start!=='function')return;try{const a=start(1);if(Number.isFinite(a?.value)&&a.value>0){adaptiveHpScale=a.value;adaptiveDone=a.finish;}}catch{}}
+function adaptiveEnd(result){const done=adaptiveDone;adaptiveDone=null;adaptiveHpScale=1;try{done?.(result);}catch{}}
 function spawn(kind,at=null,lane=null){
-  const e=makeEnemy(kind),s=CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave);
+  const e=makeEnemy(kind),s0=CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave),s=adaptiveHpScale===1?s0:{...s0,hp:Math.max(1,Math.round(s0.hp*adaptiveHpScale))};
   Object.assign(e,s,{maxHp:s.hp,phase:rand(0,6.28),chill:0,attack:1.2,baseX:rand(-26,26),stride:0,fireTimer:rand(2,4),dmgAcc:0,lastNum:0,hurtUntil:0,state:'advance'});
   if(e.turrets)for(const t of e.turrets)t.hp=t.maxHp=e.maxHp*.08;
   const sc=e.root.scale.x;e.stopZ=kind==='mortar'?rand(-36,-28):kind==='drone'?rand(-16,-8):kind==='king'?-6:kind==='shark'?rand(-34,-24):kind==='manta'?rand(-46,-36):kind==='crab'?rand(-2.5,.5):kind==='turtle'?-9:kind==='leviathan'?-62:rand(-.5,1.5);
@@ -852,7 +858,7 @@ function updateWeapons(dt){
 function beginWave(number=save.nextWave){
   sandbox=false;
   clearBattlefield();for(const e of showcase)e.root.visible=false;wave=number;hp=stats(save).hp;lastStandUsed=false;lowWarned=false;fury=0;furyTimer=0;rocketCooldown=0;frostCooldown=0;frostTimer=0;waveTime=0;spawnIndex=0;killed=0;roundCoins=0;roundShots=0;roundHits=0;roundCrits=0;damageTaken=0;clearTimer=-1;turretTimers=[1,1.5];
-  perk=selectedPerk;selectedPerk='';plan=CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
+  adaptiveBegin();perk=selectedPerk;selectedPerk='';plan=CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
   camera.position.set(0,8.6,24);$('scene').focus({preventScroll:true});
   $('battle-hint').hidden=wave>2;
   if(!LEGACY&&TOUCH)$('battle-hint').innerHTML=(AIMSTICK?(FIRE_V21?'מכוונים בג׳ויסטיק משמאל · יורים בכפתור הימני':'גררו משמאל כדי לכוון · לחצו על ירי')+' <span>מגע על המסך לא יורה</span>':'גררו כדי לכוון · החזיקו כדי לירות <span>הכפתורים למטה: נשק, טילים והקפאה</span>');$('battle-hint').classList.toggle('touch-hint',!LEGACY&&TOUCH);
@@ -864,8 +870,9 @@ function beginWave(number=save.nextWave){
   const wk=weatherKind;if(wk!=='clear')later(3.4,()=>{if(mode==='battle'&&weatherKind===wk)toast(`${battleWeather[wk].name} · ${battleWeather[wk].rule}`);});
 }
 function waveHint(w){return {1:'זוהתה פלישה · כוונו לעיניים הזוהרות',2:'רצים מהירים בדרך',3:'רחפנים באוויר',4:'רפסודות ומשוריינים · נסו את התותח',6:'כרישי פלדה במים · הפילו את הטורפדו לפני החוף',7:'סרטני מצור · הצבת בולעת כדורים, כוונו לעיניים',8:'מנטות צוללות לעמדה · הפילו אותן באוויר',9:'כל הכוחות יחד',11:'פרק 2 · כרישים ורפסודות מתוך הערפל',12:'מצור בגשם · סרטנים ומרגמות',13:'נחיל מהיר · רצים, רחפנים ומנטות',14:'סערה ראשונה · הכול בבת אחת',16:'האוויר מלא · מנטות ורחפנים בערפל',17:'קו מצור כבד · התותח עובר את הצבתות',18:'להקת כרישים בסערה · הפילו טורפדו',19:'הגל האחרון לפני הלווייתן'}[w]||'זוהתה פלישה · הגנו על החוף';}
-function returnToMenu(){clearBattlefield();weatherKind='clear';weather.set('clear');refreshWeaponCache();for(const e of showcase)e.root.visible=true;setMode('menu');updateStartLabel();}
+function returnToMenu(){adaptiveEnd(null);clearBattlefield();weatherKind='clear';weather.set('clear');refreshWeaponCache();for(const e of showcase)e.root.visible=true;setMode('menu');updateStartLabel();}
 function completeWave(){
+  adaptiveEnd({won:true,margin:hp/stats(save).hp});
   const level=CAMPAIGN_ENABLED?levelFor(wave):null;
   const firstClear=!level||completeLevel(campaignProgress,wave);
   const medal=level?.objective?.medal;
@@ -880,7 +887,7 @@ function completeWave(){
   }
   persist();sfx.play('buy');openShop('win');
 }
-function defeat(){releaseFire();if(!CAMPAIGN_ENABLED)save.bestWave=Math.max(save.bestWave,wave-1);persist();$('result').textContent=`הפלתם ${killed} רובוטים בגל ${wave} וצברתם ${roundCoins} מטבעות. המטבעות והשדרוגים נשמרו. נסו לשדרג נשק או לפתוח את התותח.`;setMode('dead');sfx.play('boom');}
+function defeat(){adaptiveEnd({won:false});releaseFire();if(!CAMPAIGN_ENABLED)save.bestWave=Math.max(save.bestWave,wave-1);persist();$('result').textContent=`הפלתם ${killed} רובוטים בגל ${wave} וצברתם ${roundCoins} מטבעות. המטבעות והשדרוגים נשמרו. נסו לשדרג נשק או לפתוח את התותח.`;setMode('dead');sfx.play('boom');}
 function remaining(){return plan.length-spawnIndex+enemies.filter(e=>!e.dead&&e.state!=='retreat').length;}
 function updateBattle(dt){
   for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].fn;timers.splice(i,1);f();}}

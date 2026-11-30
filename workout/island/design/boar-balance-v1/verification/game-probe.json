@@ -1,0 +1,108 @@
+{
+  "browser": "Chrome/151.0.7922.173",
+  "localResources": 23,
+  "externalRequests": 0,
+  "king": {
+    "seconds": 3.667,
+    "z": -81.1,
+    "shells": 2
+  },
+  "hive": {
+    "seconds": 3.033,
+    "z": -101.8,
+    "childHp": [
+      56,
+      56
+    ],
+    "expectedHp": 56
+  },
+  "turtle": {
+    "seconds": 2,
+    "z": -91.7,
+    "armorBefore": 0.4,
+    "armorAfter": 0.18,
+    "turretsBefore": 3,
+    "turretsAfter": 0,
+    "exposed": true
+  },
+  "lastStand": {
+    "recoveries": [
+      {
+        "from": 1.4,
+        "to": 30
+      }
+    ],
+    "expectedHp": 30,
+    "defeatSeconds": 39.233
+  },
+  "rewards": {
+    "first": {
+      "earned": 185,
+      "killed": 10,
+      "unlocked": 2
+    },
+    "replay": {
+      "earned": 110,
+      "killed": 10,
+      "unlocked": 2
+    },
+    "expectedBonus": 75,
+    "expectedKills": 10
+  },
+  "purchase": {
+    "id": "reef-choke",
+    "lockedPurchase": false,
+    "legalPurchase": true,
+    "repeatedPurchase": false,
+    "debit": 420,
+    "expectedDebit": 420,
+    "persisted": true
+  },
+  "botTrials": [
+    {
+      "reaction": 0.6,
+      "seed": 7001,
+      "mode": "shop",
+      "shots": 108,
+      "hits": 28,
+      "seconds": 34,
+      "hp": 100
+    },
+    {
+      "reaction": 0.6,
+      "seed": 7002,
+      "mode": "shop",
+      "shots": 107,
+      "hits": 26,
+      "seconds": 31.733,
+      "hp": 100
+    },
+    {
+      "reaction": 0.25,
+      "seed": 7001,
+      "mode": "shop",
+      "shots": 25,
+      "hits": 23,
+      "seconds": 31.6,
+      "hp": 100
+    },
+    {
+      "reaction": 0.25,
+      "seed": 7002,
+      "mode": "shop",
+      "shots": 34,
+      "hits": 28,
+      "seconds": 31.867,
+      "hp": 100
+    }
+  ],
+  "variantOverheat": {
+    "weapon": "mg2",
+    "overheat": true,
+    "seconds": 5,
+    "error": {
+      "name": "TypeError",
+      "message": "Cannot read properties of undefined (reading 'muzzles')"
+    }
+  }
+}

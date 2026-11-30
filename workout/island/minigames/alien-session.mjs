@@ -21,6 +21,7 @@ import {createAlienSpecialSwitch,ensureAlienV25Style} from './alien-v25-ui.mjs?v
 import {alienTextCompact,alienLaserSeenEnabled} from './alien-v249.mjs';
 import {createAlienLaserChip} from './alien-v249-ui.mjs';
 import {alienBoundsOn,alienPlayerY,alienPlayerXRange,alienBoxesOverlap} from './alien-move.mjs?v=island-v2-20261107-30';
+import {adaptAliens} from './adaptive-ease.mjs?v=island-v2-20261107-30';
 const alienKidStyle = `
 .game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] :is(#shoot,#vulcan,#pass,.alien-special-switch){opacity:1!important}
 .game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] #pass:disabled{opacity:1;border-color:#a4b0c0;color:#a4b0c0}
@@ -84,7 +85,9 @@ export function runAlienSession(ctx,createModel,draw,createView){
  // v25 arsenal: the lightning, the shockwave and the ammo pick-up are synthesized there too (the shared bank stands in if that context is not up).
  let v25Audio=null,vulcan25=false;
  const sound=event=>{if(event==='lightning'||event==='shockwave'||event==='ammo'){if(!v25Audio?.play(event))audio.play(event==='ammo'?'bonus':event==='shockwave'?'missileExplosion':'laser');return;}if(event==='overheat'&&vulcan25&&v25Audio){v25Audio.play('overheat');return;}if(event==='refill'||event==='overheat'){v24Audio?.play(event);return;}if(event==='shotSingle'){if(!shotAudio||!shotAudio.play())audio.play('shot');return;}if(event==='shot'&&vulcan25&&v25Audio?.ready)return;audio.play(event);};
- const model=createModel({...ctx,sound,roundChoices:false,completion:'waves'}),paint=canvas.getContext('2d');
+ // Adaptive ease (?adaptiveEase=1 only): the enemy fire cadence on a copy of the balance; without the flag ctx.balance itself.
+ const model=createModel({...ctx,...(ctx.adaptive?{balance:adaptAliens(ctx.balance,ctx.adaptive)}:{}),sound,roundChoices:false,completion:'waves'}),paint=canvas.getContext('2d');
+ ctx.adaptive?.marginFrom(()=>-model.snapshot().playerHits);
  vulcan25=Boolean(model.v25);if(model.v25||model.arsenalOn){v25Audio=createAlienV25Audio();if(model.v25)preloadAlienV25();}
  if(!paint)throw Error('reason.gameStart');
  const art=createGameArt('alienDefense',config,b),quality={low:false};

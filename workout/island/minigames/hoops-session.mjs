@@ -17,6 +17,7 @@ import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-30';
 import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-30';
 import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-30';
 import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-30';
+import {adaptHoops} from './adaptive-ease.mjs?v=island-v2-20261107-30';
 import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-30';
 import {showEnabled,SHOW,replayTriggers} from './hoops-show.mjs';
 import {engineStopClips} from './hoops-stop-clips.mjs';
@@ -43,7 +44,7 @@ export function startHoops(ctx){
  const params=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
  const polish=readHoopsPolish(params);
  const storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})();
- const setup=matchTeams(balance,ctx.hoops,{stage,equipment:ctx.equipment||{},power:ctx.power||1,game:ctx.hoopsGame});
+ const setup=matchTeams(adaptHoops(balance,ctx.adaptive),ctx.hoops,{stage,equipment:ctx.equipment||{},power:ctx.power||1,game:ctx.hoopsGame});
  const profile=params.get('hoopsProfile')||setup.profile||'standard';
  // M4 presentation (11/11): automatic replay after dunks, alley-oops and buzzer/winning threes, reactions, crowd moods, HUD polish; `?hoopsShow=0` restores today
  const show=showEnabled(params),showCounts={dunks:0,alleyoops:0,buzzer:0,winner:0,triggers:0,replays:0,replaysDone:0,replayWall:[],skipped:0};let autoReplay=null;
@@ -279,7 +280,7 @@ export function startHoops(ctx){
    const sc=r.score,won=sc[0]>sc[1];
    const box=r.box[0].map(p=>({id:p.id,pts:p.pts,reb:p.reb,ast:p.ast,stl:p.stl,blk:p.blk,sec:p.sec,fgm:p.fgm,fga:p.fga,tpm:p.tpm,tpa:p.tpa,ftm:p.ftm,fta:p.fta,pf:p.pf,tov:p.tov}));
    const prof=balance.rules.profiles[profile],gameSeconds=4*prof.quarterSeconds+r.overtime*prof.overtimeSeconds;
-   ctx.finish({outcome:won?'win':'lose',score:sc[0],streetSlam:{won,scoreFor:sc[0],scoreAgainst:sc[1],quarters:r.quarters,overtime:r.overtime,profile,stage,seed,gameSeconds,gameId:ctx.hoopsGame?.id??null,opponent:setup.teams[1].id,box,mvp:r.mvp}});
+   ctx.adaptive?.margin(sc[0]-sc[1]);ctx.finish({outcome:won?'win':'lose',score:sc[0],streetSlam:{won,scoreFor:sc[0],scoreAgainst:sc[1],quarters:r.quarters,overtime:r.overtime,profile,stage,seed,gameSeconds,gameId:ctx.hoopsGame?.id??null,opponent:setup.teams[1].id,box,mvp:r.mvp}});
   }
  }
  return session;

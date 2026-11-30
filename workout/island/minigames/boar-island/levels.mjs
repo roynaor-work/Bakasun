@@ -6,10 +6,26 @@
 // `?boarsLevels=20` = only the patch's 20 stages with its provisional upgrades.
 import { enemyStats, fam, isBoss, wavePlan, waveWeather, WEATHER } from './chain.mjs';
 import { BOARS_V1 } from './levels-v1-data.mjs';
+import { BOAR_BALANCE_V1 } from './boar-balance-v1.mjs?v=island-v2-20261107-30';
 
 export const PATCH_ONLY = (() => {
   try { return new URLSearchParams(globalThis.location?.search || '').get('boarsLevels') === '20'; } catch { return false; }
 })();
+
+// 30/11/2026 `?boarBalance=1` (off by default; Roy decides after testing): every stage takes the absolute difficulty of the Codex patch
+// design/boar-balance-v1 (boar-balance-v1.mjs). Without the flag `balanced` returns the stage's own difficulty object untouched.
+export const BOAR_BALANCE = (() => {
+  try { return new URLSearchParams(globalThis.location?.search || '').get('boarBalance') === '1'; } catch { return false; }
+})();
+function balanced(stage, difficulty) {
+  if (!BOAR_BALANCE) return difficulty;
+  const row = BOAR_BALANCE_V1[stage - 1];
+  if (!row) return difficulty;
+  // The patch's numbers replace the battle values (a stage without bossHp in the patch scales its boss like the others, as in the
+  // pack's getStageData); keys the patch does not tune (clearBonus) stay.
+  const { hp, speed, damage, gap, spawnGap, interWave, bossHp, ...rest } = difficulty;
+  return { ...rest, ...row.difficulty };
+}
 
 export const WEATHERS = {
   ...WEATHER,
@@ -91,12 +107,12 @@ const PATCH_LEVELS = campaign.map(([name, weather], index) => ({
   id: index + 1,
   name,
   weather: weather ?? waveWeather(index + 1),
-  difficulty: {
+  difficulty: balanced(index + 1, {
     hp: (1000 + 5 * index) / 1000,
     speed: (1000 + 2 * index) / 1000,
     damage: (1000 + 3 * index) / 1000,
     gap: (1000 - 2 * index) / 1000,
-  },
+  }),
 }));
 
 // Stages 21-40: multipliers against enemyStats(kind, 20); bossHp is absolute; three scripted attacks.
@@ -108,11 +124,14 @@ const V1_LEVELS = BOARS_V1.levels.map(level => ({
   layout: level.layout,
   objective: level.objective,
   waves: level.waves,
-  difficulty: { ...level.difficulty, gap: 1 },
+  difficulty: BOAR_BALANCE ? { ...balanced(level.stage, level.difficulty), gap: 1 } : { ...level.difficulty, gap: 1 },
   v1: true,
 }));
 
-export const LEVELS = PATCH_ONLY ? PATCH_LEVELS : [...PATCH_LEVELS, ...V1_LEVELS];
+const CAMPAIGN = PATCH_ONLY ? PATCH_LEVELS : [...PATCH_LEVELS, ...V1_LEVELS];
+// With ?boarBalance=1 the level card keeps the text it had (labelHp = the stage's own hp step); the patch changes only the battle.
+if (BOAR_BALANCE) for (const level of CAMPAIGN) level.labelHp = level.v1 ? BOARS_V1.levels[level.id - 21].difficulty.hp : (1000 + 5 * (level.id - 1)) / 1000;
+export const LEVELS = CAMPAIGN;
 export const CHAPTERS = BOARS_V1.chapters;
 
 export function levelFor(wave) {
