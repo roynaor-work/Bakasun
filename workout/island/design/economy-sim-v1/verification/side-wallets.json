@@ -1,0 +1,1768 @@
+{
+  "scope": "עסקאות לדוגמה ושערי התקדמות דרך פונקציות המשחק, עם תוצאות סבב סינתטיות. ערכי הארנקים אינם משוקללים כיתרת מטבעות האי. לא נאמד כאן זמן רכישה לפי גיל.",
+  "boar": {
+    "wallet": "boar-island-v1.coins",
+    "startingCoins": 250,
+    "earnedCampaign": 73431,
+    "costAll": 546153,
+    "allPurchaseCount": 158,
+    "atFinalClear": {
+      "bought": 81,
+      "balance": 1975,
+      "weapons": {
+        "mg": 10,
+        "shotgun": 10,
+        "cannon": 9,
+        "tesla": 8,
+        "mg2": 7,
+        "shotgun2": 5,
+        "cannon2": 0,
+        "tesla2": 0,
+        "mg3": 0,
+        "shotgun3": 0,
+        "cannon3": 0,
+        "tesla3": 0
+      },
+      "defense": {
+        "armor": 6,
+        "cooling": 6,
+        "rocket": 6,
+        "frost": 5,
+        "turret": 4
+      },
+      "special": [
+        "reef-choke",
+        "brass-fuse",
+        "quick-latch",
+        "return-spring",
+        "double-tray",
+        "ember-pellet"
+      ]
+    },
+    "replayRevenue": 3599,
+    "supplementalReplays": 132,
+    "finalBalance": 2596,
+    "earlyStage": {
+      "stage": 40,
+      "possibleKillCoins": 3599,
+      "clearAwardAndProgress": false
+    },
+    "scope": "הרצת מנגנוני הקנייה והשלמת השלבים. הונחה השמדה של כל אויב בכל שלב, לפי לוח ההופעה. הושמטו בונוס שלל, יירוט פגזים, זמן כיוון ופסילות. זמני ההופעה הם נתוני קוד. הם אינם משכי סיבוב שנמדדו אצל שחקנים.",
+    "sources": [
+      "workout/island/extensions/boar-defense.mjs:5",
+      "workout/island/minigames/boar-session.mjs:58",
+      "workout/island/minigames/boar-island/game.js:88",
+      "workout/island/minigames/boar-island/game.js:652",
+      "workout/island/minigames/boar-island/game.js:877",
+      "workout/island/minigames/boar-island/game.js:883",
+      "workout/island/minigames/boar-island/chain.mjs:35",
+      "workout/island/minigames/boar-island/chain.mjs:49",
+      "workout/island/minigames/boar-island/core.mjs:59",
+      "workout/island/minigames/boar-island/core.mjs:172",
+      "workout/island/minigames/boar-island/levels.mjs:147",
+      "workout/island/minigames/boar-island/levels.mjs:261",
+      "workout/island/minigames/boar-island/levels.mjs:268"
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "enemies": 10,
+        "lastSpawnSeconds": 30.16,
+        "killRevenue": 110,
+        "firstClearBonus": 75,
+        "balance": 85
+      },
+      {
+        "stage": 2,
+        "enemies": 15,
+        "lastSpawnSeconds": 33.94,
+        "killRevenue": 169,
+        "firstClearBonus": 90,
+        "balance": 114
+      },
+      {
+        "stage": 3,
+        "enemies": 21,
+        "lastSpawnSeconds": 40.22,
+        "killRevenue": 267,
+        "firstClearBonus": 105,
+        "balance": 40
+      },
+      {
+        "stage": 4,
+        "enemies": 26,
+        "lastSpawnSeconds": 41.72,
+        "killRevenue": 399,
+        "firstClearBonus": 120,
+        "balance": 17
+      },
+      {
+        "stage": 5,
+        "enemies": 18,
+        "lastSpawnSeconds": 36.85,
+        "killRevenue": 585,
+        "firstClearBonus": 135,
+        "balance": 4
+      },
+      {
+        "stage": 6,
+        "enemies": 28,
+        "lastSpawnSeconds": 46.69,
+        "killRevenue": 492,
+        "firstClearBonus": 150,
+        "balance": 77
+      },
+      {
+        "stage": 7,
+        "enemies": 27,
+        "lastSpawnSeconds": 44.24,
+        "killRevenue": 549,
+        "firstClearBonus": 165,
+        "balance": 133
+      },
+      {
+        "stage": 8,
+        "enemies": 29,
+        "lastSpawnSeconds": 44.78,
+        "killRevenue": 569,
+        "firstClearBonus": 180,
+        "balance": 73
+      },
+      {
+        "stage": 9,
+        "enemies": 42,
+        "lastSpawnSeconds": 55.58,
+        "killRevenue": 972,
+        "firstClearBonus": 195,
+        "balance": 149
+      },
+      {
+        "stage": 10,
+        "enemies": 27,
+        "lastSpawnSeconds": 45.23,
+        "killRevenue": 1074,
+        "firstClearBonus": 210,
+        "balance": 0
+      },
+      {
+        "stage": 11,
+        "enemies": 34,
+        "lastSpawnSeconds": 48.3,
+        "killRevenue": 738,
+        "firstClearBonus": 225,
+        "balance": 431
+      },
+      {
+        "stage": 12,
+        "enemies": 32,
+        "lastSpawnSeconds": 46.05,
+        "killRevenue": 870,
+        "firstClearBonus": 240,
+        "balance": 340
+      },
+      {
+        "stage": 13,
+        "enemies": 42,
+        "lastSpawnSeconds": 46.13,
+        "killRevenue": 882,
+        "firstClearBonus": 255,
+        "balance": 69
+      },
+      {
+        "stage": 14,
+        "enemies": 47,
+        "lastSpawnSeconds": 59.05,
+        "killRevenue": 1216,
+        "firstClearBonus": 270,
+        "balance": 746
+      },
+      {
+        "stage": 15,
+        "enemies": 24,
+        "lastSpawnSeconds": 42.37,
+        "killRevenue": 1230,
+        "firstClearBonus": 285,
+        "balance": 180
+      },
+      {
+        "stage": 16,
+        "enemies": 38,
+        "lastSpawnSeconds": 47.8,
+        "killRevenue": 928,
+        "firstClearBonus": 300,
+        "balance": 343
+      },
+      {
+        "stage": 17,
+        "enemies": 38,
+        "lastSpawnSeconds": 49.7,
+        "killRevenue": 1242,
+        "firstClearBonus": 315,
+        "balance": 197
+      },
+      {
+        "stage": 18,
+        "enemies": 43,
+        "lastSpawnSeconds": 52.48,
+        "killRevenue": 1182,
+        "firstClearBonus": 330,
+        "balance": 731
+      },
+      {
+        "stage": 19,
+        "enemies": 65,
+        "lastSpawnSeconds": 68,
+        "killRevenue": 2044,
+        "firstClearBonus": 345,
+        "balance": 880
+      },
+      {
+        "stage": 20,
+        "enemies": 23,
+        "lastSpawnSeconds": 34.76,
+        "killRevenue": 1510,
+        "firstClearBonus": 360,
+        "balance": 647
+      },
+      {
+        "stage": 21,
+        "enemies": 43,
+        "lastSpawnSeconds": 62.5,
+        "killRevenue": 1083,
+        "firstClearBonus": 375,
+        "balance": 760
+      },
+      {
+        "stage": 22,
+        "enemies": 45,
+        "lastSpawnSeconds": 64.02,
+        "killRevenue": 1332,
+        "firstClearBonus": 390,
+        "balance": 539
+      },
+      {
+        "stage": 23,
+        "enemies": 47,
+        "lastSpawnSeconds": 65.48,
+        "killRevenue": 1334,
+        "firstClearBonus": 405,
+        "balance": 28
+      },
+      {
+        "stage": 24,
+        "enemies": 49,
+        "lastSpawnSeconds": 66.88,
+        "killRevenue": 1664,
+        "firstClearBonus": 420,
+        "balance": 544
+      },
+      {
+        "stage": 25,
+        "enemies": 51,
+        "lastSpawnSeconds": 68.22,
+        "killRevenue": 1991,
+        "firstClearBonus": 435,
+        "balance": 58
+      },
+      {
+        "stage": 26,
+        "enemies": 53,
+        "lastSpawnSeconds": 69.5,
+        "killRevenue": 1526,
+        "firstClearBonus": 450,
+        "balance": 356
+      },
+      {
+        "stage": 27,
+        "enemies": 55,
+        "lastSpawnSeconds": 70.72,
+        "killRevenue": 1624,
+        "firstClearBonus": 465,
+        "balance": 537
+      },
+      {
+        "stage": 28,
+        "enemies": 57,
+        "lastSpawnSeconds": 71.88,
+        "killRevenue": 1725,
+        "firstClearBonus": 480,
+        "balance": 750
+      },
+      {
+        "stage": 29,
+        "enemies": 59,
+        "lastSpawnSeconds": 72.98,
+        "killRevenue": 2003,
+        "firstClearBonus": 495,
+        "balance": 899
+      },
+      {
+        "stage": 30,
+        "enemies": 61,
+        "lastSpawnSeconds": 74.02,
+        "killRevenue": 2443,
+        "firstClearBonus": 510,
+        "balance": 1180
+      },
+      {
+        "stage": 31,
+        "enemies": 63,
+        "lastSpawnSeconds": 75,
+        "killRevenue": 1914,
+        "firstClearBonus": 525,
+        "balance": 830
+      },
+      {
+        "stage": 32,
+        "enemies": 65,
+        "lastSpawnSeconds": 75.92,
+        "killRevenue": 2008,
+        "firstClearBonus": 540,
+        "balance": 178
+      },
+      {
+        "stage": 33,
+        "enemies": 67,
+        "lastSpawnSeconds": 76.78,
+        "killRevenue": 2132,
+        "firstClearBonus": 555,
+        "balance": 1214
+      },
+      {
+        "stage": 34,
+        "enemies": 69,
+        "lastSpawnSeconds": 77.58,
+        "killRevenue": 2318,
+        "firstClearBonus": 570,
+        "balance": 694
+      },
+      {
+        "stage": 35,
+        "enemies": 71,
+        "lastSpawnSeconds": 78.32,
+        "killRevenue": 3005,
+        "firstClearBonus": 585,
+        "balance": 996
+      },
+      {
+        "stage": 36,
+        "enemies": 73,
+        "lastSpawnSeconds": 79,
+        "killRevenue": 2383,
+        "firstClearBonus": 600,
+        "balance": 624
+      },
+      {
+        "stage": 37,
+        "enemies": 75,
+        "lastSpawnSeconds": 79.62,
+        "killRevenue": 2445,
+        "firstClearBonus": 615,
+        "balance": 3684
+      },
+      {
+        "stage": 38,
+        "enemies": 77,
+        "lastSpawnSeconds": 80.18,
+        "killRevenue": 2562,
+        "firstClearBonus": 630,
+        "balance": 3136
+      },
+      {
+        "stage": 39,
+        "enemies": 79,
+        "lastSpawnSeconds": 80.68,
+        "killRevenue": 2612,
+        "firstClearBonus": 645,
+        "balance": 209
+      },
+      {
+        "stage": 40,
+        "enemies": 81,
+        "lastSpawnSeconds": 81.12,
+        "killRevenue": 3599,
+        "firstClearBonus": 660,
+        "balance": 1975
+      }
+    ],
+    "purchases": [
+      {
+        "afterStage": 0,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 1,
+        "cost": 80,
+        "balance": 170
+      },
+      {
+        "afterStage": 0,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 80,
+        "balance": 90
+      },
+      {
+        "afterStage": 0,
+        "id": "frost",
+        "kind": "defense",
+        "rank": 1,
+        "cost": 90,
+        "balance": 0
+      },
+      {
+        "afterStage": 1,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 1,
+        "cost": 100,
+        "balance": 85
+      },
+      {
+        "afterStage": 2,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 1,
+        "cost": 110,
+        "balance": 234
+      },
+      {
+        "afterStage": 2,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 120,
+        "balance": 114
+      },
+      {
+        "afterStage": 3,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 2,
+        "cost": 132,
+        "balance": 354
+      },
+      {
+        "afterStage": 3,
+        "id": "frost",
+        "kind": "defense",
+        "rank": 2,
+        "cost": 149,
+        "balance": 205
+      },
+      {
+        "afterStage": 3,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 2,
+        "cost": 165,
+        "balance": 40
+      },
+      {
+        "afterStage": 4,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 180,
+        "balance": 379
+      },
+      {
+        "afterStage": 4,
+        "id": "turret",
+        "kind": "defense",
+        "rank": 1,
+        "cost": 180,
+        "balance": 199
+      },
+      {
+        "afterStage": 4,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 2,
+        "cost": 182,
+        "balance": 17
+      },
+      {
+        "afterStage": 5,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 3,
+        "cost": 218,
+        "balance": 519
+      },
+      {
+        "afterStage": 5,
+        "id": "frost",
+        "kind": "defense",
+        "rank": 3,
+        "cost": 245,
+        "balance": 274
+      },
+      {
+        "afterStage": 5,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 270,
+        "balance": 4
+      },
+      {
+        "afterStage": 6,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 3,
+        "cost": 272,
+        "balance": 374
+      },
+      {
+        "afterStage": 6,
+        "id": "turret",
+        "kind": "defense",
+        "rank": 2,
+        "cost": 297,
+        "balance": 77
+      },
+      {
+        "afterStage": 7,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 3,
+        "cost": 299,
+        "balance": 492
+      },
+      {
+        "afterStage": 7,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 4,
+        "cost": 359,
+        "balance": 133
+      },
+      {
+        "afterStage": 8,
+        "id": "frost",
+        "kind": "defense",
+        "rank": 4,
+        "cost": 404,
+        "balance": 478
+      },
+      {
+        "afterStage": 8,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 405,
+        "balance": 73
+      },
+      {
+        "afterStage": 9,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 420,
+        "balance": 820
+      },
+      {
+        "afterStage": 9,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 130,
+        "balance": 690
+      },
+      {
+        "afterStage": 9,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 208,
+        "balance": 482
+      },
+      {
+        "afterStage": 9,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 333,
+        "balance": 149
+      },
+      {
+        "afterStage": 10,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 4,
+        "cost": 449,
+        "balance": 984
+      },
+      {
+        "afterStage": 10,
+        "id": "turret",
+        "kind": "defense",
+        "rank": 3,
+        "cost": 490,
+        "balance": 494
+      },
+      {
+        "afterStage": 10,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 4,
+        "cost": 494,
+        "balance": 0
+      },
+      {
+        "afterStage": 11,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 532,
+        "balance": 431
+      },
+      {
+        "afterStage": 12,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 5,
+        "cost": 593,
+        "balance": 948
+      },
+      {
+        "afterStage": 12,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 608,
+        "balance": 340
+      },
+      {
+        "afterStage": 13,
+        "id": "frost",
+        "kind": "defense",
+        "rank": 5,
+        "cost": 667,
+        "balance": 810
+      },
+      {
+        "afterStage": 13,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 5,
+        "cost": 741,
+        "balance": 69
+      },
+      {
+        "afterStage": 14,
+        "id": "turret",
+        "kind": "defense",
+        "rank": 4,
+        "cost": 809,
+        "balance": 746
+      },
+      {
+        "afterStage": 15,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 5,
+        "cost": 815,
+        "balance": 1446
+      },
+      {
+        "afterStage": 15,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 850,
+        "balance": 596
+      },
+      {
+        "afterStage": 15,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 160,
+        "balance": 436
+      },
+      {
+        "afterStage": 15,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 256,
+        "balance": 180
+      },
+      {
+        "afterStage": 16,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 410,
+        "balance": 998
+      },
+      {
+        "afterStage": 16,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 655,
+        "balance": 343
+      },
+      {
+        "afterStage": 17,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 851,
+        "balance": 1049
+      },
+      {
+        "afterStage": 17,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 852,
+        "balance": 197
+      },
+      {
+        "afterStage": 18,
+        "id": "cooling",
+        "kind": "defense",
+        "rank": 6,
+        "cost": 978,
+        "balance": 731
+      },
+      {
+        "afterStage": 19,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 1049,
+        "balance": 2071
+      },
+      {
+        "afterStage": 19,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 1191,
+        "balance": 880
+      },
+      {
+        "afterStage": 20,
+        "id": "reef-choke",
+        "kind": "special",
+        "rank": 1,
+        "cost": 420,
+        "balance": 2330
+      },
+      {
+        "afterStage": 20,
+        "id": "brass-fuse",
+        "kind": "special",
+        "rank": 1,
+        "cost": 460,
+        "balance": 1870
+      },
+      {
+        "afterStage": 20,
+        "id": "armor",
+        "kind": "defense",
+        "rank": 6,
+        "cost": 1223,
+        "balance": 647
+      },
+      {
+        "afterStage": 21,
+        "id": "rocket",
+        "kind": "defense",
+        "rank": 6,
+        "cost": 1345,
+        "balance": 760
+      },
+      {
+        "afterStage": 22,
+        "id": "quick-latch",
+        "kind": "special",
+        "rank": 1,
+        "cost": 580,
+        "balance": 1902
+      },
+      {
+        "afterStage": 22,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 1363,
+        "balance": 539
+      },
+      {
+        "afterStage": 23,
+        "id": "return-spring",
+        "kind": "special",
+        "rank": 1,
+        "cost": 660,
+        "balance": 1618
+      },
+      {
+        "afterStage": 23,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 1400,
+        "balance": 218
+      },
+      {
+        "afterStage": 23,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 190,
+        "balance": 28
+      },
+      {
+        "afterStage": 24,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 304,
+        "balance": 1808
+      },
+      {
+        "afterStage": 24,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 486,
+        "balance": 1322
+      },
+      {
+        "afterStage": 24,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 778,
+        "balance": 544
+      },
+      {
+        "afterStage": 25,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 1245,
+        "balance": 1725
+      },
+      {
+        "afterStage": 25,
+        "id": "mg",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 1667,
+        "balance": 58
+      },
+      {
+        "afterStage": 26,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 1678,
+        "balance": 356
+      },
+      {
+        "afterStage": 27,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 1908,
+        "balance": 537
+      },
+      {
+        "afterStage": 28,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 1992,
+        "balance": 750
+      },
+      {
+        "afterStage": 29,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 2349,
+        "balance": 899
+      },
+      {
+        "afterStage": 30,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 2672,
+        "balance": 1180
+      },
+      {
+        "afterStage": 31,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 2789,
+        "balance": 830
+      },
+      {
+        "afterStage": 32,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 3200,
+        "balance": 178
+      },
+      {
+        "afterStage": 33,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 320,
+        "balance": 2545
+      },
+      {
+        "afterStage": 33,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 512,
+        "balance": 2033
+      },
+      {
+        "afterStage": 33,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 819,
+        "balance": 1214
+      },
+      {
+        "afterStage": 34,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 1311,
+        "balance": 2791
+      },
+      {
+        "afterStage": 34,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 2097,
+        "balance": 694
+      },
+      {
+        "afterStage": 35,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 3288,
+        "balance": 996
+      },
+      {
+        "afterStage": 36,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 3355,
+        "balance": 624
+      },
+      {
+        "afterStage": 38,
+        "id": "shotgun",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 3740,
+        "balance": 3136
+      },
+      {
+        "afterStage": 39,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 3600,
+        "balance": 2793
+      },
+      {
+        "afterStage": 39,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 340,
+        "balance": 2453
+      },
+      {
+        "afterStage": 39,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 544,
+        "balance": 1909
+      },
+      {
+        "afterStage": 39,
+        "id": "double-tray",
+        "kind": "special",
+        "rank": 1,
+        "cost": 830,
+        "balance": 1079
+      },
+      {
+        "afterStage": 39,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 870,
+        "balance": 209
+      },
+      {
+        "afterStage": 40,
+        "id": "ember-pellet",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1100,
+        "balance": 3368
+      },
+      {
+        "afterStage": 40,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 1393,
+        "balance": 1975
+      },
+      {
+        "afterStage": 41,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 2228,
+        "balance": 3346
+      },
+      {
+        "afterStage": 42,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 3565,
+        "balance": 3380
+      },
+      {
+        "afterStage": 43,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 3905,
+        "balance": 3074
+      },
+      {
+        "afterStage": 44,
+        "id": "cannon",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 4604,
+        "balance": 2069
+      },
+      {
+        "afterStage": 45,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 4200,
+        "balance": 1468
+      },
+      {
+        "afterStage": 45,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 380,
+        "balance": 1088
+      },
+      {
+        "afterStage": 45,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 608,
+        "balance": 480
+      },
+      {
+        "afterStage": 46,
+        "id": "bronze-core",
+        "kind": "special",
+        "rank": 1,
+        "cost": 960,
+        "balance": 3119
+      },
+      {
+        "afterStage": 46,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 973,
+        "balance": 2146
+      },
+      {
+        "afterStage": 46,
+        "id": "twin-cradle",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1250,
+        "balance": 896
+      },
+      {
+        "afterStage": 47,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 1556,
+        "balance": 2939
+      },
+      {
+        "afterStage": 47,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 2490,
+        "balance": 449
+      },
+      {
+        "afterStage": 48,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 3985,
+        "balance": 63
+      },
+      {
+        "afterStage": 50,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 4698,
+        "balance": 2563
+      },
+      {
+        "afterStage": 51,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 4991,
+        "balance": 1171
+      },
+      {
+        "afterStage": 53,
+        "id": "tesla",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 5467,
+        "balance": 2902
+      },
+      {
+        "afterStage": 54,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 4800,
+        "balance": 1701
+      },
+      {
+        "afterStage": 54,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 420,
+        "balance": 1281
+      },
+      {
+        "afterStage": 54,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 672,
+        "balance": 609
+      },
+      {
+        "afterStage": 55,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 1075,
+        "balance": 3133
+      },
+      {
+        "afterStage": 55,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 1720,
+        "balance": 1413
+      },
+      {
+        "afterStage": 56,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 2753,
+        "balance": 2259
+      },
+      {
+        "afterStage": 57,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 4404,
+        "balance": 1454
+      },
+      {
+        "afterStage": 59,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 5578,
+        "balance": 3074
+      },
+      {
+        "afterStage": 60,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 6166,
+        "balance": 507
+      },
+      {
+        "afterStage": 62,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 6577,
+        "balance": 1128
+      },
+      {
+        "afterStage": 64,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 6988,
+        "balance": 1338
+      },
+      {
+        "afterStage": 66,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 7810,
+        "balance": 726
+      },
+      {
+        "afterStage": 69,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 8632,
+        "balance": 2891
+      },
+      {
+        "afterStage": 71,
+        "id": "mg2",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 9207,
+        "balance": 882
+      },
+      {
+        "afterStage": 74,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 9000,
+        "balance": 2679
+      },
+      {
+        "afterStage": 74,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 700,
+        "balance": 1979
+      },
+      {
+        "afterStage": 74,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 1120,
+        "balance": 859
+      },
+      {
+        "afterStage": 75,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 1792,
+        "balance": 2666
+      },
+      {
+        "afterStage": 76,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 2867,
+        "balance": 3398
+      },
+      {
+        "afterStage": 77,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 4588,
+        "balance": 2409
+      },
+      {
+        "afterStage": 79,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 7340,
+        "balance": 2267
+      },
+      {
+        "afterStage": 82,
+        "id": "shotgun2",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 9783,
+        "balance": 3281
+      },
+      {
+        "afterStage": 84,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 9800,
+        "balance": 679
+      },
+      {
+        "afterStage": 85,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 740,
+        "balance": 3538
+      },
+      {
+        "afterStage": 85,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 1184,
+        "balance": 2354
+      },
+      {
+        "afterStage": 85,
+        "id": "needle-fan",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1460,
+        "balance": 894
+      },
+      {
+        "afterStage": 86,
+        "id": "silk-slide",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1760,
+        "balance": 2733
+      },
+      {
+        "afterStage": 86,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 1894,
+        "balance": 839
+      },
+      {
+        "afterStage": 87,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 3031,
+        "balance": 1407
+      },
+      {
+        "afterStage": 88,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 4850,
+        "balance": 156
+      },
+      {
+        "afterStage": 91,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 7759,
+        "balance": 3194
+      },
+      {
+        "afterStage": 93,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 10276,
+        "balance": 116
+      },
+      {
+        "afterStage": 96,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 10863,
+        "balance": 50
+      },
+      {
+        "afterStage": 100,
+        "id": "cannon2",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 10934,
+        "balance": 3512
+      },
+      {
+        "afterStage": 103,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 11000,
+        "balance": 3309
+      },
+      {
+        "afterStage": 103,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 800,
+        "balance": 2509
+      },
+      {
+        "afterStage": 103,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 1280,
+        "balance": 1229
+      },
+      {
+        "afterStage": 104,
+        "id": "wide-halo",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1580,
+        "balance": 3248
+      },
+      {
+        "afterStage": 104,
+        "id": "mortar-elevator",
+        "kind": "special",
+        "rank": 1,
+        "cost": 1950,
+        "balance": 1298
+      },
+      {
+        "afterStage": 105,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 2048,
+        "balance": 2849
+      },
+      {
+        "afterStage": 106,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 3277,
+        "balance": 3171
+      },
+      {
+        "afterStage": 107,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 5243,
+        "balance": 1527
+      },
+      {
+        "afterStage": 109,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 8389,
+        "balance": 336
+      },
+      {
+        "afterStage": 113,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 11744,
+        "balance": 2988
+      },
+      {
+        "afterStage": 116,
+        "id": "tesla2",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 12085,
+        "balance": 1700
+      },
+      {
+        "afterStage": 120,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 1,
+        "cost": 12500,
+        "balance": 3596
+      },
+      {
+        "afterStage": 120,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 2,
+        "cost": 860,
+        "balance": 2736
+      },
+      {
+        "afterStage": 120,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 3,
+        "cost": 1376,
+        "balance": 1360
+      },
+      {
+        "afterStage": 121,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 4,
+        "cost": 2202,
+        "balance": 2757
+      },
+      {
+        "afterStage": 122,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 5,
+        "cost": 3523,
+        "balance": 2833
+      },
+      {
+        "afterStage": 123,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 6,
+        "cost": 5636,
+        "balance": 796
+      },
+      {
+        "afterStage": 126,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 7,
+        "cost": 9018,
+        "balance": 2575
+      },
+      {
+        "afterStage": 129,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 8,
+        "cost": 12625,
+        "balance": 747
+      },
+      {
+        "afterStage": 133,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 14386,
+        "balance": 757
+      },
+      {
+        "afterStage": 138,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 15209,
+        "balance": 3543
+      },
+      {
+        "afterStage": 142,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 16442,
+        "balance": 1497
+      },
+      {
+        "afterStage": 147,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 9,
+        "cost": 17675,
+        "balance": 1817
+      },
+      {
+        "afterStage": 153,
+        "id": "mg3",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 20141,
+        "balance": 3270
+      },
+      {
+        "afterStage": 159,
+        "id": "shotgun3",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 21292,
+        "balance": 3572
+      },
+      {
+        "afterStage": 165,
+        "id": "cannon3",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 23018,
+        "balance": 2148
+      },
+      {
+        "afterStage": 172,
+        "id": "tesla3",
+        "kind": "weapon",
+        "rank": 10,
+        "cost": 24745,
+        "balance": 2596
+      }
+    ]
+  },
+  "racingLeague": {
+    "wallet": "island.v1.islandRacingLeague.coins",
+    "islandMoneyAward": 0,
+    "firstPlaceWithFastestLap": 145,
+    "firstUpgrade": 100,
+    "balance": 45,
+    "finishPrizes": [
+      120,
+      95,
+      80,
+      70,
+      60,
+      50,
+      45,
+      40,
+      35,
+      30,
+      25,
+      20
+    ],
+    "fastestLapBonus": 25,
+    "costs": [
+      100,
+      180,
+      280,
+      420,
+      600
+    ],
+    "sources": [
+      "workout/island/minigames/racing-league-core.mjs:142",
+      "workout/island/minigames/racing-league-core.mjs:177",
+      "workout/island/engine/engine.mjs:497"
+    ]
+  },
+  "alpineLeague": {
+    "wallet": "island.alpine.league.v1",
+    "islandMoneyAward": 0,
+    "firstPlaceWithThreeStarsAndNoCourseCoins": 80,
+    "identicalReplay": 0,
+    "firstUpgrade": 70,
+    "balance": 10,
+    "costs": [
+      70,
+      130,
+      200,
+      290,
+      400
+    ],
+    "sources": [
+      "workout/island/minigames/alpine-league-core.mjs:39",
+      "workout/island/minigames/alpine-league-core.mjs:102",
+      "workout/island/minigames/alpine-league-store.mjs:6",
+      "workout/island/engine/engine.mjs:517"
+    ]
+  },
+  "basketballClub": {
+    "wallet": "island.v1.hoops.credits",
+    "startsWith": 6,
+    "victoryCredits": 3,
+    "firstTraining": 2,
+    "balance": 7,
+    "sources": [
+      "workout/island/minigames/hoops-franchise.mjs:15",
+      "workout/island/minigames/hoops-franchise.mjs:97",
+      "workout/island/minigames/hoops-franchise.mjs:131",
+      "workout/island/engine/engine.mjs:548"
+    ]
+  },
+  "alienHangar": {
+    "wallets": [
+      "island.v1.hangar.coins",
+      "island.v1.hangar.credits"
+    ],
+    "winCoins": 5,
+    "lossCoins": 1,
+    "noRankWithoutAWin": true,
+    "creditsSpentOnRank": 1,
+    "coinsSpentOnDamageTwo": 4,
+    "final": {
+      "damage": 0,
+      "coins": 1,
+      "paint": 0,
+      "rapid": 1,
+      "shield": 0,
+      "credits": 0,
+      "spent": 1
+    },
+    "sources": [
+      "workout/island/activity/hangar.mjs:2",
+      "workout/island/activity/hangar.mjs:4",
+      "workout/island/engine/engine.mjs:547"
+    ]
+  },
+  "soccerTraining": {
+    "wallet": "island.v1.soccerCard.stars",
+    "offerWithoutStars": {
+      "ok": false,
+      "reason": "soccer.training.stars",
+      "cost": 2,
+      "remaining": 0
+    },
+    "offerWithTrainingStars": {
+      "ok": true,
+      "cost": 2,
+      "remaining": 0
+    },
+    "cooldownSeconds": 3600,
+    "sources": [
+      "workout/island/activity/soccer-card.mjs:27",
+      "workout/island/engine/engine.mjs:416",
+      "workout/island/engine/engine.mjs:560"
+    ]
+  }
+}
