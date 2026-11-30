@@ -102,12 +102,30 @@ const positions = [
 ];
 const phrases = [
   [['good ___','morning','בֹּקֶר טוֹב'],['thank ___','you','תּוֹדָה לְךָ'],['see you ___','soon','לְהִתְרָאוֹת בְּקָרוֹב']],
-  [['good ___','night','לַיְלָה טוֹב'],['you are ___','welcome','בְּבַקָּשָׁה, כְּתַשׁוּבָה לְתוֹדָה'],['excuse ___','me','סְלִיחָה']],
+  [['good ___','night','לַיְלָה טוֹב'],['you are ___','welcome','בְּבַקָּשָׁה, כְּתַשׁוּבָה לְתוֹדָה'],['excuse ___','me','סְלַח לִי']],
   [['have a nice ___','day','שֶׁיִּהְיֶה לְךָ יוֹם נָעִים'],['how are ___','you','מַה שְּׁלוֹמְךָ'],['my name ___','is','הַשֵּׁם שֶׁלִּי הוּא']],
   [['take a ___','break','לָקַחַת הַפְסָקָה'],['brush your ___','teeth','לְצַחְצֵחַ שִׁנַּיִם'],['make the ___','bed','לְסַדֵּר אֶת הַמִּטָּה']],
   [['do your ___','homework','לַעֲשׂוֹת שִׁעוּרֵי בַּיִת'],['catch a ___','ball','לִתְפֹּס כַּדּוּר'],['water the ___','plants','לְהַשְׁקוֹת אֶת הַצְּמָחִים']],
   [['pay ___','attention','לְשִׂים לֵב'],['keep in ___','touch','לִשְׁמֹר עַל קֶשֶׁר'],['give it a ___','try','לְנַסּוֹת']],
   [['make a ___','decision','לְקַבֵּל הַחְלָטָה'],['take ___','turns','לַעֲשׂוֹת בְּתוֹרוֹת'],['work ___','together','לַעֲבֹד בְּיַחַד']],
+];
+const phraseDistractors=[
+  [['night','evening','afternoon'],['me','them','us'],['yesterday','always','never']],
+  [['morning','day','afternoon'],['ready','tired','hungry'],['him','her','them']],
+  [['night','week','weekend'],['we','they','the children'],['are','am','be']],
+  [['seat','walk','photo'],['hair','shoes','coat'],['soup','cake','salad']],
+  [['best','job','shopping'],['bus','cold','fish'],['leaves','roots','soil']],
+  [['money','price','taxes'],['line','mind','shape'],['name','rest','push']],
+  [['mistake','plan','list'],['notes','photos','breaks'],['alone','quietly','quickly']],
+];
+const oppositeDistractors=[
+  ['warm','dry','wet'],['long','tall','wide'],['near','over','behind'],
+  ['tired','proud','calm'],['dirty','brown','heavy'],['early','loud','strong'],
+  ['wide','round','tall'],['cold','soft','dirty'],['morning','summer','week'],
+  ['empty','clean','small'],['closed','thick','heavy'],['shiny','cold','quiet'],
+  ['above','below','beside'],['quick','bright','safe'],['heavy','fast','hard'],
+  ['large','strong','tall'],['thick','bright','deep'],['quiet','warm','round'],
+  ['simple','soft','fresh'],['calm','soft','rough'],['narrow','small','high'],
 ];
 
 // Each reading passage contains 2–4 original sentences. Facts are explicit
@@ -188,7 +206,7 @@ for (let age=6; age<=12; age++) {
     const [articleNoun,vowelSound]=articleCases[band][i];
     const definite=age>=9&&d===3;
     const ar={kind:'articles',vowelSound,definite};
-    add(age,'articles',d,definite?`לְפֶרֶט שֶׁכְּבָר הֻזְכַּר, הַשְׁלִימוּ: I see a ${articleNoun}. I like ___ ${articleNoun}.`:
+    add(age,'articles',d,definite?`לְפֶרֶט שֶׁכְּבָר הֻזְכַּר, הַשְׁלִימוּ: I see ${vowelSound?'an':'a'} ${articleNoun}. I like ___ ${articleNoun}.`:
       `בַּאֲזָכּוּר רִאשׁוֹן, הַשְׁלִימוּ: I see ___ ${articleNoun}.`,ar,
       (definite?['a','an','some']:['a','an','some','these'].filter(x=>x!==solve(ar))),
       'לִפְנֵי שֵׁם יָחִיד לֹא מְסֻיָּם, בִּדְקוּ אֶת הַצְּלִיל הָרִאשׁוֹן.',
@@ -202,7 +220,8 @@ for (let age=6; age<=12; age++) {
       `בְּהַשְׁוָאָה בֵּין שְׁנַיִם, צוּרַת הַהַשְׁוָאָה שֶׁל ${adjective} הִיא ${solve(cr)}.`);
 
     const [ss,meaning,sh]=sentences[band][i];
-    complete(age,'sentence',d,ss,{kind:'sentence',meaning},sentenceDistractors[i],sh,
+    add(age,'sentence',d,`הַשְׁלִימוּ לְפִי הַפֵּרוּשׁ ${sh} ${ss}`,{kind:'sentence',meaning},sentenceDistractors[i],
+      'הַתְאִימוּ אֶת הַמִּלָּה לַמַּשְׁמָעוּת וְלַמִּשְׁפָּט.',
       `${ss.replace('___',meaning)} פֵּרוּשׁ הַמִּשְׁפָּט: ${sh}`);
 
     const [position,relation]=positions[band][i];
@@ -214,12 +233,12 @@ for (let age=6; age<=12; age++) {
 
     const pair=oppositePairs[band*3+i];
     add(age,'opposites',d,`מָה הַהֵפֶךְ שֶׁל ${pair[0]}?`,{kind:'opposites',word:pair[0]},
-      oppositePairs.flat().filter(w=>!pair.includes(w)).filter((w,n,a)=>a.indexOf(w)===n).slice(band+1,band+4),
+      oppositeDistractors[band*3+i],
       'חַפְּשׂוּ מַשְׁמָעוּת הֲפוּכָה.',`הַמִּלִּים ${pair[0]} וְ־${pair[1]} הֵן נִגּוּדִים.`);
 
     const [phrase,completion,translation]=phrases[band][i];
     add(age,'phrases',d,`הַשְׁלִימוּ לְפִי הַפֵּרוּשׁ ${translation}: ${phrase}`,{kind:'phrases',completion},
-      ['stone','chair','cloud'],
+      phraseDistractors[band][i],
       'קִרְאוּ אֶת הַפֵּרוּשׁ בְּעִבְרִית וְאֶת הַצֵּרוּף כֻּלּוֹ.',
       `הַצֵּרוּף ${phrase.replace('___',completion)} פֵּרוּשׁוֹ ${translation}.`);
 

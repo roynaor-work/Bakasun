@@ -61,8 +61,12 @@ export function solve(rule) {
 export const stripPoints = s => s.normalize('NFD').replace(/[\u0591-\u05C7]/g,'').normalize('NFC');
 export function misspellings(word) {
   const chars = [...word];
-  const i = chars.findIndex(c=>/[a-z]/i.test(c));
-  const candidates = [word.slice(0,i)+word.slice(i+1),word.slice(0,i)+chars[i]+word.slice(i),
-    word.slice(0,i)+(chars[i]==='z'?'x':'z')+word.slice(i+1), word+'e'];
+  const firstWordLength=word.split(' ')[0].length;
+  const i=Math.min(firstWordLength-1,Math.max(1,Math.floor(firstWordLength/2)));
+  const swapped=[...chars],other=i===firstWordLength-1?i-1:i+1;
+  [swapped[i],swapped[other]]=[swapped[other],swapped[i]];
+  // Local letter-order, omission and doubling errors preserve familiar starts.
+  const candidates = [swapped.join(''),word.slice(0,i)+word.slice(i+1),
+    word.slice(0,i)+chars[i]+word.slice(i),word.slice(0,i)+(chars[i]==='e'?'a':'e')+word.slice(i+1),word+'e'];
   return [...new Set(candidates)].filter(s=>s!==word).slice(0,3);
 }

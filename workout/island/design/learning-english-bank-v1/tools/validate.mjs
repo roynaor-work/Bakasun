@@ -8,6 +8,8 @@ import {solve,stripPoints} from './rules.mjs';
 const normalize=s=>stripPoints(s).toLowerCase().replace(/\s+/g,' ').trim();
 const hasArabic=/[\u0600-\u06FF\u0750-\u077F\u0870-\u089F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/u;
 const hebrewWords=s=>s.match(/[\u05D0-\u05EA][\u0591-\u05C7\u05D0-\u05EA]*/g)??[];
+// Shuruk is vav + dagesh, outside the contiguous vowel-codepoint range.
+const hasVowel=w=>/[\u05B0-\u05BB\u05C7]|וּ/.test(w);
 export function validate(bank) {
   const errors=[],counts={age:{},topic:{},difficulty:{},ageTopicDifficulty:{}},ids=new Map(),prompts=new Set();
   const fail=(id,message)=>errors.push(`${id}: ${message}`);
@@ -58,7 +60,7 @@ export function validate(bank) {
     for (const value of display) {
       if (hasArabic.test(value)) fail(id,'Forbidden script');
       if (value.includes('!')) fail(id,'Exclamation mark');
-      if (hebrewWords(value).some(w=>!/[\u05B0-\u05BB\u05C7]/.test(w))) fail(id,'Hebrew word lacks vowel points');
+      if (hebrewWords(value).some(w=>!hasVowel(w))) fail(id,'Hebrew word lacks vowel points');
     }
     const speech=q.speech;
     if (!speech||JSON.stringify(Object.keys(speech).sort())!==JSON.stringify(['prompt','options','hint','explanation'].sort())) fail(id,'Invalid speech fields');
@@ -69,7 +71,7 @@ export function validate(bank) {
           if (!part||JSON.stringify(Object.keys(part).sort())!==JSON.stringify(['lang','text'])||!['he','en-US'].includes(part.lang)||typeof part.text!=='string'||!part.text.trim()) {fail(id,'Invalid speech segment');continue;}
           if (hasArabic.test(part.text)||/[0-9_!?=:;(){}\[\]\/]/.test(part.text)) fail(id,'Speech contains unspoken number or symbol');
           if (part.lang==='he'&&/[A-Za-z]/.test(part.text)||part.lang==='en-US'&&/[\u05D0-\u05EA]/.test(part.text)) fail(id,'Speech language mismatch');
-          if (hebrewWords(part.text).some(w=>!/[\u05B0-\u05BB\u05C7]/.test(w))) fail(id,'Speech Hebrew lacks vowel points');
+          if (hebrewWords(part.text).some(w=>!hasVowel(w))) fail(id,'Speech Hebrew lacks vowel points');
         }
         if (typeof displayValue==='string'&&JSON.stringify(parts)!==JSON.stringify(speechParts(displayValue,{spell}))) fail(id,'Speech does not match displayed content');
       };

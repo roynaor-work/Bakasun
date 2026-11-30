@@ -13,6 +13,17 @@ const fields=['id','domain','topic','age','difficulty','prompt','options','hint'
 export {fields};
 const letterNames='ay bee see dee ee ef jee aitch eye jay kay el em en oh pee cue ar ess tee you vee double-you ex why zee'.split(' ');
 const digitNames=['zero','one','two','three','four','five','six','seven','eight','nine'];
+const teens=['ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function numberWords(value) {
+  const n=Number(value);
+  if(!Number.isSafeInteger(n)||n<0||n>999999) throw new Error('Author this number in words: '+value);
+  if(n<10)return digitNames[n];
+  if(n<20)return teens[n-10];
+  if(n<100)return tens[Math.floor(n/10)]+(n%10?' '+numberWords(n%10):'');
+  if(n<1000)return digitNames[Math.floor(n/100)]+' hundred'+(n%100?' '+numberWords(n%100):'');
+  return numberWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numberWords(n%1000):'');
+}
 export function speechParts(value,{spell=false}={}) {
   if (spell) return [{text:[...value.toLowerCase()].map(c=>c===' '?'space':letterNames[c.charCodeAt(0)-97]?.replace('-',' ')??c).join(' '),lang:'en-US'}];
   const tokens=value.match(/___|[0-9]+|[A-Za-z]+(?:['’-][A-Za-z]+)*|[\u05D0-\u05EA][\u0591-\u05C7\u05D0-\u05EA]*/g)??[];
@@ -20,7 +31,7 @@ export function speechParts(value,{spell=false}={}) {
   for (let token of tokens) {
     const lang=/[\u05D0-\u05EA]/.test(token)?'he':'en-US';
     if (token==='___') token='blank';
-    if (/^[0-9]+$/.test(token)) token=[...token].map(d=>digitNames[Number(d)]).join(' ');
+    if (/^[0-9]+$/.test(token)) token=numberWords(token);
     const last=parts.at(-1);
     if (last?.lang===lang) last.text+=' '+token;
     else parts.push({text:token,lang});

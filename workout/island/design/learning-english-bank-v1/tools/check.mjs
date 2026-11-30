@@ -11,7 +11,7 @@ test('Final JSON exactly reproduces from authored sources',async()=>{
 });
 test('Complete bank passes semantic, language, length and follow-up checks',()=>{
   const result=validate(bank);
-  assert.deepEqual(result.errors,[]);
+  assert.equal(result.errors.length,0,result.errors.slice(0,8).join('\n'));
   assert.equal(result.total,1260);
   assert.equal(result.lexicalEntries,1008);
   for(let age=6;age<=12;age++) {
@@ -26,6 +26,8 @@ test('Grammar anchors cover exceptions and pronunciation rather than letter heur
   for(const [adj,want] of [['big','bigger'],['happy','happier'],['nice','nicer'],['good','better'],['bad','worse']]) assert.equal(comparative(adj),want);
   assert.equal(solve({kind:'articles',vowelSound:true}),'an'); // hour, honest
   assert.equal(solve({kind:'articles',vowelSound:false}),'a'); // useful, uniform
+  assert.equal(solve({kind:'articles',definite:true}),'the');
+  assert.equal(solve({kind:'present_simple',subject:'she',verb:'teach',negative:true}),'does not');
   assert.equal(solve({kind:'to_be',subject:'I'}),'am');
   assert.equal(solve({kind:'to_be',subject:'they'}),'are');
 });
@@ -34,7 +36,8 @@ test('Mixed speech changes language, verbalizes a blank, and spells option lette
     {text:'הַשְׁלִימוּ',lang:'he'},{text:'I blank six',lang:'en-US'},
   ]);
   assert.deepEqual(speechParts('cat',{spell:true}),[{text:'see ay tee',lang:'en-US'}]);
-  assert.deepEqual(speechParts('12'),[{text:'one two',lang:'en-US'}]);
+  assert.deepEqual(speechParts('12'),[{text:'twelve',lang:'en-US'}]);
+  assert.deepEqual(speechParts('120'),[{text:'one hundred twenty',lang:'en-US'}]);
 });
 
 const cases=[
