@@ -1,25 +1,36 @@
 // Installed Playwright + Chromium only. Screenshots are evidence, not package assets.
 import assert from 'node:assert/strict';
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
-import {fileURLToPath, pathToFileURL} from 'node:url';
+import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {createServer} from 'node:http';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE || '/opt/codex/cua_node/lib/node_modules/playwright/index.mjs');
 const output=process.env.GAME_ICONS_EVIDENCE || '/tmp/bakasun-game-icons-v1';
 await mkdir(output,{recursive:true});
 const icons=JSON.parse(await readFile(join(root,'icons.json'),'utf8'));
+// Managed Chromium blocks file: navigation. Serve the one self-contained
+// document over loopback, then put the browser offline before all checks.
+const html=await readFile(join(root,'preview.html'));
+const server=createServer((req,res)=>{
+  if(req.url!=='/preview.html'){res.writeHead(404);res.end();return;}
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const previewUrl=`http://127.0.0.1:${server.address().port}/preview.html`;
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[], requests=[];
 const summary={icons:icons.length,browser:browser.version(),offline:true,captures:[],rasterChecks:0};
 try {
-  const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,offline:true,serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,serviceWorkers:'block'});
   context.on('request',r=>requests.push(r.url()));
-  await context.route(/^https?:/,route=>route.abort());
+  await context.route(/^https?:/,route=>route.request().url()===previewUrl?route.continue():route.abort());
   const page=await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  await page.goto(pathToFileURL(join(root,'preview.html')).href);
+  await page.goto(previewUrl);
+  await context.setOffline(true);
   assert.equal(await page.locator('.card').count(),80);
   assert.equal(await page.locator('symbol').count(),80);
   assert.equal(await page.locator('.icon').count(),640);
@@ -57,7 +68,7 @@ try {
         for(const dark of [false,true])for(const emphasized of [false,true]){
           const style=`--gi-ink:${dark?'#f4f8ff':'#14243b'};--gi-accent:${dark?'#65d7ff':'#006bba'};--gi-fill:${dark?'#214865':'#d8efff'};--gi-tile:${dark?'#18344e':'#e6f4ff'};--gi-emphasis:${emphasized?1:0};--gi-stroke:${emphasized?2.3:2}`;
           const single=svg.replace('<svg ',`<svg style="${style}" `);
-          const sprite=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" style="${style}"><defs>${new XMLSerializer().serializeToString(symbol)}</defs><use href="#${id}"/></svg>`;
+          const sprite=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" style="${style}"><defs>${new XMLSerializer().serializeToString(symbol)}</defs><use href="#${id}"/></svg>`;
           const a=await decode(single,size),b=await decode(sprite,size);
           if(!a.some((v,i)=>i%4===3&&v>0))failures.push(id+': blank');
           if(a.some((v,i)=>v!==b[i]))failures.push(id+': sprite differs');
@@ -85,12 +96,15 @@ try {
     summary.captures.push(group+'.png');
   }
   await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>scrollTo(0,0));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:join(output,'preview-mobile-dark.png'),fullPage:true});
   summary.captures.push('preview-mobile-dark.png');
-  assert.deepEqual(requests.filter(u=>/^https?:/.test(u)),[]);
+  await page.screenshot({path:join(output,'preview-mobile-viewport.png')});
+  summary.captures.push('preview-mobile-viewport.png');
+  assert.deepEqual(requests.filter(u=>/^https?:/.test(u)),[previewUrl]);
   assert.deepEqual(errors,[]);
   summary.externalRequests=0;summary.errors=errors;
   await writeFile(join(output,'verification.json'),JSON.stringify(summary,null,2)+'\n');
   console.log(JSON.stringify(summary,null,2));
-} finally {await browser.close();}
+} finally {await browser.close();await new Promise(resolve=>server.close(resolve));}

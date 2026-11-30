@@ -39,7 +39,7 @@ def preview(sprite, icons):
             if icon['group']!=group: continue
             samples=[]
             for theme,state,title in STATES:
-                sizes=''.join(f'<svg class="icon s{size}" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true"><use href="#{icon["id"]}"/></svg>' for size in [24,48])
+                sizes=''.join(f'<svg class="icon s{size}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#{icon["id"]}"/></svg>' for size in [24,48])
                 samples.append(f'<div class="sample {theme} {state}" data-theme="{theme}" data-state="{state}" aria-label="{title}">{sizes}</div>')
             # Hebrew action labels never appear visually: accessible name only.
             cards.append(f'<article class="card" data-id="{icon["id"]}" aria-label="{escape(icon["aria_label"])}"><code>{icon["id"]}</code><div class="samples">{"".join(samples)}</div></article>')
@@ -108,7 +108,7 @@ def main():
         validate_svg(raw,file)
         body=raw[raw.index('>')+1:raw.rindex('</svg>')].strip()
         bodies.append(body)
-        symbols.append(f'<symbol id="{icon["id"]}" viewBox="0 0 24 24">\n{body}\n</symbol>')
+        symbols.append(f'<symbol id="{icon["id"]}" viewBox="0 0 24 24" fill="none">\n{body}\n</symbol>')
     assert len(set(bodies))==len(bodies), 'Duplicate artwork'
     sprite='<svg xmlns="http://www.w3.org/2000/svg" fill="none">\n'+ '\n'.join(symbols)+'\n</svg>\n'
     # Validate assembled XML with the same text/external-content guard.
