@@ -1,0 +1,5657 @@
+{
+  "version": "soccer-clips-v13",
+  "kit": "hoops-locomotion-v2",
+  "license": "CC0-1.0",
+  "nativeRate": 30,
+  "rootMotion": true,
+  "units": "meters",
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "anatomicalLeft": "+X"
+  },
+  "skeleton": [
+    {
+      "name": "Root",
+      "parent": null,
+      "rest": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "rest": [
+        0,
+        0.86,
+        0
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "rest": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "rest": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "rest": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "rest": [
+        0,
+        0.13,
+        0
+      ]
+    },
+    {
+      "name": "LeftArm",
+      "parent": "Chest",
+      "rest": [
+        0.16,
+        0.06,
+        0
+      ]
+    },
+    {
+      "name": "LeftForeArm",
+      "parent": "LeftArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ]
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ]
+    },
+    {
+      "name": "RightArm",
+      "parent": "Chest",
+      "rest": [
+        -0.16,
+        0.06,
+        0
+      ]
+    },
+    {
+      "name": "RightForeArm",
+      "parent": "RightArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ]
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ]
+    },
+    {
+      "name": "LeftUpLeg",
+      "parent": "Hips",
+      "rest": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "LeftLeg",
+      "parent": "LeftUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ]
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ]
+    },
+    {
+      "name": "RightUpLeg",
+      "parent": "Hips",
+      "rest": [
+        -0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RightLeg",
+      "parent": "RightUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ]
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ]
+    }
+  ],
+  "bridgeEdges": [
+    [
+      "stop_sprint",
+      "ready"
+    ],
+    [
+      "stop_sprint_long",
+      "ready"
+    ],
+    [
+      "stop_run",
+      "ready"
+    ],
+    [
+      "slow_jog",
+      "ready"
+    ],
+    [
+      "slide_left",
+      "defense_stop_left"
+    ],
+    [
+      "slide_right",
+      "defense_stop_right"
+    ],
+    [
+      "defense_stop_left",
+      "ready"
+    ],
+    [
+      "defense_stop_right",
+      "ready"
+    ],
+    [
+      "ready",
+      "launch"
+    ],
+    [
+      "ready",
+      "pivot_left"
+    ],
+    [
+      "ready",
+      "pivot_right"
+    ],
+    [
+      "pivot_left",
+      "launch"
+    ],
+    [
+      "pivot_right",
+      "launch"
+    ],
+    [
+      "launch",
+      "cut_left_45"
+    ],
+    [
+      "cut_left_45",
+      "stop_run"
+    ],
+    [
+      "launch",
+      "cut_left_90"
+    ],
+    [
+      "cut_left_90",
+      "stop_run"
+    ],
+    [
+      "launch",
+      "cut_right_45"
+    ],
+    [
+      "cut_right_45",
+      "stop_run"
+    ],
+    [
+      "launch",
+      "cut_right_90"
+    ],
+    [
+      "cut_right_90",
+      "stop_run"
+    ]
+  ],
+  "clips": [
+    {
+      "id": "ready",
+      "label": "עמדת מוצא",
+      "category": "pivot",
+      "role": "basketball",
+      "duration": 0.4,
+      "durationSeconds": 0.4,
+      "nativeRate": 30,
+      "frameCount": 13,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.4,
+        "duration": 0.4
+      },
+      "variant": {
+        "entrySpeedMps": 0,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0,
+        0
+      ],
+      "definition": {
+        "id": "ready",
+        "kind": "pivot",
+        "label": "עמדת מוצא",
+        "entrySpeed": 0,
+        "angle": 0,
+        "duration": 0.4,
+        "domain": [
+          0,
+          0
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.4,
+          "frame": 12
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.4,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.4,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "speeds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/ready.glb",
+      "bytes": 328844,
+      "sha256": "653728ba7d73dfa5969b570f7056ac876256068b927b63f32edf0dba598e1dea",
+      "compression": "none"
+    },
+    {
+      "id": "stop_sprint",
+      "label": "עצירה מספרינט",
+      "category": "stop",
+      "role": "basketball",
+      "duration": 0.6333333333333333,
+      "durationSeconds": 0.6333333333333333,
+      "nativeRate": 30,
+      "frameCount": 20,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.3833333333333333,
+        "duration": 0.3833333333333333
+      },
+      "variant": {
+        "entrySpeedMps": 9,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        6,
+        9
+      ],
+      "definition": {
+        "id": "stop_sprint",
+        "kind": "stop",
+        "label": "עצירה מספרינט",
+        "entrySpeed": 9,
+        "domain": [
+          6,
+          9
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6333333333333333,
+          "frame": 19
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.6333333333333333,
+          "frame": 19
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.3833333333333333,
+          "frame": 11
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.06666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.315
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.16666666666666666,
+          "end": 0.43333333333333335,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            1.3650000000000002
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.6,
+          "end": 0.6333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            1.5922499999999997
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.06666666666666667,
+          "end": 0.16666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0.8400000000000001
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.3333333333333333,
+          "end": 0.6333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            1.5922499999999997
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.27975
+          ],
+          [
+            0,
+            0.5325
+          ],
+          [
+            0,
+            0.75825
+          ],
+          [
+            0,
+            0.957
+          ],
+          [
+            0,
+            1.12875
+          ],
+          [
+            0,
+            1.2735
+          ],
+          [
+            0,
+            1.39125
+          ],
+          [
+            0,
+            1.482
+          ],
+          [
+            0,
+            1.54575
+          ],
+          [
+            0,
+            1.5825
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ],
+          [
+            0,
+            1.59225
+          ]
+        ],
+        "speeds": [
+          9,
+          8.19,
+          7.38,
+          6.57,
+          5.76,
+          4.95,
+          4.14,
+          3.33,
+          2.52,
+          1.71,
+          0.9,
+          0.09,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/stop_sprint.glb",
+      "bytes": 333808,
+      "sha256": "8b10bd522290a78004af23874cfdc6d5358a323be94d50102c99846ca24b9c37",
+      "compression": "none"
+    },
+    {
+      "id": "stop_sprint_long",
+      "label": "עצירת ספרינט ממושכת",
+      "category": "stop",
+      "role": "basketball",
+      "duration": 0.9666666666666667,
+      "durationSeconds": 0.9666666666666667,
+      "nativeRate": 30,
+      "frameCount": 30,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.7,
+        "duration": 0.7
+      },
+      "variant": {
+        "entrySpeedMps": 9,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": 0.7
+      },
+      "domain": [
+        6,
+        9
+      ],
+      "definition": {
+        "id": "stop_sprint_long",
+        "kind": "stop",
+        "label": "עצירת ספרינט ממושכת",
+        "entrySpeed": 9,
+        "stopTime": 0.7,
+        "domain": [
+          6,
+          9
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.06666666666666667,
+          "frame": 2
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.8666666666666667,
+          "frame": 26
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.9666666666666667,
+          "frame": 29
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.9666666666666667,
+          "frame": 29
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.7,
+          "frame": 21
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.06666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.315
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.13333333333333333,
+          "end": 0.2,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            1.3650000000000002
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3333333333333333,
+          "end": 0.43333333333333335,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            2.415
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.8666666666666667,
+          "end": 0.9666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            3.075
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.06666666666666667,
+          "end": 0.13333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0.8400000000000001
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.23333333333333334,
+          "end": 0.3,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            1.89
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.43333333333333335,
+          "end": 0.9666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            2.94
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.28928571
+          ],
+          [
+            0,
+            0.56428571
+          ],
+          [
+            0,
+            0.825
+          ],
+          [
+            0,
+            1.07142857
+          ],
+          [
+            0,
+            1.30357143
+          ],
+          [
+            0,
+            1.52142857
+          ],
+          [
+            0,
+            1.725
+          ],
+          [
+            0,
+            1.91428571
+          ],
+          [
+            0,
+            2.08928571
+          ],
+          [
+            0,
+            2.25
+          ],
+          [
+            0,
+            2.39642857
+          ],
+          [
+            0,
+            2.52857143
+          ],
+          [
+            0,
+            2.64642857
+          ],
+          [
+            0,
+            2.75
+          ],
+          [
+            0,
+            2.83928571
+          ],
+          [
+            0,
+            2.91428571
+          ],
+          [
+            0,
+            2.975
+          ],
+          [
+            0,
+            3.02142857
+          ],
+          [
+            0,
+            3.05357143
+          ],
+          [
+            0,
+            3.07142857
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ],
+          [
+            0,
+            3.075
+          ]
+        ],
+        "speeds": [
+          9,
+          8.57142857,
+          8.14285714,
+          7.71428571,
+          7.28571429,
+          6.85714286,
+          6.42857143,
+          6,
+          5.57142857,
+          5.14285714,
+          4.71428571,
+          4.28571429,
+          3.85714286,
+          3.42857143,
+          3,
+          2.57142857,
+          2.14285714,
+          1.71428571,
+          1.28571429,
+          0.85714286,
+          0.42857143,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/stop_sprint_long.glb",
+      "bytes": 338544,
+      "sha256": "a598741389d6d868c88cf31207bf6473da10aeff290e8999c90593334585fe97",
+      "compression": "none"
+    },
+    {
+      "id": "stop_run",
+      "label": "עצירה מריצה",
+      "category": "stop",
+      "role": "basketball",
+      "duration": 0.4666666666666667,
+      "durationSeconds": 0.4666666666666667,
+      "nativeRate": 30,
+      "frameCount": 15,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.21666666666666667,
+        "duration": 0.21666666666666667
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        3.5,
+        6
+      ],
+      "definition": {
+        "id": "stop_run",
+        "kind": "stop",
+        "label": "עצירה מריצה",
+        "entrySpeed": 5,
+        "domain": [
+          3.5,
+          6
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4666666666666667,
+          "frame": 14
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.4666666666666667,
+          "frame": 14
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.21666666666666667,
+          "frame": 6
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.26666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.315
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.43333333333333335,
+          "end": 0.4666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.47349999999999964
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.26666666666666666,
+          "end": 0.4666666666666667,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0.47349999999999964
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.14641667
+          ],
+          [
+            0,
+            0.26583333
+          ],
+          [
+            0,
+            0.35825
+          ],
+          [
+            0,
+            0.42366667
+          ],
+          [
+            0,
+            0.46208333
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ],
+          [
+            0,
+            0.4735
+          ]
+        ],
+        "speeds": [
+          5,
+          4.19,
+          3.38,
+          2.57,
+          1.76,
+          0.95,
+          0.14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/stop_run.glb",
+      "bytes": 330744,
+      "sha256": "68a411d36e4e14f6df82076dc38e79bd47549a4192752621cd4dc2a93c1eddc8",
+      "compression": "none"
+    },
+    {
+      "id": "slow_jog",
+      "label": "האטה מג׳וג",
+      "category": "stop",
+      "role": "basketball",
+      "duration": 0.36666666666666664,
+      "durationSeconds": 0.36666666666666664,
+      "nativeRate": 30,
+      "frameCount": 12,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.11666666666666667,
+        "duration": 0.11666666666666667
+      },
+      "variant": {
+        "entrySpeedMps": 2.75,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        3.5
+      ],
+      "definition": {
+        "id": "slow_jog",
+        "kind": "stop",
+        "label": "האטה מג׳וג",
+        "entrySpeed": 2.75,
+        "domain": [
+          0.8,
+          3.5
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.03333333333333333,
+          "frame": 1
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.11666666666666667,
+          "frame": 3
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.23333333333333334,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.13324999999999998
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3333333333333333,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.13324999999999998
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.03333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            -0.21000000000000002
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.23333333333333334,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0.13324999999999998
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.07141667
+          ],
+          [
+            0,
+            0.11583333
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ],
+          [
+            0,
+            0.13325
+          ]
+        ],
+        "speeds": [
+          2.75,
+          1.94,
+          1.13,
+          0.32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/slow_jog.glb",
+      "bytes": 330444,
+      "sha256": "6873ea53965edc49e39262a4156b605399fe806963133ad198be1fec08838e70",
+      "compression": "none"
+    },
+    {
+      "id": "slide_left",
+      "label": "החלקת הגנה שמאלה",
+      "category": "slide",
+      "role": "basketball",
+      "duration": 0.3333333333333333,
+      "durationSeconds": 0.3333333333333333,
+      "nativeRate": 30,
+      "frameCount": 11,
+      "loop": true,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.3333333333333333,
+        "duration": 0.3333333333333333
+      },
+      "variant": {
+        "entrySpeedMps": 3,
+        "targetSpeedMps": 3,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        5.3
+      ],
+      "definition": {
+        "id": "slide_left",
+        "kind": "slide",
+        "label": "החלקת הגנה שמאלה",
+        "entrySpeed": 3,
+        "direction": 1.5707963267948966,
+        "domain": [
+          0.8,
+          5.3
+        ],
+        "loop": true
+      },
+      "cadenceHz": 3,
+      "strideMeters": 1,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.16666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.55,
+            0,
+            1.653273178848927e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.16666666666666666,
+          "end": 0.3333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.49,
+            0,
+            4.7148901767173087e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0.1,
+            0
+          ],
+          [
+            0.2,
+            0
+          ],
+          [
+            0.3,
+            0
+          ],
+          [
+            0.4,
+            0
+          ],
+          [
+            0.5,
+            0
+          ],
+          [
+            0.6,
+            0
+          ],
+          [
+            0.7,
+            0
+          ],
+          [
+            0.8,
+            0
+          ],
+          [
+            0.9,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "speeds": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/slide_left.glb",
+      "bytes": 328524,
+      "sha256": "55aa30d26f85a5fdda428271aa2b34209bf0fb017353ae7e622b8f0fd4d79bc5",
+      "compression": "none"
+    },
+    {
+      "id": "slide_right",
+      "label": "החלקת הגנה ימינה",
+      "category": "slide",
+      "role": "basketball",
+      "duration": 0.3333333333333333,
+      "durationSeconds": 0.3333333333333333,
+      "nativeRate": 30,
+      "frameCount": 11,
+      "loop": true,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.3333333333333333,
+        "duration": 0.3333333333333333
+      },
+      "variant": {
+        "entrySpeedMps": 3,
+        "targetSpeedMps": 3,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        5.3
+      ],
+      "definition": {
+        "id": "slide_right",
+        "kind": "slide",
+        "label": "החלקת הגנה ימינה",
+        "entrySpeed": 3,
+        "direction": -1.5707963267948966,
+        "domain": [
+          0.8,
+          5.3
+        ],
+        "loop": true
+      },
+      "cadenceHz": 3,
+      "strideMeters": 1,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.16666666666666666,
+          "frame": 5
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.16666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.010000000000000009,
+            0,
+            1.653273178848927e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.16666666666666666,
+          "end": 0.3333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.05,
+            0,
+            4.7148901767173087e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.1,
+            0
+          ],
+          [
+            -0.2,
+            0
+          ],
+          [
+            -0.3,
+            0
+          ],
+          [
+            -0.4,
+            0
+          ],
+          [
+            -0.5,
+            0
+          ],
+          [
+            -0.6,
+            0
+          ],
+          [
+            -0.7,
+            0
+          ],
+          [
+            -0.8,
+            0
+          ],
+          [
+            -0.9,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "speeds": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/slide_right.glb",
+      "bytes": 328572,
+      "sha256": "4d9a9cf9cafeb0d0700843568c70d5cf21766cc4d66693d4bd5c5030ded094d2",
+      "compression": "none"
+    },
+    {
+      "id": "cut_right_45",
+      "label": "חיתוך 45 ימינה",
+      "category": "cut",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 5,
+        "angleDegrees": -45,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        2,
+        9
+      ],
+      "definition": {
+        "id": "cut_right_45",
+        "kind": "cut",
+        "label": "חיתוך 45 ימינה",
+        "entrySpeed": 5,
+        "angle": -0.7853981633974483,
+        "domain": [
+          2,
+          9
+        ],
+        "angleDomain": [
+          45,
+          90
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.5333333333333333,
+          "frame": 16
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.5666666666666667,
+          "frame": 17
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.13333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.08341479725851211,
+            0,
+            0.34572940472754504
+          ],
+          "yaw": -0.2584257268960537,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.23333333333333334,
+          "end": 0.3333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.57361232224228,
+            0,
+            1.238916500194415
+          ],
+          "yaw": -0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.43333333333333335,
+          "end": 0.5333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.316074442488154,
+            0,
+            1.9813786204402888
+          ],
+          "yaw": -0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.13333333333333333,
+          "end": 0.23333333333333334,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.4133556318295656,
+            0,
+            0.6774424511231454
+          ],
+          "yaw": -0.6813878939047016,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.3333333333333333,
+          "end": 0.43333333333333335,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.1428332810974506,
+            0,
+            1.4121576615851184
+          ],
+          "yaw": -0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.5666666666666667,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.8852954013433239,
+            0,
+            2.1546197818309927
+          ],
+          "yaw": -0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.01704558,
+            0.15960616
+          ],
+          [
+            -0.05238397,
+            0.31163518
+          ],
+          [
+            -0.10601518,
+            0.45608708
+          ],
+          [
+            -0.1779392,
+            0.59296184
+          ],
+          [
+            -0.26815603,
+            0.72225947
+          ],
+          [
+            -0.37666569,
+            0.84397996
+          ],
+          [
+            -0.49451682,
+            0.96183109
+          ],
+          [
+            -0.61236795,
+            1.07968223
+          ],
+          [
+            -0.73021908,
+            1.19753336
+          ],
+          [
+            -0.84807021,
+            1.31538449
+          ],
+          [
+            -0.96592134,
+            1.43323562
+          ],
+          [
+            -1.08377247,
+            1.55108675
+          ],
+          [
+            -1.2016236,
+            1.66893788
+          ],
+          [
+            -1.31947473,
+            1.78678901
+          ],
+          [
+            -1.43732586,
+            1.90464014
+          ],
+          [
+            -1.55517699,
+            2.02249127
+          ],
+          [
+            -1.67302812,
+            2.1403424
+          ],
+          [
+            -1.79087925,
+            2.25819353
+          ]
+        ],
+        "speeds": [
+          5,
+          4.77560115,
+          4.66047623,
+          4.61945702,
+          4.65450315,
+          4.76393618,
+          4.94281786,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "yaws": [
+          0,
+          -0.13622868,
+          -0.25982905,
+          -0.38762981,
+          -0.51559548,
+          -0.63965989,
+          -0.75645349,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816,
+          -0.78539816
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/cut_right_45.glb",
+      "bytes": 334924,
+      "sha256": "d6f9379d91b42609d08626b8ec8d6ad820f7f51ce907c5d96150e0f829ed30fc",
+      "compression": "none"
+    },
+    {
+      "id": "cut_right_90",
+      "label": "חיתוך 90 ימינה",
+      "category": "cut",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 5,
+        "angleDegrees": -90,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        2,
+        9
+      ],
+      "definition": {
+        "id": "cut_right_90",
+        "kind": "cut",
+        "label": "חיתוך 90 ימינה",
+        "entrySpeed": 5,
+        "angle": -1.5707963267948966,
+        "domain": [
+          2,
+          9
+        ],
+        "angleDomain": [
+          45,
+          90
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.13333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.09079716640339008,
+            0,
+            0.3440004863385034
+          ],
+          "yaw": -0.23788538774618617,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3,
+          "end": 0.4,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.7989468936510531,
+            0,
+            1.0514747768694728
+          ],
+          "yaw": -1.4435501467400134,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.5,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.8664142570430535,
+            0,
+            1.0613431614684825
+          ],
+          "yaw": -1.5707963267948966,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.13333333333333333,
+          "end": 0.26666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.4147730611917257,
+            0,
+            0.6329014985022685
+          ],
+          "yaw": -0.8929778905349035,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.4,
+          "end": 0.5,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -1.3414142570430523,
+            0,
+            0.7813431614684825
+          ],
+          "yaw": -1.5707963267948966,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.01304612,
+            0.15362055
+          ],
+          [
+            -0.04009295,
+            0.29324038
+          ],
+          [
+            -0.0811405,
+            0.4188595
+          ],
+          [
+            -0.13618877,
+            0.5304779
+          ],
+          [
+            -0.20523774,
+            0.62809559
+          ],
+          [
+            -0.28828743,
+            0.71171257
+          ],
+          [
+            -0.38533784,
+            0.78132883
+          ],
+          [
+            -0.49638896,
+            0.83694437
+          ],
+          [
+            -0.62144079,
+            0.87855921
+          ],
+          [
+            -0.76049334,
+            0.90617332
+          ],
+          [
+            -0.91354661,
+            0.91978673
+          ],
+          [
+            -1.07865684,
+            0.92134316
+          ],
+          [
+            -1.24532351,
+            0.92134316
+          ],
+          [
+            -1.41199017,
+            0.92134316
+          ],
+          [
+            -1.57865684,
+            0.92134316
+          ],
+          [
+            -1.74532351,
+            0.92134316
+          ],
+          [
+            -1.91199017,
+            0.92134316
+          ],
+          [
+            -2.07865684,
+            0.92134316
+          ]
+        ],
+        "speeds": [
+          5,
+          4.5308845,
+          4.18515377,
+          3.89971561,
+          3.68859371,
+          3.56501575,
+          3.53816661,
+          3.61020508,
+          3.77547486,
+          4.02250073,
+          4.33733626,
+          4.70639263,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "yaws": [
+          0,
+          -0.1097771,
+          -0.22075561,
+          -0.34978924,
+          -0.49631121,
+          -0.65670327,
+          -0.82397745,
+          -0.98913847,
+          -1.14383177,
+          -1.28256091,
+          -1.4032246,
+          -1.50628677,
+          -1.57079633,
+          -1.57079633,
+          -1.57079633,
+          -1.57079633,
+          -1.57079633,
+          -1.57079633,
+          -1.57079633
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/cut_right_90.glb",
+      "bytes": 333868,
+      "sha256": "b117bf27eea962ec5a95f13baafdf6ff62e18dea2984708e8da80efe09ed824d",
+      "compression": "none"
+    },
+    {
+      "id": "cut_left_45",
+      "label": "חיתוך 45 שמאלה",
+      "category": "cut",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 5,
+        "angleDegrees": 45,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        2,
+        9
+      ],
+      "definition": {
+        "id": "cut_left_45",
+        "kind": "cut",
+        "label": "חיתוך 45 שמאלה",
+        "entrySpeed": 5,
+        "angle": 0.7853981633974483,
+        "domain": [
+          2,
+          9
+        ],
+        "angleDomain": [
+          45,
+          90
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.43333333333333335,
+          "frame": 13
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.5333333333333333,
+          "frame": 16
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.5666666666666667,
+          "frame": 17
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.13333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.187287381466519,
+            0,
+            0.2741729205103804
+          ],
+          "yaw": 0.2584257268960537,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.23333333333333334,
+          "end": 0.3333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.7716022209745133,
+            0,
+            1.0409266014621812
+          ],
+          "yaw": 0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.43333333333333335,
+          "end": 0.5333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            1.5140643412203874,
+            0,
+            1.783388721708055
+          ],
+          "yaw": 0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.13333333333333333,
+          "end": 0.23333333333333334,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.19587983563419045,
+            0,
+            0.8538065009439286
+          ],
+          "yaw": 0.6813878939047016,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.3333333333333333,
+          "end": 0.43333333333333335,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.9448433823652174,
+            0,
+            1.610147560317352
+          ],
+          "yaw": 0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.5666666666666667,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            1.6873055026110906,
+            0,
+            2.352609680563226
+          ],
+          "yaw": 0.7853981633974492,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0.01704558,
+            0.15960616
+          ],
+          [
+            0.05238397,
+            0.31163518
+          ],
+          [
+            0.10601518,
+            0.45608708
+          ],
+          [
+            0.1779392,
+            0.59296184
+          ],
+          [
+            0.26815603,
+            0.72225947
+          ],
+          [
+            0.37666569,
+            0.84397996
+          ],
+          [
+            0.49451682,
+            0.96183109
+          ],
+          [
+            0.61236795,
+            1.07968223
+          ],
+          [
+            0.73021908,
+            1.19753336
+          ],
+          [
+            0.84807021,
+            1.31538449
+          ],
+          [
+            0.96592134,
+            1.43323562
+          ],
+          [
+            1.08377247,
+            1.55108675
+          ],
+          [
+            1.2016236,
+            1.66893788
+          ],
+          [
+            1.31947473,
+            1.78678901
+          ],
+          [
+            1.43732586,
+            1.90464014
+          ],
+          [
+            1.55517699,
+            2.02249127
+          ],
+          [
+            1.67302812,
+            2.1403424
+          ],
+          [
+            1.79087925,
+            2.25819353
+          ]
+        ],
+        "speeds": [
+          5,
+          4.77560115,
+          4.66047623,
+          4.61945702,
+          4.65450315,
+          4.76393618,
+          4.94281786,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "yaws": [
+          0,
+          0.13622868,
+          0.25982905,
+          0.38762981,
+          0.51559548,
+          0.63965989,
+          0.75645349,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816,
+          0.78539816
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/cut_left_45.glb",
+      "bytes": 334860,
+      "sha256": "56aed354f7ada69c00b5a1f4ebc21310555e8da9a55ec46553a60dfaebffe759",
+      "compression": "none"
+    },
+    {
+      "id": "cut_left_90",
+      "label": "חיתוך 90 שמאלה",
+      "category": "cut",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 5,
+        "angleDegrees": 90,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        2,
+        9
+      ],
+      "definition": {
+        "id": "cut_left_90",
+        "kind": "cut",
+        "label": "חיתוך 90 שמאלה",
+        "entrySpeed": 5,
+        "angle": 1.5707963267948966,
+        "domain": [
+          2,
+          9
+        ],
+        "angleDomain": [
+          45,
+          90
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.13333333333333333,
+          "frame": 4
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.26666666666666666,
+          "frame": 8
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.13333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.1813176000599226,
+            0,
+            0.2780190202088633
+          ],
+          "yaw": 0.23788538774618617,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3,
+          "end": 0.4,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.8344797537017636,
+            0,
+            0.7737385425452192
+          ],
+          "yaw": 1.4435501467400134,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.5,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            1.8664142570430535,
+            0,
+            0.7813431614684825
+          ],
+          "yaw": 1.5707963267948966,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.13333333333333333,
+          "end": 0.26666666666666666,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.23918640389424267,
+            0,
+            0.851005431935612
+          ],
+          "yaw": 0.8929778905349035,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.4,
+          "end": 0.5,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            1.3414142570430523,
+            0,
+            1.0613431614684825
+          ],
+          "yaw": 1.5707963267948966,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0.01304612,
+            0.15362055
+          ],
+          [
+            0.04009295,
+            0.29324038
+          ],
+          [
+            0.0811405,
+            0.4188595
+          ],
+          [
+            0.13618877,
+            0.5304779
+          ],
+          [
+            0.20523774,
+            0.62809559
+          ],
+          [
+            0.28828743,
+            0.71171257
+          ],
+          [
+            0.38533784,
+            0.78132883
+          ],
+          [
+            0.49638896,
+            0.83694437
+          ],
+          [
+            0.62144079,
+            0.87855921
+          ],
+          [
+            0.76049334,
+            0.90617332
+          ],
+          [
+            0.91354661,
+            0.91978673
+          ],
+          [
+            1.07865684,
+            0.92134316
+          ],
+          [
+            1.24532351,
+            0.92134316
+          ],
+          [
+            1.41199017,
+            0.92134316
+          ],
+          [
+            1.57865684,
+            0.92134316
+          ],
+          [
+            1.74532351,
+            0.92134316
+          ],
+          [
+            1.91199017,
+            0.92134316
+          ],
+          [
+            2.07865684,
+            0.92134316
+          ]
+        ],
+        "speeds": [
+          5,
+          4.5308845,
+          4.18515377,
+          3.89971561,
+          3.68859371,
+          3.56501575,
+          3.53816661,
+          3.61020508,
+          3.77547486,
+          4.02250073,
+          4.33733626,
+          4.70639263,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "yaws": [
+          0,
+          0.1097771,
+          0.22075561,
+          0.34978924,
+          0.49631121,
+          0.65670327,
+          0.82397745,
+          0.98913847,
+          1.14383177,
+          1.28256091,
+          1.4032246,
+          1.50628677,
+          1.57079633,
+          1.57079633,
+          1.57079633,
+          1.57079633,
+          1.57079633,
+          1.57079633,
+          1.57079633
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/cut_left_90.glb",
+      "bytes": 333808,
+      "sha256": "c729fa1bbde765a01aba2decc3d1f20be925f6d45dbb83d46da0bd43d95f9d79",
+      "compression": "none"
+    },
+    {
+      "id": "pivot_right",
+      "label": "פיבוט ימינה",
+      "category": "pivot",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 0,
+        "targetSpeedMps": 0,
+        "angleDegrees": -90,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0,
+        0
+      ],
+      "definition": {
+        "id": "pivot_right",
+        "kind": "pivot",
+        "label": "פיבוט ימינה",
+        "entrySpeed": 0,
+        "angle": -1.5707963267948966,
+        "duration": 0.6,
+        "domain": [
+          0,
+          0
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "speeds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          -0.014005734473961067,
+          -0.0538681927915744,
+          -0.11635528544061675,
+          -0.19823492709948312,
+          -0.2962750237069339,
+          -0.40724348827834234,
+          -0.5279082313017112,
+          -0.6550371490002601,
+          -0.785398160949388,
+          -0.9157591720559353,
+          -1.0428880890675498,
+          -1.163552839439365,
+          -1.2745213005237233,
+          -1.3725613959851581,
+          -1.4544410515316228,
+          -1.516928147082668,
+          -1.556790590773454,
+          -1.5707963267948966
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/pivot_right.glb",
+      "bytes": 330572,
+      "sha256": "59fb4bd3ae292b8c1c23e95f3d7d681ab51cffc50def0979e585ef4e0b75a902",
+      "compression": "none"
+    },
+    {
+      "id": "pivot_left",
+      "label": "פיבוט שמאלה",
+      "category": "pivot",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 0,
+        "targetSpeedMps": 0,
+        "angleDegrees": 90,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0,
+        0
+      ],
+      "definition": {
+        "id": "pivot_left",
+        "kind": "pivot",
+        "label": "פיבוט שמאלה",
+        "entrySpeed": 0,
+        "angle": 1.5707963267948966,
+        "duration": 0.6,
+        "domain": [
+          0,
+          0
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "speeds": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0.014005734473961067,
+          0.0538681927915744,
+          0.11635528544061675,
+          0.19823492709948312,
+          0.2962750237069339,
+          0.40724348827834234,
+          0.5279082313017112,
+          0.6550371490002601,
+          0.785398160949388,
+          0.9157591720559353,
+          1.0428880890675498,
+          1.163552839439365,
+          1.2745213005237233,
+          1.3725613959851581,
+          1.4544410515316228,
+          1.516928147082668,
+          1.556790590773454,
+          1.5707963267948966
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/pivot_left.glb",
+      "bytes": 330552,
+      "sha256": "f998eb3ec4e7b398248cc797658accf280a9fe114df8a8f7674df12c8d0bb464",
+      "compression": "none"
+    },
+    {
+      "id": "launch",
+      "label": "זינוק מעמידה",
+      "category": "start",
+      "role": "basketball",
+      "duration": 0.6,
+      "durationSeconds": 0.6,
+      "nativeRate": 30,
+      "frameCount": 19,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.6,
+        "duration": 0.6
+      },
+      "variant": {
+        "entrySpeedMps": 5,
+        "targetSpeedMps": 5,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        9
+      ],
+      "definition": {
+        "id": "launch",
+        "kind": "start",
+        "label": "זינוק מעמידה",
+        "entrySpeed": 5,
+        "targetSpeed": 5,
+        "direction": 0,
+        "duration": 0.6,
+        "domain": [
+          0.8,
+          9
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.03333333333333333,
+          "frame": 1
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.2,
+          "frame": 6
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.3,
+          "frame": 9
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.4,
+          "frame": 12
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.5,
+          "frame": 15
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.6,
+          "frame": 18
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.2,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            0.315
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3,
+          "end": 0.4,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            1.3650000000000002
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.5,
+          "end": 0.6,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.14,
+            0,
+            2.415
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.03333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            -0.21000000000000002
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.2,
+          "end": 0.3,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            0.8400000000000001
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.4,
+          "end": 0.5,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.14,
+            0,
+            1.89
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.05151667
+          ],
+          [
+            0,
+            0.12283333
+          ],
+          [
+            0,
+            0.21395
+          ],
+          [
+            0,
+            0.32486667
+          ],
+          [
+            0,
+            0.45558333
+          ],
+          [
+            0,
+            0.6061
+          ],
+          [
+            0,
+            0.77211667
+          ],
+          [
+            0,
+            0.93878333
+          ],
+          [
+            0,
+            1.10545
+          ],
+          [
+            0,
+            1.27211667
+          ],
+          [
+            0,
+            1.43878333
+          ],
+          [
+            0,
+            1.60545
+          ],
+          [
+            0,
+            1.77211667
+          ],
+          [
+            0,
+            1.93878333
+          ],
+          [
+            0,
+            2.10545
+          ],
+          [
+            0,
+            2.27211667
+          ],
+          [
+            0,
+            2.43878333
+          ],
+          [
+            0,
+            2.60545
+          ]
+        ],
+        "speeds": [
+          0,
+          1.694,
+          2.288,
+          2.882,
+          3.476,
+          4.07,
+          4.664,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/launch.glb",
+      "bytes": 333460,
+      "sha256": "e9bb8941f0bb8c222a1a686f256e6ce629938d9aa91515e0a12c88c823e08b44",
+      "compression": "none"
+    },
+    {
+      "id": "defense_stop_right",
+      "label": "עצירת הגנה מימין",
+      "category": "defense_stop",
+      "role": "basketball",
+      "duration": 0.36666666666666664,
+      "durationSeconds": 0.36666666666666664,
+      "nativeRate": 30,
+      "frameCount": 12,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.13333333333333333,
+        "duration": 0.13333333333333333
+      },
+      "variant": {
+        "entrySpeedMps": 3,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        5.3
+      ],
+      "definition": {
+        "id": "defense_stop_right",
+        "kind": "defense_stop",
+        "label": "עצירת הגנה מימין",
+        "entrySpeed": 3,
+        "direction": -1.5707963267948966,
+        "domain": [
+          0.8,
+          5.3
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.03333333333333333,
+          "frame": 1
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.13333333333333333,
+          "frame": 4
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.23333333333333334,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.020999999999999935,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3333333333333333,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.020999999999999935,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.03333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.07,
+            0,
+            -1.285879139104721e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.23333333333333334,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.30099999999999993,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.07975,
+            0
+          ],
+          [
+            -0.1325,
+            0
+          ],
+          [
+            -0.15825,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ],
+          [
+            -0.161,
+            0
+          ]
+        ],
+        "speeds": [
+          3,
+          2.19,
+          1.38,
+          0.57,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/defense_stop_right.glb",
+      "bytes": 330560,
+      "sha256": "79e338768ffeefa52e46ae5364182cd4829c3a3d1081c815188b60df07f19b5d",
+      "compression": "none"
+    },
+    {
+      "id": "defense_stop_left",
+      "label": "עצירת הגנה משמאל",
+      "category": "defense_stop",
+      "role": "basketball",
+      "duration": 0.36666666666666664,
+      "durationSeconds": 0.36666666666666664,
+      "nativeRate": 30,
+      "frameCount": 12,
+      "loop": false,
+      "rootMotion": true,
+      "license": "CC0-1.0",
+      "coreRange": {
+        "start": 0,
+        "end": 0.13333333333333333,
+        "duration": 0.13333333333333333
+      },
+      "variant": {
+        "entrySpeedMps": 3,
+        "targetSpeedMps": 0,
+        "angleDegrees": 0,
+        "physicsDt": 0.016666666666666666,
+        "skill": 0.75,
+        "user": true,
+        "stopTime": null
+      },
+      "domain": [
+        0.8,
+        5.3
+      ],
+      "definition": {
+        "id": "defense_stop_left",
+        "kind": "defense_stop",
+        "label": "עצירת הגנה משמאל",
+        "entrySpeed": 3,
+        "direction": 1.5707963267948966,
+        "domain": [
+          0.8,
+          5.3
+        ]
+      },
+      "cadenceHz": null,
+      "strideMeters": 1.05,
+      "events": [
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0,
+          "frame": 0
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.03333333333333333,
+          "frame": 1
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "RightFoot",
+          "time": 0.23333333333333334,
+          "frame": 7
+        },
+        {
+          "type": "plant",
+          "event": "plant",
+          "bone": "LeftFoot",
+          "time": 0.3333333333333333,
+          "frame": 10
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "LeftFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "release",
+          "event": "release",
+          "bone": "RightFoot",
+          "time": 0.36666666666666664,
+          "frame": 11
+        },
+        {
+          "type": "stop",
+          "event": "stop",
+          "time": 0.13333333333333333,
+          "frame": 4
+        }
+      ],
+      "supports": [
+        {
+          "bone": "LeftFoot",
+          "start": 0,
+          "end": 0.23333333333333334,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.30099999999999993,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "LeftFoot",
+          "start": 0.3333333333333333,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.30099999999999993,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0,
+          "end": 0.03333333333333333,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            -0.35000000000000003,
+            0,
+            -1.285879139104721e-17
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "bone": "RightFoot",
+          "start": 0.23333333333333334,
+          "end": 0.36666666666666664,
+          "local": [
+            0,
+            -0.08,
+            0
+          ],
+          "anchor": [
+            0.020999999999999935,
+            0,
+            9.858406733136192e-18
+          ],
+          "yaw": 0,
+          "heel": [
+            0,
+            -0.08,
+            -0.08
+          ],
+          "toe": [
+            0,
+            -0.08,
+            0.16
+          ]
+        }
+      ],
+      "path": {
+        "frame": "clip",
+        "unit": "meters",
+        "rate": 30,
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            0.07975,
+            0
+          ],
+          [
+            0.1325,
+            0
+          ],
+          [
+            0.15825,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ],
+          [
+            0.161,
+            0
+          ]
+        ],
+        "speeds": [
+          3,
+          2.19,
+          1.38,
+          0.57,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "yaws": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "entry": {
+        "reference": "displayed",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "exit": {
+        "reference": "ready",
+        "phase": 0,
+        "blendSeconds": 0.12,
+        "curve": "cubic-smoothstep-support-IK"
+      },
+      "asset": "clips/defense_stop_left.glb",
+      "bytes": 330572,
+      "sha256": "e5718d4239839dc25b4879d8cf1d64a5e83e6850e8a795e6396dfbe5d18e2925",
+      "compression": "none"
+    }
+  ],
+  "sourceMotionSha256": "8909fb0a2dfdc99255171a99c386a8120c74f37478b3f7d3da55b0158b285740"
+}
