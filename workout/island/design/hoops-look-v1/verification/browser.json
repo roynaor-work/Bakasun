@@ -1,0 +1,777 @@
+{
+  "passed": true,
+  "browser": "151.0.7922.173",
+  "engine": "Chromium",
+  "launchFlags": [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--no-sandbox"
+  ],
+  "viewport": [
+    844,
+    390
+  ],
+  "deviceScaleFactor": 1,
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "WebKit",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "error": 0
+  },
+  "views": [
+    {
+      "view": "light-front",
+      "viewport": [
+        844,
+        390
+      ],
+      "format": "webp",
+      "players": [
+        {
+          "team": "home",
+          "number": 7,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 0,
+          "body": "guard",
+          "x": 201.62,
+          "y": 186.09,
+          "width": 41.86,
+          "height": 60.43
+        },
+        {
+          "team": "away",
+          "number": 12,
+          "skin": 1,
+          "hair": "crop",
+          "shoe": 1,
+          "body": "wing",
+          "x": 337.59,
+          "y": 182.42,
+          "width": 44.46,
+          "height": 64.56
+        },
+        {
+          "team": "home",
+          "number": 23,
+          "skin": 2,
+          "hair": "side-part",
+          "shoe": 2,
+          "body": "center",
+          "x": 473.54,
+          "y": 179.06,
+          "width": 47.09,
+          "height": 68.41
+        },
+        {
+          "team": "away",
+          "number": 41,
+          "skin": 3,
+          "hair": "quiff",
+          "shoe": 0,
+          "body": "guard",
+          "x": 613.85,
+          "y": 184.92,
+          "width": 41.86,
+          "height": 61.6
+        },
+        {
+          "team": "home",
+          "number": 5,
+          "skin": 4,
+          "hair": "curls",
+          "shoe": 1,
+          "body": "wing",
+          "x": 200.18,
+          "y": 249.32,
+          "width": 44.46,
+          "height": 64.78
+        },
+        {
+          "team": "away",
+          "number": 18,
+          "skin": 5,
+          "hair": "afro",
+          "shoe": 2,
+          "body": "center",
+          "x": 336.13,
+          "y": 245.99,
+          "width": 47.09,
+          "height": 68.61
+        },
+        {
+          "team": "home",
+          "number": 32,
+          "skin": 6,
+          "hair": "swept-back",
+          "shoe": 0,
+          "body": "guard",
+          "x": 476.44,
+          "y": 252.19,
+          "width": 41.86,
+          "height": 61.45
+        },
+        {
+          "team": "away",
+          "number": 60,
+          "skin": 7,
+          "hair": "bun",
+          "shoe": 1,
+          "body": "wing",
+          "x": 612.41,
+          "y": 249.24,
+          "width": 44.46,
+          "height": 64.87
+        },
+        {
+          "team": "referee",
+          "number": null,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 2,
+          "body": "center",
+          "x": 104.39,
+          "y": 255.57,
+          "width": 42.11,
+          "height": 60.39
+        }
+      ],
+      "renderer": {
+        "frame": 4,
+        "calls": 35,
+        "triangles": 50931,
+        "points": 0,
+        "lines": 12
+      },
+      "programs": 14,
+      "crowdCount": 290
+    },
+    {
+      "view": "light-back",
+      "viewport": [
+        844,
+        390
+      ],
+      "format": "webp",
+      "players": [
+        {
+          "team": "home",
+          "number": 7,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 0,
+          "body": "guard",
+          "x": 204.45,
+          "y": 182.66,
+          "width": 41.86,
+          "height": 60.84
+        },
+        {
+          "team": "away",
+          "number": 12,
+          "skin": 1,
+          "hair": "crop",
+          "shoe": 1,
+          "body": "wing",
+          "x": 340.71,
+          "y": 178.67,
+          "width": 44.46,
+          "height": 64.92
+        },
+        {
+          "team": "home",
+          "number": 23,
+          "skin": 2,
+          "hair": "side-part",
+          "shoe": 2,
+          "body": "center",
+          "x": 476.95,
+          "y": 174.96,
+          "width": 47.09,
+          "height": 68.72
+        },
+        {
+          "team": "away",
+          "number": 41,
+          "skin": 3,
+          "hair": "quiff",
+          "shoe": 0,
+          "body": "guard",
+          "x": 616.68,
+          "y": 180.69,
+          "width": 41.86,
+          "height": 62.81
+        },
+        {
+          "team": "home",
+          "number": 5,
+          "skin": 4,
+          "hair": "curls",
+          "shoe": 1,
+          "body": "wing",
+          "x": 203.3,
+          "y": 245.82,
+          "width": 44.46,
+          "height": 64.89
+        },
+        {
+          "team": "away",
+          "number": 18,
+          "skin": 5,
+          "hair": "afro",
+          "shoe": 2,
+          "body": "center",
+          "x": 339.54,
+          "y": 241.97,
+          "width": 47.09,
+          "height": 68.83
+        },
+        {
+          "team": "home",
+          "number": 32,
+          "skin": 6,
+          "hair": "swept-back",
+          "shoe": 0,
+          "body": "guard",
+          "x": 479.27,
+          "y": 249.12,
+          "width": 41.86,
+          "height": 61.5
+        },
+        {
+          "team": "away",
+          "number": 60,
+          "skin": 7,
+          "hair": "bun",
+          "shoe": 1,
+          "body": "wing",
+          "x": 615.53,
+          "y": 246.36,
+          "width": 44.46,
+          "height": 64.35
+        },
+        {
+          "team": "referee",
+          "number": null,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 2,
+          "body": "center",
+          "x": 107.45,
+          "y": 252.19,
+          "width": 42.11,
+          "height": 60.38
+        }
+      ],
+      "renderer": {
+        "frame": 5,
+        "calls": 35,
+        "triangles": 50931,
+        "points": 0,
+        "lines": 12
+      },
+      "programs": 14,
+      "crowdCount": 290
+    },
+    {
+      "view": "dark-front",
+      "viewport": [
+        844,
+        390
+      ],
+      "format": "webp",
+      "players": [
+        {
+          "team": "home",
+          "number": 7,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 0,
+          "body": "guard",
+          "x": 201.62,
+          "y": 186.09,
+          "width": 41.86,
+          "height": 60.43
+        },
+        {
+          "team": "away",
+          "number": 12,
+          "skin": 1,
+          "hair": "crop",
+          "shoe": 1,
+          "body": "wing",
+          "x": 337.59,
+          "y": 182.42,
+          "width": 44.46,
+          "height": 64.56
+        },
+        {
+          "team": "home",
+          "number": 23,
+          "skin": 2,
+          "hair": "side-part",
+          "shoe": 2,
+          "body": "center",
+          "x": 473.54,
+          "y": 179.06,
+          "width": 47.09,
+          "height": 68.41
+        },
+        {
+          "team": "away",
+          "number": 41,
+          "skin": 3,
+          "hair": "quiff",
+          "shoe": 0,
+          "body": "guard",
+          "x": 613.85,
+          "y": 184.92,
+          "width": 41.86,
+          "height": 61.6
+        },
+        {
+          "team": "home",
+          "number": 5,
+          "skin": 4,
+          "hair": "curls",
+          "shoe": 1,
+          "body": "wing",
+          "x": 200.18,
+          "y": 249.32,
+          "width": 44.46,
+          "height": 64.78
+        },
+        {
+          "team": "away",
+          "number": 18,
+          "skin": 5,
+          "hair": "afro",
+          "shoe": 2,
+          "body": "center",
+          "x": 336.13,
+          "y": 245.99,
+          "width": 47.09,
+          "height": 68.61
+        },
+        {
+          "team": "home",
+          "number": 32,
+          "skin": 6,
+          "hair": "swept-back",
+          "shoe": 0,
+          "body": "guard",
+          "x": 476.44,
+          "y": 252.19,
+          "width": 41.86,
+          "height": 61.45
+        },
+        {
+          "team": "away",
+          "number": 60,
+          "skin": 7,
+          "hair": "bun",
+          "shoe": 1,
+          "body": "wing",
+          "x": 612.41,
+          "y": 249.24,
+          "width": 44.46,
+          "height": 64.87
+        },
+        {
+          "team": "referee",
+          "number": null,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 2,
+          "body": "center",
+          "x": 104.39,
+          "y": 255.57,
+          "width": 42.11,
+          "height": 60.39
+        }
+      ],
+      "renderer": {
+        "frame": 6,
+        "calls": 35,
+        "triangles": 50931,
+        "points": 0,
+        "lines": 12
+      },
+      "programs": 14,
+      "crowdCount": 290
+    },
+    {
+      "view": "dark-back",
+      "viewport": [
+        844,
+        390
+      ],
+      "format": "webp",
+      "players": [
+        {
+          "team": "home",
+          "number": 7,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 0,
+          "body": "guard",
+          "x": 204.45,
+          "y": 182.66,
+          "width": 41.86,
+          "height": 60.84
+        },
+        {
+          "team": "away",
+          "number": 12,
+          "skin": 1,
+          "hair": "crop",
+          "shoe": 1,
+          "body": "wing",
+          "x": 340.71,
+          "y": 178.67,
+          "width": 44.46,
+          "height": 64.92
+        },
+        {
+          "team": "home",
+          "number": 23,
+          "skin": 2,
+          "hair": "side-part",
+          "shoe": 2,
+          "body": "center",
+          "x": 476.95,
+          "y": 174.96,
+          "width": 47.09,
+          "height": 68.72
+        },
+        {
+          "team": "away",
+          "number": 41,
+          "skin": 3,
+          "hair": "quiff",
+          "shoe": 0,
+          "body": "guard",
+          "x": 616.68,
+          "y": 180.69,
+          "width": 41.86,
+          "height": 62.81
+        },
+        {
+          "team": "home",
+          "number": 5,
+          "skin": 4,
+          "hair": "curls",
+          "shoe": 1,
+          "body": "wing",
+          "x": 203.3,
+          "y": 245.82,
+          "width": 44.46,
+          "height": 64.89
+        },
+        {
+          "team": "away",
+          "number": 18,
+          "skin": 5,
+          "hair": "afro",
+          "shoe": 2,
+          "body": "center",
+          "x": 339.54,
+          "y": 241.97,
+          "width": 47.09,
+          "height": 68.83
+        },
+        {
+          "team": "home",
+          "number": 32,
+          "skin": 6,
+          "hair": "swept-back",
+          "shoe": 0,
+          "body": "guard",
+          "x": 479.27,
+          "y": 249.12,
+          "width": 41.86,
+          "height": 61.5
+        },
+        {
+          "team": "away",
+          "number": 60,
+          "skin": 7,
+          "hair": "bun",
+          "shoe": 1,
+          "body": "wing",
+          "x": 615.53,
+          "y": 246.36,
+          "width": 44.46,
+          "height": 64.35
+        },
+        {
+          "team": "referee",
+          "number": null,
+          "skin": 0,
+          "hair": "buzz",
+          "shoe": 2,
+          "body": "center",
+          "x": 107.45,
+          "y": 252.19,
+          "width": 42.11,
+          "height": 60.38
+        }
+      ],
+      "renderer": {
+        "frame": 7,
+        "calls": 35,
+        "triangles": 50931,
+        "points": 0,
+        "lines": 12
+      },
+      "programs": 14,
+      "crowdCount": 290
+    }
+  ],
+  "pngVariant": {
+    "view": "light-front",
+    "viewport": [
+      844,
+      390
+    ],
+    "format": "png",
+    "players": [
+      {
+        "team": "home",
+        "number": 7,
+        "skin": 0,
+        "hair": "buzz",
+        "shoe": 0,
+        "body": "guard",
+        "x": 201.62,
+        "y": 186.09,
+        "width": 41.86,
+        "height": 60.43
+      },
+      {
+        "team": "away",
+        "number": 12,
+        "skin": 1,
+        "hair": "crop",
+        "shoe": 1,
+        "body": "wing",
+        "x": 337.59,
+        "y": 182.42,
+        "width": 44.46,
+        "height": 64.56
+      },
+      {
+        "team": "home",
+        "number": 23,
+        "skin": 2,
+        "hair": "side-part",
+        "shoe": 2,
+        "body": "center",
+        "x": 473.54,
+        "y": 179.06,
+        "width": 47.09,
+        "height": 68.41
+      },
+      {
+        "team": "away",
+        "number": 41,
+        "skin": 3,
+        "hair": "quiff",
+        "shoe": 0,
+        "body": "guard",
+        "x": 613.85,
+        "y": 184.92,
+        "width": 41.86,
+        "height": 61.6
+      },
+      {
+        "team": "home",
+        "number": 5,
+        "skin": 4,
+        "hair": "curls",
+        "shoe": 1,
+        "body": "wing",
+        "x": 200.18,
+        "y": 249.32,
+        "width": 44.46,
+        "height": 64.78
+      },
+      {
+        "team": "away",
+        "number": 18,
+        "skin": 5,
+        "hair": "afro",
+        "shoe": 2,
+        "body": "center",
+        "x": 336.13,
+        "y": 245.99,
+        "width": 47.09,
+        "height": 68.61
+      },
+      {
+        "team": "home",
+        "number": 32,
+        "skin": 6,
+        "hair": "swept-back",
+        "shoe": 0,
+        "body": "guard",
+        "x": 476.44,
+        "y": 252.19,
+        "width": 41.86,
+        "height": 61.45
+      },
+      {
+        "team": "away",
+        "number": 60,
+        "skin": 7,
+        "hair": "bun",
+        "shoe": 1,
+        "body": "wing",
+        "x": 612.41,
+        "y": 249.24,
+        "width": 44.46,
+        "height": 64.87
+      },
+      {
+        "team": "referee",
+        "number": null,
+        "skin": 0,
+        "hair": "buzz",
+        "shoe": 2,
+        "body": "center",
+        "x": 104.39,
+        "y": 255.57,
+        "width": 42.11,
+        "height": 60.39
+      }
+    ],
+    "renderer": {
+      "frame": 3,
+      "calls": 35,
+      "triangles": 50931,
+      "points": 0,
+      "lines": 12
+    },
+    "programs": 14,
+    "crowdCount": 290
+  },
+  "errors": [],
+  "failedResponses": [],
+  "blockedExternalRequests": [],
+  "requests": [
+    "/workout/island/assets/athlete-body-v22/hair/afro.glb",
+    "/workout/island/assets/athlete-body-v22/hair/bun.glb",
+    "/workout/island/assets/athlete-body-v22/hair/buzz.glb",
+    "/workout/island/assets/athlete-body-v22/hair/crop.glb",
+    "/workout/island/assets/athlete-body-v22/hair/curls.glb",
+    "/workout/island/assets/athlete-body-v22/hair/quiff.glb",
+    "/workout/island/assets/athlete-body-v22/hair/side-part.glb",
+    "/workout/island/assets/athlete-body-v22/hair/swept-back.glb",
+    "/workout/island/assets/hoops-v241/body/models/center.glb",
+    "/workout/island/assets/hoops-v241/body/models/guard.glb",
+    "/workout/island/assets/hoops-v241/body/models/wing.glb",
+    "/workout/island/design/athlete-body-v2/runtime/motion.mjs",
+    "/workout/island/design/hoops-look-v1/preview.css",
+    "/workout/island/design/hoops-look-v1/preview.html",
+    "/workout/island/design/hoops-look-v1/preview.html?format=png",
+    "/workout/island/design/hoops-look-v1/preview.mjs",
+    "/workout/island/design/hoops-look-v1/textures/court-markings.png",
+    "/workout/island/design/hoops-look-v1/textures/court-markings.webp",
+    "/workout/island/design/hoops-look-v1/textures/crowd.png",
+    "/workout/island/design/hoops-look-v1/textures/crowd.webp",
+    "/workout/island/design/hoops-look-v1/textures/hair-detail.png",
+    "/workout/island/design/hoops-look-v1/textures/hair-detail.webp",
+    "/workout/island/design/hoops-look-v1/textures/kit-away.png",
+    "/workout/island/design/hoops-look-v1/textures/kit-away.webp",
+    "/workout/island/design/hoops-look-v1/textures/kit-home.png",
+    "/workout/island/design/hoops-look-v1/textures/kit-home.webp",
+    "/workout/island/design/hoops-look-v1/textures/kit-referee.png",
+    "/workout/island/design/hoops-look-v1/textures/kit-referee.webp",
+    "/workout/island/design/hoops-look-v1/textures/net.png",
+    "/workout/island/design/hoops-look-v1/textures/net.webp",
+    "/workout/island/design/hoops-look-v1/textures/numbers.png",
+    "/workout/island/design/hoops-look-v1/textures/numbers.webp",
+    "/workout/island/design/hoops-look-v1/textures/parquet-dark.png",
+    "/workout/island/design/hoops-look-v1/textures/parquet-dark.webp",
+    "/workout/island/design/hoops-look-v1/textures/parquet-light.png",
+    "/workout/island/design/hoops-look-v1/textures/parquet-light.webp",
+    "/workout/island/design/hoops-look-v1/textures/scoreboard.png",
+    "/workout/island/design/hoops-look-v1/textures/scoreboard.webp",
+    "/workout/island/design/hoops-look-v1/textures/shoes.png",
+    "/workout/island/design/hoops-look-v1/textures/shoes.webp",
+    "/workout/island/design/hoops-look-v1/textures/skin-tones.png",
+    "/workout/island/design/hoops-look-v1/textures/skin-tones.webp",
+    "/workout/island/design/hoops-look-v1/textures/socks.png",
+    "/workout/island/design/hoops-look-v1/textures/socks.webp",
+    "/workout/island/design/hoops-look-v1/tools/appearance.mjs",
+    "/workout/island/design/hoops-look-v1/tools/idle-pose.json",
+    "/workout/island/design/hoops-look-v1/tools/load-base.mjs",
+    "/workout/island/design/hoops-look-v1/tools/venue.mjs",
+    "/workout/island/minigames/athlete-body-v22.mjs",
+    "/workout/island/minigames/athlete-body.mjs",
+    "/workout/island/minigames/hoops-look-v249.mjs",
+    "/workout/island/vendor/BufferGeometryUtils.js",
+    "/workout/island/vendor/GLTFLoader.js",
+    "/workout/island/vendor/SkeletonUtils.js",
+    "/workout/island/vendor/three.module.js"
+  ],
+  "geometryInvariants": {
+    "boneCount": 18,
+    "positionsUnchanged": true,
+    "indexUnchanged": true,
+    "rigUnchanged": true,
+    "variants": [
+      {
+        "tone": 0,
+        "hair": 0
+      },
+      {
+        "tone": 1,
+        "hair": 1
+      },
+      {
+        "tone": 2,
+        "hair": 2
+      },
+      {
+        "tone": 3,
+        "hair": 3
+      },
+      {
+        "tone": 4,
+        "hair": 4
+      },
+      {
+        "tone": 5,
+        "hair": 5
+      },
+      {
+        "tone": 6,
+        "hair": 6
+      },
+      {
+        "tone": 7,
+        "hair": 7
+      }
+    ]
+  },
+  "dynamicNumbersRasterChanged": true,
+  "liveScoreboard": {
+    "first": true,
+    "unchanged": false,
+    "changed": true,
+    "versionBefore": 2,
+    "versionAfter": 3
+  },
+  "screenshots": [
+    "light-front.png",
+    "light-back.png",
+    "dark-front.png",
+    "dark-back.png"
+  ],
+  "visualReviewRecord": "VISUAL_REVIEW.md",
+  "limitations": [
+    "No physical phone, audio input, full game integration, or athlete-body-v4 was tested."
+  ]
+}

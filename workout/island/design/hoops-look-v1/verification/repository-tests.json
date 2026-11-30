@@ -1,0 +1,32 @@
+{
+  "tests": 4990,
+  "pass": 4868,
+  "fail": 1,
+  "skipped": 121,
+  "cancelled": 0,
+  "todo": 0,
+  "status": "completed",
+  "command": "npm test",
+  "exitCode": 1,
+  "nodeVersion": "v24.19.0",
+  "durationMs": 974533.181061,
+  "baseMain": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "trackedBaseFilesUnchanged": true,
+  "failure": {
+    "file": "tests/workout-camera-v1.test.mjs",
+    "line": 208,
+    "name": "the pack replay: its own 140 checks pass against the wired modules",
+    "reason": "The assertion requires TAP text # pass 140 / # fail 0. The nested tests all passed but Node emitted the spec reporter text instead.",
+    "nestedTests": 140,
+    "nestedPass": 140,
+    "nestedFail": 0
+  },
+  "targetedRetry": {
+    "command": "NODE_OPTIONS='--test-reporter=tap' node --test tests/workout-camera-v1.test.mjs",
+    "exitCode": 0,
+    "tests": 16,
+    "pass": 16,
+    "fail": 0
+  },
+  "fullSuiteRepeatedWithTap": false
+}

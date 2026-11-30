@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "generator": "tools/build_textures.py",
+  "seed": "analytic, no random source",
+  "baseMain": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "teams": {
+    "home": {
+      "primary": "#113fc2",
+      "trim": "#fffdf0",
+      "numberInk": "#fffdf0",
+      "stripeCount": 2
+    },
+    "away": {
+      "primary": "#ffe14a",
+      "trim": "#101d39",
+      "numberInk": "#101d39",
+      "stripeCount": 2
+    }
+  },
+  "skinTones": [
+    "#f3cfad",
+    "#e2b58e",
+    "#cc976f",
+    "#b17a54",
+    "#935e40",
+    "#75462f",
+    "#573323",
+    "#382218"
+  ],
+  "hairstyles": [
+    "buzz",
+    "crop",
+    "side-part",
+    "quiff",
+    "curls",
+    "afro",
+    "swept-back",
+    "bun"
+  ],
+  "textures": [
+    {
+      "id": "kit-home",
+      "group": "home",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "Front jersey top-left, back top-right; full-length trousers front/back in bottom 128 pixels. Separate dynamic number layer.",
+      "colorSpace": "srgb",
+      "png": "textures/kit-home.png",
+      "webp": "textures/kit-home.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 6443,
+          "sha256": "38d8f52b23224ad48edb6f284e01cc47b15a255d97b60cc78efd751ee6380c08"
+        },
+        "webp": {
+          "bytes": 748,
+          "sha256": "500f46e6779e7be5c135214a941902676e27c59a2a26ec94aaa76a4e1320688d"
+        }
+      }
+    },
+    {
+      "id": "kit-away",
+      "group": "away",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "Front jersey top-left, back top-right; full-length trousers front/back in bottom 128 pixels. Separate dynamic number layer.",
+      "colorSpace": "srgb",
+      "png": "textures/kit-away.png",
+      "webp": "textures/kit-away.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 6340,
+          "sha256": "d601bdba4d17e46a448f6f23731fa4fe150a7bd4c3c9951b50abb7875494be70"
+        },
+        "webp": {
+          "bytes": 568,
+          "sha256": "7bb191f72075c5df6530a44564c82307f2d6b4cb52bec86c672f6f6dce398594"
+        }
+      }
+    },
+    {
+      "id": "kit-referee",
+      "group": "official",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "Front jersey top-left, back top-right; full-length trousers front/back in bottom 128 pixels. Separate dynamic number layer.",
+      "colorSpace": "srgb",
+      "png": "textures/kit-referee.png",
+      "webp": "textures/kit-referee.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 7662,
+          "sha256": "ca9255c40b34f3c677c71adfa19e69fbd5f224bb5f783eda1d95ce3d6041459d"
+        },
+        "webp": {
+          "bytes": 538,
+          "sha256": "1070e52e2cc8b89237b13cc6e81baa4058a3e422a3ef241f956deb20fe369674"
+        }
+      }
+    },
+    {
+      "id": "numbers",
+      "group": "shared",
+      "size": [
+        480,
+        128
+      ],
+      "purpose": "Ten transparent number glyphs; 5 columns x 2 rows, 96 x 64 cells.",
+      "colorSpace": "srgb",
+      "png": "textures/numbers.png",
+      "webp": "textures/numbers.webp",
+      "alpha": true,
+      "webpLossless": true,
+      "grid": [
+        5,
+        2
+      ],
+      "files": {
+        "png": {
+          "bytes": 725,
+          "sha256": "c6f944d3fdd9175343a8a666f694f5249256ba4740dd06130393c13b7b133570"
+        },
+        "webp": {
+          "bytes": 186,
+          "sha256": "a1f14a3b27de16ca4a058837ffe000ee8548bcf6acbb0a3a68b7a47c58a8f66d"
+        }
+      }
+    },
+    {
+      "id": "shoes",
+      "group": "shared",
+      "size": [
+        384,
+        256
+      ],
+      "purpose": "Three generic basketball sneaker designs, 3 x 1 cells.",
+      "colorSpace": "srgb",
+      "png": "textures/shoes.png",
+      "webp": "textures/shoes.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "grid": [
+        3,
+        1
+      ],
+      "files": {
+        "png": {
+          "bytes": 2186,
+          "sha256": "09aae89887f1e1e87acdadcda73c1c6257417f3c406d0e2edb0ecda3ab177cbf"
+        },
+        "webp": {
+          "bytes": 736,
+          "sha256": "9194f8b2e9bd935f5519852455f785618868f2ddf02ed7dec146206573a9f2b4"
+        }
+      }
+    },
+    {
+      "id": "socks",
+      "group": "shared",
+      "size": [
+        256,
+        128
+      ],
+      "purpose": "Crew socks with two bands; two 128 x 128 cells.",
+      "colorSpace": "srgb",
+      "png": "textures/socks.png",
+      "webp": "textures/socks.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "grid": [
+        2,
+        1
+      ],
+      "files": {
+        "png": {
+          "bytes": 383,
+          "sha256": "6be262375b84dc61c4168373b09c37ae9ae59860746b19bd3da13268770b723e"
+        },
+        "webp": {
+          "bytes": 90,
+          "sha256": "0a7af0dfdf886653db0cc8cbb0bd153ca3ff3d77f00939dab28b6e12a074443c"
+        }
+      }
+    },
+    {
+      "id": "skin-tones",
+      "group": "appearance",
+      "size": [
+        512,
+        256
+      ],
+      "purpose": "Eight individually selectable tones, 4 x 2 cells. No snapping to the old six-tone palette.",
+      "colorSpace": "srgb",
+      "png": "textures/skin-tones.png",
+      "webp": "textures/skin-tones.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "grid": [
+        4,
+        2
+      ],
+      "files": {
+        "png": {
+          "bytes": 3376,
+          "sha256": "1bd9129357c1a64ca4883ce08d5d7b97fcb57f948430906da1e3a6c56f0f8d51"
+        },
+        "webp": {
+          "bytes": 3076,
+          "sha256": "95a3821196d4f3c349c6b6d87f58d628f4a7ba1a929a5689ee1c2cab0084c11a"
+        }
+      }
+    },
+    {
+      "id": "hair-detail",
+      "group": "appearance",
+      "size": [
+        512,
+        256
+      ],
+      "purpose": "Eight texture finishes, paired with existing Head-attached hairstyle caps. 4 x 2 cells.",
+      "colorSpace": "srgb",
+      "png": "textures/hair-detail.png",
+      "webp": "textures/hair-detail.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "grid": [
+        4,
+        2
+      ],
+      "files": {
+        "png": {
+          "bytes": 2252,
+          "sha256": "707f03d0635dd1aeccb66b86be4bf8b4d3c0977b40cbb80a0363a752be37fdf8"
+        },
+        "webp": {
+          "bytes": 1148,
+          "sha256": "ab431de099b087cb7bd97eb9579147831eae21c99fcd422f34014ee04c961af3"
+        }
+      }
+    },
+    {
+      "id": "parquet-light",
+      "group": "court-light",
+      "size": [
+        1024,
+        512
+      ],
+      "purpose": "Bare full-court parquet, 28.65 x 15.24 metres. Pair with court-markings.",
+      "colorSpace": "srgb",
+      "png": "textures/parquet-light.png",
+      "webp": "textures/parquet-light.webp",
+      "alpha": false,
+      "webpLossless": false,
+      "files": {
+        "png": {
+          "bytes": 65096,
+          "sha256": "b00cbbbbcd849d6809f2c93f27789472c8246271f6d97ce6ee822850fe7b9d87"
+        },
+        "webp": {
+          "bytes": 12718,
+          "sha256": "edf3fe71fa24b012b9e9b2c4dd39a8a8f0822612050016113eac23f37ecfcbc0"
+        }
+      }
+    },
+    {
+      "id": "parquet-dark",
+      "group": "court-dark",
+      "size": [
+        1024,
+        512
+      ],
+      "purpose": "Bare full-court parquet, 28.65 x 15.24 metres. Pair with court-markings.",
+      "colorSpace": "srgb",
+      "png": "textures/parquet-dark.png",
+      "webp": "textures/parquet-dark.webp",
+      "alpha": false,
+      "webpLossless": false,
+      "files": {
+        "png": {
+          "bytes": 69365,
+          "sha256": "7c46de53bbd79dddaef34063c1487cbc9b4a264100040af9b47706e88ea68518"
+        },
+        "webp": {
+          "bytes": 9428,
+          "sha256": "a110f3848efbdc24eb5b15915888d5479253d7a9c23da36cdf41a23261b8e0a1"
+        }
+      }
+    },
+    {
+      "id": "court-markings",
+      "group": "court-shared",
+      "size": [
+        1024,
+        512
+      ],
+      "purpose": "Transparent paint and lines calibrated to data/config.json court. Visually reinforced 8.5 cm lines.",
+      "colorSpace": "srgb",
+      "png": "textures/court-markings.png",
+      "webp": "textures/court-markings.webp",
+      "alpha": true,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 56196,
+          "sha256": "ad9d5f5fa781247ffd67e05669d5de95275c244fe022639bf7a9c3cfff41a9b4"
+        },
+        "webp": {
+          "bytes": 13466,
+          "sha256": "ad9c228754e9c6fdbd7c59f3b40f42d116b88d0f61f8a0b108248b870d3f73fd"
+        }
+      }
+    },
+    {
+      "id": "crowd",
+      "group": "venue",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "Sixteen original seated/cheering illustrated spectators of varied stature and appearance. 4 x 4 cells.",
+      "colorSpace": "srgb",
+      "png": "textures/crowd.png",
+      "webp": "textures/crowd.webp",
+      "alpha": true,
+      "webpLossless": true,
+      "grid": [
+        4,
+        4
+      ],
+      "files": {
+        "png": {
+          "bytes": 12234,
+          "sha256": "5f1c9aabe5b29f548473a3c94636a6d75afe8f82024d4f5d4f8db9c759ad678f"
+        },
+        "webp": {
+          "bytes": 4228,
+          "sha256": "765b409299f06136a89171873d6d7ed2101e2b1bdaf288ba08fb4c4b86090993"
+        }
+      }
+    },
+    {
+      "id": "scoreboard",
+      "group": "venue",
+      "size": [
+        512,
+        256
+      ],
+      "purpose": "Original scoreboard background and sample 48/36, 02:18, 24. Runtime must use live score data.",
+      "colorSpace": "srgb",
+      "png": "textures/scoreboard.png",
+      "webp": "textures/scoreboard.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 1607,
+          "sha256": "309d7e628f01b257f75d584662f556cfb2edea4a3cf5b7b7224237751d1ce85e"
+        },
+        "webp": {
+          "bytes": 516,
+          "sha256": "f47da1e12828264258adf96a84a53c2d6e35ee607b7b6f7ecc311a1ff4f51125"
+        }
+      }
+    },
+    {
+      "id": "net",
+      "group": "venue",
+      "size": [
+        256,
+        256
+      ],
+      "purpose": "Seamless alpha diamond net. Cylinder/cone side, open ends; alphaTest .35, DoubleSide.",
+      "colorSpace": "srgb",
+      "png": "textures/net.png",
+      "webp": "textures/net.webp",
+      "alpha": true,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 2463,
+          "sha256": "bc08e0784820f4a3578ac3be7e8bba69513615fee8b2cf443175f2c374615485"
+        },
+        "webp": {
+          "bytes": 270,
+          "sha256": "20cf7c26a515822ad7105f0ec506c8a1cbf61ed079e4e385fa364083ac28b3c8"
+        }
+      }
+    },
+    {
+      "id": "fabric-normal",
+      "group": "shared",
+      "size": [
+        128,
+        128
+      ],
+      "purpose": "Optional subtle cloth tangent normal; linear data, disable beyond 85 px players.",
+      "colorSpace": "linear",
+      "png": "textures/fabric-normal.png",
+      "webp": "textures/fabric-normal.webp",
+      "alpha": false,
+      "webpLossless": true,
+      "files": {
+        "png": {
+          "bytes": 304,
+          "sha256": "8d5f0bb40bd15809a896616669ee618261a2f5be51fd3b991f86f8c2ab05d614"
+        },
+        "webp": {
+          "bytes": 92,
+          "sha256": "3e72c3de3d375ad73ba9424d06c3bbe4ef97db4cc4f175563b1b3f96e56f620d"
+        }
+      }
+    }
+  ],
+  "previewPose": "tools/idle-pose.json",
+  "layout": {
+    "kit": {
+      "front": [
+        0,
+        0,
+        256,
+        384
+      ],
+      "back": [
+        256,
+        0,
+        256,
+        384
+      ],
+      "shortsFront": [
+        0,
+        384,
+        256,
+        128
+      ],
+      "shortsBack": [
+        256,
+        384,
+        256,
+        128
+      ]
+    },
+    "atlasOrigin": "top-left in PNG; TextureLoader.flipY=true",
+    "courtMeters": [
+      28.65,
+      15.24
+    ],
+    "floorY": 0.008,
+    "rimX": 12.75,
+    "rimY": 3.05
+  }
+}

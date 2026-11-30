@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'none'; object-src 'none'; media-src 'none'">
+<title>כדורסל · חבילת מראה 1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="preview.css">
+<canvas id="stage" aria-label="שתי קבוצות, שופט, פרקט ויציע במרחק משחק"></canvas>
+<nav aria-label="בחירת תצוגה">
+  <strong>מראה כדורסל</strong>
+  <button data-view="light-front" aria-pressed="true">בהיר · חזה</button>
+  <button data-view="light-back" aria-pressed="false">בהיר · גב</button>
+  <button data-view="dark-front" aria-pressed="false">כהה · חזה</button>
+  <button data-view="dark-back" aria-pressed="false">כהה · גב</button>
+  <button id="format" aria-label="החלפת פורמט מרקמים">WebP</button>
+</nav>
+<p id="status" role="status">טוענים את התצוגה המקומית</p>
+<p class="caption">בית כחול · חוץ צהוב · גוף קיים · מספרים לפי שחקן</p>
+<script type="module" src="preview.mjs"></script>
+</html>
