@@ -1,0 +1,258 @@
+diff --git a/workout/island/minigames/kids-adaptive.mjs b/workout/island/minigames/kids-adaptive.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/kids-adaptive.mjs
+@@ -0,0 +1,46 @@
++/** Per-game adaptive steps. Optional save subformat: older builds ignore the extra field. */
++import {adaptiveEase,kidsLevelEnabled} from './kids-level.mjs';
++import {getRacingStage} from './racing-tracks.mjs';
++const object=x=>Boolean(x)&&typeof x==='object'&&!Array.isArray(x);
++const integer=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
++export function adaptiveEnabled(search=globalThis.location?.search||''){
++ const q=new URLSearchParams(search);return kidsLevelEnabled(search)&&q.get('kidsPatches')!=='0'&&q.get('kidsAdaptive')!=='0';
++}
++export const initialAdaptive=()=>({v:1,games:{}});
++export function validAdaptive(value,ids){
++ return object(value)&&value.v===1&&Object.keys(value).length===2&&object(value.games)&&Object.entries(value.games).every(([id,r])=>
++  ids.includes(id)&&object(r)&&Object.keys(r).length===3&&integer(r.step,2)&&integer(r.losses,1)&&integer(r.wins,2)&&!(r.losses&&r.wins));
++}
++export function easeFor(state,id,search){return adaptiveEnabled(search)?state.kidsAdaptive?.games[id]?.step||0:0;}
++/** A consumed streak is cleared: four losses mean two steps, never three overlapping pairs. */
++export function recordAdaptive(state,id,outcome,search){
++ if(!adaptiveEnabled(search)||!['win','lose'].includes(outcome))return false;
++ state.kidsAdaptive??=initialAdaptive();
++ const previous=state.kidsAdaptive.games[id]||{step:0,losses:0,wins:0},won=outcome==='win';
++ let losses=won?0:previous.losses+1,wins=won?previous.wins+1:0;
++ const step=adaptiveEase(previous.step,Array(won?wins:losses).fill(won));
++ if(losses===2||wins===3){losses=0;wins=0;}
++ state.kidsAdaptive.games[id]={step,losses,wins};return true;
++}
++/** Clone only for an active ease step. Economy, stages, clocks and result contracts stay intact. */
++export function adaptiveBalance(id,base,step){
++ const s=Math.max(0,Math.min(2,Math.round(step)||0));if(!s||!base)return base;
++ const b=structuredClone(base),levels=b.levels||[];
++ if(id==='tennis')for(const l of levels){l.speed*=.96**s;l.missChance=Math.min(.45,l.missChance+.015*s);l.timingWindow+=.025*s;}
++ if(id==='alienDefense')for(const l of levels){l.boltSeconds*=1.12**s;l.boltSpeed*=.96**s;}
++ if(id==='navalDuel'){
++  b.combat.enemyFireSeconds*=1.12**s;
++  for(const l of levels){l.enemyAimError*=1.08**s;if(l.enemyTactics)l.enemyTactics.fireSeconds*=1.12**s;}
++ }
++ if(id==='streetSlam')b.league.baseLevel-=3*s;
++ if(id==='fireRescue')for(const l of levels)l.growthPerSecond*=.94**s;
++ if(id==='soccer')for(const l of levels){l.speed*=.97**s;l.pressure*=.95**s;l.keeper*=.96**s;}
++ if(id==='alpineRush')for(const l of levels)for(const ai of l.ai||[])ai.speed*=.98**s;
++ if(id==='catchCriminal')for(const l of levels){l.flee*=.95**s;l.aimHelp+=.1*s;if(l.chase)l.chase.crimSpeed*=.97**s;}
++ return b;
++}
++export function adaptiveRace(league,stage,step){
++ if(!step)return league?{league}:{};
++ const base=league?.stageOverride||getRacingStage(stage),override={...base,aiCorner:(base.aiCorner??getRacingStage(stage).aiCorner)*(.97**step)};
++ return league?{league:{...league,stageOverride:override}}:{adaptiveRace:override};
++}
+diff --git a/workout/island/engine/persistence.mjs b/workout/island/engine/persistence.mjs
+--- a/workout/island/engine/persistence.mjs
++++ b/workout/island/engine/persistence.mjs
+@@ -17,6 +17,8 @@
+ import {initialHoops,validHoops,migrateHoops,mergeHoops} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-29';
+ import {createLeague,validLeague,mergeLeague,normalizeLeague} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-29';
+ 
++import {initialAdaptive,validAdaptive,adaptiveEnabled} from '../minigames/kids-adaptive.mjs';
++
+ export const CURRENT_VERSION = 19;
+ export const STORAGE_KEY = 'island.v1';
+ const clone = value => JSON.parse(JSON.stringify(value));
+@@ -38,6 +40,7 @@
+     nextId: 1, playSeconds: 0, createdAt: now, updatedAt: now,
+     ...initialActivity(data,now),tennisDifficulty:'easy',soccerCard,soccerRoster:initialSoccerRoster(players,soccerCard,data.config.minigames.soccer),
+     hoops:initialHoops(data.config.minigames.streetSlam),islandRacingLeague:createLeague(),
++    ...(adaptiveEnabled()?{kidsAdaptive:initialAdaptive()}:{}),
+   },data);
+ }
+ 
+@@ -118,6 +121,7 @@
+   if (!isObject(value)) return { ok: false, reason: 'reason.invalid' };
+   // A present damaged optional subformat cannot disappear through JSON cloning.
+   if (Object.hasOwn(value,'readyPlan') && value.readyPlan === undefined) return {ok:false,reason:'reason.invalid'};
++  if (Object.hasOwn(value,'kidsAdaptive') && value.kidsAdaptive === undefined) return {ok:false,reason:'reason.invalid'};
+   let state;
+   try { state = clone(value); } catch { return { ok: false, reason: 'reason.invalid' }; }
+   if (state.version == null && Array.isArray(state.buildings)) state.version = 1;
+@@ -146,10 +150,14 @@
+   // The racing league is its own versioned object inside schema 19; a save without it starts a fresh league.
+   if (!Object.hasOwn(state,'islandRacingLeague')) state.islandRacingLeague = createLeague();
+   else normalizeLeague(state.islandRacingLeague);   // racing-deep-m6: additive fill of a league saved by an older build (ers level, new table rows), version stays 19
++  // Additive v19 subformat: absence in an older save initializes empty per-game streaks.
++  // Rollback does not create the field; an existing valid field is preserved in either mode.
++  const adaptiveMigrated=adaptiveEnabled()&&!Object.hasOwn(state,'kidsAdaptive');
++  if(adaptiveMigrated)state.kidsAdaptive=initialAdaptive();
+   const validation = validateSave(state, data, registry);
+   if(!validation.ok)return validation;
+   const repairedHarbors=repairHarbors(state,registry,data.featureFlags);
+-  return {ok:true,state,migrated:fromVersion!==CURRENT_VERSION,repairedHarbors};
++  return {ok:true,state,migrated:fromVersion!==CURRENT_VERSION||adaptiveMigrated,repairedHarbors};
+ }
+ 
+ export function validateSave(state, data, registry) {
+@@ -196,6 +204,7 @@
+   if (!validActivity(state,data,registry)) return invalid();
+   if (!validHoops(state.hoops,data.config.minigames.streetSlam)) return invalid();
+   if (!validLeague(state.islandRacingLeague)) return invalid();
++  if(Object.hasOwn(state,'kidsAdaptive')&&!validAdaptive(state.kidsAdaptive,Object.keys(data.config.minigameLevels||{})))return invalid();
+   return { ok: true };
+ }
+ 
+diff --git a/workout/island/engine/engine.mjs b/workout/island/engine/engine.mjs
+--- a/workout/island/engine/engine.mjs
++++ b/workout/island/engine/engine.mjs
+@@ -24,6 +24,8 @@
+ import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-29';
+ import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-29';
+ import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-29';
++
++import {easeFor,recordAdaptive,adaptiveBalance,adaptiveRace} from '../minigames/kids-adaptive.mjs';
+ 
+ const clone = value => JSON.parse(JSON.stringify(value));
+ 
+@@ -490,6 +492,11 @@
+     if(id==='soccer'){if(ctx.drill&&!['targets','penalties','cones'].includes(ctx.drill))return {ok:false,reason:'reason.invalid'};ctx.difficulty=state.soccerCard.difficulty;ctx.soccerCard=clone(state.soccerCard);ctx.role=state.soccerRoster.role;
+       // League ladder (29/10/2026): the match number decides the difficulty, the child always plays in the field.
+       const league=leagueMatch(data.config.minigames.soccer,ctx.level);if(league.leagues&&!ctx.drill){if(ctx.level>league.total)ctx.level=league.total;ctx.difficulty=league.difficulty;ctx.role='field';}}
++    const adaptiveStep=easeFor(state,id);
++    ctx.adaptiveStep=adaptiveStep;
++    ctx.adaptiveBalance=adaptiveStep?adaptiveBalance(id,config.minigames[id],adaptiveStep):null;
++    if(id==='islandRacing')Object.assign(ctx,adaptiveRace(ctx.league,stage,adaptiveStep));
++    const recordOutcome=outcome=>{if(config.minigameLevels?.[id])recordAdaptive(state,id,outcome);};
+     const finish = (raw, cancelled = false) => {
+       if (ended) return { ok: false, reason: 'reason.duplicate' };
+       let result;
+@@ -500,6 +507,7 @@
+         ended = true; activeMinigame = null; session?.dispose?.(); ctx.spendPlayTime(Math.max(0, now() - startedAt) / 60000);
+         const league = leagueApply(state.islandRacingLeague, { order: lr.order, fastestLapId: lr.fastestLapId });
+         result = Object.freeze({ outcome: lr.outcome, score: lr.score, money: 0, parts: 0, stars: 0, stage, league: Object.freeze({ ...league, season: ctx.league.season, race: ctx.league.race, track: ctx.league.track, laps: ctx.league.laps, order: lr.order }) });
++        recordOutcome(result.outcome);
+         changed('racing-league', { id, result }); context.onFinish?.(result);
+         return { ok: true, result };
+       }
+@@ -520,6 +528,7 @@
+         if (!run) return { ok: false, reason: 'reason.invalid' };
+         ended = true; activeMinigame = null; session?.dispose?.(); ctx.spendPlayTime(Math.max(0, now() - startedAt) / 60000);
+         result = Object.freeze({ outcome: run.passed ? 'win' : 'lose', score: run.score, money: 0, parts: 0, stars: run.stars, stage, alpineLeague: Object.freeze(run) });
++        recordOutcome(result.outcome);if(adaptiveStep||state.kidsAdaptive)save();
+         notify('alpine-league', { id, result }); context.onFinish?.(result);
+         return { ok: true, result };
+       }
+@@ -543,6 +552,7 @@
+       ctx.spendPlayTime(Math.max(0, now() - startedAt) / 60000);
+       if (result) {
+         if(result.drill){const practice=result.drill.attempts>=config.minigames.soccer.training.drillAttempts?awardSoccerPractice(state,config.minigames.soccer,result.drill.kind,now()):{ok:false,reason:'soccer.practice.tryAgain'};result={...result,practice};changed('soccer-practice',{result});context.onFinish?.(result);return {ok:true,result};}
++        recordOutcome(result.outcome);
+         if(id==='fireRescue'&&result.certificate)recordFireCertificate(state.fireCertificates,stage,result.certificate);
+         if(id==='alienDefense'){const h=config.minigames.alienDefense.hangar;state.hangar.damage=Number.isSafeInteger(raw?.damage)?Math.max(0,Math.min(h.maxDamage,raw.damage)):state.hangar.damage;state.hangar.coins=Math.min(h.maxCoins,state.hangar.coins+(result.outcome==='win'?h.winCoins:h.lossCoins));if(result.outcome==='win')state.hangar.credits=Math.min(h.maxCoins,state.hangar.credits+1);}
+         if(id==='streetSlam'&&result.hoops){const credited=hoopsApply(state.hoops,result.hoops,config.minigames.streetSlam,now());result={...result,hoopsCredit:credited};}
+diff --git a/workout/island/extensions/tennis.mjs b/workout/island/extensions/tennis.mjs
+--- a/workout/island/extensions/tennis.mjs
++++ b/workout/island/extensions/tennis.mjs
+@@ -1,3 +1,3 @@
+ import {startTennis} from '../minigames/tennis-session.mjs?v=island-v2-20261107-29';
+ import {tennisResult} from '../minigames/tennis-result.mjs?v=island-v2-20261107-29';
+-export function install(registry,data){const balance=data.config.minigames.tennis;registry.registerMinigame({...data.extensions.tennis,start:ctx=>startTennis({...ctx,balance}),onResult:(raw,ctx)=>tennisResult(raw,ctx,balance)});}
++export function install(registry,data){const balance=data.config.minigames.tennis;registry.registerMinigame({...data.extensions.tennis,start:ctx=>startTennis({...ctx,balance:ctx.adaptiveBalance||balance}),onResult:(raw,ctx)=>tennisResult(raw,ctx,balance)});}
+diff --git a/workout/island/extensions/alien-defense.mjs b/workout/island/extensions/alien-defense.mjs
+--- a/workout/island/extensions/alien-defense.mjs
++++ b/workout/island/extensions/alien-defense.mjs
+@@ -5,7 +5,7 @@
+   const balance=data.config.minigames.alienDefense;
+   registry.registerMinigame({
+     ...data.extensions.alienDefense,
+-    start:ctx=>startAliens({...ctx,balance}),
++    start:ctx=>startAliens({...ctx,balance:ctx.adaptiveBalance||balance}),
+     onResult(raw,ctx) {
+       const level=balance.levels[ctx.level-1];
+       const maximum=level.scoreLimit;
+diff --git a/workout/island/extensions/naval-duel.mjs b/workout/island/extensions/naval-duel.mjs
+--- a/workout/island/extensions/naval-duel.mjs
++++ b/workout/island/extensions/naval-duel.mjs
+@@ -1,4 +1,4 @@
+ import {navalDifficulty} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-29';
+ import {startNaval} from '../minigames/naval.mjs?v=island-v2-20261107-29';
+ import {gameResult} from '../minigames/result.mjs?v=island-v2-20261107-29';
+-export function install(registry,data){const balance=data.config.minigames.navalDuel;registry.registerMinigame({...data.extensions.navalDuel,start:ctx=>startNaval({...ctx,balance,difficulty:navalDifficulty(ctx.engine)}),onResult:(raw,ctx)=>gameResult(raw,ctx,balance)});}
++export function install(registry,data){const balance=data.config.minigames.navalDuel;registry.registerMinigame({...data.extensions.navalDuel,start:ctx=>startNaval({...ctx,balance:ctx.adaptiveBalance||balance,difficulty:navalDifficulty(ctx.engine)}),onResult:(raw,ctx)=>gameResult(raw,ctx,balance)});}
+diff --git a/workout/island/extensions/street-slam.mjs b/workout/island/extensions/street-slam.mjs
+--- a/workout/island/extensions/street-slam.mjs
++++ b/workout/island/extensions/street-slam.mjs
+@@ -6,6 +6,6 @@
+   const balance=data.config.minigames.streetSlam;
+   if(!balance||!data.extensions.streetSlam)return;
+   registry.registerMinigame({...data.extensions.streetSlam,
+-    start:ctx=>startHoops({...ctx,balance}),
++    start:ctx=>startHoops({...ctx,balance:ctx.adaptiveBalance||balance}),
+     onResult:(raw,ctx)=>hoopsResult(raw,ctx,balance)});
+ }
+diff --git a/workout/island/extensions/fire-rescue.mjs b/workout/island/extensions/fire-rescue.mjs
+--- a/workout/island/extensions/fire-rescue.mjs
++++ b/workout/island/extensions/fire-rescue.mjs
+@@ -2,7 +2,7 @@
+ import {gameResult} from '../minigames/result.mjs?v=island-v2-20261107-29';
+ export function install(registry,data){
+   const balance=data.config.minigames.fireRescue;
+-  registry.registerMinigame({...data.extensions.fireRescue,start:ctx=>startFire({...ctx,balance}),onResult(raw,ctx){
++  registry.registerMinigame({...data.extensions.fireRescue,start:ctx=>startFire({...ctx,balance:ctx.adaptiveBalance||balance}),onResult(raw,ctx){
+     const result=gameResult(raw,ctx,balance);
+     if(result?.outcome==='lose'&&result.score===0&&raw.reason==='fireIdle')result.stars=1;
+     return result;
+diff --git a/workout/island/extensions/soccer.mjs b/workout/island/extensions/soccer.mjs
+--- a/workout/island/extensions/soccer.mjs
++++ b/workout/island/extensions/soccer.mjs
+@@ -4,5 +4,5 @@
+ export function install(registry,data) {
+   const balance=data.config.minigames.soccer;
+   registry.registerMinigame({...data.extensions.soccer,
+-    start:ctx=>startSoccer({...ctx,balance}),onResult:(raw,ctx)=>soccerResult(raw,ctx,balance)});
++    start:ctx=>startSoccer({...ctx,balance:ctx.adaptiveBalance||balance}),onResult:(raw,ctx)=>soccerResult(raw,ctx,balance)});
+ }
+diff --git a/workout/island/extensions/alpine-rush.mjs b/workout/island/extensions/alpine-rush.mjs
+--- a/workout/island/extensions/alpine-rush.mjs
++++ b/workout/island/extensions/alpine-rush.mjs
+@@ -1,5 +1,6 @@
+ import {runAlpineSession} from '../minigames/alpine-session.mjs?v=island-v2-20261107-29';
+ import {alpineResult} from '../minigames/alpine-result.mjs?v=island-v2-20261107-29';
++import {adaptiveBalance} from '../minigames/kids-adaptive.mjs';
+ import {balanceForPage} from '../minigames/alpine-v241.mjs?v=island-v2-20261107-29';
+ 
+ /** Alpine Rush snowboard race: same lifecycle and reward contract as the other island games.
+@@ -7,6 +8,6 @@
+ export function install(registry,data) {
+   const balance=balanceForPage(data.config.minigames.alpineRush);
+   registry.registerMinigame({...data.extensions.alpineRush,
+-    start:ctx=>runAlpineSession({...ctx,balance}),
++    start:ctx=>runAlpineSession({...ctx,balance:adaptiveBalance('alpineRush',balance,ctx.adaptiveStep)}),
+     onResult:(raw,ctx)=>alpineResult(raw,ctx,balance)});
+ }
+diff --git a/workout/island/extensions/catch-criminal.mjs b/workout/island/extensions/catch-criminal.mjs
+--- a/workout/island/extensions/catch-criminal.mjs
++++ b/workout/island/extensions/catch-criminal.mjs
+@@ -12,9 +12,9 @@
+   const v6=params.get('catchV6')!=='0';
+   registry.registerMinigame({...data.extensions.catchCriminal,
+     start:ctx=>{
+-      if(!v6||!ctx.canvas)return runCatchSession({...ctx,balance});
++      if(!v6||!ctx.canvas)return runCatchSession({...ctx,balance:ctx.adaptiveBalance||balance});
+       // v6 is loaded on demand so the island shell stays small; a load failure falls back to v5 (the proxy keeps the same session surface)
+-      return runCatchSession6Lazy({...ctx,balance});
++      return runCatchSession6Lazy({...ctx,balance:ctx.adaptiveBalance||balance});
+     },
+     onResult:(raw,ctx)=>gameResult(raw,ctx,balance)});
+ }
+diff --git a/workout/island/minigames/racing-session.mjs b/workout/island/minigames/racing-session.mjs
+--- a/workout/island/minigames/racing-session.mjs
++++ b/workout/island/minigames/racing-session.mjs
+@@ -34,7 +34,7 @@
+  let lastRank=0;
+  // racing-v24 (Roy after v23): the flags of this round (racing-v24.mjs); every one has an address value that brings v23 back
+  const v24=racingV24Flags(),v244=racingV244Flags(),v245=racingV245Flags(),v246=racingV246Flags(),v247=racingV247Flags(),v249=racingV249Flags(),v252=racingV252Flags(),slideOn=driftOn(v249,v24.turbo),cornerText=v249.text!=='old';   // racing-v24.9 (racing-v24-9.mjs): no tyre caption outside the pits, messages as a corner chip, the drift button   // racing-v24.7 (racing-v24-7.mjs): no automatic lift, tight corners, the v6 sounds   // racing-v24.4 (racing-v24-4.mjs): the pit sequence, the v5 edge/pit sounds, the idle engine, the overtake
+- const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
++ const model=createRacing({stage:ctx.level||1,seed:ctx.seed,difficulty:typeof ctx.difficulty==='string'?ctx.difficulty:'easy',config:{equipment:ctx.equipment,...(ctx.league?{drivers:ctx.league.drivers,stage:ctx.league.stageOverride}:ctx.adaptiveRace?{stage:ctx.adaptiveRace}:{}),walls:racingWallsOn(),offTrack:racingOffTrackOn()?offTrackConfig():false,feel:new URLSearchParams(globalThis.location?.search||'').get('racingFeel')!=='0',engine:engineOn,extraRivals:ctx.league?.extraRivals??fieldSize(Boolean(ctx.lite)),crash:new URLSearchParams(globalThis.location?.search||'').get('racingCrash')!=='0',shiftMap:new URLSearchParams(globalThis.location?.search||'').get('racingShiftMap')!=='0',ers:new URLSearchParams(globalThis.location?.search||'').get('racingErs')!=='0',ai:new URLSearchParams(globalThis.location?.search||'').get('racingAi')!=='0',grid:new URLSearchParams(globalThis.location?.search||'').get('racingGrid')!=='0',grind:new URLSearchParams(globalThis.location?.search||'').get('racingGrind')!=='0',topCap:new URLSearchParams(globalThis.location?.search||'').get('racingTopCap')!=='0',revShift:new URLSearchParams(globalThis.location?.search||'').get('racingRevShift')!=='0',crashFx:new URLSearchParams(globalThis.location?.search||'').get('racingCrashFx')!=='0',...v24PhysicsConfig(v24),pitAuto:pitAutoEnabled(),pitSeq:v244.pitSeq,...v245PhysicsConfig(v245),...v247PhysicsConfig(v247,v245.gears),...v249PhysicsConfig(v249,v24.turbo),...v252PhysicsConfig(v252)}});   // racing-v24.5 (racing-v24-5.mjs): tyre feel, carry, shoulder, gears
+  const {canvas,controls,status,t}=ctx;let lastInput={},frame,view,input,last=0,paused=false,disposed=false,finished=false,messageUntil=0,toastText='',renderError=null;
+  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
+  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};

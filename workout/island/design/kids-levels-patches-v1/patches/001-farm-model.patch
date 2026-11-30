@@ -1,0 +1,188 @@
+diff --git a/workout/island/tools/boar-headless.mjs b/workout/island/tools/boar-headless.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/tools/boar-headless.mjs
+@@ -0,0 +1,113 @@
++/** Headless farm campaign. Executes the production combat functions and hit-zone transforms.
++ * Only meshes, effects, DOM, sound and persistence are replaced. Node built-ins and the local
++ * Three math implementation are used; no WebGL context, WASM, timers or audio input. */
++import {readFileSync} from 'node:fs';
++import * as THREE from '../minigames/boar-island/vendor/three.module.js';
++import * as chain from '../minigames/boar-island/chain.mjs';
++import * as levels from '../minigames/boar-island/levels.mjs';
++import * as aim from '../minigames/boar-island/aim-v24.mjs';
++import * as fx from '../minigames/boar-island/weapon-fx.mjs';
++import {seededRandom} from '../minigames/context.mjs';
++const sourceURL=new URL('../minigames/boar-island/game.js',import.meta.url);
++const read=url=>readFileSync(url,'utf8');
++const stripImports=s=>s.replace(/^import\s+[\s\S]*?\sfrom\s+['"][^'"]+['"];?\s*\n/gm,'');
++const gameText=read(sourceURL),marker='const sceneIgnores=';
++if(!gameText.includes(marker))throw Error('Farm source boundary changed');
++const source=stripImports(gameText.slice(0,gameText.indexOf(marker)));
++const sharedGeometry=new THREE.BoxGeometry(1,1,1),materials=new Map();
++function mat(color='#ffffff',metal=.2,rough=.6,emissive=null,ei=1.8){const key=[color,metal,rough,emissive,ei].join();if(!materials.has(key))materials.set(key,new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,...(emissive?{emissive,emissiveIntensity:ei}:{})}));return materials.get(key);}
++function mesh(parent,geometry,material,pos=[0,0,0],scale=null,rot=null){const m=new THREE.Mesh(sharedGeometry,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);parent.add(m);return m;}
++const kit={clamp:THREE.MathUtils.clamp,damp:(a,b,h,dt)=>b+(a-b)*2**(-dt/h),TOUCH:true,QUALITY:'normal',HIGH:false,setQuality(){},setRenderer(){},mat,mesh,
++ geo:(key,make)=>key.startsWith('hm')?make():sharedGeometry,rb:()=>sharedGeometry,cyl:()=>sharedGeometry,cylZ:()=>sharedGeometry,cylX:()=>sharedGeometry,sph:()=>sharedGeometry,torus:()=>sharedGeometry,plate:()=>sharedGeometry,
++ radial:()=>null,T:()=>null,worn:(color,metal,rough,opts={})=>mat(color,metal,rough,opts.emissive,opts.ei),compact(){},compactTree(){},
++ shoreZ:x=>-12+Math.sin(x*.07)*3+Math.sin(x*.19+1.3)*1.2,
++ seaWave:(x,z,t)=>Math.sin(x*.14+t*1.3)*.22+Math.cos(z*.18-t)*.2+Math.sin(x*.4+z*.24+t*1.9)*.06};
++kit.groundY=(x,z)=>{const d=z-kit.shoreZ(x);return Math.max(-3.5,(d>0?d*.075:d*.09)+Math.sin(x*.31+z*.17)*.08+Math.max(0,z-14)*.05);};
++const creatureText=stripImports(read(new URL('../minigames/boar-island/creatures.js',import.meta.url))).replaceAll('export function','function');
++const creatureBindings={THREE,...kit};
++const factories=new Function(...Object.keys(creatureBindings),creatureText+'\nreturn {makeShark,makeManta,makeCrab,makeTurtle,makeLeviathan};')(...Object.values(creatureBindings));
++const noop=()=>{};
++function node(){const n={dataset:{},style:{},classList:{add:noop,remove:noop,toggle:noop},children:[],append:noop,remove:noop,setAttribute:noop,removeAttribute:noop,focus:noop,addEventListener:noop,querySelector:()=>n,querySelectorAll:()=>[],replaceChildren:noop};return n;}
++const overrides=`
++// Rendering effects consume no simulation randomness. Combat geometry keeps all transforms and zones.
++function emit(){} function sprite(){} function ring(){} function tracer(){} function bolt(){}
++function floatText(){} function explode(){} function splash(){} function splashSmall(){} function sandPuff(){}
++function shatter(){} function flashMuzzle(){} function ejectCasing(){} function fxRound(){}
++function fxNote(){} function announce(){} function toast(){} function buildWeaponBar(){} function showWeapon(){}
++function persist(){} function setMode(value){mode=value;} function completeWave(){mode='win';}
++function defeat(){releaseFire();mode='dead';}
++let modelFirstFail=null,modelHazards=0;
++const originalSpawn=spawn;
++spawn=function(...args){modelHazards++;return originalSpawn(...args);};
++sfx.play=()=>{};
++scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,1600);
++camera.rotation.order='YXZ';camera.position.set(0,8.6,24);camera.rotation.x=-.075;scene.add(camera);
++weather={set(){}};explosionLight=new THREE.PointLight();muzzleLight=new THREE.PointLight();
++for(const key of BASE_WEAPONS){const g=new THREE.Group(),muzzle=new THREE.Object3D();muzzle.position.set(0,-.7,-3);camera.add(muzzle);gunModels[key]={group:g,muzzles:[muzzle],flashes:[],port:muzzle,glow:new THREE.Object3D(),levelParts:[],muzzleIndex:0};}
++createTurrets();
++return {
++ start(stage,raw){loadSave(raw);beginWave(stage);camera.updateMatrixWorld(true);},
++ step(dt,input={}){
++  if(mode!=='battle')return;
++  if(input.aim){pointer.x=clamp(input.aim[0],-.95,.95);pointer.y=clamp(input.aim[1],-.85,.85);aimStick=null;}
++  else if(input.stick){const [x,y]=input.stick,mag=Math.min(1,Math.hypot(x,y)),v=stickMag(mag);aimStick??={sx:0,sy:0,precise:null};aimStick.vx=mag?x/mag*v:0;aimStick.vy=mag?y/mag*v:0;}
++  else aimStick=null;
++  if(input.weapon)switchWeapon(input.weapon);
++  setFiring(Boolean(input.firing),'button');
++  if(input.rocket)rocket();if(input.frost)frost();if(input.fury)activateFury();
++  elapsed+=dt;const before=hp;updateBattle(dt);if(hp<before&&modelFirstFail===null)modelFirstFail=waveTime;
++  camera.rotation.y=damp(camera.rotation.y,-pointer.x*.1,.12,dt);camera.rotation.x=damp(camera.rotation.x,-.075+pointer.y*.045,.12,dt);camera.updateMatrixWorld(true);
++ },
++ snapshot(){camera.updateMatrixWorld(true);return {stage:wave,seconds:waveTime,phase:mode,result:mode==='win'?'win':mode==='dead'?'lose':null,hp,maxHp:stats(save).hp,damage:damageTaken,firstFail:modelFirstFail,hazards:modelHazards,remaining:remaining(),shots:roundShots,hits:roundHits,killed,fury,
++  aim:[(pointer.x*.5+.5)*innerWidth,(-pointer.y*.5+.5)*innerHeight],
++  targets:screenTargets().map(({id,kind,x,y,zones})=>({id,kind,x,y,zones})),
++  weapons:WEAPON_ORDER.filter(k=>save.weapons[k]).map(key=>({key,family:fam(key),...wstate[key]})),current,
++  rocketCooldown,frostCooldown,frostTimer,furyTimer,save:JSON.parse(JSON.stringify(save))};},
++ debug:{spawn:(kind)=>spawn(kind),hurt:amount=>hurtPlayer(amount,null),killAll(){for(const e of [...enemies])damageEnemy(e,1e9,{explosive:true});},damage:(enemy,amount,opts)=>damageEnemy(enemy,amount,opts),heat:()=>wstate[current],weapon:()=>wsCache[current]}
++};`;
++const baseBindings={THREE,...kit,...chain,...levels,...aim,...fx,...factories,kidUx:()=>false,kidUxStyle:noop,kidSpeak:noop};
++let farmTuning={farmEnemyStats:s=>s,farmPlayerHp:hp=>hp,farmPlan:p=>p};
++try{farmTuning={...farmTuning,...await import('../minigames/boar-island/kids-farm.mjs')};}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;}
++/** Creates an isolated battle. Three geometry drawing is removed, while hit spheres and their hierarchy
++ * remain the production builders. The controlled input is the same stick/fire/weapon/ability interface. */
++export function createFarmModel({stage=1,seed=1,search='',save=chain.freshSave(),width=844,height=390}={}){
++ const r=seededRandom(seed),nodes=new Map(),document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:()=>node()},memory=new Map();
++ const scopeMath=Object.create(Math);scopeMath.random=r;
++ const tuning=Object.fromEntries(Object.entries(farmTuning).map(([key,fn])=>[key,(...args)=>fn(...args,search)]));
++ const bindings={...baseBindings,...tuning,Math:scopeMath,rand:(a,b)=>a+r()*(b-a),location:{search},window:{},document,localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},innerWidth:width,innerHeight:height,performance:{now:()=>0},structuredClone};
++ const m=new Function(...Object.keys(bindings),source+overrides)(...Object.values(bindings));m.start(stage,structuredClone(save));return m;
++}
++/** Fixed, conservative shopping policy: first-clear scripted rewards only, no boss reinforcements,
++ * replay income or medal assumptions. Starting 250 coins and each prior stage buy the next MG rank,
++ * then armor/cooling/rocket/turret in rotating order. All spend happens at production prices. */
++export function farmGear(stage){
++ const save=chain.freshSave();
++ for(let level=0;level<stage;level++){
++  if(level){for(const e of levels.levelPlan(level))save.coins+=levels.levelEnemyStats(e.kind,level).reward;save.coins+=chain.waveBonus(level);}
++  const mg=save.weapons.mg<10?'mg':save.weapons.mg2<10?'mg2':'mg3';
++  chain.buyWeapon(save,mg);
++  for(const key of ['armor','cooling','rocket','turret','frost'])chain.buyUpgrade(save,key);
++ }
++ return save;
++}
++/** Delayed, noisy screen-only child bot. Hidden hp/coordinates are never used to aim or choose targets. */
++export function playFarm({stage,seed,profile:p,search='',maxSeconds=600,save=farmGear(stage)}={}){
++ const m=createFarmModel({stage,seed,search,save}),r=seededRandom(seed*3167+19),dt=1/60;
++ let next=0,decision=null,held={firing:false},lost=0;
++ for(let frame=0;frame<maxSeconds*60;frame++){
++  const s=m.snapshot();if(s.result)break;
++  if(s.seconds>=next){next=s.seconds+p.reaction*(.8+.4*r());
++   if(decision){const dx=decision.x-s.aim[0],dy=decision.y-s.aim[1],d=Math.hypot(dx,dy),tilt=Math.min(1,d/45);held={firing:decision.fire,stick:d?[dx/d*tilt,dy/d*tilt]:[0,0]};}
++   const visible=s.targets.filter(t=>t.x>=0&&t.x<=844&&t.y>=0&&t.y<=390).sort((a,b)=>b.y-a.y),target=visible[0];
++   const fire=r()>p.miss;if(!fire)lost++;
++   decision=target?{x:target.x+(r()*2-1)*(4+9*p.noise),y:target.y+(r()*2-1)*(3+7*p.noise),fire}:null;
++   held.rocket=visible.length>=4&&s.rocketCooldown<=0&&r()>p.miss;
++   held.frost=visible.filter(t=>t.y>240).length>=3&&s.frostCooldown<=0&&r()>p.miss;
++   held.fury=s.fury>=100&&r()>p.miss;
++   const current=s.weapons.find(w=>w.key===s.current);
++   if(current?.overheated||current?.reload>0){const alt=s.weapons.filter(w=>w.key!==s.current&&!w.overheated&&w.reload<=0).at(-1);if(alt&&r()>p.miss)held.weapon=alt.key;}
++  }
++  m.step(dt,held);delete held.rocket;delete held.frost;delete held.fury;delete held.weapon;
++ }
++ const s=m.snapshot();return {win:s.result==='win',seconds:+s.seconds.toFixed(1),failAt:s.firstFail,errors:Math.round(s.damage/Math.max(1,s.maxHp)*10),hazards:s.hazards,note:s.result||'timeout',hp:s.hp,shots:s.shots,hits:s.hits,lostTaps:lost};
++}
+diff --git a/workout/island/minigames/boar-island/kids-farm.mjs b/workout/island/minigames/boar-island/kids-farm.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/boar-island/kids-farm.mjs
+@@ -0,0 +1,12 @@
++/** Farm balance proposal, reversible through either island URL flag. No save or profile reads. */
++export function farmPatchesEnabled(search=globalThis.location?.search||''){
++ const q=new URLSearchParams(search);return q.get('kidsPatches')!=='0'&&q.get('kidsLevel')!=='0';
++}
++export function farmFactors(stage,search){
++ if(!farmPatchesEnabled(search))return {hp:1,speed:1,damage:1,gap:1,wall:1};
++ const late=Math.max(0,Math.min(1,(stage-5)/25));
++ return {hp:.95-.3*late,speed:.95,damage:.85,gap:1.08,wall:1.05};
++}
++export function farmEnemyStats(stats,kind,stage,search){const f=farmFactors(stage,search);return {...stats,hp:Math.max(1,Math.round(stats.hp*f.hp)),speed:stats.speed*f.speed,damage:stats.damage*f.damage};}
++export function farmPlayerHp(hp,stage,search){return Math.round(hp*farmFactors(stage,search).wall);}
++export function farmPlan(plan,stage,search){const f=farmFactors(stage,search);return plan.map(e=>({...e,time:Math.round(e.time*f.gap*100)/100}));}
+diff --git a/workout/island/minigames/boar-island/game.js b/workout/island/minigames/boar-island/game.js
+--- a/workout/island/minigames/boar-island/game.js
++++ b/workout/island/minigames/boar-island/game.js
+@@ -2,6 +2,7 @@
+ // Fixed first-person beach turret vs. robot boars. All models, textures and sounds are generated in code.
+ import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-29';
+ import * as THREE from './vendor/three.module.js';
++import {farmEnemyStats,farmPlayerHp,farmPlan} from './kids-farm.mjs';
+ import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
+ import {createWorld} from './world.js';
+ import {createGuns} from './guns.js';
+@@ -439,7 +440,7 @@
+   boss=null;$('boss-hud').hidden=true;
+ }
+ function spawn(kind,at=null,lane=null){
+-  const e=makeEnemy(kind),s=CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave);
++  const e=makeEnemy(kind),s=farmEnemyStats(CAMPAIGN_ENABLED?levelEnemyStats(kind,wave):enemyStats(kind,wave),kind,wave);
+   Object.assign(e,s,{maxHp:s.hp,phase:rand(0,6.28),chill:0,attack:1.2,baseX:rand(-26,26),stride:0,fireTimer:rand(2,4),dmgAcc:0,lastNum:0,hurtUntil:0,state:'advance'});
+   if(e.turrets)for(const t of e.turrets)t.hp=t.maxHp=e.maxHp*.08;
+   const sc=e.root.scale.x;e.stopZ=kind==='mortar'?rand(-36,-28):kind==='drone'?rand(-16,-8):kind==='king'?-6:kind==='shark'?rand(-34,-24):kind==='manta'?rand(-46,-36):kind==='crab'?rand(-2.5,.5):kind==='turtle'?-9:kind==='leviathan'?-62:rand(-.5,1.5);
+@@ -851,8 +852,8 @@
+ // ---------- battle loop ----------
+ function beginWave(number=save.nextWave){
+   sandbox=false;
+-  clearBattlefield();for(const e of showcase)e.root.visible=false;wave=number;hp=stats(save).hp;lastStandUsed=false;lowWarned=false;fury=0;furyTimer=0;rocketCooldown=0;frostCooldown=0;frostTimer=0;waveTime=0;spawnIndex=0;killed=0;roundCoins=0;roundShots=0;roundHits=0;roundCrits=0;damageTaken=0;clearTimer=-1;turretTimers=[1,1.5];
+-  perk=selectedPerk;selectedPerk='';plan=CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
++  clearBattlefield();for(const e of showcase)e.root.visible=false;wave=number;hp=farmPlayerHp(stats(save).hp,wave);lastStandUsed=false;lowWarned=false;fury=0;furyTimer=0;rocketCooldown=0;frostCooldown=0;frostTimer=0;waveTime=0;spawnIndex=0;killed=0;roundCoins=0;roundShots=0;roundHits=0;roundCrits=0;damageTaken=0;clearTimer=-1;turretTimers=[1,1.5];
++  perk=selectedPerk;selectedPerk='';plan=farmPlan(CAMPAIGN_ENABLED?levelPlan(wave):wavePlan(wave),wave);if(!save.weapons[current])current='mg';resetWeaponState();showWeapon(current);buildWeaponBar();setMode('battle');
+   camera.position.set(0,8.6,24);$('scene').focus({preventScroll:true});
+   $('battle-hint').hidden=wave>2;
+   if(!LEGACY&&TOUCH)$('battle-hint').innerHTML=(AIMSTICK?(FIRE_V21?'מכוונים בג׳ויסטיק משמאל · יורים בכפתור הימני':'גררו משמאל כדי לכוון · לחצו על ירי')+' <span>מגע על המסך לא יורה</span>':'גררו כדי לכוון · החזיקו כדי לירות <span>הכפתורים למטה: נשק, טילים והקפאה</span>');$('battle-hint').classList.toggle('touch-hint',!LEGACY&&TOUCH);
+diff --git a/workout/island/minigames/boar-session.mjs b/workout/island/minigames/boar-session.mjs
+--- a/workout/island/minigames/boar-session.mjs
++++ b/workout/island/minigames/boar-session.mjs
+@@ -32,6 +32,7 @@
+   // Forward F's kill switches into the embedded campaign, including when launched from the island URL.
+   {const q=new URLSearchParams(globalThis.location?.search);for(const key of ['phoneFixes','phoneFixF'])if(q.has(key))url.searchParams.set(key,q.get(key));}
+   const urlFlags=new URLSearchParams(globalThis.location?.search);
++  for(const key of ['kidsPatches','kidsLevel'])if(urlFlags.has(key))url.searchParams.set(key,urlFlags.get(key));
+   // v25.3 quiet UI: the frame hides its words in battle unless the island URL says ?quietUi=0
+   if(urlFlags.get('quietUi')==='0')url.searchParams.set('quietUi','0');
+   const kidValue=urlFlags.get('kidUx'),selected=kidValue?.split(',')||[];
+diff --git a/workout/island/tools/kids-level-bots.mjs b/workout/island/tools/kids-level-bots.mjs
+--- a/workout/island/tools/kids-level-bots.mjs
++++ b/workout/island/tools/kids-level-bots.mjs
+@@ -191,4 +191,7 @@
+  const res=s.result||m.result;
+  return {win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
+ }};
++// ---- Farm defense (the embedded forty-stage campaign) ---------------------------------------------------------------
++import {playFarm} from './boar-headless.mjs';
++GAMES.farm={stages:[1,3,10,25,30,40],play:playFarm};
+ //@@NEXT

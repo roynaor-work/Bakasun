@@ -1,0 +1,95 @@
+diff --git a/workout/island/minigames/kids-patches-sports.mjs b/workout/island/minigames/kids-patches-sports.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/kids-patches-sports.mjs
+@@ -0,0 +1,23 @@
++/** Additional sports balance over the existing kids config. Values are resolved once by applyKidsLevel.
++ * The data retains the same objectives, rewards, controls, fleet and league grid. */
++export function tuneSports(games){
++ const h=games.streetSlam;
++ if(h)h.league.openingDiscount=6;
++ const n=games.navalDuel;
++ if(n){
++  for(const stage of [25,30]){
++   const level=n.levels[stage-1],row=n.battleV1.profiles.find(p=>p.throughStage===stage);
++   level.enemyLives=+(level.enemyLives*.72).toFixed(3);
++   if(stage===25)level.base.armor=.32;
++   row.timerScale=1;
++   row.enemyDamageScale=+(row.enemyDamageScale/Math.sqrt(.72)).toFixed(3);
++  }
++ }
++ return games;
++}
++/** Corner multipliers are shared by live race setup and the child simulation. */
++export function sportsRacingCorner(season,previous,search=globalThis.location?.search||''){
++ const q=new URLSearchParams(search);
++ if(q.get('kidsLevel')==='0'||q.get('kidsPatches')==='0')return previous;
++ return season === 2 ? .755 : previous;
++}
+diff --git a/workout/island/minigames/hoops-franchise.mjs b/workout/island/minigames/hoops-franchise.mjs
+--- a/workout/island/minigames/hoops-franchise.mjs
++++ b/workout/island/minigames/hoops-franchise.mjs
+@@ -86,7 +86,9 @@
+  });
+  const lineup=h.lineup.slice();
+  const ordered=[...lineup.map(id=>cards.find(c=>c.id===id)),...cards.filter(c=>!lineup.includes(c.id))];
+- const oppCards=generateRoster(opp.id,teamLevel(opp.id,c)+(c.league?.stageLevel??0.6)*(stage-1));
++ // Opening help fades out by stage 6; later opponents keep their existing ratings.
++ const opening=(c.league?.openingDiscount??0)*Math.max(0,1-(stage-1)/5);
++ const oppCards=generateRoster(opp.id,teamLevel(opp.id,c)+(c.league?.stageLevel??0.6)*(stage-1)-opening);
+  const diff=h.difficulty;
+  return {profile:h.profile,difficulty:diff,assist:diff==='easy'?0.6:diff==='normal'?0.25:0,autoSub:h.autoSub,quality:2,game:g,chemistry:chem,
+   teams:[{id:me.id,name:me.name,look:me,players:ordered,lineup,tactics:{...h.tactics}},
+diff --git a/workout/island/minigames/racing-league.mjs b/workout/island/minigames/racing-league.mjs
+--- a/workout/island/minigames/racing-league.mjs
++++ b/workout/island/minigames/racing-league.mjs
+@@ -2,6 +2,7 @@
+  * this file adds the race setup that needs the track list and re-exports everything, so tests and tools keep one import. */
+ import {RACING_STAGES,createTrack} from './racing-tracks.mjs?v=island-v2-20261107-29';
+ import {SEASONS,DRIVERS,LONG,CIRCUITS,seasonCalendar,equipmentFor} from './racing-league-core.mjs?v=island-v2-20261107-29';
++import {sportsRacingCorner} from './kids-patches-sports.mjs';
+ import { kidsLevelEnabled, KIDS_RACING } from './kids-level.mjs?v=island-v2-20261107-29';
+ export * from './racing-league-core.mjs?v=island-v2-20261107-29';
+ 
+@@ -26,13 +27,13 @@
+  * scoring by stage.opponents and maps config.drivers by car index, so no physics change is needed). */
+ // Kids level (28/11/2026): `kids` slows the computer drivers in the bends season by season (KIDS_RACING.corner); the app default follows ?kidsLevel=0,
+ // a headless call (no location) keeps the league as calibrated.
+-export function raceSetup(state, { kids = typeof globalThis.location === 'object' && kidsLevelEnabled() } = {}) {
++export function raceSetup(state, { search = globalThis.location?.search || '', kids = typeof globalThis.location === 'object' && kidsLevelEnabled(search) } = {}) {
+   const season = SEASONS[state.season - 1], entry = calendar(state.season, { shortRaces: Boolean(state.shortRaces) })[state.race];
+   if (!season || !entry) return null;
+   const base = RACING_STAGES[entry.stage - 1], laps = entry.laps, info = describeRace(entry);
+   // drivers get the season's name and rating (plus a small race-by-race form in the long league), equipment follows the player's upgrades
+   const drivers = DRIVERS.map((d, i) => ({ name: d.name, rating: d.rating + season.rating + (LONG ? formOf(state.season, state.race, i + 1) : 0) }));
+   return { stage: entry.stage, laps, season: season.id, race: state.race, track: base.name, equipment: equipmentFor(state.upgrades), drivers,
+-    stageOverride: { laps, timeLimit: Math.min(295, Math.ceil(base.timeLimit / base.laps * laps)), ...(LONG ? { opponents: DRIVERS.length, aiCorner: +(base.aiCorner * (season.corner || 1) * (kids ? KIDS_RACING.corner[state.season - 1] ?? 1 : 1)).toFixed(3) } : {}) },
++    stageOverride: { laps, timeLimit: Math.min(295, Math.ceil(base.timeLimit / base.laps * laps)), ...(LONG ? { opponents: DRIVERS.length, aiCorner: +(base.aiCorner * (season.corner || 1) * (kids ? sportsRacingCorner(state.season,KIDS_RACING.corner[state.season - 1] ?? 1,search) : 1)).toFixed(3) } : {}) },
+     ...(LONG ? { extraRivals: 0, field: DRIVERS.length + 1 } : {}), timeOfDay: base.timeOfDay, reverse: Boolean(base.reverse), variant: entry.variant, distance: entry.distance, tags: info?.tags || [], total: seasonCalendar(state.season).length };
+ }
+diff --git a/workout/island/tools/kids-level-bots.mjs b/workout/island/tools/kids-level-bots.mjs
+--- a/workout/island/tools/kids-level-bots.mjs
++++ b/workout/island/tools/kids-level-bots.mjs
+@@ -87,10 +87,10 @@
+ 
+ // ---- Racing (a league: the "stage" is the season, one race of its calendar per seed, stock car) -----------------------------------------
+ import {createRacing} from '../minigames/racing-physics.mjs';
+-import {createLeague,raceSetup,SEASONS} from '../minigames/racing-league.mjs';
++import {createLeague,raceSetup,SEASONS,calendar} from '../minigames/racing-league.mjs';
+ const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
+-GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids}){
+- const L=createLeague();L.season=stage;L.race=(seed*5)%12;const setup=raceSetup(L,{kids:!!kids}),r=seededRandom(seed*611+5);
++GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids,search}){
++ const L=createLeague();L.season=stage;L.race=((seed-1)*5)%calendar(stage).length;const setup=raceSetup(L,{kids:!!kids,search}),r=seededRandom(seed*611+5);
+  const model=createRacing({stage:setup.stage,seed,config:{countdown:0,equipment:setup.equipment,drivers:setup.drivers,extraRivals:setup.extraRivals??5,stage:setup.stageOverride}}),tr=model.track,pl=model.state.player,q=[];
+  // The thumb follows the road late (about half the reaction: a driver looks ahead) and wanders; a seven-year-old never brakes or boosts.
+  const lag=Math.round(p.reaction*.45*60),brakes=p.age>=9,nitro=p.age>=9;let wob=0,wobTo=0,nextWob=0,walls0=0,failAt=null;
+@@ -102,7 +102,7 @@
+   if(failAt===null&&pl.wallHits>walls0)failAt=t;
+  }
+  const cars=[...model.state.cars].filter(c=>c.scoring!==false).sort((a,b)=>a.rank-b.rank),place=cars.indexOf(pl)+1,gate=SEASONS[stage]?.minRank||10,time=model.state.time,walls=pl.wallHits,finished=pl.finished;model.dispose();
+- return {win:finished&&place<=gate,seconds:+time.toFixed(1),failAt,errors:walls,hazards:0,note:`place ${place}/${cars.length}${finished?'':' cut'}`};
++ return {win:finished&&place<=gate,seconds:+time.toFixed(1),failAt,errors:walls,hazards:0,place,field:cars.length,finished,gate,race:L.race,note:`place ${place}/${cars.length}${finished?'':' cut'}`};
+ }};
+ 
+ // ---- Ski (the three-lane runner; three stages, a win = the first distance goal) ------------------------------------------------------

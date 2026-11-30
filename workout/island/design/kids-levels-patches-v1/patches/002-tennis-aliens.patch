@@ -1,0 +1,29 @@
+diff --git a/workout/island/minigames/kids-rackets-space.mjs b/workout/island/minigames/kids-rackets-space.mjs
+new file mode 100644
+--- /dev/null
++++ b/workout/island/minigames/kids-rackets-space.mjs
+@@ -0,0 +1,24 @@
++/** Follow-up balance values, applied after the original kids-level values.
++ * No age or bot state enters this function. The common URL gate owns rollback. */
++export function tuneRacketsSpace(games) {
++ const tennis=games.tennis;
++ if(tennis)for(const l of tennis.levels){
++  if(l.stage<21)continue;
++  // A return needs time for the thumb to cross the court after reading the ball.
++  l.cornerChance=Math.min(l.cornerChance,.58);
++  l.power=Math.min(l.power,.62);
++  l.rallyPace=Math.min(l.rallyPace,.83);
++  l.dropChance=Math.min(l.dropChance,.12);
++  l.missChance=.10;
++ }
++ const aliens=games.alienDefense;
++ if(aliens)aliens.levels.forEach((l,i)=>{
++  if(i<27)return;
++  l.boltSpeed=Math.round(l.boltSpeed*.85);
++  l.lives+=1;
++  const behavior=aliens.stageBehaviors[i];
++  behavior.fireCadence=+(behavior.fireCadence*1.12).toFixed(3);
++  behavior.warningSeconds=Math.max(behavior.warningSeconds,1.2);
++ });
++ return games;
++}
