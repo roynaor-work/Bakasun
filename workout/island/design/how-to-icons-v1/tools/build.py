@@ -52,14 +52,13 @@ def oval(x, y, rx, ry, fill):
     return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}"/>'
 
 
-def track(kind, values, name, transform=None, discrete=False):
+def track(kind, values, name, transform=None):
     times = ";".join(f"{time / SECONDS:.6f}" for time, _ in values)
     points = ";".join(str(value) for _, value in values)
     extra = attributes({"type": transform}) if transform else ""
-    mode = "discrete" if discrete else "linear"
     return (
         f'<{kind} attributeName="{name}"{extra} dur="{SECONDS}s" repeatCount="indefinite" '
-        f'calcMode="{mode}" keyTimes="{times}" values="{points}"/>'
+        f'calcMode="linear" keyTimes="{times}" values="{points}"/>'
     )
 
 
@@ -86,10 +85,6 @@ def show(art, start, end=4.3, element_id=None):
                 element_id=element_id)
 
 
-def stationary(art, x, y):
-    return at(art, x, y)
-
-
 def one_motion(art, start, end, waypoints, element_id="action"):
     x0, y0 = waypoints[0]
     xe, ye = waypoints[-1]
@@ -108,19 +103,19 @@ HAND += path("M1 0L10 12M9 25L19 33", stroke="#cc845a", width=1.6)
 
 
 def hand(*positions):
-    return motion(at(HAND, 0, 0, .88), *positions, element_id="hand")
+    return motion(at(HAND, 0, 0, .82), *positions, element_id="hand")
 
 
 def drag_hand(x, y, dx, dy, press=.68, release=1.88):
-    return hand((0, x+13, y+13), (.28, x+13, y+13), (press, x, y),
+    return hand((0, x+16, y+7), (.28, x+16, y+7), (press, x, y),
                 (press+.14, x, y), (release-.23, x+dx, y+dy),
-                (release, x+dx, y+dy), (release+.38, x+dx+17, y+dy+14),
-                (4.3, x+dx+17, y+dy+14), (SECONDS, x+13, y+13))
+                (release, x+dx, y+dy), (release+.38, x+dx+16, y+dy+7),
+                (4.3, x+dx+16, y+dy+7), (SECONDS, x+16, y+7))
 
 
 def tap_hand(x, y, start=.72, release=1.75):
-    return hand((0, x+13, y+13), (.28, x+13, y+13), (start, x, y),
-                (release, x, y), (release+.38, x+13, y+13), (SECONDS, x+13, y+13))
+    return hand((0, x+16, y+7), (.28, x+16, y+7), (start, x, y),
+                (release, x, y), (release+.38, x+16, y+7), (SECONDS, x+16, y+7))
 
 
 def contact(x, y, start=.68, end=1.88):
@@ -145,7 +140,8 @@ def arrow(d, color=LIGHT, width=2.5, dashed=False):
 
 
 GLYPHS = {
-    "shoot": "M-9 6Q-2-6 9-7M3-9l6 2-3 5M-8 6h.1",
+    "soccer": "M-10 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0ZM0-5l5 4-2 5h-6l-2-5ZM0-5v-5m5 9 4-3M3 4l4 3M-3 4l-4 3m2-8-4-3",
+    "basket": "M-10 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0ZM-10 0H10M0-10v20M-6-8q6 8 0 16M6-8q-6 8 0 16",
     "pass": "M-10 4L9-5M3-7l6 2-2 6M-9-5h4",
     "block": "M0 9V-9M-6-3l6-6 6 6M-9 9h18",
     "steal": "M-9 2h18M-9 2l5-5m-5 5 5 5M3-8h5M5.5-10.5v5",
@@ -156,13 +152,14 @@ GLYPHS = {
     "serve": "M-4 8V-8M-8-4l4-4 4 4M5 4v-13M2-6l3-3 3 3",
     "drift": "M-10 5q4-9 9-5t9-4M-10 10q4-9 9-5t9-4",
     "boost": "M2-11l-9 13h6l-1 10L8-2H2Z",
-    "brake": "M-6-8v16M6-8v16",
+    "brake": "M-4-8H6l3 12-3 4H-7l-2-4 5-12ZM-4 0H5m-9 4h5",
     "spin": "M9 0a9 7 0 1 0-6 7m4-11 2 4 3-3M2 3l1 4-5 2",
     "water": "M0-11Q3-4 7 1a7 7 0 1 1-14 0Q-3-4 0-11Z",
     "hydrant": "M-7 8h14m-11 0V-4h8V8M-4-4v-4h8v4M-9-1h5m8 0h5",
     "ladder": "M-6-10v20M6-10v20m-12-15h12m-12 5h12m-12 5h12",
     "pump": "M-9 8h18M-5 8V-4H5V8M0-4V-9m-6 0H6",
     "fire": "M0 9V-8M-5-3l5-5 5 5M-7 8h.1M7 8h.1",
+    "vulcan": "M-6 8v-7m6 9V-7m6 15V1m-12-6v-2m6-3v-1m6 6v-2",
     "nova": "M0-10v20m-10-10h20m-17-7L7 7m0-14L-7 7",
     "spread": "M0 9V-8m0 13-9-12m9 12 9-12",
     "cannon": "M-9 7l5-7 12-7 2 4-12 7-4 3Zm-1 3h18",
@@ -172,11 +169,12 @@ GLYPHS = {
     "repair": "M-3-9h6v6h6v6H3v6h-6V3h-6v-6h6Z",
     "coin": "M-6-7h12l4 7-4 7H-6l-4-7Z",
     "shield": "M-9-7 0-11l9 4v7q0 6-9 10-9-4-9-10Z",
+    "wrench": "M2-3q-2-6 4-8L4-6l3 2 4-4q1 6-5 7L-3 9a3 3 0 1 1-4-4Z",
 }
 
 
-def button(x, y, glyph, start=.68, end=1.88, radius=17):
-    base = circle(0, 0, radius, "#263850", "#8098b5", 2)
+def button(x, y, glyph, start=.68, end=1.88, radius=17, color="#263850"):
+    base = circle(0, 0, radius, color, "#8098b5", 2)
     lit = circle(0, 0, radius, GOLD, LIGHT, 2)
     icon = path(GLYPHS[glyph], stroke=LIGHT, width=2)
     lit_icon = path(GLYPHS[glyph], stroke=INK, width=2)
@@ -192,7 +190,7 @@ def stick(x, y, dx, dy, slider=False):
     return at(base + ticks + knob, x, y)
 
 
-def meter(x, y, width, frames, green=True):
+def meter(x, y, width, frames, green=True, fill=BLUE):
     zones = rect(0, 0, width, 10, "#142538", 5, LIGHT, 1.2)
     if green:
         zones += rect(2, 2, width*.46, 6, RED, 3)
@@ -202,7 +200,7 @@ def meter(x, y, width, frames, green=True):
         zones += motion(rect(-1.5, -3, 3, 16, LIGHT, 1, INK, 1), *dots)
     else:
         measure = [(time, f"{width * frac:.2f}") for time, frac in frames]
-        zones += (f'<rect x="2" y="2" width="{measure[0][1]}" height="6" rx="3" fill="{BLUE}">'
+        zones += (f'<rect x="2" y="2" width="{measure[0][1]}" height="6" rx="3" fill="{fill}">'
                   + track("animate", measure, "width") + "</rect>")
     return at(zones, x, y)
 
@@ -274,19 +272,26 @@ def deck():
     return rect(0, 123, 320, 57, "#172437") + rect(0, 123, 320, 1.5, "#7d93ab")
 
 
-def glyph_action(glyph, x=260, y=146, start=.68, end=1.88):
-    return button(x, y, glyph, start, end) + contact(x, y, start, end) + tap_hand(x, y, start, end)
+def glyph_action(glyph, x=260, y=146, start=.68, end=1.88, color="#263850"):
+    return button(x, y, glyph, start, end, color=color) + contact(x, y, start, end) + tap_hand(x, y, start, end)
 
 
-def two_taps(first, second, times=(.65, .9, 1.82, 2.08)):
-    x, y = first
-    xx, yy = second
-    t0, t1, t2, t3 = times
-    return (contact(x, y, t0, t1+.23) + contact(xx, yy, t2, t3+.23)
-            + hand((0, x+14, y+13), (.26, x+14, y+13), (t0, x, y), (t1, x, y),
-                   (t1+.18, x+14, y+13), (t2-.22, xx+14, yy+13), (t2, xx, yy),
-                   (t3, xx, yy), (t3+.23, xx+14, yy+13), (4.3, xx+14, yy+13),
-                   (SECONDS, x+14, y+13)))
+def tap_sequence(*taps):
+    # Each (x, y, down, up) marks a distinct touch and lift.
+    x, y, _, _ = taps[0]
+    frames = [(0, x+16, y+7)]
+    touches = []
+    for x, y, down, up in taps:
+        frames.extend([(down-.19, x+16, y+7), (down, x, y),
+                       (up, x, y), (up+.14, x+16, y+7)])
+        touches.append(contact(x, y, down, up+.19))
+    x0, y0, *_ = taps[0]
+    frames.extend([(4.3, x+16, y+7), (SECONDS, x0+16, y0+7)])
+    return "".join(touches) + hand(*frames)
+
+
+def two_taps(first, second, times):
+    return tap_sequence((*first, *times[:2]), (*second, *times[2:]))
 
 
 def active_player(x, y):
@@ -304,8 +309,11 @@ def soccer_scene(mode):
         return scene + deck() + stick(63, 149, 18, 0) + drag_hand(63, 149, 18, 0)
     if mode == "slide":
         scene += at(athlete(RED, "run"), 151, 68)
-        scene += show(at(athlete(BLUE), 84, 81), .01, .58)
-        scene += one_motion(athlete(BLUE, "slide"), .77, 1.35, [(84, 79), (122, 78)])
+        ready = fade(athlete(BLUE, "run"), (0, 1), (.67, 1), (.79, 0), (4.29, 0), (SECONDS, 1))
+        scene += at(ready, 84, 77)
+        slide = one_motion(slant(athlete(BLUE, "slide"), -35), .77, 1.35, [(84, 80), (117, 85)])
+        scene += show(slide, .67)
+        scene += show(path("M75 102h28m-16 5h9", stroke=LIGHT, width=2.2), .8, 1.28)
         scene += one_motion(ball("soccer"), 1.15, 2.06, [(136, 87), (165, 94), (211, 101)], "ball")
         return scene + spark(136, 85, 1.18) + deck() + glyph_action("slide", end=1.02)
     if mode == "pass":
@@ -319,15 +327,17 @@ def soccer_scene(mode):
     scene += show(arrow("M111 96Q180 35 258 53", GOLD, dashed=True), .84, 2.1)
     scene += one_motion(ball("soccer"), 1.89, 2.91, [(105, 98), (153, 71), (207, 50), (265, 59)], "ball")
     return (scene + spark(270, 57, 2.83) + check(288, 38, 2.9) + deck()
-            + button(258, 149, "shoot") + contact(258, 149) + drag_hand(258, 149, 24, -23))
+            + button(258, 149, "soccer") + contact(258, 149) + drag_hand(258, 149, 24, -23))
 
 
 def hoops_scene(mode):
     scene = court("hoops") + at(hoop(), 243, 36)
     if mode == "block":
         scene += at(athlete(RED), 97, 77)
-        player = one_motion(athlete(BLUE, "jump"), .8, 1.99,
-                            [(175, 84), (179, 51), (180, 51), (176, 82)])
+        ready = fade(at(athlete(BLUE), 175, 84), (0, 1), (.71, 1), (.81, 0),
+                     (1.87, 0), (2.0, 1), (SECONDS, 1))
+        player = ready + show(one_motion(athlete(BLUE, "jump"), .78, 1.99,
+                            [(175, 84), (179, 51), (180, 51), (175, 84)]), .71, 1.87)
         flying = one_motion(ball("basket"), .6, 2.46, [(109, 50), (177, 29), (161, 60), (123, 104)], "ball")
         return scene + player + flying + spark(178, 28, 1.15) + deck() + glyph_action("block", end=1.03)
     if mode == "pass":
@@ -337,13 +347,17 @@ def hoops_scene(mode):
         scene += one_motion(ball("basket"), 1.03, 1.95, [(101, 77), (152, 64), (186, 76)], "ball")
         return scene + check(213, 63, 1.99) + deck() + glyph_action("pass", x=214, end=1.02)
     scene += active_player(96, 107)
-    scene += one_motion(athlete(BLUE, "jump"), 1.7, 2.64, [(96, 85), (96, 75), (96, 85)], "player")
+    ready = fade(athlete(BLUE), (0, 1), (1.61, 1), (1.75, 0), (2.52, 0),
+                 (2.65, 1), (SECONDS, 1))
+    scene += at(ready, 96, 85)
+    jump = one_motion(athlete(BLUE, "jump"), 1.66, 2.61, [(96, 85), (96, 72), (96, 85)], "player")
+    scene += show(jump, 1.61, 2.51)
     scene += show(meter(58, 19, 82, [(0, .05), (.72, .05), (1.87, .81), (SECONDS, .81)]), .49, 2.15)
     scene += show(arrow("M114 61Q173-13 246 43", GOLD, dashed=True), 1.65, 2.86)
     scene += one_motion(ball("basket"), 1.91, 3.37, [(114, 62), (151, 31), (188, 15), (226, 21),
                                                       (244, 43), (244, 67), (245, 94)], "ball")
     scene += spark(244, 48, 2.93) + check(278, 78, 3.04)
-    return scene + deck() + glyph_action("shoot")
+    return scene + deck() + glyph_action("basket")
 
 
 def tennis_scene(mode):
@@ -363,20 +377,21 @@ def tennis_scene(mode):
     if mode == "lob":
         incoming = [(206, 39), (179, 61), (142, 80)]
         outgoing = [(149, 56), (175, 16), (205, 7), (233, 19), (246, 44)]
-        glyph, target = "lob", (246, 44)
+        glyph, target, trace = "lob", (246, 44), "M143 74Q196-40 246 44"
     elif mode == "drop":
         incoming = [(204, 38), (176, 63), (142, 80)]
         outgoing = [(147, 70), (158, 45), (171, 37), (184, 46), (188, 53)]
-        glyph, target = "drop", (188, 53)
+        glyph, target, trace = "drop", (188, 53), "M142 79Q162 23 184 43l4 10"
     else:
         incoming = [(198, 40), (171, 60), (142, 80)]
         outgoing = [(152, 64), (177, 39), (204, 29), (232, 37), (245, 47)]
-        glyph, target = "racket", (245, 47)
+        glyph, target, trace = "racket", (245, 47), "M143 78Q197 9 245 47"
         scene += show(meter(214, 102, 78, [(0, .06), (.75, .06), (1.69, .81), (SECONDS, .81)]), .86, 2.0)
     frames = [(0, *incoming[0]), (.44, *incoming[0]), (1.11, *incoming[1]), (1.72, *incoming[2])]
     frames += [(1.88+i*.24, x, y) for i, (x, y) in enumerate(outgoing)]
     frames += [(3.08, target[0]+6, target[1]-10), (4.32, target[0]+6, target[1]-10),
                (SECONDS, *incoming[0])]
+    scene += show(arrow(trace, GOLD, dashed=True), 1.83, 3.17)
     scene += swung + motion(ball("tennis"), *frames, element_id="ball")
     scene += spark(145, 70, 1.72) + check(target[0]+12, target[1]+4, 2.9)
     return scene + deck() + glyph_action(glyph, start=1.70, end=2.0)
@@ -421,8 +436,9 @@ def racing_scene(mode):
                                                               (205, 74), (258, 68)])
         tire = circle(0, 0, 12, "#101b2c", LIGHT, 2) + circle(0, 0, 5, "#8ea7bb")
         scene += at(show(tire, 2.25, 3.28), 207, 34) + check(237, 36, 3.15)
+        scene += show(arrow("M117 81Q146 65 175 73", BLUE, dashed=True), 1.12, 2.08)
         return (scene + deck() + stick(70, 148, 0, 0, slider=True)
-                + contact(70, 148, .62, 1.07) + tap_hand(70, 148, .62, 1.07))
+                + show(tap_hand(70, 148, .62, 1.07), .01, 1.12))
     if mode == "brake":
         scene += show(path("M92 98h16M91 104h18", stroke=RED, width=4), .73, 1.88)
         scene += motion(slant(car(), 24), (0, 90, 100), (.69, 104, 91), (1.86, 120, 78),
@@ -475,34 +491,41 @@ def alpine_scene(mode):
 
 
 def alpine_runner(mode):
-    scene = path("M0 51L61 16l33 17 48-25 49 28 45-21 84 36v72H0Z", "#ace2ec", "none")
-    scene += path("M0 112l102-70h110l108 70v11H0Z", "#d8eff1", "#9acbd9", 2)
-    scene += path("M138 46l-26 74m71-74 26 74", stroke="#72a8c3", stroke_dasharray="5 5")
+    scene = path("M0 51L61 16l33 17 48-25 49 28 45-21 84 36v129H0Z", "#ace2ec", "none")
+    scene += path("M0 124L102 42h110l108 80v58H0Z", "#d8eff1", "#9acbd9", 2)
+    scene += path("M138 46l-34 106m79-106 35 106", stroke="#72a8c3", stroke_dasharray="5 5")
     if mode == "lane":
         scene += path("M136 69l13-13 10 5 11-9 16 20Z", "#536885", "#2a4260", 2)
-        scene += at(circle(0, 0, 7, GOLD, INK) + circle(0, 0, 3, "none", LIGHT, 1.5), 234, 69)
+        coin = circle(0, 0, 7, GOLD, INK) + circle(0, 0, 3, "none", LIGHT, 1.5)
+        scene += at(fade(coin, (0, 1), (1.94, 1), (2.18, 0), (4.32, 0), (SECONDS, 1)), 234, 69)
         scene += one_motion(skier(), .82, 2.17, [(155, 99), (195, 91), (232, 74)])
         scene += check(258, 56, 2.1)
-        hint = arrow("M137 147h57", BLUE, width=3)
+        hint = arrow("M135 145h59", "#21617e", width=3.5)
         gesture = drag_hand(139, 151, 48, 0)
     else:
         vault = mode == "jump"
-        top = 74 if vault else 43
-        posts = path("M126 89V"+str(top)+"m68 "+str(89-top)+"V"+str(top), stroke="#344961", width=3)
-        barrier = posts + rect(126, top, 68, 8, RED, 2, INK)
-        scene += barrier
-        middle_y = 43 if vault else 77
-        move_art = skier() if vault else at(skier(), 0, 6, .77)
-        scene += one_motion(move_art, .81, 2.66, [(155, 104), (158, middle_y), (163, 62), (166, 52)])
+        top = 81 if vault else 59
+        posts = path(f"M126 101V{top}m68 {101-top}V{top}", stroke="#344961", width=3)
+        barrier = posts + rect(126, top, 68, 10, RED, 2, INK)
         if vault:
-            scene += show(arrow("M109 101Q97 63 139 44", "#317491", dashed=True), .9, 2.3)
+            scene += barrier + one_motion(skier(), .81, 2.66, [(155, 110), (158, 45), (163, 57), (166, 52)])
+            scene += show(arrow("M113 106Q91 61 136 47", "#317491", dashed=True), .9, 2.3)
         else:
-            scene += show(arrow("M111 56v24", "#317491"), .9, 2.2)
+            upright = fade(skier(), (0, 1), (.74, 1), (.93, 0), (2.25, 0),
+                           (2.46, 1), (SECONDS, 1))
+            tucked = path("M-22 10h34q9 0 13-5M-22 15h36q8-1 13-6", stroke=LIGHT, width=3.4)
+            tucked += path("M-16 3q5-13 21-8l4 7-15 5z", RED, INK, 2.3)
+            tucked += circle(13, 0, 7, GOLD, INK) + path("M13-2h7", stroke=INK, width=2)
+            moving = upright + show(tucked, .75, 2.27)
+            scene += motion(moving, (0, 155, 111), (.8, 155, 111), (1.67, 155, 83),
+                            (2.02, 157, 78), (2.46, 166, 48), (4.32, 166, 48),
+                            (SECONDS, 155, 111), element_id="action")
+            scene += barrier
+            scene += show(arrow("M103 62v25", "#317491"), .9, 2.2)
         scene += check(221, 63, 2.55)
-        hint = arrow("M153 155v-22" if vault else "M153 132v22", BLUE, width=3)
-        gesture = drag_hand(171, 155 if vault else 132, 0, -23 if vault else 25)
-    # This strip represents a gesture on the playfield itself, without an imaginary button.
-    return scene + rect(0, 123, 320, 57, "#25445c") + hint + gesture
+        hint = arrow("M155 157v-26" if vault else "M155 126v28", "#21617e", width=3.5)
+        gesture = drag_hand(174, 155 if vault else 129, 0, -25 if vault else 26)
+    return scene + hint + gesture
 
 
 def fire_engine():
@@ -535,39 +558,62 @@ def fire_scene(mode):
     scene = city()
     truck = fire_engine()
     if mode == "refill":
-        hydrant = rect(-8, -10, 16, 24, "#ff9980", 4, INK, 2.5)
-        hydrant += rect(-10, -12, 20, 8, "#ffd082", 4, INK) + rect(-12, -1, 24, 7, "#ff9980", 3, INK)
-        scene += at(hydrant, 157, 86)
+        hydrant = rect(-9, -16, 18, 29, "#f26967", 6, INK, 2.5)
+        hydrant += rect(-11, -16, 22, 7, "#ffb57d", 4, INK)
+        hydrant += rect(-14, -5, 28, 8, "#ff8872", 3, INK)
+        hydrant += circle(0, -1, 5, "#ffc28c", INK, 1.6) + rect(-12, 10, 24, 5, "#bd5962", 2, INK)
+        scene += at(hydrant, 157, 85)
+        scene += at(path(GLYPHS["water"], BLUE, INK, 1.5), 153, 31, .72)
         scene += one_motion(truck, .98, 2.12, [(54, 98), (77, 98), (112, 98)])
         scene += meter(36, 22, 86, [(0, .18), (1.99, .18), (3.4, .94), (SECONDS, .18)], False)
         scene += show(arrow("M76 71Q99 61 137 72", BLUE, dashed=True), .94, 2.1)
         scene += check(140, 31, 3.22)
         return scene + deck() + contact(157, 84, .63, 1.14) + tap_hand(157, 84, .63, .92)
     if mode in {"ladder", "moving", "sequence", "wind"}:
+        scene += at(truck, 135, 98)
+        person = circle(0, -5, 6, PEACH, INK) + path("M-7 7q7-10 14 0Z", GOLD, INK, 1.5)
+        # An open gap between the rails makes the rungs readable at 144 px.
+        ladder = path("M0-4h120m-120 8h120M3-4v8m13-8v8m13-8v8m13-8v8m13-8v8m13-8v8m13-8v8m13-8v8m13-8v8m13-8v8",
+                      stroke=GOLD, width=2.8, vector_effect="non-scaling-stroke")
+
+        def raise_ladder(angle, reach, rise, full, lower, lowered, sway=False):
+            scale = track("animateTransform", [(0, ".05 1"), (rise, ".05 1"), (full, f"{reach} 1"),
+                (lower, f"{reach} 1"), (lowered, ".05 1"), (SECONDS, ".05 1")], "transform", "scale")
+            if sway:
+                rotation = track("animateTransform", [(0, angle), (full, angle-5),
+                        (full+.25, angle+3), (full+.49, angle-1), (lower, angle),
+                        (SECONDS, angle)], "transform", "rotate")
+                return at(f"<g>{rotation}<g>{scale}{ladder}</g></g>", 142, 89)
+            return at(slant(f"<g>{scale}{ladder}</g>", angle), 142, 89)
+
+        if mode == "sequence":
+            scene += raise_ladder(-20, 1, .58, .96, 1.53, 1.92)
+            scene += raise_ladder(-41, .55, 2.43, 2.79, 3.65, 4.1)
+            scene += one_motion(person, 1.0, 1.68, [(255, 48), (208, 64), (145, 98)])
+            scene += one_motion(person, 2.82, 3.77, [(192, 48), (174, 65), (132, 100)], "second-person")
+            scene += at(show(reticle(MINT, 12), .08, .55), 255, 48) + check(275, 63, 1.61)
+            scene += at(show(reticle(GOLD, 12), 1.84, 2.48), 192, 48) + check(180, 68, 3.66)
+            sequence = tap_sequence((260, 146, .52, .72), (192, 48, 1.91, 2.12),
+                                    (260, 146, 2.48, 2.71))
+            second_press = at(show(circle(0, 0, 17, GOLD, LIGHT) + path(GLYPHS["ladder"], stroke=INK),
+                                   2.38, 2.62), 260, 146)
+            return scene + deck() + button(260, 146, "ladder", .52, .76) + second_press + sequence
+
         moving = mode == "moving"
-        windows = [(255, 48), (192, 48)] if mode == "sequence" else [(255, 48)]
-        scene += at(truck, 142, 98)
-        person = circle(0, -5, 5, PEACH, INK) + path("M-6 5q6-9 12 0Z", GOLD, INK, 1.5)
         if moving:
-            scene += rect(247, 18, 18, 18, "#afd8e5", 2, INK)
-            scene += motion(person, (0, 255, 27), (.72, 255, 27), (1.19, 255, 48), (1.86, 255, 48),
-                            (2.64, 208, 65), (3.45, 150, 86), (4.32, 150, 86), (SECONDS, 255, 27),
-                            element_id="action")
+            scene += rect(247, 19, 18, 18, "#afd8e5", 2, INK)
+            scene += motion(person, (0, 255, 27), (.53, 255, 27), (.97, 255, 48), (1.95, 255, 48),
+                            (2.66, 208, 65), (3.48, 144, 102), (4.32, 144, 102),
+                            (SECONDS, 255, 27), element_id="action")
         else:
-            scene += one_motion(person, 1.82, 3.4, [(255, 49), (198, 66), (147, 86)])
-        if len(windows) == 2:
-            scene += show(at(person, *windows[-1]), .01, 4.25)
-            scene += show(arrow("M239 27h-32", GOLD), 2.96, 4.21)
+            scene += one_motion(person, 1.95, 3.48, [(255, 48), (198, 70), (144, 102)])
         if mode == "wind":
-            scene += path("M49 37h71q13 0 8-6m-68 16h72q13 0 9-6", stroke="#d1c1e7", width=2.5)
-        ladder = path("M0-4h117v8H0Zm12 0v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8",
-                      "none", GOLD, 2.5)
-        extend = track("animateTransform", [(0, ".07 1"), (1.36, ".07 1"), (1.90, "1 1"),
-                                             (4.21, "1 1"), (SECONDS, ".07 1")], "transform", "scale")
-        scene += at(slant("<g>"+extend+ladder+"</g>", -19), 143, 88)
-        scene += check(273, 68, 3.35)
-        return (scene + deck() + button(260, 146, "ladder", 1.42, 1.74)
-                + two_taps(windows[0], (260, 146), (.67, .94, 1.42, 1.72)))
+            wind = path("M49 37h71q13 0 8-6m-68 16h72q13 0 9-6", stroke="#d1c1e7", width=2.5)
+            scene += motion(wind, (0, 0, 0), (1.26, 16, 0), (2.42, 0, 0), (3.59, 16, 0), (SECONDS, 0, 0))
+        scene += raise_ladder(-20, 1, 1.52, 1.95, 3.43, 4.19, mode == "wind")
+        scene += check(273, 68, 3.37)
+        return (scene + deck() + button(260, 146, "ladder", 1.54, 1.87)
+                + two_taps((255, 48), (260, 146), (1.0, 1.21, 1.58, 1.79)))
     if mode == "approach":
         scene += at(flame(), 242, 78)
         scene += show(arrow("M67 66Q125 58 187 74", GOLD, dashed=True), .78, 2.23)
@@ -631,26 +677,36 @@ def alien_scene(mode):
     scene += at(spacecraft(BLUE), 160, 94)
     if boss:
         scene += fade(at(ufo("#ffae68"), 160, 37, 2.0), (0, 1), (2.38, 1), (2.88, 0), (4.34, 0), (SECONDS, 1))
-        scene += meter(118, 10, 84, [(0, .91), (2.15, .91), (2.87, 0), (4.3, 0), (SECONDS, .91)], False)
+        scene += meter(118, 10, 84, [(0, .33), (2.15, .33), (2.87, 0), (4.3, 0), (SECONDS, .33)], False)
     else:
-        for x in (91, 160, 229):
+        for x in ((115, 160, 205) if special else (91, 160, 229)):
             visible = at(ufo("#c1a0ff"), x, 36)
             fade_at = 2.1 if special else 1.93
             scene += (fade(visible, (0, 1), (fade_at, 1), (fade_at+.2, 0), (4.33, 0), (SECONDS, 1))
                       if x == 160 or special else visible)
     if special:
-        scene += at(show(reticle(MINT, 22), .37, 2.58), 160, 38)
+        zone = ('<ellipse cx="160" cy="38" rx="66" ry="22" fill="none" stroke="#7af1bf" '
+                'stroke-width="2.5" stroke-dasharray="5 4"/>')
+        scene += show(zone, .37, 2.38)
+        scene += at(show(reticle(MINT, 15), .37, 2.17), 160, 38)
         scene += bolt(160, 76, 160, 38, 1, 2.17, BLUE)
-        for x in ((160,) if boss else (91, 160, 229)):
+        for x in ((160,) if boss else (115, 160, 205)):
             scene += spark(x, 38, 2.12)
         return scene + check(203, 57, 2.57) + deck() + glyph_action("nova", end=1.06)
     for i in range(5 if vulcan else 3):
         t = 1 + i*(.17 if vulcan else .36)
         scene += bolt(160, 73, 160, 36, t, t+.45, GOLD if vulcan else BLUE)
-    if vulcan:
-        scene += meter(205, 101, 76, [(0, .06), (1.00, .06), (2.61, .94), (3.22, .94), (SECONDS, .06)], False)
-        scene += show(path("M251 150h18M260 141v18", stroke=RED, width=3), 2.64, 3.57)
-    return scene + spark(160, 37, 1.89) + check(187, 34, 2.28) + deck() + glyph_action("fire" if not vulcan else "boost", end=2.58)
+    result = scene + spark(160, 37, 1.89) + check(187, 34, 2.28)
+    if not vulcan:
+        return result + deck() + glyph_action("boost", end=2.58)
+    heat = meter(205, 98, 76, [(0, .06), (.75, .06), (2.50, .94), (3.22, .94),
+                              (4.15, .11), (SECONDS, .06)], False, fill=GOLD)
+    hot_fill = meter(205, 98, 76, [(0, .94), (3.22, .94), (4.15, .11), (SECONDS, .06)], False, fill=RED)
+    hot_button = circle(0, 0, 17, "#894153", RED, 2.5) + path("M-5-5L5 5M5-5-5 5", stroke=LIGHT, width=3)
+    return (result + heat + show(hot_fill, 2.49, 4.13) + deck()
+            + button(260, 146, "vulcan", .68, 2.55)
+            + at(show(hot_button, 2.5, 3.82), 260, 146)
+            + contact(260, 146, .68, 2.70) + tap_hand(260, 146, .68, 2.70))
 
 
 def sea(surface=72):
@@ -693,19 +749,23 @@ def naval_scene(mode):
                       (0, 1), (2.39, 1), (2.68, 0), (4.31, 0), (SECONDS, 1))
         scene += show(path("M80 69l58-27m-41 31 75-37m-65 42 79-43", stroke=GOLD, width=3, stroke_dasharray="5 7"),
                       .79, 2.67)
-        return scene + spark(165, 43, 2.37) + deck() + glyph_action("fire", end=2.68)
+        return scene + spark(165, 43, 2.37) + deck() + glyph_action("vulcan", end=2.68)
     if mode == "base":
         fort = (rect(-28, -22, 57, 34, "#b78461", 2, INK)
                 + path("M-32-20v-12h9v6h7v-6h9v12m15 0v-12h9v6h7v-6h9v12M-8 10V-6Q0-14 8-6v16",
                        stroke=INK, width=3))
+        scene += path("M193 79q16-15 27-13l20-8 40 4 26 9 14 4v8h-69z", "#779072", "#a2b59c", 2)
         scene += at(fort, 244, 63)
     else:
         scene += at(enemy, 244, 68)
     scene += at(friendly, 67, 88)
     if mode == "lock":
-        scene += at(show(reticle(GOLD, 25), .78, 2.01), 245, 60)
-        scene += at(show(reticle(MINT, 25), 1.88, 2.85), 245, 60)
-        scene += show(arrow("M87 74Q167 12 228 62", MINT, dashed=True), 1.89, 2.63)
+        ring = (f'<circle r="25" fill="none" stroke="{GOLD}" stroke-width="3">'
+                + track("animate", [(0, "0 157"), (.76, "0 157"), (2.23, "157 0"),
+                    (SECONDS, "157 0")], "stroke-dasharray") + "</circle>")
+        scene += at(show(slant(ring, -90), .69, 2.28), 245, 60)
+        scene += at(show(reticle(MINT, 25), 2.14, 2.86), 245, 60)
+        scene += show(arrow("M87 74Q167 12 228 62", MINT, dashed=True), 2.14, 2.75)
         scene += show(one_motion(circle(0, 0, 5, GOLD, INK), 2.73, 3.39,
                                  [(75, 68), (149, 23), (205, 33), (240, 62)]), 2.63, 3.4)
         return (scene + spark(244, 62, 3.32) + check(279, 48, 3.4) + deck()
@@ -733,15 +793,20 @@ def boar_scene(mode):
                   stroke="#92d2d8", width=2)
     scene += path("M0 112h103l7-10h94l8 10h108v11H0Z", "#6d5a54", INK, 2)
     if mode == "garage":
-        tiles = rect(65, 24, 190, 89, "#27354c", 12, "#b0a48d", 2)
-        tiles += rect(150, 34, 57, 60, "#465471", 8, "#899bb2", 2)
-        tiles += at(path(GLYPHS["spread"], stroke=LIGHT, width=2.5), 179, 61, 1.65)
-        selected = rect(150, 34, 57, 60, "#506c66", 8, MINT, 3)
-        selected += at(path(GLYPHS["spread"], stroke=MINT, width=2.5), 179, 61, 1.65)
-        tiles += show(selected, 1.2)
-        tiles += at(path(GLYPHS["coin"], GOLD, INK, 2), 108, 62, 1.6)
-        return (scene + tiles + check(223, 50, 1.7) + deck() + contact(179, 61, .72, 1.15)
-                + tap_hand(179, 61, .72, .98))
+        tiles = rect(50, 16, 220, 96, "#27354c", 12, "#b0a48d", 2)
+        tiles += at(path(GLYPHS["wrench"], stroke="#becde0", width=2), 76, 41, 1.2)
+        tiles += rect(152, 29, 65, 52, "#465471", 8, "#899bb2", 2)
+        tiles += at(path(GLYPHS["spread"], stroke=LIGHT, width=2.5), 184, 56, 1.52)
+        tiles += rect(163, 80, 44, 19, "#364761", 7, GOLD)
+        coin = path(GLYPHS["coin"], GOLD, INK, 2)
+        tiles += at(coin, 186, 90, .65)
+        spent = show(one_motion(coin, 1.03, 1.83, [(108, 64), (138, 53), (187, 57)]), .05, 1.71)
+        owned = rect(152, 29, 65, 70, "#426159", 8, MINT, 3)
+        owned += at(path(GLYPHS["spread"], stroke=MINT, width=2.5), 184, 56, 1.52)
+        tiles += show(owned, 1.75) + spent
+        later = button(236, 148, "spread", 0.4, .62, color="#446863")
+        return (scene + tiles + check(218, 44, 1.78) + deck() + show(later, 2.0)
+                + contact(185, 88, .72, 1.18) + tap_hand(185, 88, .72, .98))
     boss = mode == "boss"
     target = (220, 63)
     animal = at(boar("#9a759c" if boss else "#966d66"), *target, 1.36 if boss else 1.0)
@@ -752,10 +817,10 @@ def boar_scene(mode):
     scene += fade(animal, (0, 1), (2.41, 1), (2.8, 0), (4.33, 0), (SECONDS, 1))
     scene += fade(at(reticle(), *target), (0, 1), (2.42, 1), (2.82, 0), (4.33, 0), (SECONDS, 1))
     if boss:
-        scene += meter(168, 13, 104, [(0, .94), (.78, .94), (2.84, 0), (4.3, 0), (SECONDS, .94)], False)
+        scene += meter(168, 13, 104, [(0, .58), (.78, .58), (2.84, 0), (4.3, 0), (SECONDS, .58)], False)
     beams = path("M149 110l59-36m-53 36 60-43m-54 43 62-41", stroke=GOLD, width=2.8, stroke_dasharray="4 7")
     scene += show(beams, .77, 2.57) + spark(*target, 2.31)
-    return scene + check(258, 55, 2.76) + deck() + glyph_action("fire", end=2.65)
+    return scene + check(258, 55, 2.76) + deck() + glyph_action("fire", end=2.65, color="#9b4f36")
 
 
 # Each clip has an entry-stage or a first-use trigger. A trigger absent from the
@@ -871,7 +936,9 @@ def build_manifest():
 
     def compile_group(game, group):
         prefix = group["prefix"]
-        key = lambda clip: f"{prefix}-{clip}"
+        def key(mode):
+            return f"{prefix}-{mode}"
+
         for mode, label in group["clips"].items():
             clip = key(mode)
             path_name = f"demos/{clip}.svg"

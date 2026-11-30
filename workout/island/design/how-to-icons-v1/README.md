@@ -20,6 +20,13 @@
 
 ```sh
 python3 tools/build.py
+python3 tools/verify.py
+```
+
+הבדיקה משתמשת ב־Playwright וב־Chromium שכבר מותקנים. אם מדיניות הדפדפן חוסמת פתיחת קבצים מקומיים, אפשר לטעון אותם לזיכרון מתוך Playwright כשהדפדפן במצב אופליין.
+
+```sh
+python3 tools/verify.py --route-local
 ```
 
 [דוח בדיקה](REPORT.md) · [רישוי](LICENSES.md)
