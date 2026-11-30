@@ -1,0 +1,46 @@
+.learning-v3-pick h2 {
+  font-size: 34px;
+  text-align: center;
+}
+.learning-v3-domains {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding-block: 8px;
+}
+.learning-v3-domain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 10px 4px;
+  border: 2px solid #c9dde3;
+  border-radius: 18px;
+  background: #fff;
+  color: #1f3f4a;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.learning-v3-domain:first-child {
+  border-color: #f2b84b;
+  background: #fff7e3;
+}
+.learning-v3-domain:focus-visible {
+  outline: 3px solid #2c7da0;
+  outline-offset: 2px;
+}
+.learning-v3-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+.learning-v3-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .learning-v3-domains {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

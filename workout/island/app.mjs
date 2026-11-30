@@ -61,8 +61,11 @@ try {
   if (cityPreview) storage = readOnlyStorage(storage);
   const learningV2 = query.get('learningV2') === '0' ? null
     : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-30').catch(() => null);
+  // ?learningV3=1 (off by default): the audited Codex banks plus science and geo; without the flag nothing below changes.
+  const learningV3 = learningV2 && query.get('learningV3') === '1'
+    ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-30').catch(() => null) : null;
   if (cityProgress) storage = cityProgress.cityProgressStorage(storage);
-  const engine = createEngine(data, { storage, createCityMissions, installLearningV2: learningV2?.installLearningV2 });
+  const engine = createEngine(data, { storage, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 });
   let ui;
   const view = new IslandView({
     canvas: document.querySelector('#world'), data: { ...data, registry: engine.registry },
@@ -76,7 +79,7 @@ try {
   splash.end();window.__islandBooted=true;/* boot-rescue.js stands down */
   if (cityPreview) window.__cityPreview = installCityPreview({ view, engine, mode: cityPreview });
   const activity=createActivity(engine,{scheduling:!engine.cityMissions,blocked:()=>Boolean(ui.modalRoot.children.length||navigationActive(view)||ui.cityAccess?.mapPanel?.hidden===false),onLaunch:choice=>games.autoLaunch(choice)});
-  const Learning = learningV2?.LearningV2Interface ?? LearningInterface;
+  const Learning = learningV3?.LearningV3Interface ?? learningV2?.LearningV2Interface ?? LearningInterface;
   const learning=new Learning({ui,engine});
   const games=new ActivityInterface({ui,engine,activity,data,t});
   const cityAccess=new CityAccess({ui,engine,games,learning});
