@@ -1,0 +1,19 @@
+--- a/workout/island/minigames/hoops-view.mjs
++++ b/workout/island/minigames/hoops-view.mjs
+@@ -480,14 +480,14 @@
+  function dispose(){
+   viewDisposed=true;outlines?.dispose();crowd3d?.dispose();crowd3d=null;referee?.dispose();referee=null;
+   for(const av of avatars.values())av.dispose();assets.dispose();models.dispose();vfx.dispose();feel.dispose();reflection?.dispose();
+-  releaseScene(scene);envTarget.dispose();renderer.dispose();pm.dispose();
++  releaseScene(scene);envTarget.dispose();pm.dispose();renderer.dispose();renderer.forceContextLoss();
+  }
+  function setCameraOverride(pos,look,fov){state.override=pos?{pos:new THREE.Vector3(pos.x,pos.y,pos.z),look:new THREE.Vector3(look.x,look.y,look.z),fov}:null;}
+  /** Measurement only (tools/hoops-v241-perf.mjs): true shows the v24 cards in place of the 3D fans on the next frame, false gives them back. */
+  function showCrowdCards(value){state.crowdCards=!!value;}
+  return {setPaused(value){if(value)feel.pause();},setKit(team,kit){kits.set(team,kit);for(const p of teams[team].players)avatars.get(p.id)?.applyKit(kit);},snapCamera(){state.snap=true;},setCameraOverride,showCrowdCards,render,resize,effects,screenBasis,project,metrics,startReplay,startShowReplay,skipReplay,dispose,get replaying(){return !!state.replay;},get replayInfo(){const r=state.replay;return r?{show:!!r.show,reason:r.trigger?.reason||null,cam:r.seg?.cam||null,scale:r.scale??1,wall:r.wallElapsed||0,frames:r.frames.length,contact:r.timeline?.contactT??null,total:r.timeline?.wall??null}:null;},get show(){return show;},renderer,scene,camera,avatars,reflection,get celebrationSeconds(){return vfx.reducedMotion?0:vfx.celebrationSeconds;}};
+  }catch(error){
+-  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();throw error;
++  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();renderer.forceContextLoss();throw error;
+  }
+ }
+ 

@@ -1,0 +1,26 @@
+{
+  "listenerRegistered": {
+    "foo": 2,
+    "bar": 1,
+    "onclick": 1
+  },
+  "listenerAfterOnce": {
+    "foo": 1,
+    "bar": 1,
+    "onclick": 1
+  },
+  "listenerAfterCleanup": {},
+  "dispatchCalls": 2,
+  "timersPending": [
+    "setTimeout"
+  ],
+  "timersAfterCompletion": [],
+  "timersAfterRafCancel": [],
+  "glBefore": [
+    false
+  ],
+  "glAfter": [
+    true
+  ],
+  "wasmWorkerBlockedByCsp": true
+}

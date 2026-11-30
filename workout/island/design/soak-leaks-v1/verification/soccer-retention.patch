@@ -1,0 +1,123 @@
+--- a/workout/island/ui/interface.mjs
++++ b/workout/island/ui/interface.mjs
+@@ -774,7 +774,7 @@
+     overlay.append(modal); this.modalRoot.append(overlay);
+     this.previousFocus = document.activeElement;
+     this.root.inert = blocking;
+-    this.modalKeyHandler = event => {
++    const modalKeyHandler = event => {
+       if (event.key === 'Escape' && this.engine.state.avatar.created) {
+         if(modal.classList.contains('game-screen')){event.preventDefault();this.activityInterface?.shell?.pause('exit');}
+         else this.closeModal();
+@@ -785,7 +785,7 @@
+       if (event.shiftKey && document.activeElement === focusable[0]) { focusable.at(-1).focus(); event.preventDefault(); }
+       else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { focusable[0].focus(); event.preventDefault(); }
+     };
+-    modal.addEventListener('keydown', this.modalKeyHandler);
++    modal.addEventListener('keydown', modalKeyHandler);
+     queueMicrotask(() => modal.querySelector('button')?.focus());
+     return modal;
+   }
+--- a/workout/island/minigames/soccer-design-vfx.mjs
++++ b/workout/island/minigames/soccer-design-vfx.mjs
+@@ -15,6 +15,7 @@
+ /** Three atlases, three pooled sprites; no particle objects or dynamic lights. */
+ export function createSoccerDesignVfx(scene,{track,fetcher=globalThis.fetch,reducedMotion=reduced}={}){
+   const slots=[],owned=[],controller=new AbortController(),keep=value=>track?track(value):(owned.push(value),value);let disposed=false,lastEvent=-1,lastPhase='',status='loading',active=0;
++  let spriteGeometry;
+   const ready=Promise.all(['goal-burst','confetti','landing-dust'].map(async id=>{
+     let texture;
+     try{
+@@ -24,7 +25,10 @@
+       if(disposed){texture.dispose();return;}
+       keep(texture);texture.colorSpace=T.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=texture.magFilter=T.LinearFilter;texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;
+       const material=keep(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,depthTest:true,opacity:0,blending:data.blendMode==='additive'?T.AdditiveBlending:T.NormalBlending,toneMapped:false}));
+-      const sprite=new T.Sprite(material);sprite.visible=false;scene.add(sprite);
++      const sprite=new T.Sprite(material);
++      // Own the quad so disposing this match removes its renderer's geometry listener.
++      sprite.geometry=spriteGeometry??=keep(sprite.geometry.clone());
++      sprite.visible=false;scene.add(sprite);
+       slots.push({id,data,texture,material,sprite,age:data.durationSeconds,size:1});
+     }catch{/* A missing decorative atlas cannot interrupt the match. */}
+   })).then(()=>{if(!disposed)status=slots.length===3?'ready':slots.length?'partial':'unavailable';});
+--- a/workout/island/minigames/soccer-surround.mjs
++++ b/workout/island/minigames/soccer-surround.mjs
+@@ -87,7 +87,8 @@
+   for(let y=0;y<64;y++)for(let x=0;x<64;x++){const r=Math.hypot((x-31.5)/31.5,(y-31.5)/31.5),a=Math.max(0,1-r),at=(y*64+x)*4;glowBytes[at]=255;glowBytes[at+1]=244;glowBytes[at+2]=214;glowBytes[at+3]=Math.round(255*a*a*a);}
+   const glow=track(new T.DataTexture(glowBytes,64,64));glow.needsUpdate=true;
+   const haloMaterial=track(new T.SpriteMaterial({map:glow,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
+-  const halos=[];for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const h=new T.Sprite(haloMaterial);h.position.set(x*hx*1.12,7.2,z*(hz+4.3));h.scale.setScalar(7);h.renderOrder=5;root.add(h);halos.push(h);}
++  const halos=[];let haloGeometry;
++  for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const h=new T.Sprite(haloMaterial);h.geometry=haloGeometry??=track(h.geometry.clone());h.position.set(x*hx*1.12,7.2,z*(hz+4.3));h.scale.setScalar(7);h.renderOrder=5;root.add(h);halos.push(h);}
+   scene.add(root);
+   return {
+     root,terrace,halos,
+--- a/workout/island/minigames/soccer-v24-fx.mjs
++++ b/workout/island/minigames/soccer-v24-fx.mjs
+@@ -16,6 +16,7 @@
+ export function createSoccerFxV1({scene,config,track=x=>x,fetchTexture=url=>new T.TextureLoader().loadAsync(url)}){
+   const slots=[],pending=[],sheets=new Map(),hx=config.pitch.length/2,radius=config.physics.ballRadius;
+   let status='loading',failure=null,disposed=false,ring=null,ringAge=0,trail=null,netPlanes=[],previousY=null,counts={},active=0;
++  let spriteGeometry;
+   const ids=Object.keys(SOCCER_FX_SPRITES);
+   function sheetTexture(id,texture){
+     const spec=SOCCER_FX_SPRITES[id];
+@@ -37,7 +38,7 @@
+         const texture=track(sheets.get(id).clone()),spec=SOCCER_FX_SPRITES[id];
+         let node;
+         if(GROUND.has(id)){node=new T.Mesh(track(new T.PlaneGeometry(1,1)),material(id,texture));node.rotation.x=-Math.PI/2;}
+-        else{node=new T.Sprite(track(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false,fog:false,blending:spec.additive?T.AdditiveBlending:T.NormalBlending})));node.center.set(spec.anchor[0],1-spec.anchor[1]);}
++        else{node=new T.Sprite(track(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false,fog:false,blending:spec.additive?T.AdditiveBlending:T.NormalBlending})));node.geometry=spriteGeometry??=track(node.geometry.clone());node.center.set(spec.anchor[0],1-spec.anchor[1]);}
+         node.name='soccer-v24-fx-'+id;node.visible=false;node.renderOrder=3;scene.add(node);slots.push({id,spec,node,texture,age:spec.seconds,size:spec.size});
+       }
+     }
+--- a/workout/island/minigames/soccer-session.mjs
++++ b/workout/island/minigames/soccer-session.mjs
+@@ -95,6 +95,7 @@
+   // Bonus penalties follow every league match; the match result is kept untouched.
+   let shootout=null,shootoutWait=0;const penaltiesOn=!context.drill&&!!balance.league?.penalties&&!!balance.league?.leagues?.length;
+   let view,input,frame,last=0,hud=0,paused=false,disposed=false,handed=true,hudSignature='',mode='',started=false,contracts=null,contractsReady=!canvas,contractsError=null,reported=false;
++  let loadNote,loadNoteTimer;
+   /** A short plain-text report of what the match loaded (saved for the soccer menu's
+    * "last load report", so a phone test can be pasted into the chat). */
+   function saveLoadReport(){
+@@ -103,12 +104,12 @@
+       const lines=[`island ${new URL(import.meta.url).searchParams.get('v')||'dev'} · ${new Date().toISOString()}`,`assets ${r.assetStatus} · characters ${r.characters} · scene ${r.scene} · ${r.ms} ms · quality ${r.quality}`,`screen ${innerWidth}x${innerHeight} @${devicePixelRatio} · webgl2 ${r.webgl2} · gpu ${r.gpu||'?'}`,`ua ${navigator.userAgent}`];
+       lines.push(soccerMotionLoadReport());if(r.characterError)lines.push('characters fell back: '+r.characterError);if(r.athleteError)lines.push('athlete fell back: '+r.athleteError);if(r.sceneError||r.sceneFailure)lines.push('scene fell back: '+(r.sceneFailure||r.sceneError));
+       globalThis.localStorage?.setItem('island.soccer.lastLoadReport',[...lines,...manualReportLines('soccer')].join('\n'));
+-      if(r.assetStatus!=='ready'||r.characters!=='design-glb-v2'||r.scene!=='design'){const note=element('div','soccer-load-note','הגרפיקה המלאה לא נטענה; דוח הטעינה שמור בתפריט הכדורגל');note.setAttribute('role','status');canvas.after(note);setTimeout(()=>note.remove(),7000);}
++      if(r.assetStatus!=='ready'||r.characters!=='design-glb-v2'||r.scene!=='design'){loadNote=element('div','soccer-load-note','הגרפיקה המלאה לא נטענה; דוח הטעינה שמור בתפריט הכדורגל');loadNote.setAttribute('role','status');canvas.after(loadNote);loadNoteTimer=setTimeout(()=>{loadNote?.remove();loadNote=null;},7000);}
+     }catch{}
+   }
+   const events=new AbortController(),options={signal:events.signal};
+   let touchCueTimer;
+-  events.signal.addEventListener('abort',()=>clearTimeout(touchCueTimer),{once:true});
++  events.signal.addEventListener('abort',()=>{clearTimeout(touchCueTimer);clearTimeout(loadNoteTimer);loadNote?.remove();loadNote=null;},{once:true});
+   function dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);events.abort();audio.dispose({finish:Boolean(model.result&&!context.drill)});input?.dispose();model.clearInput();view?.dispose();if(canvas)canvas.width=canvas.height=0;}
+   function setPaused(value){paused=Boolean(value);audio.setPaused(paused);last=0;input?.setEnabled(!paused&&contractsReady&&!view?.loading()&&(typeof document==='undefined'||!document.hidden));model.clearInput();if(!paused)canvas?.focus();}
+   const session={dispose,setPaused,get ready(){return Boolean(view)&&contractsReady&&!view.loading();},get loadFailed(){return contractsError;},get snapshot(){return {...model.snapshot(),team,opponent,paused,disposed,audio:audio.snapshot,contractsStatus:contractsError?'error':contractsReady?'ready':'loading',contractsError,controlsState:input?.snapshot,renderMetrics:view?.metrics()};}};
+--- a/workout/island/minigames/soccer-design-character.mjs
++++ b/workout/island/minigames/soccer-design-character.mjs
+@@ -765,6 +765,13 @@
+   };
+   try {
+     const {sources,clipSets,sourceHeights,lodGeometry,data,map,clips,set,outfield,keeper:keeperSource,athlete:athleteSource,v22:athleteV22,v2:athleteV2,v3:athleteV3}=await prepareSoccerDesignSources();
++    let matchAthlete=athleteSource;
++    if(athleteV22&&athleteSource?.material){
++      // Keep shared source images, but never register this renderer on a cached material or texture.
++      const material=own(athleteSource.material.clone());
++      if(material.map)material.map=own(material.map.clone());
++      matchAthlete={...athleteSource,material};
++    }
+     globalThis.performance?.mark?.('soccer:characters-instance-start');
+     const height=config.view.animation.characterHeight||1.8,yawCapped=soccerGlitchVersion()==='v23';
+     // Soccer full (soccer-full.mjs, config.full.lod): the 1.4K and 0.4K copies of the shared body for players away from the camera (v22 / v2 body
+@@ -781,7 +788,7 @@
+         const team=slot.team===0?config.team:config.opponent,profile=(a.profiles||[{skin:'#c08a68',hair:'#1f1712'}])[id%(a.profiles?.length||1)];
+         const kit=athleteKitFor('soccer',team.colors,{keeper:isKeeper,keeperColor:a.keeperColors?.[slot.team]||'#cf9d2e',selected:slot.team===0&&!isKeeper?selectedKit:null});
+         const instanceOptions={bodyId:'soccer',cloneRig:cloneSoccerRig,appearance:{skin:profile.skin,hair:profile.hair,hairStyle:v22HairFor(profile,id)},kit,style:'soccer',track:own,height:v22Height('soccer','field',isKeeper?(a.keeperHeight||height*1.033):height),lods:fullLods};
+-        const inst=athleteV3?createAthleteV3Instance(T,athleteSource,{...instanceOptions,number:slot.matchNumber??null,gloves:isKeeper}):createAthleteV22Instance(T,athleteSource,instanceOptions);
++        const inst=athleteV3?createAthleteV3Instance(T,matchAthlete,{...instanceOptions,number:slot.matchNumber??null,gloves:isKeeper}):createAthleteV22Instance(T,matchAthlete,instanceOptions);
+         // v24 body v2: gloves on the keepers, the card's number on every back (set each frame from the player, see update)
+         const decoration=athleteV3?inst.v3:athleteV2?decorateAthleteV2(T,inst,{number:slot.matchNumber??null,gloves:isKeeper,kit,appearance:{skin:profile.skin,hair:profile.hair}}):null;
+         // v24.9 look (soccer-look249.mjs, `?soccerLook=0`): wider shoulders, longer and thicker arms, a smaller head and boots, as rest scales of the joints
