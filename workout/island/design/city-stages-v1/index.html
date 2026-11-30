@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>העיר על המפרץ</title>
+  <link rel="icon" href="assets/01-village-sign.png">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p>חמש דרגות בעיר של האי</p>
+      <h1>העיר על המפרץ</h1>
+    </header>
+
+    <section class="stage" aria-labelledby="stage-title">
+      <div class="stage-info">
+        <img id="stage-sign" class="stage-sign" src="assets/01-village-sign.png" width="80" height="80" alt="">
+        <div class="stage-copy" aria-live="polite" aria-atomic="true">
+          <h2 id="stage-title">כפר קטן</h2>
+          <p id="stage-condition">מ־0 כוכבים</p>
+          <p id="stage-atmosphere">בוקר שקט, גגות חרס ושבילים בין חלקות ירוקות.</p>
+        </div>
+        <button type="button" id="replay">להציג את הבנייה</button>
+      </div>
+
+      <figure id="featured" class="panorama" data-stage="0" aria-label="תצוגת כפר קטן">
+        <img id="stage-background" class="scene-background" src="assets/01-village.png" width="1280" height="720" alt="">
+        <img id="stage-building" class="scene-building" src="assets/01-village-build.png" width="1280" height="720" alt="">
+        <div class="cue" aria-hidden="true">
+          <i class="cue-light"></i>
+          <i class="cue-foundation"></i>
+          <i class="cue-ring"></i>
+          <i class="cue-spark"></i>
+        </div>
+      </figure>
+    </section>
+
+    <section class="route" aria-labelledby="route-title">
+      <h2 id="route-title">שלבי העיר</h2>
+      <ol id="stage-list"></ol>
+    </section>
+
+    <template id="stage-card">
+      <li>
+        <button class="stage-card" type="button" aria-pressed="false">
+          <span class="panorama" aria-hidden="true">
+            <img class="scene-background" width="1280" height="720" alt="">
+            <img class="scene-building" width="1280" height="720" alt="">
+          </span>
+          <span class="card-caption">
+            <span class="card-name"></span>
+            <span class="card-stars"></span>
+          </span>
+        </button>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
