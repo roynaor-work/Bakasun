@@ -1,0 +1,136 @@
+diff --git a/workout/island/offline-sw.js b/workout/island/offline-sw.js
+--- a/workout/island/offline-sw.js
++++ b/workout/island/offline-sw.js
+@@ -39,13 +39,22 @@
+   if(start>=size||start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+size}});
+   return new Response(blob.slice(start,end+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':hit.headers.get('content-type')||'video/mp4','Content-Length':String(end-start+1),'Content-Range':'bytes '+start+'-'+end+'/'+size,'Accept-Ranges':'bytes'}});
+ }
+-/* A worker that only replaces its own script (same URL: new worker code published while the device still runs an
+- * older release) keeps the other island caches. One of them may be the next release that the page is preparing
+- * right now; dropping it leaves the device without its game packages (upgrade proof v25.5). */
+-let SAME_URL_UPDATE=false;
+-self.addEventListener('install',()=>{try{SAME_URL_UPDATE=self.registration.active?.scriptURL===self.location.href;}catch{}self.skipWaiting();});
++const READY=bare(new URL('./offline-ready.json',self.location.href));
++self.addEventListener('install',event=>event.waitUntil((async()=>{
++  const active=self.registration.active;
++  if(active&&new URL(active.scriptURL).searchParams.get('v')!==VERSION){
++    if(!(await caches.has(CACHE)))throw Error('missing staged release');
++    const staged=await caches.open(CACHE),ready=await staged.match(READY);
++    if(await ready?.text()!==VERSION)throw Error('release not ready');
++    for(const path of ['./','./app.mjs','./release.mjs','./offline-manifest.json']){
++      if(!(await staged.match(bare(new URL(path,self.location.href)))))throw Error('incomplete staged release');
++    }
++  }
++  await self.skipWaiting();
++})()));
+ self.addEventListener('activate',event=>event.waitUntil((async()=>{
+-  if(!SAME_URL_UPDATE)for(const name of await caches.keys())if((name.startsWith('island-assets-')||name.startsWith('island-soccer-'))&&name!==CACHE)await caches.delete(name);
++  if(await caches.has(CACHE))await (await caches.open(CACHE)).delete(READY);
++  // Retain earlier caches until a separate post-boot policy can safely retire them.
+   await self.clients.claim();
+ })()));
+ async function fetchWithTimeout(request,ms){
+diff --git a/workout/island/ui/offline.mjs b/workout/island/ui/offline.mjs
+--- a/workout/island/ui/offline.mjs
++++ b/workout/island/ui/offline.mjs
+@@ -166,7 +166,13 @@
+ /** Registers offline-sw.js with the release version, so a release replaces the old cache. */
+ export function registerOfflineWorker(){
+   if(registration!==null||!offlineSupported())return registration;
+-  registration=navigator.serviceWorker.register(workerUrl(DATA_VERSION).href,{scope:islandRoot.pathname,updateViaCache:'none'}).catch(()=>null);
++  registration=(async()=>{
++    const target=workerUrl(DATA_VERSION).href;
++    const current=await navigator.serviceWorker.getRegistration(islandRoot.href);
++    // A stale document must not re-register its own worker over a later hand-over.
++    if(current?.active&&new URL(current.active.scriptURL).searchParams.get('v')!==DATA_VERSION)return current;
++    return navigator.serviceWorker.register(target,{scope:islandRoot.pathname,updateViaCache:'none'});
++  })().catch(()=>null);
+   return registration;
+ }
+
+@@ -328,8 +334,6 @@
+   });
+   if(!ok)return false;
+   registration=null;
+-  // The new worker's activate drops every other island cache; drop the current one here too, in case this page re-created it meanwhile.
+-  if(version!==DATA_VERSION)await caches.delete(cacheName(DATA_VERSION)).catch(()=>{});
+   const url=new URL(location.href);url.searchParams.set('release',version);reload(url.href);return true;
+ }
+
+diff --git a/workout/island/ui/update-now.mjs b/workout/island/ui/update-now.mjs
+--- a/workout/island/ui/update-now.mjs
++++ b/workout/island/ui/update-now.mjs
+@@ -78,25 +78,11 @@
+   }catch{return false;}
+ }
+
+-/** Forced update, the fallback when the worker hand-over failed: the network must answer first
+- * (otherwise nothing is removed, so an offline device keeps opening from its cache); then only
+- * Cache API entries named island-assets-* and service workers registered for the island's own
+- * scope are removed, and the page is reloaded from the network on ?release=<version>.
+- * localStorage (saves, progress, settings), IndexedDB and cookies are not touched. */
+-export async function forceUpdate(version,{cacheStorage=globalThis.caches,serviceWorker=globalThis.navigator?.serviceWorker,scope=islandRoot.href,probe=networkAnswers,reload=url=>globalThis.location.replace(url),href=globalThis.location?.href,unregisterMs=4000}={}){
++/** Report a failed hand-over and preserve the installed worker and cache. */
++export async function forceUpdate(version,{probe=networkAnswers}={}){
+   if(!validVersion(version))return {ok:false,reason:'version'};
+   let online=false;try{online=await probe();}catch{}
+-  if(!online)return {ok:false,reason:'offline'};
+-  const removed=[];let unregistered=0;
+-  try{for(const name of await cacheStorage.keys())if(isIslandCache(name)&&await cacheStorage.delete(name))removed.push(name);}catch{}
+-  // Unregistering queues behind a registration that is still waiting for its script (the very thing that hangs),
+-  // so it gets a few seconds and the reload goes on regardless: with the caches gone, a worker that is still
+-  // there answers every request from the network.
+-  const unregister=(async()=>{for(const registration of await serviceWorker.getRegistrations())if(registration.scope===scope&&await registration.unregister())unregistered++;})().catch(()=>{});
+-  await Promise.race([unregister,new Promise(resolve=>setTimeout(resolve,unregisterMs))]);
+-  const url=new URL(href);url.searchParams.set('release',version);url.searchParams.set('forced',Date.now().toString(36));
+-  reload(url.href);
+-  return {ok:true,removed,unregistered,url:url.href};
++  return {ok:false,reason:online?'handover':'offline'};
+ }
+ /** The island page itself answers from the server (?v25fresh=1 passes the worker untouched). */
+ export async function networkAnswers({fetcher=globalThis.fetch,root=islandRoot,timeoutMs=10000}={}){
+@@ -146,7 +132,7 @@
+   checking:'בודק מה הגרסה העדכנית...',
+   preparing:version=>`מכין את הגרסה ${version}: מעתיק מה שלא השתנה ומוריד רק את השינויים...`,
+   switching:version=>`שומר את המשחק ועובר לגרסה ${version}...`,
+-  forcing:version=>`המעבר הרגיל לא הצליח. טוען את הגרסה ${version} מהרשת. השמירות נשארות במכשיר.`,
++  forcing:'בודק את החיבור אחרי שהמעבר לא הצליח. הגרסה במכשיר נשמרה.',
+   current:'הגרסה העדכנית כבר רצה כאן. אין מה לעדכן.',
+   offline:'אין רשת כרגע, אי אפשר לבדוק או להוריד עדכון. שום דבר לא השתנה.',
+   'prepare-failed':'הכנת העדכון לא הושלמה. הגרסה במכשיר עדיין זמינה. אפשר לנסות שוב.',
+diff --git a/workout/island/boot-rescue.js b/workout/island/boot-rescue.js
+--- a/workout/island/boot-rescue.js
++++ b/workout/island/boot-rescue.js
+@@ -1,11 +1,8 @@
+ /* Boot rescue (28/11/2026, `?updateNow=0` turns it off). The home-screen icon must always open
+  * the island. When the page's own code fails to load (a module script errors: a file missing
+  * from the device and from the server, a half-replaced release) or the app reports a failed
+- * start, and the server answers, this script removes ONLY the island's Cache API entries
+- * (island-assets-*) and the island's service worker, then reloads from the network on the live
+- * release. With no network it does nothing: the device copy stays. At most once a day per
+- * release. Saves are never touched: no localStorage game key, no IndexedDB, no cookie is read,
+- * written or cleared here (the one key written is island.offline.rescue, a timestamp).
++ * start, report the boot error without clearing any device copy. A retry can run after
++ * the network and a verified release are available. Saves and the worker are preserved.
+  * Classic script, loaded before the modules, so it runs even when the module graph is broken. */
+ (function(){
+   'use strict';
+@@ -25,15 +22,9 @@
+       var before=last();
+       if(before&&before.version===version&&Date.now()-before.at<DAY)throw Error('already tried');
+       try{localStorage.setItem(KEY,JSON.stringify({version:version,at:Date.now(),reason:String(reason).slice(0,80)}));}catch(e){}
+-      note('מרענן את האפליקציה מהרשת. השמירות נשארות במכשיר.');
+-      var jobs=[];
+-      if(typeof caches!=='undefined')jobs.push(caches.keys().then(function(names){return Promise.all(names.filter(function(n){return n.indexOf('island-assets-')===0;}).map(function(n){return caches.delete(n);}));}));
+-      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(list){return Promise.all(list.filter(function(r){return r.scope===root.href;}).map(function(r){return r.unregister();}));}));
+-      /* Unregistering can queue behind a registration that waits for its script: four seconds, then the reload goes on. */
+-      return Promise.race([Promise.all(jobs.map(function(job){return job.catch(function(){});})),new Promise(function(resolve){setTimeout(resolve,4000);})]).then(function(){
+-        var url=new URL(location.href);url.searchParams.set('release',version);url.searchParams.set('rescued',Date.now().toString(36));
+-        location.replace(url.href);return true;
+-      });
++      note('לא ניתן לפתוח את האי. הגרסאות שבמכשיר נשמרו. בדקו את החיבור ונסו שוב.');
++      busy=false;
++      return false;
+     }).catch(function(){busy=false;return false;});
+   }
+   window.__islandRescue=rescue;

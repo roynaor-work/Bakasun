@@ -1,0 +1,20 @@
+diff --git a/workout/island/offline-sw.js b/workout/island/offline-sw.js
+--- a/workout/island/offline-sw.js
++++ b/workout/island/offline-sw.js
+@@ -95,8 +95,14 @@
+   event.respondWith((async()=>{
+     // The icon must always open: a cache that cannot be opened or read, or a device copy that is not
+     // the file (a page stored under a code path), counts as a miss and the network answers.
+-    const key=bare(url).endsWith('/index.html')?bare(url).slice(0,-10):bare(url),page=key.endsWith('/')||key.endsWith('.html');
+-    let cache=null,hit=null;try{cache=await caches.open(CACHE);hit=await cache.match(key,{ignoreSearch:true});}catch{}
++    const key=url.pathname===SCOPE_PATH+'index.html'?bare(url).slice(0,-10):bare(url),page=key.endsWith('/')||key.endsWith('.html');
++    let cache=null,hit=null;
++    try{
++      cache=await caches.open(CACHE);
++      hit=await cache.match(key,{ignoreSearch:true});
++      // Earlier workers stored nested entry pages under their directory. Prefer the manifest key.
++      if(!hit&&key.endsWith('/index.html'))hit=await cache.match(key.slice(0,-10),{ignoreSearch:true});
++    }catch{}
+     if(hit&&!usable(hit,page))hit=null;
+     if(V25&&hit)return hit;
+     try{

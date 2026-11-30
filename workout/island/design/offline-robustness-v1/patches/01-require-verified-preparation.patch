@@ -1,0 +1,186 @@
+diff --git a/workout/island/ui/offline.mjs b/workout/island/ui/offline.mjs
+--- a/workout/island/ui/offline.mjs
++++ b/workout/island/ui/offline.mjs
+@@ -21,6 +21,28 @@
+ export const isManagedPath=pathname=>typeof pathname==='string'&&!pathname.includes('..')&&MANAGED.test(pathname);
+ export const cacheName=version=>'island-assets-'+String(version||'dev').replace(/[^\w.-]/g,'_');
+ const islandRoot=new URL('../',import.meta.url);
++const MANIFEST='offline-manifest.json';
++const READY='offline-ready.json';
++const BOOT_FILES=['','app.mjs','release.mjs','boot-rescue.js','ui/boot-splash-start.mjs',
++  'engine/load-data.mjs','data/strings.he.json',MANIFEST];
++
++function checkReleaseManifest(manifest){
++  if(manifest.schema!==2||!Array.isArray(manifest.core)||!Array.isArray(manifest.shell)||
++     Object.values(manifest.games).some(paths=>!Array.isArray(paths)))throw Error('manifest schema');
++  const shell=new Set(pathsFor(manifest,[],{shell:true}));
++  if(!BOOT_FILES.every(path=>shell.has(path)))throw Error('manifest boot entry');
++  for(const path of pathsFor(manifest,undefined,{shell:true})){
++    const entry=manifest.files?.[path];
++    if(path===MANIFEST)continue;
++    if(path!==''&&path.split('/').some(part=>!part||part==='.'||part==='..'||/[?#\\%]/.test(part)))throw Error('manifest path');
++    if(!Array.isArray(entry)||!/^[a-f0-9]{16}$/.test(entry[0])||
++       !Number.isSafeInteger(entry[1])||entry[1]<0)throw Error('manifest digest');
++  }
++}
++async function stagedCopyMatches(cache,url,digest){
++  const hit=await cache.match(url);
++  return hit?.status===200&&await digestBlob(await hit.blob())===digest;
++}
+
+ /** v25 flag: on unless the page was opened with ?offlineV25=0. */
+ export const V25_PARAM='offlineV25';
+@@ -151,12 +173,19 @@
+ /** What is on the device for this version, counted from the real cache, with bytes from the manifest. */
+ export async function offlineStatus(version=DATA_VERSION){
+   if(!offlineSupported())return {supported:false,games:{}};
+-  const manifest=await loadManifest(version),have=await cachedSet(await openExisting(cacheName(version))),games={};
++  const manifest=await loadManifest(version),cache=await openExisting(cacheName(version)),have=await cachedSet(cache),games={};
++  if(v25On()&&manifest.files){
++    checkReleaseManifest(manifest);
++    for(const path of BOOT_FILES){
++      const href=hrefOf(path),digest=manifest.files[path]?.[0];
++      if(digest&&have.has(href)&&!await stagedCopyMatches(cache,href,digest))have.delete(href);
++    }
++  }
+   const count=paths=>{let n=0,b=0;for(const p of paths)if(have.has(hrefOf(p))){n++;b+=manifest.files?.[p]?.[1]||0;}return {have:n,haveBytes:b};};
+   const all=new Set();
+   for(const game of Object.keys(OFFLINE_GAMES)){
+     const paths=pathsFor(manifest,[game]);paths.forEach(p=>all.add(p));
+-    const c=count(paths);games[game]={total:paths.length,bytes:bytesFor(manifest,paths),...c,complete:c.have===paths.length};
++    const c=count(paths);games[game]={total:paths.length,bytes:bytesFor(manifest,paths),...c,complete:paths.length>0&&c.have===paths.length};
+   }
+   const shellPaths=pathsFor(manifest,[],{shell:true});shellPaths.forEach(p=>all.add(p));
+   const shellCount=count(shellPaths),total=count([...all]);
+@@ -240,32 +269,56 @@
+   if(prefetching.has(version)){const job=prefetching.get(version);if(options.onProgress)job.listeners.add(options.onProgress);return job.promise;}
+   const listeners=new Set(options.onProgress?[options.onProgress]:[]);
+   // A prefetch that ended with every file on the device is recorded, so the next cold open can switch at once (ui/update-now.mjs).
+-  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r&&!(r.downloaded??r).failed?.length)markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
++  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r?.ready===true)markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
+   prefetching.set(version,{promise,listeners});return promise;
+ }
+ async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurrency=2,pauseMs=0,gate}={}){
+   if(!offlineSupported()||saveDataOn()||version===DATA_VERSION)return null;
+   const next=await loadManifest(version),nextCache=await caches.open(cacheName(version));
+-  if(!v25||!next.files){
++  if(!v25){
+     const urls=pathsFor(next,undefined,{shell:true}).map(p=>hrefOf(p));
+     return downloadSet({urls,cache:nextCache,onProgress});
+   }
+-  const current=await openExisting(cacheName(DATA_VERSION)),have=await cachedSet(current),already=await cachedSet(nextCache);
++  await nextCache.delete(hrefOf(READY));
++  checkReleaseManifest(next);
++  const current=await openExisting(cacheName(DATA_VERSION)),have=await cachedSet(current);
+   if(!games){const status=await offlineStatus();games=Object.keys(OFFLINE_GAMES).filter(g=>status.games[g]?.complete);}
+-  const paths=pathsFor(next,games,{shell:true}).filter(p=>!already.has(hrefOf(p)));
++  if(games.some(game=>!next.games[game]?.length))throw Error('manifest missing installed package');
++  const paths=[];
++  for(const path of pathsFor(next,games,{shell:true})){
++    if(path===MANIFEST)continue;
++    const href=hrefOf(path);
++    if(await stagedCopyMatches(nextCache,href,next.files[path][0]))continue;
++    await nextCache.delete(href);
++    paths.push(path);
++  }
+   const hashOf=async href=>{const hit=current?await current.match(href,{ignoreSearch:true}):null;return hit?digestBlob(await hit.blob()):null;};
+   const plan=await planRelease(next,paths,{have,hashOf});
+   let copied=0;
+   for(const p of plan.copy){const hit=current?await current.match(hrefOf(p),{ignoreSearch:true}):null;if(hit){await nextCache.put(hrefOf(p),hit);copied++;}else plan.download.push(p);}
+   const urls=plan.download.map(p=>hrefOf(p));
+-  const downloaded=await downloadSet({urls,cache:nextCache,onProgress,concurrency,pauseMs,gate,expect:expectedHashes(next,plan.download),direct:true});
+-  return {version,copied,copiedBytes:plan.copyBytes,planned:plan.downloadBytes,downloaded,total:paths.length,games};
++  const downloaded=await downloadSet({urls,cache:nextCache,onProgress,concurrency,pauseMs,gate,
++    expect:expectedHashes(next,plan.download),direct:true,
++    digest:async blob=>(await digestBlob(blob))||'unavailable'});
++  const result={version,copied,copiedBytes:plan.copyBytes,planned:plan.downloadBytes,downloaded,total:paths.length,games,ready:false};
++  if(downloaded.failed.length)return result;
++  for(const path of pathsFor(next,games,{shell:true})){
++    if(path!==MANIFEST&&!await stagedCopyMatches(nextCache,hrefOf(path),next.files[path][0]))return result;
++  }
++  const release=await nextCache.match(hrefOf('release.mjs'));
++  if(!(await release?.text())?.includes(`export const DATA_VERSION='${version}';`))return result;
++  await nextCache.put(hrefOf(MANIFEST),new Response(JSON.stringify(next),{headers:{'Content-Type':'application/json'}}));
++  await nextCache.put(hrefOf(READY),new Response(version));
++  return {...result,ready:true};
+ }
+ /** v25: hand the island to the new release. Registers the worker of `version` (its activate
+  * drops every other island cache), waits until it controls the page, then reloads. Resolves
+  * false (and does not reload) when the new worker could not take over, e.g. with no network. */
+ export async function switchRelease(version,{timeoutMs=15000,reload=url=>location.replace(url)}={}){
+   if(!offlineSupported())return false;
++  const staged=await openExisting(cacheName(version));
++  const ready=await staged?.match(hrefOf(READY));
++  if(await ready?.text()!==version)return false;
+   // A worker script the server never answers must not leave the hand-over waiting for ever: the same time limit covers the registration.
+   let reg,limit;try{reg=await Promise.race([navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'}),new Promise(resolve=>{limit=setTimeout(()=>resolve(null),timeoutMs);})]);}catch{return false;}finally{clearTimeout(limit);}
+   if(!reg)return false;
+diff --git a/workout/island/ui/update-now.mjs b/workout/island/ui/update-now.mjs
+--- a/workout/island/ui/update-now.mjs
++++ b/workout/island/ui/update-now.mjs
+@@ -128,6 +128,7 @@
+   onStage('preparing',next);
+   const prepared=await withStall(touch=>prepare(next,touch),stallMs,timers);
+   if(inGame())return {state:'in-game',current,latest:next};
++  if(prepared.value?.ready!==true)return {state:'prepare-failed',current,latest:next,prepared};
+   let saved=null;try{saved=save();}catch(error){saved={ok:false,reason:String(error?.message||error)};}
+   if(!saved?.ok)return {state:'save-failed',current,latest:next,reason:saved?.reason};
+   onStage('switching',next);
+@@ -148,6 +149,7 @@
+   forcing:version=>`המעבר הרגיל לא הצליח. טוען את הגרסה ${version} מהרשת. השמירות נשארות במכשיר.`,
+   current:'הגרסה העדכנית כבר רצה כאן. אין מה לעדכן.',
+   offline:'אין רשת כרגע, אי אפשר לבדוק או להוריד עדכון. שום דבר לא השתנה.',
++  'prepare-failed':'הכנת העדכון לא הושלמה. הגרסה במכשיר עדיין זמינה. אפשר לנסות שוב.',
+   'save-failed':'שמירת המשחק לא הצליחה, לכן הגרסה לא הוחלפה. אפשר לנסות שוב.',
+   'in-game':'לא מעדכנים באמצע משחק. אחרי המשחק אפשר ללחוץ שוב.',
+   failed:'העדכון לא הצליח. שום דבר לא נמחק. אפשר לנסות שוב.',
+diff --git a/workout/island/ui/offline-panel.mjs b/workout/island/ui/offline-panel.mjs
+--- a/workout/island/ui/offline-panel.mjs
++++ b/workout/island/ui/offline-panel.mjs
+@@ -217,7 +217,11 @@
+     panel.dataset.updateState=result.state;
+     if(result.state==='offline'&&!result.latest){latestKnown=null;showVersions();}
+     else if(result.latest){latestKnown=result.latest;showVersions();}
+-    if(result.state==='failed'||result.state==='save-failed')reportIssue('update',result.state+(result.reason?': '+result.reason:''),result.latest);
++    if(['failed','prepare-failed','save-failed'].includes(result.state)){
++      const preparation=result.prepared?.value;
++      reportIssue('update',preparation?.downloaded?.failed?.length?preparation.downloaded.failed:
++        result.prepared?.error||result.state+(result.reason?': '+result.reason:''),result.latest);
++    }
+     // switched / forced: the page is being replaced; the buttons stay locked until it is.
+     if(result.state==='switched'||result.state==='forced'){say(UPDATE_TEXT[result.state]);return;}
+     note=UPDATE_TEXT[result.state]||UPDATE_TEXT.failed;
+diff --git a/workout/island/app.mjs b/workout/island/app.mjs
+--- a/workout/island/app.mjs
++++ b/workout/island/app.mjs
+@@ -97,8 +97,19 @@
+   // island, its worker takes over and the page reloads; the old cache is dropped by the new worker.
+   // Full update: the download panel (the games menu a parent opens to update) does not block the switch unless it is
+   // in the middle of its own action; a hand-over that did not take is tried again a minute later. Never during a minigame.
+-  const offlineV25=v25On();let pendingRelease=null,readyRelease=null,switchRetryAt=0;
+-  const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
++  const offlineV25=v25On();let pendingRelease=null,readyRelease=null,switchRetryAt=0,prepareRetry;
++  async function preparePending(version){
++    try{
++      const result=await prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()});
++      window.__releasePrefetch=result;
++      if(pendingRelease!==version)return;
++      if(result?.ready){readyRelease=version;return;}
++    }catch{if(pendingRelease!==version)return;}
++    if(offlineV25)prepareRetry=setTimeout(()=>preparePending(version),60000);
++  }
++  const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{
++    clearTimeout(prepareRetry);pendingRelease=version;readyRelease=null;void preparePending(version);
++  },
+     check:async()=>{const response=await fetch(new URL('./release.json?check='+Date.now(),import.meta.url),{cache:'no-store'});if(!response.ok)return null;return (await response.json()).version;},
+     canRefresh:()=>Date.now()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
+     save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=Date.now()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
+@@ -130,7 +141,7 @@
+   const persist = () => engine.save();
+   document.addEventListener('visibilitychange', persist);
+   window.addEventListener('pagehide', persist);
+-  window.addEventListener('beforeunload', () => { clearInterval(tick);stopCityMissions?.();releaseWatch.dispose();stopAutoDownload();stopShell();stopPress();stopGameShortcut();cityAccess.dispose();ui.cityManagement.dispose();learning.dispose();games.dispose();activity.dispose();persist();view.dispose(); }, { once: true });
++  window.addEventListener('beforeunload', () => { clearInterval(tick);stopCityMissions?.();pendingRelease=null;clearTimeout(prepareRetry);releaseWatch.dispose();stopAutoDownload();stopShell();stopPress();stopGameShortcut();cityAccess.dispose();ui.cityManagement.dispose();learning.dispose();games.dispose();activity.dispose();persist();view.dispose(); }, { once: true });
+   if (new URLSearchParams(location.search).get('dev') === '1') {
+     window.__island = { engine, view, ui, data, activity, games,learning,pressSamples };
+   }

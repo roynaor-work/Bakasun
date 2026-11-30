@@ -1,0 +1,1113 @@
+{
+  "playwright": "1.62.1",
+  "chromium": "151.0.7922.173",
+  "node": "v24.19.0",
+  "platform": "linux",
+  "viewport": [
+    1024,
+    620
+  ],
+  "revisions": {
+    "island-v2-20261107-30": "c59996e92114cbe2f5d1d7dae6c311126e6bef71",
+    "island-v2-20261107-29": "6806a715a5507a62b6e07193e89c91b2519187be"
+  },
+  "cases": {
+    "control": {
+      "downloaded": 843,
+      "after": {
+        "open": {
+          "elapsedMs": 9702,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-30",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": true,
+          "error": null,
+          "campaign": "menu",
+          "elapsedMs": 6684
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 844,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4326.400000000003,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "interruption": {
+      "partial": 4,
+      "total": 24,
+      "during": {
+        "status": "מוריד 823 מתוך 843 · 98%",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-30 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": true,
+        "stage": null,
+        "action": null,
+        "boar": "downloading",
+        "progress": 98
+      },
+      "end": {
+        "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 16.4 מתוך 111.2 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-30 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "partial",
+        "progress": null
+      },
+      "failedCount": 20,
+      "after": {
+        "open": {
+          "elapsedMs": 4832,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-30",
+        "panel": {
+          "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 16.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "partial",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": true,
+          "error": null,
+          "campaign": "menu",
+          "elapsedMs": 5371
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 824,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": true,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4327.600000000004,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "resumed": {
+        "open": {
+          "elapsedMs": 8719,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-30",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": true,
+          "error": null,
+          "campaign": "menu",
+          "elapsedMs": 5525
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 850,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": true,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4331.500000000006,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "quota": {
+      "estimate": 18501219,
+      "quota": 1,
+      "native": "QuotaExceededError",
+      "appQuotaErrors": 1,
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "action": {
+        "stages": [
+          "checking",
+          "preparing",
+          "switching"
+        ],
+        "deliveredClicks": 1
+      },
+      "afterSwitch": {
+        "status": "עוד לא נשמר במכשיר. ההורדה מתחילה לבד ברקע, או בכפתור.",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-30 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "missing",
+        "progress": null
+      },
+      "atSwitch": {
+        "names": [
+          "island-assets-island-v2-20261107-30",
+          "verification-quota"
+        ],
+        "entries": 0,
+        "index": false,
+        "appModule": false,
+        "manifest": false,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4327.000000000004,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": null,
+        "rescued": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 19,
+          "booted": false,
+          "documentSource": null,
+          "bootError": "page.goto: net::ERR_FAILED at /workout/island/?dev=1&autodownload=0",
+          "finalURL": "about:blank"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30",
+            "verification-quota"
+          ],
+          "entries": 0,
+          "index": false,
+          "appModule": false,
+          "manifest": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4327.000000000004,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "cut-during-switch": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "edge": [
+        {
+          "path": "index.html",
+          "result": 200,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "index.html",
+          "result": 200,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "offline-sw.js",
+          "result": 503,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "index.html",
+          "result": 200,
+          "fresh": true,
+          "probe": true,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "index.html",
+          "result": "cut",
+          "fresh": false,
+          "probe": false,
+          "forced": true,
+          "rescued": false
+        }
+      ],
+      "storage": {
+        "names": [],
+        "entries": 0,
+        "index": false,
+        "appModule": false,
+        "manifest": false,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4332.400000000007,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": "island-v2-20261107-30",
+        "rescued": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 31,
+          "booted": false,
+          "documentSource": null,
+          "bootError": "page.goto: net::ERR_INTERNET_DISCONNECTED at /workout/island/?dev=1&autodownload=0",
+          "finalURL": "about:blank"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [],
+          "entries": 0,
+          "index": false,
+          "appModule": false,
+          "manifest": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4332.400000000007,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": "island-v2-20261107-30",
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "workers": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "prepared": {
+        "total": 843,
+        "failed": []
+      },
+      "overlap": {
+        "active": {
+          "version": "island-v2-20261107-29",
+          "state": "activated"
+        },
+        "installing": {
+          "version": "island-v2-20261107-30",
+          "state": "installing"
+        },
+        "controller": {
+          "version": "island-v2-20261107-29",
+          "state": "activated"
+        }
+      },
+      "staleHTML": "./app.mjs?v=island-v2-20261107-29",
+      "freshState": {
+        "names": [
+          "island-assets-island-v2-20261107-30"
+        ],
+        "entries": 843,
+        "index": true,
+        "appModule": true,
+        "manifest": true,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4335.400000000009,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": "island-v2-20261107-30",
+        "rescued": null
+      },
+      "staleState": {
+        "names": [
+          "island-assets-island-v2-20261107-29"
+        ],
+        "entries": 0,
+        "index": false,
+        "appModule": false,
+        "manifest": false,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4335.700000000009,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": "island-v2-20261107-30",
+        "rescued": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 33,
+          "booted": false,
+          "documentSource": null,
+          "bootError": "page.goto: net::ERR_FAILED at /workout/island/?dev=1&autodownload=0",
+          "finalURL": "about:blank"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-29"
+          ],
+          "entries": 1,
+          "index": false,
+          "appModule": false,
+          "manifest": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4335.700000000009,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": "island-v2-20261107-30",
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "missing-404": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "failedURL": "/workout/island/?dev=1&autodownload=0&release=island-v2-20261107-30&rescued=mx3smtl0",
+      "storage": {
+        "names": [],
+        "entries": 0,
+        "index": false,
+        "appModule": false,
+        "manifest": false,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4336.6000000000095,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": null,
+        "rescued": "island-v2-20261107-30"
+      },
+      "evidence": [
+        {
+          "path": "app.mjs",
+          "result": 404,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 404,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 404,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 404,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "index.html",
+          "result": 200,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": true
+        }
+      ],
+      "after": {
+        "open": {
+          "elapsedMs": 18,
+          "booted": false,
+          "documentSource": null,
+          "bootError": "page.goto: net::ERR_INTERNET_DISCONNECTED at /workout/island/?dev=1&autodownload=0",
+          "finalURL": "about:blank"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [],
+          "entries": 0,
+          "index": false,
+          "appModule": false,
+          "manifest": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4336.6000000000095,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": "island-v2-20261107-30"
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "mismatch": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "afterSwitch": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-30 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "listed": "ba2377f78e1bbaa5",
+      "supplied": "6d4aa6ab9908e7bb",
+      "served": "6d4aa6ab9908e7bb",
+      "evidence": [
+        {
+          "path": "app.mjs",
+          "result": 200,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 200,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 200,
+          "fresh": true,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "app.mjs",
+          "result": 200,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        }
+      ],
+      "after": {
+        "open": {
+          "elapsedMs": 4962,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-30",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": false,
+          "error": "net::ERR_FAILED",
+          "campaign": null,
+          "failedDocument": "/workout/island/minigames/boar-island/index.html?v=island-v2-20261107-30&island=1&openStages=1&qa=1",
+          "elapsedMs": 46
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 849,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4327.000000000004,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "manifest-omission": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "omitted": "app.mjs",
+      "storage": {
+        "names": [
+          "island-assets-island-v2-20261107-30"
+        ],
+        "entries": 842,
+        "index": true,
+        "appModule": false,
+        "manifest": true,
+        "boarDocument": true,
+        "boarDirectory": false,
+        "save": {
+          "avatar": "בדיקה",
+          "schema": 19,
+          "money": 4326.7000000000035,
+          "stars": 2
+        },
+        "idb": "keep",
+        "prepared": "island-v2-20261107-30",
+        "rescued": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 20030,
+          "booted": false,
+          "documentSource": "worker",
+          "bootError": "page.waitForFunction: Timeout 20000ms exceeded.",
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 842,
+          "index": true,
+          "appModule": false,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4326.7000000000035,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": "island-v2-20261107-30",
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "rollback": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-29",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-29 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "action": {
+        "stages": [
+          "checking",
+          "preparing",
+          "switching"
+        ],
+        "deliveredClicks": 1
+      },
+      "afterSwitch": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+        "live": "island-v2-20261107-29",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-29 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 7980,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-29",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": false,
+          "error": "net::ERR_FAILED",
+          "campaign": null,
+          "failedDocument": "/workout/island/minigames/boar-island/index.html?v=island-v2-20261107-29&island=1&openStages=1&qa=1",
+          "elapsedMs": 40
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-29"
+          ],
+          "entries": 849,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4328.500000000005,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "withDirectoryAlias": {
+        "open": {
+          "elapsedMs": 5151,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-29",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": true,
+          "error": null,
+          "campaign": "menu",
+          "elapsedMs": 6162
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-29"
+          ],
+          "entries": 850,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": true,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4329.100000000005,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "double-press": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "first": {
+        "stages": [
+          "checking",
+          "preparing",
+          "switching"
+        ],
+        "deliveredClicks": 1
+      },
+      "afterSwitch": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB הגרסה העדכנית כבר רצה כאן. אין מה לעדכן.",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: island-v2-20261107-30 · מעודכן",
+        "differs": "false",
+        "complete": "false",
+        "busy": false,
+        "stage": "checking",
+        "action": "current",
+        "boar": "ready",
+        "progress": null
+      },
+      "after": {
+        "open": {
+          "elapsedMs": 5053,
+          "booted": true,
+          "documentSource": "worker",
+          "bootError": null,
+          "finalURL": "/workout/island/?dev=1&autodownload=0"
+        },
+        "worker": "island-v2-20261107-30",
+        "panel": {
+          "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 19.4 מתוך 111.2 MB",
+          "live": "",
+          "versionText": "הגרסה שרצה: island-v2-20261107-30 · הגרסה העדכנית: אין רשת, לא ניתן לבדוק",
+          "differs": "false",
+          "complete": "false",
+          "busy": false,
+          "stage": null,
+          "action": null,
+          "boar": "ready",
+          "progress": null
+        },
+        "liveAvatar": "בדיקה",
+        "game": {
+          "ready": false,
+          "error": "net::ERR_FAILED",
+          "campaign": null,
+          "failedDocument": "/workout/island/minigames/boar-island/index.html?v=island-v2-20261107-30&island=1&openStages=1&qa=1",
+          "elapsedMs": 35
+        },
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 849,
+          "index": true,
+          "appModule": true,
+          "manifest": true,
+          "boarDocument": true,
+          "boarDirectory": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4328.200000000004,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    },
+    "automatic": {
+      "before": {
+        "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.2 מתוך 111.2 MB",
+        "live": "island-v2-20261107-30",
+        "versionText": "הגרסה שרצה: island-v2-20261107-29 · הגרסה העדכנית: island-v2-20261107-30 · יש גרסה חדשה",
+        "differs": "true",
+        "complete": "false",
+        "busy": false,
+        "stage": null,
+        "action": null,
+        "boar": "ready",
+        "progress": null
+      },
+      "evidence": [
+        {
+          "path": "offline-manifest.json",
+          "result": 503,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "offline-sw.js",
+          "result": 200,
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        },
+        {
+          "path": "index.html",
+          "result": "cut",
+          "fresh": false,
+          "probe": false,
+          "forced": false,
+          "rescued": false
+        }
+      ],
+      "after": {
+        "open": {
+          "elapsedMs": 12,
+          "booted": false,
+          "documentSource": null,
+          "bootError": "page.goto: net::ERR_FAILED at /workout/island/?dev=1&autodownload=0",
+          "finalURL": "about:blank"
+        },
+        "worker": null,
+        "panel": null,
+        "liveAvatar": null,
+        "game": null,
+        "storage": {
+          "names": [
+            "island-assets-island-v2-20261107-30"
+          ],
+          "entries": 0,
+          "index": false,
+          "appModule": false,
+          "manifest": false,
+          "boarDocument": false,
+          "boarDirectory": false,
+          "save": {
+            "avatar": "בדיקה",
+            "schema": 19,
+            "money": 4323.4000000000015,
+            "stars": 2
+          },
+          "idb": "keep",
+          "prepared": null,
+          "rescued": null
+        },
+        "serverSuccesses": 0
+      },
+      "guards": {
+        "externalRequests": 0,
+        "wasmOrDracoRequests": 0
+      }
+    }
+  }
+}

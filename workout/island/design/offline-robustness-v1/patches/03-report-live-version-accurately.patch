@@ -1,0 +1,77 @@
+diff --git a/workout/island/ui/offline-panel.mjs b/workout/island/ui/offline-panel.mjs
+--- a/workout/island/ui/offline-panel.mjs
++++ b/workout/island/ui/offline-panel.mjs
+@@ -135,12 +135,23 @@
+   const installHint=node('p','offline-install-hint','');installHint.hidden=true;installHint.dataset.installHint='';
+   const versionRow=node('p','offline-version',versionLine());versionRow.dataset.appVersion='';
+   // The live release, read from release.json: undefined while asking, null with no network.
+-  let latestKnown;
++  let latestKnown,latestRequest=0;
+   function showVersions(){
+     if(!updateOn)return;
+     const line=compareLine(DATA_VERSION,latestKnown);versionRow.textContent=line.text;versionRow.dataset.differs=String(line.differs);versionRow.dataset.latest=latestKnown||'';panel.dataset.updateAvailable=String(line.differs);
+   }
+-  async function askLatest(){latestKnown=await latestRelease().catch(()=>null);showVersions();return latestKnown;}
++  async function askLatest(){
++    const request=++latestRequest;
++    const version=await latestRelease().catch(()=>null);
++    if(request===latestRequest){latestKnown=version;showVersions();}
++    return latestKnown;
++  }
++  function networkChange(){
++    if(navigator.onLine!==false){void askLatest();return;}
++    ++latestRequest;
++    latestKnown=null;
++    showVersions();
++  }
+   if(updateOn){
+     panel.dataset.updateNow='';versionRow.dataset.versionCompare='';versionRow.setAttribute('role','status');showVersions();
+     actions.append(update,download,check,install);
+@@ -212,11 +223,11 @@
+         switchTo:updateOptions.switchTo||(version=>switchRelease(version)),
+         force:updateOptions.force||(version=>forceUpdate(version)),
+         stallMs:updateOptions.stallMs,switchMs:updateOptions.switchMs,
+-        onStage:(stage,version)=>{panel.dataset.updateStage=stage;if(version){latestKnown=version;showVersions();}say(typeof UPDATE_TEXT[stage]==='function'?UPDATE_TEXT[stage](version):UPDATE_TEXT[stage]);}});
++        onStage:(stage,version)=>{panel.dataset.updateStage=stage;if(version&&navigator.onLine!==false){latestKnown=version;showVersions();}say(typeof UPDATE_TEXT[stage]==='function'?UPDATE_TEXT[stage](version):UPDATE_TEXT[stage]);}});
+     }catch(error){result={state:'failed'};reportIssue('update',error);}
+     panel.dataset.updateState=result.state;
+-    if(result.state==='offline'&&!result.latest){latestKnown=null;showVersions();}
+-    else if(result.latest){latestKnown=result.latest;showVersions();}
++    if(result.state==='offline'){++latestRequest;latestKnown=null;showVersions();}
++    else if(result.latest&&navigator.onLine!==false){latestKnown=result.latest;showVersions();}
+     if(['failed','prepare-failed','save-failed'].includes(result.state)){
+       const preparation=result.prepared?.value;
+       reportIssue('update',preparation?.downloaded?.failed?.length?preparation.downloaded.failed:
+@@ -248,7 +259,19 @@
+     }
+   });
+   const unlisten=onInstallChange(renderInstall);
+-  if(typeof MutationObserver==='function'&&document.body){const watch=new MutationObserver(()=>{if(!panel.isConnected){watch.disconnect();unlisten();}});watch.observe(document.body,{childList:true,subtree:true});}
++  if(updateOn){
++    window.addEventListener('online',networkChange);
++    window.addEventListener('offline',networkChange);
++  }
++  if(typeof MutationObserver==='function'&&document.body){
++    const watch=new MutationObserver(()=>{
++      if(panel.isConnected)return;
++      watch.disconnect();unlisten();++latestRequest;
++      window.removeEventListener('online',networkChange);
++      window.removeEventListener('offline',networkChange);
++    });
++    watch.observe(document.body,{childList:true,subtree:true});
++  }
+   refresh();
+   pendingUpdates().then(p=>{pending=p;if(p)refresh();}).catch(()=>{});
+   if(updateOn)askLatest();
+diff --git a/workout/island/ui/update-now.mjs b/workout/island/ui/update-now.mjs
+--- a/workout/island/ui/update-now.mjs
++++ b/workout/island/ui/update-now.mjs
+@@ -48,7 +48,7 @@
+   if(latest===undefined)return {text:`הגרסה שרצה: ${running} · הגרסה העדכנית: בודק...`,differs:false,known:false};
+   if(!latest)return {text:`הגרסה שרצה: ${running} · הגרסה העדכנית: אין רשת, לא ניתן לבדוק`,differs:false,known:false};
+   const differs=latest!==running;
+-  return {text:`הגרסה שרצה: ${running} · הגרסה העדכנית: ${latest}${differs?' · יש גרסה חדשה':' · מעודכן'}`,differs,known:true};
++  return {text:`הגרסה שרצה: ${running} · הגרסה העדכנית: ${latest}${differs?' · הגרסה בשרת שונה':' · מעודכן'}`,differs,known:true};
+ }
+
+ /** A release whose files are all on the device (written when a prefetch ends with no failed file). */
