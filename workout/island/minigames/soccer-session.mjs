@@ -33,6 +33,7 @@ import {applySoccerV249View,soccerHud249Enabled,soccerCueShown,SOCCER_V249} from
 // v25.0 (soccer-r250.mjs, `?soccerV250=0` = v24.9): closer camera, taps on the pitch (pass to a team-mate, into space, select in defence), aimed set pieces.
 import {applySoccerV250View,soccerTap250Enabled,soccerTapMate,soccerIsTap} from './soccer-r250.mjs';
 import {applyReadablePlayersSoccer} from './readable-players.mjs';
+import {adaptSoccer} from './adaptive-ease.mjs?v=island-v2-20261107-30';
 
 /** Native focused buttons support the same hold/release contract as touch.
  * This adapter is soccer-only; the shared pointer/arrow controls stay separate. */
@@ -77,7 +78,7 @@ export function startSoccer(ctx) {
   const balance=applyReadablePlayersSoccer(applySoccerV250View(applySoccerV249View(applySoccerControlV23(applySoccerPitchV23(expandSoccerConfig(fullOn?applySoccerFull(sourceBalance):applySoccerTeams(sourceBalance,teamsKey)))),ctx.drill?{enabled:false,look:false}:{}),ctx.drill?{enabled:false,saveReplay:false}:{}),ctx.drill?{enabled:false}:{}),hud249=!ctx.drill&&soccerHud249Enabled();
   const defaults=gameContext(ctx.engine,ctx.engine.data.config.minigames,ctx.seed??0,'soccer',ctx.level);
   const context={...defaults,...ctx},seed=context.seed>>>0,viewConfig=withSoccerV7Kits(soccerViewConfig(context,balance)),{team,opponent}=viewConfig;
-  let model=(context.drill?createSoccerDrill:createSoccer)({config:balance,kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill});
+  let model=(context.drill?createSoccerDrill:createSoccer)({config:context.drill?balance:adaptSoccer(balance,context.difficulty,ctx.adaptive),kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill});
   let storage;try{storage=globalThis.localStorage;}catch{}
   const telemetry=context.drill?null:createSoccerTelemetry({teams:teamsKey,stage:context.level,difficulty:context.difficulty,pitch:[balance.pitch.length,balance.pitch.width]});
   // soccerShow v1 (M4 broadcast): the view holds the model during the replay and the celebration, the audio gets the home/rival goal crowd and the swell.
@@ -322,7 +323,7 @@ export function startSoccer(ctx) {
         if(contracts)model.setDesignTactics?.(contracts.tactics);
         input?.reset();model.clearInput();model.drainEvents();hudSignature='';mode='';audio.whistle('shootout',{force:true});updateHud();frame=requestAnimationFrame(tick);return;
       }
-      if(model.result){const m=shootout?shootout.match:model.result;if(telemetry)telemetry.save(storage,telemetry.summary(m));ctx.finish(context.drill?{drill:model.result}:{outcome:m.won?'win':'lose',score:m.goalsFor,performance:m.won?1:0,soccer:m,...(shootout?{penalties:{attempts:model.result.attempts,hits:model.result.hits}}:{})});return;}
+      if(model.result){const m=shootout?shootout.match:model.result;if(!context.drill)ctx.adaptive?.margin(m.goalsFor-m.goalsAgainst);if(telemetry)telemetry.save(storage,telemetry.summary(m));ctx.finish(context.drill?{drill:model.result}:{outcome:m.won?'win':'lose',score:m.goalsFor,performance:m.won?1:0,soccer:m,...(shootout?{penalties:{attempts:model.result.attempts,hits:model.result.hits}}:{})});return;}
       frame=requestAnimationFrame(tick);
     }
     // Kickoff waits for the approved athletes; no old figure is shown meanwhile.
