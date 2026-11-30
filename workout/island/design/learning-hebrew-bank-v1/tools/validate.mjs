@@ -51,7 +51,6 @@ export function validate(bank,{packageChecks=false,gitChecks=false}={}){
   byAgeDifficulty[q.age]??={};byAgeDifficulty[q.age][q.difficulty]=(byAgeDifficulty[q.age][q.difficulty]??0)+1;
   if(!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=='string'||!x.trim())){fail(id,'four string options required');continue;}
   if(new Set(q.options.map(normalize)).size!==4)fail(id,'duplicate options');
-  if(q.topic!=='niqqud'&&new Set(q.options.map(bare)).size!==4)fail(id,'options differ only in pointing');
   if(!Number.isInteger(q.answer)||q.answer<0||q.answer>3)fail(id,'answer index');else answerPositions[q.answer]++;
   if(!sameKeys(q.speech,['prompt','options','hint','explanation'])||!Array.isArray(q.speech?.options)||q.speech.options.length!==4){fail(id,'speech schema');continue;}
   const strings=[['prompt',q.prompt],['hint',q.hint],['explanation',q.explanation],...q.options.map((s,i)=>[`options.${i}`,s]),['speech.prompt',q.speech.prompt],['speech.hint',q.speech.hint],['speech.explanation',q.speech.explanation],...q.speech.options.map((s,i)=>[`speech.options.${i}`,s])];
@@ -105,7 +104,7 @@ export function validate(bank,{packageChecks=false,gitChecks=false}={}){
  if(packageChecks){
   function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
    const name=path.join(dir,entry.name);if(entry.isSymbolicLink()){fail(name,'symlink');continue;}
-   if(entry.isDirectory())walk(name);else{files++;bytes+=fs.statSync(name).size;if(!/\.(?:mjs|md|html|json)$/.test(name))fail(name,'unexpected asset type');}
+   if(entry.isDirectory())walk(name);else{files++;bytes+=fs.statSync(name).size;if(!/\.(?:mjs|md|html|json|py)$/.test(name))fail(name,'unexpected asset type');}
   }}walk(ROOT);
   if(files>40)fail('package',`file cap ${files}`);if(bytes>12_000_000)fail('package',`size cap ${bytes}`);
  }

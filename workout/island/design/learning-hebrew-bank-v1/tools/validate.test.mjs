@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {validate,DATA,pointingIssues} from './validate.mjs';
 import {sampleQuestions} from './preview.mjs';
 import {createAdaptiveSelector} from '../../../assets/learning-v2/src/adaptive.mjs';
+import {strip} from './lexicon.mjs';
+import {futureFor,normalize} from './build.mjs';
 
 const bank=JSON.parse(fs.readFileSync(DATA,'utf8'));
 test('the complete bank satisfies all content and package constraints',()=>{
@@ -50,6 +52,22 @@ test('the level-three exception always selects a different same-topic question',
 test('the preview contains exactly ten diverse questions for every age',()=>{
  const samples=sampleQuestions(bank);assert.equal(samples.length,70);assert.equal(new Set(samples.map(q=>q.id)).size,70);
  for(let age=6;age<=12;age++){const group=samples.filter(q=>q.age===age);assert.equal(group.length,10);assert.equal(new Set(group.map(q=>q.topic)).size,10);assert.deepEqual([...new Set(group.map(q=>q.difficulty))].sort(),[1,2,3]);}
+});
+test('gender forms that share consonants remain distinct when pointed',()=>{
+ const q=bank.find(q=>q.topic==='agreement'&&q.options.some(s=>strip(s)==='יפה'));
+ assert.ok(q);assert.equal(new Set(q.options).size,4);assert.equal(q.options.filter(s=>strip(s)==='יפה').length,2);assert.equal(validate(bank).ok,true);
+});
+test('subordinate conjunctions attach to the following word',()=>{
+ for(const q of bank.filter(q=>q.topic==='connectives'))assert.ok(!/(?:^|\s)ש\s+[א-ת]/u.test(strip(q.prompt)),q.id);
+});
+test('future person rules produce documented regular, intensive and causative forms',()=>{
+ const cases=[
+  ['יִשְׁמֹר','she','תִּשְׁמֹר'],['יִשְׁמֹר','we','נִשְׁמֹר'],['יִשְׁמֹר','I','אֶשְׁמֹר'],
+  ['יְצַיֵּר','she','תְּצַיֵּר'],['יְצַיֵּר','we','נְצַיֵּר'],['יְצַיֵּר','I','אֲצַיֵּר'],
+  ['יַסְבִּיר','she','תַּסְבִּיר'],['יַסְבִּיר','we','נַסְבִּיר'],['יַסְבִּיר','I','אַסְבִּיר'],
+ ];
+ for(const[future,person,expected]of cases)assert.equal(normalize(futureFor({future},person)),normalize(expected));
+ assert.throws(()=>futureFor({future:'יוֹדֵעַ'},'I'),/Undocumented future prefix/);
 });
 
 for(let age=6;age<=12;age++)test(`existing adaptive selector accepts age ${age} and survives state restoration`,()=>{

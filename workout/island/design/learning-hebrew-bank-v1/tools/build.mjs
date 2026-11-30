@@ -11,7 +11,7 @@ export const spelling = `כדור בובה חלון מיטה סל סירה פר�
 שעון מברשת מסרק קערה תרמיל מטרייה ספסל כרית
 מדף מעטפה שביל מרפסת גשרון מגירה מצפן משקפת
 שלט תחנה מסלול תערוכה תרשים הזמנה יצור אלומה
-מפגש הצעה משאב תצפית ניסוי מסקנה פתרון השערה
+מפגש הצעה ממצא תצפית ניסוי מסקנה פתרון השערה
 טיעון עדות תהליך מגמה מחקר השוואה הסבר הכללה`.split(/\s+/);
 export const normalize = s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
 export const bare = s=>strip(s).replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c]));
@@ -42,7 +42,29 @@ const rotate=(xs,n)=>[...xs.slice(n),...xs.slice(0,n)];
 const agreementIndex=(gender,plural)=>(plural?2:0)+(gender==='f'?1:0);
 const timeWords=['אֶתְמוֹל','הַיּוֹם','מָחָר'];
 const timeKeys=['past','present','future'];
+// These rules apply only to the explicitly curated future stems in lexicon.mjs.
+export function futureFor(verb,person){
+ if(person==='she')return verb.future.replace(/^י/u,'תּ');
+ if(person==='we')return verb.future.replace(/^י/u,'נ');
+ if(person==='I'){
+  const match=verb.future.match(/^י([ְִַ])/u);
+  if(!match)throw Error(`Undocumented future prefix: ${verb.future}`);
+  return verb.future.replace(/^י[ְִַ]/u,'א'+({'ִ':'ֶ','ַ':'ַ','ְ':'ֲ'}[match[1]]));
+ }
+ return verb.future;
+}
 const relations=['סִבָּה','תּוֹצָאָה','נִגּוּד','תְּנַאי','מַטָּרָה','סֵדֶר בַּזְּמַן','זְמַן','הַשְׁוָאָה','הוֹסָפָה','וִתּוּר'];
+const simpleRelations=['לָמָּה זֶה קָרָה','מָה קָרָה בִּגְלַל זֶה','דָּבָר שׁוֹנֶה מִמַּה שֶּׁצִּפִּינוּ','מָה צָרִיךְ לִקְרוֹת כְּדֵי שֶׁזֶּה יִקְרֶה','מָה רוֹצִים לְהַשִּׂיג','מָה קָרָה אַחֲרֵי מָה','מָתַי זֶה קוֹרֶה','מָה דּוֹמֶה','עוֹד דָּבָר','מָה קָרָה לַמְרוֹת הַקֹּשִׁי'];
+const relationLabel=(relation,age)=>age<=8?simpleRelations[relations.indexOf(relation)]:relation;
+// Attach the subordinate prefix and point its following consonant where needed.
+function connectedSentence(l){
+ let right=l.right;
+ if(l.word.endsWith('שֶׁ')){
+  right=right.replace(/^([א-ת])([\u05b0-\u05c7]*)/u,(all,c,marks)=>/[אהחער]/.test(c)||marks.includes('ּ')?all:c+marks+'ּ');
+  return `${l.left}, ${l.word}${right}`;
+ }
+ return `${l.left}, ${l.word} ${right}`;
+}
 const punctuation=['נְקֻדָּה','סִימַן שְׁאֵלָה','פְּסִיק','נְקוּדָתַיִם'];
 const soundWords='מָטוֹס בַּיִת חָתוּל חֶבֶל גֶּשֶׁר גֶּזֶר צָב צִפּוֹר עֵץ עָנָן שֶׁמֶשׁ שָׁעוֹן סוּס סֵפֶר פַּרְפַּר פַּעֲמוֹן כֶּלֶב כּוֹבַע תּוּת תַּפּוּחַ רַכֶּבֶת רֶגֶל נֵר נַעַל אֲרוֹן אֶבֶן הַר הֶרֶס לֶחֶם לַיְלָה זֶבְרָה זַיִת דָּג דֶּלֶת יֶלֶד יָם'.split(' ');
 const tips={
@@ -98,18 +120,18 @@ export function specifications() {
      wrong=[`${n.plural} ${a[agreementIndex(n.gender,false)]}`,`${n.singular} ${a[agreementIndex(n.gender,true)]}`,`${n.singular} ${a[agreementIndex(n.gender,false)]}`];
      proof={rule:'phrase-plural',global,adjective:adjectives.indexOf(a)};
     }
-    explanation=`${n.singular} הִיא צוּרַת יָחִיד. ${n.plural} הִיא צוּרַת רַבִּים.`;
+    explanation=`צוּרַת הַיָּחִיד הִיא ${n.singular}. צוּרַת הָרַבִּים הִיא ${n.plural}.`;
    }else if(topic==='reading'){
     prompt=`${p.passage} ${p.question}`;correct=p.correct;wrong=p.wrong;explanation=p.evidence;proof={rule:'reading',global};
    }else if(topic==='connectives'){
-    prompt=`״${l.left}, ${l.word} ${l.right}״. מָה הַקֶּשֶׁר?`;
-    correct=l.relation;wrong=distractors(rotate(relations,j%relations.length),correct);
-    explanation=`הַבִּטּוּי ״${l.word}״ מְקַשֵּׁר בֵּין הַחֲלָקִים בְּקֶשֶׁר שֶׁל ${l.relation}.`;proof={rule:'relation',global};
+    prompt=`״${connectedSentence(l)}״. מָה הַקֶּשֶׁר?`;
+    correct=relationLabel(l.relation,age);wrong=distractors(rotate(relations,j%relations.length).map(x=>relationLabel(x,age)),correct);
+    explanation=`הַבִּטּוּי ״${l.word}״ מְקַשֵּׁר בֵּין הַחֲלָקִים. הַקֶּשֶׁר כָּאן הוּא: ${correct}.`;proof={rule:'relation',global};
    }else if(topic==='opposites'){
     prompt=j<6?`מָה הַהֵפֶךְ שֶׁל ״${o.left}״?`:`אֵיזֶה בִּטּוּי הָפוּךְ בְּמַשְׁמָעוּתוֹ לְ״${o.left}״?`;
     correct=o.right;wrong=distractors(rotate(os,j+1).map(x=>x.right),correct);explanation=`${o.left} וְגַם ${o.right} מְצַיְּנִים מַשְׁמָעוּיוֹת הֲפוּכוֹת.`;proof={rule:'opposite',global};
    }else if(topic==='word-family'){
-    prompt=`מָה שַׁיָּךְ לַמִּשְׁפָּחָה שֶׁל ״${v.past}״?`;correct=v.relative;wrong=distractors(rotate(vs,j+1).map(x=>x.relative),correct);
+    prompt=age<9?`מָה שַׁיָּךְ לַמִּשְׁפָּחָה שֶׁל ״${v.past}״?`:`אֵיזוֹ מִלָּה חוֹלֶקֶת שֹׁרֶשׁ עִם ״${v.infinitive}״?`;correct=v.relative;wrong=distractors(rotate(vs,j+1).map(x=>x.relative),correct);
     explanation=`${v.past} וְגַם ${v.relative} חוֹלְקִים שֹׁרֶשׁ וּמַשְׁמָעוּת קְרוֹבָה.`;proof={rule:'family',global};
    }else if(topic==='punctuation'){
     const statement=`${n.gender==='f'?'זוֹ':'זֶה'} ${n.singular}`;
@@ -134,8 +156,8 @@ export function specifications() {
     prompt=`מָה הַכַּוָּנָה בַּבִּטּוּי ״${im.phrase}״?`;correct=im.meaning;wrong=im.wrong;
     explanation=`זֶה בִּטּוּי צִיּוּרִי. הַכַּוָּנָה הִיא: ${im.meaning}.`;proof={rule:'image',global};
    }else if(topic==='word-formation'){
-    prompt=`מָה שֵׁם הַפְּעֻלָּה שֶׁל ״${v.infinitive}״?`;correct=v.action;wrong=distractors(rotate(vs,j+1).map(x=>x.action),correct);
-    explanation=`${v.action} הוּא שֵׁם הַפְּעֻלָּה הַקְּשׁוּרָה לְ״${v.infinitive}״.`;proof={rule:'action',global};
+    prompt=age<9?`מָה שֵׁם הַפְּעֻלָּה שֶׁל ״${v.infinitive}״?`:`מָה שֵׁם הַפְּעֻלָּה בְּמִשְׁפַּחַת ״${v.present}״?`;correct=v.action;wrong=distractors(rotate(vs,j+1).map(x=>x.action),correct);
+    explanation=`שֵׁם הַפְּעֻלָּה הוּא ${v.action}. הַפֹּעַל הַמַּתְאִים הוּא ${v.infinitive}.`;proof={rule:'action',global};
    }else if(topic==='editing'){
     const bad=a[(ai+1)%4];
     prompt=j<6?`מָה מְתַקֵּן אֶת ״${noun} ${bad}״?`:`תַּקְּנוּ: ״${noun} ${noun} ${bad}״.`;
@@ -174,14 +196,17 @@ export function specifications() {
    }else if(topic==='verbs'){
     if(j<6){
      const t=j<3?0:2;
-     prompt=`הַשְׁלִימוּ: ״${timeWords[t]} הוּא ___״. הַפֹּעַל: ${v.infinitive}.`;
-     correct=v[timeKeys[t]];wrong=distractors([v.past,v.present,v.future,v.action],correct);proof={rule:'tense',global,tense:timeKeys[t]};
+     const person=j<3?'he':j===3?'she':j===4?'we':'I';
+     const pronoun=({he:'הוּא',she:'הִיא',we:'אֲנַחְנוּ',I:'אֲנִי'})[person];
+     prompt=`הַשְׁלִימוּ: ״${timeWords[t]} ${pronoun} ___״. הַפֹּעַל: ${v.infinitive}.`;
+     correct=t===2?futureFor(v,person):v.past;wrong=distractors([v.past,v.present,v.future,v.action],correct);proof={rule:'tense',global,tense:timeKeys[t],person};
+     explanation=`בַּמִּשְׁפָּט הַזֶּה הַצּוּרָה הַמַּתְאִימָה הִיא: ${pronoun} ${correct}. מִלַּת הַזְּמַן הִיא ${timeWords[t]}.`;
     }else{
      prompt=`מָה הַסֵּדֶר עָבָר, הֹוֶה, עָתִיד שֶׁל ״${v.infinitive}״?`;
      correct=[v.past,v.present,v.future].join(', ');
      wrong=[[v.future,v.present,v.past],[v.present,v.past,v.future],[v.past,v.future,v.present]].map(x=>x.join(', '));proof={rule:'tense-order',global};
+     explanation=`בֶּעָבָר: ${v.past}. בַּהֹוֶה: ${v.present}. בֶּעָתִיד: ${v.future}.`;
     }
-    explanation=`בֶּעָבָר: ${v.past}. בַּהֹוֶה: ${v.present}. בֶּעָתִיד: ${v.future}.`;
    }else if(topic==='agreement'){
     prompt=`הַשְׁלִימוּ שֵׁם תֹּאַר: ״${noun} ___״.`;correct=a[ai];wrong=a.filter((_,i)=>i!==ai);
     explanation=`${noun} ${correct} הוּא צֵרוּף עִם הַתְאָמָה בְּמִין וּבְמִסְפָּר.`;proof={rule:'agreement',global,adjective:adjectives.indexOf(a),plural};
@@ -197,7 +222,7 @@ export function specifications() {
     explanation=`לְפִי הַפֵּרוּשׁ הַמִּלָּה הִיא ${n.singular}. שְׁאָר הַצּוּרוֹת מְשַׁנּוֹת אֶת הַתְּנוּעָה.`;proof={rule:'niqqud',global};
    }else if(topic==='proverbs'){
     const row=sc[j],pr=proverbs[row.index];
-    prompt=`${row.text} מָה מַתְאִים?`;correct=pr[0];
+    prompt=`${row.text} מָה מַתְאִים בְּיוֹתֵר?`;correct=pr[0];
     wrong=distractors(proverbs.filter((_,i)=>i!==row.index&&!(row.index===0&&i===10)&&!(row.index===10&&i===0)).map(x=>x[0]),correct);
     explanation=`הַמֶּסֶר הוּא: ${pr[1]}.`;proof={rule:'proverb',global};
    }else if(topic==='completion'){
@@ -218,7 +243,7 @@ export function acceptable(q,proof) {
   case 'noun':expected=n[proof.form];break;
   case 'phrase-plural':expected=`${n.plural} ${adjectives[proof.adjective][agreementIndex(n.gender,true)]}`;break;
   case 'reading':expected=passages[g].correct;break;
-  case 'relation':expected=links[g].relation;break;
+  case 'relation':expected=relationLabel(links[g].relation,q.age);break;
   case 'opposite':expected=contrasts[g].right;break;
   case 'family':expected=v.relative;break;
   case 'punctuation':expected=({question:'סִימַן שְׁאֵלָה',list:'פְּסִיק',detail:'נְקוּדָתַיִם',statement:'נְקֻדָּה'})[proof.kind];break;
@@ -233,7 +258,7 @@ export function acceptable(q,proof) {
   case 'sort':{const sorted=[...q.options].sort((a,b)=>bare(a)<bare(b)?-1:bare(a)>bare(b)?1:0);expected=sorted[proof.last?3:0];break;}
   case 'reverse-synonym':expected=s.word;break;
   case 'spelling':expected=spelling[g];break;
-  case 'tense':expected=v[proof.tense];break;
+  case 'tense':expected=proof.tense==='future'?futureFor(v,proof.person):v[proof.tense];break;
   case 'tense-order':expected=[v.past,v.present,v.future].join(', ');break;
   case 'agreement':expected=adjectives[proof.adjective][agreementIndex(n.gender,proof.plural)];break;
   case 'paraphrase':expected=s.sentence.replace(s.word,s.equivalent);break;

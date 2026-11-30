@@ -1,5 +1,5 @@
 export const SAMPLE_TOPICS=['reading','spelling','verbs','agreement','sentence-synonym','niqqud','proverbs','rhyme','connectives','editing'];
-export function sampleQuestions(bank){return Array.from({length:7},(_,i)=>i+6).flatMap(age=>SAMPLE_TOPICS.map((topic,j)=>bank.filter(q=>q.age===age&&q.topic===topic)[[0,3,6,1,4,7,2,5,6,7][j]]));}
+export function sampleQuestions(bank){return Array.from({length:7},(_,i)=>i+6).flatMap(age=>SAMPLE_TOPICS.map((topic,j)=>bank.filter(q=>q.age===age&&q.topic===topic)[[0,3,4,1,4,7,2,5,6,7][j]]));}
 export function renderSample(bank){
  const payload=JSON.stringify(sampleQuestions(bank)).replace(/</g,'\\u003c');
  return `<!doctype html>
