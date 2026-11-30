@@ -1,0 +1,6435 @@
+[
+  {
+    "id": "math-6-45",
+    "domain": "math",
+    "age": 6,
+    "topic": "groups",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-6-48",
+        "to": "math-6-39"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-6-46",
+    "domain": "math",
+    "age": 6,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-37"
+  },
+  {
+    "id": "math-6-47",
+    "domain": "math",
+    "age": 6,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-38"
+  },
+  {
+    "id": "math-6-48",
+    "domain": "math",
+    "age": 6,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-39"
+  },
+  {
+    "id": "math-6-49",
+    "domain": "math",
+    "age": 6,
+    "topic": "groups",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-6-46",
+        "to": "math-6-37"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-6-73",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-74",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-75",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-76",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-77",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-78",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-79",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-80",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-81",
+    "domain": "math",
+    "age": 6,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-130",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-131",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-132",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-142",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "age-load",
+        "reason": "שלוש התוצאות הוקטנו למספרים חד ספרתיים. הסכום עד עשרים בגיל שש."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-143",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "age-load",
+        "reason": "שלוש התוצאות הוקטנו למספרים חד ספרתיים. הסכום עד עשרים בגיל שש."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-144",
+    "domain": "math",
+    "age": 6,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "age-load",
+        "reason": "שלוש התוצאות הוקטנו למספרים חד ספרתיים. הסכום עד עשרים בגיל שש."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-145",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-146",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-147",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-148",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-149",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-150",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-151",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-152",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-153",
+    "domain": "math",
+    "age": 6,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-6-168",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-6-171",
+        "to": "math-6-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-6-169",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-163"
+  },
+  {
+    "id": "math-6-170",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-164"
+  },
+  {
+    "id": "math-6-171",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-165"
+  },
+  {
+    "id": "math-6-172",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-41"
+  },
+  {
+    "id": "math-6-173",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-6-42"
+  },
+  {
+    "id": "math-6-174",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-6-173",
+        "to": "math-6-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-6-175",
+    "domain": "math",
+    "age": 6,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-6-172",
+        "to": "math-6-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-7-45",
+    "domain": "math",
+    "age": 7,
+    "topic": "groups",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-7-48",
+        "to": "math-7-39"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-7-46",
+    "domain": "math",
+    "age": 7,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-37"
+  },
+  {
+    "id": "math-7-47",
+    "domain": "math",
+    "age": 7,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-38"
+  },
+  {
+    "id": "math-7-48",
+    "domain": "math",
+    "age": 7,
+    "topic": "groups",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-39"
+  },
+  {
+    "id": "math-7-49",
+    "domain": "math",
+    "age": 7,
+    "topic": "groups",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-7-46",
+        "to": "math-7-37"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-7-73",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-74",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-75",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-76",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-77",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-78",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-79",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-80",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-81",
+    "domain": "math",
+    "age": 7,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-130",
+    "domain": "math",
+    "age": 7,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-131",
+    "domain": "math",
+    "age": 7,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-132",
+    "domain": "math",
+    "age": 7,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-145",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-146",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-147",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-148",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-149",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-150",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-151",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-152",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-153",
+    "domain": "math",
+    "age": 7,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-7-168",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-7-171",
+        "to": "math-7-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-7-169",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-163"
+  },
+  {
+    "id": "math-7-170",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-164"
+  },
+  {
+    "id": "math-7-171",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-165"
+  },
+  {
+    "id": "math-7-172",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-41"
+  },
+  {
+    "id": "math-7-173",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-7-42"
+  },
+  {
+    "id": "math-7-174",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-7-173",
+        "to": "math-7-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-7-175",
+    "domain": "math",
+    "age": 7,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-7-172",
+        "to": "math-7-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-8-18",
+    "domain": "math",
+    "age": 8,
+    "topic": "numbers",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוינה מוסכמת העיגול כלפי מעלה במקרה של מרחק שווה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-73",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-74",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-75",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "units",
+        "reason": "יחידת האורך נוספה גם לכמות השנייה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-76",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-77",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-78",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "השאלה מונה את משקל האורז בתחילה ובסוף ומציינת את יחידת הכמות שהוצאה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-79",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-80",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-81",
+    "domain": "math",
+    "age": 8,
+    "topic": "measurement",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוין שהכד מכיל בפועל את כמות המים הנתונה ושהמזיגה מתוכו."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-100",
+    "domain": "math",
+    "age": 8,
+    "topic": "parts",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-8-101",
+        "to": "math-8-104"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-8-101",
+    "domain": "math",
+    "age": 8,
+    "topic": "parts",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-8-92"
+  },
+  {
+    "id": "math-8-102",
+    "domain": "math",
+    "age": 8,
+    "topic": "parts",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-8-101",
+        "to": "math-8-104"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-8-130",
+    "domain": "math",
+    "age": 8,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-131",
+    "domain": "math",
+    "age": 8,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-132",
+    "domain": "math",
+    "age": 8,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-145",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-146",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-147",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-148",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-149",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-150",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-151",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-152",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-153",
+    "domain": "math",
+    "age": 8,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-8-168",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-8-171",
+        "to": "math-8-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-8-169",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-8-163"
+  },
+  {
+    "id": "math-8-170",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-8-164"
+  },
+  {
+    "id": "math-8-171",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-8-165"
+  },
+  {
+    "id": "math-8-172",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-8-173",
+        "to": "math-8-164"
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-8-169",
+        "to": "math-8-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-8-173",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-8-92"
+  },
+  {
+    "id": "math-8-174",
+    "domain": "math",
+    "age": 8,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-8-173",
+        "to": "math-8-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-9-18",
+    "domain": "math",
+    "age": 9,
+    "topic": "numbers",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "צוינה מוסכמת העיגול כלפי מעלה במקרה של מרחק שווה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-130",
+    "domain": "math",
+    "age": 9,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-131",
+    "domain": "math",
+    "age": 9,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-132",
+    "domain": "math",
+    "age": 9,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-145",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-146",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-147",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-148",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-149",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-150",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-151",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-152",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-153",
+    "domain": "math",
+    "age": 9,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-9-168",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-9-171",
+        "to": "math-9-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-9-169",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-9-163"
+  },
+  {
+    "id": "math-9-170",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-9-164"
+  },
+  {
+    "id": "math-9-171",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-9-165"
+  },
+  {
+    "id": "math-9-172",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-9-91"
+  },
+  {
+    "id": "math-9-173",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-9-172",
+        "to": "math-9-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-9-175",
+    "domain": "math",
+    "age": 9,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-9-172",
+        "to": "math-9-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-10-130",
+    "domain": "math",
+    "age": 10,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-131",
+    "domain": "math",
+    "age": 10,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-132",
+    "domain": "math",
+    "age": 10,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-145",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-146",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-147",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-148",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-149",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-150",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-151",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-152",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-153",
+    "domain": "math",
+    "age": 10,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-10-168",
+    "domain": "math",
+    "age": 10,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-10-171",
+        "to": "math-10-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-10-169",
+    "domain": "math",
+    "age": 10,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-10-163"
+  },
+  {
+    "id": "math-10-170",
+    "domain": "math",
+    "age": 10,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-10-164"
+  },
+  {
+    "id": "math-10-171",
+    "domain": "math",
+    "age": 10,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-10-165"
+  },
+  {
+    "id": "math-10-172",
+    "domain": "math",
+    "age": 10,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-10-169",
+        "to": "math-10-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-11-130",
+    "domain": "math",
+    "age": 11,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-131",
+    "domain": "math",
+    "age": 11,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-132",
+    "domain": "math",
+    "age": 11,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-145",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-146",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-147",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-148",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-149",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-150",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-151",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-152",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-153",
+    "domain": "math",
+    "age": 11,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-11-168",
+    "domain": "math",
+    "age": 11,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-11-171",
+        "to": "math-11-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-11-169",
+    "domain": "math",
+    "age": 11,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-11-163"
+  },
+  {
+    "id": "math-11-170",
+    "domain": "math",
+    "age": 11,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-11-164"
+  },
+  {
+    "id": "math-11-171",
+    "domain": "math",
+    "age": 11,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-11-165"
+  },
+  {
+    "id": "math-11-172",
+    "domain": "math",
+    "age": 11,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-11-169",
+        "to": "math-11-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-12-130",
+    "domain": "math",
+    "age": 12,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-131",
+    "domain": "math",
+    "age": 12,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-132",
+    "domain": "math",
+    "age": 12,
+    "topic": "data",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "נוסחה שאלת השוואה במילים שכיחות."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-145",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-146",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-147",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-148",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-149",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-150",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-151",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-152",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-153",
+    "domain": "math",
+    "age": 12,
+    "topic": "patterns",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "ambiguous",
+        "reason": "נוסף כלל הקפיצה הקבועה לסדרה עם מקום חסר."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "math-12-168",
+    "domain": "math",
+    "age": 12,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "math-12-171",
+        "to": "math-12-165"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "math-12-169",
+    "domain": "math",
+    "age": 12,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-12-163"
+  },
+  {
+    "id": "math-12-170",
+    "domain": "math",
+    "age": 12,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-12-164"
+  },
+  {
+    "id": "math-12-171",
+    "domain": "math",
+    "age": 12,
+    "topic": "word_problems",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה פעולה על אותם נתונים בניסוח מקביל."
+      }
+    ],
+    "duplicateOf": "math-12-165"
+  },
+  {
+    "id": "math-12-172",
+    "domain": "math",
+    "age": 12,
+    "topic": "word_problems",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "math-12-169",
+        "to": "math-12-163"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-6-024",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "connectives",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "תוקן רצף הזמנים במשפט."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-6-089",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-137"
+  },
+  {
+    "id": "hebrew-6-090",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-138"
+  },
+  {
+    "id": "hebrew-6-091",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-139"
+  },
+  {
+    "id": "hebrew-6-092",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-140"
+  },
+  {
+    "id": "hebrew-6-093",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-141"
+  },
+  {
+    "id": "hebrew-6-094",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-6-142"
+  },
+  {
+    "id": "hebrew-6-095",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-6-092",
+        "to": "hebrew-6-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-6-096",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-6-093",
+        "to": "hebrew-6-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-6-145",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-065"
+  },
+  {
+    "id": "hebrew-6-146",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-066"
+  },
+  {
+    "id": "hebrew-6-147",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-067"
+  },
+  {
+    "id": "hebrew-6-148",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-068"
+  },
+  {
+    "id": "hebrew-6-149",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-069"
+  },
+  {
+    "id": "hebrew-6-150",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-070"
+  },
+  {
+    "id": "hebrew-6-151",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-071"
+  },
+  {
+    "id": "hebrew-6-152",
+    "domain": "hebrew",
+    "age": 6,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-6-072"
+  },
+  {
+    "id": "hebrew-7-013",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "reading",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "ההתאמה הדקדוקית של מים היא לרבים."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-7-089",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-137"
+  },
+  {
+    "id": "hebrew-7-090",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-138"
+  },
+  {
+    "id": "hebrew-7-091",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-139"
+  },
+  {
+    "id": "hebrew-7-092",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-140"
+  },
+  {
+    "id": "hebrew-7-093",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-141"
+  },
+  {
+    "id": "hebrew-7-094",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-7-142"
+  },
+  {
+    "id": "hebrew-7-095",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-7-092",
+        "to": "hebrew-7-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-7-096",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-7-093",
+        "to": "hebrew-7-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-7-097",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sounds",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "unverifiable",
+        "reason": "לא ניתן לאימות. העיצור הפותח באלף ובעין תלוי במסורת ההגייה, והפריט לא הגדיר מסורת."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-7-099",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-7-097",
+        "to": "hebrew-7-098"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-7-100",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-7-097",
+        "to": "hebrew-7-098"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-7-145",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-065"
+  },
+  {
+    "id": "hebrew-7-146",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-066"
+  },
+  {
+    "id": "hebrew-7-147",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-067"
+  },
+  {
+    "id": "hebrew-7-148",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-068"
+  },
+  {
+    "id": "hebrew-7-149",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-069"
+  },
+  {
+    "id": "hebrew-7-150",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-070"
+  },
+  {
+    "id": "hebrew-7-151",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-071"
+  },
+  {
+    "id": "hebrew-7-152",
+    "domain": "hebrew",
+    "age": 7,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-7-072"
+  },
+  {
+    "id": "hebrew-8-013",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "reading",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "הניסוח קוצר והפועל הותאם לאפשרות הנכונה."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-8-020",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "connectives",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוחלפה אפשרות שחפפה חלקית לקשר שסומן כנכון."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-8-089",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-137"
+  },
+  {
+    "id": "hebrew-8-090",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-138"
+  },
+  {
+    "id": "hebrew-8-091",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-139"
+  },
+  {
+    "id": "hebrew-8-092",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-140"
+  },
+  {
+    "id": "hebrew-8-093",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-141"
+  },
+  {
+    "id": "hebrew-8-094",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-8-142"
+  },
+  {
+    "id": "hebrew-8-095",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-8-092",
+        "to": "hebrew-8-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-8-096",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-8-093",
+        "to": "hebrew-8-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-8-145",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-065"
+  },
+  {
+    "id": "hebrew-8-146",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-066"
+  },
+  {
+    "id": "hebrew-8-147",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-067"
+  },
+  {
+    "id": "hebrew-8-148",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-068"
+  },
+  {
+    "id": "hebrew-8-149",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-069"
+  },
+  {
+    "id": "hebrew-8-150",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-070"
+  },
+  {
+    "id": "hebrew-8-151",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-071"
+  },
+  {
+    "id": "hebrew-8-152",
+    "domain": "hebrew",
+    "age": 8,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-8-072"
+  },
+  {
+    "id": "hebrew-9-065",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-145"
+  },
+  {
+    "id": "hebrew-9-067",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-9-065",
+        "to": "hebrew-9-066"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-068",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-148"
+  },
+  {
+    "id": "hebrew-9-069",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-9-071",
+        "to": "hebrew-9-072"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-071",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-151"
+  },
+  {
+    "id": "hebrew-9-072",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-9-071",
+        "to": "hebrew-9-069"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-089",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-137"
+  },
+  {
+    "id": "hebrew-9-090",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-138"
+  },
+  {
+    "id": "hebrew-9-091",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-139"
+  },
+  {
+    "id": "hebrew-9-092",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-140"
+  },
+  {
+    "id": "hebrew-9-093",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-141"
+  },
+  {
+    "id": "hebrew-9-094",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-9-142"
+  },
+  {
+    "id": "hebrew-9-095",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-9-092",
+        "to": "hebrew-9-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-9-096",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-9-093",
+        "to": "hebrew-9-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-9-145",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-9-146",
+        "to": "hebrew-9-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-146",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-066"
+  },
+  {
+    "id": "hebrew-9-147",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-067"
+  },
+  {
+    "id": "hebrew-9-148",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-9-152",
+        "to": "hebrew-9-151"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-149",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-069"
+  },
+  {
+    "id": "hebrew-9-150",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-070"
+  },
+  {
+    "id": "hebrew-9-151",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-9-152",
+        "to": "hebrew-9-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-152",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-9-072"
+  },
+  {
+    "id": "hebrew-9-162",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-9-165",
+        "to": "hebrew-9-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-9-165",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "proverbs",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "sensitive-inference",
+        "reason": "הפתגם עלול להציג חשד כמסקנה. הקטע מראה רק שיש מקום לבדיקה."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-9-168",
+    "domain": "hebrew",
+    "age": 9,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-9-165",
+        "to": "hebrew-9-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-019",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "connectives",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוחלפה אפשרות שחפפה חלקית לקשר שסומן כנכון."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-10-065",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-145"
+  },
+  {
+    "id": "hebrew-10-067",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-10-065",
+        "to": "hebrew-10-066"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-068",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-148"
+  },
+  {
+    "id": "hebrew-10-069",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-071",
+        "to": "hebrew-10-072"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-071",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-151"
+  },
+  {
+    "id": "hebrew-10-072",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-071",
+        "to": "hebrew-10-069"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-089",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-137"
+  },
+  {
+    "id": "hebrew-10-090",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-138"
+  },
+  {
+    "id": "hebrew-10-091",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-139"
+  },
+  {
+    "id": "hebrew-10-092",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-140"
+  },
+  {
+    "id": "hebrew-10-093",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-141"
+  },
+  {
+    "id": "hebrew-10-094",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-10-142"
+  },
+  {
+    "id": "hebrew-10-095",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-10-092",
+        "to": "hebrew-10-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-10-096",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-10-093",
+        "to": "hebrew-10-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-10-100",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-104",
+        "to": "hebrew-10-103"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-102",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-104",
+        "to": "hebrew-10-103"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-103",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-104",
+        "to": "hebrew-10-100"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-104",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sounds",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "unverifiable",
+        "reason": "לא ניתן לאימות. העיצור הפותח באלף ובעין תלוי במסורת ההגייה, והפריט לא הגדיר מסורת."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-10-145",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-10-146",
+        "to": "hebrew-10-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-146",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-066"
+  },
+  {
+    "id": "hebrew-10-147",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-067"
+  },
+  {
+    "id": "hebrew-10-148",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-152",
+        "to": "hebrew-10-151"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-149",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-069"
+  },
+  {
+    "id": "hebrew-10-150",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-070"
+  },
+  {
+    "id": "hebrew-10-151",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-152",
+        "to": "hebrew-10-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-152",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-10-072"
+  },
+  {
+    "id": "hebrew-10-162",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-10-165",
+        "to": "hebrew-10-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-10-165",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "proverbs",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "sensitive-inference",
+        "reason": "הפתגם עלול להציג חשד כמסקנה. הקטע מראה רק שיש מקום לבדיקה."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-10-168",
+    "domain": "hebrew",
+    "age": 10,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-10-165",
+        "to": "hebrew-10-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-065",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-145"
+  },
+  {
+    "id": "hebrew-11-067",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-11-065",
+        "to": "hebrew-11-066"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-068",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-148"
+  },
+  {
+    "id": "hebrew-11-069",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-11-071",
+        "to": "hebrew-11-072"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-071",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-151"
+  },
+  {
+    "id": "hebrew-11-072",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-11-071",
+        "to": "hebrew-11-069"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-089",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-137"
+  },
+  {
+    "id": "hebrew-11-090",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-138"
+  },
+  {
+    "id": "hebrew-11-091",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-139"
+  },
+  {
+    "id": "hebrew-11-092",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-140"
+  },
+  {
+    "id": "hebrew-11-093",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-141"
+  },
+  {
+    "id": "hebrew-11-094",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-11-142"
+  },
+  {
+    "id": "hebrew-11-095",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-11-092",
+        "to": "hebrew-11-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-11-096",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-11-093",
+        "to": "hebrew-11-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-11-145",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-11-146",
+        "to": "hebrew-11-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-146",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-066"
+  },
+  {
+    "id": "hebrew-11-147",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-067"
+  },
+  {
+    "id": "hebrew-11-148",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-11-152",
+        "to": "hebrew-11-151"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-149",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-069"
+  },
+  {
+    "id": "hebrew-11-150",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-070"
+  },
+  {
+    "id": "hebrew-11-151",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-11-152",
+        "to": "hebrew-11-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-152",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-11-072"
+  },
+  {
+    "id": "hebrew-11-162",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-11-165",
+        "to": "hebrew-11-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-11-165",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "proverbs",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "sensitive-inference",
+        "reason": "הפתגם עלול להציג חשד כמסקנה. הקטע מראה רק שיש מקום לבדיקה."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-11-168",
+    "domain": "hebrew",
+    "age": 11,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-11-165",
+        "to": "hebrew-11-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-019",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "connectives",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוחלפה אפשרות שחפפה חלקית לקשר שסומן כנכון."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-12-065",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-145"
+  },
+  {
+    "id": "hebrew-12-067",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-065",
+        "to": "hebrew-12-066"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-068",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-148"
+  },
+  {
+    "id": "hebrew-12-069",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-12-071",
+        "to": "hebrew-12-072"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-071",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-151"
+  },
+  {
+    "id": "hebrew-12-072",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "context",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-12-071",
+        "to": "hebrew-12-069"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-089",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-137"
+  },
+  {
+    "id": "hebrew-12-090",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-138"
+  },
+  {
+    "id": "hebrew-12-091",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-139"
+  },
+  {
+    "id": "hebrew-12-092",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-140"
+  },
+  {
+    "id": "hebrew-12-093",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-141"
+  },
+  {
+    "id": "hebrew-12-094",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותו שם עצם, אותו תואר ואותה בחירת התאמה בשאלת ההשלמה המקבילה."
+      }
+    ],
+    "duplicateOf": "hebrew-12-142"
+  },
+  {
+    "id": "hebrew-12-095",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-092",
+        "to": "hebrew-12-096"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-12-096",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "editing",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "נוסף מסיח שמשאיר את החזרה, כדי לבדוק עריכה בנוסף להתאמת התואר."
+      },
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-093",
+        "to": "hebrew-12-095"
+      }
+    ],
+    "fields": [
+      "followUps",
+      "hint",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "hebrew-12-097",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-098",
+        "to": "hebrew-12-099"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-098",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sounds",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "unverifiable",
+        "reason": "לא ניתן לאימות. העיצור הפותח באלף ובעין תלוי במסורת ההגייה, והפריט לא הגדיר מסורת."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-12-101",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sounds",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-098",
+        "to": "hebrew-12-097"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-145",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-146",
+        "to": "hebrew-12-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-146",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-066"
+  },
+  {
+    "id": "hebrew-12-147",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-067"
+  },
+  {
+    "id": "hebrew-12-148",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-12-152",
+        "to": "hebrew-12-151"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-149",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-069"
+  },
+  {
+    "id": "hebrew-12-150",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-070"
+  },
+  {
+    "id": "hebrew-12-151",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-12-152",
+        "to": "hebrew-12-148"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-152",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "sentence-synonym",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "near-duplicate",
+        "reason": "אותה החלפה סמנטית באותו משפט בתרגיל המקביל."
+      }
+    ],
+    "duplicateOf": "hebrew-12-072"
+  },
+  {
+    "id": "hebrew-12-162",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "correct",
+        "from": "hebrew-12-165",
+        "to": "hebrew-12-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "hebrew-12-165",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "proverbs",
+    "outcome": "removed",
+    "reasons": [
+      {
+        "code": "sensitive-inference",
+        "reason": "הפתגם עלול להציג חשד כמסקנה. הקטע מראה רק שיש מקום לבדיקה."
+      }
+    ]
+  },
+  {
+    "id": "hebrew-12-168",
+    "domain": "hebrew",
+    "age": 12,
+    "topic": "proverbs",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "follow-up",
+        "reason": "קישור ההמשך עודכן לאחר הסרת יעד.",
+        "event": "incorrect",
+        "from": "hebrew-12-165",
+        "to": "hebrew-12-164"
+      }
+    ],
+    "fields": [
+      "followUps"
+    ]
+  },
+  {
+    "id": "english-6-150",
+    "domain": "english",
+    "age": 6,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-6-162",
+    "domain": "english",
+    "age": 6,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-6-174",
+    "domain": "english",
+    "age": 6,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-96",
+    "domain": "english",
+    "age": 7,
+    "topic": "sports",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "skating כולל גם החלקה על הקרח."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-124",
+    "domain": "english",
+    "age": 7,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "המילה pond מתארת ברכה קטנה, כל השנה או בחלק ממנה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-125",
+    "domain": "english",
+    "age": 7,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "המילה pond מתארת ברכה קטנה, כל השנה או בחלק ממנה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-126",
+    "domain": "english",
+    "age": 7,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "המילה pond מתארת ברכה קטנה, כל השנה או בחלק ממנה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-127",
+    "domain": "english",
+    "age": 7,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "המילה pond מתארת ברכה קטנה, כל השנה או בחלק ממנה."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-150",
+    "domain": "english",
+    "age": 7,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-156",
+    "domain": "english",
+    "age": 7,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "תוקנה מילת היחס בתיאור ציפור שנמצאת בין ענפי העץ."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-162",
+    "domain": "english",
+    "age": 7,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-7-174",
+    "domain": "english",
+    "age": 7,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-97",
+    "domain": "english",
+    "age": 8,
+    "topic": "sports",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "court יכול להיות גם בעל משטח חימר או דשא."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-124",
+    "domain": "english",
+    "age": 8,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "windy מתאר רוח רבה גם ללא סערה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-125",
+    "domain": "english",
+    "age": 8,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "windy מתאר רוח רבה גם ללא סערה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-126",
+    "domain": "english",
+    "age": 8,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "windy מתאר רוח רבה גם ללא סערה."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-127",
+    "domain": "english",
+    "age": 8,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "windy מתאר רוח רבה גם ללא סערה."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-150",
+    "domain": "english",
+    "age": 8,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-153",
+    "domain": "english",
+    "age": 8,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "צוין שמיקום העצם מחוץ לחפץ, ולכן in אינו מתאים."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-162",
+    "domain": "english",
+    "age": 8,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-8-174",
+    "domain": "english",
+    "age": 8,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-9-150",
+    "domain": "english",
+    "age": 9,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-9-162",
+    "domain": "english",
+    "age": 9,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-9-165",
+    "domain": "english",
+    "age": 9,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "צוין שמיקום העצם מחוץ לחפץ, ולכן in אינו מתאים."
+      }
+    ],
+    "fields": [
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-9-174",
+    "domain": "english",
+    "age": 9,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "misleading-hint",
+        "reason": "הרמז מפנה לפריט שכבר הוזכר ולשימוש ב־the."
+      }
+    ],
+    "fields": [
+      "hint",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-124",
+    "domain": "english",
+    "age": 10,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "האפשרות מתארת מצבים משתנים של גובה פני הים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-125",
+    "domain": "english",
+    "age": 10,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "האפשרות מתארת מצבים משתנים של גובה פני הים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-126",
+    "domain": "english",
+    "age": 10,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "האפשרות מתארת מצבים משתנים של גובה פני הים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-127",
+    "domain": "english",
+    "age": 10,
+    "topic": "nature",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "האפשרות מתארת מצבים משתנים של גובה פני הים."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-150",
+    "domain": "english",
+    "age": 10,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-162",
+    "domain": "english",
+    "age": 10,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-10-174",
+    "domain": "english",
+    "age": 10,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "misleading-hint",
+        "reason": "הרמז מפנה לפריט שכבר הוזכר ולשימוש ב־the."
+      }
+    ],
+    "fields": [
+      "hint",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-25",
+    "domain": "english",
+    "age": 11,
+    "topic": "food",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "הגדרת muffin צומצמה לסוג המאפה המבוקש."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-26",
+    "domain": "english",
+    "age": 11,
+    "topic": "food",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "הגדרת muffin צומצמה לסוג המאפה המבוקש."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-27",
+    "domain": "english",
+    "age": 11,
+    "topic": "food",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "הגדרת muffin צומצמה לסוג המאפה המבוקש."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-28",
+    "domain": "english",
+    "age": 11,
+    "topic": "food",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "הגדרת muffin צומצמה לסוג המאפה המבוקש."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-150",
+    "domain": "english",
+    "age": 11,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-162",
+    "domain": "english",
+    "age": 11,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-11-174",
+    "domain": "english",
+    "age": 11,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "misleading-hint",
+        "reason": "הרמז מפנה לפריט שכבר הוזכר ולשימוש ב־the."
+      }
+    ],
+    "fields": [
+      "hint",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-46",
+    "domain": "english",
+    "age": 12,
+    "topic": "home",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "heater כולל מכשירי חימום מסוגים שונים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-47",
+    "domain": "english",
+    "age": 12,
+    "topic": "home",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "heater כולל מכשירי חימום מסוגים שונים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-49",
+    "domain": "english",
+    "age": 12,
+    "topic": "home",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "heater כולל מכשירי חימום מסוגים שונים."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-72",
+    "domain": "english",
+    "age": 12,
+    "topic": "body",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "translation",
+        "reason": "התרגום מבהיר שמדובר בתחושה."
+      }
+    ],
+    "fields": [
+      "explanation",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-147",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "הוסרה תדירות יומית שסתרה את התדירות שבמשפט."
+      }
+    ],
+    "fields": [
+      "hint",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-150",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-159",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "הוסרה תדירות יומית שסתרה את התדירות שבמשפט."
+      }
+    ],
+    "fields": [
+      "hint",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-162",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "multiple-answers",
+        "reason": "הוסר some כמסיח מאחר שאפשר להשתמש בו גם עם שם יחיד לא מסוים."
+      }
+    ],
+    "fields": [
+      "options",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-171",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "wording",
+        "reason": "הוסרה תדירות יומית שסתרה את התדירות שבמשפט."
+      }
+    ],
+    "fields": [
+      "hint",
+      "prompt",
+      "speech"
+    ]
+  },
+  {
+    "id": "english-12-174",
+    "domain": "english",
+    "age": 12,
+    "topic": "grammar",
+    "outcome": "corrected",
+    "reasons": [
+      {
+        "code": "misleading-hint",
+        "reason": "הרמז מפנה לפריט שכבר הוזכר ולשימוש ב־the."
+      }
+    ],
+    "fields": [
+      "hint",
+      "speech"
+    ]
+  }
+]
