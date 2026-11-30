@@ -2,8 +2,10 @@
 
 **Draft for the app owner's review.** This policy is for the Android and iOS store editions once the release build has been verified. Replace the fields in square brackets before publishing.
 
-Effective date: [publication date]  
-Publisher: [publisher name as listed in the stores]  
+Effective date: [publication date]
+
+Publisher: [publisher name as listed in the stores]
+
 Privacy contact: [dedicated contact address]
 
 ## What the game saves
@@ -16,7 +18,7 @@ The game saves preferences such as sound, vibration, controls and graphics quali
 
 ## Connections, camera and sound
 
-The store edition loads game files from the installed package. It has no account, no system that sends your game save to the publisher, no advertising and no advertising tracking. It does not access the camera, microphone, location or contacts.
+The store edition loads game files from the installed package. The publisher does not collect gameplay data through the app. The game has no accounts, advertising, tracking or external analytics service. It does not access the camera, microphone, location or contacts.
 
 The game plays sound effects and audio included with it. For read-aloud features, it passes game text to the device's speech engine and selects a local Hebrew voice. Reading aloud is unavailable when that voice is unavailable. The game does not record you or recognize your speech.
 

@@ -3,7 +3,7 @@
 
 import argparse
 import csv
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -50,7 +50,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default=BASE)
     parser.add_argument("--areas", nargs="+", default=["workout/island", "store"])
-    parser.add_argument("--summary", action="store_true")
+    summary_args = parser.add_mutually_exclusive_group()
+    summary_args.add_argument("--summary", action="store_true")
+    summary_args.add_argument("--summary-file", type=Path)
     args = parser.parse_args()
     tree = git("ls-tree", "-r", "-z", args.ref, "--", *args.areas)
     inputs = []
@@ -87,9 +89,17 @@ def main():
     if process.returncode:
         raise SystemExit(process.returncode)
     if args.summary:
-        writer.writerow(("scope", "files_scanned", "category_line_matches"))
-        for row, (files, sites) in sorted(counts.items()):
-            writer.writerow((row, files, sites))
+        write_summary(sys.stdout, counts)
+    elif args.summary_file is not None:
+        with args.summary_file.open("w", encoding="utf-8", newline="") as output:
+            write_summary(output, counts)
+
+
+def write_summary(output, counts):
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(("scope", "files_scanned", "category_line_matches"))
+    for row, (files, sites) in sorted(counts.items()):
+        writer.writerow((row, files, sites))
 
 
 if __name__ == "__main__":

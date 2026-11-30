@@ -13,7 +13,7 @@
 | [PRIVACY.he.md](PRIVACY.he.md) ו־[PRIVACY.en.md](PRIVACY.en.md) | טיוטות מקבילות למדיניות פרטיות |
 | [OWNER-DECISIONS.md](OWNER-DECISIONS.md) | החלטות והשלמות של רועי לפני ההגשה |
 | [LICENSES.md](LICENSES.md) | מקור ורישוי הקבצים החדשים |
-| [tools/scan.py](tools/scan.py) ו־[verification/](verification/) | שחזור מקומי ואינדקס ראיות |
+| [tools/scan.py](tools/scan.py) ו־[תוצאות הבדיקה](verification/RESULTS.md) | שחזור מקומי ואינדקס ראיות |
 
 מתחילים בהחלטות ובחסמי ההגשה שבדוח. אחר כך משווים את טיוטות השאלונים לבנייה החתומה, בודקים את המדיניות בשתי השפות ומעדכנים את כל התשובות המותנות לפני ההגשה.
 
