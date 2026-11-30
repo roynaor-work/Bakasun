@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>מדי האי · תצוגת צמדים</title>
+  <link rel="stylesheet" href="preview/style.css">
+  <script defer src="preview/data.js"></script>
+  <script defer src="preview/page.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">כדורגל וכדורסל</p>
+        <h1>מדי האי</h1>
+        <p class="intro">השוואת מדים על דמויות בגובה משחק, בתצוגה רגילה ובסימולציות ראיית צבע.</p>
+      </div>
+      <nav class="jump" aria-label="ניווט בדף">
+        <a href="#before-after">לפני ואחרי</a>
+        <a href="#soccer">כדורגל</a>
+        <a href="#hoops">כדורסל</a>
+      </nav>
+    </header>
+
+    <form class="controls" aria-label="אפשרויות תצוגה">
+      <label for="size">גובה דמות
+        <select id="size">
+          <option value="48">48 פיקסלים</option>
+          <option value="65">65 פיקסלים</option>
+          <option value="85">85 פיקסלים</option>
+        </select>
+      </label>
+      <label for="angle">זווית
+        <select id="angle">
+          <option value="front">מלפנים</option>
+          <option value="quarter">שלושת רבעי</option>
+          <option value="back">מאחור</option>
+        </select>
+      </label>
+      <label class="check"><input id="gray" type="checkbox"> הוספת גוון אפור</label>
+    </form>
+
+    <noscript><p>יש להפעיל JavaScript כדי להציג את הצמדים.</p></noscript>
+    <p id="error" role="alert" hidden>טעינת התצוגה נכשלה. יש לפתוח את הדף מתוך תיקיית החבילה המלאה.</p>
+
+    <section id="before-after" aria-labelledby="comparison-title">
+      <div class="section-title">
+        <h2 id="comparison-title">לפני ואחרי</h2>
+        <p>אותה דמות, אותה זווית ואותו גודל. מימין צבעי בסיס מהמשחק, משמאל הצמד הראשון מהחבילה.</p>
+      </div>
+      <div id="comparisons"></div>
+    </section>
+    <div id="catalog"></div>
+  </main>
+</body>
+</html>
