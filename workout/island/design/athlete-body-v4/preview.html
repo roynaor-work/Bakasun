@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>משפחת האתלטים · גוף v4</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101816;--panel:#18231f;--line:#33443c;--ink:#f0f1df;--muted:#a9b9a9;--accent:#d7ea93;--gold:#efc77d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,Arial,sans-serif}button,input,select{font:inherit}button,select,input{color:var(--ink);background:#101a16;border:1px solid var(--line);border-radius:7px;min-height:36px;padding:5px 9px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}button.active{color:#112017;background:var(--accent);border-color:var(--accent)}input[type=color]{width:44px;padding:2px}input[type=number]{width:65px}input[type=range]{padding:0;accent-color:var(--accent);width:110px}select{max-width:220px}header,.content{max-width:1180px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}h1{font-size:34px;font-weight:650;letter-spacing:-1px;margin:5px 0 8px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent)}.intro{margin:0;max-width:68ch;color:var(--muted)}.badge{border:1px solid var(--line);border-radius:30px;padding:7px 14px;white-space:nowrap;color:var(--accent);font-size:12px}.content{padding-top:0}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.controls label{display:grid;gap:4px;color:var(--muted);font-size:11px}.controls label.check{display:flex;align-items:center;min-height:36px}.controls .grow{flex:1}.controls .grow select{width:100%;max-width:280px}.tabs{display:flex;flex-wrap:wrap;gap:6px}.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 10px}.small{color:var(--muted);font-size:12px}.viewer-wrap{max-width:844px;margin:auto}.viewer{position:relative;width:100%;aspect-ratio:844/390;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#344b40;direction:ltr}canvas{display:block;width:100%;height:100%}.labels{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-around;pointer-events:none;direction:ltr}.labels span{font-size:11px;color:#f6f5df;background:#102018dd;border:1px solid #586654;padding:4px 13px;border-radius:30px}.labels .new{color:var(--accent)}.view-caption{display:flex;justify-content:space-between;gap:10px;margin:8px 2px 20px;color:var(--muted);font-size:11px}.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:end;border-top:1px solid var(--line);padding-top:20px}h2{font-size:18px;font-weight:550;margin:0 0 5px}.details{height:330px;border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden;margin-top:12px}.detail-labels{position:absolute;inset:10px 0 auto;display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:var(--muted);text-align:center;direction:ltr}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.fact{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.fact b{font-size:23px;font-weight:500;display:block;color:var(--accent)}.fact span{font-size:11px;color:var(--muted)}#status{font-size:12px;color:var(--muted);margin:14px 0}footer{border-top:1px solid var(--line);padding:14px 0 8px;color:var(--muted);font-size:11px}a{color:var(--accent)}body.capture{overflow:hidden}body.capture header,body.capture .controls,body.capture .toolbar,body.capture .view-caption,body.capture .details,body.capture .detail-head,body.capture .facts,body.capture #status,body.capture footer{display:none}body.capture .content{padding:0;max-width:none}body.capture .viewer-wrap{max-width:none;margin:0}body.capture .viewer{width:100vw;height:100vh;aspect-ratio:auto;border:0;border-radius:0}body.capture .labels{display:none}@media(max-width:680px){header,.content{padding:16px}header{align-items:start}h1{font-size:27px}.badge{display:none}.facts{grid-template-columns:repeat(2,1fr)}.details{height:250px}.controls{gap:9px}.controls .grow{flex-basis:100%}.controls .grow select{max-width:none}.toolbar{margin-top:12px}.detail-head{display:block}.detail-labels{font-size:9px}}
+  </style>
+</head>
+<body>
+<header>
+  <div><div class="eyebrow">מעבדת דמויות · 04</div><h1>אותו שלד. גוף אנושי.</h1><p class="intro">משפחת שחקנים מקורית עם קרסול מוגדר, שוק מדורגת, פנים ואצבעות. השוואה מול הגוף הקודם, באותה תנועה ובאותו גודל משחק.</p></div>
+  <span class="badge">18 עצמות קנוניות · עבודה מקומית</span>
+</header>
+<main class="content">
+  <section class="controls" aria-label="בקרת דמות">
+    <label>תפקיד<select id="body"><option value="soccer">שחקן כדורגל · 1.80 מ׳</option><option value="goalkeeper">שוער · 1.90 מ׳</option><option value="guard">רכז · 1.84 מ׳</option><option value="wing">קיצוני · 1.98 מ׳</option><option value="center">סנטר · 2.12 מ׳</option></select></label>
+    <label class="grow">תנועה קיימת<select id="clip"><option>טוען תנועות…</option></select></label>
+    <label>זמן בתנועה<input id="time" type="range" min="0" max="1" step=".001" value="0"></label>
+    <button id="play" type="button">ניגון</button>
+    <label>מספר<input id="number" type="number" min="0" max="99" value="23"></label>
+    <label>ראשי<input id="primary" type="color" value="#245ec6"></label>
+    <label>משני<input id="trim" type="color" value="#f4d982"></label>
+    <label>מכנסיים<input id="shorts" type="color" value="#163052"></label>
+    <label>עור<select id="skin"><option value="#f2c6a0">בהיר</option><option value="#d9a17b">זהוב</option><option value="#bd8058" selected>בינוני</option><option value="#9a6041">חום</option><option value="#70422d">כהה</option><option value="#44291f">עמוק</option></select></label>
+    <label>תסרוקת<select id="hair"></select></label>
+    <label>שיער<input id="hairColor" type="color" value="#251a15"></label>
+    <label>מבנה<select id="build"><option value="role">לפי תפקיד</option><option value="slim">דק</option><option value="regular">רגיל</option><option value="broad">רחב</option></select></label>
+    <label>גובה<select id="height"><option value="role">לפי תפקיד</option><option value="1.84">1.84 מ׳</option><option value="1.98">1.98 מ׳</option><option value="2.12">2.12 מ׳</option></select></label>
+    <label>פירוט<select id="lod"><option value="0">מלא</option><option value="1">נמוך</option></select></label>
+    <label class="check"><input id="keeper" type="checkbox">כפפות</label>
+  </section>
+  <div class="toolbar">
+    <div class="tabs" aria-label="השוואה"><button data-version="compare" class="active">לפני ואחרי</button><button data-version="v4">גוף חדש</button><button data-version="v3">גוף קודם</button></div>
+    <div class="tabs" aria-label="זווית"><button data-angle="0" class="active">חזית</button><button data-angle="1">שלושה רבעים</button><button data-angle="2">צד</button><button data-angle="3">גב</button></div>
+    <div class="tabs" aria-label="קנה מידה"><button data-pixels="48">48 פיקסלים</button><button data-pixels="65" class="active">65 פיקסלים</button><button data-pixels="85">85 פיקסלים</button><button data-view="closeup">תקריב</button></div>
+  </div>
+  <div class="viewer-wrap">
+    <div id="viewer" class="viewer"><canvas id="stage" width="844" height="390" aria-label="השוואת דמויות בתלת ממד"></canvas><div id="labels" class="labels"><span>v3 · לפני</span><span class="new">v4 · אחרי</span></div></div>
+    <div class="view-caption"><span>מסגרת משחק מקורית 844 × 390 · יחס פיקסלים 1</span><span id="scale-label">גובה דמות נומינלי 65 פיקסלים</span></div>
+  </div>
+  <section class="detail-head"><div><h2>הפרטים מקרוב</h2><div class="small">תקריבים לבדיקת המבנה. את הקריאות במשחק בודקים במסגרת שמעל.</div></div><div class="small">פנים · כף יד · ברך וקרסול · מספר בגב</div></section>
+  <div class="details"><canvas id="detail-stage" aria-label="תקריבי אנטומיה"></canvas><div class="detail-labels"><span>פנים ושיער</span><span>אצבעות וכף יד</span><span>ברך וקרסול</span><span>מספר בגב</span></div></div>
+  <div class="facts"><div class="fact"><b>18</b><span>עצמות ללא שינוי בשמות או בקשרים</span></div><div class="fact"><b>3 × 3</b><span>מבנים וגבהים לבחירה</span></div><div class="fact"><b>8</b><span>תסרוקות מקוריות</span></div><div class="fact"><b>CC0</b><span>דמויות בדיוניות ללא סמלי מותג</span></div></div>
+  <p id="status" role="status">טוען דמויות ותנועות מהמאגר המקומי…</p>
+  <footer>חבילת עיצוב לביקורת · <a href="README.md">הפעלה</a> · <a href="REPORT.md">מדידות ומגבלות</a> · <a href="LICENSES.md">רישוי ומקורות</a></footer>
+</main>
+<script type="module" src="preview.mjs"></script>
+</body>
+</html>

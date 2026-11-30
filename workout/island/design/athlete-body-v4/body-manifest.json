@@ -1,0 +1,398 @@
+{
+  "version": "athlete-body-v4",
+  "license": "CC0-1.0",
+  "sourceCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "canonicalBones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "rest": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "rest": [
+        0,
+        0.86,
+        0
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "rest": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "rest": [
+        0,
+        0.18,
+        0
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "rest": [
+        0,
+        0.1,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "rest": [
+        0,
+        0.13,
+        0
+      ]
+    },
+    {
+      "name": "LeftArm",
+      "parent": "Chest",
+      "rest": [
+        0.16,
+        0.06,
+        0
+      ]
+    },
+    {
+      "name": "LeftForeArm",
+      "parent": "LeftArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ]
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ]
+    },
+    {
+      "name": "RightArm",
+      "parent": "Chest",
+      "rest": [
+        -0.16,
+        0.06,
+        0
+      ]
+    },
+    {
+      "name": "RightForeArm",
+      "parent": "RightArm",
+      "rest": [
+        0,
+        -0.27,
+        0
+      ]
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForeArm",
+      "rest": [
+        0,
+        -0.24,
+        0
+      ]
+    },
+    {
+      "name": "LeftUpLeg",
+      "parent": "Hips",
+      "rest": [
+        0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "LeftLeg",
+      "parent": "LeftUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ]
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ]
+    },
+    {
+      "name": "RightUpLeg",
+      "parent": "Hips",
+      "rest": [
+        -0.1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "RightLeg",
+      "parent": "RightUpLeg",
+      "rest": [
+        0,
+        -0.41,
+        0
+      ]
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLeg",
+      "rest": [
+        0,
+        -0.37,
+        0
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "soccer",
+      "path": "runtime/soccer.glb",
+      "heightMeters": 1.8,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4324,
+      "lodTriangles": 2306,
+      "fullVertices": 2904,
+      "lodVertices": 1760,
+      "bytes": 458060,
+      "sha256": "2e873e27f6218ea403212e4d105e7e67d5a4d07ac62327336916d77d49cf009d",
+      "fullWithLargestHair": 4570,
+      "lodWithLargestHair": 2438
+    },
+    {
+      "id": "goalkeeper",
+      "path": "runtime/goalkeeper.glb",
+      "heightMeters": 1.9,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4324,
+      "lodTriangles": 2306,
+      "fullVertices": 2904,
+      "lodVertices": 1760,
+      "bytes": 458068,
+      "sha256": "1f1c64296b4b56d7376092e4cb1a699acc5a703f5078be0b49c6e07fa0c2f105",
+      "fullWithLargestHair": 4570,
+      "lodWithLargestHair": 2438
+    },
+    {
+      "id": "guard",
+      "path": "runtime/guard.glb",
+      "heightMeters": 1.84,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4078,
+      "lodTriangles": 2132,
+      "fullVertices": 2788,
+      "lodVertices": 1664,
+      "bytes": 436892,
+      "sha256": "898c5fc9a2d41101dc8cc23f1274aaa46bbb6151534dc1979066a362875bbcbc",
+      "fullWithLargestHair": 4324,
+      "lodWithLargestHair": 2264
+    },
+    {
+      "id": "wing",
+      "path": "runtime/wing.glb",
+      "heightMeters": 1.98,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4078,
+      "lodTriangles": 2132,
+      "fullVertices": 2788,
+      "lodVertices": 1664,
+      "bytes": 436888,
+      "sha256": "384f1d1602f96798da2b448825d54ff310334921d2ce30edd3cffcf3a8dee8c4",
+      "fullWithLargestHair": 4324,
+      "lodWithLargestHair": 2264
+    },
+    {
+      "id": "center",
+      "path": "runtime/center.glb",
+      "heightMeters": 2.12,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4078,
+      "lodTriangles": 2132,
+      "fullVertices": 2788,
+      "lodVertices": 1664,
+      "bytes": 436892,
+      "sha256": "8f5f02c92d9c58449bb65d2aa9d9fecb70831cd2e07f79cf2b50ce9334bdb8e6",
+      "fullWithLargestHair": 4324,
+      "lodWithLargestHair": 2264
+    }
+  ],
+  "hair": [
+    {
+      "id": "buzz",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "crop",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "side-part",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "quiff",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "curls",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "afro",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "swept-back",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "bun",
+      "fullTriangles": 246,
+      "lodTriangles": 132
+    }
+  ],
+  "hairFile": "runtime/hair.glb",
+  "morphs": [
+    "slim",
+    "broad",
+    "athletic"
+  ],
+  "regions": {
+    "skin": 0,
+    "shirt": 1,
+    "shorts": 2,
+    "trim": 3,
+    "shoe_upper": 4,
+    "shoe_sole": 5,
+    "eyes": 6,
+    "hair": 7,
+    "sock": 8,
+    "iris": 9,
+    "mouth": 10,
+    "pupil": 11,
+    "highlight": 12,
+    "laces": 13
+  },
+  "segEncoding": "1..42 front/back number segments; 100 palm and fingers",
+  "networkRequired": false,
+  "anatomy": {
+    "units": "canonical metres; multiply role height / canonicalHeightMeters",
+    "legRadiusTable": [
+      [
+        0.96,
+        0.093,
+        0.098,
+        0.0
+      ],
+      [
+        0.86,
+        0.091,
+        0.095,
+        0.0
+      ],
+      [
+        0.74,
+        0.08,
+        0.085,
+        0.001
+      ],
+      [
+        0.62,
+        0.067,
+        0.073,
+        0.002
+      ],
+      [
+        0.52,
+        0.052,
+        0.057,
+        0.004
+      ],
+      [
+        0.47,
+        0.047,
+        0.053,
+        0.007
+      ],
+      [
+        0.435,
+        0.046,
+        0.052,
+        0.009
+      ],
+      [
+        0.4,
+        0.049,
+        0.055,
+        0.002
+      ],
+      [
+        0.34,
+        0.057,
+        0.063,
+        -0.009
+      ],
+      [
+        0.27,
+        0.051,
+        0.057,
+        -0.008
+      ],
+      [
+        0.18,
+        0.035,
+        0.041,
+        -0.004
+      ],
+      [
+        0.11,
+        0.027,
+        0.033,
+        0.0
+      ],
+      [
+        0.06,
+        0.027,
+        0.033,
+        0.0
+      ]
+    ],
+    "eyeWidth": 0.044,
+    "eyeHeight": 0.03
+  },
+  "runtimeDependencies": "existing local island/vendor and minigames canonical utilities; no downloaded assets"
+}
