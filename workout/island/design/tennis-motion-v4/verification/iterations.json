@@ -1,0 +1,175 @@
+{
+  "firstPushedCommit": "c376735b",
+  "firstMeasurement": {
+    "status": "fail",
+    "failures": [
+      {
+        "id": "recover_from_left",
+        "metric": "bridge step"
+      },
+      {
+        "id": "recover_from_right",
+        "metric": "bridge step"
+      },
+      {
+        "id": "wide_slide_left",
+        "metric": "planted slip"
+      },
+      {
+        "id": "wide_slide_left",
+        "metric": "bridge step"
+      },
+      {
+        "id": "wide_slide_right",
+        "metric": "planted slip"
+      },
+      {
+        "id": "wide_slide_right",
+        "metric": "bridge step"
+      },
+      {
+        "id": "backpedal_defense",
+        "metric": "bridge step"
+      }
+    ],
+    "rows": [
+      {
+        "id": "ready",
+        "plantedSlipCm": 6.542950787249162e-06,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "ready_lh",
+        "plantedSlipCm": 6.224201006215331e-06,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "split_step",
+        "plantedSlipCm": 0.0015032173730312763,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "adjust_left",
+        "plantedSlipCm": 0.0007088604442963853,
+        "bridgeMaxStepDegrees120Hz": 1.5226883011523558
+      },
+      {
+        "id": "adjust_right",
+        "plantedSlipCm": 0.0007574996348103682,
+        "bridgeMaxStepDegrees120Hz": 1.8838778862402799
+      },
+      {
+        "id": "recover_from_left",
+        "plantedSlipCm": 0.0020218567551164345,
+        "bridgeMaxStepDegrees120Hz": 5.446298233419892
+      },
+      {
+        "id": "recover_from_right",
+        "plantedSlipCm": 0.0021432271300807645,
+        "bridgeMaxStepDegrees120Hz": 4.89928731865542
+      },
+      {
+        "id": "wide_slide_left",
+        "plantedSlipCm": 13.45353429552397,
+        "bridgeMaxStepDegrees120Hz": 5.92804806822763
+      },
+      {
+        "id": "wide_slide_right",
+        "plantedSlipCm": 15.818689071897785,
+        "bridgeMaxStepDegrees120Hz": 5.446298233419892
+      },
+      {
+        "id": "forehand_rh",
+        "plantedSlipCm": 0,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "backhand_rh",
+        "plantedSlipCm": 0,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "forehand_lh",
+        "plantedSlipCm": 0,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "backhand_lh",
+        "plantedSlipCm": 0,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "volley_low",
+        "plantedSlipCm": 0.0048246688404026735,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "volley_high",
+        "plantedSlipCm": 0.00022016431424591392,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "half_volley",
+        "plantedSlipCm": 0.007772531547229018,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "drop_shot",
+        "plantedSlipCm": 0.00019380513676720918,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "smash",
+        "plantedSlipCm": 0.0007128066285814948,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "backpedal_defense",
+        "plantedSlipCm": 0.0020191668983149786,
+        "bridgeMaxStepDegrees120Hz": 5.446298233419892
+      },
+      {
+        "id": "point_win",
+        "plantedSlipCm": 0.000206165945157735,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "point_disappointment",
+        "plantedSlipCm": 3.2575572152008204e-05,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "serve_first",
+        "plantedSlipCm": 0.0017247660657564836,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      },
+      {
+        "id": "serve_second",
+        "plantedSlipCm": 0.0009875082647048156,
+        "bridgeMaxStepDegrees120Hz": 2.4148365394514667e-06
+      }
+    ]
+  },
+  "corrections": [
+    "Held both soles through the actual skid start frame",
+    "Translated hand targets with local pelvis travel before solving IK",
+    "Fixed measurement reader to read Ball from final GLB channels",
+    "Allowed local embedded blob textures in the CSP",
+    "Used the existing v2 arm reach floor of 0.135 m to keep elbow flexion within range",
+    "Reshaped backpedal preparation to avoid an elbow pole singularity",
+    "Stored final browser sheets as WebP quality 92 to stay under the size cap",
+    "Expanded wrist constraints to both hands",
+    "Replaced the v3 wrist frame projection with a continuous minimal swing cone",
+    "Authored the left-handed backhand as a one-handed action to avoid a two-hand pole flip",
+    "Added intermediate locomotion bridges and a native-frame anti-flip gate",
+    "Raised each original serve release beside the head after visual inspection, retaining solved ballistic contact"
+  ],
+  "firstBrowserRun": {
+    "status": "fail",
+    "views": 736,
+    "externalRequests": [],
+    "errors": [
+      "Local embedded GLB textures were blocked by connect-src missing blob:"
+    ]
+  }
+}

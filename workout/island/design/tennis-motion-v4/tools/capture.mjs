@@ -5,9 +5,11 @@ import path from 'node:path';
 import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 const base=new URL('../',import.meta.url),dir=fileURLToPath(base),root=path.resolve(dir,'../../../..');
 const modulePath=process.env.PLAYWRIGHT_MODULE??'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
 const {chromium}=await import(modulePath),errors=[],external=[],requests=[];
+const sourceHashes=Object.fromEntries(await Promise.all(['runtime/motions.json','runtime/tennis-motion-v4.glb','runtime/player.glb'].map(async file=>[file,createHash('sha256').update(await fs.readFile(path.join(dir,file))).digest('hex')])));
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.png':'image/png'};
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
  if(!file.startsWith(root+path.sep))throw Error('outside root');const b=await fs.readFile(file);res.setHeader('Content-Type',mime[path.extname(file)]??'application/octet-stream');res.end(b);
@@ -22,10 +24,12 @@ try{
  await page.goto(origin+'/workout/island/design/tennis-motion-v4/preview.html?sheet=1');await page.waitForFunction(()=>window.tennisV4?.ready);
  const clips=await page.evaluate(()=>window.tennisV4.data.clips.map(c=>({id:c.id,duration:c.duration,events:c.events}))),shots=[];
  for(const c of clips){
-  await page.evaluate(id=>{window.tennisV4.select(id);window.tennisV4.sheet();},c.id);
+  await page.evaluate(id=>window.tennisV4.select(id),c.id);
   const bounds=await page.evaluate(()=>window.tennisV4.bounds()),overflow=bounds.filter(p=>Math.abs(p.x)>.94||Math.abs(p.y)>.94);
-  const frames=await page.evaluate(()=>window.tennisV4.frames()),file='verification/'+c.id+'.png';
-  await page.locator('#stage').screenshot({path:path.join(dir,file)});
+  const frames=await page.evaluate(()=>window.tennisV4.frames()),file='verification/'+c.id+'.webp';
+  const png=await page.locator('#stage').screenshot();
+  const webp=execFileSync(process.env.PYTHON??'python3',['-c','import sys,io; from PIL import Image; Image.open(io.BytesIO(sys.stdin.buffer.read())).save(sys.stdout.buffer,format="WEBP",quality=92,method=6)'],{input:png,maxBuffer:20*1024*1024});
+  await fs.writeFile(path.join(dir,file),webp);
   const bytes=await fs.readFile(path.join(dir,file));shots.push({id:c.id,file,frames,views:['front','left','back','right'],renderedViews:32,overflowCount:overflow.length,overflow:overflow.slice(0,8),sha256:createHash('sha256').update(bytes).digest('hex')});
  }
  // Verify the displayed GLB against native JSON at non-key times and contact.
@@ -47,10 +51,17 @@ try{
    }
   }return results;
  });
+ const mirror=await page.evaluate(async()=>{
+  const {GLTFLoader}=await import('./vendor/GLTFLoader.js');const T=await import('./vendor/three.module.js');
+  const model=(await new GLTFLoader().loadAsync('../../assets/kid-full.glb')).scene;model.updateMatrixWorld(true);
+  const roots=model.children[0],at=name=>roots.worldToLocal(model.getObjectByName(name).getWorldPosition(new T.Vector3())).toArray();
+  return {leftHip:at('UpperLeg_L'),rightHip:at('UpperLeg_R'),axisSign:Math.sign(at('UpperLeg_L')[0]),source:'assets/kid-full.glb',canonicalLeftHipX:.1};
+ });
  await page.setViewportSize({width:390,height:844});await page.goto(origin+'/workout/island/design/tennis-motion-v4/preview.html');await page.waitForFunction(()=>window.tennisV4?.ready);
  await page.selectOption('#clip','serve_first');await page.click('#contact');await page.screenshot({path:path.join(dir,'verification/preview-mobile.png')});
  const controls=await page.evaluate(()=>({selected:document.querySelector('#clip').value,time:Number(document.querySelector('#time').value),overflow:document.documentElement.scrollWidth>innerWidth}));
- const evidence={status:errors.length||external.length||shots.some(s=>s.overflowCount)||controls.overflow?'fail':'pass',browser:browser.version(),flags,gl,shots,totalRenderedViews:shots.length*32,errors,external,requests:[...new Set(requests)],comparisons,fixtures,controls};
+ const fixtureFailure=fixtures.some(f=>f.v4!==f.fixture||f.v3?.name!==(f.fixture==='smash'?'overhead_backward':f.fixture));
+ const evidence={status:errors.length||external.length||shots.some(s=>s.overflowCount)||controls.overflow||fixtureFailure?'fail':'pass',browser:browser.version(),flags,gl,sourceHashes,encoding:'Browser PNG capture encoded as WebP quality 92 without compositing',shots,totalRenderedViews:shots.length*32,errors,external,requests:[...new Set(requests)],comparisons,fixtures,mirror,controls};
  await fs.writeFile(new URL('verification/browser.json',base),JSON.stringify(evidence,null,2)+'\n');
  console.log(JSON.stringify({status:evidence.status,shots:shots.length,views:evidence.totalRenderedViews,errors,external,overflow:shots.filter(s=>s.overflowCount),fixtures,controls}));
  if(evidence.status==='fail')process.exitCode=1;

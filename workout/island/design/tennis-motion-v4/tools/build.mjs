@@ -13,6 +13,7 @@ const doc={asset:{version:'2.0',generator:'Original tennis-motion-v4 30Hz',copyr
  scenes:[{nodes:[0,18]}],nodes:bones.map(b=>({name:b.name,translation:b.rest,children:bones.map((c,i)=>c.parent===b.name?i:-1).filter(i=>i>=0)})),
  buffers:[],bufferViews:[],accessors:[],animations:[],extras:{format:data.format,nativeRate:30,canonicalBoneCount:18}};
 doc.nodes.push({name:'Ball',translation:[0,-10,0]});
+for(const node of doc.nodes)if(node.children?.length===0)delete node.children;
 const parts=[];let offset=0;
 function accessor(values,width){const bytes=Buffer.from(Float32Array.from(values).buffer),i=doc.accessors.length;
  doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:bytes.length});offset+=bytes.length;parts.push(bytes);

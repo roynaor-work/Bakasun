@@ -27,3 +27,5 @@
 בחירת run_left/run_right ב־`tennis-motion.mjs:45–48` ממירה נכון את מהירות העולם לצד השחקן. אין להפוך אותה כדי לפצות על הפגם בריטרגוט. לשחקן 0 פונים ב־Y=π ולשחקן 1 ב־Y=0; אלה סיבובים עם determinant=+1.
 
 אין בבסיס תיקיית `design/tennis-motion-v1`. הבדיקה מסתמכת על עותק הריצה הקיים ועל הקוד הצורך אותו. `tools/tennis-motion-core.mjs` מראה שמקור עותק v1 הוא הקליפים המתוקנים של motion-fix-v12.
+
+אימות בדפדפן על `assets/kid-full.glb`: מיקום UpperLeg_L במערכת השורש הוא X=−0.165 מ׳, ומיקום UpperLeg_R הוא X=+0.165 מ׳. בשלד הקליפים LeftUpLeg הוא X=+0.100 מ׳ ו־RightUpLeg הוא X=−0.100 מ׳. המדידה ותוצאת `axisSign=-1` שמורות תחת `mirror` ב־[browser.json](verification/browser.json). זו עדות לסימן ההפוך של דמות היעד, בנוסף למעקב הקוד.

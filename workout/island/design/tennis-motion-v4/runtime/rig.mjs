@@ -29,7 +29,7 @@ function frame(direction,pole){const y=mul(unit(direction),-1);let z=sub(pole,mu
 export function solve(p,upper,lower,end,target,pole,orientation){
  const w=fk(p),origin=w[upper].position,parent=w[bones.find(b=>b.name===upper).parent].rotation;
  const a=Math.hypot(...bones.find(b=>b.name===lower).rest),b=Math.hypot(...bones.find(b=>b.name===end).rest);
- const delta=sub(target,origin),raw=Math.hypot(...delta),d=clamp(raw,Math.abs(a-b)+.001,a+b-.00001),axis=raw>1e-8?mul(delta,1/raw):[0,-1,0];
+ const delta=sub(target,origin),raw=Math.hypot(...delta),d=clamp(raw,upper.includes('Arm')?.135:Math.abs(a-b)+.001,a+b-.00001),axis=raw>1e-8?mul(delta,1/raw):[0,-1,0];
  let bend=sub(pole,mul(axis,dot(axis,pole)));if(Math.hypot(...bend)<1e-6)bend=sub([0,0,1],mul(axis,axis[2]));bend=unit(bend);
  const along=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-along*along));
  const joint=add(origin,add(mul(axis,along),mul(bend,h))),actual=add(origin,mul(axis,d));

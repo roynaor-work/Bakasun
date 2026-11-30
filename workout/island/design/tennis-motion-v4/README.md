@@ -24,8 +24,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 node workout/island/design/tennis-motion-v4/tools/build.mjs
 node workout/island/design/tennis-motion-v4/tools/measure.mjs
 node workout/island/design/tennis-motion-v4/tools/capture.mjs
+node workout/island/design/tennis-motion-v4/tools/finish.mjs
 ```
 
-הצילום דורש Playwright ו־Chromium מותקנים. `PLAYWRIGHT_MODULE` ו־`CHROMIUM_PATH` מאפשרים לשנות את הנתיבים. השרת נפתח בלולאה המקומית בלבד. כל בקשה מחוץ לו נחסמת ומתועדת. כלי האימות כותבים רק לתיקייה זו. גשרי C1 כלולים ב־`runtime/player.mjs`; תנועת השחקן ומגע הכדור נשארים באחריות המנוע, לפי INTEGRATION.
+הצילום דורש Playwright, ‏Chromium ו־Pillow מותקנים. `PLAYWRIGHT_MODULE`, ‏`CHROMIUM_PATH` ו־`PYTHON` מאפשרים לשנות את הנתיבים. השרת נפתח בלולאה המקומית בלבד. כל בקשה מחוץ לו נחסמת ומתועדת. כלי האימות כותבים רק לתיקייה זו. לפני finish יש להריץ את פקודת הרגרסיות הרשומה ב־verification/validation.json ולשמור את הפלט ב־verification/regression.txt. גשרי C1 כלולים ב־`runtime/player.mjs`; תנועת השחקן ומגע הכדור נשארים באחריות המנוע, לפי INTEGRATION.
 
 כלל הגבלת המשימה חל ביחס לעץ קומיט הבסיס. אין לעדכן CONTROL, תגי גרסה, נכסי המשחק או קבצים קיימים מחוץ לתיקייה זו.
