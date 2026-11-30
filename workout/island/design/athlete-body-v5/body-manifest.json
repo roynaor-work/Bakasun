@@ -1,0 +1,173 @@
+{
+  "version": "athlete-body-v5",
+  "license": "CC0-1.0",
+  "sourceCommit": "c59996e92114cbe2f5d1d7dae6c311126e6bef71",
+  "referenceV4": "acc90c1da8485b26e8f7ef94063be3d97a4bfba4",
+  "canonicalBones": [
+    "Root",
+    "Hips",
+    "Spine",
+    "Chest",
+    "Neck",
+    "Head",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot"
+  ],
+  "supportPointSpace": "bone-local canonical metres",
+  "models": [
+    {
+      "id": "soccer",
+      "path": "runtime/soccer.glb",
+      "heightMeters": 1.8,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4212,
+      "lodTriangles": 2202,
+      "fullVertices": 2818,
+      "lodVertices": 1678,
+      "bytes": 453252,
+      "sha256": "a71912cff07b18afd966202f468deef21a6b16c81916f8a6dd8f39a00830f904",
+      "supportPointsPerFoot": {
+        "Left": 230,
+        "Right": 230
+      },
+      "fullWithLargestHair": 4458,
+      "lodWithLargestHair": 2334
+    },
+    {
+      "id": "goalkeeper",
+      "path": "runtime/goalkeeper.glb",
+      "heightMeters": 1.9,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 4212,
+      "lodTriangles": 2202,
+      "fullVertices": 2838,
+      "lodVertices": 1678,
+      "bytes": 455020,
+      "sha256": "4b946c4e86a40ff5d28075b05af63c8632aea9f39ac94b82dff547b78b3f3ebf",
+      "supportPointsPerFoot": {
+        "Left": 230,
+        "Right": 230
+      },
+      "fullWithLargestHair": 4458,
+      "lodWithLargestHair": 2334
+    },
+    {
+      "id": "guard",
+      "path": "runtime/guard.glb",
+      "heightMeters": 1.84,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 3966,
+      "lodTriangles": 2028,
+      "fullVertices": 2692,
+      "lodVertices": 1578,
+      "bytes": 428572,
+      "sha256": "edd05f4664acf4cfd6997d30dcca0b35aff7adbcea86fdf751587896705e4a62",
+      "supportPointsPerFoot": {
+        "Left": 176,
+        "Right": 176
+      },
+      "fullWithLargestHair": 4212,
+      "lodWithLargestHair": 2160
+    },
+    {
+      "id": "wing",
+      "path": "runtime/wing.glb",
+      "heightMeters": 1.98,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 3966,
+      "lodTriangles": 2028,
+      "fullVertices": 2692,
+      "lodVertices": 1578,
+      "bytes": 428568,
+      "sha256": "2ff971897d0af81a53b51d5239d9823eb8f2294a7b171aa773410f5e241c89bd",
+      "supportPointsPerFoot": {
+        "Left": 176,
+        "Right": 176
+      },
+      "fullWithLargestHair": 4212,
+      "lodWithLargestHair": 2160
+    },
+    {
+      "id": "center",
+      "path": "runtime/center.glb",
+      "heightMeters": 2.12,
+      "canonicalHeightMeters": 1.7304999828338623,
+      "canonicalFloorY": 0.005100000184029341,
+      "fullTriangles": 3966,
+      "lodTriangles": 2028,
+      "fullVertices": 2692,
+      "lodVertices": 1578,
+      "bytes": 428572,
+      "sha256": "f156a7790f65d72bb78ffc443c35a2ba7ea5f161b70391ef8d980b5a0b813513",
+      "supportPointsPerFoot": {
+        "Left": 176,
+        "Right": 176
+      },
+      "fullWithLargestHair": 4212,
+      "lodWithLargestHair": 2160
+    }
+  ],
+  "hair": [
+    {
+      "id": "buzz",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "crop",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "side-part",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "quiff",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "curls",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "afro",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "swept-back",
+      "fullTriangles": 198,
+      "lodTriangles": 84
+    },
+    {
+      "id": "bun",
+      "fullTriangles": 246,
+      "lodTriangles": 132
+    }
+  ],
+  "hairFile": "runtime/hair.glb",
+  "hairSha256": "36179f5f10665085f5f6aab9aeeb27aed98f2b233e5b1840da3f133cf33d76a1",
+  "morphs": [
+    "slim",
+    "broad",
+    "athletic"
+  ]
+}
