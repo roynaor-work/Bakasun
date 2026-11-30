@@ -1,0 +1,27 @@
+{
+  "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "findings": [
+    {
+      "id": "ALI-F01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/alien-v23.mjs",
+          "line": 59,
+          "find": "Math.floor(time*8)%2===0",
+          "replace": "Math.floor(time*4)%2===0"
+        }
+      ]
+    },
+    {
+      "id": "BOA-F01",
+      "edits": [
+        {
+          "file": "workout/island/minigames/boar-island/game.js",
+          "line": 701,
+          "find": "function flashMuzzle(model,i,scale=1){",
+          "replace": "let lastMuzzleFlash = -Infinity;\nfunction flashMuzzle(model,i,scale=1){if(elapsed < lastMuzzleFlash)lastMuzzleFlash=-Infinity;if(elapsed-lastMuzzleFlash<.4)return;lastMuzzleFlash=elapsed;"
+        }
+      ]
+    }
+  ]
+}

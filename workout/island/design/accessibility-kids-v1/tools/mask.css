@@ -1,0 +1,14 @@
+[data-audit-text] {
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+[data-audit-text] *:not([data-audit-text]) {
+  -webkit-text-fill-color: initial;
+}
+[data-audit-icon] {
+  visibility: hidden !important;
+}
+[data-audit-before]::before, [data-audit-after]::after {
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
