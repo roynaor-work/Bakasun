@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { AGES, DOMAINS, MODES, ROOT, loadFacts, readJson } from './catalog.mjs';
+import { spoken } from './language.mjs';
 
 const HINTS = {
   human: 'חפשו התאמה בין החלק בגוף לתפקיד שלו.',
@@ -14,39 +15,13 @@ const HINTS = {
   history: 'השוו את המקום, התקופה או המטרה שמתוארים.',
 };
 
-const statementText = ({ statement }) => statement[0].toUpperCase() + statement.slice(1);
 const points = ['א', 'ב', 'ג', 'ד'];
-const years = {
-  1825: 'אלף שמונה מאות עשרים וחמש', 1876: 'אלף שמונה מאות שבעים ושש',
-  1895: 'אלף שמונה מאות תשעים וחמש', 1890: 'אלף שמונה מאות ותשעים',
-  1903: 'אלף תשע מאות ושלוש', 1909: 'אלף תשע מאות ותשע', 1925: 'אלף תשע מאות עשרים וחמש',
-  1930: 'אלף תשע מאות ושלושים', 1936: 'אלף תשע מאות שלושים ושש',
-  1949: 'אלף תשע מאות ארבעים ותשע', 1969: 'אלף תשע מאות שישים ותשע',
-  1973: 'אלף תשע מאות שבעים ושלוש', 1990: 'אלף תשע מאות ותשעים',
-  2023: 'אלפיים עשרים ושלוש',
-  1793: 'אלף שבע מאות תשעים ושלוש', 1759: 'אלף שבע מאות חמישים ותשע',
-  1870: 'אלף שמונה מאות ושבעים', 1846: 'אלף שמונה מאות ארבעים ושש',
-  1889: 'אלף שמונה מאות שמונים ותשע', 1931: 'אלף תשע מאות שלושים ואחת',
-  1976: 'אלף תשע מאות שבעים ושש', 1896: 'אלף שמונה מאות תשעים ושש',
-  1964: 'אלף תשע מאות שישים וארבע', 1992: 'אלף תשע מאות תשעים ושתיים',
-  1924: 'אלף תשע מאות עשרים וארבע', 1957: 'אלף תשע מאות חמישים ושבע',
-  1965: 'אלף תשע מאות שישים וחמש', 1882: 'אלף שמונה מאות שמונים ושתיים',
-  2021: 'אלפיים עשרים ואחת',
-};
-const spoken = text => text
-  .replace(/־(?=[0-9])/gu, ' ')
-  .replace(/\d+/gu, year => years[year] ?? year)
-  .replace(/[־–—]/gu, ' ')
-  .replace(/:/gu, ',')
-  .replace(/[׳״]/gu, '')
-  .replace(/\s+/gu, ' ')
-  .trim();
 
 function makeQuestion(fact, age, serial, mode) {
   const describe = mode === 'describe';
   const prompt = {
-    identify: `מה מתאים לתיאור? ${statementText(fact)}.`,
-    describe: `איזה תיאור מתאים לשם ${fact.term}?`,
+    identify: `מה מתאים לתיאור? ${fact.statement}.`,
+    describe: `בנושא ${DOMAINS[fact.domain].topics[fact.topic]}, איזה תיאור מתאים ל״${fact.term}״?`,
     apply: fact.scenario,
   }[mode];
   const answers = fact.group.map(entry => describe ? entry.statement : entry.term);
@@ -57,7 +32,7 @@ function makeQuestion(fact, age, serial, mode) {
   const options = [...alternatives.slice(offset), ...alternatives.slice(0, offset)];
   options.splice(answer, 0, correctItem);
   const hint = HINTS[fact.topic];
-  const explanation = `${fact.term}: ${fact.statement}.`;
+  const explanation = `${fact.term} — ${fact.statement}.`;
   return {
     id: `${fact.domain}-${age}-${String(serial).padStart(3, '0')}`,
     domain: fact.domain, topic: fact.topic, age, difficulty: fact.difficulty, prompt, options, answer,
@@ -101,12 +76,12 @@ function makeBanks(facts) {
 
 function makePreview({ banks, evidence }, facts) {
   const sources = readJson('data/sources.json');
-  const samples = AGES.flatMap(age => Object.entries(DOMAINS).flatMap(([domain, info], domainIndex) =>
-    Object.entries(info.topics).map(([topic, label], topicIndex) => {
-      const eligible = banks[domain].filter(q => q.age === age && q.topic === topic);
-      const difficulty = 1 + (age + topicIndex + domainIndex) % 3;
-      const matching = eligible.filter(q => q.difficulty === difficulty);
-      const q = matching[(age + topicIndex) % matching.length];
+  const domains = Object.entries(DOMAINS);
+  const samples = AGES.flatMap(age => [1, 1, 2, 2, 3].flatMap((difficulty, topicIndex) =>
+    domains.map(([domain, info]) => {
+      const [topic, label] = Object.entries(info.topics)[topicIndex];
+      const matching = banks[domain].filter(q => q.age === age && q.topic === topic && q.difficulty === difficulty);
+      const q = matching[(age - 7 + topicIndex) % matching.length];
       const { source, locator, fact } = evidence[q.id];
       return {
         id: q.id, age, domain, topic: label, difficulty: q.difficulty, prompt: q.prompt,

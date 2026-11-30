@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { AGES, BASE, DOMAINS, FIELDS, MODES, PREFIX, ROOT, SPEECH_FIELDS, loadFacts, readJson } from './catalog.mjs';
+import { spoken } from './language.mjs';
 
 const sameKeys = (object, keys) => object && typeof object === 'object' && !Array.isArray(object)
   && Object.keys(object).sort().join('|') === [...keys].sort().join('|');
@@ -17,9 +18,9 @@ const validSource = source => sameKeys(source, ['publisher', 'work', 'reference'
 
 function count(metrics, q) {
   const { domain, age, topic, difficulty } = q;
-  const band = metrics.ages[age];
-  if (!band || !Object.hasOwn(DOMAINS, domain) || !Object.hasOwn(DOMAINS[domain].topics, topic) ||
+  if (!AGES.includes(age) || !Object.hasOwn(DOMAINS, domain) || !Object.hasOwn(DOMAINS[domain].topics, topic) ||
     ![1, 2, 3].includes(difficulty)) return;
+  const band = metrics.ages[age];
   band.total++;
   band.domains[domain]++;
   band.difficulties[difficulty - 1]++;
@@ -52,10 +53,10 @@ function checkEvidence(q, proof, context, fail) {
   const expected = fact[field];
   const expectedPrompt = {
     identify: `מה מתאים לתיאור? ${fact.statement}.`,
-    describe: `איזה תיאור מתאים לשם ${fact.term}?`,
+    describe: `בנושא ${DOMAINS[fact.domain].topics[fact.topic]}, איזה תיאור מתאים ל״${fact.term}״?`,
     apply: fact.scenario,
   }[mode];
-  if (q.prompt !== expectedPrompt || q.explanation !== `${fact.term}: ${fact.statement}.`) {
+  if (q.prompt !== expectedPrompt || q.explanation !== `${fact.term} — ${fact.statement}.`) {
     fail(q.id, 'prompt or explanation does not match authored fact');
   }
   const answerMatches = q.options.filter(option => canonical(option) === canonical(expected));
@@ -94,7 +95,8 @@ export function validate(banks, evidence, sources, facts = loadFacts()) {
       }
       const id = q.id ?? 'missing-id';
       if (!sameKeys(q, FIELDS)) fail(id, 'schema keys');
-      if (typeof id !== 'string' || !new RegExp(`^${domain}-${q.age}-[0-9]{3}$`, 'u').test(id)) fail(id, 'id format');
+      if (typeof id !== 'string' || !/^(?:science|geo)-(?:[7-9]|1[0-2])-[0-9]{3}$/u.test(id) ||
+          !AGES.includes(q.age) || !id.startsWith(`${domain}-${q.age}-`)) fail(id, 'id format');
       if (ids.has(id)) fail(id, 'duplicate id');
       ids.set(id, q);
       if (q.domain !== domain) fail(id, 'domain');
@@ -120,8 +122,13 @@ export function validate(banks, evidence, sources, facts = loadFacts()) {
         if (!nonblank(value)) fail(id, 'nonempty text required');
         else if (value.normalize('NFC') !== value || forbidden.test(value)) fail(id, 'forbidden or noncanonical text');
       }
-      for (const value of spokenFields) {
+      for (const [i, value] of spokenFields.entries()) {
         if (typeof value !== 'string' || speechChars.test(value)) fail(id, 'unspoken symbol in speech');
+        try {
+          if (nonblank(displayFields[i]) && value !== spoken(displayFields[i])) fail(id, 'speech mapping');
+        } catch {
+          fail(id, 'undocumented spoken numeral');
+        }
       }
       if (typeof q.prompt === 'string') {
         const normalized = canonical(q.prompt);
