@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "games": {
+    "soccer": {
+      "label": "כדורגל",
+      "beforeStage": {
+        "1": [
+          "soccer-move",
+          "soccer-shoot"
+        ]
+      },
+      "beforeMechanic": {
+        "firstPass": "soccer-pass",
+        "firstDefending": "soccer-slide"
+      }
+    },
+    "streetSlam": {
+      "label": "כדורסל",
+      "beforeStage": {
+        "1": [
+          "hoops-shoot"
+        ]
+      },
+      "beforeMechanic": {
+        "firstPass": "hoops-pass",
+        "firstDefending": "hoops-block"
+      }
+    },
+    "tennis": {
+      "label": "טניס",
+      "beforeStage": {
+        "1": [
+          "tennis-hit",
+          "tennis-serve"
+        ],
+        "3": [
+          "tennis-lob"
+        ],
+        "4": [
+          "tennis-drop"
+        ]
+      },
+      "beforeMechanic": {
+        "firstServe": "tennis-serve",
+        "firstLob": "tennis-lob",
+        "firstDrop": "tennis-drop"
+      }
+    },
+    "islandRacing": {
+      "label": "מרוץ מכוניות",
+      "beforeStage": {
+        "1": [
+          "racing-steer",
+          "racing-brake"
+        ]
+      },
+      "beforeMechanic": {
+        "firstFullNitro": "racing-nitro",
+        "firstAutomaticPit": "racing-pit"
+      }
+    },
+    "alpineRush": {
+      "label": "סקי",
+      "beforeStage": {
+        "1": [
+          "ski-lane",
+          "ski-jump",
+          "ski-duck"
+        ]
+      },
+      "beforeMechanic": {
+        "firstLowFence": "ski-jump",
+        "firstOverheadBar": "ski-duck"
+      },
+      "variants": {
+        "league": {
+          "beforeStage": {
+            "1": [
+              "ski-league-steer"
+            ]
+          },
+          "beforeMechanic": {
+            "firstBoostAvailable": "ski-league-boost",
+            "firstRamp": "ski-league-trick"
+          }
+        }
+      }
+    },
+    "fireRescue": {
+      "label": "כבאות והצלה",
+      "beforeStage": {
+        "1": [
+          "fire-approach",
+          "fire-spray"
+        ],
+        "3": [
+          "fire-ladder"
+        ],
+        "4": [
+          "fire-moving"
+        ],
+        "5": [
+          "fire-spray",
+          "fire-ladder"
+        ],
+        "6": [
+          "fire-sequence"
+        ],
+        "7": [
+          "fire-wind"
+        ]
+      },
+      "beforeMechanic": {
+        "firstLowWater": "fire-refill"
+      }
+    },
+    "alienDefense": {
+      "label": "הגנת חלל",
+      "beforeStage": {
+        "1": [
+          "alien-move",
+          "alien-fire"
+        ],
+        "5": [
+          "alien-boss"
+        ]
+      },
+      "beforeMechanic": {
+        "firstVulcan": "alien-vulcan",
+        "firstMissile": "alien-missile"
+      }
+    },
+    "navalDuel": {
+      "label": "קרב ספינות",
+      "beforeStage": {
+        "1": [
+          "naval-steer",
+          "naval-aim"
+        ],
+        "3": [
+          "naval-air"
+        ],
+        "5": [
+          "naval-base"
+        ],
+        "11": [
+          "naval-torpedo"
+        ]
+      },
+      "beforeMechanic": {
+        "firstRadarTarget": "naval-lock"
+      }
+    },
+    "boarDefense": {
+      "label": "הגנת החוף",
+      "beforeStage": {
+        "1": [
+          "boar-aim",
+          "boar-fire"
+        ],
+        "5": [
+          "boar-boss"
+        ]
+      },
+      "beforeMechanic": {
+        "firstAffordableGear": "boar-garage"
+      }
+    }
+  },
+  "demos": {
+    "soccer-shoot": {
+      "file": "demos/soccer-shoot.svg",
+      "label": "גרירה, שחרור ובעיטה לשער",
+      "durationSeconds": 4.5
+    },
+    "soccer-move": {
+      "file": "demos/soccer-move.svg",
+      "label": "ריצה אל הכדור",
+      "durationSeconds": 4.5
+    },
+    "soccer-pass": {
+      "file": "demos/soccer-pass.svg",
+      "label": "מסירה לחבר לקבוצה",
+      "durationSeconds": 4.5
+    },
+    "soccer-slide": {
+      "file": "demos/soccer-slide.svg",
+      "label": "גלישה בהגנה",
+      "durationSeconds": 4.5
+    },
+    "hoops-shoot": {
+      "file": "demos/hoops-shoot.svg",
+      "label": "שחרור בירוק וקליעה לסל",
+      "durationSeconds": 4.5
+    },
+    "hoops-pass": {
+      "file": "demos/hoops-pass.svg",
+      "label": "מסירה קצרה",
+      "durationSeconds": 4.5
+    },
+    "hoops-block": {
+      "file": "demos/hoops-block.svg",
+      "label": "קפיצה לחסימה",
+      "durationSeconds": 4.5
+    },
+    "tennis-hit": {
+      "file": "demos/tennis-hit.svg",
+      "label": "חבטה כשהמחט בירוק",
+      "durationSeconds": 4.5
+    },
+    "tennis-serve": {
+      "file": "demos/tennis-serve.svg",
+      "label": "הגשה בשתי הקשות",
+      "durationSeconds": 4.5
+    },
+    "tennis-lob": {
+      "file": "demos/tennis-lob.svg",
+      "label": "הגבהה מעל היריב",
+      "durationSeconds": 4.5
+    },
+    "tennis-drop": {
+      "file": "demos/tennis-drop.svg",
+      "label": "כדור קצר מעבר לרשת",
+      "durationSeconds": 4.5
+    },
+    "racing-steer": {
+      "file": "demos/racing-steer.svg",
+      "label": "היגוי עם המחוון",
+      "durationSeconds": 4.5
+    },
+    "racing-brake": {
+      "file": "demos/racing-brake.svg",
+      "label": "בלימה לפני סיבוב",
+      "durationSeconds": 4.5
+    },
+    "racing-nitro": {
+      "file": "demos/racing-nitro.svg",
+      "label": "ניטרו בישורת",
+      "durationSeconds": 4.5
+    },
+    "racing-pit": {
+      "file": "demos/racing-pit.svg",
+      "label": "עצירה אוטומטית להחלפת צמיגים",
+      "durationSeconds": 4.5
+    },
+    "ski-lane": {
+      "file": "demos/ski-lane.svg",
+      "label": "החלקה ימינה למעבר נתיב",
+      "durationSeconds": 4.5
+    },
+    "ski-jump": {
+      "file": "demos/ski-jump.svg",
+      "label": "החלקה למעלה מעל גדר",
+      "durationSeconds": 4.5
+    },
+    "ski-duck": {
+      "file": "demos/ski-duck.svg",
+      "label": "החלקה למטה מתחת לקורה",
+      "durationSeconds": 4.5
+    },
+    "ski-league-steer": {
+      "file": "demos/ski-league-steer.svg",
+      "label": "היגוי בג׳ויסטיק דרך שער",
+      "durationSeconds": 4.5
+    },
+    "ski-league-boost": {
+      "file": "demos/ski-league-boost.svg",
+      "label": "האצה בכפתור הברק",
+      "durationSeconds": 4.5
+    },
+    "ski-league-trick": {
+      "file": "demos/ski-league-trick.svg",
+      "label": "סיבוב באוויר ונחיתה",
+      "durationSeconds": 4.5
+    },
+    "fire-approach": {
+      "file": "demos/fire-approach.svg",
+      "label": "נגיעה באש ונסיעה אליה",
+      "durationSeconds": 4.5
+    },
+    "fire-spray": {
+      "file": "demos/fire-spray.svg",
+      "label": "החזקת ריסוס עד כיבוי",
+      "durationSeconds": 4.5
+    },
+    "fire-refill": {
+      "file": "demos/fire-refill.svg",
+      "label": "נגיעה בברז ומילוי מים",
+      "durationSeconds": 4.5
+    },
+    "fire-ladder": {
+      "file": "demos/fire-ladder.svg",
+      "label": "נגיעה בחלון והקשה על סולם",
+      "durationSeconds": 4.5
+    },
+    "fire-moving": {
+      "file": "demos/fire-moving.svg",
+      "label": "חילוץ מחלון משתנה",
+      "durationSeconds": 4.5
+    },
+    "fire-sequence": {
+      "file": "demos/fire-sequence.svg",
+      "label": "חילוץ לפי סדר החלונות",
+      "durationSeconds": 4.5
+    },
+    "fire-wind": {
+      "file": "demos/fire-wind.svg",
+      "label": "הפעלת סולם שמתאזן ברוח",
+      "durationSeconds": 4.5
+    },
+    "alien-move": {
+      "file": "demos/alien-move.svg",
+      "label": "הזזת החללית לצד כדי להתחמק",
+      "durationSeconds": 4.5
+    },
+    "alien-fire": {
+      "file": "demos/alien-fire.svg",
+      "label": "החזקת ירי רגיל",
+      "durationSeconds": 4.5
+    },
+    "alien-vulcan": {
+      "file": "demos/alien-vulcan.svg",
+      "label": "ירי מהיר עד התחממות",
+      "durationSeconds": 4.5
+    },
+    "alien-missile": {
+      "file": "demos/alien-missile.svg",
+      "label": "טיל מיוחד לאזור מסומן",
+      "durationSeconds": 4.5
+    },
+    "alien-boss": {
+      "file": "demos/alien-boss.svg",
+      "label": "טיל מול ספינת בוס",
+      "durationSeconds": 4.5
+    },
+    "naval-aim": {
+      "file": "demos/naval-aim.svg",
+      "label": "גרירה ושחרור של כפתור האש",
+      "durationSeconds": 4.5
+    },
+    "naval-steer": {
+      "file": "demos/naval-steer.svg",
+      "label": "השטה בג׳ויסטיק",
+      "durationSeconds": 4.5
+    },
+    "naval-lock": {
+      "file": "demos/naval-lock.svg",
+      "label": "נגיעה בספינה וירי אחרי נעילה",
+      "durationSeconds": 4.5
+    },
+    "naval-air": {
+      "file": "demos/naval-air.svg",
+      "label": "ירי וולקן במטרה אווירית",
+      "durationSeconds": 4.5
+    },
+    "naval-base": {
+      "file": "demos/naval-base.svg",
+      "label": "גרירה ושחרור נגד מבנה חוף",
+      "durationSeconds": 4.5
+    },
+    "naval-torpedo": {
+      "file": "demos/naval-torpedo.svg",
+      "label": "כפתור טורפדו מול צוללת",
+      "durationSeconds": 4.5
+    },
+    "boar-aim": {
+      "file": "demos/boar-aim.svg",
+      "label": "הזזת הכוונת עם הג׳ויסטיק",
+      "durationSeconds": 4.5
+    },
+    "boar-fire": {
+      "file": "demos/boar-fire.svg",
+      "label": "החזקת כפתור הירי הימני",
+      "durationSeconds": 4.5
+    },
+    "boar-garage": {
+      "file": "demos/boar-garage.svg",
+      "label": "בחירת ציוד במוסך",
+      "durationSeconds": 4.5
+    },
+    "boar-boss": {
+      "file": "demos/boar-boss.svg",
+      "label": "ירי מול בוס ומד החיים שלו",
+      "durationSeconds": 4.5
+    }
+  }
+}

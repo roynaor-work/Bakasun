@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+  <title>איך משחקים · האי</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0c1726; --panel: #131f31; --text: #f2f7ff; --muted: #a6b4c8;
+      --line: #304257; --accent: #85e6dc; --chip: #1b293d;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #edf4f8; --panel: #fff; --text: #10233b; --muted: #41566b;
+      --line: #bbcdd8; --accent: #126c67; --chip: #e3edf3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font-family: system-ui, sans-serif; }
+    .wrap { width: min(calc(100% - 36px), 1168px); margin-inline: auto; }
+    header { padding: clamp(26px, 5vw, 56px) 0 20px; border-bottom: 1px solid var(--line); }
+    .top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; }
+    h1 span { color: var(--accent); }
+    button, nav a { border: 1px solid var(--line); background: var(--chip); color: var(--text); border-radius: 12px; padding: 7px 12px; }
+    button { min-height: 40px; font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; margin-block-start: 20px; }
+    nav a { text-decoration: none; font-size: .88rem; }
+    nav a:hover, button:hover { border-color: var(--accent); }
+    .settings { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    main { padding-block: 22px 45px; }
+    section + section { margin-block-start: 28px; }
+    h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent); }
+    .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); gap: 10px; }
+    .clip { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .caption { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; justify-content: space-between; margin-block-end: 9px; }
+    .caption h3, .caption p { margin: 0; }
+    .caption h3 { font-size: 1rem; font-weight: 680; }
+    .caption p, figcaption { color: var(--muted); font-size: .8rem; }
+    .frames { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    figure { margin: 0; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+    figcaption { direction: ltr; text-align: center; margin-block-start: 3px; font-variant-numeric: tabular-nums; }
+    html[data-labels="hidden"] main :is(h2, .caption, figcaption) { display: none; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="top">
+      <h1>איך משחקים <span>באי</span></h1>
+      <div class="settings">
+        <button id="theme" type="button" aria-pressed="true">מצב כהה</button>
+        <button id="labels" type="button" aria-pressed="false">הסתרת כותרות</button>
+      </div>
+    </div>
+    <nav aria-label="משחקים"><a href="#soccer">כדורגל</a><a href="#streetSlam">כדורסל</a><a href="#tennis">טניס</a><a href="#islandRacing">מרוץ מכוניות</a><a href="#alpineRush">סקי</a><a href="#fireRescue">כבאות והצלה</a><a href="#alienDefense">הגנת חלל</a><a href="#navalDuel">קרב ספינות</a><a href="#boarDefense">הגנת החוף</a></nav>
+  </div></header>
+  <main class="wrap">
+  <section id="soccer" aria-labelledby="soccer-title">
+    <h2 id="soccer-title">כדורגל</h2>
+    <div class="clips">
+    <article class="clip" data-clip="soccer-move">
+      <div class="caption"><h3>ריצה אל הכדור</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/soccer-move.svg" alt="ריצה אל הכדור" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/soccer-move.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="soccer-shoot">
+      <div class="caption"><h3>גרירה, שחרור ובעיטה לשער</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/soccer-shoot.svg" alt="גרירה, שחרור ובעיטה לשער" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/soccer-shoot.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="soccer-pass">
+      <div class="caption"><h3>מסירה לחבר לקבוצה</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/soccer-pass.svg" alt="מסירה לחבר לקבוצה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/soccer-pass.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="soccer-slide">
+      <div class="caption"><h3>גלישה בהגנה</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/soccer-slide.svg" alt="גלישה בהגנה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/soccer-slide.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="streetSlam" aria-labelledby="streetSlam-title">
+    <h2 id="streetSlam-title">כדורסל</h2>
+    <div class="clips">
+    <article class="clip" data-clip="hoops-shoot">
+      <div class="caption"><h3>שחרור בירוק וקליעה לסל</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/hoops-shoot.svg" alt="שחרור בירוק וקליעה לסל" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/hoops-shoot.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="hoops-pass">
+      <div class="caption"><h3>מסירה קצרה</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/hoops-pass.svg" alt="מסירה קצרה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/hoops-pass.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="hoops-block">
+      <div class="caption"><h3>קפיצה לחסימה</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/hoops-block.svg" alt="קפיצה לחסימה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/hoops-block.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="tennis" aria-labelledby="tennis-title">
+    <h2 id="tennis-title">טניס</h2>
+    <div class="clips">
+    <article class="clip" data-clip="tennis-hit">
+      <div class="caption"><h3>חבטה כשהמחט בירוק</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/tennis-hit.svg" alt="חבטה כשהמחט בירוק" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/tennis-hit.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="tennis-serve">
+      <div class="caption"><h3>הגשה בשתי הקשות</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/tennis-serve.svg" alt="הגשה בשתי הקשות" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/tennis-serve.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="tennis-lob">
+      <div class="caption"><h3>הגבהה מעל היריב</h3><p>לפני שלב 3</p></div>
+      <div class="frames">
+        <figure><img src="demos/tennis-lob.svg" alt="הגבהה מעל היריב" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/tennis-lob.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="tennis-drop">
+      <div class="caption"><h3>כדור קצר מעבר לרשת</h3><p>לפני שלב 4</p></div>
+      <div class="frames">
+        <figure><img src="demos/tennis-drop.svg" alt="כדור קצר מעבר לרשת" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/tennis-drop.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="islandRacing" aria-labelledby="islandRacing-title">
+    <h2 id="islandRacing-title">מרוץ מכוניות</h2>
+    <div class="clips">
+    <article class="clip" data-clip="racing-steer">
+      <div class="caption"><h3>היגוי עם המחוון</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/racing-steer.svg" alt="היגוי עם המחוון" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/racing-steer.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="racing-brake">
+      <div class="caption"><h3>בלימה לפני סיבוב</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/racing-brake.svg" alt="בלימה לפני סיבוב" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/racing-brake.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="racing-nitro">
+      <div class="caption"><h3>ניטרו בישורת</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/racing-nitro.svg" alt="ניטרו בישורת" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/racing-nitro.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="racing-pit">
+      <div class="caption"><h3>עצירה אוטומטית להחלפת צמיגים</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/racing-pit.svg" alt="עצירה אוטומטית להחלפת צמיגים" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/racing-pit.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="alpineRush" aria-labelledby="alpineRush-title">
+    <h2 id="alpineRush-title">סקי</h2>
+    <div class="clips">
+    <article class="clip" data-clip="ski-lane">
+      <div class="caption"><h3>החלקה ימינה למעבר נתיב</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-lane.svg" alt="החלקה ימינה למעבר נתיב" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-lane.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="ski-jump">
+      <div class="caption"><h3>החלקה למעלה מעל גדר</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-jump.svg" alt="החלקה למעלה מעל גדר" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-jump.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="ski-duck">
+      <div class="caption"><h3>החלקה למטה מתחת לקורה</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-duck.svg" alt="החלקה למטה מתחת לקורה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-duck.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="ski-league-steer">
+      <div class="caption"><h3>היגוי בג׳ויסטיק דרך שער</h3><p>ליגה · לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-league-steer.svg" alt="היגוי בג׳ויסטיק דרך שער" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-league-steer.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="ski-league-boost">
+      <div class="caption"><h3>האצה בכפתור הברק</h3><p>ליגה · לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-league-boost.svg" alt="האצה בכפתור הברק" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-league-boost.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="ski-league-trick">
+      <div class="caption"><h3>סיבוב באוויר ונחיתה</h3><p>ליגה · לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/ski-league-trick.svg" alt="סיבוב באוויר ונחיתה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/ski-league-trick.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="fireRescue" aria-labelledby="fireRescue-title">
+    <h2 id="fireRescue-title">כבאות והצלה</h2>
+    <div class="clips">
+    <article class="clip" data-clip="fire-approach">
+      <div class="caption"><h3>נגיעה באש ונסיעה אליה</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-approach.svg" alt="נגיעה באש ונסיעה אליה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-approach.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-spray">
+      <div class="caption"><h3>החזקת ריסוס עד כיבוי</h3><p>לפני שלב 1, 5</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-spray.svg" alt="החזקת ריסוס עד כיבוי" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-spray.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-ladder">
+      <div class="caption"><h3>נגיעה בחלון והקשה על סולם</h3><p>לפני שלב 3, 5</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-ladder.svg" alt="נגיעה בחלון והקשה על סולם" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-ladder.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-moving">
+      <div class="caption"><h3>חילוץ מחלון משתנה</h3><p>לפני שלב 4</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-moving.svg" alt="חילוץ מחלון משתנה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-moving.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-sequence">
+      <div class="caption"><h3>חילוץ לפי סדר החלונות</h3><p>לפני שלב 6</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-sequence.svg" alt="חילוץ לפי סדר החלונות" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-sequence.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-wind">
+      <div class="caption"><h3>הפעלת סולם שמתאזן ברוח</h3><p>לפני שלב 7</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-wind.svg" alt="הפעלת סולם שמתאזן ברוח" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-wind.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="fire-refill">
+      <div class="caption"><h3>נגיעה בברז ומילוי מים</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/fire-refill.svg" alt="נגיעה בברז ומילוי מים" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/fire-refill.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="alienDefense" aria-labelledby="alienDefense-title">
+    <h2 id="alienDefense-title">הגנת חלל</h2>
+    <div class="clips">
+    <article class="clip" data-clip="alien-move">
+      <div class="caption"><h3>הזזת החללית לצד כדי להתחמק</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/alien-move.svg" alt="הזזת החללית לצד כדי להתחמק" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/alien-move.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="alien-fire">
+      <div class="caption"><h3>החזקת ירי רגיל</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/alien-fire.svg" alt="החזקת ירי רגיל" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/alien-fire.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="alien-boss">
+      <div class="caption"><h3>טיל מול ספינת בוס</h3><p>לפני שלב 5</p></div>
+      <div class="frames">
+        <figure><img src="demos/alien-boss.svg" alt="טיל מול ספינת בוס" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/alien-boss.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="alien-vulcan">
+      <div class="caption"><h3>ירי מהיר עד התחממות</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/alien-vulcan.svg" alt="ירי מהיר עד התחממות" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/alien-vulcan.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="alien-missile">
+      <div class="caption"><h3>טיל מיוחד לאזור מסומן</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/alien-missile.svg" alt="טיל מיוחד לאזור מסומן" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/alien-missile.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="navalDuel" aria-labelledby="navalDuel-title">
+    <h2 id="navalDuel-title">קרב ספינות</h2>
+    <div class="clips">
+    <article class="clip" data-clip="naval-steer">
+      <div class="caption"><h3>השטה בג׳ויסטיק</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-steer.svg" alt="השטה בג׳ויסטיק" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-steer.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="naval-aim">
+      <div class="caption"><h3>גרירה ושחרור של כפתור האש</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-aim.svg" alt="גרירה ושחרור של כפתור האש" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-aim.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="naval-air">
+      <div class="caption"><h3>ירי וולקן במטרה אווירית</h3><p>לפני שלב 3</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-air.svg" alt="ירי וולקן במטרה אווירית" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-air.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="naval-base">
+      <div class="caption"><h3>גרירה ושחרור נגד מבנה חוף</h3><p>לפני שלב 5</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-base.svg" alt="גרירה ושחרור נגד מבנה חוף" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-base.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="naval-torpedo">
+      <div class="caption"><h3>כפתור טורפדו מול צוללת</h3><p>לפני שלב 11</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-torpedo.svg" alt="כפתור טורפדו מול צוללת" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-torpedo.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="naval-lock">
+      <div class="caption"><h3>נגיעה בספינה וירי אחרי נעילה</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/naval-lock.svg" alt="נגיעה בספינה וירי אחרי נעילה" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/naval-lock.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="boarDefense" aria-labelledby="boarDefense-title">
+    <h2 id="boarDefense-title">הגנת החוף</h2>
+    <div class="clips">
+    <article class="clip" data-clip="boar-aim">
+      <div class="caption"><h3>הזזת הכוונת עם הג׳ויסטיק</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/boar-aim.svg" alt="הזזת הכוונת עם הג׳ויסטיק" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/boar-aim.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="boar-fire">
+      <div class="caption"><h3>החזקת כפתור הירי הימני</h3><p>לפני שלב 1</p></div>
+      <div class="frames">
+        <figure><img src="demos/boar-fire.svg" alt="החזקת כפתור הירי הימני" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/boar-fire.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="boar-boss">
+      <div class="caption"><h3>ירי מול בוס ומד החיים שלו</h3><p>לפני שלב 5</p></div>
+      <div class="frames">
+        <figure><img src="demos/boar-boss.svg" alt="ירי מול בוס ומד החיים שלו" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/boar-boss.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    <article class="clip" data-clip="boar-garage">
+      <div class="caption"><h3>בחירת ציוד במוסך</h3><p>לפני שימוש ראשון</p></div>
+      <div class="frames">
+        <figure><img src="demos/boar-garage.svg" alt="בחירת ציוד במוסך" width="288" height="162"><figcaption>288 × 162</figcaption></figure>
+        <figure><img src="demos/boar-garage.svg" alt="" width="144" height="81"><figcaption>144 × 81</figcaption></figure>
+      </div>
+    </article>
+    </div>
+  </section>
+  </main>
+  <script>
+    const theme = document.getElementById('theme');
+    const labels = document.getElementById('labels');
+    theme.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', String(dark));
+    });
+    labels.addEventListener('click', () => {
+      const hidden = document.documentElement.dataset.labels !== 'hidden';
+      document.documentElement.dataset.labels = hidden ? 'hidden' : 'visible';
+      labels.setAttribute('aria-pressed', String(hidden));
+    });
+  </script>
+</body>
+</html>
