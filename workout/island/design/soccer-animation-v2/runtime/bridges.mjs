@@ -7,6 +7,6 @@ export const angleDegrees=(a,b)=>2*Math.acos(Math.min(1,Math.abs(a.reduce((s,v,i
  */
 export function boundedBridge(fromPose,toPose,{minimumDuration=.3}={}){
  const largest=Math.max(...Object.keys(fromPose.rotations).map(n=>angleDegrees(fromPose.rotations[n],toPose.rotations[n])));
- const duration=Math.ceil(Math.max(minimumDuration,largest*1.6/90)*30)/30;
+ const duration=Math.ceil(Math.max(minimumDuration,largest*2.1/90)*30)/30;
  return makeBridge({from:()=>fromPose,to:()=>toPose,fromTime:0,toTime:0,duration});
 }

@@ -22,10 +22,10 @@ function base(s={}){return pose({...targets,...s});}
 function hands(a){return {leftHand:add(targets.leftHand,[.11*Math.abs(a),.12*Math.abs(a),-.14*a]),rightHand:add(targets.rightHand,[-.11*Math.abs(a),.12*Math.abs(a),.14*a])};}
 
 // Three distinct cadences, low centre of mass, alternating flight and contact.
-for(const [speed,cycle,height] of [[2.5,.8,.23],[4.5,2/3,.31],[6.5,8/15,.37]]){
+for(const [speed,cycle,height] of [[2.5,.8,.2],[4.5,2/3,.24],[6.5,8/15,.28]]){
  const duration=cycle*3+.8,id=`dribble_${speed===2.5?'slow':speed===4.5?'medium':'fast'}`;
  function gait(t){const phase=(Math.max(0,Math.min(cycle*3,t-.4))/cycle)%1;
-  function foot(offset,side){const u=(phase+offset)%1,anchor=targets[side+'Foot'];if(u<.38)return anchor;const v=(u-.38)/.62;return add(anchor,[0,height*Math.sin(Math.PI*v),-.28*Math.sin(2*Math.PI*v)]);}
+  function foot(offset,side){const u=(phase+offset)%1,anchor=targets[side+'Foot'];if(u<.38)return anchor;const v=(u-.38)/.62;return add(anchor,[0,height*Math.sin(Math.PI*v),-.22*Math.sin(2*Math.PI*v)]);}
   const a=Math.sin(2*Math.PI*phase),active=C(t,[[0,0],[.4,1],[duration-.4,1],[duration,0]]);
   return base({hips:[.018*a,.705+.027*Math.cos(4*Math.PI*phase),.015],lean:22,head:-12,leftFoot:foot(0,'left'),rightFoot:foot(.5,'right'),leftHand:[.24,.92,.18+.15*a],rightHand:[-.24,.92,.18-.15*a],leftElbow:[.3,-.5,-1],rightElbow:[-.3,-.5,-1],leftFootPitch:0,rightFootPitch:0});}
  const events=Array.from({length:3},(_,j)=>({type:'touch',time:.4+(j+.5)*cycle,bone:'RightFoot',local:[0,.03,.14]}));
@@ -58,7 +58,7 @@ for(const type of ['half_volley','pass_inside','pass_deep']){
  const labels={half_volley:'בעיטת חצי וולי',pass_inside:'מסירה קצרה בצד פנים',pass_deep:'מסירה עמוקה'};
  addSpec(type,labels[type],type==='pass_inside'?1.7:2,(t,u)=>{const a=seq(u,[0,0],[.14,0],[.32,-.65],[.5,1],[.65,1.15],[.87,0],[1,0]);const rf=seq(u,[0,targets.rightFoot],[.14,targets.rightFoot],[.32,[-.14,.2,-.24]],[.5,type==='half_volley'?[-.14,.17,.35]:[-.14,.08,.28]],[.65,type==='pass_inside'?[-.06,.2,.36]:[-.14,.46,.45]],[.87,targets.rightFoot],[1,targets.rightFoot]);return base({hips:[.025*a,.765-.018*Math.abs(a),0],hipYaw:-7*a,twist:-15*a,lean:type==='pass_deep'?8*a:0,...hands(a),rightFoot:rf,rightFootYaw:type==='pass_inside'?seq(u,[0,0],[.32,-55],[.5,-70],[.65,-55],[.87,0],[1,0]):0,rightFootPitch:type==='half_volley'?12*a:type==='pass_deep'?-12*a:0});},[...(type==='half_volley'?[cue('bounce',.42,null)]:[]),cue('contact',.5,'RightFoot',type==='pass_inside'?[.045,.03,.08]:[0,.03,.14])],{rightAir:[.14,.87],kick:type,notes:type==='half_volley'?'Ball bounces first, right instep strikes during the rising phase. Left sole remains planted.':type==='pass_inside'?'Right hip opens and the medial foot surface faces the passing lane, with a short controlled follow-through.':'Long backswing, contralateral arm, planted left sole, full instep strike and a high but reachable follow-through.'});
 }
-addSpec('slide_tackle_rise','גלישת תיקול וקימה',2.8,(t,u)=>{const low=seq(u,[0,0],[.12,.15],[.3,1],[.5,1],[.64,.85],[.84,.4],[.95,0],[1,0]),extend=seq(u,[0,0],[.13,0],[.31,1],[.48,1],[.68,.25],[.9,0],[1,0]);return base({hips:[.025*low,.785-.51*low,-.015*low],hipPitch:-25*low,spinePitch:10*low,chestPitch:8*low,head:15*low,rightFoot:[-.13,.08+.025*extend,-.025+.64*extend],leftFoot:[.13,.08,.025-.25*low],leftKnee:[low,low,1-.8*low],rightFootPitch:-6*extend,leftHand:seq(u,[0,targets.leftHand],[.28,[.34,.145,.025]],[.52,[.34,.145,.025]],[.7,[.28,.38,.18]],[.9,targets.leftHand],[1,targets.leftHand]),rightHand:add(targets.rightHand,[-.12*low,.015*low,.18*low])});},[cue('contact',.36,'RightFoot',[0,.03,.14]),cue('brace',.4,'LeftHand',[0,-.07,0]),cue('recover',.62,'Hips'),cue('stand',.95,'Hips')],{slide:true,notes:'Crouch into a side-on slide with one extended leg and the other folded, brace with left palm, tuck the legs under the pelvis, push to a squat and stand. Engine supplies travel only during slideProfile.'});
+addSpec('slide_tackle_rise','גלישת תיקול וקימה',2.8,(t,u)=>{const low=seq(u,[0,0],[.12,.15],[.3,1],[.5,1],[.64,.85],[.84,.4],[.95,0],[1,0]),extend=seq(u,[0,0],[.13,0],[.31,1],[.48,1],[.68,.25],[.9,0],[1,0]);return base({hips:[.025*low,.785-.575*low,-.015*low],roll:-16*low,hipPitch:-25*low,spinePitch:10*low,chestPitch:8*low,head:15*low,rightFoot:[-.13,.08+.025*extend,-.025+.64*extend],leftFoot:[.13,.08,.025-.25*low],leftKnee:[low,low,1-.8*low],rightFootPitch:-6*extend,leftHand:seq(u,[0,targets.leftHand],[.28,[.34,.115,.025]],[.52,[.34,.115,.025]],[.7,[.28,.38,.18]],[.9,targets.leftHand],[1,targets.leftHand]),leftHandAim:euler(-55,0,0),rightHand:add(targets.rightHand,[-.12*low,.015*low,.18*low])});},[cue('contact',.36,'RightFoot',[0,.03,.14]),cue('brace',.4,'LeftHand',[0,-.18,0]),cue('recover',.62,'Hips'),cue('stand',.95,'Hips')],{slide:true,notes:'Crouch into a side-on slide with one extended leg and the other folded, brace with left palm, tuck the legs under the pelvis, push to a squat and stand. Engine supplies travel only during slideProfile.'});
 addSpec('throw_in','זריקת חוץ משופרת',2.2,(t,u)=>{const cock=seq(u,[0,0],[.15,0],[.4,1],[.55,-.25],[.87,0],[1,0]),h=seq(u,[0,[.175,.86,.2]],[.17,[.175,1.17,.22]],[.35,[.175,1.68,-.18]],[.44,[.175,1.71,-.17]],[.55,[.175,1.64,.34]],[.7,[.24,1.11,.39]],[.88,targets.leftHand],[1,targets.leftHand]);return base({hips:[0,.785-.025*Math.abs(cock),-.02*cock],hipPitch:-5*cock,spinePitch:-7*cock,chestPitch:-8*cock,head:6*cock,leftHand:h,rightHand:h.map((v,i)=>i===0?-v:v),leftElbow:[.8,0,.2],rightElbow:[-.8,0,.2],leftHandAim:euler(0,0,-90),rightHandAim:euler(0,0,90)});},[cue('release',.55,'LeftHand',[0,-.065,.015],{bones:['LeftHand','RightHand']})],{notes:'Two planted soles, symmetrical two-hand grip, ball behind and above the head, extension through the trunk and simultaneous overhead release.'});
 
 function supportWindows(s){
@@ -67,7 +67,7 @@ function supportWindows(s){
  const anchor=side=>point(idle,side+'Foot',sole);
  if(s.gait){for(const [side,offset] of [['Left',0],['Right',.5]]){
    put(side,0,1/30,anchor(side));put(side,d-1/30,d,anchor(side));
-   for(let j=-1;j<4;j++){const a=.4+(j-offset)*s.cycle,b=a+.38*s.cycle;if(b>=.4&&a<=d-.4)put(side,Math.max(.4,a),Math.min(d-.4,b),anchor(side));}
+   for(let j=-1;j<4;j++){const a=.4+(j-offset)*s.cycle,b=a+.38*s.cycle;if(b>=.4&&a<=d-.4)put(side,Math.ceil(Math.max(.4,a)*30-1e-7)/30,Math.floor(Math.min(d-.4,b)*30+1e-7)/30,anchor(side));}
  }return out;}
  if(s.turn){put('Left',0,at(.33),anchor('Left'));put('Right',0,at(.15),anchor('Right'));put('Right',at(.41),at(.58),rotate(euler(0,90),anchor('Right')),90);put('Left',at(.58),d,rotate(euler(0,180),anchor('Left')),180);put('Right',at(.81),d,rotate(euler(0,180),anchor('Right')),180);return out;}
  if(s.brake){for(const side of ['Left','Right']){put(side,0,1/30,anchor(side));put(side,d-1/30,d,anchor(side));}put('Right',at(.07),at(.32),anchor('Right'));put('Left',at(.31),at(.67),[.12,0,.22]);put('Right',at(.57),at(.79),[-.12,0,.1]);return out;}
@@ -80,9 +80,9 @@ const clips=[];
 for(const s of specs){const duration=Math.round(s.duration*rate)/rate,frames=[],supports=supportWindows({...s,duration});
  for(let i=0;i<=duration*rate+.1;i++){const time=i/rate,u=time/duration;let p=s.fn(time,u);
   // A still native interval at both ends; no forced snap at the loop seam.
-  const env=seq(time,[0,0],[1/rate,0],[.25,1],[duration-.25,1],[duration-1/rate,0],[duration,0]);
-  p=blend(facing(idle,s.endYaw&&u>.5?s.endYaw:0),p,env);
-  for(const w of supports)if(time>=w.start-1e-8&&time<=w.end+1e-8){const side=w.bone.startsWith('Left')?'Left':'Right',yaw=s.turn?seq(u,[0,0],[.38,65],[.63,125],[.84,180],[1,180]):0;solve(p,side+'UpLeg',side+'Leg',side+'Foot',sub(w.anchor,rotate(w.orientation,w.local)),s.slide&&side==='Left'?[1,1,.2]:rotate(euler(0,yaw),[0,0,1]),w.orientation);}
+  const handle=s.id==='throw_in'?.4:.25;const env=seq(time,[0,0],[1/rate,0],[handle,1],[duration-handle,1],[duration-1/rate,0],[duration,0]);
+  p=blend(s.id==='throw_in'&&u<.5?s.fn(0,0):facing(idle,s.endYaw&&u>.5?s.endYaw:0),p,env);
+  for(const w of supports)if(time>=w.start-1e-8&&time<=w.end+1e-8){const side=w.bone.startsWith('Left')?'Left':'Right',yaw=s.turn?seq(u,[0,0],[.15,0],[.38,65],[.63,125],[.84,180],[1,180]):0;solve(p,side+'UpLeg',side+'Leg',side+'Foot',sub(w.anchor,rotate(w.orientation,w.local)),s.slide&&side==='Left'?((k)=>[k,k,1-.8*k])(env*seq(u,[0,0],[.12,.15],[.3,1],[.5,1],[.64,.85],[.84,.4],[.95,0],[1,0])):rotate(euler(0,yaw),[0,0,1]),w.orientation);}
   frames.push({time,hips:p.hips,rotations:p.rotations});
  }
  const sample=t=>{const a=frames[Math.min(frames.length-1,Math.floor(t*rate+1e-7))],b=frames[Math.min(frames.length-1,Math.ceil(t*rate-1e-7))];return blend(a,b,b.time>a.time?(t-a.time)/(b.time-a.time):0);};
@@ -90,10 +90,10 @@ for(const s of specs){const duration=Math.round(s.duration*rate)/rate,frames=[],
  const hit=events.find(e=>['contact','receive','release','touch','drag'].includes(e.type));
  let ball=null;
  if(hit){let normal=s.receive==='thigh'?[0,1,0]:s.kick==='pass_inside'?[1,0,0]:s.id==='throw_in'?[-1,0,0]:[0,0,1];
-  const centre=add(hit.position,mul(normal,R)),outgoing=s.receive?[0,-.65,.55]:s.kick==='pass_deep'?[0,3.5,12]:s.kick==='pass_inside'?[0,.15,4]:s.kick==='half_volley'?[0,2,11]:[0,2.7,5];
+  const centre=add(hit.position,mul(normal,R)),outgoing=s.receive?[0,-.65,.55]:s.kick==='pass_deep'?[0,3.5,12]:s.kick==='pass_inside'?[0,.15,4]:s.kick==='half_volley'?[0,2,11]:s.id.startsWith('feint_')?[s.id==='feint_left'?.6:-.6,.1,1.3]:s.slide?[0,.2,3]:[0,2.7,5];
   ball={radius:R,role:'demonstration-only',samples:frames.map(f=>{const dt=f.time-hit.time;let position;
-   if(s.gait){const nearest=events.reduce((a,b)=>Math.abs(a.time-f.time)<Math.abs(b.time-f.time)?a:b),age=f.time-nearest.time;position=add(nearest.position,[0,0,R+Math.max(0,age)*.5]);position[1]=R;}
-   else if(s.turn){const y=seq(f.time/duration,[0,0],[.38,65],[.63,125],[.84,180],[1,180]);position=rotate(euler(0,y),[-.16,R,.37]);for(const e of events.filter(e=>e.type==='touch'||e.type==='drag'))if(Math.abs(f.time-e.time)<1e-6)position=add(e.position,[0,0,R]);}
+   if(s.gait){const age=(f.time-events[0].time)/s.cycle;position=add(events[0].position,[0,0,R+.09*Math.sin(Math.PI*age)**2]);position[1]=R;}
+   else if(s.turn){position=C(f.time,[[0,[-.16,R,.37]],...events.filter(e=>e.type==='touch'||e.type==='drag').map(e=>[e.time,add(e.position,[0,0,R])]),[duration,[.16,R,-.37]]]);}
    else if(s.id==='throw_in'&&dt<=0){const p=sample(f.time),a=point(p,'LeftHand',[0,-.065,.015]),b=point(p,'RightHand',[0,-.065,.015]);position=mix(a,b,.5);}
    else if(s.kick==='half_volley'&&dt<=0){const bounce=events.find(e=>e.type==='bounce').time,age=f.time-bounce,span=hit.time-bounce,v=(centre[1]-R+4.905*span*span)/span;position=[centre[0],Math.max(R,R+v*Math.abs(age)-4.905*age*age),centre[2]-2*dt];}
    else if(dt<=0)position=s.receive?add(centre,[0,-.5*dt,-2.4*dt]):centre;
