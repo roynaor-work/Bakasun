@@ -1,11 +1,11 @@
-import {leagueEnabled,leagueSummary,stageSetup,applyStage,buyGear,stageInfo,engineStageOf,STAGE_COUNT,isStageOpen,leagueComplete,COIN_VALUE,STAR_COINS} from './alpine-league-core.mjs?v=island-v2-20261107-32';
-import {openStagesOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-32';
-import {createLeagueStore} from './alpine-league-store.mjs?v=island-v2-20261107-32';
-import {alpineLeagueResult} from './alpine-league-result.mjs?v=island-v2-20261107-32';
-import {stageGoals,courseFacts} from './alpine-league-stages.mjs?v=island-v2-20261107-32';
-import {balanceForPage} from './alpine-v241.mjs?v=island-v2-20261107-32';
-import {generateCourse} from './alpine-track.mjs?v=island-v2-20261107-32';
-import {loadRecords,recordRun,alpineRunBalance,alpineHistoryStorage} from './alpine-records.mjs?v=island-v2-20261107-32';
+import {leagueEnabled,leagueSummary,stageSetup,applyStage,buyGear,stageInfo,engineStageOf,STAGE_COUNT,isStageOpen,leagueComplete,COIN_VALUE,STAR_COINS} from './alpine-league-core.mjs?v=island-v2-20261107-33';
+import {openStagesOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-33';
+import {createLeagueStore} from './alpine-league-store.mjs?v=island-v2-20261107-33';
+import {alpineLeagueResult} from './alpine-league-result.mjs?v=island-v2-20261107-33';
+import {stageGoals,courseFacts} from './alpine-league-stages.mjs?v=island-v2-20261107-33';
+import {balanceForPage} from './alpine-v241.mjs?v=island-v2-20261107-33';
+import {generateCourse} from './alpine-track.mjs?v=island-v2-20261107-33';
+import {loadRecords,recordRun,alpineRunBalance,alpineHistoryStorage} from './alpine-records.mjs?v=island-v2-20261107-33';
 
 /** Ski league v23 on the island engine: `engine.alpineLeague`. The league state lives in its own key (alpine-league-store.mjs), so
  * nothing here reads or writes the island save. A league run starts through engine.startMinigame('alpineRush', {alpineLeague: n}) and

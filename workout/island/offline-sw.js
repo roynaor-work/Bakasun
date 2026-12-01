@@ -43,7 +43,44 @@ async function ranged(request,hit){
  * older release) keeps the other island caches. One of them may be the next release that the page is preparing
  * right now; dropping it leaves the device without its game packages (upgrade proof v25.5). */
 let SAME_URL_UPDATE=false;
-self.addEventListener('install',()=>{try{SAME_URL_UPDATE=self.registration.active?.scriptURL===self.location.href;}catch{}self.skipWaiting();});
+/* Update guard (v25.9, the page's `?updateGuard=0` registers this worker with &ug=0 and turns all of it off).
+ * A worker of another release never takes over from a running one unless its cache already holds the whole app
+ * shell: every core and shell file of the manifest stored in that cache, each matching its hash, the release.mjs of
+ * this very release, and every file the island page loads at start (its scripts and styles and their static
+ * imports). Otherwise the install fails, the running worker and its cache stay, and the page tries again later.
+ * The first worker of a device (none active) and a worker that only replaces its own script install as before. */
+const GUARD=PARAMS.get('ug')!=='0';
+const IMPORTS=/(?:\bfrom\s*|\bimport\s*)(['"])(\.{1,2}\/[^'"]+)\1/g,PAGE_REFS=/<(?:script|link)\b[^>]*?\b(?:src|href)="(\.{0,2}\/?[^"#:]+)"/g;
+async function digestHex(response){const subtle=self.crypto&&self.crypto.subtle;if(!subtle)return null;const hash=await subtle.digest('SHA-256',await response.arrayBuffer());return [...new Uint8Array(hash)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function shellReady(){
+  if(!(await caches.has(CACHE)))return false;
+  const cache=await caches.open(CACHE),root=new URL(SCOPE_PATH,self.location.href).href;
+  const get=async href=>{const hit=await cache.match(href,{ignoreSearch:true});return hit&&usable(hit,href===root||href.endsWith('.html'))?hit:null;};
+  let manifest;try{manifest=await (await get(root+'offline-manifest.json')).json();}catch{return false;}
+  const paths=[...(manifest.core||[]),...(manifest.shell||[])].filter(p=>p!=='offline-manifest.json');
+  if(!paths.length)return false;
+  for(const p of paths)if(!(await get(root+p)))return false;
+  const release=await get(root+'release.mjs');if(!release||!(await release.text()).includes("DATA_VERSION='"+VERSION+"'"))return false;
+  // The start of the page: the files index.html loads, and the static imports of those scripts, all on the device.
+  const seen=new Set(),queue=[];
+  for(const m of (await (await get(root)).text()).matchAll(PAGE_REFS))queue.push(new URL(m[1],root).href);
+  while(queue.length){
+    const href=queue.shift().split(/[?#]/)[0];if(seen.has(href)||!href.startsWith(root))continue;seen.add(href);
+    const hit=await get(href);if(!hit)return false;
+    if(/\.m?js$/.test(href))for(const m of (await hit.text()).matchAll(IMPORTS))queue.push(new URL(m[2],href).href);
+  }
+  for(const p of paths){const want=manifest.files?.[p]?.[0];if(!want)continue;const got=await digestHex(await get(root+p));if(got!==null&&got!==want)return false;}
+  return true;
+}
+self.addEventListener('install',event=>{
+  try{SAME_URL_UPDATE=self.registration.active?.scriptURL===self.location.href;}catch{}
+  if(!(GUARD&&V25)){self.skipWaiting();return;}
+  event.waitUntil((async()=>{
+    let other=false;try{const active=self.registration.active;other=Boolean(active)&&new URL(active.scriptURL).searchParams.get('v')!==VERSION;}catch{}
+    if(other&&!(await shellReady().catch(()=>false)))throw Error('island-shell-incomplete');
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   if(!SAME_URL_UPDATE)for(const name of await caches.keys())if((name.startsWith('island-assets-')||name.startsWith('island-soccer-'))&&name!==CACHE)await caches.delete(name);
   await self.clients.claim();
@@ -87,13 +124,15 @@ self.addEventListener('fetch',event=>{
     // The icon must always open: a cache that cannot be opened or read, or a device copy that is not
     // the file (a page stored under a code path), counts as a miss and the network answers.
     const key=bare(url).endsWith('/index.html')?bare(url).slice(0,-10):bare(url),page=key.endsWith('/')||key.endsWith('.html');
-    let cache=null,hit=null;try{cache=await caches.open(CACHE);hit=await cache.match(key,{ignoreSearch:true});}catch{}
+    let cache=null,hit=null;try{cache=await caches.open(CACHE);hit=await cache.match(key,{ignoreSearch:true});
+      // Guard: a page below the island root (a minigame's index.html) is stored by the download under its own path.
+      if(GUARD&&!hit&&key.endsWith('/')&&key!==new URL(SCOPE_PATH,self.location.href).href)hit=await cache.match(key+'index.html',{ignoreSearch:true});}catch{}
     if(hit&&!usable(hit,page))hit=null;
     if(V25&&hit)return hit;
     try{
       const response=await fetchWithTimeout(request,hit?CODE_TIMEOUT_MS:MISS_TIMEOUT_MS);
       if(cache&&response.status===200&&response.type==='basic'&&usable(response,page))cache.put(key,response.clone()).catch(()=>{});
-      if(hit&&response.status>=500)return hit;
+      if(hit&&(response.status>=500||GUARD&&!response.ok))return hit;
       return response;
     }catch(error){
       if(hit)return hit;

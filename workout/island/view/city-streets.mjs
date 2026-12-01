@@ -1,9 +1,9 @@
 import * as T from '../vendor/three.module.js';
-import {cityRoadNetwork} from './city-traffic-model.mjs?v=island-v2-20261107-32';
-import {streetFront} from '../engine/city-sites.mjs?v=island-v2-20261107-32';
-import {plotLandscape} from './plot-landscape.mjs?v=island-v2-20261107-32';
-import {streetSurfaces,STREET_SURFACE} from './street-surfaces.mjs?v=island-v2-20261107-32';
-import {distributedStreetSites} from './street-distribution.mjs?v=island-v2-20261107-32';
+import {cityRoadNetwork} from './city-traffic-model.mjs?v=island-v2-20261107-33';
+import {streetFront} from '../engine/city-sites.mjs?v=island-v2-20261107-33';
+import {plotLandscape} from './plot-landscape.mjs?v=island-v2-20261107-33';
+import {streetSurfaces,STREET_SURFACE} from './street-surfaces.mjs?v=island-v2-20261107-33';
+import {distributedStreetSites} from './street-distribution.mjs?v=island-v2-20261107-33';
 
 /** Paving and street furniture are derived visuals inside existing footprints.
  * No saved building, authored GLB, construction rule or ground plane is changed. */

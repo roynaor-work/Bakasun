@@ -97,7 +97,7 @@ test('full update: the panel shows old against live, one press lands on the live
  }finally{await browser.close();await server.close();}
 });
 
-test('full update with a worker that cannot be installed: the forced path removes only island caches and the island worker, the save stays; with no network nothing is removed',{skip:!enabled,timeout:1200000},async()=>{
+test('full update with a worker that cannot be installed: with the update guard (default) nothing is removed and the old release keeps running; with no network nothing is removed',{skip:!enabled,timeout:1200000},async()=>{
  const server=await serveTwoReleases(),browser=await launch();
  try{
   const d=await device(browser,server);
@@ -114,14 +114,18 @@ test('full update with a worker that cannot be installed: the forced path remove
   await d.page.evaluate(()=>{caches.open('other-app-cache').then(c=>c.put('/x',new Response('other')));});
   const t0=Date.now();
   await d.page.locator('[data-action=offline-update-now]').tap();
-  await d.page.waitForURL(u=>u.searchParams.get('release')===server.newVersion&&u.searchParams.has('forced'),{timeout:180000});
-  console.log('update-now: worker refused, press to forced reload',Date.now()-t0,'ms');
-  await assertUpdated(d.page,server,d.before,'forced update');
+  // Update guard (v25.9): the hand-over did not take, so the press ends there. No forced path: the running release,
+  // its cache and its worker stay (the forced path is covered with ?updateGuard=0 in the hung-worker test below).
+  await d.page.waitForFunction(()=>document.querySelector('[data-offline-panel]').dataset.updateState==='failed'&&!document.querySelector('[data-action=offline-update-now]').disabled,null,{timeout:180000});
+  console.log('update-now: worker refused, press to the end of the guarded attempt',Date.now()-t0,'ms');
+  assert.equal(await running(d.page),server.oldVersion,'the old release keeps running');
+  assert.equal(new URL(d.page.url()).searchParams.has('forced'),false);
   const names=await cacheNames(d.page);
+  assert.ok(names.includes('island-assets-'+server.oldVersion),'the running release keeps its cache: '+names);
   assert.ok(names.includes('other-app-cache'),'a cache that is not the island\'s stays: '+names);
-  assert.equal(await d.page.evaluate(()=>navigator.serviceWorker.controller),null,'the old worker no longer controls the page');
-  assert.equal(await d.page.evaluate(()=>localStorage.getItem('island.v1')!==null),true);
-  await shot(d.page,'3-after-forced-update');
+  assert.equal(await d.page.evaluate(()=>new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')),server.oldVersion,'the old worker still controls the page');
+  const kept=await saveState(d.page);sameSave(kept.money,'guarded');assert.deepEqual(kept.keys,d.before.keys);assert.equal(kept.marker,'keep');
+  await shot(d.page,'3-after-guarded-update');
   assert.deepEqual(d.errors,[]);
   await d.context.close();
  }finally{await browser.close();await server.close();}
@@ -182,10 +186,10 @@ test('the icon always opens: a device copy that cannot run is replaced from the 
  }finally{await browser.close();await server.close();}
 });
 
-test('full update with a worker that hangs (its script is never answered): the press still ends on the live release, the save stays',{skip:!enabled,timeout:1200000},async()=>{
+test('?updateGuard=0, full update with a worker that hangs (its script is never answered): the forced path still ends on the live release, the save stays',{skip:!enabled,timeout:1200000},async()=>{
  const server=await serveTwoReleases(),browser=await launch();
  try{
-  const d=await device(browser,server);
+  const d=await device(browser,server,'?dev=1&autodownload=0&updateGuard=0');
   server.deploy();server.holdWorker(server.newVersion);
   await openPanel(d.page);
   const t0=Date.now();

@@ -1,4 +1,4 @@
-import {getRacingStage} from './racing-tracks.mjs?v=island-v2-20261107-32';
+import {getRacingStage} from './racing-tracks.mjs?v=island-v2-20261107-33';
 
 /** Rewards depend on the selected race and a complete, ordered checkpoint run. */
 export function racingResult(raw,ctx,balance) {
