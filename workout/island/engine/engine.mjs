@@ -19,7 +19,7 @@ import { createRegistry } from './registry.mjs?v=island-v2-20261107-31';
 import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-31';
 import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-31';
 import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-31';
-import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld } from './persistence.mjs?v=island-v2-20261107-31';
+import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld, STORAGE_KEY } from './persistence.mjs?v=island-v2-20261107-31';
 import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-31';
 import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-31';
 import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-31';
@@ -55,8 +55,9 @@ export function createEngine(data, options = {}) {
   if (readBlocked) saveBlocked = true;
   function retryRead() {
     // Only an empty save can be taken over by the default city held in memory; a save that is there now needs a reload.
-    const again = loadWorld(storage, data, registry, now(), { strict: true });
-    if (again.ok && again.state === null) { readBlocked = false; saveBlocked = false; engine.storageStatus = { ok: true }; }
+    let again;
+    try { again = storage.getItem(STORAGE_KEY); } catch { return; }
+    if (again === null) { readBlocked = false; saveBlocked = false; engine.storageStatus = { ok: true }; }
   }
   const narration = createNarrationHook();
   const engine = { state, data, registry, flags, narration, now, storageStatus: loaded.ok ? { ok: true } : loaded, canPlay, spendPlayTime };
