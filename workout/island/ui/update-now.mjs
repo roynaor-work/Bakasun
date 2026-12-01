@@ -119,7 +119,7 @@ export function withStall(run,stallMs,{setTimer=setTimeout,clearTimer=clearTimeo
  * check -> (same release: stop) -> prepare -> save (failed: stop, nothing replaced) -> worker
  * hand-over -> forced path only when the hand-over failed. Never during a minigame.
  * States: in-game, offline, current, save-failed, switched, forced, failed. */
-export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prepare=async()=>null,save=()=>({ok:true}),switchTo=async()=>false,force=async()=>({ok:false}),inGame=()=>false,onStage=()=>{},stallMs=120000,switchMs=40000,timers}={}){
+export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prepare=async()=>null,save=()=>({ok:true}),switchTo=async()=>false,force=async()=>({ok:false}),inGame=()=>false,onStage=()=>{},stallMs=120000,switchMs=40000,timers,guard=false}={}){
   if(inGame())return {state:'in-game',current};
   onStage('checking');
   let next=null;try{next=await latest();}catch{}
@@ -128,12 +128,18 @@ export async function fullUpdate({current=DATA_VERSION,latest=latestRelease,prep
   onStage('preparing',next);
   const prepared=await withStall(touch=>prepare(next,touch),stallMs,timers);
   if(inGame())return {state:'in-game',current,latest:next};
+  // Update guard (ui/offline.mjs, `?updateGuard=0` turns it off): a release that is not complete and verified on the
+  // device is never switched to, and nothing is removed. The running release stays; the press can be repeated.
+  if(guard&&prepared.value?.ready!==true)return {state:'failed',current,latest:next,prepared,reason:'not prepared'};
   let saved=null;try{saved=save();}catch(error){saved={ok:false,reason:String(error?.message||error)};}
   if(!saved?.ok)return {state:'save-failed',current,latest:next,reason:saved?.reason};
   onStage('switching',next);
   // A hand-over that neither works nor reports within switchMs counts as failed (withStall with no progress calls).
   const handed=await withStall(()=>switchTo(next),switchMs,timers),switched=handed.value===true;
   if(switched)return {state:'switched',current,latest:next,prepared};
+  // Guard: no forced path. It removes the running release before the new one is in place, and a network that drops
+  // during its reload leaves the icon with nothing to open (offline-robustness-v1, F3).
+  if(guard)return {state:'failed',current,latest:next,prepared,reason:'hand-over'};
   onStage('forcing',next);
   let forced=null;try{forced=await force(next);}catch{}
   if(forced?.ok)return {state:'forced',current,latest:next,prepared,forced};

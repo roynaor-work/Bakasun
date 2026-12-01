@@ -25,6 +25,25 @@ const islandRoot=new URL('../',import.meta.url);
 /** v25 flag: on unless the page was opened with ?offlineV25=0. */
 export const V25_PARAM='offlineV25';
 export function v25On(search=globalThis.location?.search||''){return new URLSearchParams(search).get(V25_PARAM)!=='0';}
+/** Update guard (v25.9): on unless the page was opened with ?updateGuard=0 (or offline v25 is off). A new release
+ * takes over only when its cache holds the whole app shell, checked here (verifyShell) and again by the new
+ * worker before it installs; a preparation that did not end complete never switches and nothing is removed. */
+export const GUARD_PARAM='updateGuard';
+export function updateGuardOn(search=globalThis.location?.search||''){return v25On(search)&&new URLSearchParams(search).get(GUARD_PARAM)!=='0';}
+const STATIC_IMPORTS=/(?:\bfrom\s*|\bimport\s*)(['"])(\.{1,2}\/[^'"]+)\1/g,PAGE_REFS=/<(?:script|link)\b[^>]*?\b(?:src|href)="(\.{0,2}\/?[^"#:]+)"/g;
+/** Bare hrefs the island page needs to start: what index.html loads and the static imports of those scripts.
+ * `read(href)` gives a file's text or null. Same rule as offline-sw.js. */
+export async function bootFiles(read,root=islandRoot){
+  const base=new URL(root).href,seen=new Set(),missing=[],queue=[];
+  const page=await read(base);if(page===null)return {seen:[base],missing:[base]};
+  seen.add(base);for(const m of page.matchAll(PAGE_REFS))queue.push(new URL(m[1],base).href);
+  while(queue.length){
+    const href=queue.shift().split(/[?#]/)[0];if(seen.has(href)||!href.startsWith(base))continue;seen.add(href);
+    const text=await read(href);if(text===null){missing.push(href);continue;}
+    if(/\.m?js$/.test(href))for(const m of text.matchAll(STATIC_IMPORTS))queue.push(new URL(m[2],href).href);
+  }
+  return {seen:[...seen],missing};
+}
 /** Which offline packages a game (engine id) needs. Boar defense: code in the shell plus the boar pack (campaign weather layers and upgrade icons, 20/11/2026). */
 export const PACKS_OF=Object.freeze({soccer:['soccer'],streetSlam:['hoops'],alpineRush:['alpine','alpineLeague','alpineRunner'],tennis:['tennis'],islandRacing:['racing'],navalDuel:['naval'],fireRescue:['fire'],alienDefense:['alien'],catchCriminal:['catch'],boarDefense:['boar']});
 /** The hub itself (city models) is always wanted; the three main games are the default when nothing was played yet. */
@@ -140,7 +159,7 @@ export function autoPolicy(connection=globalThis.navigator?.connection||null){
 }
 
 let registration=null;
-const workerUrl=(version,v25=v25On())=>{const url=new URL('offline-sw.js',islandRoot);url.searchParams.set('v',version);if(v25)url.searchParams.set('v25','1');return url;};
+const workerUrl=(version,v25=v25On())=>{const url=new URL('offline-sw.js',islandRoot);url.searchParams.set('v',version);if(v25)url.searchParams.set('v25','1');if(v25&&!updateGuardOn())url.searchParams.set('ug','0');return url;};
 /** Registers offline-sw.js with the release version, so a release replaces the old cache. */
 export function registerOfflineWorker(){
   if(registration!==null||!offlineSupported())return registration;
@@ -240,10 +259,11 @@ export function prefetchRelease(version,options={}){
   if(prefetching.has(version)){const job=prefetching.get(version);if(options.onProgress)job.listeners.add(options.onProgress);return job.promise;}
   const listeners=new Set(options.onProgress?[options.onProgress]:[]);
   // A prefetch that ended with every file on the device is recorded, so the next cold open can switch at once (ui/update-now.mjs).
-  const promise=prefetchReleaseOnce(version,{...options,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r&&!(r.downloaded??r).failed?.length)markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
+  const guard=options.guard??updateGuardOn();
+  const promise=prefetchReleaseOnce(version,{...options,guard,onProgress:p=>{for(const l of listeners)l(p);}}).then(r=>{if(r&&!(r.downloaded??r).failed?.length&&(!guard||r.ready===true))markPrepared(version);return r;}).finally(()=>{prefetching.delete(version);});
   prefetching.set(version,{promise,listeners});return promise;
 }
-async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurrency=2,pauseMs=0,gate}={}){
+async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurrency=2,pauseMs=0,gate,guard=false}={}){
   if(!offlineSupported()||saveDataOn()||version===DATA_VERSION)return null;
   const next=await loadManifest(version),nextCache=await caches.open(cacheName(version));
   if(!v25||!next.files){
@@ -259,19 +279,64 @@ async function prefetchReleaseOnce(version,{onProgress,games,v25=v25On(),concurr
   for(const p of plan.copy){const hit=current?await current.match(hrefOf(p),{ignoreSearch:true}):null;if(hit){await nextCache.put(hrefOf(p),hit);copied++;}else plan.download.push(p);}
   const urls=plan.download.map(p=>hrefOf(p));
   const downloaded=await downloadSet({urls,cache:nextCache,onProgress,concurrency,pauseMs,gate,expect:expectedHashes(next,plan.download),direct:true});
-  return {version,copied,copiedBytes:plan.copyBytes,planned:plan.downloadBytes,downloaded,total:paths.length,games};
+  const result={version,copied,copiedBytes:plan.copyBytes,planned:plan.downloadBytes,downloaded,total:paths.length,games};
+  if(!guard)return result;
+  // Guard: copies were proven by their hash and downloads by `expect`; whatever was already in the cache (an
+  // earlier, interrupted attempt) is hashed now, and a wrong copy is removed so the next attempt downloads it.
+  const failed=new Set(downloaded.failed.map(f=>f.href));
+  const verified=new Set([...plan.copy,...plan.download].map(p=>hrefOf(p)).filter(href=>!failed.has(href)));
+  const shell=await verifyShell(version,next,nextCache,{verified});
+  return {...result,ready:shell.ready,shell};
+}
+/** Guard: can the cache of `version` start the island with no network? Every core and shell file of the manifest
+ * present (a complete 200, not a page standing in for code) and matching its hash, the release.mjs of `version`,
+ * and every file the page loads at start. A copy with a wrong hash is deleted. The manifest checked against is
+ * the one left in the cache (the new worker reads it from there). Resolves {ready, missing, bad}. */
+export async function verifyShell(version,manifest,cache,{verified=new Set(),digest=digestBlob,root=islandRoot}={}){
+  const out={ready:false,missing:[],bad:[]};if(!cache||!manifest?.files)return out;
+  const base=new URL(root).href;
+  const get=async href=>{const hit=await cache.match(href,{ignoreSearch:true});if(!hit||hit.status!==200)return null;if(href!==base&&!href.endsWith('.html')&&/text\/html/i.test(hit.headers.get('content-type')||''))return null;return hit;};
+  for(const p of pathsFor(manifest,[],{shell:true})){
+    if(p==='offline-manifest.json')continue;
+    const href=hrefOf(p,root),hit=await get(href);if(!hit){out.missing.push(p);continue;}
+    const want=manifest.files[p]?.[0];if(!want||verified.has(href))continue;
+    const got=await digest(await hit.blob()).catch(()=>null);
+    if(got!==null&&got!==want){out.bad.push(p);await cache.delete(href,{ignoreSearch:true}).catch(()=>{});}
+  }
+  const release=await get(hrefOf('release.mjs',root));
+  if(!release||!(await release.text()).includes(`DATA_VERSION='${version}'`))out.bad.push('release.mjs');
+  const boot=await bootFiles(async href=>{const hit=await get(href);return hit?hit.text():null;},root);
+  for(const href of boot.missing)out.missing.push(href.slice(base.length));
+  const manifestHref=hrefOf('offline-manifest.json',root),slim=m=>JSON.stringify([m?.core,m?.shell,m?.files]);
+  let stored=null;try{stored=await (await get(manifestHref))?.json();}catch{}
+  if(slim(stored)!==slim(manifest))await cache.put(manifestHref,new Response(JSON.stringify(manifest),{headers:{'Content-Type':'application/json'}}));
+  out.missing=[...new Set(out.missing)];out.bad=[...new Set(out.bad)];
+  out.ready=!out.missing.length&&!out.bad.length;
+  return out;
+}
+/** Guard, cheap part (no hashing): the cache of `version` holds that release's release.mjs, its manifest and its start files. */
+export async function shellPresent(version,{cacheStorage=globalThis.caches,root=islandRoot}={}){
+  const cache=await openExisting(cacheName(version),cacheStorage);if(!cache)return false;
+  const text=async href=>{const hit=await cache.match(href,{ignoreSearch:true});return hit&&hit.status===200?hit.text():null;};
+  if(!((await text(hrefOf('release.mjs',root)))||'').includes(`DATA_VERSION='${version}'`))return false;
+  if((await text(hrefOf('offline-manifest.json',root)))===null)return false;
+  return (await bootFiles(text,root)).missing.length===0;
 }
 /** v25: hand the island to the new release. Registers the worker of `version` (its activate
  * drops every other island cache), waits until it controls the page, then reloads. Resolves
  * false (and does not reload) when the new worker could not take over, e.g. with no network. */
-export async function switchRelease(version,{timeoutMs=15000,reload=url=>location.replace(url)}={}){
+export async function switchRelease(version,{timeoutMs=15000,reload=url=>location.replace(url),guard=updateGuardOn()}={}){
   if(!offlineSupported())return false;
+  // Guard: a release whose start files are not on the device is not offered to the worker at all.
+  if(guard&&version!==DATA_VERSION&&!(await shellPresent(version).catch(()=>false)))return false;
   // A worker script the server never answers must not leave the hand-over waiting for ever: the same time limit covers the registration.
   let reg,limit;try{reg=await Promise.race([navigator.serviceWorker.register(workerUrl(version).href,{scope:islandRoot.pathname,updateViaCache:'none'}),new Promise(resolve=>{limit=setTimeout(()=>resolve(null),timeoutMs);})]);}catch{return false;}finally{clearTimeout(limit);}
   if(!reg)return false;
   const controls=()=>Boolean(navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')===version);
   const ok=await new Promise(resolve=>{
-    const started=Date.now(),timer=setInterval(()=>{if(controls()){clearInterval(timer);resolve(true);}else if(Date.now()-started>timeoutMs||reg.installing?.state==='redundant'&&!controls()){clearInterval(timer);resolve(controls());}},100);
+    // Guard: a worker that refused to install (its release is not complete on the device) leaves nothing installing or waiting: stop at once.
+    const refused=()=>guard&&Date.now()-started>500&&!reg.installing&&!reg.waiting&&new URL(reg.active?.scriptURL||location.href).searchParams.get('v')!==version;
+    const started=Date.now(),timer=setInterval(()=>{if(controls()){clearInterval(timer);resolve(true);}else if(Date.now()-started>timeoutMs||reg.installing?.state==='redundant'&&!controls()||refused()){clearInterval(timer);resolve(controls());}},100);
   });
   if(!ok)return false;
   registration=null;

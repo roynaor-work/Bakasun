@@ -12,6 +12,14 @@
   var KEY='island.offline.rescue',DAY=86400000,WAIT=20000,busy=false,waiting=null;
   var root=new URL('./',document.currentScript&&document.currentScript.src||location.href);
   function off(){try{return new URLSearchParams(location.search).get('updateNow')==='0';}catch(e){return false;}}
+  /* Update guard (v25.9, `?updateGuard=0` or `?offlineV25=0` turns it off): the device copy is removed only when the
+   * server really holds the start of the live release (the page, app.mjs and release.mjs, asked past the worker).
+   * A server that is missing the entry file leaves the device copy and its worker in place. */
+  function guarded(){try{var q=new URLSearchParams(location.search);return q.get('updateGuard')!=='0'&&q.get('offlineV25')!=='0';}catch(e){return true;}}
+  function serverHasStart(){
+    function one(path,code){return fetch(new URL(path+'?v25fresh=1&t='+Date.now(),root).href,{cache:'no-store'}).then(function(r){var type=r&&r.headers&&r.headers.get?r.headers.get('content-type')||'':'';return Boolean(r&&r.ok)&&(!code||!/text\/html/i.test(type));},function(){return false;});}
+    return Promise.all([one('index.html',false),one('app.mjs',true),one('release.mjs',true)]).then(function(all){return all.every(Boolean);});
+  }
   function last(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
   function note(text){try{var el=document.querySelector('[data-boot-text]');if(el)el.textContent=text;}catch(e){}}
   function rescue(reason){
@@ -24,6 +32,8 @@
       if(typeof version!=='string'||!/^[a-z0-9-]{1,80}$/.test(version))throw Error('version');
       var before=last();
       if(before&&before.version===version&&Date.now()-before.at<DAY)throw Error('already tried');
+      return guarded()?serverHasStart().then(function(ok){if(!ok)throw Error('server lacks the start files');return version;}):version;
+    }).then(function(version){
       try{localStorage.setItem(KEY,JSON.stringify({version:version,at:Date.now(),reason:String(reason).slice(0,80)}));}catch(e){}
       note('מרענן את האפליקציה מהרשת. השמירות נשארות במכשיר.');
       var jobs=[];

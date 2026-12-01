@@ -16,7 +16,7 @@ import {installUiIcons} from './ui/ui-icons.mjs?v=island-v2-20261107-32';
 import {CityAccess} from './ui/city-access.mjs?v=island-v2-20261107-32';
 import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-32';
 import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-32';
-import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames} from './ui/offline.mjs?v=island-v2-20261107-32';
+import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames,updateGuardOn} from './ui/offline.mjs?v=island-v2-20261107-32';
 import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-32';
 import {updateNowOn,maySwitch,coldSwitch} from './ui/update-now.mjs?v=island-v2-20261107-32';
 
@@ -116,7 +116,16 @@ try {
   // Full update: the download panel (the games menu a parent opens to update) does not block the switch unless it is
   // in the middle of its own action; a hand-over that did not take is tried again a minute later. Never during a minigame.
   const offlineV25=v25On();let pendingRelease=null,readyRelease=null,switchRetryAt=0;
-  const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
+  // Update guard (`?updateGuard=0` restores the line below it): the release counts as ready only when its preparation
+  // ended complete and verified; otherwise the island stays on the running release and prepares again later
+  // (1, 2, 4 ... up to 30 minutes), silently.
+  const updateGuard=updateGuardOn();let prepareRetry=null,prepareWait=60000;
+  const prepareGuarded=version=>{clearTimeout(prepareRetry);prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>r,()=>null).then(r=>{
+    window.__releasePrefetch=r;if(pendingRelease!==version)return;
+    if(r?.ready===true){readyRelease=version;return;}
+    prepareRetry=setTimeout(()=>{if(pendingRelease===version)prepareGuarded(version);},prepareWait);prepareWait=Math.min(prepareWait*2,1800000);
+  });};
+  const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;if(updateGuard){readyRelease=null;prepareWait=60000;prepareGuarded(version);return;}prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
     check:async()=>{const response=await fetch(new URL('./release.json?check='+Date.now(),import.meta.url),{cache:'no-store'});if(!response.ok)return null;return (await response.json()).version;},
     canRefresh:()=>Date.now()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
     save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=Date.now()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
@@ -148,7 +157,7 @@ try {
   const persist = () => engine.save();
   document.addEventListener('visibilitychange', persist);
   window.addEventListener('pagehide', persist);
-  window.addEventListener('beforeunload', () => { clearInterval(tick);stopCityMissions?.();releaseWatch.dispose();stopAutoDownload();stopShell();stopPress();stopGameShortcut();cityAccess.dispose();ui.cityManagement.dispose();learning.dispose();games.dispose();activity.dispose();persist();view.dispose(); }, { once: true });
+  window.addEventListener('beforeunload', () => { clearInterval(tick);clearTimeout(prepareRetry);stopCityMissions?.();releaseWatch.dispose();stopAutoDownload();stopShell();stopPress();stopGameShortcut();cityAccess.dispose();ui.cityManagement.dispose();learning.dispose();games.dispose();activity.dispose();persist();view.dispose(); }, { once: true });
   if (new URLSearchParams(location.search).get('dev') === '1') {
     window.__island = { engine, view, ui, data, activity, games,learning,pressSamples };
   }

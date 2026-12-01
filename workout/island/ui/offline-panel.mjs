@@ -9,7 +9,7 @@
 // the live release" checks, prepares, saves the game and replaces the release in one press (forced
 // reload from the network when the worker hand-over fails; saves are never touched), and the version
 // row shows the running release against the live one.
-import {OFFLINE_GAMES,offlineStatus,downloadGames,checkAndDownload,offlineSupported,megabytes,v25On,deletePack,downloadBusy,persistStorage,storageInfo,loadManifest,pathsFor,bytesFor,prefetchRelease,switchRelease} from './offline.mjs';
+import {OFFLINE_GAMES,offlineStatus,downloadGames,checkAndDownload,offlineSupported,megabytes,v25On,deletePack,downloadBusy,persistStorage,storageInfo,loadManifest,pathsFor,bytesFor,prefetchRelease,switchRelease,updateGuardOn} from './offline.mjs';
 import {updateNowOn,fullUpdate,forceUpdate,latestRelease,compareLine,UPDATE_TEXT} from './update-now.mjs';
 import {installState,promptInstall,onInstallChange,INSTALL_TEXT} from './offline-install.mjs';
 import {saveGameReport} from './load-report.mjs';
@@ -211,7 +211,7 @@ function offlinePanel25({onChange=()=>{},save=()=>({ok:true}),inGame=()=>false,u
         prepare:updateOptions.prepare||((version,touch)=>prefetchRelease(version,{onProgress:p=>{touch();progress(p);}})),
         switchTo:updateOptions.switchTo||(version=>switchRelease(version)),
         force:updateOptions.force||(version=>forceUpdate(version)),
-        stallMs:updateOptions.stallMs,switchMs:updateOptions.switchMs,
+        stallMs:updateOptions.stallMs,switchMs:updateOptions.switchMs,guard:updateOptions.guard??updateGuardOn(),
         onStage:(stage,version)=>{panel.dataset.updateStage=stage;if(version){latestKnown=version;showVersions();}say(typeof UPDATE_TEXT[stage]==='function'?UPDATE_TEXT[stage](version):UPDATE_TEXT[stage]);}});
     }catch(error){result={state:'failed'};reportIssue('update',error);}
     panel.dataset.updateState=result.state;
