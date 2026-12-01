@@ -1,4 +1,4 @@
-import {kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-32';
+import {kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-33';
 
 const steps=[
  {id:'tap',label:'נגיעה אחת',path:'M60 88H276'},
