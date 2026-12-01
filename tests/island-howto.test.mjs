@@ -21,7 +21,7 @@ test('how-to: every demo in the map has a label and a shipped file, and nothing 
  assert.deepEqual(files,ids.map(id=>id+'.svg'));
  for(const id of ids)assert.ok(HOWTO_LABELS[id],id+' has an accessible label');
  assert.deepEqual(Object.keys(HOWTO_LABELS).sort(),ids);
- assert.match(howToUrl('soccer-move','https://x.test/workout/island/ui/how-to.mjs'),/\/workout\/island\/assets\/how-to-v1\/soccer-move\.svg\?v=island-v2-20261107-31$/);
+ assert.match(howToUrl('soccer-move','https://x.test/workout/island/ui/how-to.mjs'),/\/workout\/island\/assets\/how-to-v1\/soccer-move\.svg\?v=island-v2-20261107-32$/);
 });
 
 test('how-to: the SVG demos are static, local and small (no script, no external reference, one 4.5 s loop)',async()=>{
@@ -63,7 +63,7 @@ test('how-to: flag and the once-per-stage memory in its own key',()=>{
 
 test('how-to: wired into the activity screens behind the flag, files in the offline download',async()=>{
  const activity=await read('ui/activity.mjs'),module=await read('ui/how-to.mjs');
- assert.match(activity,/from '\.\/how-to\.mjs\?v=island-v2-20261107-31'/);
+ assert.match(activity,/from '\.\/how-to\.mjs\?v=island-v2-20261107-32'/);
  assert.match(activity,/if\(this\.requireBuilding\(id\)\)return;\n    if\(this\.howToBefore\(id,eventId,stageNumber,drill,rescue\)\)return;/,'launch asks the gate first');
  assert.match(activity,/howToBefore\(id,eventId,stageNumber,drill,rescue\)\{\n    if\(!howToOn\(\)/,'the flag is checked before anything else');
  assert.equal((activity.match(/if\(howToOn\(\)&&hasHowTo\(id\)\)/g)||[]).length,3,'replay button only with the flag on');

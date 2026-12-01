@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.js';
-import {LocalModels} from './local-models.mjs?v=island-v2-20261107-31';
-import {GROUND} from './environment.mjs?v=island-v2-20261107-31';
+import {LocalModels} from './local-models.mjs?v=island-v2-20261107-32';
+import {GROUND} from './environment.mjs?v=island-v2-20261107-32';
 
 /** One cosmetic walker. Each instance owns its mixer and cloned skeleton;
  * geometry, materials and clips remain owned by LocalModels. */

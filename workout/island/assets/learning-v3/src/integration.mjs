@@ -2,15 +2,15 @@
 // Same screens and rewards as learning v2. What changes: the questions come from the audited Codex
 // banks (math, hebrew, english) and the new science and geo banks, ages 7-12; a learning building
 // first shows a row of subject icons; the right answer's position is balanced per session.
-import { LearningV2Interface, installLearningV2 } from '../../learning-v2/src/integration.mjs?v=island-v2-20261107-31';
-import { V2_STATIONS, buildingDomains } from '../../learning-v2/src/integration-runtime.mjs?v=island-v2-20261107-31';
-import { V3_DOMAINS, DOMAIN_INFO, loadBankV3, createArranger, selectionAge } from './bank.mjs?v=island-v2-20261107-31';
+import { LearningV2Interface, installLearningV2 } from '../../learning-v2/src/integration.mjs?v=island-v2-20261107-32';
+import { V2_STATIONS, buildingDomains } from '../../learning-v2/src/integration-runtime.mjs?v=island-v2-20261107-32';
+import { V3_DOMAINS, DOMAIN_INFO, loadBankV3, createArranger, selectionAge } from './bank.mjs?v=island-v2-20261107-32';
 
 if (globalThis.document?.head && !document.head.querySelector('link[data-learning-v3]')) {
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.dataset.learningV3 = '';
-  css.href = new URL('./integration.css?v=island-v2-20261107-31', import.meta.url).href;
+  css.href = new URL('./integration.css?v=island-v2-20261107-32', import.meta.url).href;
   document.head.append(css);
 }
 
