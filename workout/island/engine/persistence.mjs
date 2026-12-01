@@ -114,8 +114,31 @@ export const migrations = {
   },
 };
 
-export function migrateSave(value, data, registry) {
+/** Fields that only a save written at schema 3 or later carries. A save with one of them and no version tag is not a v1 save. */
+const MODERN_FIELDS=['minigameProgress','minigameEquipment','alienUpgrades','soccerCard','soccerRoster','hangar','fireCertificates','learning','cityDepthVersion','hoops','islandRacingLeague'];
+const saveCount=value=>Number.isSafeInteger(value)&&value>=0;
+const scheduleGame=g=>isObject(g)&&typeof g.id==='string'&&typeof g.home==='string'&&typeof g.away==='string'&&(g.score==null||(Array.isArray(g.score)&&g.score.length===2&&g.score.every(saveCount)));
+/** ?saveGuard=1 only (save-integrity-v1 audit): a save the ordinary path would quietly reshape is refused instead, so it is
+ * kept untouched (the corrupt copy and the blocked writer of loadWorld). Without the flag this check never runs. */
+function strictProblem(value){
+  if(value.version==null&&MODERN_FIELDS.some(key=>Object.hasOwn(value,key)))return {ok:false,reason:'reason.invalid'};
+  for(const [field,tag,max] of [['islandRacingLeague','version',1],['hoops','v',1],['cityProgress','version',1],['cityMissions','version',1]])
+    if(isObject(value[field])&&Number.isInteger(value[field][tag])&&value[field][tag]>max)return {ok:false,reason:'reason.future'};
+  if(Object.hasOwn(value,'hoops')){
+    const season=value.hoops?.season;
+    if(!isObject(season)||!Array.isArray(season.schedule)||!season.schedule.every(round=>isObject(round)&&Number.isInteger(round.round)&&Array.isArray(round.games)&&round.games.every(scheduleGame)))return {ok:false,reason:'reason.invalid'};
+  }
+  if(Object.hasOwn(value,'islandRacingLeague')){
+    let league;
+    try{league=normalizeLeague(structuredClone(value.islandRacingLeague));}catch{return {ok:false,reason:'reason.invalid'};}
+    if(!validLeague(league))return {ok:false,reason:'reason.invalid'};
+  }
+  return null;
+}
+
+export function migrateSave(value, data, registry, { strict = false } = {}) {
   if (!isObject(value)) return { ok: false, reason: 'reason.invalid' };
+  if (strict) { const problem = strictProblem(value); if (problem) return problem; }
   // A present damaged optional subformat cannot disappear through JSON cloning.
   if (Object.hasOwn(value,'readyPlan') && value.readyPlan === undefined) return {ok:false,reason:'reason.invalid'};
   let state;
@@ -199,14 +222,14 @@ export function validateSave(state, data, registry) {
   return { ok: true };
 }
 
-export function loadWorld(storage, data, registry, now = Date.now()) {
+export function loadWorld(storage, data, registry, now = Date.now(), { strict = false } = {}) {
   if (!storage) return { ok: false, reason: 'reason.storage' };
   let raw;
   try { raw = storage.getItem(STORAGE_KEY); } catch { return { ok: false, reason: 'reason.storage' }; }
   if (raw == null) return { ok: true, state: null };
   let value;
   try { value = JSON.parse(raw); } catch { value = null; }
-  const result = migrateSave(value, data, registry);
+  const result = strict ? migrateSave(value, data, registry, { strict }) : migrateSave(value, data, registry);
   if (result.ok) return result;
   const backupKey = `${STORAGE_KEY}.corrupt.${now}`;
   let backupSaved = false;
@@ -220,7 +243,8 @@ export function saveWorld(storage, state) {
 }
 
 /** Explicit ownership only: this game never owns other localStorage keys or any IndexedDB database. */
-export function resetWorld(storage, freshState) {
+export function resetWorld(storage, freshState, { atomic = false } = {}) {
+  if (atomic) return resetWorldAtomic(storage, freshState);
   try {
     const backups = [];
     for (let i = 0; i < storage.length; i++) {
@@ -238,6 +262,25 @@ export function resetWorld(storage, freshState) {
     }
     return { ok: true };
   } catch { return { ok: false, reason: 'reason.storage' }; }
+}
+
+const resetCleanup = key => key === 'island.sound' || /^island\.v1\.corrupt\.\d+$/.test(key);
+/** ?saveGuard=1 only: the active save is replaced by one setItem and never removed first, so a refused write
+ * (quota, security) leaves the previous save in place. Old corrupt copies make room only if the first write is refused. */
+function resetWorldAtomic(storage, freshState) {
+  const cleanup = () => {
+    const keys = [];
+    for (let i = 0; i < storage.length; i++) { const key = storage.key(i); if (resetCleanup(key)) keys.push(key); }
+    for (const key of keys) { try { storage.removeItem(key); } catch { /* cleanup is optional */ } }
+  };
+  let saved = saveWorld(storage, freshState);
+  if (!saved.ok) {
+    try { cleanup(); } catch { return saved; }
+    saved = saveWorld(storage, freshState);
+    if (!saved.ok) return saved;
+  }
+  try { cleanup(); } catch { /* the new save is in place */ }
+  return { ok: true };
 }
 
 export function exportWorld(state) { return JSON.stringify({ ...state, version: CURRENT_VERSION }, null, 2); }

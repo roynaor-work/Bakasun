@@ -64,8 +64,23 @@ try {
   // ?learningV3=1 (off by default): the audited Codex banks plus science and geo; without the flag nothing below changes.
   const learningV3 = learningV2 && query.get('learningV3') === '1'
     ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-31').catch(() => null) : null;
+  // ?saveGuard=1 (v25.8, off by default): the save-integrity-v1 guard sits on the physical storage, under the staged-city copy.
+  // Without the flag nothing is loaded and the saves behave as before; if the guard cannot load, the island opens without it.
+  let saveGuard = null;
+  if (!cityPreview && query.get('saveGuard') === '1') {
+    try {
+      const guardModule = await import('./engine/save-guard.mjs?v=island-v2-20261107-31');
+      const guard = guardModule.createSaveGuard(storage, { owner: await guardModule.claimOwner() });
+      const files = guardModule.createSaveFiles({ guard, storage, data });
+      window.__islandSaveGuard = Object.freeze({ status: guard.status, backups: guard.backups, backupText: guard.backupText, flush: guard.flush, ...files });
+      window.addEventListener('pagehide', () => guard.flush());
+      saveGuard = guard; storage = guard.storage;
+    } catch (error) { console.warn(error); }
+  }
   if (cityProgress) storage = cityProgress.cityProgressStorage(storage);
-  const engine = createEngine(data, { storage, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 });
+  const engine = createEngine(data, saveGuard
+    ? { storage, saveGuard, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 }
+    : { storage, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 });
   let ui;
   const view = new IslandView({
     canvas: document.querySelector('#world'), data: { ...data, registry: engine.registry },

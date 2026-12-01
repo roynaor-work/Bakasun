@@ -251,6 +251,8 @@
   "design/hud-kit/power-meter.mjs",
   "design/hud-kit/values.mjs",
   "design/racing-tracks-v2/tracks.mjs",
+  "design/save-integrity-v1/island-profile.mjs",
+  "design/save-integrity-v1/save-integrity.mjs",
   "design/ui-kit-v2/ui-kit.css",
   "design/variants/apply-variant.js",
   "design/viewer/animation.js",
@@ -273,6 +275,7 @@
   "engine/ready-plots.mjs",
   "engine/registry.mjs",
   "engine/rules.mjs",
+  "engine/save-guard.mjs",
   "episodes/example-first-visit.json",
   "episodes/index.json",
   "extensions/activity-income.mjs",
@@ -2304,8 +2307,8 @@
    4546
   ],
   "app.mjs": [
-   "e07cad7a107e415d",
-   12342
+   "7bf3a597937a8f30",
+   13424
   ],
   "assets/alien-look-v1/copper-eclipse-background.svg": [
    "a0f6e49937b6df91",
@@ -8099,6 +8102,14 @@
    "1a0aeed7cf2a9dcb",
    71686
   ],
+  "design/save-integrity-v1/island-profile.mjs": [
+   "a081ba7b73873246",
+   16944
+  ],
+  "design/save-integrity-v1/save-integrity.mjs": [
+   "0fb9dd9ac0895412",
+   11190
+  ],
   "design/screens/intro/alpine.svg": [
    "57ddbc444d17a5e7",
    2572
@@ -8452,8 +8463,8 @@
    3804
   ],
   "engine/engine.mjs": [
-   "2aff817b8bc4a2ef",
-   44898
+   "343981de8255bbe6",
+   46166
   ],
   "engine/episodes.mjs": [
    "fbc9c1bebf54a287",
@@ -8476,8 +8487,8 @@
    2081
   ],
   "engine/persistence.mjs": [
-   "b4b3bb2974d99c3c",
-   26989
+   "92a94700a111efb2",
+   30048
   ],
   "engine/placement-help.mjs": [
    "c9bd031f193f2847",
@@ -8494,6 +8505,10 @@
   "engine/rules.mjs": [
    "bd696a51f8443c7e",
    5975
+  ],
+  "engine/save-guard.mjs": [
+   "51e96f61392759cc",
+   13124
   ],
   "episodes/example-first-visit.json": [
    "d9a595ea0697eb6e",
