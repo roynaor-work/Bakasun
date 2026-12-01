@@ -125,6 +125,8 @@ test('v25: a next release is prepared by copying unchanged files and downloading
  const NEXT='island-v2-test-next',changedPath=manifest.games.soccer.find(p=>/\.webp$/.test(p)&&manifest.files[p][1]<200000);
  const original=await readFile(new URL(changedPath,island)),modified=Buffer.concat([original,Buffer.from('v25-changed')]);
  const nextManifest=structuredClone(manifest);nextManifest.files[changedPath]=[createHash('sha256').update(modified).digest('hex').slice(0,16),modified.length];
+ // Every release names itself in release.mjs (the update guard checks it): the next one too.
+ const nextRelease=Buffer.from((await readFile(new URL('release.mjs',island),'utf8')).replace(DATA_VERSION,NEXT));nextManifest.files['release.mjs']=[createHash('sha256').update(nextRelease).digest('hex').slice(0,16),nextRelease.length];
  let served=0;
  try{
   await boot(t.page,server,'?dev=1&autodownload=0');
@@ -135,12 +137,13 @@ test('v25: a next release is prepared by copying unchanged files and downloading
   await t.context.route(u=>/release\.json/.test(u.pathname),route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({version:NEXT})}));
   await t.context.route(u=>/offline-manifest\.json$/.test(u.pathname)&&u.searchParams.get('v')===NEXT,route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(nextManifest)}));
   await t.context.route(u=>u.pathname.endsWith('/'+changedPath),route=>{served++;return route.fulfill({status:200,contentType:'image/webp',body:modified});});
+  await t.context.route(u=>u.pathname.endsWith('/release.mjs')&&u.searchParams.has('v25fresh'),route=>route.fulfill({status:200,contentType:'text/javascript',body:nextRelease}));
   const prefetch=await t.page.evaluate(async NEXT=>{const m=await import(new URL('./ui/offline.mjs',location.href).href);const t0=performance.now();const r=await m.prefetchRelease(NEXT);return {ms:Math.round(performance.now()-t0),copied:r.copied,copiedBytes:r.copiedBytes,total:r.total,games:r.games,downloaded:{total:r.downloaded.total,fresh:r.downloaded.fresh,failed:r.downloaded.failed,bytes:r.downloaded.bytes}};},NEXT);
   console.log('v25 partial update',JSON.stringify(prefetch));
   assert.deepEqual(prefetch.games,['soccer']);
   assert.deepEqual(prefetch.downloaded.failed,[]);
-  assert.equal(prefetch.downloaded.total,2,'only the changed asset and the manifest itself are downloaded');
-  assert.equal(prefetch.copied,prefetch.total-2,'everything else is copied from the current cache');
+  assert.equal(prefetch.downloaded.total,3,'only the changed asset, release.mjs and the manifest itself are downloaded');
+  assert.equal(prefetch.copied,prefetch.total-3,'everything else is copied from the current cache');
   assert.ok(prefetch.downloaded.bytes<first.bytes/50,'the update is a small fraction of the full download: '+prefetch.downloaded.bytes+' of '+first.bytes);
   assert.equal(served,1,'the changed file was fetched once');
   const keys=await t.page.evaluate(()=>caches.keys());assert.deepEqual(keys.sort(),[cacheName(NEXT),cacheName(DATA_VERSION)].sort(),'both caches exist until the new worker is live');
