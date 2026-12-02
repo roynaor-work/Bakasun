@@ -1,5 +1,6 @@
 import {createUltraTennisCourt,createUltraTennisEffects} from './ultra-tennis-court.mjs?v=island-v2-20261107-35';
 import * as T from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {clone as cloneSkinned} from '../vendor/SkeletonUtils.js';
@@ -14,6 +15,8 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
   const r=config.render, colors=r.colors, scene=new T.Scene();
   scene.background=new T.Color('#c4dcdf');scene.fog=new T.Fog('#c4dcdf',r.environment.fogNear,r.environment.fogFar);
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('tennis',T);
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const camera=new T.PerspectiveCamera(r.cameraFov,1,0.1,300),cameraBase=new T.Vector3(),resources=new Set();
   let cameraFollow=0,cameraInspected=false;
@@ -275,7 +278,7 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
     if(state.event.id!==lastEvent){lastEvent=state.event.id;if(state.event.ace||state.event.type==='complete'&&state.result?.won)burst(state.players[0].x,state.players[0].z);}
     let active=0;for(let i=0;i<particleData.length;i++){const p=particleData[i];if(p.life>0){p.life-=dt;positions[i*3]+=p.vx*dt;positions[i*3+1]+=p.vy*dt;positions[i*3+2]+=p.vz*dt;p.vy-=5*dt;active++;}else positions[i*3+1]=-10;}
     particles.visible=active>0;if(active)particleGeometry.attributes.position.needsUpdate=true;
-    renderer.render(scene,camera);frameCount++;
+    if(!rqg?.draw(renderer,scene,camera,holders[0]))renderer.render(scene,camera);frameCount++;
   }
   function poseArm(arm,forearm,hand,guide,wrist){
     const shoulder=arm.getWorldPosition(new T.Vector3()),elbow=forearm.getWorldPosition(new T.Vector3()),palm=hand.getWorldPosition(new T.Vector3());
@@ -297,7 +300,7 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
     screen=o=>{if(!o)return null;const v=o.getWorldPosition(new T.Vector3()).project(camera);return [Math.round((v.x+1)*canvas.clientWidth/2),Math.round((1-v.y)*canvas.clientHeight/2)];};
    return characters.map(ch=>{const head=ch.headBone||(ch.headBone=ch.root.getObjectByName('Head'));return {on:Boolean(poseHolds),mode:ch.pose25Ease>0?ch.pose25:'none',w:+(ch.pose25Ease||0).toFixed(2),racket:local(ch,ch.racketHead),hand:local(ch,ch.hand),head:local(ch,head),screen:{racket:screen(ch.racketHead),hand:screen(ch.hand),head:screen(head),hips:screen(ch.bones.Hips)}};});}
   function metrics(){return {pose25:pose25(),motion3:{on:Boolean(motion3),hips:characters.map(c=>+(c.hipsDrop||0).toFixed(3)),flipX:characters.map(c=>c.flipX??null)},decals:{outX:outX.visible,outXAt:outX.visible?[+outX.position.x.toFixed(2),+outX.position.z.toFixed(2)]:null,drawnX:faultMark.visible,receiveArrow:receiveArrow.visible,receiveArrowX:receiveArrow.visible?+receiveArrow.position.x.toFixed(2):null},load:{mode:lazyLoad?'v25':'v24',venueMs:Math.round(loadMarks.venue??-1),charactersMs:Math.round(loadMarks.characters??-1),prefetched:prefetched.size,crowd:stadium12?.metrics?.crowd??null,crowdLate:stadium12?.metrics?.crowdLate??null},grip:characters.map(c=>c.grip?{curled:c.grip.curled.length,racket:'tennis-grip-v1'}:null),ready:characters.map(c=>{const hand=c.hand?.getWorldPosition(new T.Vector3()),head=c.racketHead?.getWorldPosition(new T.Vector3());return {on:Boolean(readyPose),ease:+(c.readyEase||0).toFixed(2),headAboveHand:hand&&head?+(head.y-hand.y).toFixed(3):null};}),tennisV7:false,stadium11:stadium11?.metrics??null,stadium12:stadium12?.metrics??null,motion:{loaded:Boolean(motion),clips:characters.map(c=>c.motionName||null)},v7Fallbacks,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,quality,pixelRatio:renderer.getPixelRatio(),...environment.metrics(),...courtPresentation.metrics(),...effects.metrics(),ballSurfaceOffset:.09,cameraFollow,cameraInspected,reachOffsetLimit:.55,reachSpeedLimit:3.2,shadows:renderer.shadowMap.enabled,characterLoaded,shirtColors:[r.shirtColor,config.opponentShirtColor],frames:frameCount,disposed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,rig:characters.map((ch,i)=>({bodyHeight:ch.bodyHeight,facing:holders[i].rotation.y,hips:ch.bones.Hips.rotation.toArray().slice(0,3),chest:ch.bones.Chest.rotation.toArray().slice(0,3),rightArm:ch.bones.UpperArm_R.quaternion.toArray(),legs:['UpperLeg_L','LowerLeg_L','Foot_L','UpperLeg_R','LowerLeg_R','Foot_R'].map(n=>ch.bones[n].quaternion.toArray()),step:ch.root.position.z,reachOffset:ch.reachOffset.toArray(),reachSpeed:ch.reachSpeed,displayLunge:ch.displayLunge,contactWeight:ch.contactWeight,contactIKWeight:ch.contactIKWeight,contactDistance:ch.contactDistance,rightHand:ch.hand.getWorldPosition(new T.Vector3()).toArray(),racketHead:ch.racketHead.getWorldPosition(new T.Vector3()).toArray()}))};}
-  function dispose(){if(disposed)return;disposed=true;observer?.disconnect();v7?.dispose();stadium11?.dispose();stadium12?.dispose();sun.shadow.dispose?.();characters.forEach(c=>{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);});scene.traverse(disposeObject);resources.forEach(o=>o.dispose?.());resources.clear();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);scene.clear();}
+  function dispose(){if(disposed)return;disposed=true;rqg?.dispose();observer?.disconnect();v7?.dispose();stadium11?.dispose();stadium12?.dispose();sun.shadow.dispose?.();characters.forEach(c=>{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);});scene.traverse(disposeObject);resources.forEach(o=>o.dispose?.());resources.clear();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);scene.clear();}
   setQuality(0);resize();
   return {render,observeFrame,metrics,dispose,setQuality,playerScreenPosition(s){const v=new T.Vector3(s.players[0].x,1.2,s.players[0].z).project(camera);return {x:(v.x+1)*canvas.clientWidth/2,y:(1-v.y)*canvas.clientHeight/2};},inspectCamera(position,target){cameraInspected=Boolean(position);if(position){camera.position.fromArray(position);camera.lookAt(...target);}else positionCamera();camera.updateProjectionMatrix();}};
 }

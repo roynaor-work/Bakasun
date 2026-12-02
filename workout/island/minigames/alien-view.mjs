@@ -1,6 +1,7 @@
 import {wingVisible} from './alien-v10-draw.mjs';
 import {alienV13Enabled,V13_SHIP_URL,fitScale} from './alien-v13.mjs';
 import * as T from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {ownSpriteQuad,loseContext} from './leak-fix.mjs';
 import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-35';
 import {alienModelSpecs,alienAppearance} from './alien-assets.mjs';
@@ -72,8 +73,10 @@ export function createAlienView(ctx,model,adapters={}){
   camera.position.set(0,34,35);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   renderer.setPixelRatio(low?1:Math.min(globalThis.devicePixelRatio||1,1.5));renderer.setSize(w*(low?.8:1),h*(low?.8:1),false);
  }
+ // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+ const rqg=wireGameRenderQuality('alienDefense',T);
  function dispose(){
-  if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',lost);environment.dispose();look?.release();models.dispose();v7Loader?.dispose();
+  if(disposed)return;disposed=true;rqg?.dispose();surface.removeEventListener('webglcontextlost',lost);environment.dispose();look?.release();models.dispose();v7Loader?.dispose();
   for(const g of ownedG)g.dispose();for(const m of ownedM)m.dispose();for(const t of fallbackTextures)t.dispose();
   fallbackPlayer?.material.map.dispose();for(const i of impostors)if(i){i.material.dispose();i.texture.dispose();}
   if(ship13){ship13.wrap.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [].concat(o.material||[]))m.dispose();}});ship13=null;model.shipV13=false;}ship13Loader?.dispose();ship13Loader=null;
@@ -121,7 +124,7 @@ export function createAlienView(ctx,model,adapters={}){
    }
    enemyShields.count=shields;enemyShields.instanceMatrix.needsUpdate=true;
    for(const [id,e]of entities)if(!active.has(id)){e.root.removeFromParent();entities.delete(id);}
-   renderer.render(scene,camera);
+   if(!rqg?.draw(renderer,scene,camera,player))renderer.render(scene,camera);
    if(renderer.info.render.triangles>r.maxTriangles||renderer.info.render.calls>r.maxDrawCalls){failed=true;dispose();return false;}
    p.drawImage(surface,0,0,config.width,config.height);return true;
   }catch{failed=true;dispose();return false;}}

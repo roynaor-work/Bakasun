@@ -1,5 +1,6 @@
 import {loadAlpineFeel,createAlpineFeel} from './alpine-feel.mjs';
 import * as THREE from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js?v=island-v2-20261107-35';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=island-v2-20261107-35';
@@ -34,6 +35,8 @@ export function riderRootYaw(tilt, frame = {}, speed = 20, lateralSpeed = 8.5, v
 export async function createSkiView(host, {canvas, modelUrl = new URL('../design/skier3/skier.glb', import.meta.url).href, rockTextureUrl = new URL('../assets/alpine-rush/granite-v5.webp',import.meta.url).href, maxPlayerSpeedKmh = null, quality: initialQuality = 'high', mobileProfile: forcedMobile = null, maxDpr = 1.7, lowDpr = 1, isDisposed = () => false, course, physics, visual = {}, v7 = null, ghost = null} = {}) {
   if (!course?.path || !physics) throw new Error('alpine.view.course');
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: false, powerPreference: 'high-performance'});
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('alpineRush',THREE);
   let vfx=null,feel=null;
   const reduced=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches??false;
   let quality = initialQuality, disposed = false, ro = null;
@@ -651,11 +654,11 @@ export async function createSkiView(host, {canvas, modelUrl = new URL('../design
       snowPos[i * 3] = camAt.x + x; snowPos[i * 3 + 1] = camAt.y + y; snowPos[i * 3 + 2] = camAt.z + snowOffsets[i * 3 + 2];
     }
     snowGeo.setDrawRange(0, count); snowGeo.attributes.position.needsUpdate = true;
-    renderer.render(scene, camera);
+    if (!rqg?.draw(renderer, scene, camera, riders.get('player')?.root)) renderer.render(scene, camera);
   }
   function setQuality(value) { if (disposed) return; const next = value === 'low' ? 'low' : 'high'; if (next === quality) return; quality = next; applyQuality(); gltf?.setQuality?.(quality); const t0 = performance.now(); resize(); lastSwitch.resizeMs = +(performance.now() - t0).toFixed(2); lastSwitch.totalMs = +(lastSwitch.totalMs + lastSwitch.resizeMs).toFixed(2); }
   function disposeAll() {
-    if (disposed) return; disposed = true; ro?.disconnect();
+    if (disposed) return; disposed = true; rqg?.dispose(); ro?.disconnect();
     const materials = new Set(), geometries = new Set();
     scene.traverse(o => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of [].concat(o.material)) materials.add(m); });
     geometries.forEach(g => g.dispose()); materials.forEach(m => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); });

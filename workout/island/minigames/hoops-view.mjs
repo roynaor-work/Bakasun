@@ -26,6 +26,7 @@ import {hoopsLookEnabled,HOOPS_LOOK_CROWD_TINT} from './hoops-look-v249.mjs?v=is
 import {kitsV1Enabled,kitsV1Outfit} from './kits-v1.mjs';
 import {smoothFramesEnabled,createCameraPacer,hoopsCameraState,pacingCutKey} from './frame-pacing-wire.mjs';
 import {cameraDirectorEnabled,createDirectorCamera} from './camera-director-wire.mjs';
+import {renderQualityFlag,sportsAntialias,wireSportsRenderQuality,hoopsSurfaces} from './render-quality-wire.mjs';
 
 function releaseScene(scene){
  const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
@@ -41,9 +42,11 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  const V=config.view,mobile=/Android|iPhone|iPad|Mobile/i.test(globalThis.navigator?.userAgent||'');
  // load-time breakdown (ms) for the perf page and the phone: where a slow start actually goes
  const loadTimes={},tStart=performance.now();let tMark=tStart;const mark=name=>{const now=performance.now();loadTimes[name]=Math.round(now-tMark);tMark=now;};
- const renderer=new THREE.WebGLRenderer({canvas,antialias:quality>=2,powerPreference:'high-performance',preserveDrawingBuffer:!!V.preserve});
+ const RQ=renderQualityFlag(),renderer=new THREE.WebGLRenderer({canvas,antialias:sportsAntialias(RQ,quality>=2),powerPreference:'high-performance',preserveDrawingBuffer:!!V.preserve});
  let loadingScene,loadingModels,loadingAssets,loadingVfx,loadingPm,loadingEnv,loadingFeel;
  try{
+ // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-wire.mjs
+ const rqw=wireSportsRenderQuality({flag:RQ,sport:'hoops',renderer,roots:()=>[...avatars.values()].map(a=>a.root),sceneSurfaces:()=>hoopsSurfaces(scene,ball),contacts:()=>[blobs,ballShadow],shadowObjects:()=>[{root:ball,shadowScale:[court.ballR*3,court.ballR*3]}]});
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=polish.lighting?V.exposure*.98:V.exposure;
  renderer.shadowMap.enabled=quality>=1;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene();loadingScene=scene;scene.background=new THREE.Color(0x05060a);scene.fog=new THREE.Fog(0x05060a,38,80);
@@ -129,7 +132,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  let numbersTex=null;const numbers=()=>numbersTex||(numbersTex=assets.athlete?hoopsNumbersTexture([...cards.values()].map(c=>c.card)):null);
  function ensureAvatar(id){
   let av=avatars.get(id);if(av||!cards.has(id))return av;
-  const {card,look}=cards.get(id);av=createAvatar(assets,card,look,{baseHeights:config.assets.baseHeights,numbers:numbers(),cell:[...cards.keys()].indexOf(id)});av.root.visible=false;scene.add(av.root);avatars.set(id,av);if(reflection)reflectable(av.root);for(let i=0;i<teams.length;i++)if(kits.has(i)&&teams[i].players.some(p=>p.id===id))av.applyKit(kits.get(i));
+  const {card,look}=cards.get(id);av=createAvatar(assets,card,look,{baseHeights:config.assets.baseHeights,numbers:numbers(),cell:[...cards.keys()].indexOf(id)});av.root.visible=false;scene.add(av.root);avatars.set(id,av);rqw?.addPlayer(av.root);if(reflection)reflectable(av.root);for(let i=0;i<teams.length;i++)if(kits.has(i)&&teams[i].players.some(p=>p.id===id))av.applyKit(kits.get(i));
   const i=pending.indexOf(id);if(i>=0)pending.splice(i,1);
   return av;
  }
@@ -171,7 +174,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   for(const name of ['hanging_scoreboard','live-hanging-scoreboard']){const board=arena.getObjectByName(name);if(board)board.visible=state.landscape;}
   models.arenaV8?.setHangingBoard(state.landscape);
   const cap=mobile?V.mobileDprCap:V.dprCap;
-  renderer.setPixelRatio(Math.min(dpr||1,cap));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();outlines?.resize(w,h);
+  renderer.setPixelRatio(Math.min(dpr||1,cap));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();outlines?.resize(w,h);rqw?.resize(w,h,dpr);
   reflection?.resize(canvas.width,canvas.height);pacer?.reset();director?.setAspect(w/h);
  }
 
@@ -383,7 +386,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   // the mirrored pass runs every V.reflEvery-th frame (default 2): the picture is soft anyway, and
   // the skinned players are the whole cost of the pass; the shadow map refreshes with it
   if(reflection){renderer.shadowMap.needsUpdate=true;if(state.frames%(V.reflEvery??2)===0){renderer.info.reset();reflection.update(camera);state.reflCalls=renderer.info.render.calls;state.reflTris=renderer.info.render.triangles;}}
-  renderer.render(scene,camera);
+  if(!rqw?.draw(scene,camera,outlinePlan.map(o=>o.root)))renderer.render(scene,camera);
   if(state.replay?.complete){const r=state.replay,done=r.done;state.replay=null;if(r.show)showCounts.autoReplaysDone++;done?.();}
   state.lastFrameMs=performance.now()-t0;if(!state.frames)loadTimes.firstFrame=Math.round(state.lastFrameMs);state.frames++;
  }
@@ -500,7 +503,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  }
  function skipReplay(){const r=state.replay;if(!r?.show||r.seg?.cam==='back')return false;r.skip=true;showCounts.skipped++;return true;}
  function dispose(){
-  viewDisposed=true;outlines?.dispose();crowd3d?.dispose();crowd3d=null;referee?.dispose();referee=null;
+  viewDisposed=true;rqw?.dispose();outlines?.dispose();crowd3d?.dispose();crowd3d=null;referee?.dispose();referee=null;
   for(const av of avatars.values())av.dispose();assets.dispose();models.dispose();vfx.dispose();feel.dispose();reflection?.dispose();
   releaseScene(scene);envTarget.dispose();
   // v25.10: PMREM before the renderer, then hand the game's context back (the canvas outlived the match with its context open).

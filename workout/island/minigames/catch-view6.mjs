@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext,LEAK_FIX,sceneSpriteQuad,adoptSceneSprites} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {createActor} from './catch-actors.mjs?v=island-v2-20261107-35';
@@ -363,6 +364,8 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
     };
   }
 
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('catchCriminal',T);
   const api = {
     renderer, scene, camera, models, track, sparks, dust, playerCar, crimCar,
     get mode() { return mode; }, get bow() { return bow; }, get officer() { return officer; }, get thieves() { return thieves; }, get fx7() { return fx7; }, get burst8() { return burst; },
@@ -389,10 +392,11 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
       if (mode === 'chase') updateChase(dt);
       else { cullWorld(frame ? frame.s0 : chase.state.s); (bow || bowFallback)?.update(dt, snap); for (const l of lamps) l.material.opacity = .85 + Math.sin(performance.now() / 333 + l.position.x) * .08; }
       sparks.update(dt); dust.update(dt);
-      if (!snap.noRender) renderer.render(scene, camera); // tools step the simulation many times per drawn frame
+      if (!snap.noRender && !rqg?.draw(renderer, scene, camera, mode === 'chase' ? playerCar : thieves[0]?.actor?.root || officer?.root)) renderer.render(scene, camera); // tools step the simulation many times per drawn frame
     },
     resize,
     dispose() {
+      rqg?.dispose();
       observer?.disconnect(); bow?.dispose?.(); bowFallback?.dispose?.(); fx?.dispose?.(); fx7?.dispose?.(); burst?.dispose?.();
       scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m) for (const mm of Array.isArray(m) ? m : [m]) { mm.map?.dispose?.(); mm.dispose?.(); } });
       officer?.dispose(); for (const t of thieves) t.actor.dispose(); props7?.dispose?.();
