@@ -1,0 +1,550 @@
+{
+  "viewport": "844x390 @ 1",
+  "runs": [
+    {
+      "enabled": false,
+      "game": "soccer",
+      "first_demo": "soccer-move",
+      "exit": true,
+      "id": "soccer",
+      "phases": [],
+      "gaps": [
+        299.9,
+        16.7,
+        16.7,
+        183.3,
+        16.7,
+        433.3
+      ],
+      "accepted": true,
+      "readyMs": 7346,
+      "shellReadyMs": 7370,
+      "presented": true,
+      "summary": {
+        "n": 6,
+        "median_ms": 100.0,
+        "p95_ms": 433.3,
+        "max_ms": 433.3,
+        "above_20ms_pct": 50.0
+      }
+    },
+    {
+      "enabled": false,
+      "game": "streetSlam",
+      "first_demo": "hoops-shoot",
+      "exit": true,
+      "id": "streetSlam",
+      "phases": [],
+      "gaps": [
+        116.6
+      ],
+      "accepted": true,
+      "readyMs": 4675,
+      "shellReadyMs": 4675,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 116.6,
+        "p95_ms": 116.6,
+        "max_ms": 116.6,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": false,
+      "game": "tennis",
+      "first_demo": "tennis-hit",
+      "exit": true,
+      "id": "tennis",
+      "phases": [],
+      "gaps": [
+        116.7,
+        16.7,
+        16.6,
+        100.1,
+        16.6,
+        16.7,
+        283.4
+      ],
+      "accepted": true,
+      "readyMs": 1277,
+      "shellReadyMs": 3274,
+      "presented": true,
+      "summary": {
+        "n": 7,
+        "median_ms": 16.7,
+        "p95_ms": 283.4,
+        "max_ms": 283.4,
+        "above_20ms_pct": 42.86
+      }
+    },
+    {
+      "enabled": false,
+      "game": "islandRacing",
+      "first_demo": "racing-steer",
+      "exit": true,
+      "id": "islandRacing",
+      "phases": [],
+      "gaps": [
+        733.4
+      ],
+      "accepted": true,
+      "readyMs": 4152,
+      "shellReadyMs": 6477,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 733.4,
+        "p95_ms": 733.4,
+        "max_ms": 733.4,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": false,
+      "game": "alpineRush",
+      "first_demo": "ski-lane",
+      "exit": true,
+      "id": "alpineRush",
+      "phases": [],
+      "gaps": [
+        16.7,
+        216.7,
+        133.3,
+        16.7,
+        33.3,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        166.7
+      ],
+      "accepted": true,
+      "readyMs": 708,
+      "shellReadyMs": 2017,
+      "presented": true,
+      "summary": {
+        "n": 11,
+        "median_ms": 16.7,
+        "p95_ms": 216.7,
+        "max_ms": 216.7,
+        "above_20ms_pct": 36.36
+      }
+    },
+    {
+      "enabled": false,
+      "game": "fireRescue",
+      "first_demo": "fire-approach",
+      "exit": true,
+      "id": "fireRescue",
+      "phases": [],
+      "gaps": [
+        250.1,
+        16.6,
+        16.7,
+        16.7,
+        33.3,
+        16.6,
+        16.7,
+        66.7,
+        250
+      ],
+      "accepted": true,
+      "readyMs": 439,
+      "shellReadyMs": 2742,
+      "presented": true,
+      "summary": {
+        "n": 9,
+        "median_ms": 16.7,
+        "p95_ms": 250.1,
+        "max_ms": 250.1,
+        "above_20ms_pct": 44.44
+      }
+    },
+    {
+      "enabled": false,
+      "game": "alienDefense",
+      "first_demo": "alien-move",
+      "exit": true,
+      "id": "alienDefense",
+      "phases": [],
+      "gaps": [
+        616.7
+      ],
+      "accepted": true,
+      "readyMs": 709,
+      "shellReadyMs": 2727,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 616.7,
+        "p95_ms": 616.7,
+        "max_ms": 616.7,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": false,
+      "game": "navalDuel",
+      "first_demo": "naval-steer",
+      "exit": true,
+      "id": "navalDuel",
+      "phases": [],
+      "gaps": [
+        1333.2
+      ],
+      "accepted": true,
+      "readyMs": 1459,
+      "shellReadyMs": 2478,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 1333.2,
+        "p95_ms": 1333.2,
+        "max_ms": 1333.2,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": false,
+      "game": "boarDefense",
+      "first_demo": "boar-aim",
+      "exit": true,
+      "id": "boarDefense",
+      "phases": [],
+      "gaps": [
+        16.6,
+        233.4,
+        2749.8
+      ],
+      "accepted": true,
+      "readyMs": 52,
+      "shellReadyMs": 4020,
+      "presented": true,
+      "summary": {
+        "n": 3,
+        "median_ms": 233.4,
+        "p95_ms": 2749.8,
+        "max_ms": 2749.8,
+        "above_20ms_pct": 66.67
+      }
+    },
+    {
+      "enabled": false,
+      "game": "catchCriminal",
+      "first_demo": null,
+      "exit": true,
+      "id": "catchCriminal",
+      "phases": [],
+      "gaps": [
+        749.9
+      ],
+      "accepted": true,
+      "readyMs": 78,
+      "shellReadyMs": 2455,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 749.9,
+        "p95_ms": 749.9,
+        "max_ms": 749.9,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "soccer",
+      "first_demo": "soccer-move",
+      "exit": true,
+      "id": "soccer",
+      "phases": [
+        "enter",
+        "load",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        366.7,
+        16.6,
+        16.7,
+        33.4,
+        33.3,
+        16.6,
+        16.7,
+        16.7,
+        33.3,
+        33.3
+      ],
+      "accepted": true,
+      "readyMs": 7273,
+      "shellReadyMs": 7274,
+      "presented": true,
+      "summary": {
+        "n": 10,
+        "median_ms": 25.0,
+        "p95_ms": 366.7,
+        "max_ms": 366.7,
+        "above_20ms_pct": 50.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "streetSlam",
+      "first_demo": "hoops-shoot",
+      "exit": true,
+      "id": "streetSlam",
+      "phases": [
+        "enter",
+        "load",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        166.7
+      ],
+      "accepted": true,
+      "readyMs": 5526,
+      "shellReadyMs": 5526,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 166.7,
+        "p95_ms": 166.7,
+        "max_ms": 166.7,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "tennis",
+      "first_demo": "tennis-hit",
+      "exit": true,
+      "id": "tennis",
+      "phases": [
+        "enter",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        116.7,
+        16.6,
+        83.4,
+        66.6,
+        16.7
+      ],
+      "accepted": true,
+      "readyMs": 1269,
+      "shellReadyMs": 3083,
+      "presented": true,
+      "summary": {
+        "n": 5,
+        "median_ms": 66.6,
+        "p95_ms": 116.7,
+        "max_ms": 116.7,
+        "above_20ms_pct": 60.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "islandRacing",
+      "first_demo": "racing-steer",
+      "exit": true,
+      "id": "islandRacing",
+      "phases": [
+        "enter",
+        "load",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        516.7
+      ],
+      "accepted": true,
+      "readyMs": 3631,
+      "shellReadyMs": 5125,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 516.7,
+        "p95_ms": 516.7,
+        "max_ms": 516.7,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "alpineRush",
+      "first_demo": "ski-lane",
+      "exit": true,
+      "id": "alpineRush",
+      "phases": [
+        "enter",
+        "load",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        166.7
+      ],
+      "accepted": true,
+      "readyMs": 1288,
+      "shellReadyMs": 2299,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 166.7,
+        "p95_ms": 166.7,
+        "max_ms": 166.7,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "fireRescue",
+      "first_demo": "fire-approach",
+      "exit": true,
+      "id": "fireRescue",
+      "phases": [
+        "enter",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        216.7,
+        16.6,
+        50,
+        50,
+        16.7,
+        100,
+        650
+      ],
+      "accepted": true,
+      "readyMs": 412,
+      "shellReadyMs": 2254,
+      "presented": true,
+      "summary": {
+        "n": 7,
+        "median_ms": 50,
+        "p95_ms": 650,
+        "max_ms": 650,
+        "above_20ms_pct": 71.43
+      }
+    },
+    {
+      "enabled": true,
+      "game": "alienDefense",
+      "first_demo": "alien-move",
+      "exit": true,
+      "id": "alienDefense",
+      "phases": [
+        "enter",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        683.4
+      ],
+      "accepted": true,
+      "readyMs": 988,
+      "shellReadyMs": 2781,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 683.4,
+        "p95_ms": 683.4,
+        "max_ms": 683.4,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "navalDuel",
+      "first_demo": "naval-steer",
+      "exit": true,
+      "id": "navalDuel",
+      "phases": [
+        "enter",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        1216.7
+      ],
+      "accepted": true,
+      "readyMs": 1570,
+      "shellReadyMs": 2597,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 1216.7,
+        "p95_ms": 1216.7,
+        "max_ms": 1216.7,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "boarDefense",
+      "first_demo": "boar-aim",
+      "exit": true,
+      "id": "boarDefense",
+      "phases": [
+        "enter",
+        "count",
+        "back"
+      ],
+      "gaps": [
+        33.3,
+        133.3,
+        3066.5
+      ],
+      "accepted": true,
+      "readyMs": 83,
+      "shellReadyMs": 4265,
+      "presented": true,
+      "summary": {
+        "n": 3,
+        "median_ms": 133.3,
+        "p95_ms": 3066.5,
+        "max_ms": 3066.5,
+        "above_20ms_pct": 100.0
+      }
+    },
+    {
+      "enabled": true,
+      "game": "catchCriminal",
+      "first_demo": null,
+      "exit": true,
+      "id": "catchCriminal",
+      "phases": [],
+      "gaps": [
+        283.4
+      ],
+      "accepted": true,
+      "readyMs": 98,
+      "shellReadyMs": 2323,
+      "presented": true,
+      "summary": {
+        "n": 1,
+        "median_ms": 283.4,
+        "p95_ms": 283.4,
+        "max_ms": 283.4,
+        "above_20ms_pct": 100.0
+      }
+    }
+  ],
+  "chromium": "151.0.7922.173",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "page_errors": [],
+  "external_blocked": [],
+  "native_intro_rechecks": {
+    "games": [
+      "islandRacing",
+      "catchCriminal"
+    ],
+    "detail": "The first runs reached ready in both modes. The follow-up clicked the game-specific intro before exercising pause and exit.",
+    "page_errors": [],
+    "external_blocked": []
+  }
+}
