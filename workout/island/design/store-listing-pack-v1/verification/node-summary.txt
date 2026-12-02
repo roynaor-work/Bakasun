@@ -1,0 +1,30 @@
+Command: node --test tests/island-{persistence,learning-v2-integration,quiet-ui-a,quiet-ui-b,offline-v25}.test.mjs
+
+before
+ℹ tests 76
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 13
+ℹ todo 0
+ℹ duration_ms 6316.675727
+
+after
+ℹ tests 76
+ℹ suites 0
+ℹ pass 63
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 13
+ℹ todo 0
+ℹ duration_ms 5901.667925
+
+Full baseline: npm test; Node v24.19.0; exit 1.
+5054 tests, 4930 passed, 1 failed, 123 skipped.
+Failure: tests/workout-camera-v1.test.mjs:204, child output did not match /# pass 140/.
+Child process status: 0.
+
+After: isolated test file tests/workout-camera-v1.test.mjs.
+Default reporter: exit 1, 15 passed, 1 failed, same assertion.
+NODE_OPTIONS=--test-reporter=tap: exit 0, 16 passed, 0 failed.

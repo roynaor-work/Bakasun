@@ -1,0 +1,20 @@
+Command: node store/scripts/build-web.mjs
+Configuration: default build, Node v24.19.0, fresh temporary snapshots
+Source revision: 589b632ee2de36de772a72ce31e38a1010d3abf5
+
+Before: exit 1
+Staged 4788 public runtime files
+11 external links turned into plain text
+store/www: 202.8 MB, 317 query reads fixed in 160 files, 257 flags classified
+FAILED:
+ui/offline.mjs: reads the query through location.href
+
+After: exit 1
+Staged 4788 public runtime files
+11 external links turned into plain text
+store/www: 202.8 MB, 317 query reads fixed in 160 files, 257 flags classified
+FAILED:
+ui/offline.mjs: reads the query through location.href
+
+Pages path list before and after: identical, 4788 entries
+SHA-256: 5fb50e5c6d52fd0ee8a2d77a66ace1ef1bddd6b9a6e82cc0a8994c9662a8f3bf
