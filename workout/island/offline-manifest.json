@@ -575,6 +575,7 @@
   "minigames/icons.mjs",
   "minigames/kid-hoops-pass-demo.mjs",
   "minigames/kids-level.mjs",
+  "minigames/kits-v1.mjs",
   "minigames/leak-fix.mjs",
   "minigames/model-art.mjs",
   "minigames/naval-aim-flag.mjs",
@@ -1031,7 +1032,24 @@
    "assets/athlete-body-v3/hair/curls.glb",
    "assets/athlete-body-v3/hair/afro.glb",
    "assets/athlete-body-v3/hair/swept-back.glb",
-   "assets/athlete-body-v3/hair/bun.glb"
+   "assets/athlete-body-v3/hair/bun.glb",
+   "assets/kits-v1/models/soccer.glb",
+   "assets/kits-v1/textures/soccer-01-a.png",
+   "assets/kits-v1/textures/soccer-01-b.png",
+   "assets/kits-v1/textures/soccer-02-a.png",
+   "assets/kits-v1/textures/soccer-02-b.png",
+   "assets/kits-v1/textures/soccer-03-a.png",
+   "assets/kits-v1/textures/soccer-03-b.png",
+   "assets/kits-v1/textures/soccer-04-a.png",
+   "assets/kits-v1/textures/soccer-04-b.png",
+   "assets/kits-v1/textures/soccer-05-a.png",
+   "assets/kits-v1/textures/soccer-05-b.png",
+   "assets/kits-v1/textures/soccer-06-a.png",
+   "assets/kits-v1/textures/soccer-06-b.png",
+   "assets/kits-v1/textures/soccer-07-a.png",
+   "assets/kits-v1/textures/soccer-07-b.png",
+   "assets/kits-v1/textures/soccer-08-a.png",
+   "assets/kits-v1/textures/soccer-08-b.png"
   ],
   "hoops": [
    "assets/athlete/athlete.glb",
@@ -1217,7 +1235,24 @@
    "assets/athlete-body-v3/hair/curls.glb",
    "assets/athlete-body-v3/hair/afro.glb",
    "assets/athlete-body-v3/hair/swept-back.glb",
-   "assets/athlete-body-v3/hair/bun.glb"
+   "assets/athlete-body-v3/hair/bun.glb",
+   "assets/kits-v1/models/wing.glb",
+   "assets/kits-v1/textures/hoops-01-a.png",
+   "assets/kits-v1/textures/hoops-01-b.png",
+   "assets/kits-v1/textures/hoops-02-a.png",
+   "assets/kits-v1/textures/hoops-02-b.png",
+   "assets/kits-v1/textures/hoops-03-a.png",
+   "assets/kits-v1/textures/hoops-03-b.png",
+   "assets/kits-v1/textures/hoops-04-a.png",
+   "assets/kits-v1/textures/hoops-04-b.png",
+   "assets/kits-v1/textures/hoops-05-a.png",
+   "assets/kits-v1/textures/hoops-05-b.png",
+   "assets/kits-v1/textures/hoops-06-a.png",
+   "assets/kits-v1/textures/hoops-06-b.png",
+   "assets/kits-v1/textures/hoops-07-a.png",
+   "assets/kits-v1/textures/hoops-07-b.png",
+   "assets/kits-v1/textures/hoops-08-a.png",
+   "assets/kits-v1/textures/hoops-08-b.png"
   ],
   "alpine": [
    "assets/alpine-rush/granite-v5.webp",
@@ -5042,6 +5077,142 @@
   "assets/kid-full.glb": [
    "8d4a630b3468ed55",
    1473368
+  ],
+  "assets/kits-v1/models/soccer.glb": [
+   "18707b76a64432b6",
+   411416
+  ],
+  "assets/kits-v1/models/wing.glb": [
+   "f550427b2472871e",
+   370252
+  ],
+  "assets/kits-v1/textures/hoops-01-a.png": [
+   "5dcc7d6d6f4e6f99",
+   717
+  ],
+  "assets/kits-v1/textures/hoops-01-b.png": [
+   "d3dab871983ce6ea",
+   718
+  ],
+  "assets/kits-v1/textures/hoops-02-a.png": [
+   "060e8f19c0adff45",
+   749
+  ],
+  "assets/kits-v1/textures/hoops-02-b.png": [
+   "c8ef31a67fd6a1a7",
+   872
+  ],
+  "assets/kits-v1/textures/hoops-03-a.png": [
+   "4ce498ad0cd671ae",
+   1120
+  ],
+  "assets/kits-v1/textures/hoops-03-b.png": [
+   "3003f61331c56abd",
+   764
+  ],
+  "assets/kits-v1/textures/hoops-04-a.png": [
+   "0b389c5a484b5362",
+   905
+  ],
+  "assets/kits-v1/textures/hoops-04-b.png": [
+   "9b4a16d4e9ffd38f",
+   707
+  ],
+  "assets/kits-v1/textures/hoops-05-a.png": [
+   "968e955c319d8216",
+   739
+  ],
+  "assets/kits-v1/textures/hoops-05-b.png": [
+   "3936ca0cdf44ba02",
+   751
+  ],
+  "assets/kits-v1/textures/hoops-06-a.png": [
+   "631f78e9ee364680",
+   859
+  ],
+  "assets/kits-v1/textures/hoops-06-b.png": [
+   "3f08c978dc937a88",
+   824
+  ],
+  "assets/kits-v1/textures/hoops-07-a.png": [
+   "62ad886428964ac6",
+   764
+  ],
+  "assets/kits-v1/textures/hoops-07-b.png": [
+   "aa85970b2ea4afde",
+   978
+  ],
+  "assets/kits-v1/textures/hoops-08-a.png": [
+   "3180788ea54aa4b7",
+   814
+  ],
+  "assets/kits-v1/textures/hoops-08-b.png": [
+   "92b45f784ecd2b9f",
+   1161
+  ],
+  "assets/kits-v1/textures/soccer-01-a.png": [
+   "a604a17005752584",
+   1138
+  ],
+  "assets/kits-v1/textures/soccer-01-b.png": [
+   "e156276ac7f317d6",
+   847
+  ],
+  "assets/kits-v1/textures/soccer-02-a.png": [
+   "79166340323bf7f2",
+   748
+  ],
+  "assets/kits-v1/textures/soccer-02-b.png": [
+   "03c0ec5c2f7c15a2",
+   747
+  ],
+  "assets/kits-v1/textures/soccer-03-a.png": [
+   "90de6de54fff113d",
+   748
+  ],
+  "assets/kits-v1/textures/soccer-03-b.png": [
+   "e20238ebeefd3bdc",
+   815
+  ],
+  "assets/kits-v1/textures/soccer-04-a.png": [
+   "6a5cf6d67e1a5cf3",
+   755
+  ],
+  "assets/kits-v1/textures/soccer-04-b.png": [
+   "9094d148dde1228b",
+   756
+  ],
+  "assets/kits-v1/textures/soccer-05-a.png": [
+   "66b26f3b83a4a22f",
+   802
+  ],
+  "assets/kits-v1/textures/soccer-05-b.png": [
+   "a2e0b7c24b7b80d1",
+   741
+  ],
+  "assets/kits-v1/textures/soccer-06-a.png": [
+   "48d835149c4441b5",
+   877
+  ],
+  "assets/kits-v1/textures/soccer-06-b.png": [
+   "c41d1ba70a8f60fd",
+   1161
+  ],
+  "assets/kits-v1/textures/soccer-07-a.png": [
+   "e0cb620ac842afdb",
+   745
+  ],
+  "assets/kits-v1/textures/soccer-07-b.png": [
+   "905e84aa3268d5f8",
+   965
+  ],
+  "assets/kits-v1/textures/soccer-08-a.png": [
+   "47ba9950073b6ba8",
+   916
+  ],
+  "assets/kits-v1/textures/soccer-08-b.png": [
+   "f284c3a2b7d90f78",
+   751
   ],
   "assets/learning-v2/data/general.json": [
    "91ed132cd0d8c2ae",
@@ -9048,8 +9219,8 @@
    16929
   ],
   "minigames/athlete-body-v3.mjs": [
-   "b54a29d19902e329",
-   9527
+   "5083537a2db4f7da",
+   9641
   ],
   "minigames/athlete-body.mjs": [
    "ea2ba93972b19d5e",
@@ -9468,8 +9639,8 @@
    17019
   ],
   "minigames/hoops-athlete.mjs": [
-   "5f0c1082d7062133",
-   20106
+   "3f16df648484960f",
+   20906
   ],
   "minigames/hoops-audio.mjs": [
    "e551ee6246928975",
@@ -9688,8 +9859,8 @@
    11390
   ],
   "minigames/hoops-view.mjs": [
-   "2f022a33f96aeaba",
-   50332
+   "a1b3e38a1e122faa",
+   50753
   ],
   "minigames/hoops.css": [
    "6279c61f2bc1a0c4",
@@ -9706,6 +9877,10 @@
   "minigames/kids-level.mjs": [
    "74e2e56b5012f6ab",
    4701
+  ],
+  "minigames/kits-v1.mjs": [
+   "b14c60a8d32b02f1",
+   8044
   ],
   "minigames/leak-fix.mjs": [
    "adaff4cdd33bf109",
@@ -10156,8 +10331,8 @@
    16760
   ],
   "minigames/soccer-design-character.mjs": [
-   "08954e84c0b4a392",
-   87950
+   "82bdf4dfbf0c171b",
+   89090
   ],
   "minigames/soccer-design-contracts.mjs": [
    "be71e6a4d29b41b2",
@@ -10388,8 +10563,8 @@
    2970
   ],
   "minigames/soccer-view.mjs": [
-   "040b9313eeb857b4",
-   79966
+   "afe20d63777e2752",
+   80386
   ],
   "minigames/soccer.mjs": [
    "a92eb48bf744b155",

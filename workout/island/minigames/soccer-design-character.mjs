@@ -19,6 +19,7 @@ import {createLocomotionGate,heldClipRelease,soccerSwitchVersion,soccerGlitchVer
 import {applySoccerLook249} from './soccer-look249.mjs';
 import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22Triangles,v22HairFor,v22Height,V22_MAP} from './athlete-body-v22.mjs?v=island-v2-20261107-34';
 import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-34';
+import {kitsV1Enabled,loadKitsV1Bodies,createKitsV1Wardrobe,kitsV1Outfit} from './kits-v1.mjs';
 import {athleteLodGeometries,loadAthleteLodAssets} from './soccer-full-lod.mjs?v=island-v2-20261107-34';
 import {loadAthleteV2,decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-34';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
@@ -691,17 +692,22 @@ async function prepareAthleteV22(loader){
   const previous=()=>athleteBodyV2Enabled()?loadAthleteV2({T,GLTFLoader,retry:fn=>retrying(fn,'soccer-v24/body')}).catch(error=>{lastAthleteV2Error=String(error?.message||error);return v22Body();}):v22Body();
   // v3 (athlete-body-v3.mjs, 28/11): the new body on the same rig; `?athleteV3=0` or any failure keeps the previous body exactly
   lastAthleteV3Error=null;
-  const body2=athleteV3Enabled()?loadAthleteV3(url=>retrying(()=>loader.loadAsync(url),'athlete-body-v3/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastAthleteV3Error=String(error?.message||error);return previous();}):previous();
+  const v3Body=()=>athleteV3Enabled()?loadAthleteV3(url=>retrying(()=>loader.loadAsync(url),'athlete-body-v3/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastAthleteV3Error=String(error?.message||error);return previous();}):previous();
+  // kits v1 (kits-v1.mjs, `?kitsV1=1` only): the kits pack's body (v3 family, atlas coordinates on the clothes); any failure keeps the chain above exactly
+  lastKitsV1Error=null;
+  const body2=kitsV1Enabled()?loadKitsV1Bodies(url=>retrying(()=>loader.loadAsync(url),'kits-v1/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastKitsV1Error=String(error?.message||error);return v3Body();}):v3Body();
   const [source,library,packs]=await Promise.all([body2,retrying(()=>loadSoccerRestartMotion(),'motion library'),loadMotionPacks()]);
   const data={...library,states:{...library.states,...packs.states}},body=source.bodies.soccer;
   const map=athleteRetargetMap(body.rig,data.skeleton.bones,V22_MAP,{tweaks:{}});
   return finishSources({scenes:[body.scene],rig:body.rig,map,data,set:'athlete',outfield:[0],keeper:0,validate:()=>{},assign:()=>{},extraClips:packs.extraClips,
-    lodFor:mesh=>[mesh.geometry,mesh.geometry],extra:{athlete:source,v22:true,v2:source.v2===true,v3:source.v3===true}});
+    lodFor:mesh=>[mesh.geometry,mesh.geometry],extra:{athlete:source,v22:true,v2:source.v2===true,v3:source.v3===true,kitsV1:source.kitsV1===true}});
 }
 /** Why the v24 body v2 was skipped for the v22 body (null when it loaded or was not asked for). */
 export function soccerAthleteV2FallbackReason(){return lastAthleteV2Error;}
 /** Why the v3 body was skipped for the previous one (null when it loaded or was not asked for). */
 export function soccerAthleteV3FallbackReason(){return lastAthleteV3Error;}
+/** Why the kits v1 body was skipped (null when it loaded or `?kitsV1=1` was not asked for). */
+let lastKitsV1Error=null;export function soccerKitsV1FallbackReason(){return lastKitsV1Error;}
 /** Why the full match's bodies use the runtime clustering instead of Codex athlete-lod-v1 (null when the pack loaded or the match is small). */
 let lastFullLodError=null;export function soccerFullLodFallbackReason(){return lastFullLodError;}
 /** GPT v7: player-01 (team A), player-04 (team B), goalkeeper. LOD0 and LOD1 come from the files; LOD1
@@ -765,7 +771,9 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
     for(const r of resources)r.dispose?.();resources.clear();
   };
   try {
-    const {sources,clipSets,sourceHeights,lodGeometry,data,map,clips,set,outfield,keeper:keeperSource,athlete:athleteSource,v22:athleteV22,v2:athleteV2,v3:athleteV3}=await prepareSoccerDesignSources();
+    const {sources,clipSets,sourceHeights,lodGeometry,data,map,clips,set,outfield,keeper:keeperSource,athlete:athleteSource,v22:athleteV22,v2:athleteV2,v3:athleteV3,kitsV1:kitsV1Body}=await prepareSoccerDesignSources();
+    // kits v1: one textured material per team outfit for this match (outfield players only; keepers keep their vertex-colour kit)
+    const wardrobe=kitsV1Body?own(createKitsV1Wardrobe(T,{track:own})):null;
     // v25.10: the shared body is cached across matches; each match draws its own copy of the material and map so this
     // renderer never registers a dispose listener on the cached ones (images stay shared). `?leakFix=0` = the cached ones.
     let matchAthlete=athleteSource;
@@ -792,6 +800,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
         const instanceOptions={bodyId:'soccer',cloneRig:cloneSoccerRig,appearance:{skin:profile.skin,hair:profile.hair,hairStyle:v22HairFor(profile,id)},kit,style:'soccer',track:own,height:v22Height('soccer','field',isKeeper?(a.keeperHeight||height*1.033):height),lods:fullLods};
         const inst=athleteV3?createAthleteV3Instance(T,matchAthlete,{...instanceOptions,number:slot.matchNumber??null,gloves:isKeeper}):createAthleteV22Instance(T,matchAthlete,instanceOptions);
         // v24 body v2: gloves on the keepers, the card's number on every back (set each frame from the player, see update)
+        const dressed=wardrobe&&!isKeeper?wardrobe.dress(inst,kitsV1Outfit('soccer',slot.team)):null;
         const decoration=athleteV3?inst.v3:athleteV2?decorateAthleteV2(T,inst,{number:slot.matchNumber??null,gloves:isKeeper,kit,appearance:{skin:profile.skin,hair:profile.hair}}):null;
         // v24.9 look (soccer-look249.mjs, `?soccerLook=0`): wider shoulders, longer and thicker arms, a smaller head and boots, as rest scales of the joints
         if(config.v249Look&&!athleteV3)applySoccerLook249(inst.bones);   // v3 has its own proportions
@@ -810,7 +819,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
           },
-          metrics:()=>({kind:athleteV3?'athlete-body-v3':decoration?'athlete-body-v2':'athlete-body-v22',set:'athlete-v22',state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header,number:decoration?.number??null,gloves:decoration?.gloves??false}),
+          metrics:()=>({...(dressed?{kitsV1:{texture:dressed.outfit.texture,ready:dressed.ready()}}:{}),kind:athleteV3?'athlete-body-v3':decoration?'athlete-body-v2':'athlete-body-v22',set:'athlete-v22',state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header,number:decoration?.number??null,gloves:decoration?.gloves??false}),
           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);decoration?.dispose();inst.dispose();pivot.removeFromParent();},
         };
         mixer.update(0);characters.push(character);continue;

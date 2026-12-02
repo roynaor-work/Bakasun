@@ -23,6 +23,7 @@ import {readablePlayersEnabled,readableOutlinePlan,createPlayerOutlines} from '.
 import {showEnabled,SHOW,replayTriggers,contactFrame,cutTimeline,segmentAt,skipWall,baselineCamera,chaseCamera,backBlend,crowdReaction,castCelebration} from './hoops-show.mjs';
 import {hoopsCrowd3dMode,hoopsV241Flags,hoopsRefereeEnabled} from './hoops-v241.mjs?v=island-v2-20261107-34';
 import {hoopsLookEnabled,HOOPS_LOOK_CROWD_TINT} from './hoops-look-v249.mjs?v=island-v2-20261107-34';
+import {kitsV1Enabled,kitsV1Outfit} from './kits-v1.mjs';
 
 function releaseScene(scene){
  const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
@@ -114,7 +115,9 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  // avatars: the ten on the floor are built before the first frame; the bench is built one per
  // half second during stoppages (or on the spot when a substitute appears), not all 25 at load
  const avatars=new Map(),cards=new Map(),pending=[],kits=new Map();
- for(const t of teams)for(const card of t.players){cards.set(card.id,{card,look:t.look});pending.push(card.id);}
+ // kits v1 (`?kitsV1=1`): team 0 the light outfit of the pair, the other team the dark one; the body factory puts the atlas on (kits-v1.mjs)
+ const kitsV1=kitsV1Enabled(),lookOf=(t,i)=>{if(!kitsV1)return t.look;const o=kitsV1Outfit('hoops',i);return {...t.look,primary:o.base,trim:o.pattern,secondary:o.pattern,shortsBase:o.base,kitsV1:o};};
+ teams.forEach((t,i)=>{const look=lookOf(t,i);for(const card of t.players){cards.set(card.id,{card,look});pending.push(card.id);}});
  // the athlete body prints the player's number on the back: one texture cell per card (built once, on the first avatar)
  let numbersTex=null;const numbers=()=>numbersTex||(numbersTex=assets.athlete?hoopsNumbersTexture([...cards.values()].map(c=>c.card)):null);
  function ensureAvatar(id){

@@ -48,7 +48,8 @@ export function resetAthleteV3() { cache.files.clear(); cache.hair.clear(); cach
 
 /** The bodies and hairstyles once per page; `load(url)` is the GLTFLoader call. `bodies`: ids wanted ('soccer'; or 'guard' / 'wing' / 'center'). Returns the
  * loadAthleteV22 shape ({bodies:{id:{scene, height, floor, rig, bones, info, id}}, hair, material}) plus v3: true, so createAthleteV22Instance takes it as it is. */
-export async function loadAthleteV3(load, {T, bodies = ['soccer'], hair = V3_HAIR, base = new URL(V3_BASE, import.meta.url).href} = {}) {
+export async function loadAthleteV3(load, {T, bodies = ['soccer'], hair = V3_HAIR, base = new URL(V3_BASE, import.meta.url).href, store = cache} = {}) {
+  const cache = store; // kits-v1 (kits-v1.mjs) passes its own store: same loading, separate files
   const wantFile = file => {
     if (!cache.files.has(file)) {
       const p = (async () => (await load(base + 'models/' + file + '.glb')).scene)();

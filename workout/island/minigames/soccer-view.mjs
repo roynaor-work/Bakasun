@@ -17,6 +17,7 @@ import {createSoccerDesignReplay} from './soccer-design-replay.mjs';
 import {soccerShowEnabled,soccerShowConfig} from './soccer-show.mjs';
 import {createSoccerShowView} from './soccer-show-view.mjs';
 import {selectedSoccerKit} from './soccer-design-screens.mjs';
+import {kitsV1Enabled,kitsV1Colors} from './kits-v1.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-34';
 import {soccerV7FullDetail,SOCCER_V7_FULL_DETAIL,withSoccerV7Kits} from './soccer-v7.mjs';
@@ -52,7 +53,10 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   globalThis.performance?.mark?.('soccer:view-construct-start');
   const restartAim={};let restartAttachment=null,restartStrike=null;
   config=expandSoccerConfig(config);
-  const selectedKit=selectedSoccerKit();
+  // kits v1 (`?kitsV1=1`): the accessible pair replaces the team colours (rings, crowd, shoes) and the chosen kit; the atlas itself is put on in soccer-design-character
+  const kitsV1=kitsV1Enabled();
+  if(kitsV1)config={...config,team:{...config.team,colors:kitsV1Colors('soccer',0)},opponent:{...config.opponent,colors:kitsV1Colors('soccer',1)}};
+  const selectedKit=kitsV1?null:selectedSoccerKit();
   if(selectedKit&&withSoccerV7Kits(config)===config){
     const home=new T.Color(selectedKit.primary),away=new T.Color(config.opponent.colors[0]);
     const distance=(home.r-away.r)**2+(home.g-away.g)**2+(home.b-away.b)**2;
