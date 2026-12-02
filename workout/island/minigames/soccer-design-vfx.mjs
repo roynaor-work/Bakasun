@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {ownSpriteQuad} from './leak-fix.mjs';
 
 const root=new URL('../design/vfx/',import.meta.url);
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -24,7 +25,7 @@ export function createSoccerDesignVfx(scene,{track,fetcher=globalThis.fetch,redu
       if(disposed){texture.dispose();return;}
       keep(texture);texture.colorSpace=T.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=texture.magFilter=T.LinearFilter;texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;
       const material=keep(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,depthTest:true,opacity:0,blending:data.blendMode==='additive'?T.AdditiveBlending:T.NormalBlending,toneMapped:false}));
-      const sprite=new T.Sprite(material);sprite.visible=false;scene.add(sprite);
+      const sprite=ownSpriteQuad(new T.Sprite(material),slots,keep);sprite.visible=false;scene.add(sprite);
       slots.push({id,data,texture,material,sprite,age:data.durationSeconds,size:1});
     }catch{/* A missing decorative atlas cannot interrupt the match. */}
   })).then(()=>{if(!disposed)status=slots.length===3?'ready':slots.length?'partial':'unavailable';});

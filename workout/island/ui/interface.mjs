@@ -70,6 +70,7 @@ kidUxStyle('013', `
 `);
 
 import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-33';
+import {LEAK_FIX} from '../minigames/leak-fix.mjs';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -774,7 +775,7 @@ export class IslandInterface {
     overlay.append(modal); this.modalRoot.append(overlay);
     this.previousFocus = document.activeElement;
     this.root.inert = blocking;
-    this.modalKeyHandler = event => {
+    const modalKeyHandler = event => {
       if (event.key === 'Escape' && this.engine.state.avatar.created) {
         if(modal.classList.contains('game-screen')){event.preventDefault();this.activityInterface?.shell?.pause('exit');}
         else this.closeModal();
@@ -785,7 +786,9 @@ export class IslandInterface {
       if (event.shiftKey && document.activeElement === focusable[0]) { focusable.at(-1).focus(); event.preventDefault(); }
       else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { focusable[0].focus(); event.preventDefault(); }
     };
-    modal.addEventListener('keydown', this.modalKeyHandler);
+    // v25.10: the handler belongs to its dialog only; kept on `this` it pinned the last closed game screen (and its canvas). `?leakFix=0` = as before.
+    if (!LEAK_FIX) this.modalKeyHandler = modalKeyHandler;
+    modal.addEventListener('keydown', modalKeyHandler);
     queueMicrotask(() => modal.querySelector('button')?.focus());
     return modal;
   }

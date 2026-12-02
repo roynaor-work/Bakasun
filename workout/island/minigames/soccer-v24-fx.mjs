@@ -7,6 +7,7 @@
  * Sheets follow the pack's loading contract (sRGB, straight alpha, linear filtering, no mipmaps, clamp; repeat in U for the trail).
  * Calm (reduced motion or the economy tiers) keeps only the cues that carry information: the selection ring and the switch ring. */
 import * as T from '../vendor/three.module.js';
+import {ownSpriteQuad} from './leak-fix.mjs';
 import {SOCCER_FX_SPRITES,soccerFxFrame,soccerFxUv,soccerFxForEvent,soccerBallLanded,soccerV24Url} from './soccer-v24.mjs?v=island-v2-20261107-33';
 
 const POOL={'landing-turf':3,'slide-turf':3,'goal-confetti':2,'goal-net-ripple':1,'click-ring':2,'power-kick':2};
@@ -37,7 +38,7 @@ export function createSoccerFxV1({scene,config,track=x=>x,fetchTexture=url=>new 
         const texture=track(sheets.get(id).clone()),spec=SOCCER_FX_SPRITES[id];
         let node;
         if(GROUND.has(id)){node=new T.Mesh(track(new T.PlaneGeometry(1,1)),material(id,texture));node.rotation.x=-Math.PI/2;}
-        else{node=new T.Sprite(track(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false,fog:false,blending:spec.additive?T.AdditiveBlending:T.NormalBlending})));node.center.set(spec.anchor[0],1-spec.anchor[1]);}
+        else{node=new T.Sprite(track(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false,fog:false,blending:spec.additive?T.AdditiveBlending:T.NormalBlending})));ownSpriteQuad(node,slots,track);node.center.set(spec.anchor[0],1-spec.anchor[1]);}
         node.name='soccer-v24-fx-'+id;node.visible=false;node.renderOrder=3;scene.add(node);slots.push({id,spec,node,texture,age:spec.seconds,size:spec.size});
       }
     }

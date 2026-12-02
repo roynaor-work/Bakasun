@@ -1,6 +1,7 @@
 import {wingVisible} from './alien-v10-draw.mjs';
 import {alienV13Enabled,V13_SHIP_URL,fitScale} from './alien-v13.mjs';
 import * as T from '../vendor/three.module.js';
+import {ownSpriteQuad} from './leak-fix.mjs';
 import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-33';
 import {alienModelSpecs,alienAppearance} from './alien-assets.mjs';
 import {alienEnvironment} from './ultra-alien-environment.mjs';
@@ -27,7 +28,7 @@ export function createAlienView(ctx,model,adapters={}){
  const mapRay=new T.Raycaster(),mapPointer=new T.Vector2(),mapPoint=new T.Vector3(),plane=new T.Plane(new T.Vector3(0,1,0),0);
  const world=(x,y)=>{mapPointer.set(x/config.width*2-1,1-y/config.height*2);mapRay.setFromCamera(mapPointer,camera);if(mapRay.ray.intersectPlane(plane,mapPoint))return [mapPoint.x,0,mapPoint.z];return [0,0,0];};
  const worldLength=(x,y,pixels)=>{const a=world(x,y),b=world(x+pixels*config.width/currentWidth,y);return Math.hypot(b[0]-a[0],b[2]-a[2]);};
- const fallbackPlayer=ctx.art?.player?new T.Sprite(mat(new T.SpriteMaterial({map:new T.CanvasTexture(ctx.art.player),transparent:true,depthWrite:false,toneMapped:false}))):null;
+ const fallbackPlayer=ctx.art?.player?ownSpriteQuad(new T.Sprite(mat(new T.SpriteMaterial({map:new T.CanvasTexture(ctx.art.player),transparent:true,depthWrite:false,toneMapped:false}))),ownedG,geo):null;
  if(fallbackPlayer)player.add(fallbackPlayer);
  // Defense v7 first; any missing or undecodable file drops back to the earlier models without a visible error.
  async function loadModels(){
@@ -83,7 +84,7 @@ export function createAlienView(ctx,model,adapters={}){
   let e=entities.get(a.id);const representation=live?'model':loaded&&impostors[a.kind]?'impostor':'loading';
   if(e?.representation===representation)return e;
   if(e)e.root.removeFromParent();
-  const root=live?fleetModel(models,balance.models.enemies[a.kind]):new T.Sprite(impostors[a.kind]?.material||fallbackMaterials[a.kind]);
+  const root=live?fleetModel(models,balance.models.enemies[a.kind]):ownSpriteQuad(new T.Sprite(impostors[a.kind]?.material||fallbackMaterials[a.kind]),ownedG,geo);
   if(!root)return null;scene.add(root);
   e={root,representation,appearance:alienAppearance(balance,a.kind)};entities.set(a.id,e);return e;
  }

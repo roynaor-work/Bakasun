@@ -3,6 +3,7 @@
  * half-court camera in portrait. Instant replay plays back recorded snapshots only. */
 import * as THREE from '../vendor/three.module.js';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
+import {LEAK_FIX} from './leak-fix.mjs';
 import {createHoopsBasketMotion,createHoopsBallHandoff,updateHoopsBallShadow} from './hoops-polish-view.mjs';
 import {buildArena,drawDisplays} from './hoops-arena.mjs?v=island-v2-20261107-33';
 import {loadPlayerAssets,createAvatar} from './hoops-players.mjs?v=island-v2-20261107-33';
@@ -480,7 +481,11 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  function dispose(){
   viewDisposed=true;outlines?.dispose();crowd3d?.dispose();crowd3d=null;referee?.dispose();referee=null;
   for(const av of avatars.values())av.dispose();assets.dispose();models.dispose();vfx.dispose();feel.dispose();reflection?.dispose();
-  releaseScene(scene);envTarget.dispose();renderer.dispose();pm.dispose();
+  releaseScene(scene);envTarget.dispose();
+  // v25.10: PMREM before the renderer, then hand the game's context back (the canvas outlived the match with its context open).
+  // Only on a normal end: the load-failure path keeps the canvas for "retry". `?leakFix=0` = as before.
+  if(LEAK_FIX){pm.dispose();renderer.dispose();if(!renderer.getContext().isContextLost())renderer.forceContextLoss();}
+  else{renderer.dispose();pm.dispose();}
  }
  function setCameraOverride(pos,look,fov){state.override=pos?{pos:new THREE.Vector3(pos.x,pos.y,pos.z),look:new THREE.Vector3(look.x,look.y,look.z),fov}:null;}
  /** Measurement only (tools/hoops-v241-perf.mjs): true shows the v24 cards in place of the 3D fans on the next frame, false gives them back. */

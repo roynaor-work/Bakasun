@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {ownSpriteQuad} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 
 /** Everything the match camera can see beyond the stands, so that no pixel of the
@@ -87,7 +88,7 @@ export function createSoccerSurround(scene,config,track=x=>x){
   for(let y=0;y<64;y++)for(let x=0;x<64;x++){const r=Math.hypot((x-31.5)/31.5,(y-31.5)/31.5),a=Math.max(0,1-r),at=(y*64+x)*4;glowBytes[at]=255;glowBytes[at+1]=244;glowBytes[at+2]=214;glowBytes[at+3]=Math.round(255*a*a*a);}
   const glow=track(new T.DataTexture(glowBytes,64,64));glow.needsUpdate=true;
   const haloMaterial=track(new T.SpriteMaterial({map:glow,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
-  const halos=[];for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const h=new T.Sprite(haloMaterial);h.position.set(x*hx*1.12,7.2,z*(hz+4.3));h.scale.setScalar(7);h.renderOrder=5;root.add(h);halos.push(h);}
+  const halos=[];for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const h=ownSpriteQuad(new T.Sprite(haloMaterial),halos,track);h.position.set(x*hx*1.12,7.2,z*(hz+4.3));h.scale.setScalar(7);h.renderOrder=5;root.add(h);halos.push(h);}
   scene.add(root);
   return {
     root,terrace,halos,
