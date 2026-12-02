@@ -770,3 +770,7 @@ Codex עצר נכון (PR #338 נסגר): אין לו קול עברי מאומת
 - רועי: "אפשר לסיים קודם כל את כל הגלי משימות אצל GPT, ואז בעצם לבצע איחוד להכל, מאשר לעשות 80 פעם איחודים." נשארה משימה אחת בריצה: render-quality-v1.
 - החלטה: אין עוד שחרורים עד שכל גלי Codex מגיעים. סוכני חיבור (wire-frame-camera, wire-blend-ball, wire-kids-levels-v2) עובדים בענפים נפרדים, בלי PR. אחרי סיום הגלים: איחוד אחד לגרסה אחת (25.12) ושחרור אחד.
 - גל 6 (ממשק ספורט, מעברים) https://claude.ai/artifact/4p6B1YiNPcCqhchidHTZRc ; גל 3 https://claude.ai/artifact/Ek4cbU9F9mtAtMary7nPgm לריצה במקביל.
+
+## 02/12/2026 · כל גלי Codex הגיעו
+- הגיעו ונבדקו (אפס שינוי/מחיקה בקבצים קיימים, אפס מחוץ ל-design/): render-quality-v1, game-transitions-v1, sports-hud-redesign-v1, logic-puzzles-v1, sticker-album-v1, avatar-wardrobe-v1. יחד עם גלים 2, 4, 5 קודמים.
+- סוכני חיבור פעילים (בלי PR): wire-frame-camera-v25-12, wire-blend-ball-v25-12, wire-content-v25-12 (מעברים, מדבקות, ארון, חידות). מוכן: wire-kids-levels-v2-v25-12. לאחר סיומם: חיבור render-quality ו-sports-hud לכדורסל/כדורגל (אחרי שני סוכני התנועה, אותם קבצים), ואז איחוד אחד ל-v25.12 ושחרור אחד.
