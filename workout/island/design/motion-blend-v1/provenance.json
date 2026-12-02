@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "extractor": "tools/extract-sources.py",
+  "offline": true,
+  "rigComparison": {
+    "bones": 18,
+    "sourceSkeletonsEqual": true,
+    "referenceGlbRestHierarchyEqual": true,
+    "rigOrAnimationModified": false
+  },
+  "sourceBlobs": [
+    {
+      "commit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "path": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "9cca90ffda7402f8c5ab873fce311bc6a69a0ce9b9687efb510cc84ecb91c9a1",
+      "bytes": 329515,
+      "purpose": "motion input"
+    },
+    {
+      "commit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "path": "workout/island/design/hoops-locomotion-v2/LICENSES.md",
+      "sha256": "0a421b08eab356dbd4a457c0336c7e6b6e386dcf6855c7ff4f3fd1a15af56837",
+      "bytes": 3023,
+      "purpose": "CC0 evidence"
+    },
+    {
+      "commit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "path": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "04120820fbeba172d9ec7c0f4568c2a3936c24722d4fa7659b64f81a4383c75f",
+      "bytes": 4046045,
+      "purpose": "motion input"
+    },
+    {
+      "commit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "path": "workout/island/design/hoops-motion-v14/LICENSES.md",
+      "sha256": "35d4617d3aa2a5f22b94d48d3c92c6e37ede690534e1703c5a616f0381460952",
+      "bytes": 2489,
+      "purpose": "CC0 evidence"
+    },
+    {
+      "commit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "path": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "a90273d8e70c23ae9d169ef20797ddc23a80b210b9e9d382ceb603d15940a4e1",
+      "bytes": 927243,
+      "purpose": "motion input"
+    },
+    {
+      "commit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "path": "workout/island/design/soccer-animation-v2/LICENSES.md",
+      "sha256": "81f35974bb50a6be9e23a5355b0cc0ee75404b85581bbf88964aa12e22f56ae6",
+      "bytes": 3099,
+      "purpose": "CC0 evidence"
+    },
+    {
+      "commit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "path": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "16444ae8add07b022a479d911f685a23da19dfc73fe34535b31d3609f6193175",
+      "bytes": 414538,
+      "purpose": "motion input"
+    },
+    {
+      "commit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "path": "workout/island/design/soccer-clips-v13/LICENSES.md",
+      "sha256": "55800564c47b41122c2923c9c8aab1b50797d606342f2e91f88a55ce2cd54137",
+      "bytes": 21658,
+      "purpose": "CC0 evidence"
+    },
+    {
+      "commit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "path": "workout/island/design/soccer-clips-v13/runtime/reference/run.glb",
+      "sha256": "71576c2d48fdbed1361a1cc8281b23330702c836caad524654f2b49f8b4db934",
+      "bytes": 775408,
+      "purpose": "native FLOAT channel input; no mesh copied"
+    },
+    {
+      "commit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "path": "workout/island/design/soccer-clips-v13/runtime/reference/idle_relaxed.glb",
+      "sha256": "7a8421e3d81cb472435f523a2e99f6d75daa16afe14a423bd25d80d5df6f6b41",
+      "bytes": 791120,
+      "purpose": "native FLOAT channel input; no mesh copied"
+    },
+    {
+      "commit": "8176ebbc4be1604c3d676bd229a5ef7169ecfc9b",
+      "path": "workout/island/design/foot-contact-v1/foot-contact.mjs",
+      "sha256": "186c5193e1057cb9cb70b39824811386623237857af80885aa7a003b71e609b9",
+      "bytes": 9882,
+      "purpose": "byte-identical pure ESM contact FSM reused as foot-contact-v1.mjs"
+    },
+    {
+      "commit": "8176ebbc4be1604c3d676bd229a5ef7169ecfc9b",
+      "path": "workout/island/design/foot-contact-v1/LICENSES.md",
+      "sha256": "46ad0006d178e6fab15c15e499ab2b78816b07399887c148da7cf77992bd092e",
+      "bytes": 1297,
+      "purpose": "CC0 evidence for reused contact FSM"
+    }
+  ],
+  "methodReferences": [
+    {
+      "commit": "aca7ef59d3938a78a36e3f70d4b92c9db6b566a2",
+      "path": "workout/island/design/athlete-body-v5/runtime/contact-motion.mjs",
+      "sha256": "8b6ba19133b2136d543b8df90624b8dd390bc9f5051ce0e74f0d47a6db891619",
+      "bytes": 14321,
+      "purpose": "read-only contact-method reference; no asset or source copied"
+    },
+    {
+      "commit": "8176ebbc4be1604c3d676bd229a5ef7169ecfc9b",
+      "path": "workout/island/design/foot-contact-v1/canonical-foot-contact.mjs",
+      "sha256": "39387533c6d6e7e3e04fd08dadd4300fb2526e64dbc0dd90cee37f7d923166f1",
+      "bytes": 11359,
+      "purpose": "read-only contact-method reference; no asset or source copied"
+    }
+  ],
+  "derivedClips": [
+    {
+      "id": "hoops-locomotion-v2/ready",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "6de9d3a79ab788f4b79f9b5562e65f0c8b20eaba42427a6223a21e16ca29b5e4",
+      "frames": 13,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/stop_sprint",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "4d93ebdce4df7bb857894c2146f7f940cb89c48d5c41e709867ad1795313296b",
+      "frames": 20,
+      "supports": 5,
+      "events": 11,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/stop_sprint_long",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "d77553661e530509bc9e18d485783e83893b7c84bd6232bacdc3cebfdf7bc683",
+      "frames": 30,
+      "supports": 7,
+      "events": 15,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/stop_run",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "1e5b2a03657b12a154c8540fa34727348cec74508f07d2481feabe2441c1073f",
+      "frames": 15,
+      "supports": 3,
+      "events": 7,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/slow_jog",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "a579398179e1b5a67b723d2e10f61dab0539729f5a3e255c6c565d60c3ce3c23",
+      "frames": 12,
+      "supports": 3,
+      "events": 7,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/slide_left",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "58f2d73aab1bc751837f45aaa5207b2908f9e4b7773d12f14c37614337a97d03",
+      "frames": 11,
+      "supports": 2,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/slide_right",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "e7b9ac244557d97ae9dcbbdd1988c297d15b1fe97f6eb50530b941caa19a87ff",
+      "frames": 11,
+      "supports": 2,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/cut_right_45",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "4737f94cbb14be83ce78335efc038ba9c5a2ce46e2659add2b7308da7bad432f",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/cut_right_90",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "c70f083bf2bcc83fc4d22db567192f13303350519fd5c1df0bda5fd869ae4382",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/cut_left_45",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "5939a6d8b880abe7374b38de8ea96b8ffa7781ae48eaec39a297551480acc13f",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/cut_left_90",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "114eec5fcd1783869782940040e5a64a87a39886ae77cc5b236504575f822ac3",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/pivot_right",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "2494ec8324663628ebf0fcb43e92e8a0d9ee72f1b1f021fd287f20b7c402a376",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/pivot_left",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "f01d8a39158b829ea71dda94ae633d9194206aef18705834ad71dabc2dd9ec46",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/launch",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "9a8d5d1afde2475c6b39ba6acba008a51590adbde9f202e307d1e2044d4cf7b0",
+      "frames": 19,
+      "supports": 3,
+      "events": 6,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/defense_stop_right",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "6a1e05be42ac6ed312f0feb89153a8f6dbde320f1e591da501f933dec3dc7640",
+      "frames": 12,
+      "supports": 3,
+      "events": 7,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-locomotion-v2/defense_stop_left",
+      "sourceCommit": "0d3c3cfd43bbaf4e609e08dbcac6da5175482d6e",
+      "sourcePath": "workout/island/design/hoops-locomotion-v2/runtime/motions.json",
+      "sha256": "4a2715fb076e9a02a54a1f144cca39aceb26b0d29105f01a8eecc5dae6851d74",
+      "frames": 12,
+      "supports": 3,
+      "events": 7,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/layup_right",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "1ec401bcdef92520539afe1ab872350df6eba18247c410523d276e3a194638c1",
+      "frames": 127,
+      "supports": 6,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/layup_left",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "da82ff5453f86cfabd0121b56191b885faeab5b9d3737d5aa69c8789d369d598",
+      "frames": 127,
+      "supports": 6,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/dunk_two_hand",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "1b935d44b659e459cb6b997446c5c50cc05ea4fdcd84e965008de0024380a38a",
+      "frames": 139,
+      "supports": 6,
+      "events": 7,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/dunk_reverse",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "9f953f643cd0eed4af212a3b1645ee347b63cadbcc1bb23beb006f20cd9c4e7c",
+      "frames": 139,
+      "supports": 6,
+      "events": 5,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/block_jump",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "fe69faaea45ac42aab7674475f5ae61a5a2a4f166ee34d8f186e075c175b1057",
+      "frames": 127,
+      "supports": 4,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/block_reach",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "441516d538bb1c59cbe2de6f639f8c7d1ed65bfdad3ada9bc51cb18e6e448e38",
+      "frames": 127,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/steal_sprint",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "60d3563e12264a373035ea7de63a4f44fa6c05663bddd83f295628f9966236cb",
+      "frames": 81,
+      "supports": 9,
+      "events": 10,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/free_throw_prepare",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "ed22f2f72ed8da52258e3b14d115c5ddc4e2fc93ccc310f962f077fc44148461",
+      "frames": 55,
+      "supports": 2,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/free_throw_release",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "a08ce0fede9d7fc224c661ee071ce6b1f7ff4b8e7ec1a654c4480df19cc20c28",
+      "frames": 37,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/free_throw_follow",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "2d47134adc9110e0c0cb50f1c9896a99af357891a76c87062f83f60a019a5b3a",
+      "frames": 67,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/fadeaway",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "c3d7518878a99946596510c0583c2cf0c0692dd80041e4d4cf1124c32ba57a90",
+      "frames": 127,
+      "supports": 4,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/pass_overhead",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "ab711419cfd8af098963f35e133de67261fd6ea3c288a4c32f8e14e4ec841415",
+      "frames": 106,
+      "supports": 2,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/pass_chest",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "4d741d50cca5b1f5b31c6df1b92b5f604abb158c3414e64e92dd06501c96a505",
+      "frames": 85,
+      "supports": 2,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/pass_jump",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "3e82ced85b122c86def9d0379c199693ac5334b6e87a6bed36d4e2fa016fea1b",
+      "frames": 103,
+      "supports": 4,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/dribble_behind",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "d891a74dc7cb17432b7c5dc3cb0e7ad16e189bc1f0135252e56851755d6b3554",
+      "frames": 97,
+      "supports": 2,
+      "events": 9,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/dribble_between",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "722daa45c52c6010ad7d8c9c3f99006dd5603f23e11ed061fe657bd802e4d8fd",
+      "frames": 97,
+      "supports": 2,
+      "events": 9,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/pivot",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "98adc8292615b0b1ddfe5bed34db73a7535d0801cec6a401a5b7b79187f3b917",
+      "frames": 121,
+      "supports": 3,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/celebrate_score",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "0cd99f4d4ac381eca1a224e82d1e71b80b5b2a76126eb237ebc5705a1685825a",
+      "frames": 97,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/disappointed",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "7a07c4b22806cd2010d8669da4b709a9ab4c9a9059986b25b8ed8c69b24bfe2d",
+      "frames": 97,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "hoops-motion-v14/help_up",
+      "sourceCommit": "8650faa60ba23ae1f3e12c9d7ed54cc60e239f3f",
+      "sourcePath": "workout/island/design/hoops-motion-v14/runtime/motions.json",
+      "sha256": "7c79982862b9654c0a149c858c34aac0a683d669f40f27e6611d40029f8d99cd",
+      "frames": 145,
+      "supports": 2,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/dribble_slow",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "5463163b888e04c902453dbf03a10441dd8d2ab4f1991310446e3ce513ab8a41",
+      "frames": 97,
+      "supports": 11,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/dribble_medium",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "c82d26b3b2c5ab9b5cdbe09e9afc84615076f9401fc97b55143ff24efb7d0ea2",
+      "frames": 85,
+      "supports": 11,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/dribble_fast",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "a895879c95cb3594d290791269866f8b4fde97921d75fb113d9c9fff2b125e96",
+      "frames": 73,
+      "supports": 11,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/feint_left",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "bf085a6e03c06a4c6e8e4133a6da3f660d2ac5d093d562acdfac50ff3bccc80d",
+      "frames": 55,
+      "supports": 3,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/feint_right",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "1a62dc862fb5623a5c137b300b86d30908376c32eae16fec55aa970b245ebed2",
+      "frames": 55,
+      "supports": 3,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/turn_180",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "26611b3bd77d17c1ecabe2cf57336e80e847876a1203cb19c8c09df984d2dec6",
+      "frames": 79,
+      "supports": 5,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/stop_sprint",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "759e204e16e96fbfcb5f65c6d9f940e933a0dd7e011d5116be9ae6fe0e21e8fe",
+      "frames": 67,
+      "supports": 7,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/decelerate_jog",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "8119945df7f4399d635537903cbff2a9266c8a4f35b44c768a6dd3de55d51fe8",
+      "frames": 73,
+      "supports": 7,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/shoulder_challenge",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "c62876ea6b06e695af2db8e71548484e8b072ae81217bdaaf7a2a30a8fa8a4f1",
+      "frames": 55,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/receive_chest",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "7f2121b42516a94f190bdf34b62aa7600c29947853ee332469c8076f7dde6091",
+      "frames": 55,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/receive_thigh",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "8e7fc45d0798dc1b894e0a81ea145ea5aa4e3a5223670cff78f28ea74267627f",
+      "frames": 55,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/receive_foot",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "e9d45f75ff760c7150043a3e9d1cae520046aaf766d08c93b35131820ffe72b4",
+      "frames": 55,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/half_volley",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "bcf84739660ab4c1100e1c110059e196e07ededb2ae5615d8c216a7d687bb932",
+      "frames": 61,
+      "supports": 3,
+      "events": 2,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/pass_inside",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "a81f18b96e5597aba44b717b1c69f38522d68ca9691b72e1bfd86afb2667e62c",
+      "frames": 52,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/pass_deep",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "16974cd83c3975fead30f958fbf6d08cf70ca9c13a430bcdf4fc3c6a0f0c140a",
+      "frames": 61,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/slide_tackle_rise",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "4b4a16dc2a83d53ab21b1593b7768f2bc90a1b5aa6c38531f9321a3f7e072b91",
+      "frames": 85,
+      "supports": 5,
+      "events": 4,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-animation-v2/throw_in",
+      "sourceCommit": "2215b2e8fa4fead5e90bb79b67b0bdfdcae09cd3",
+      "sourcePath": "workout/island/design/soccer-animation-v2/runtime/motions.json",
+      "sha256": "339054bf9721402b78949c41c568beb7f5c4df717a3953116dbbc6eda46fd692",
+      "frames": 67,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/keeper_celebrate",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "bc49d4a147c437da2857ced0a271544b55f9b4def807f6ab4a61997abb1570dd",
+      "frames": 55,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/goal_kick",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "88e23c13b3492e4ea0bb60c29b0ee264af896f5a8a5418119eaf50b783b234b2",
+      "frames": 49,
+      "supports": 5,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/keeper_throw",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "dbc3986d0194849c10e7b8f0000e99412a9f51793131c4f19eb48735265040a9",
+      "frames": 37,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/slide_tackle",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "bd91c3fe7de08f9c337d4674d17601b44274214979864572e2b8f02c26103080",
+      "frames": 31,
+      "supports": 5,
+      "events": 3,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/lob_pass",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "cd8920dacdc291e87787150b8292634315c99634178d671483a5f68c1c6edcce",
+      "frames": 37,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/chest_control",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "459f3070854ec32634911311b90c219a3a03d64effe4e29cc8cc234995171025",
+      "frames": 37,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/volley",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "a6c7cb95810ad7fb55a60699448a7a297c6e6ebfcd2b3fa6de5fe7cee9f28bc1",
+      "frames": 37,
+      "supports": 3,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/throw_in",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/motions.json",
+      "sha256": "f214804a518dd9a013434a5ca13021c3310edc31e23a04da1be3cc1f4fa32c77",
+      "frames": 43,
+      "supports": 2,
+      "events": 1,
+      "derivation": "field selection only; no numerical transform"
+    },
+    {
+      "id": "soccer-clips-v13/run",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/reference/run.glb",
+      "sha256": "5006e652baa891f9f6c245bfd16033bec3acd978f5e6f99cc367c6a9c58b7ef9",
+      "frames": 19,
+      "supports": 0,
+      "events": 2,
+      "derivation": "native FLOAT channel decoding; no resampling or normalization"
+    },
+    {
+      "id": "soccer-clips-v13/idle_relaxed",
+      "sourceCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourcePath": "workout/island/design/soccer-clips-v13/runtime/reference/idle_relaxed.glb",
+      "sha256": "10fbd2ec5479d945113bddfe072196600d45530488907cffba0e93d0d3b97528",
+      "frames": 73,
+      "supports": 0,
+      "events": 0,
+      "derivation": "native FLOAT channel decoding; no resampling or normalization"
+    }
+  ],
+  "output": {
+    "path": "sources.json",
+    "bytes": 4875987,
+    "sha256": "a875dab36ee83fde72271c350cc6e5c2b896ffff4af861f9ac12112202f81176",
+    "clips": 63
+  },
+  "reusedModules": [
+    {
+      "path": "foot-contact-v1.mjs",
+      "sourceCommit": "8176ebbc4be1604c3d676bd229a5ef7169ecfc9b",
+      "sourcePath": "workout/island/design/foot-contact-v1/foot-contact.mjs",
+      "sha256": "186c5193e1057cb9cb70b39824811386623237857af80885aa7a003b71e609b9",
+      "bytes": 9882,
+      "license": "CC0-1.0",
+      "byteIdentical": true,
+      "derivation": "verbatim bytes; all FSM thresholds and functions unchanged",
+      "exports": [
+        "FOOT_CONTACT_DEFAULTS",
+        "createFootContactState",
+        "solveTwoBoneIK",
+        "adaptPlaybackRate",
+        "stepFootContact"
+      ]
+    }
+  ],
+  "omittedFields": [
+    "ball trajectories",
+    "notes",
+    "authoring curves",
+    "actionGeometry",
+    "mesh",
+    "skin",
+    "materials",
+    "textures"
+  ],
+  "referenceSupportPolicy": "Reference GLBs have no support windows. Empty supports remain empty; events are not converted to invented windows."
+}
