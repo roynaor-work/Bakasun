@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>בדיקת מעברים בתנועה</title>
+<link rel="stylesheet" href="./preview.css">
+<script type="importmap">{"imports":{"three":"../soccer-motion-v8/runtime/vendor/three.module.js"}}</script>
+<script type="module" src="./preview.mjs"></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow" lang="en" dir="ltr">MOTION / BLEND / V1</p><h1>בין צעד לצעד</h1><p>ביקורת מעברים על שלד קנוני · הנתונים נמדדים בנפרד מהתצוגה</p></header>
+<div class="workspace">
+<section class="viewer" aria-label="תצוגת שלד בתנועה">
+<div class="stage-shell"><canvas id="stage" aria-label="דמות תלת־ממדית על רצפה משובצת"></canvas></div>
+<div class="playback"><button id="play" type="button">ניגון</button><input id="seek" type="range" min="-.033333" max=".3" step=".001" value="0" aria-label="זמן המעבר"><output id="time" dir="ltr">0.000 s</output></div>
+<div class="views" aria-label="זווית צילום"><button type="button" data-view="front" aria-pressed="false">חזית</button><button type="button" data-view="side" aria-pressed="false">צד</button><button type="button" data-view="back" aria-pressed="false">גב</button><button type="button" data-view="three" aria-pressed="true">שלושה רבעים</button></div>
+</section>
+<aside>
+<label>מעבר<select id="transition"></select></label>
+<label>שיטה<select id="method"><option value="cut">חיתוך ישיר</option><option value="current">המיזוג הקיים</option><option value="crossfade">מיזוג עם יישור שורש</option><option value="inertial">דעיכה אינרציאלית</option><option value="support" selected>סנכרון רגל תומכת</option></select></label>
+<label class="check"><input id="soles" type="checkbox" checked>סמני סוליה</label>
+<label class="check"><input id="skeleton" type="checkbox">הצגת שלד</label>
+<p id="detail" class="detail"></p><p id="status" role="status">טוען נתונים מקומיים</p>
+<p class="note">זהו כלי ביקורת נכסים. הסקין הקיים זהה בכל השיטות. קוד המשחק, הכדור והאירועים אינם מחוברים כאן.</p>
+<a href="./REPORT.md">דוח המדידה</a>
+</aside>
+</div>
+<section class="metrics"><h2>מדידה ומגבלות</h2><p id="metric-note">טבלת המדידה נוצרת בכלי Node. צילומי הפריימים אינם מדידת תחושת משחק.</p><p id="selection-status"></p><div id="table-wrap"></div></section>
+<p id="error" role="alert" hidden></p>
+</main>
+</body>
+</html>
