@@ -9,6 +9,8 @@ import {hoopsColliders,stepBall,launch,passVelocity} from './hoops-ball.mjs?v=is
 import {teamThink} from './hoops-ai.mjs?v=island-v2-20261107-35';
 import {runtimeRatings,playerAbilities,positionName} from './hoops-roles.mjs';
 import {createHoopsTacticsController} from './hoops-tactics.mjs';
+// ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
+import {hoopDrive} from './kids-controls.mjs?v=island-v2-20261107-35';
 
 export const HOOPS_DT=1/60;
 export const HOOPS_SPRINT_MIN_ENERGY=0.08;
@@ -41,7 +43,7 @@ export function passLaneBlocked(p,q,defenders,laneRadius){
 /** Effective rating 0..1 (fatigue lowers everything a little). */
 function eff(p,key){return (p.r[key]/100)*(0.82+0.18*p.energy);}
 
-export function createHoopsEngine({config,seed=1,teams,userTeam=0,profile='standard',difficulty='normal',mode='match',assist=0,autopilot=false,aiVersion='v2',play,rimPhysics=false,impactDetails=false,timeoutFeedback=false,v250=null,stopClips=null}={}){
+export function createHoopsEngine({config,seed=1,teams,userTeam=0,profile='standard',difficulty='normal',mode='match',assist=0,autopilot=false,aiVersion='v2',play,rimPhysics=false,impactDetails=false,timeoutFeedback=false,v250=null,stopClips=null,kids=null}={}){
  // v25.0 (24/11/2026): tap pass, rebound jump timing, defender auto-stick, special meter; null = the v24.9 engine
  const V=v250&&typeof v250==='object'?v250:null;
  const C=config,court=createCourt(C.court),cols=hoopsColliders(court,C.court),P=C.physics,R=C.rules,A=C.anim;
@@ -694,7 +696,11 @@ export function createHoopsEngine({config,seed=1,teams,userTeam=0,profile='stand
  function humanInput(p,inp){
   const m=inp.move||{x:0,z:0},ml=hyp(m.x,m.z);
   // unit direction x tilt: speed follows the stick linearly (the old m/max(1,ml) x ml squared a half tilt to 25% speed)
-  p.intent.x=ml>0.05?m.x/ml:0;p.intent.z=ml>0.05?m.z/ml:0;p.intent.speed=Math.min(1,ml);
+  let drive=m;
+  if(kids?.strength&&inp.kidsTouchMove&&S.phase==='live'&&S.ball.owner===p.id&&S.ball.state==='held'&&!p.act&&!p.dead&&p.air<0){
+   const rim=court.rim(side(p.team));drive=hoopDrive(m,{x:rim.x-p.x,z:rim.z-p.z},kids);
+  }
+  p.intent.x=ml>0.05?drive.x/ml:0;p.intent.z=ml>0.05?drive.z/ml:0;p.intent.speed=Math.min(1,ml);
   p.intent.sprint=!!inp.sprint;p.intent.face=null;
   const offense=S.possession===p.team&&S.ball.state!=='loose';
   const hasBall=S.ball.owner===p.id&&S.ball.state==='held';

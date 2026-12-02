@@ -15,7 +15,7 @@ const BUTTON_FOR={shoot:'shoot',pass:'pass',trick:'move',screen:'fake',call:'pas
 let controlsId=0;
 const HE={stick:'תנועה',shoot:'זריקה',jump:'קפיצה לריבאונד',pass:'מסירה: לחיצה קצרה למסירה קרובה, ארוכה לרחוקה',callForBall:'בקשת כדור',move:'הצלבה בלחיצה קצרה, סיבוב בהחזקה',fake:'הטעיית זריקה',block:'חסימה',steal:'חטיפה',switch:'החלפה לשחקן הקרוב לכדור',sprint:'ספרינט בהחזקה',timeout:'פסק זמן'};
 const MOVE=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
-export function createHoopsControls({root,doc=root.ownerDocument,icons,labels={},basis=()=>({rx:1,rz:0,ux:0,uz:1}),onEscape,config={},profile}={}){
+export function createHoopsControls({root,doc=root.ownerDocument,icons,labels={},basis=()=>({rx:1,rz:0,ux:0,uz:1}),onEscape,config={},profile,kids}={}){
  const K={...DEFAULTS,...config},win=doc.defaultView,abort=new AbortController(),on={signal:abort.signal};
  const now=()=>win.performance?.now?.()??Date.now(),label=k=>labels[k]&&!labels[k].startsWith('hoops.')?labels[k]:(HE[k]||k);
  const node=(tag,cls)=>{const n=doc.createElement(tag);n.className=cls;return n;};
@@ -49,7 +49,7 @@ export function createHoopsControls({root,doc=root.ownerDocument,icons,labels={}
  function placeRing(x,y){
   const z=zone.getBoundingClientRect(),r=ring.offsetWidth/2||52;
   const lx=Math.max(r,Math.min(z.width-r,x-z.left)),ly=Math.max(r,Math.min(z.height-r,y-z.top));
-  ring.style.left=lx+'px';ring.style.top=ly+'px';center={x:z.left+lx,y:z.top+ly};
+  ring.style.left=lx+'px';ring.style.top=ly+'px';center=kids?.strength?{x,y}:{x:z.left+lx,y:z.top+ly};
  }
  function setStick(px,py){
   if(!center)return;const max=ring.offsetWidth/2||52,reach=max*K.fullTilt,dx=px-center.x,dy=py-center.y,d=Math.hypot(dx,dy),raw=Math.min(1,d/reach);
@@ -94,10 +94,11 @@ export function createHoopsControls({root,doc=root.ownerDocument,icons,labels={}
   // so it stays clear of the actions when the insets change, and independent of which actions are shown.
   const slot=zone.getBoundingClientRect(),gap=8,st=slots.stick,safe=side=>'var(--ih-safe-'+side+',env(safe-area-inset-'+side+',0px))';
   const reach=Math.max(0,...Object.entries(slots).filter(([k,r])=>k!=='stick'&&k!=='pause'&&r.anchor_x==='right').map(([,r])=>r.offset_x+r.width)),L='('+st.offset_x+'px + '+safe('left')+')';
-  zone.style.width='min(calc(50% - '+L+'), calc(100% - '+(reach+gap)+'px - '+safe('right')+' - '+L+'))';
-  zone.style.height='';zone.style.top='max(30%, calc(72px + '+safe('top')+'))';
+  const padLeft=kids?.strength?safe('left'):L;if(kids?.strength)zone.style.left=padLeft;
+  zone.style.width='min(calc(50% - '+padLeft+'), calc(100% - '+(reach+gap)+'px - '+safe('right')+' - '+padLeft+'))';
+  zone.style.height=kids?.strength?'auto':'';zone.style.top='max('+(30-5*(kids?.strength??0))+'%, calc(72px + '+safe('top')+'))';
   const h=zone.getBoundingClientRect().height||slot.height;
-  idle={x:slot.width/2,y:Math.max(slot.height/2,h-slot.height/2)};if(stickPointer===null)idleRing();
+  idle={x:slot.width/2+(kids?.strength?st.offset_x:0),y:Math.max(slot.height/2,h-slot.height/2)};if(stickPointer===null)idleRing();
  }
  function setProfile(value){
   if(disposed)return;profileData=validateHoopsControlsProfile(value);const thresholds=profileData.interaction.gesture_thresholds;
@@ -242,6 +243,7 @@ export function createHoopsControls({root,doc=root.ownerDocument,icons,labels={}
    const auto=autoSprinting;
    for(const record of records.values())if(busy(record)&&(record.key==='pass'||record.key==='move'))renderRecord(record);
    const frame={move:{x:s.x*b.rx+s.y*b.ux,z:s.x*b.rz+s.y*b.uz},sprint:sprintAvailable&&(auto||sprintKeys.size>0||busy(records.get('sprint'))||sprintTap),shootDown:false,shootUp:false,shootCancel:false,passPress:false,passLong:false,passDouble:false,passDir:null,altPress:false,switchPress:false,movePress:false,spinPress:false,fakePress:false,timeoutPress:false,call:null};
+   if(kids?.strength&&stickPointer!==null&&!ks)frame.kidsTouchMove=true;
    sprintTap=false;records.get('sprint').sampled=true;
    if(!enabled||disposed){frame.move={x:0,z:0};frame.sprint=false;}
    if(cancelShot){frame.shootCancel=true;cancelShot=false;shotSource=null;return frame;}

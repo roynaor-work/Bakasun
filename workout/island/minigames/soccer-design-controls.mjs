@@ -71,7 +71,7 @@ export function shapeStick(raw,thresholds,feel){
 export const soccerSprintMode=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('soccerAutoSprint')==='1'?{autoSprint:true,sprintTapMs:0}:{autoSprint:false,sprintTapMs:450};
 /** v23 (`?soccerSwitch=v22` restores both): `switchOnPress` fires the switch on the press, not the release; `keepStick` keeps a held stick
  * across a change of control state (attack <-> defence, a restart), cancelling only the buttons. */
-export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=>{},autoSprint:allowAuto=true,sprintTapMs=0,switchOnPress=false,keepStick=false}){
+export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=>{},autoSprint:allowAuto=true,sprintTapMs=0,switchOnPress=false,keepStick=false,kids}){
   let sprintUntil=0;
   let enabled=false,key='',allowed=new Set(),stick=null,movement={x:0,z:0},sprintSince=null,autoSprint=false,switchPulse=false;
   const actions=new Map(),arrows=new Set();
@@ -86,7 +86,14 @@ export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=
     if(action==='switch'&&switchOnPress)switchPulse=true;
     return true;
   };
-  const cancelAction=()=>reset();
+  const cancelAction=action=>{
+    if(!kids?.strength){reset();return;}
+    actions.delete(action.action);
+    if(stick?.pointer===action.pointer){stick=null;movement={x:0,z:0};sprintSince=null;autoSprint=false;}
+    if(action.action==='switch')switchPulse=false;
+    if(action.action==='sprint')sprintUntil=0;
+    onCancel(action.action);
+  };
   const moveAction=(action,x,y)=>{
     const outside=Math.max(action.rect.left-x,x-action.rect.right,action.rect.top-y,y-action.rect.bottom,0);
     if(outside>thresholds.cancel_outside_action_px){cancelAction(action);return false;}
@@ -109,7 +116,7 @@ export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=
     else {stick.candidate.x=x;stick.candidate.y=y;}
   };
   function transfer(time){
-    const candidate=stick?.candidate;if(!candidate||time-candidate.since<120)return;
+    const candidate=stick?.candidate;if(!candidate||time-candidate.since<120||kids?.strength&&[...actions.values()].some(action=>action.held))return;
     const aim=normalize(movement.x,movement.z);
     if(begin(candidate.action,stick.pointer,candidate.x,candidate.y,candidate.rect,time)){
       const action=actions.get(candidate.action);action.transferred=true;action.transferAim=aim;stick.mode='action';movement={x:0,z:0};autoSprint=false;sprintSince=null;
@@ -124,7 +131,11 @@ export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=
       if(stick?.pointer===pointer){if(stick.mode==='move')updateStick(x,y,time);else{const action=actionByPointer(pointer);if(action){moveAction(action,x,y);if(actions.has(action.action)){action.held=false;if(action.action==='switch'&&!switchOnPress)switchPulse=true;}}}stick=null;movement={x:0,z:0};sprintSince=null;autoSprint=false;return;}
       const action=actionByPointer(pointer);if(!action)return;moveAction(action,x,y);if(!actions.has(action.action))return;action.held=false;if(action.action==='switch'&&!switchOnPress)switchPulse=true;if(action.action==='sprint'&&sprintTapMs>0)sprintUntil=Math.max(sprintUntil,action.time+sprintTapMs);
     },
-    cancelPointer(pointer){if(stick?.pointer===pointer||actionByPointer(pointer))reset();},
+    cancelPointer(pointer){
+      if(!kids?.strength){if(stick?.pointer===pointer||actionByPointer(pointer))reset();return;}
+      const action=actionByPointer(pointer);if(action)cancelAction(action);
+      if(stick?.pointer===pointer){stick=null;movement={x:0,z:0};sprintSince=null;autoSprint=false;}
+    },
     arrow(code,down){if(!enabled)return;if(down)arrows.add(code);else arrows.delete(code);},
     sample(direction=1,time=0,automatic={}){
       transfer(time);
@@ -139,7 +150,7 @@ export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=
       for(const name of ['kick','pass']){
         const action=actions.get(name),length=Math.hypot(action?.dx||0,action?.dy||0),manual=length>=thresholds.swipe_min_distance_px;
         const aim=manual?normalize(action.dx,action.dy):action?.transferAim;
-        input[`${name}Aim`]=aim?{x:aim.x*direction,z:aim.z*direction,manual:true,height:Math.max(0,Math.min(1,-(action?.dy||0)/120))}:{...normalize(automatic[name]?.x??direction,automatic[name]?.z??0),manual:false,height:0};
+        input[`${name}Aim`]=aim?{x:aim.x*direction,z:aim.z*direction,manual:true,height:Math.max(0,Math.min(1,-(action?.dy||0)/120)),...((kids?.strength&&typeof action?.pointer==='number')?{kidsTouch:true}:{})}:{...normalize(automatic[name]?.x??direction,automatic[name]?.z??0),manual:false,height:0};
       }
       return input;
     },
@@ -148,8 +159,8 @@ export function createSoccerGestureRecognizer({thresholds,feel=null,onCancel=()=
 }
 
 /** Soccer owns this recognizer; other games keep the shared controls module. */
-export function createSoccerDesignInput({root,nodes,config,interaction,onGesture=()=>{},onCancel=()=>{},autoAim,now=()=>performance.now(),switchV23=soccerSwitchVersion()==='v23'}){
-  const abort=new AbortController(),options={signal:abort.signal},recognizer=createSoccerGestureRecognizer({thresholds:interaction.gesture_thresholds,feel:config.stick||null,onCancel,...soccerSprintMode(),switchOnPress:switchV23,keepStick:switchV23}),captures=new Map(),keys=new Map(),suppressed=new WeakMap();
+export function createSoccerDesignInput({root,nodes,config,interaction,onGesture=()=>{},onCancel=()=>{},autoAim,now=()=>performance.now(),switchV23=soccerSwitchVersion()==='v23',kids}){
+  const abort=new AbortController(),options={signal:abort.signal},recognizer=createSoccerGestureRecognizer({thresholds:interaction.gesture_thresholds,feel:config.stick||null,onCancel,...soccerSprintMode(),switchOnPress:switchV23,keepStick:switchV23,kids}),captures=new Map(),keys=new Map(),suppressed=new WeakMap();
   const window=root.ownerDocument.defaultView,document=root.ownerDocument,stick=root.querySelector('#joystick'),knob=root.querySelector('#knob');
   let allowed=new Set(),enabled=false,viewportWidth=window.innerWidth,viewportHeight=window.innerHeight;
   const point=event=>[event.clientX??0,event.clientY??0];
@@ -167,15 +178,17 @@ export function createSoccerDesignInput({root,nodes,config,interaction,onGesture
     home();const base=stick.getBoundingClientRect(),area=pad.getBoundingClientRect(),w=base.width,h=base.height;
     const cx=Math.min(Math.max(x,area.left+w/2),Math.max(area.left+w/2,area.right-w/2)),cy=Math.min(Math.max(y,area.top+h/2),Math.max(area.top+h/2,area.bottom-h/2));
     zone.style.translate=`${cx-(base.left+w/2)}px ${cy-(base.top+h/2)}px`;
-    return {left:cx-w/2,top:cy-h/2,width:w,height:h,right:cx+w/2,bottom:cy+h/2};
+    const originX=kids?.strength?x:cx,originY=kids?.strength?y:cy;
+    return {left:originX-w/2,top:originY-h/2,width:w,height:h,right:originX+w/2,bottom:originY+h/2};
   }
   if(floating)zone.style.pointerEvents='none';
   pad.addEventListener('pointerdown',event=>{
+    if(kids?.strength&&recognizer.snapshot.stickMode)return;
     const [x,y]=point(event),rect=floating?floatRect(x,y):stick.getBoundingClientRect();
     if(recognizer.beginStick(event.pointerId,x,y,rect,now())){event.preventDefault();onGesture();capture(pad,event.pointerId);}else if(floating)home();
   },options);
   pad.addEventListener('pointermove',event=>{recognizer.move(event.pointerId,...point(event),now(),zones());},options);
-  pad.addEventListener('pointerup',event=>{recognizer.end(event.pointerId,...point(event),now());release(event.pointerId);if(floating)home();},options);
+  pad.addEventListener('pointerup',event=>{const owner=captures.has(event.pointerId);recognizer.end(event.pointerId,...point(event),now());release(event.pointerId);if(floating&&(!kids?.strength||owner))home();},options);
   for(const [slot,channel]of Object.entries(channels)){
     const node=nodes[slot];if(!node)continue;
     node.addEventListener('pointerdown',event=>{if(!node.disabled&&!node.hidden&&recognizer.begin(channel,event.pointerId,...point(event),node.getBoundingClientRect(),now())){event.preventDefault();onGesture();suppressed.set(node,now()+600);capture(node,event.pointerId);}},options);
@@ -184,7 +197,7 @@ export function createSoccerDesignInput({root,nodes,config,interaction,onGesture
     node.addEventListener('click',event=>{if(event.detail!==0||event.pointerType||!enabled||node.hidden||node.disabled||now()<(suppressed.get(node)||0))return;const rect=node.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,id=`assistive:${channel}`;if(recognizer.begin(channel,id,x,y,rect,now())){onGesture();recognizer.end(id,x,y,now());}},options);
     node.addEventListener('blur',()=>{if([...keys.values()].some(key=>key.node===node))reset();},options);
   }
-  for(const node of [pad,...Object.keys(channels).map(slot=>nodes[slot])].filter(Boolean))for(const type of ['pointercancel','lostpointercapture'])node.addEventListener(type,event=>{recognizer.cancelPointer(event.pointerId);release(event.pointerId);if(node===pad&&floating)home();},options);
+  for(const node of [pad,...Object.keys(channels).map(slot=>nodes[slot])].filter(Boolean))for(const type of ['pointercancel','lostpointercapture'])node.addEventListener(type,event=>{const owner=captures.has(event.pointerId);recognizer.cancelPointer(event.pointerId);release(event.pointerId);if(node===pad&&floating&&(!kids?.strength||owner))home();},options);
   function keyboardAction(event){
     if(event.target?.matches?.('input,select,textarea,[contenteditable=true]'))return null;
     if(event.target?.matches?.('button')){

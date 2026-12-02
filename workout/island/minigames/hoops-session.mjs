@@ -25,6 +25,10 @@ import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
 import {createHoopsV250Hud} from './hoops-v250-hud.mjs';
 import {hoopsV252Flags} from './hoops-v252.mjs';
 import {LEAK_FIX} from './leak-fix.mjs'; // v25.11: the 45 s load watchdog is cleared on exit (it kept every match closed while loading for 45 s)
+import {sportsHudOn,mountSportsHud,sportsHudCss,hoopsHudModel} from './sports-hud.mjs?v=island-v2-20261107-35';
+// ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
+import {kidsControls, hoopBalance, hoopControlContract, mountTouchCue} from './kids-controls.mjs?v=island-v2-20261107-35';
+const searchFor = ctx => ctx.kidsSearch ?? globalThis.location?.search;
 
 const PASS_HE={chest:'מסירת חזה',bounce:'מסירת קרקע',lob:'מסירה מעל הראש',jump:'מסירה בקפיצה',oop:'אלי-הופ'};
 const fmtClock=s=>{s=Math.max(0,s);if(s<60)return `${Math.floor(s)}.${Math.floor((s*10)%10)}`;const m=Math.floor(s/60);return `${m}:${String(Math.floor(s%60)).padStart(2,'0')}`;};
@@ -41,7 +45,8 @@ export function consumeHoopsInput(controls,snapshot){controls.setMode(controlMod
 
 export function startHoops(ctx){
  if(ctx.engine)ctx={...gameContext(ctx.engine,ctx.engine.data.config.minigames,ctx.seed>>>0,'streetSlam',ctx.level),...ctx};
- const balance=ctx.balance,t=ctx.t||(k=>k),seed=ctx.seed>>>0,stage=ctx.level||1;
+ const kids=kidsControls(searchFor(ctx));
+ const balance=hoopBalance(ctx.balance,kids),t=ctx.t||(k=>k),seed=ctx.seed>>>0,stage=ctx.level||1;
  const params=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
  const polish=readHoopsPolish(params);
  const storage=(()=>{try{return globalThis.localStorage;}catch{return null;}})();
@@ -55,7 +60,7 @@ export function startHoops(ctx){
  const v252=hoopsV252Flags(params);   // v25.2 interface fixes (hoops-v252.mjs): ?hoopsMeterPos=old, ?hoopsBtnPos=old
  const v250=hoopsV250Flags(params),basketReplay={lastWall:null,green:new Set()};let v250Hud=null;
  const engine=createHoopsEngine({config:balance,seed,teams:setup.teams,userTeam:0,profile,difficulty:setup.difficulty,assist:setup.assist,autopilot:params.get('hoopsAuto')==='1',aiVersion:params.get('hoopsAI')==='v1'?'v1':'v2',play:params.get('hoopsPlay')==='0'?false:(params.get('hoopsV249')==='0'||params.get('hoopsMotion249')==='0')&&balance.play?{...balance.play,motion:null}:undefined,
-  rimPhysics:polish.physics,impactDetails:polish.rim||polish.net||polish.audio,timeoutFeedback,v250:engineV250(v250),stopClips:engineStopClips(params)});
+  rimPhysics:polish.physics,impactDetails:polish.rim||polish.net||polish.audio,timeoutFeedback,kids,v250:engineV250(v250),stopClips:engineStopClips(params)});
  engine.setAutoSub(setup.autoSub!==false);
  let screens=null,roleLabels=null,kitPaused=false,selectedKit=null,view=null,controls=null,frame,last=0,paused=false,disposed=false,finished=false,prev=engine.snapshot(),cur=prev,error=null,stepsRun=0,replayOffer=0,dribbleClock=0,finalDisplay=0;
  const loop=createFixedLoop({dt:HOOPS_DT,maxFrame:balance.simulation.maxFrameSeconds,maxSteps:balance.simulation.maxStepsPerFrame});
@@ -120,6 +125,8 @@ export function startHoops(ctx){
  const stamina=node('div','hoops-stamina');stamina.setAttribute('role','progressbar');stamina.setAttribute('aria-label','סיבולת ספרינט · נגמרת אחרי כ-3.5 שניות ריצה וחוזרת לאט');stamina.setAttribute('aria-valuemin','0');stamina.setAttribute('aria-valuemax','100');
  const staminaTrack=node('span','hoops-stamina-track'),staminaFill=node('i'),staminaValue=node('bdi','hoops-stamina-value','100');staminaValue.dir='ltr';staminaTrack.append(staminaFill);stamina.append(staminaTrack,staminaValue);
  stageEl.append(bug,meter,grade,toast,stepEl,replayBtn,replayTag,benchPanel,loading,stamina);
+ // ?sportsHud=1: the arena board (sports-hud.mjs) over the stage; off = this HUD exactly as before.
+ const sportsHud=sportsHudOn()?mountSportsHud({stage:stageEl,screen:screenEl,sport:'hoops',doc,signal:abort.signal,cssHref:sportsHudCss}):null,sportsCourt=sportsHud?createCourt(balance.court):null;
  // ?hoopsLabels=all puts a position label over all ten players (old behaviour).
  // v25.0 quiet HUD: no floating labels at all (the ring and the arrow mark the child's player); ?hoopsLabels=team|all brings them back
  if(!v250.hud||params.get('hoopsLabels'))roleLabels=createHoopsRoleLabels(stageEl,{scope:params.get('hoopsLabels')==='all'?'all':'team'});
@@ -127,8 +134,8 @@ export function startHoops(ctx){
  screens=createHoopsScreens({stageEl,loading,teams:setup.teams,
   onOpen(){kitPaused=paused;session.setPaused(true);},onClose(){if(!disposed)session.setPaused(kitPaused);},
   onKit(kit,team){selectedKit={kit,team};view?.setKit(team,kit);}});
- controls=createHoopsControls({root,doc,config:{...balance.controls,doubleTap:(balance.play?.doubleTapMs??260)/1000},onEscape:()=>{const b=screenEl.querySelector('[data-action=game-pause]');if(b&&!paused)b.click();},icons:name=>hoopsIcon(name,doc),labels,basis:()=>view?view.screenBasis():{rx:1,rz:0,ux:0,uz:1}});
- root.classList.add('hoops-controls');controls.setEnabled(!paused);
+ controls=createHoopsControls({root,doc,kids,config:{...balance.controls,doubleTap:(balance.play?.doubleTapMs??260)/1000},onEscape:()=>{const b=screenEl.querySelector('[data-action=game-pause]');if(b&&!paused)b.click();},icons:name=>hoopsIcon(name,doc),labels,basis:()=>view?view.screenBasis():{rx:1,rz:0,ux:0,uz:1}});
+ root.classList.add('hoops-controls');mountTouchCue(root,kids);controls.setEnabled(!paused);
  if(v250.on)v250Hud=createHoopsV250Hud({stageEl,screenEl,doc,flags:v250,balance,controls,signal:abort.signal,icon:hoopsIcon,bug,v252});
  /** One input per fixed step: the buttons and the stick, plus a tap on a team-mate when there was one. */
  const readInput=()=>{const inp=consumeHoopsInput(controls,cur),tap=v250Hud?.takeTap();if(tap!=null)inp.passTo=tap;return inp;};
@@ -142,7 +149,7 @@ export function startHoops(ctx){
 
  let loadStart=0,loadTimer=null;
  function fail(reason){
-  if(disposed)return;clearTimeout(loadTimer);saveGameReport('hoops',{status:'failed',ms:loadStart?performance.now()-loadStart:undefined,lines:['failed: '+reason]});error=reason;loading.hidden=false;loading.replaceChildren();loading.classList.add('failed');loading.setAttribute('role','alert');
+  if(disposed)return;clearTimeout(loadTimer);if(!kids)saveGameReport('hoops',{status:'failed',ms:loadStart?performance.now()-loadStart:undefined,lines:['failed: '+reason]});error=reason;loading.hidden=false;loading.replaceChildren();loading.classList.add('failed');loading.setAttribute('role','alert');
   // icons only on the game screen: the reason is read out by screen readers, not printed
   loading.setAttribute('aria-label',t('hoops.unavailable'));loading.append(hoopsIcon('warning',doc));
   const retry=node('button','hoops-retry');retry.type='button';retry.dataset.action='hoops-retry';retry.setAttribute('aria-label',t('hoops.retry'));retry.append(hoopsIcon('retry',doc));
@@ -161,10 +168,10 @@ export function startHoops(ctx){
   const assetBase=new URL('../',import.meta.url);
   const quality=ctx.lite?0:Number(params.get('hoopsQuality')||setup.quality||2);
   const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-35');
-  Promise.all([viewModule,loadHoopsControlsProfile({signal:abort.signal}),loadHoopsTactics()]).then(([m,profile,tactics])=>{if(disposed)return null;controls.setProfile(profile);engine.setTacticsData(tactics);cur=engine.snapshot();prev=cur;const characterVersion=Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1);return m.createHoopsView(canvas,{...balance,assets:{...balance.assets,characterVersion},view:{...balance.view,preserve:dev}},{court,teams:setup.teams,quality,assetBase,polish,isAborted:()=>disposed,onFeelAudio:(name,options)=>audio.play(name,options),onProgress:p=>ringEl.style.setProperty('--p',String(p))});}).then(loaded=>{
+  Promise.all([viewModule,loadHoopsControlsProfile({signal:abort.signal}),loadHoopsTactics()]).then(([m,profile,tactics])=>{if(disposed)return null;controls.setProfile(hoopControlContract(profile,kids));engine.setTacticsData(tactics);cur=engine.snapshot();prev=cur;const characterVersion=Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1);return m.createHoopsView(canvas,{...balance,assets:{...balance.assets,characterVersion},view:{...balance.view,preserve:dev}},{court,teams:setup.teams,quality,assetBase,polish,isAborted:()=>disposed,onFeelAudio:(name,options)=>audio.play(name,options),onProgress:p=>ringEl.style.setProperty('--p',String(p))});}).then(loaded=>{
    if(!loaded)return;
    if(disposed){loaded.dispose();return;}
-   clearTimeout(loadTimer);saveGameReport('hoops',{status:'ready',ms:performance.now()-loadStart,lines:['characters v'+(Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1))]});view=loaded;if(selectedKit)view.setKit(selectedKit.team,selectedKit.kit);const r=stageEl.getBoundingClientRect();view.resize(r.width,r.height,devicePixelRatio||1);loading.hidden=true;last=0;loop.reset();
+   clearTimeout(loadTimer);if(!kids)saveGameReport('hoops',{status:'ready',ms:performance.now()-loadStart,lines:['characters v'+(Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1))]});view=loaded;if(selectedKit)view.setKit(selectedKit.team,selectedKit.kit);const r=stageEl.getBoundingClientRect();view.resize(r.width,r.height,devicePixelRatio||1);loading.hidden=true;last=0;loop.reset();
    if(frame===undefined)frame=requestAnimationFrame(tick);
   }).catch(e=>fail(String(e?.message||e)));
  }
@@ -260,6 +267,7 @@ export function startHoops(ctx){
   setHidden(replayBtn,!(now<replayOffer&&!view?.replaying));setHidden(replayTag,!view?.replaying);if(v250.hud)setData(screenEl,'hoopsReplaying',String(!!view?.replaying));
   if(s.phase!=='timeout'&&!benchPanel.hidden&&(childBench||timeoutFeedback||s.phase==='live'))benchPanel.hidden=true;
   setData(screenEl,'hoopsPhase',s.phase);
+  if(sportsHud)sportsHud.update(hoopsHudModel(s,me,{clock:c,balance,rim:me&&sportsCourt.rim(s.dir[me.team]),project:view&&((x,y,z)=>view.project(x,y,z))}));
  }
 
  function tick(now){
