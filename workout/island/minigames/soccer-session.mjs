@@ -36,6 +36,9 @@ import {applySoccerV249View,soccerHud249Enabled,soccerCueShown,SOCCER_V249} from
 import {applySoccerV250View,soccerTap250Enabled,soccerTapMate,soccerIsTap} from './soccer-r250.mjs';
 import {applyReadablePlayersSoccer} from './readable-players.mjs';
 import {adaptSoccer} from './adaptive-ease.mjs?v=island-v2-20261107-35';
+// ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
+import {kidsControls, soccerControlContract, soccerStickConfig, mountTouchCue} from './kids-controls.mjs?v=island-v2-20261107-35';
+const searchFor = ctx => ctx.kidsSearch ?? globalThis.location?.search;
 
 /** Native focused buttons support the same hold/release contract as touch.
  * This adapter is soccer-only; the shared pointer/arrow controls stay separate. */
@@ -76,13 +79,15 @@ export function soccerActionLabels(state,config){
 
 /** Uses the island's modal/result lifecycle; owns only this round's renderer and input. */
 export function startSoccer(ctx) {
+  const kids=kidsControls(searchFor(ctx));
   const {balance:sourceBalance,canvas,controls,status,t}=ctx,fullOn=!ctx.drill&&soccerFullEnabled(),teamsKey=fullOn?'11':resolveSoccerTeams(undefined,SOCCER_PRODUCT_TEAMS);
   const balance=applyReadablePlayersSoccer(applySoccerV250View(applySoccerV249View(applySoccerControlV23(applySoccerPitchV23(expandSoccerConfig(fullOn?applySoccerFull(sourceBalance):applySoccerTeams(sourceBalance,teamsKey)))),ctx.drill?{enabled:false,look:false}:{}),ctx.drill?{enabled:false,saveReplay:false}:{}),ctx.drill?{enabled:false}:{}),hud249=!ctx.drill&&soccerHud249Enabled();
+  balance.controls=soccerStickConfig(balance.controls,kids);
   const defaults=gameContext(ctx.engine,ctx.engine.data.config.minigames,ctx.seed??0,'soccer',ctx.level);
   const context={...defaults,...ctx},seed=context.seed>>>0,viewConfig=withSoccerV7Kits(soccerViewConfig(context,balance)),{team,opponent}=viewConfig;
-  let model=(context.drill?createSoccerDrill:createSoccer)({config:context.drill?balance:adaptSoccer(balance,context.difficulty,ctx.adaptive),kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill});
+  let model=(context.drill?createSoccerDrill:createSoccer)({config:context.drill?balance:adaptSoccer(balance,context.difficulty,ctx.adaptive),kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill,kids});
   let storage;try{storage=globalThis.localStorage;}catch{}
-  const telemetry=context.drill?null:createSoccerTelemetry({teams:teamsKey,stage:context.level,difficulty:context.difficulty,pitch:[balance.pitch.length,balance.pitch.width]});
+  const telemetry=context.drill||kids?null:createSoccerTelemetry({teams:teamsKey,stage:context.level,difficulty:context.difficulty,pitch:[balance.pitch.length,balance.pitch.width]});
   // soccerShow v1 (M4 broadcast): the view holds the model during the replay and the celebration, the audio gets the home/rival goal crowd and the swell.
   const showOn=soccerShowEnabled(balance.show?.version),audio=createSoccerDesignAudio({storage,pitchLength:balance.pitch.length,show:showOn});
   // Air v23 (soccer-v23.mjs): with the ball the switch slot is "הגבהה" (a high pass, like the lofted-kick button of mobile football games:
@@ -102,6 +107,7 @@ export function startSoccer(ctx) {
   /** A short plain-text report of what the match loaded (saved for the soccer menu's
    * "last load report", so a phone test can be pasted into the chat). */
   function saveLoadReport(){
+    if(kids)return;
     try{
       const r=view?.report?.();if(!r)return;
       const lines=[`island ${new URL(import.meta.url).searchParams.get('v')||'dev'} · ${new Date().toISOString()}`,`assets ${r.assetStatus} · characters ${r.characters} · scene ${r.scene} · ${r.ms} ms · quality ${r.quality}`,`screen ${innerWidth}x${innerHeight} @${devicePixelRatio} · webgl2 ${r.webgl2} · gpu ${r.gpu||'?'}`,`ua ${navigator.userAgent}`];
@@ -143,7 +149,7 @@ export function startSoccer(ctx) {
     const keyName=code=>code==='Space'?'Space':code?.startsWith('Shift')?'Shift':code?.replace(/^Key/,'')||'';
     const labelNode=(node,label,key)=>{const name=element('span','soccer-action-label',label),hint=element('kbd','soccer-action-key',keyName(key));hint.setAttribute('aria-hidden','true');node.append(name,hint);node.setAttribute('aria-keyshortcuts',keyName(key));};
     labelNode(sprint,t('soccer.sprint'),balance.controls.sprintKeys[0]);labelNode(swap,t('minigame.soccer.switch'),balance.controls.switchKey);
-    actions.append(shoot,pass,sprint,swap);controls.classList.add('soccer-controls');
+    actions.append(shoot,pass,sprint,swap);controls.classList.add('soccer-controls');mountTouchCue(controls,kids);
     // Floating stick: the whole lower-left of the screen is the touch pad (the stick appears under the thumb).
     const pad=element('div','soccer-stick-pad');pad.setAttribute('aria-hidden','true');controls.append(pad,zone,actions);
     for(const node of [shoot,pass,sprint,swap])node.disabled=true;
@@ -335,8 +341,8 @@ export function startSoccer(ctx) {
     // Kickoff waits for the approved athletes; no old figure is shown meanwhile.
     const loader=element('div','soccer-loading');loader.setAttribute('role','status');loader.setAttribute('aria-label',t('soccer.loading'));canvas.after(loader);
     void loadSoccerDesignContracts().then(data=>{
-      if(disposed)return;contracts=sportsHud?sportsHudSoccerContract(data):data;model.setDesignTactics?.(data.tactics);
-      input=createSoccerDesignInput({root:controls,nodes,config:balance.controls,interaction:data.interaction,onGesture:()=>void audio.unlock(),onCancel:()=>model.clearInput(),autoAim});
+      if(disposed)return;data=soccerControlContract(data,kids);contracts=sportsHud?sportsHudSoccerContract(data):data;model.setDesignTactics?.(data.tactics);
+      input=createSoccerDesignInput({root:controls,nodes,config:balance.controls,interaction:data.interaction,onGesture:()=>void audio.unlock(),onCancel:kind=>kind?model.cancelTouchAction?.(kind):model.clearInput(),autoAim,kids});
       input.setHanded(handed);contractsReady=true;layoutControls();mode='';updateHud();
     }).catch(error=>{
       if(disposed)return;contractsError=String(error?.message||error);contractsReady=false;input?.setEnabled(false);
