@@ -45,6 +45,8 @@ PROBE = r"""
   globalThis.__bbReseed = () => { seed = 1234567; };
   Math.random = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   globalThis.__bbScene = null;
+  // the measured device tier: 'ok' (the container under load can measure 'low', which starts every game in its light version)
+  try { localStorage.setItem('island.quality.auto', JSON.stringify({tier: 'ok', fps: 60, at: Date.now()})); } catch {}
   globalThis.__bbProbe = (renderer, scene) => { if (scene && scene.isScene) { const c = renderer.domElement; if (c && c.closest && !c.closest('.game-screen')) return; globalThis.__bbScene = scene; globalThis.__bbRenderer = renderer; } };
   const r = v => Math.round(v * 1e5);
   const fnv = (h, n) => { h ^= n & 0xffffffff; return Math.imul(h, 16777619) >>> 0; };
@@ -205,7 +207,7 @@ def open_page(browser, origin, query):
     errors, requests = [], set()
     page.on("pageerror", lambda e: errors.append(str(e).splitlines()[0]))
     page.on("request", lambda r: requests.add(urlsplit(r.url).path.replace("/workout/island/", "")) if urlsplit(r.url).path.startswith("/workout/island/") else None)
-    page.goto(f"{origin}/workout/island/?dev=1&quality=high&autoIdleMs=86400000&loadStuckMs=100000000{query}", wait_until="domcontentloaded")
+    page.goto(f"{origin}/workout/island/?dev=1&autoIdleMs=86400000&loadStuckMs=100000000{query}", wait_until="domcontentloaded")
     page.wait_for_function("() => window.__island?.view.metrics().avatarLoaded")
     page.evaluate("""() => { const {engine, ui, games} = __island; engine.setAvatar({name:'בדיקה', created:true}); engine.skipTutorial();
       games.sound.setMuted(true); ui.closeModal(); }""")
@@ -215,7 +217,8 @@ def open_page(browser, origin, query):
 def hoops_hold(page):
     """Fake clock (no animation frame runs unless advanced), launch, the dev hold set at the session's first appearance, then the view
     loads on 1 ms clock steps. Returns True when the hold was set before any frame could step the engine."""
-    page.clock.install(time=1798761600000)  # one fixed date: a session seed may come from the clock
+    page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
+    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('streetSlam')) engine.state.instructionsSeen.push('streetSlam');
       games.launch('streetSlam', undefined, 1); const s = games.current?.session; if (s?.debug) { s.debug.hold = true; globalThis.__bbHeldEarly = !s.debug.view; } }""")
@@ -232,10 +235,22 @@ def hoops_hold(page):
     return page.evaluate("globalThis.__bbHeldEarly === true")
 
 
+def open_hoops(browser, origin, query, tries=4):
+    """open_page + hoops_hold, again on a fresh page while the match came up in its light version (a load the rescue watch counted as
+    failed on this loaded machine): the comparison needs the same full-quality athlete bodies in every run. Returns the attempts used."""
+    for attempt in range(1, tries + 1):
+        context, page, errors, requests = open_page(browser, origin, query)
+        early = hoops_hold(page)
+        if page.evaluate("() => __island.games.current.session.debug.view.metrics().athleteBody === true"):
+            return context, page, errors, requests, early, attempt
+        print("light version on attempt", attempt, errors[:3], page.evaluate("() => Object.entries(localStorage).filter(([k]) => /report/i.test(k)).map(([k, v]) => k + '=' + v.slice(0, 400))"), flush=True)
+        context.close()
+    raise RuntimeError("basketball stayed in its light version after %d attempts" % tries)
+
+
 def run_hoops(browser, origin, query, out, label, shots):
-    context, page, errors, requests = open_page(browser, origin, query)
     # the dev hold before the first frame: the engine only moves through debug.step()
-    early = hoops_hold(page)
+    context, page, errors, requests, early, attempts = open_hoops(browser, origin, query)
     page.evaluate("() => __island.games.current.session.debug.render()")
     page.evaluate("__bbReseed()")  # async loads may have drawn a different count of random numbers: same sequence from here
     res = page.evaluate(HOOPS_STEP, {"n": STEPS, "every": 20, "track": True})
@@ -252,7 +267,8 @@ def run_hoops(browser, origin, query, out, label, shots):
 
 def run_soccer(browser, origin, query, out, label, shots):
     context, page, errors, requests = open_page(browser, origin, query)
-    page.clock.install(time=1798761600000)  # one fixed date: a session seed may come from the clock
+    page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
+    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('soccer')) engine.state.instructionsSeen.push('soccer');
       games.launch('soccer', undefined, 1); }""")
@@ -293,6 +309,64 @@ def run_soccer(browser, origin, query, out, label, shots):
     return res
 
 
+REPLAY_DRAW = r"""
+({snaps}) => {
+  // the same snapshot list through this page's view; every 10th frame a hash, and for each selected class change (by the shown clip names)
+  // the velocity jump across the change and the largest frame step over the next 20 frames, on the same instances in every variant
+  const v = __island.games.current.session.debug.view, out = {hashes: [], seams: []};
+  const qOf = b => [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
+  const ang = (a, b) => 2 * Math.acos(Math.min(1, Math.abs(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3])));
+  const SEL = (a, b) => { if (!a || !b || a === b) return null; const gait = /^(walk|jog|run|sprint)$/.test(b);
+    if (gait && /^idle(_ready)?$/.test(a)) return 'ready-run'; if (gait && (/^layup_(left|right)$/.test(a) || /^v8:pass_/.test(a))) return 'action-run';
+    if (/^dribble:/.test(a) && /^layup_(left|right)$/.test(b)) return 'dribble-shot'; return null; };
+  const hist = new Map(); let prev = JSON.parse(snaps[0]);
+  for (let i = 0; i < snaps.length; i++) {
+    const cur = JSON.parse(snaps[i]); v.render(prev, cur, 1, 1/60); prev = cur;
+    if (i % 10 === 9) out.hashes.push(__bbHash());
+    for (const [id, av] of v.avatars) {
+      if (!av.root.visible) { hist.delete(id); continue; }
+      const bones = av.__bb || (av.__bb = __bbBones(av.root)), h = hist.get(id) || [];
+      h.push({state: av.motionState, quats: Object.values(bones).map(qOf), i}); if (h.length > 40) h.shift(); hist.set(id, h);
+      if (h.length >= 24) { const k = h.length - 21, cls = SEL(h[k - 1].state, h[k].state);
+        if (cls) { const vel = j => h[j].quats.map((q, b) => ang(h[j - 1].quats[b], q) * 60); const vb = vel(k - 1), va = vel(k);
+          let jump = 0; for (let b = 0; b < vb.length; b++) jump = Math.max(jump, Math.abs(va[b] - vb[b]));
+          let peak = 0; for (let j = k; j < h.length; j++) peak = Math.max(peak, ...h[j].quats.map((q, b) => ang(h[j - 1].quats[b], q)));
+          out.seams.push({id, cls, from: h[k - 1].state, to: h[k].state, frame: h[k].i, velJumpDegS: +(jump * 180 / Math.PI).toFixed(1), peakStepDeg: +(peak * 180 / Math.PI).toFixed(2)}); } }
+    }
+  }
+  return out;
+}
+"""
+
+
+def replay_identity(browser, servers, game, n, out, extra=()):
+    """View-only identity: one page records `n` engine snapshots (engine stepped without drawing); every page (main, off, off2) then draws
+    that same snapshot list through its own view (dt 1/60, alpha 1) and hashes the players and the ball every 10 frames. The engine is
+    the same code on both sides; every change of this branch is in the view, so this isolates it from any engine timing."""
+    origin = f"http://127.0.0.1:{servers['branch'].server_port}"
+    if game == "streetSlam":
+        context, page, errors, _, _, _ = open_hoops(browser, origin, "")
+        snaps = page.evaluate("n => { const d = __island.games.current.session.debug, out = []; for (let i = 0; i < n; i++) out.push(JSON.stringify(d.step(1))); return out; }", n)
+    context.close()
+    rows = {}
+    variants = [("main", "main", ""), ("off", "branch", ""), ("off2", "branch", "")] + [(l, "branch", q) for l, q in extra]
+    for label, server, query in variants:
+        origin = f"http://127.0.0.1:{servers[server].server_port}"
+        context, page, errs, _, _, attempts = open_hoops(browser, origin, query)
+        page.evaluate("__bbReseed()")
+        load = page.evaluate("() => { const v = __island.games.current.session.debug.view, m = v.metrics(); return {athleteBody: m.athleteBody, motionSource: m.motionSource, quality: m.quality, v8: m.v8, blendAvatars: [...v.avatars.values()].filter(a => a.motionBlend).length, footAvatars: [...v.avatars.values()].filter(a => a.footContact).length}; }")
+        got = page.evaluate(REPLAY_DRAW, {"snaps": snaps})
+        blends = page.evaluate("() => [...__island.games.current.session.debug.view.avatars.values()].map(a => a.motionBlend?.stats).filter(Boolean).reduce((s, x) => { s.started += x.started; s.finished += x.finished; s.interrupted += x.interrupted; for (const [k, c] of Object.entries(x.byClass)) s.byClass[k] = (s.byClass[k] || 0) + c; return s; }, {started: 0, finished: 0, interrupted: 0, byClass: {}})")
+        print(label, load, blends, len(got["seams"]), flush=True)
+        rows[label] = {"hashes": got["hashes"], "seams": got["seams"], "errors": errs, "load": load, "blends": blends}
+        context.close()
+    res = {k: {"errors": v["errors"], "load": v["load"], "blends": v["blends"], "seams": v["seams"], "hashesEqualMain": v["hashes"] == rows["main"]["hashes"], "samples": len(v["hashes"]),
+               "firstDiff": next((i for i, (a, b) in enumerate(zip(v["hashes"], rows["main"]["hashes"])) if a != b), None), "hashes": v["hashes"]} for k, v in rows.items()}
+    (out / f"replay-identity-{game}.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ("hashes", "seams")} for k, v in res.items()}))
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ISLAND / "verification/blend-ball-v25-12"))
@@ -300,6 +374,8 @@ def main():
     ap.add_argument("--games", default="streetSlam,soccer")
     ap.add_argument("--labels", default="")
     ap.add_argument("--steps", type=int, default=STEPS)
+    ap.add_argument("--replay", action="store_true", help="view-only identity on one recorded snapshot list (basketball)")
+    ap.add_argument("--replay-flags", action="store_true", help="also draw the snapshot list with the flags on (the hash must then differ)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -313,6 +389,12 @@ def main():
     }
     only = set(filter(None, args.labels.split(",")))
     globals()["STEPS"] = args.steps
+    if args.replay:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=args.chrome, args=FLAGS)
+            replay_identity(browser, servers, "streetSlam", args.steps, out, [("blend", "&motionBlend=1"), ("feel", "&ballFeel=1"), ("feet", "&hoopsFootContact=1"), ("both+feet", "&motionBlend=1&ballFeel=1&hoopsFootContact=1")] if args.replay_flags else ())
+            browser.close()
+        return
     report = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chrome, args=FLAGS)

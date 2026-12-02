@@ -25,7 +25,7 @@ CAM = r"""
 ({kind, id}) => {
   const d = __island.games.current.session.debug, v = d.view;
   let x, y, z;
-  if (kind === 'player') { const av = v.avatars.get(id); const p = av.root.position; x = p.x; y = 1.0; z = p.z; v.setCameraOverride({x: x + 1.2, y: 1.7, z: z - 4.2}, {x, y, z}, 40); }
+  if (kind === 'player') { const av = v.avatars.get(id); const p = av.root.position; x = p.x; y = 1.0; z = p.z; v.setCameraOverride({x: x + 1.0, y: 1.5, z: z - 4.0}, {x, y, z}, 26); }
   else { let ball = null; __bbScene.traverse(o => { if (o.name === 'broadcast-basketball') ball = o; }); const w = ball.getWorldPosition(ball.position.clone()); x = w.x; y = w.y; z = w.z;
     v.setCameraOverride({x: x + .4, y: y + .7, z: z - 3.0}, {x, y, z}, 42); }
 }
@@ -33,8 +33,7 @@ CAM = r"""
 
 
 def frames_hoops(browser, origin, query, plan, step_every=2, count=8):
-    context, page, errors, _ = bb.open_page(browser, origin, query)
-    bb.hoops_hold(page)
+    context, page, errors, _, _, _ = bb.open_hoops(browser, origin, query)
     page.evaluate("() => __island.games.current.session.debug.render()")
     shots, found = {}, {}
 
@@ -79,7 +78,8 @@ def frames_hoops(browser, origin, query, plan, step_every=2, count=8):
 
 def frames_soccer(browser, origin, query, count=8):
     context, page, errors, _ = bb.open_page(browser, origin, query)
-    page.clock.install(time=1798761600000)  # one fixed date: a session seed may come from the clock
+    page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
+    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('soccer')) engine.state.instructionsSeen.push('soccer'); games.launch('soccer', undefined, 1); }""")
     for _ in range(4000):
@@ -94,7 +94,7 @@ def frames_soccer(browser, origin, query, count=8):
     # a hard shot towards the +x goal from 16 m (test setup only: the ball's state is placed, the simulation then plays it)
     for name, setup in (("soccer-shot", "{x: 30, y: .3, z: -4, vx: 26, vy: 2.2, vz: 3}"), ("soccer-goal", "{x: 46, y: .8, z: 1, vx: 24, vy: 1.6, vz: 0}")):
         page.evaluate("() => { const s = __island.games.current.session.debug.model.getState(); for (const p of s.players) p.cooldown = 1.5;"
-                      f" Object.assign(s.ball, {setup}, {{owner: null, curve: 0, flight: true}}); s.event = {{id: ++s.eventId, type: 'shot', team: 0, player: 0, power: 1}}; }}")
+                      f" Object.assign(s.ball, {setup}, {{owner: null, curve: 0}}); s.event = {{id: ++s.eventId, type: 'shot', team: 0, player: 0, power: 1}}; }}")
         pics = []
         for _ in range(count):
             page.clock.run_for(60)
@@ -103,7 +103,7 @@ def frames_soccer(browser, origin, query, count=8):
         for _ in range(150):
             page.clock.run_for(20)
     # a throw-in: the ball over the touchline; the strip starts when the thrower's v24 clip hands over to his idle (the blend, with the flag)
-    page.evaluate("() => { const s = __island.games.current.session.debug.model.getState(); Object.assign(s.ball, {x: 10, y: .2, z: 60, vx: 0, vy: 0, vz: 8}, {owner: null, curve: 0, flight: false}); }")
+    page.evaluate("() => { const s = __island.games.current.session.debug.model.getState(); Object.assign(s.ball, {x: 10, y: .2, z: 60, vx: 0, vy: 0, vz: 8}, {owner: null, curve: 0}); }")
     seen, info = False, None
     for _ in range(900):
         page.clock.run_for(20)
