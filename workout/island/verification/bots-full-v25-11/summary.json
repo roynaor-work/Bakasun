@@ -1,0 +1,732 @@
+{
+ "metadata": {
+  "baseCommit": "c59996e92114cbe2f5d1d7dae6c311126e6bef71",
+  "baseRelease": "island-v2-20261107-30",
+  "engineCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "release": "island-v2-20261107-34",
+  "toolFingerprint": "f34c2176e05f37f1b66c5c38d8016f42611504917d69923b5a99f9fadd9b6e79",
+  "repeatReady": true,
+  "browser": "153.0.8010.12",
+  "mode": "full",
+  "requestedRuns": 20,
+  "seed": 1,
+  "generatedAt": "2026-12-02T08:17:06.450Z",
+  "gameNames": {
+   "soccer": "כדורגל",
+   "tennis": "טניס",
+   "streetSlam": "כדורסל",
+   "alpineRush": "סקי",
+   "islandRacing": "מרוצים",
+   "navalDuel": "ספינות",
+   "fireRescue": "כיבוי אש",
+   "alienDefense": "הגנה מחייזרים",
+   "boarDefense": "אי החזירים"
+  }
+ },
+ "totals": {
+  "trials": 360,
+  "valid": 360,
+  "wins": 272,
+  "errors": 0,
+  "rate": 0.7555555555555555
+ },
+ "cells": [
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 1,
+   "age": 7,
+   "n": 20,
+   "wins": 19,
+   "rate": 0.95,
+   "wilson": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "blocks": [
+    0.8,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0.19999999999999996,
+   "unstable": false,
+   "outcomes": {
+    "win": 19,
+    "loss": 1
+   },
+   "medianWinSeconds": 8.583,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 19,
+    "n": 20,
+    "rate": 0.95,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 1,
+   "age": 9,
+   "n": 20,
+   "wins": 20,
+   "rate": 1,
+   "wilson": [
+    0.8388698745050667,
+    1
+   ],
+   "blocks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0,
+   "unstable": false,
+   "outcomes": {
+    "win": 20
+   },
+   "medianWinSeconds": 8.583,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 20,
+    "n": 20,
+    "rate": 1,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": "too-easy"
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 1,
+   "age": 12,
+   "n": 20,
+   "wins": 20,
+   "rate": 1,
+   "wilson": [
+    0.8388698745050667,
+    1
+   ],
+   "blocks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0,
+   "unstable": false,
+   "outcomes": {
+    "win": 20
+   },
+   "medianWinSeconds": 8.583,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 20,
+    "n": 20,
+    "rate": 1,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": "too-easy"
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 2,
+   "age": 7,
+   "n": 20,
+   "wins": 15,
+   "rate": 0.75,
+   "wilson": [
+    0.5312949900419365,
+    0.888139947210597
+   ],
+   "blocks": [
+    0.4,
+    0.8,
+    1,
+    0.8
+   ],
+   "blockSpread": 0.6,
+   "unstable": true,
+   "outcomes": {
+    "win": 15,
+    "loss": 5
+   },
+   "medianWinSeconds": 9.983,
+   "quick": {
+    "wins": 1,
+    "n": 3,
+    "rate": 0.3333333333333333
+   },
+   "codexFull": {
+    "wins": 15,
+    "n": 20,
+    "rate": 0.75,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 2,
+   "age": 9,
+   "n": 20,
+   "wins": 19,
+   "rate": 0.95,
+   "wilson": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "blocks": [
+    0.8,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0.19999999999999996,
+   "unstable": false,
+   "outcomes": {
+    "win": 19,
+    "loss": 1
+   },
+   "medianWinSeconds": 9.983,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 19,
+    "n": 20,
+    "rate": 0.95,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 2,
+   "age": 12,
+   "n": 20,
+   "wins": 18,
+   "rate": 0.9,
+   "wilson": [
+    0.6989617935882066,
+    0.9721341060158468
+   ],
+   "blocks": [
+    1,
+    0.8,
+    0.8,
+    1
+   ],
+   "blockSpread": 0.19999999999999996,
+   "unstable": false,
+   "outcomes": {
+    "win": 18,
+    "loss": 2
+   },
+   "medianWinSeconds": 9.983,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 18,
+    "n": 20,
+    "rate": 0.9,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 3,
+   "age": 7,
+   "n": 20,
+   "wins": 10,
+   "rate": 0.5,
+   "wilson": [
+    0.2992949144298199,
+    0.7007050855701801
+   ],
+   "blocks": [
+    0.6,
+    0.4,
+    0.6,
+    0.4
+   ],
+   "blockSpread": 0.19999999999999996,
+   "unstable": false,
+   "outcomes": {
+    "loss": 10,
+    "win": 10
+   },
+   "medianWinSeconds": 11.7,
+   "quick": {
+    "wins": 2,
+    "n": 3,
+    "rate": 0.6666666666666666
+   },
+   "codexFull": {
+    "wins": 10,
+    "n": 20,
+    "rate": 0.5,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 3,
+   "age": 9,
+   "n": 20,
+   "wins": 6,
+   "rate": 0.3,
+   "wilson": [
+    0.14547527396899385,
+    0.5189767762289793
+   ],
+   "blocks": [
+    0.6,
+    0,
+    0.2,
+    0.4
+   ],
+   "blockSpread": 0.6,
+   "unstable": true,
+   "outcomes": {
+    "win": 6,
+    "loss": 14
+   },
+   "medianWinSeconds": 11.7,
+   "quick": {
+    "wins": 2,
+    "n": 3,
+    "rate": 0.6666666666666666
+   },
+   "codexFull": {
+    "wins": 6,
+    "n": 20,
+    "rate": 0.3,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alpineRush",
+   "name": "סקי",
+   "stage": 3,
+   "age": 12,
+   "n": 20,
+   "wins": 13,
+   "rate": 0.65,
+   "wilson": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "blocks": [
+    1,
+    0.6,
+    0.4,
+    0.6
+   ],
+   "blockSpread": 0.6,
+   "unstable": true,
+   "outcomes": {
+    "win": 13,
+    "loss": 7
+   },
+   "medianWinSeconds": 11.7,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 13,
+    "n": 20,
+    "rate": 0.65,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 1,
+   "age": 7,
+   "n": 20,
+   "wins": 19,
+   "rate": 0.95,
+   "wilson": [
+    0.7638641064874331,
+    0.9911187805671268
+   ],
+   "blocks": [
+    1,
+    0.8,
+    1,
+    1
+   ],
+   "blockSpread": 0.19999999999999996,
+   "unstable": false,
+   "outcomes": {
+    "win": 19,
+    "loss": 1
+   },
+   "medianWinSeconds": 126.567,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 19,
+    "n": 20,
+    "rate": 0.95,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 1,
+   "age": 9,
+   "n": 20,
+   "wins": 20,
+   "rate": 1,
+   "wilson": [
+    0.8388698745050667,
+    1
+   ],
+   "blocks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0,
+   "unstable": false,
+   "outcomes": {
+    "win": 20
+   },
+   "medianWinSeconds": 96.11699999999999,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 20,
+    "n": 20,
+    "rate": 1,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": "too-easy"
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 1,
+   "age": 12,
+   "n": 20,
+   "wins": 20,
+   "rate": 1,
+   "wilson": [
+    0.8388698745050667,
+    1
+   ],
+   "blocks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0,
+   "unstable": false,
+   "outcomes": {
+    "win": 20
+   },
+   "medianWinSeconds": 83.73349999999999,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 20,
+    "n": 20,
+    "rate": 1,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": "too-easy"
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 15,
+   "age": 7,
+   "n": 20,
+   "wins": 14,
+   "rate": 0.7,
+   "wilson": [
+    0.4810232237710206,
+    0.854524726031006
+   ],
+   "blocks": [
+    0.6,
+    0.6,
+    0.6,
+    1
+   ],
+   "blockSpread": 0.4,
+   "unstable": false,
+   "outcomes": {
+    "loss": 6,
+    "win": 14
+   },
+   "medianWinSeconds": 162.91649999999998,
+   "quick": {
+    "wins": 1,
+    "n": 3,
+    "rate": 0.3333333333333333
+   },
+   "codexFull": {
+    "wins": 14,
+    "n": 20,
+    "rate": 0.7,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 15,
+   "age": 9,
+   "n": 20,
+   "wins": 15,
+   "rate": 0.75,
+   "wilson": [
+    0.5312949900419365,
+    0.888139947210597
+   ],
+   "blocks": [
+    0.8,
+    1,
+    0.6,
+    0.6
+   ],
+   "blockSpread": 0.4,
+   "unstable": false,
+   "outcomes": {
+    "win": 15,
+    "loss": 5
+   },
+   "medianWinSeconds": 139.4,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 15,
+    "n": 20,
+    "rate": 0.75,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 15,
+   "age": 12,
+   "n": 20,
+   "wins": 20,
+   "rate": 1,
+   "wilson": [
+    0.8388698745050667,
+    1
+   ],
+   "blocks": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "blockSpread": 0,
+   "unstable": false,
+   "outcomes": {
+    "win": 20
+   },
+   "medianWinSeconds": 125.0665,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 20,
+    "n": 20,
+    "rate": 1,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": "too-easy"
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 30,
+   "age": 7,
+   "n": 20,
+   "wins": 3,
+   "rate": 0.15,
+   "wilson": [
+    0.05236779195949584,
+    0.36042329588695743
+   ],
+   "blocks": [
+    0,
+    0.4,
+    0.2,
+    0
+   ],
+   "blockSpread": 0.4,
+   "unstable": false,
+   "outcomes": {
+    "loss": 17,
+    "win": 3
+   },
+   "medianWinSeconds": 239,
+   "quick": {
+    "wins": 0,
+    "n": 3,
+    "rate": 0
+   },
+   "codexFull": {
+    "wins": 3,
+    "n": 20,
+    "rate": 0.15,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 30,
+   "age": 9,
+   "n": 20,
+   "wins": 7,
+   "rate": 0.35,
+   "wilson": [
+    0.18118954786794464,
+    0.5671494897805354
+   ],
+   "blocks": [
+    0.4,
+    0.2,
+    0.4,
+    0.4
+   ],
+   "blockSpread": 0.2,
+   "unstable": false,
+   "outcomes": {
+    "loss": 13,
+    "win": 7
+   },
+   "medianWinSeconds": 193.433,
+   "quick": {
+    "wins": 1,
+    "n": 3,
+    "rate": 0.3333333333333333
+   },
+   "codexFull": {
+    "wins": 7,
+    "n": 20,
+    "rate": 0.35,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  },
+  {
+   "game": "alienDefense",
+   "name": "הגנה מחייזרים",
+   "stage": 30,
+   "age": 12,
+   "n": 20,
+   "wins": 14,
+   "rate": 0.7,
+   "wilson": [
+    0.4810232237710206,
+    0.854524726031006
+   ],
+   "blocks": [
+    0.8,
+    0.8,
+    0.6,
+    0.6
+   ],
+   "blockSpread": 0.20000000000000007,
+   "unstable": false,
+   "outcomes": {
+    "win": 14,
+    "loss": 6
+   },
+   "medianWinSeconds": 182.5,
+   "quick": {
+    "wins": 3,
+    "n": 3,
+    "rate": 1
+   },
+   "codexFull": {
+    "wins": 14,
+    "n": 20,
+    "rate": 0.7,
+    "seedFlips": 0,
+    "paired": 20
+   },
+   "flag": null
+  }
+ ]
+}
