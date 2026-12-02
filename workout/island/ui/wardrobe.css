@@ -1,0 +1,31 @@
+/* Wardrobe (?wardrobe=1 only; loaded with ui/wardrobe.mjs). */
+.wardrobe-open{display:grid;place-items:center;padding:4px}
+.wardrobe-open img{width:32px;height:32px}
+.modal.wardrobe{width:min(760px,100%);display:grid;gap:8px;grid-template-columns:minmax(150px,34%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:start}
+.modal.wardrobe h2{grid-column:1/-1;margin:0}
+.modal.wardrobe h2 img{width:36px;height:36px;display:block}
+.wardrobe-preview{grid-column:1;grid-row:2/4;width:100%;aspect-ratio:3/4;max-height:calc(100vh - 120px);border-radius:16px;background:#e6efdf}
+.wardrobe-coins{grid-column:2;display:flex;align-items:center;gap:6px;margin:0;font-weight:800;justify-self:end}
+.wardrobe-coins img{width:20px;height:20px}
+.wardrobe-item .wardrobe-price img{width:16px;height:16px;flex:none}
+.wardrobe-tabs{grid-column:2;display:flex;gap:6px;justify-content:center}
+.wardrobe-tab{width:52px;height:52px;padding:6px;border-radius:14px;border:2px solid transparent;background:#f3efe1}
+.wardrobe-tab[aria-pressed="true"]{border-color:#14243b;background:#fff8df}
+.wardrobe-tab img{width:100%;height:100%;display:block}
+.wardrobe-grid{grid-column:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;overflow:auto;max-height:calc(100vh - 170px);padding:4px}
+.wardrobe-item{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:8px 8px 22px;border-radius:16px;border:2px solid #d9d3bf;background:#fff}
+.wardrobe-item img{width:100%;height:100%;object-fit:contain}
+.wardrobe-item[aria-pressed="true"]{border-color:#288c81;box-shadow:0 0 0 3px #288c8155}
+.wardrobe-item[data-confirm="true"]{border-color:#e8673c;box-shadow:0 0 0 3px #e8673c55}
+.wardrobe-item:disabled{opacity:.55}
+.wardrobe-base::before{content:"";width:40%;aspect-ratio:1;border-radius:50%;border:3px dashed #8a9a96}
+.wardrobe-price{position:absolute;bottom:4px;inset-inline:4px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:800}
+.wardrobe-item[data-confirm="true"] .wardrobe-price{color:#b8441d}
+.modal.wardrobe>.modal-close{position:absolute!important;inset-block:8px auto;inset-inline:8px auto;z-index:1}
+@media (orientation:landscape) and (max-height:600px){
+.modal.wardrobe{grid-template-columns:minmax(120px,26%) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);height:100%;overflow:hidden;padding-block:8px;padding-inline-start:72px}
+.modal.wardrobe h2{position:absolute;top:10px;inset-inline-end:14px}
+.modal.wardrobe h2 img{width:30px;height:30px}
+.wardrobe-preview{grid-row:1/4;max-height:calc(100vh - 40px)}
+.wardrobe-coins{grid-row:1;justify-self:start}.wardrobe-tabs{grid-row:2}.wardrobe-grid{grid-row:3;max-height:none;height:100%}
+.wardrobe-tab{width:44px;height:44px}}

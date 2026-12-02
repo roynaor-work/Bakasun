@@ -103,6 +103,8 @@ try {
   ui.cityAccess=cityAccess;
   // ?stickerAlbum=1 (v25.12, off by default): the sticker album; its own key island.stickerAlbum.v1, the saves are only read. Without the flag nothing is loaded.
   if (!cityPreview && query.get('stickerAlbum') === '1') import('./ui/sticker-album.mjs?v=island-v2-20261107-35').then(m => m.installStickerAlbum({ui, engine, cityAccess})).catch(error => console.warn(error));
+  // ?wardrobe=1 (v25.12, off by default): items for the city avatar bought with island coins; owned/worn in its own key island.wardrobe.v1. Without the flag nothing is loaded.
+  if (!cityPreview && query.get('wardrobe') === '1') import('./ui/wardrobe.mjs?v=island-v2-20261107-35').then(m => m.installWardrobe({ui, engine, cityAccess})).catch(error => console.warn(error));
   const stopCityMissions=engine.cityMissions?.announceRewards(ui);
   if (!cityPreview && query.get('progressBoard') !== '0') {
     const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-35')

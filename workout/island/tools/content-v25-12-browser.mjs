@@ -170,6 +170,41 @@ const SCENARIOS = {
     await page.evaluate(() => window.__island.ui.closeModal());
     return seen;
   },
+  async wardrobe(t, mode) {
+    const {page} = t, on = mode === 'on' || mode === 'guard';
+    await page.waitForTimeout(600);
+    const seen = {button: await page.locator('[data-action="wardrobe"]').count() > 0};
+    await step(t, 'city', mode !== 'main' && `wardrobe-${mode}-1-city`);
+    if (!on) return seen;
+    const money0 = await page.evaluate(() => window.__island.engine.state.money);
+    await page.click('[data-action="wardrobe"]');
+    await page.waitForSelector('.wardrobe');
+    await page.waitForTimeout(800);
+    await shoot(page, `wardrobe-${mode}-2-open`);
+    const buy = async (slot, id) => {
+      await page.click(`.wardrobe-tab[data-slot="${slot}"]`); await page.waitForSelector(`[data-wardrobe="${slot}"]`);
+      await page.click(`.wardrobe-item[data-item="${id}"]`); await page.waitForSelector(`.wardrobe-item[data-item="${id}"][data-confirm="true"]`);
+      if (slot === 'head') await shoot(page, `wardrobe-${mode}-3-confirm`);
+      await page.click(`.wardrobe-item[data-item="${id}"]`); await page.waitForSelector(`.wardrobe-item[data-item="${id}"][aria-pressed="true"]`);
+    };
+    await buy('head', 'sun-cap'); await buy('shoes', 'high-top'); await buy('accessory', 'band-stripe');
+    await page.waitForTimeout(1500);
+    await shoot(page, `wardrobe-${mode}-4-worn`);
+    Object.assign(seen, await page.evaluate(m0 => {
+      const {engine, ui} = window.__island; let decals = 0;
+      ui.view.avatar.root.traverse(o => { if (o.name === 'wardrobe-v1') decals++; });
+      return {spent: Math.round(m0 - engine.state.money), stored: JSON.parse(localStorage.getItem('island.wardrobe.v1')), decals,
+        savedMoney: Math.round(JSON.parse(localStorage.getItem('island.v1')).money), saveVersion: JSON.parse(localStorage.getItem('island.v1')).version};
+    }, money0));
+    if (mode === 'guard') seen.guard = await page.evaluate(() => window.__islandSaveGuard?.status?.() ?? null);
+    await page.evaluate(() => window.__island.ui.closeModal());
+    // A reload keeps what was bought and worn (own key) and dresses the avatar again.
+    await page.reload({waitUntil: 'domcontentloaded'});
+    await page.waitForFunction(() => window.__island && window.__islandBooted, null, {timeout: 90000});
+    await page.waitForFunction(() => { let n = 0; window.__island.ui.view.avatar?.root?.traverse(o => { if (o.name === 'wardrobe-v1') n++; }); return n > 0; }, null, {timeout: 30000}).catch(() => {});
+    seen.afterReload = await page.evaluate(() => { let n = 0; window.__island.ui.view.avatar?.root?.traverse(o => { if (o.name === 'wardrobe-v1') n++; }); return {decals: n, money: Math.round(window.__island.engine.state.money)}; });
+    return seen;
+  },
 };
 const FLAGS = {transitions: '&gameTransitions=1', stickers: '&stickerAlbum=1', wardrobe: '&wardrobe=1', puzzles: '&logicPuzzles=1&learningV3=1'};
 // Extra runs: the package together with the save guard (it must not collide with ?saveGuard=1).

@@ -849,6 +849,8 @@
   "ui/update-now.mjs",
   "ui/upgrade-offer-core.mjs",
   "ui/upgrade-offer.mjs",
+  "ui/wardrobe.css",
+  "ui/wardrobe.mjs",
   "vendor/BufferGeometryUtils.js",
   "vendor/DRACOLoader.js",
   "vendor/GLTFLoader.js",
@@ -2297,7 +2299,47 @@
    "assets/sticker-album-v1/stickers/tennis/net.svg",
    "assets/sticker-album-v1/stickers/tennis/racket.svg",
    "assets/sticker-album-v1/stickers/tennis/towel.svg",
-   "assets/sticker-album-v1/stickers/tennis/visor.svg"
+   "assets/sticker-album-v1/stickers/tennis/visor.svg",
+   "assets/avatar-wardrobe-v1/anchors.json",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-blocks.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-knotted.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-stripe.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-tail.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-beads.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-double.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-notch.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-wide.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-belt.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-bisect.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-classic.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-dark.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-cross.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-half.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-panels.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-rings.svg",
+   "assets/avatar-wardrobe-v1/assets/head/bob.svg",
+   "assets/avatar-wardrobe-v1/assets/head/braid-pair.svg",
+   "assets/avatar-wardrobe-v1/assets/head/curl-cloud.svg",
+   "assets/avatar-wardrobe-v1/assets/head/earflap.svg",
+   "assets/avatar-wardrobe-v1/assets/head/open-visor.svg",
+   "assets/avatar-wardrobe-v1/assets/head/rib-beanie.svg",
+   "assets/avatar-wardrobe-v1/assets/head/ridge.svg",
+   "assets/avatar-wardrobe-v1/assets/head/side-sweep.svg",
+   "assets/avatar-wardrobe-v1/assets/head/sun-cap.svg",
+   "assets/avatar-wardrobe-v1/assets/head/top-knot.svg",
+   "assets/avatar-wardrobe-v1/assets/head/trail-bucket.svg",
+   "assets/avatar-wardrobe-v1/assets/head/twin-puffs.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/ankle-wrap.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/court-low.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/dot-pair.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/heel-tab.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/high-top.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/split-toe.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/strap.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/trail-lug.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/wave-sole.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/zig-tread.svg",
+   "assets/avatar-wardrobe-v1/wardrobe.json"
   ],
   "catch": [
    "assets/catch-v7/audio/barrier-break.mp3",
@@ -2422,8 +2464,8 @@
    4546
   ],
   "app.mjs": [
-   "0ce5d654d5c68058",
-   15064
+   "122162306528b1f9",
+   15438
   ],
   "assets/alien-look-v1/copper-eclipse-background.svg": [
    "a0f6e49937b6df91",
@@ -3560,6 +3602,166 @@
   "assets/audio/g4e/stadium-bed.ogg": [
    "8d4a2e110610d538",
    92340
+  ],
+  "assets/avatar-wardrobe-v1/anchors.json": [
+   "d9f50c49e48374cf",
+   3526
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-blocks.svg": [
+   "eb965fa897ae335c",
+   398
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-knotted.svg": [
+   "b2960d5c1338577c",
+   480
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-stripe.svg": [
+   "2776c222b0f833e7",
+   360
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-tail.svg": [
+   "eee07d5b8f123578",
+   391
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-beads.svg": [
+   "9df9671a2c63a6ff",
+   479
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-double.svg": [
+   "b6dcb53f00174c6f",
+   378
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-notch.svg": [
+   "eb9fecbdb8bb69c5",
+   356
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-wide.svg": [
+   "5b9c33ed864bf700",
+   360
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-belt.svg": [
+   "6b898ba588a1b03b",
+   782
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-bisect.svg": [
+   "a47b7d5da495c4f4",
+   787
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-classic.svg": [
+   "ffe69d22626e3198",
+   659
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-dark.svg": [
+   "6c1746287e13c1ac",
+   657
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-cross.svg": [
+   "c0f4f1426c2c4aaf",
+   703
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-half.svg": [
+   "45ea1f70b5e13cdd",
+   741
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-panels.svg": [
+   "4df6442859a06958",
+   784
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-rings.svg": [
+   "0cd4afd15267e952",
+   804
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/bob.svg": [
+   "473c919606541c74",
+   413
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/braid-pair.svg": [
+   "98317285a2e0fc1c",
+   601
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/curl-cloud.svg": [
+   "33510d834e5b39fe",
+   471
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/earflap.svg": [
+   "76a6c5daa0f5f8d4",
+   569
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/open-visor.svg": [
+   "40e87ceeb74571fa",
+   398
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/rib-beanie.svg": [
+   "56cd09712bfa7750",
+   619
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/ridge.svg": [
+   "5cc6e08d57e2c582",
+   410
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/side-sweep.svg": [
+   "35bf5ed26ef60310",
+   392
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/sun-cap.svg": [
+   "0d52a99b8e0f25f0",
+   546
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/top-knot.svg": [
+   "1737161a5bda531c",
+   557
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/trail-bucket.svg": [
+   "cad617c124abcfee",
+   531
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/twin-puffs.svg": [
+   "c2141bba1f8e97a0",
+   644
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/ankle-wrap.svg": [
+   "7ac41454243efb3d",
+   563
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/court-low.svg": [
+   "5c0ea588f3704390",
+   567
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/dot-pair.svg": [
+   "0666584d24fe87f6",
+   589
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/heel-tab.svg": [
+   "d2044733b1cbaa8e",
+   583
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/high-top.svg": [
+   "66ddffc99829fef1",
+   562
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/split-toe.svg": [
+   "c494f1ddddb86dd1",
+   573
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/strap.svg": [
+   "be18e0f7ddc46b11",
+   683
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/trail-lug.svg": [
+   "18823faa6f80024d",
+   671
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/wave-sole.svg": [
+   "65ef59409af9516b",
+   552
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/zig-tread.svg": [
+   "55a41a974a551f2e",
+   574
+  ],
+  "assets/avatar-wardrobe-v1/wardrobe.json": [
+   "9d9b231e1e9d4d4a",
+   9555
   ],
   "assets/boars-levels-v1/icons/brass-fuse.svg": [
    "ffc9e22ad9d20f5b",
@@ -11328,6 +11530,14 @@
   "ui/upgrade-offer.mjs": [
    "2cdb36dd312c78e5",
    3617
+  ],
+  "ui/wardrobe.css": [
+   "6ae786380f70b03b",
+   2769
+  ],
+  "ui/wardrobe.mjs": [
+   "ffb47978a582f7a9",
+   11791
   ],
   "vendor/BufferGeometryUtils.js": [
    "3a6701d824adfe05",
