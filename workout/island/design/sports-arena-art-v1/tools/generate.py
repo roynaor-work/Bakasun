@@ -38,9 +38,23 @@ def turf():
     spots = sum(np.exp(-((u - x) / .018)**2 - ((v - .5) / .03)**2) for x in (.105, .5, .895))
     wear = mouths * .7 + spots * .36
     base = np.array([53, 108, 56]) + mowing[..., None] * [6, 8, 3]
-    base += form[..., None] * [13, 15, 10]
-    base += wear[..., None] * [22, 12, -9] + cut[..., None]
+    base += form[..., None] * [7, 9, 5]
+    base += wear[..., None] * [22, 12, -9] + cut[..., None] * .38
     export(rgb_image(base), "turf")
+
+
+def grass_detail():
+    rng = np.random.default_rng(10368)
+    size = 512
+    fibers = np.full((size, size), 128.0)
+    for _ in range(29000):
+        x, y = rng.integers(0, size, 2)
+        length = int(rng.integers(2, 9))
+        shade = rng.uniform(-34, 36)
+        for i in range(length):
+            fibers[(y + i) % size, (x + i // 3) % size] += shade * (1 - .55 * i / length)
+    grain = rng.normal(0, 3.5, fibers.shape)
+    export(rgb_image(np.repeat((fibers + grain)[..., None], 3, axis=2)), "grass-fibers", low=256)
 
 
 def maple():
@@ -164,6 +178,7 @@ def lamp():
 
 if __name__ == "__main__":
     turf()
+    grass_detail()
     maple()
     for game in ("soccer", "hoops"):
         terraces(game)
