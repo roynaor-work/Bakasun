@@ -6,7 +6,7 @@
 // `?boarsLevels=20` = only the patch's 20 stages with its provisional upgrades.
 import { enemyStats, fam, isBoss, wavePlan, waveWeather, WEATHER } from './chain.mjs';
 import { BOARS_V1 } from './levels-v1-data.mjs';
-import { BOAR_BALANCE_V1 } from './boar-balance-v1.mjs?v=island-v2-20261107-34';
+import { BOAR_BALANCE_V1 } from './boar-balance-v1.mjs?v=island-v2-20261107-35';
 
 export const PATCH_ONLY = (() => {
   try { return new URLSearchParams(globalThis.location?.search || '').get('boarsLevels') === '20'; } catch { return false; }

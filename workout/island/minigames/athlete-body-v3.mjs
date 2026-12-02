@@ -8,7 +8,7 @@
  *    four fingers and a thumb, original eight hair caps on the Head joint, the player's number on the back (and the chest in basketball) as seven-segment
  *    geometry painted per player. No texture and no shader: one material, per-player vertex colours by region, like v22.
  * `?athleteV3=0` returns the previous bodies exactly (v2 / v22). Pure parts run in node tests; three.js only through `T`. */
-import {athleteBodyV22Enabled, createAthleteV22Instance, V22_HAIR} from './athlete-body-v22.mjs?v=island-v2-20261107-34';
+import {athleteBodyV22Enabled, createAthleteV22Instance, V22_HAIR} from './athlete-body-v22.mjs?v=island-v2-20261107-35';
 import {athleteRig} from './athlete-body.mjs';
 
 export const V3_BASE = '../assets/athlete-body-v3/';
@@ -48,7 +48,8 @@ export function resetAthleteV3() { cache.files.clear(); cache.hair.clear(); cach
 
 /** The bodies and hairstyles once per page; `load(url)` is the GLTFLoader call. `bodies`: ids wanted ('soccer'; or 'guard' / 'wing' / 'center'). Returns the
  * loadAthleteV22 shape ({bodies:{id:{scene, height, floor, rig, bones, info, id}}, hair, material}) plus v3: true, so createAthleteV22Instance takes it as it is. */
-export async function loadAthleteV3(load, {T, bodies = ['soccer'], hair = V3_HAIR, base = new URL(V3_BASE, import.meta.url).href} = {}) {
+export async function loadAthleteV3(load, {T, bodies = ['soccer'], hair = V3_HAIR, base = new URL(V3_BASE, import.meta.url).href, store = cache} = {}) {
+  const cache = store; // kits-v1 (kits-v1.mjs) passes its own store: same loading, separate files
   const wantFile = file => {
     if (!cache.files.has(file)) {
       const p = (async () => (await load(base + 'models/' + file + '.glb')).scene)();

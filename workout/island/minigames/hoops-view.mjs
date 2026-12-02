@@ -3,16 +3,16 @@
  * half-court camera in portrait. Instant replay plays back recorded snapshots only. */
 import * as THREE from '../vendor/three.module.js';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
-import {LEAK_FIX} from './leak-fix.mjs';
+import {LEAK_FIX,loseContext} from './leak-fix.mjs';
 import {createHoopsBasketMotion,createHoopsBallHandoff,updateHoopsBallShadow} from './hoops-polish-view.mjs';
-import {buildArena,drawDisplays} from './hoops-arena.mjs?v=island-v2-20261107-34';
-import {loadPlayerAssets,createAvatar} from './hoops-players.mjs?v=island-v2-20261107-34';
+import {buildArena,drawDisplays} from './hoops-arena.mjs?v=island-v2-20261107-35';
+import {loadPlayerAssets,createAvatar} from './hoops-players.mjs?v=island-v2-20261107-35';
 import {hoopsNumbersTexture} from './hoops-athlete.mjs';
 import {dribbleHeight} from './hoops-players-v1.mjs';
 import {replaceArenaAssets} from './hoops-models.mjs';
 import {createHoopsVfx,smootherstep} from './hoops-vfx.mjs';
 import {loadHoopsFeel,createHoopsFeel,sampleHoopsReplayScale} from './hoops-feel.mjs';
-import {createInterpPool,approach,smoothstep} from './hoops-perf.mjs?v=island-v2-20261107-34';
+import {createInterpPool,approach,smoothstep} from './hoops-perf.mjs?v=island-v2-20261107-35';
 import {createFloorReflection,REFLECTION_LAYER} from './hoops-reflection.mjs';
 import {v4ArenaEnabled} from './hoops-v4.mjs';
 import {v5Enabled} from './hoops-v5.mjs';
@@ -21,8 +21,9 @@ import {stopClipsEnabled,stopClipsMode,STOP} from './hoops-stop-clips.mjs';
 import {broadcastReplayCamera,hoopsV250Flags,FEET} from './hoops-v250.mjs';
 import {readablePlayersEnabled,readableOutlinePlan,createPlayerOutlines} from './readable-players.mjs';
 import {showEnabled,SHOW,replayTriggers,contactFrame,cutTimeline,segmentAt,skipWall,baselineCamera,chaseCamera,backBlend,crowdReaction,castCelebration} from './hoops-show.mjs';
-import {hoopsCrowd3dMode,hoopsV241Flags,hoopsRefereeEnabled} from './hoops-v241.mjs?v=island-v2-20261107-34';
-import {hoopsLookEnabled,HOOPS_LOOK_CROWD_TINT} from './hoops-look-v249.mjs?v=island-v2-20261107-34';
+import {hoopsCrowd3dMode,hoopsV241Flags,hoopsRefereeEnabled} from './hoops-v241.mjs?v=island-v2-20261107-35';
+import {hoopsLookEnabled,HOOPS_LOOK_CROWD_TINT} from './hoops-look-v249.mjs?v=island-v2-20261107-35';
+import {kitsV1Enabled,kitsV1Outfit} from './kits-v1.mjs';
 
 function releaseScene(scene){
  const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
@@ -32,7 +33,9 @@ function releaseScene(scene){
 const lerp=(a,b,t)=>a+(b-a)*t;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-export async function createHoopsView(canvas,config,{court,teams,quality=2,assetBase,insets,onProgress,onFeelAudio,polish=readHoopsPolish()}){
+export async function createHoopsView(canvas,config,{court,teams,quality=2,assetBase,insets,onProgress,onFeelAudio,polish=readHoopsPolish(),isAborted=()=>false}){
+ // v25.11: a match closed while loading stops at the next stage instead of loading the whole hall in the background (`?leakFix=0` = as before)
+ const stopIfAborted=()=>{if(LEAK_FIX&&isAborted())throw new Error('aborted');};
  const V=config.view,mobile=/Android|iPhone|iPad|Mobile/i.test(globalThis.navigator?.userAgent||'');
  // load-time breakdown (ms) for the perf page and the phone: where a slow start actually goes
  const loadTimes={},tStart=performance.now();let tMark=tStart;const mark=name=>{const now=performance.now();loadTimes[name]=Math.round(now-tMark);tMark=now;};
@@ -66,7 +69,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   try{models=await replaceArenaAssets(arena,dyn,court,{...arenaOptions,venue:config.assets.v4.arena});}catch(error){onFallback('arena',error);}
  }
  if(!models)models=await replaceArenaAssets(arena,dyn,court,arenaOptions);
- loadingModels=models;mark('models');
+ loadingModels=models;mark('models');stopIfAborted();
  // lacquered floor: the players, the ball and the baskets mirrored into a small target that the
  // parquet mixes in (quality 2 only; one extra pass over the reflection layer, shadow map reused)
  const reflectable=o=>o.traverse(c=>c.layers.enable(REFLECTION_LAYER));
@@ -92,7 +95,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  const search=globalThis.location?.search||'',crowdMode=hoopsCrowd3dMode(search),crowd3dState={mode:crowdMode,status:crowdMode==='off'?'off':models.arenaV8?'loading':'no-v8-hall',error:null};
  let crowd3d=null,crowd3dApi=null,crowdCards=null,viewDisposed=false;
  if(crowdMode!=='off'&&models.arenaV8){
-  Promise.all([import('./hoops-crowd3d.mjs?v=island-v2-20261107-34'),import('./hoops-v8-venue.mjs'),import('../vendor/GLTFLoader.js'),import('./hoops-gltf.mjs')]).then(async([C,V,G,H])=>{
+  Promise.all([import('./hoops-crowd3d.mjs?v=island-v2-20261107-35'),import('./hoops-v8-venue.mjs'),import('../vendor/GLTFLoader.js'),import('./hoops-gltf.mjs')]).then(async([C,V,G,H])=>{
    const seats=C.hoopsCrowdSeats(V.seatingLayout(0)),loader=new G.GLTFLoader();
    const loaded=await C.createHoopsCrowd3d({T:THREE,GLTFLoader:G.GLTFLoader,load:url=>H.loadHoopsGLTF(loader,url),seats,mode:crowdMode,teamColors:[looks[0].primary,looks[1].primary],...(hoopsLookEnabled(search)?{tint:HOOPS_LOOK_CROWD_TINT}:{})});
    if(viewDisposed){loaded.dispose();return;}
@@ -103,18 +106,23 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  let referee=null;const refereeState={status:'off',error:null};
  if(quality>=1&&hoopsRefereeEnabled(search)){
   refereeState.status='loading';
-  Promise.all([import('./hoops-referee.mjs?v=island-v2-20261107-34'),import('../vendor/GLTFLoader.js'),import('./hoops-gltf.mjs')]).then(async([R,G,H])=>{
+  Promise.all([import('./hoops-referee.mjs?v=island-v2-20261107-35'),import('../vendor/GLTFLoader.js'),import('./hoops-gltf.mjs')]).then(async([R,G,H])=>{
    const loader=new G.GLTFLoader(),loaded=await R.createHoopsReferee({T:THREE,load:url=>H.loadHoopsGLTF(loader,url),court});
    if(viewDisposed){loaded.dispose();return;}
    loaded.group.traverse(o=>{if(o.isSkinnedMesh&&reflection)o.layers.enable(REFLECTION_LAYER);});
    referee=loaded;scene.add(loaded.group);refereeState.status='ready';
   }).catch(error=>{refereeState.status='fallback';refereeState.error=String(error?.message||error);});
  }
- const assets=await loadPlayerAssets(config.assets,assetBase,onProgress,{params,onFallback,quality});assets.engineAnim=config.anim;if(hoopsV250Flags(new URLSearchParams(globalThis.location?.search||'')).feet)assets.feet250=(['1','3'].includes(stopClipsMode(new URLSearchParams(globalThis.location?.search||''))))?{...FEET,heading:{...FEET.heading,slideMax:STOP.slide.to}}:FEET;loadingAssets=assets;mark('playerAssets');
+ const assets=await loadPlayerAssets(config.assets,assetBase,onProgress,{params,onFallback,quality});assets.engineAnim=config.anim;if(hoopsV250Flags(new URLSearchParams(globalThis.location?.search||'')).feet)assets.feet250=(['1','3'].includes(stopClipsMode(new URLSearchParams(globalThis.location?.search||''))))?{...FEET,heading:{...FEET.heading,slideMax:STOP.slide.to}}:FEET;loadingAssets=assets;stopIfAborted();mark('playerAssets');
+ // foot contact v1 (Codex, design/foot-contact-v1): planted soles stay put on the floor (two-bone IK) and the gait clip follows the body speed.
+ // Off by default; ?hoopsFootContact=1 turns it on for the canonical athlete bodies (hoops-tall.mjs). Without the flag nothing below changes.
+ if(params.get('hoopsFootContact')==='1')assets.footContact=true;
  // avatars: the ten on the floor are built before the first frame; the bench is built one per
  // half second during stoppages (or on the spot when a substitute appears), not all 25 at load
  const avatars=new Map(),cards=new Map(),pending=[],kits=new Map();
- for(const t of teams)for(const card of t.players){cards.set(card.id,{card,look:t.look});pending.push(card.id);}
+ // kits v1 (`?kitsV1=1`): team 0 the light outfit of the pair, the other team the dark one; the body factory puts the atlas on (kits-v1.mjs)
+ const kitsV1=kitsV1Enabled(),lookOf=(t,i)=>{if(!kitsV1)return t.look;const o=kitsV1Outfit('hoops',i);return {...t.look,primary:o.base,trim:o.pattern,secondary:o.pattern,shortsBase:o.base,kitsV1:o};};
+ teams.forEach((t,i)=>{const look=lookOf(t,i);for(const card of t.players){cards.set(card.id,{card,look});pending.push(card.id);}});
  // the athlete body prints the player's number on the back: one texture cell per card (built once, on the first avatar)
  let numbersTex=null;const numbers=()=>numbersTex||(numbersTex=assets.athlete?hoopsNumbersTexture([...cards.values()].map(c=>c.card)):null);
  function ensureAvatar(id){
@@ -145,7 +153,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
 
  const state={camX:0,camZ:0,shake:0,replay:null,lastFrameMs:16,frames:0,slow:0,landscape:true,w:1,h:1,portraitT:1,ballVis:null,casts:[]};
  const v=new THREE.Vector3(),v2=new THREE.Vector3();
- const vfx=await createHoopsVfx(scene,assetBase,{quality,court});loadingVfx=vfx;mark('vfx');
+ stopIfAborted();const vfx=await createHoopsVfx(scene,assetBase,{quality,court});loadingVfx=vfx;mark('vfx');stopIfAborted();
  const basketMotion=polish.rim||polish.net?createHoopsBasketMotion(arena,dyn.nets,court,polish,vfx.reducedMotion):null;
  const handoff=polish.transitions?createHoopsBallHandoff(court.ballR):null;
  const feel=createHoopsFeel(await loadHoopsFeel(),{reducedMotion:vfx.reducedMotion,onCue(cue,event,snapshot){if(cue.kind==='audio')onFeelAudio?.(cue.asset,{volume:Math.pow(10,cue.gain_db/20)});else vfx.trigger?.(cue,event,snapshot);}});loadingFeel=feel;
@@ -262,6 +270,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   for(const pp of s.players){
    const p=state.replay?pp:interp.get(pp,alpha);
    const av=avatars.get(p.id)||ensureAvatar(p.id);if(!av)continue;seen.add(p.id);
+   if(av.footContact&&!av.root.visible)av.footContact.reset();
    av.root.visible=true;av.root.position.set(p.x,p.y*0.85,p.z);av.root.rotation.y=p.face;
    const defending=s.possession!==p.team&&s.ball.state==='held';
    const contest=handler&&handler.team!==p.team&&handler.act==='shoot'&&Math.hypot(handler.x-p.x,handler.z-p.z)<1.8?1:0;
@@ -272,7 +281,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
    const attackSide=s.dir?.[p.team]||1,rimDx=attackSide*court.rimX-p.x,rimDz=-p.z,rimDist=Math.hypot(rimDx,rimDz),nearHandler=!!handler&&handler.team!==p.team&&Math.hypot(handler.x-p.x,handler.z-p.z)<3.5;
    if(p.act==='pass'&&p.passTo){const q=s.players.find(o=>o.id===p.passTo);if(q)passDist=Math.hypot(q.x-p.x,q.z-p.z);}
    if(catching)eta=Math.hypot(s.ball.x-p.x,s.ball.z-p.z)/passFlightSpeed(s.ball.passKind,config.pass?.speed);
-   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt},poseDt);
+   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt,...(av.footContact?{footLive:s.phase==='live'&&!state.replay}:null)},poseDt);
   }
   for(const [id,av] of avatars)if(!seen.has(id))av.root.visible=false;
   // the athlete body has an economy mesh: the four players nearest the camera (and the ball handler and the child) keep the full one
@@ -492,7 +501,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  function showCrowdCards(value){state.crowdCards=!!value;}
  return {setPaused(value){if(value)feel.pause();},setKit(team,kit){kits.set(team,kit);for(const p of teams[team].players)avatars.get(p.id)?.applyKit(kit);},snapCamera(){state.snap=true;},setCameraOverride,showCrowdCards,render,resize,effects,screenBasis,project,metrics,startReplay,startShowReplay,skipReplay,dispose,get replaying(){return !!state.replay;},get replayInfo(){const r=state.replay;return r?{show:!!r.show,reason:r.trigger?.reason||null,cam:r.seg?.cam||null,scale:r.scale??1,wall:r.wallElapsed||0,frames:r.frames.length,contact:r.timeline?.contactT??null,total:r.timeline?.wall??null}:null;},get show(){return show;},renderer,scene,camera,avatars,reflection,get celebrationSeconds(){return vfx.reducedMotion?0:vfx.celebrationSeconds;}};
  }catch(error){
-  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();throw error;
+  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();if(LEAK_FIX&&isAborted())loseContext(renderer);throw error;
  }
 }
 

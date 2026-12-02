@@ -1,16 +1,17 @@
 import {createUltraFireCity} from './ultra-fire-city.mjs';
 import {createUltraFireEffects} from './ultra-fire-effects.mjs';
 import {createUltraFireScenery} from './ultra-fire-scenery.mjs';
-import {fireScreenMovement} from './fire-navigation.mjs?v=island-v2-20261107-34';
+import {fireScreenMovement} from './fire-navigation.mjs?v=island-v2-20261107-35';
 import {polishLegacy,polishValue,fireV20,fireV21} from './polish-flag.mjs';
-import {ladderArmPose} from './fire-ladder.mjs?v=island-v2-20261107-34';
+import {ladderArmPose} from './fire-ladder.mjs?v=island-v2-20261107-35';
 import * as T from '../vendor/three.module.js';
+import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {palette} from '../view/environment.mjs?v=island-v2-20261107-34';
-import {loadFireTruck} from './fire-truck.mjs?v=island-v2-20261107-34';
-import {drawWaterDrop,drawFireArrow,drawFireFeedback,pickFireObjective} from './fire-canvas.mjs?v=island-v2-20261107-34';
-import {LocalModels,fitModel} from '../view/local-models.mjs?v=island-v2-20261107-34';
-import {cloneFireCharacter,createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-34';
+import {palette} from '../view/environment.mjs?v=island-v2-20261107-35';
+import {loadFireTruck} from './fire-truck.mjs?v=island-v2-20261107-35';
+import {drawWaterDrop,drawFireArrow,drawFireFeedback,pickFireObjective} from './fire-canvas.mjs?v=island-v2-20261107-35';
+import {LocalModels,fitModel} from '../view/local-models.mjs?v=island-v2-20261107-35';
+import {cloneFireCharacter,createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-35';
 import {createFireV7,fireV7Enabled} from './fire-v7.mjs';
 
 /** Own everything in this round. Static colored parts share a material and are
@@ -234,7 +235,7 @@ export function createFireView(ctx,model,createRenderer=options=>new T.WebGLRend
   const gov={level:2,pinned:/^[012]$/.test(new URLSearchParams(globalThis.location?.search||'').get('fireLevel')||'x'),ema:0,slow:0,gap:0,last:0,changes:0};
   if(gov.pinned)gov.level=Number(new URLSearchParams(globalThis.location.search).get('fireLevel'));
   const onLost=event=>{event.preventDefault();failed=true;dispose();};
-  function dispose(){if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',onLost);world?.dispose();renderer.dispose();renderer.forceContextLoss();surface.width=surface.height=0;}
+  function dispose(){if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',onLost);world?.dispose();renderer.dispose();loseContext(renderer);surface.width=surface.height=0;}
   try{
     renderer.setPixelRatio(r.dpr);renderer.setSize(r.width,r.height,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;if(renderer.shadowMap){renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;}
     world=createFireScene(ctx,model);surface.addEventListener('webglcontextlost',onLost);if(gov.level!==2)world.setQuality(gov.level);

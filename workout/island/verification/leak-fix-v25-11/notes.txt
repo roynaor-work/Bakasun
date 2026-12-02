@@ -1,0 +1,39 @@
+v25.11 leak pass: all ten island games, 10 enter/exit cycles each (soak tool from design/soak-leaks-v1 via
+leak-fix-v25-10, Chromium 153 + SwiftShader, 844x390, quality=high, WASM allowed locally). SwiftShader is not a phone.
+
+Tables: summary.txt (python3 tools/table.py ../leak-fix-v25-10 > summary.txt).
+Each row: heap MiB city baseline > after 1st exit > after 10th exit (+growth 1st->10th, slope over exits 2..10),
+listeners baseline > 10th, open WebGL contexts, closed-but-reachable contexts after the 10th exit.
+
+Findings
+1. Normal exit (open, play 1 s, exit): on main (v25.10) no game keeps a closed context reachable or adds listeners.
+   With ?leakFix=0 (= before v25.10) catch/tennis/racing/alpine keep 1 closed context and +6 listeners: the last game
+   screen pinned by IslandInterface.modalKeyHandler, already fixed in v25.10 for every game. Soccer and alien
+   (10 closed contexts) and street slam (3 open) are the v25.10 fixes, unchanged here.
+2. Exit while loading (SOAK_ABORT_MS=400, new): street slam kept every match closed during loading (main: 218 listeners,
+   5 closed contexts, 3 open after 10 exits). Heap snapshot (ret-hoops-abort.json, tools/paths.py): DOMTimer -> the 45 s
+   load watchdog callback -> session scope -> AbortController/canvas. Fixed: dispose clears the watchdog, and the view
+   stops loading between stages when the session is gone (isAborted) and gives the context back. After: 142 / 0 / 2.
+   Racing and tennis show a transient closed context only while an abandoned load is still finishing (gone next cycle).
+3. Hardening without a measured effect in these paths (?leakFix=0 restores): loseContext (no second loseContext on a lost
+   context, never throws) in the dispose paths of alien, alpine, catch, fire, naval, racing, tennis; catch's aborted load
+   gives its context back; catch, alpine-env and tennis halos draw sprites on a per-scene quad (sceneSpriteQuad /
+   adoptSceneSprites), so a game no longer disposes, or registers its renderer on, the module-level quad the city draws.
+   The games' scene cleanup already disposed that shared quad, which is why no renderer stayed pinned before.
+   fire-v24-scene unchanged (its tests require tagged imports).
+
+The residual heap growth (~2.4 MiB in soccer between the 1st and 10th exit, 0.06-0.35 MiB per exit elsewhere)
+- Control run (game "control": same cadence, no game, probe attached): +0.36 MiB over 10 exits on main, +0.06/exit.
+- Heap snapshots without the probe (tools/snapdiff.py, net live self size between exit 3 and exit 10):
+  soccer +1.81 MB = V8 compiled code 1.50 (83%) + DevTools network buffers 0.18 (10%, exists only because CDP is
+  attached) + performance timeline entries 0.06 (LoAF/long task/script timing; 8 soccer performance.mark per match
+  ~1 KB, read by the perf tools, left as is) + V8 maps; naval +1.61 MB (83% code), alien +1.22 MB (84% code),
+  control +0.23 MB (83% code). No three.js objects, DOM nodes or session closures among the new survivors.
+- New survivors fall from 1.42 MB (exits 3->8) to 0.93 MB (exits 8->13): warming code that V8 ages and flushes.
+- With the probe, records of aborted listeners keep whole sessions until the next sample prunes them (sample() prunes
+  before GC; a snapshot without that step shows full soccer views retained through probe.js: measurement artefact).
+Conclusion: measurement overhead plus JIT warm-up, not a game leak. Nothing to fix.
+
+Not measured: phone hardware, GPU process memory, longer play, later stages, switching game to game without the city,
+background/foreground, audio. The `soccer`/`streetSlam` flag0 rows come from this run; the main rows for soccer, alien and
+street slam are the v25.10 "after" files.

@@ -34,7 +34,9 @@ test('offline manifest: sizes per game and for the island (reported in the relea
  /* v24.6 (20/11): 90 -> 92 MB on purpose: the fire truck model was never in the fire pack (+0.3 MB, it now has to be there before the first frame), the fire floors and rescue clips (+1.6 MB) and the new boar pack (weather layers and upgrade icons, +0.8 MB) end at about 91 MB. */
  /* v24.7 (20/11): the Codex v3 racing circuits (48 models, 6 skies) and three v6 sounds add 0.93 MB: about 91.96 MB, 0.04 MB under the cap. The next package needs room made first. */
  /* v24.8 (21/11): the three-lane ski runner (models, skier, six skies: 1.0 MB) and its six theme packs (alpine-runner-themes-v2: 3.8 MB) add 4.8 MB as their own pack, alpineRunner: 91.1 -> 95.9 MB on v24.9. The cap is a guard of this test, 93 -> 98 MB. */
- assert.ok(assetsMb>10&&assetsMb<98,'game assets stay a phone-sized download: '+assetsMb);
+ /* v25.11 (02/12, Roy): no cap without a real reason. Game assets are downloaded after install, pack by pack, so no store limit applies to them. The only real limit is Google Play's 200 MB base size if the assets are ever bundled into the store package; 190 MB is a safety warning for that case (it does not fail). Trim and group packs when needed. */
+ assert.ok(assetsMb>10,'game assets are present: '+assetsMb);
+ if(assetsMb>=190)console.warn('WARNING: game assets '+assetsMb.toFixed(1)+' MB are close to the 200 MB Google Play base limit if bundled into the store package');
 });
 
 test('offline manifest: the basketball motion clips and the shell list are complete and up to date',async()=>{

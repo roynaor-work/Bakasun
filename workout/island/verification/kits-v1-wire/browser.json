@@ -1,0 +1,86 @@
+{
+ "soccer": {
+  "identicalPrintsMainOff": false,
+  "identicalPlayerPrintsMainOff": true,
+  "identicalRequestsMainOff": false,
+  "kitsRequestsOff": [
+   "minigames/kits-v1.mjs"
+  ],
+  "kitsRequestsOn": [
+   "assets/kits-v1/models/soccer.glb",
+   "assets/kits-v1/textures/soccer-01-a.png",
+   "assets/kits-v1/textures/soccer-01-b.png"
+  ],
+  "textileMeshesOn": 20,
+  "textilesOn": [
+   "textures/soccer-01-a.png",
+   "textures/soccer-01-b.png"
+  ],
+  "skinnedMeshes": {
+   "main": 106,
+   "off": 124,
+   "on": 202
+  },
+  "movingRows": {
+   "main": 0,
+   "off": 0,
+   "on": 0
+  },
+  "errors": {
+   "main": [],
+   "off": [],
+   "on": []
+  },
+  "printDiffMainOff": [
+   "readable-outline|1441|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 030408 9f5607 b15b33 bebebe cccaaf",
+   "readable-outline|1441|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 040406 bebebe cccaaf d01315 e2905a ffe7b1",
+   "readable-outline|225|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 030408 9f5607 b15b33 cccaaf",
+   "readable-outline|225|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 040406 cccaaf d01315 e2905a ffe7b1",
+   "readable-outline|4100|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 030408 9f5607 b15b33 bebebe cccaaf",
+   "readable-outline|4100|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||030304 040406 bebebe cccaaf d01315 e2905a ffe7b1"
+  ],
+  "requestDiffMainOff": [
+   "minigames/kits-v1.mjs"
+  ]
+ },
+ "streetSlam": {
+  "identicalPrintsMainOff": false,
+  "identicalPlayerPrintsMainOff": true,
+  "identicalRequestsMainOff": false,
+  "kitsRequestsOff": [
+   "minigames/kits-v1.mjs"
+  ],
+  "kitsRequestsOn": [
+   "assets/kits-v1/models/wing.glb",
+   "assets/kits-v1/textures/hoops-01-a.png",
+   "assets/kits-v1/textures/hoops-01-b.png"
+  ],
+  "textileMeshesOn": 10,
+  "textilesOn": [
+   "textures/hoops-01-a.png",
+   "textures/hoops-01-b.png"
+  ],
+  "skinnedMeshes": {
+   "main": 14,
+   "off": 14,
+   "on": 28
+  },
+  "movingRows": {
+   "main": 0,
+   "off": 0,
+   "on": 0
+  },
+  "errors": {
+   "main": [],
+   "off": [],
+   "on": []
+  },
+  "printDiffMainOff": [
+   "readable-outline|4100|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||010a3a 02105a 823719 bebebe cccaaf e7e7de ffffff",
+   "readable-outline|4100|_glove,_region,color,normal,position,skinIndex,skinWeight,uv|MeshBasicMaterial|||020204 0e1014 521e0d bebebe cccaaf e7e7de ffffff"
+  ],
+  "requestDiffMainOff": [
+   "minigames/kits-v1.mjs"
+  ]
+ }
+}

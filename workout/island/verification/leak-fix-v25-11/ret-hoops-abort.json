@@ -1,0 +1,219 @@
+{
+ "game": "streetSlam",
+ "marked": [
+  [
+   7,
+   2,
+   "at St (/workout/island/vendor/three.module.js:6:431104)"
+  ],
+  [
+   9,
+   3,
+   "at St (/workout/island/vendor/three.module.js:6:431104)"
+  ]
+ ],
+ "probe": {
+  "gl": [
+   {
+    "id": 1,
+    "phase": 0,
+    "kind": "webgl2",
+    "site": "at St (/workout/island/vendor/three.module.js:6:431104)",
+    "lost": false
+   },
+   {
+    "id": 3,
+    "phase": 0,
+    "kind": "webgl2",
+    "site": "at St (/workout/island/vendor/three.module.js:6:431104)",
+    "lost": false
+   },
+   {
+    "id": 7,
+    "phase": 2,
+    "kind": "webgl2",
+    "site": "at St (/workout/island/vendor/three.module.js:6:431104)",
+    "lost": true
+   },
+   {
+    "id": 9,
+    "phase": 3,
+    "kind": "webgl2",
+    "site": "at St (/workout/island/vendor/three.module.js:6:431104)",
+    "lost": true
+   }
+  ],
+  "listeners": [
+   [
+    "keydown",
+    2,
+    "at IslandInterface.openModal (/workout/island/ui/interface.mjs:791:11)",
+    1
+   ],
+   [
+    "onclick",
+    2,
+    "at button (/workout/island/ui/activity.mjs:71:135)",
+    2
+   ],
+   [
+    "pointerdown",
+    2,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:95)",
+    1
+   ],
+   [
+    "pointerdown",
+    2,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:160)",
+    1
+   ],
+   [
+    "keydown",
+    2,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:223)",
+    1
+   ],
+   [
+    "abort",
+    2,
+    "at startHoops (/workout/island/minigames/hoops-session.mjs:170:177)",
+    1
+   ],
+   [
+    "onerror",
+    2,
+    "at uiIconOr (/workout/island/ui/ui-icons.mjs:21:39)",
+    2
+   ],
+   [
+    "onclick",
+    2,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:216:87)",
+    1
+   ],
+   [
+    "onclick",
+    2,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:218:68)",
+    1
+   ],
+   [
+    "onclick",
+    2,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:237:17)",
+    1
+   ],
+   [
+    "keydown",
+    3,
+    "at IslandInterface.openModal (/workout/island/ui/interface.mjs:791:11)",
+    1
+   ],
+   [
+    "onclick",
+    3,
+    "at button (/workout/island/ui/activity.mjs:71:135)",
+    2
+   ],
+   [
+    "pointerdown",
+    3,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:95)",
+    1
+   ],
+   [
+    "pointerdown",
+    3,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:160)",
+    1
+   ],
+   [
+    "keydown",
+    3,
+    "at ActivityInterface.launch (/workout/island/ui/activity.mjs:455:223)",
+    1
+   ],
+   [
+    "abort",
+    3,
+    "at startHoops (/workout/island/minigames/hoops-session.mjs:170:177)",
+    1
+   ],
+   [
+    "onerror",
+    3,
+    "at uiIconOr (/workout/island/ui/ui-icons.mjs:21:39)",
+    2
+   ],
+   [
+    "onclick",
+    3,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:216:87)",
+    1
+   ],
+   [
+    "onclick",
+    3,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:218:68)",
+    1
+   ],
+   [
+    "onclick",
+    3,
+    "at GameShell.pause (/workout/island/ui/game-shell.mjs:237:17)",
+    1
+   ]
+  ]
+ },
+ "paths": [
+  {
+   "label": "LeakMark",
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext::context_]->",
+    "native:system / NativeContext / http://127.0.0.1:45899 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:45899 -[property:__soak]->",
+    "object:Object -[property:frame]->",
+    "closure:frame -[internal:context]->",
+    "object:system / Context / scope @266127 -[context:listenerTargets]->",
+    "object:WeakMap -[internal:table]->",
+    "array: -[internal:156 / part of key (AbortSignal @753599) -> value (]->",
+    "object:Map -[internal:table]->",
+    "array: -[internal:6]->",
+    "object:Map -[internal:table]->",
+    "array: -[internal:11]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @86953 -[context:canvas]->",
+    "native:<canvas class=\"minigame-canvas\" aria-label=\"ליגת העיר בכדורסל\" tabinde -[element:4]->",
+    "native:WebGL2RenderingContext -[property:__leakMark]->",
+    "object:LeakMark"
+   ]
+  },
+  {
+   "label": "LeakMark",
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext::context_]->",
+    "native:system / NativeContext / http://127.0.0.1:45899 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:45899 -[property:__soak]->",
+    "object:Object -[property:frame]->",
+    "closure:frame -[internal:context]->",
+    "object:system / Context / scope @266127 -[context:listenerTargets]->",
+    "object:WeakMap -[internal:table]->",
+    "array: -[internal:124 / part of key (AbortSignal @503635) -> value (]->",
+    "object:Map -[internal:table]->",
+    "array: -[internal:6]->",
+    "object:Map -[internal:table]->",
+    "array: -[internal:11]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @86953 -[context:canvas]->",
+    "native:<canvas class=\"minigame-canvas\" aria-label=\"ליגת העיר בכדורסל\" tabinde -[element:5]->",
+    "native:WebGL2RenderingContext -[property:__leakMark]->",
+    "object:LeakMark"
+   ]
+  }
+ ]
+}

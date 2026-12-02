@@ -1,17 +1,18 @@
-import {createNavalProjectiles} from './naval-projectiles.mjs?v=island-v2-20261107-34';
-import {createNavalImpacts} from './naval-impacts.mjs?v=island-v2-20261107-34';
+import {createNavalProjectiles} from './naval-projectiles.mjs?v=island-v2-20261107-35';
+import {createNavalImpacts} from './naval-impacts.mjs?v=island-v2-20261107-35';
 import * as THREE from '../vendor/three.module.js';
+import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {navalWorldPoint,navalProjectileHeight} from './naval-camera.mjs?v=island-v2-20261107-34';
-import {createNavalEffects} from './g6d-effects.mjs?v=island-v2-20261107-34';
-import {loadPatrolBoat,disposeBoat} from './patrol-boat.mjs?v=island-v2-20261107-34';
-import {createNavalScenery} from './naval-scenery.mjs?v=island-v2-20261107-34';
-import {createNavalEnvironment} from './naval-environment.mjs?v=island-v2-20261107-34';
-import {createNavalAirView} from './naval-air-view.mjs?v=island-v2-20261107-34';
-import {createNavalSupplyView} from './naval-supply-view.mjs?v=island-v2-20261107-34';
-import {createNavalStructure,createNavalBasePlate,navalBaseLightSea} from './naval-base-view.mjs?v=island-v2-20261107-34';
-import {createNavalAimArc} from './naval-aim-view.mjs?v=island-v2-20261107-34';
-import {createNavalDressing} from './naval-dressing.mjs?v=island-v2-20261107-34';
+import {navalWorldPoint,navalProjectileHeight} from './naval-camera.mjs?v=island-v2-20261107-35';
+import {createNavalEffects} from './g6d-effects.mjs?v=island-v2-20261107-35';
+import {loadPatrolBoat,disposeBoat} from './patrol-boat.mjs?v=island-v2-20261107-35';
+import {createNavalScenery} from './naval-scenery.mjs?v=island-v2-20261107-35';
+import {createNavalEnvironment} from './naval-environment.mjs?v=island-v2-20261107-35';
+import {createNavalAirView} from './naval-air-view.mjs?v=island-v2-20261107-35';
+import {createNavalSupplyView} from './naval-supply-view.mjs?v=island-v2-20261107-35';
+import {createNavalStructure,createNavalBasePlate,navalBaseLightSea} from './naval-base-view.mjs?v=island-v2-20261107-35';
+import {createNavalAimArc} from './naval-aim-view.mjs?v=island-v2-20261107-35';
+import {createNavalDressing} from './naval-dressing.mjs?v=island-v2-20261107-35';
 import {createNavalV7,navalV7Enabled,NAVAL_V7} from './naval-v7.mjs';
 
 /** Procedural meshes are isolated here so a GLB vessel can replace this factory.
@@ -196,7 +197,7 @@ export function createNavalView(ctx,model,adapters={}) {
   const arc=createNavalAimArc(scene,model,balance),dressing=createNavalDressing(scene,balance,{maxShips:model.enemies.length+1});
   let battleVisuals;
   if(model.navalBattle===true){
-    import('./naval-visual-effects.mjs?v=island-v2-20261107-34').then(({createNavalBattleVisuals})=>{
+    import('./naval-visual-effects.mjs?v=island-v2-20261107-35').then(({createNavalBattleVisuals})=>{
       if(!disposed&&!failed&&!low)battleVisuals=createNavalBattleVisuals(scene,model,balance);
     }).catch(()=>{});
   }
@@ -226,7 +227,7 @@ export function createNavalView(ctx,model,adapters={}) {
     v.flag.visible=false;v.flag.rotation.y=Math.sin(model.time*4)*.2;v.shield.visible=e.shield>0;v.smoke.visible=e.hp<e.maxHp;v.flame.visible=e.hp<e.maxHp;
     v.smoke.position.y=3+(model.time%2);v.smoke.scale.setScalar(.6+(model.time%2)*.5);v.flame.position.set(.95,e.hp<e.maxHp?2.6:.85,1.35);v.flame.quaternion.copy(v.root.quaternion).invert().multiply(camera.quaternion);v.flame.scale.set(.6+Math.sin(model.time*17)*.05,1.6+Math.sin(model.time*12)*.18,1);v.foam.visible=false;
   }
-  function dispose(){if(disposed)return;disposed=true;canvas.removeEventListener('webglcontextlost',onLost);arc.dispose();dressing.dispose();battleVisuals?.dispose();v7api?.dispose();environment.dispose();adventure.dispose();player.dispose();for(const v of vessels)v.dispose();projectiles.dispose();airView.dispose();supplyView.dispose();basePlate?.dispose();impacts.dispose();scenery.dispose();smokeTexture.dispose();smokeMaterial.dispose();flashMaterial.dispose();gatlingMaterial.dispose();for(const g of [seaGeometry,sunGeometry,aimGeometry,flashGeometry,gatlingGeometry,salvoGeometry,muzzleSmokeGeometry])g.dispose();for(const m of [seaMaterial,sunMaterial,aimMaterial])m.dispose();renderer.dispose();renderer.forceContextLoss();canvas.width=canvas.height=0;}
+  function dispose(){if(disposed)return;disposed=true;canvas.removeEventListener('webglcontextlost',onLost);arc.dispose();dressing.dispose();battleVisuals?.dispose();v7api?.dispose();environment.dispose();adventure.dispose();player.dispose();for(const v of vessels)v.dispose();projectiles.dispose();airView.dispose();supplyView.dispose();basePlate?.dispose();impacts.dispose();scenery.dispose();smokeTexture.dispose();smokeMaterial.dispose();flashMaterial.dispose();gatlingMaterial.dispose();for(const g of [seaGeometry,sunGeometry,aimGeometry,flashGeometry,gatlingGeometry,salvoGeometry,muzzleSmokeGeometry])g.dispose();for(const m of [seaMaterial,sunMaterial,aimMaterial])m.dispose();renderer.dispose();loseContext(renderer);canvas.width=canvas.height=0;}
   /** Share of the screen height the player's hull occupies (aim framing target). */
   const frameBox=new THREE.Box3(),corner=new THREE.Vector3();
   // Measured from the hull's actual vertices (every 4th), not its bounding box.

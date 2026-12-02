@@ -1,0 +1,545 @@
+{
+  "mode": "wired",
+  "seed": 4242,
+  "ticks": 900,
+  "browser": "153.0.8010.12",
+  "engineTrajectorySha256": "8d75b3e37af402a9042b503ff9b5303a0893f2dd65d4e8c6ba00602720914aa1",
+  "baselineRowsSha256": "0330261aac1b89c219db46b62c7a593d2fb6684e1dcd889941cf5e8de5fc368c",
+  "view": {
+    "characterVersion": 10,
+    "actualBodyVersions": [
+      12
+    ],
+    "athleteBody": true,
+    "motionSource": "v12",
+    "motionV13": {
+      "clips": [
+        "idle_ready",
+        "idle_ready_ball",
+        "jog",
+        "run",
+        "sprint",
+        "jog_ball",
+        "run_ball",
+        "dribble_stand",
+        "jump_shot",
+        "three_point"
+      ],
+      "aligned": {
+        "jog": {
+          "before": 0.231,
+          "after": 0.346
+        },
+        "run": {
+          "before": 0.909,
+          "after": 0.318
+        },
+        "sprint": {
+          "before": 0,
+          "after": 0.35
+        },
+        "dribble_run": {
+          "before": 0.909,
+          "after": 0.318
+        }
+      },
+      "shared": {
+        "walk": {
+          "before": 0.529,
+          "after": 0.324
+        },
+        "sprint_ball": {
+          "before": 0.091,
+          "after": 0.333
+        }
+      },
+      "refScale": {
+        "guard": 1.0864,
+        "wing": 1.1442,
+        "center": 1.202
+      }
+    },
+    "arenaSource": "procedural verification court",
+    "bodyV2": true,
+    "fallbacks": []
+  },
+  "officialAnkleProxy": {
+    "before": {
+      "n": 6658,
+      "bad": 2848,
+      "badPct": 42.77560829077801,
+      "meanMetersSecond": 1.0245150065824986,
+      "p95MetersSecond": 4.284688833014093,
+      "switches": {
+        "n": 217,
+        "bad": 177,
+        "badPct": 81.5668202764977,
+        "meanMetersSecond": 2.4087915648723,
+        "p95MetersSecond": 7.067805712574499,
+        "over1_5MetersSecond": 121
+      },
+      "clips": {
+        "sprint": {
+          "n": 1647,
+          "bad": 688,
+          "badPct": 41.772920461445054,
+          "meanMetersSecond": 1.0359752302429743,
+          "p95MetersSecond": 3.9596888584701952
+        },
+        "dribble:sprint_ball": {
+          "n": 196,
+          "bad": 95,
+          "badPct": 48.46938775510204,
+          "meanMetersSecond": 1.5795979759223886,
+          "p95MetersSecond": 7.284658695592714
+        },
+        "defensive_slide_left": {
+          "n": 110,
+          "bad": 107,
+          "badPct": 97.27272727272727,
+          "meanMetersSecond": 3.3048387119427116,
+          "p95MetersSecond": 9.154534937649096
+        },
+        "run": {
+          "n": 505,
+          "bad": 351,
+          "badPct": 69.5049504950495,
+          "meanMetersSecond": 1.8465082443020049,
+          "p95MetersSecond": 6.37507208399782
+        },
+        "defensive_slide_right": {
+          "n": 295,
+          "bad": 247,
+          "badPct": 83.72881355932203,
+          "meanMetersSecond": 1.9481388258664916,
+          "p95MetersSecond": 5.0254687474723365
+        },
+        "idle_ready": {
+          "n": 2259,
+          "bad": 267,
+          "badPct": 11.819389110225764,
+          "meanMetersSecond": 0.21333328518425188,
+          "p95MetersSecond": 1.099595472463275
+        },
+        "walk": {
+          "n": 412,
+          "bad": 393,
+          "badPct": 95.3883495145631,
+          "meanMetersSecond": 2.6534053756765927,
+          "p95MetersSecond": 6.317827910315987
+        },
+        "jog": {
+          "n": 155,
+          "bad": 137,
+          "badPct": 88.38709677419355,
+          "meanMetersSecond": 2.4248950949426735,
+          "p95MetersSecond": 7.078918562749902
+        },
+        "defensive_stance": {
+          "n": 804,
+          "bad": 414,
+          "badPct": 51.492537313432834,
+          "meanMetersSecond": 0.7921648730735618,
+          "p95MetersSecond": 2.445156202126233
+        },
+        "dribble:run_ball": {
+          "n": 88,
+          "bad": 61,
+          "badPct": 69.31818181818181,
+          "meanMetersSecond": 1.5489010246595607,
+          "p95MetersSecond": 4.608826215581172
+        },
+        "dribble:dribble_stand": {
+          "n": 83,
+          "bad": 29,
+          "badPct": 34.93975903614458,
+          "meanMetersSecond": 0.5371496926236962,
+          "p95MetersSecond": 1.9230581813418537
+        },
+        "layup_left": {
+          "n": 30,
+          "bad": 14,
+          "badPct": 46.666666666666664,
+          "meanMetersSecond": 1.871424390984069,
+          "p95MetersSecond": 5.743708022880617
+        }
+      }
+    },
+    "after": {
+      "n": 5507,
+      "bad": 362,
+      "badPct": 6.57345197021972,
+      "meanMetersSecond": 0.2731277357878673,
+      "p95MetersSecond": 1.883815067387505,
+      "switches": {
+        "n": 135,
+        "bad": 14,
+        "badPct": 10.37037037037037,
+        "meanMetersSecond": 0.41267325182589426,
+        "p95MetersSecond": 4.045770063738429,
+        "over1_5MetersSecond": 14
+      },
+      "clips": {
+        "sprint": {
+          "n": 1801,
+          "bad": 191,
+          "badPct": 10.605219322598556,
+          "meanMetersSecond": 0.382674766722293,
+          "p95MetersSecond": 2.6485273263515445
+        },
+        "dribble:sprint_ball": {
+          "n": 85,
+          "bad": 9,
+          "badPct": 10.588235294117647,
+          "meanMetersSecond": 0.48940441720091726,
+          "p95MetersSecond": 5.182573173320046
+        },
+        "defensive_slide_left": {
+          "n": 92,
+          "bad": 9,
+          "badPct": 9.782608695652174,
+          "meanMetersSecond": 0.35361156937218213,
+          "p95MetersSecond": 3.7323809199856464
+        },
+        "run": {
+          "n": 248,
+          "bad": 38,
+          "badPct": 15.32258064516129,
+          "meanMetersSecond": 0.7990526864541266,
+          "p95MetersSecond": 6.610154000072742
+        },
+        "idle_ready": {
+          "n": 1808,
+          "bad": 21,
+          "badPct": 1.1615044247787611,
+          "meanMetersSecond": 0.041503885248981985,
+          "p95MetersSecond": 5.373234235506226e-7
+        },
+        "defensive_stance": {
+          "n": 758,
+          "bad": 19,
+          "badPct": 2.5065963060686016,
+          "meanMetersSecond": 0.14745616366539946,
+          "p95MetersSecond": 0.0000013862180990451626
+        },
+        "defensive_slide_right": {
+          "n": 180,
+          "bad": 16,
+          "badPct": 8.88888888888889,
+          "meanMetersSecond": 0.48189339444864554,
+          "p95MetersSecond": 4.248238166433943
+        },
+        "dribble:dribble_stand": {
+          "n": 68,
+          "bad": 0,
+          "badPct": 0,
+          "meanMetersSecond": 3.4737132196740707e-7,
+          "p95MetersSecond": 8.286112111228565e-7
+        },
+        "walk": {
+          "n": 293,
+          "bad": 42,
+          "badPct": 14.334470989761092,
+          "meanMetersSecond": 0.7163410191974813,
+          "p95MetersSecond": 6.056130140864578
+        },
+        "jog": {
+          "n": 83,
+          "bad": 13,
+          "badPct": 15.662650602409638,
+          "meanMetersSecond": 0.5904200828087802,
+          "p95MetersSecond": 4.467784624422981
+        },
+        "dribble:run_ball": {
+          "n": 33,
+          "bad": 2,
+          "badPct": 6.0606060606060606,
+          "meanMetersSecond": 0.11605033826430888,
+          "p95MetersSecond": 1.2622412800005032
+        }
+      }
+    }
+  },
+  "fixedBaselineAnkleMask": {
+    "before": {
+      "n": 6658,
+      "bad": 2848,
+      "badPct": 42.77560829077801,
+      "meanMetersSecond": 1.0245150065824986,
+      "p95MetersSecond": 4.284688833014093
+    },
+    "after": {
+      "n": 6658,
+      "bad": 1342,
+      "badPct": 20.156203063983178,
+      "meanMetersSecond": 1.2346229173275454,
+      "p95MetersSecond": 8.635880138724021
+    }
+  },
+  "fixedBaselineSoleMask": {
+    "before": {
+      "n": 6506,
+      "bad": 2812,
+      "badPct": 43.221641561635415,
+      "meanMetersSecond": 1.0220803809946093,
+      "p95MetersSecond": 4.396344321342189
+    },
+    "after": {
+      "n": 6506,
+      "bad": 1322,
+      "badPct": 20.31970488779588,
+      "meanMetersSecond": 1.2803659518554944,
+      "p95MetersSecond": 8.87691004195786
+    }
+  },
+  "preIkCandidateSoleMask": {
+    "before": {
+      "n": 6504,
+      "bad": 2875,
+      "badPct": 44.20356703567035,
+      "meanMetersSecond": 1.0250916619196853,
+      "p95MetersSecond": 4.278007599298352
+    },
+    "after": {
+      "n": 6504,
+      "bad": 571,
+      "badPct": 8.779212792127922,
+      "meanMetersSecond": 0.3771055379114573,
+      "p95MetersSecond": 2.719184771109512
+    }
+  },
+  "boneJumps": {
+    "before": {
+      "n": 17892,
+      "above25Degrees": 27,
+      "p95Degrees": 19.35345774426994,
+      "maxDegrees": 25.967293087432832,
+      "maxSegmentLengthErrorMeters": 4.539259518265837e-8,
+      "contactPhaseChanges": {
+        "n": 1109,
+        "above25Degrees": 2,
+        "maxDegrees": 25.9655593346098
+      },
+      "byCorrectedPhase": {
+        "swing": {
+          "n": 3513,
+          "above25Degrees": 15,
+          "maxDegrees": 25.966720188716597
+        },
+        "planted": {
+          "n": 11440,
+          "above25Degrees": 9,
+          "maxDegrees": 25.967293087432832
+        },
+        "release": {
+          "n": 2939,
+          "above25Degrees": 3,
+          "maxDegrees": 25.9655593346098
+        }
+      }
+    },
+    "after": {
+      "n": 17892,
+      "above25Degrees": 19,
+      "p95Degrees": 23.33474287288439,
+      "maxDegrees": 26.244488879298626,
+      "maxSegmentLengthErrorMeters": 4.763670791163577e-8,
+      "contactPhaseChanges": {
+        "n": 1109,
+        "above25Degrees": 0,
+        "maxDegrees": 24.00000705859093
+      },
+      "byCorrectedPhase": {
+        "swing": {
+          "n": 3513,
+          "above25Degrees": 19,
+          "maxDegrees": 26.244488879298626
+        },
+        "planted": {
+          "n": 11440,
+          "above25Degrees": 0,
+          "maxDegrees": 24.000000000000036
+        },
+        "release": {
+          "n": 2939,
+          "above25Degrees": 0,
+          "maxDegrees": 24.000000747694177
+        }
+      }
+    }
+  },
+  "contactCountsByClip": {
+    "defensive_slide_left": {
+      "feet": 304,
+      "planted": 179,
+      "releasing": 68,
+      "acquisitions": 7,
+      "reachErrorAbove2cm": 3,
+      "angularLimited": 5
+    },
+    "defensive_slide_right": {
+      "feet": 758,
+      "planted": 558,
+      "releasing": 132,
+      "acquisitions": 10,
+      "reachErrorAbove2cm": 21,
+      "angularLimited": 31
+    },
+    "defensive_stance": {
+      "feet": 2344,
+      "planted": 2112,
+      "releasing": 159,
+      "acquisitions": 35,
+      "reachErrorAbove2cm": 48,
+      "angularLimited": 30
+    },
+    "dribble:dribble_left": {
+      "feet": 8,
+      "planted": 8,
+      "releasing": 0,
+      "acquisitions": 0,
+      "reachErrorAbove2cm": 0,
+      "angularLimited": 0
+    },
+    "dribble:dribble_stand": {
+      "feet": 166,
+      "planted": 157,
+      "releasing": 8,
+      "acquisitions": 1,
+      "reachErrorAbove2cm": 1,
+      "angularLimited": 1
+    },
+    "dribble:dribble_walk_right": {
+      "feet": 44,
+      "planted": 34,
+      "releasing": 5,
+      "acquisitions": 1,
+      "reachErrorAbove2cm": 1,
+      "angularLimited": 0
+    },
+    "dribble:run_ball": {
+      "feet": 258,
+      "planted": 111,
+      "releasing": 73,
+      "acquisitions": 10,
+      "reachErrorAbove2cm": 10,
+      "angularLimited": 16
+    },
+    "dribble:sprint_ball": {
+      "feet": 936,
+      "planted": 275,
+      "releasing": 191,
+      "acquisitions": 21,
+      "reachErrorAbove2cm": 56,
+      "angularLimited": 39
+    },
+    "dunk_two_hands": {
+      "feet": 16,
+      "planted": 0,
+      "releasing": 0,
+      "acquisitions": 0,
+      "reachErrorAbove2cm": 0,
+      "angularLimited": 0
+    },
+    "idle_ready": {
+      "feet": 4530,
+      "planted": 4409,
+      "releasing": 49,
+      "acquisitions": 20,
+      "reachErrorAbove2cm": 74,
+      "angularLimited": 11
+    },
+    "jog": {
+      "feet": 362,
+      "planted": 187,
+      "releasing": 92,
+      "acquisitions": 11,
+      "reachErrorAbove2cm": 14,
+      "angularLimited": 10
+    },
+    "layup_left": {
+      "feet": 116,
+      "planted": 0,
+      "releasing": 0,
+      "acquisitions": 0,
+      "reachErrorAbove2cm": 0,
+      "angularLimited": 0
+    },
+    "run": {
+      "feet": 1406,
+      "planted": 604,
+      "releasing": 336,
+      "acquisitions": 37,
+      "reachErrorAbove2cm": 43,
+      "angularLimited": 45
+    },
+    "sprint": {
+      "feet": 5634,
+      "planted": 2005,
+      "releasing": 1686,
+      "acquisitions": 209,
+      "reachErrorAbove2cm": 390,
+      "angularLimited": 583
+    },
+    "v8:pass_bounce": {
+      "feet": 48,
+      "planted": 48,
+      "releasing": 0,
+      "acquisitions": 0,
+      "reachErrorAbove2cm": 0,
+      "angularLimited": 0
+    },
+    "v8:receive_two_hands": {
+      "feet": 44,
+      "planted": 44,
+      "releasing": 0,
+      "acquisitions": 0,
+      "reachErrorAbove2cm": 0,
+      "angularLimited": 0
+    },
+    "walk": {
+      "feet": 918,
+      "planted": 709,
+      "releasing": 140,
+      "acquisitions": 12,
+      "reachErrorAbove2cm": 67,
+      "angularLimited": 21
+    }
+  },
+  "fingerprint": {
+    "noFlag": {
+      "poseSha256": "3d7254ab794bcc48b8663a8833245f9a1a71e160810f133f40e69624bbd460dd",
+      "pixelHash": "585e64c4",
+      "engineSha256": "ab571c2dca5ebc283421ec584546418b7cc5deaf34c233a88e30699402102b22",
+      "avatarsWithFootContact": 0
+    },
+    "firstTicks": [
+      "e6500466437d90ff61c1015fa55462d073f253a46d1f2bf210deeecd926a1add"
+    ],
+    "flag0": {
+      "poseSha256": "3d7254ab794bcc48b8663a8833245f9a1a71e160810f133f40e69624bbd460dd",
+      "pixelHash": "e37d01c4",
+      "engineSha256": "ab571c2dca5ebc283421ec584546418b7cc5deaf34c233a88e30699402102b22",
+      "avatarsWithFootContact": 0
+    },
+    "flag1": {
+      "poseSha256": "bc2b530fffa60e0a231a413d5edcc9ab5f6c08be8e53ef828bcd69762463ffd5",
+      "pixelHash": "a495f2d0",
+      "engineSha256": "ab571c2dca5ebc283421ec584546418b7cc5deaf34c233a88e30699402102b22",
+      "avatarsWithFootContact": 11
+    }
+  },
+  "poses": {
+    "player": "waves-5",
+    "ticks": [
+      300,
+      306,
+      312,
+      318,
+      324,
+      330,
+      336,
+      342
+    ]
+  }
+}

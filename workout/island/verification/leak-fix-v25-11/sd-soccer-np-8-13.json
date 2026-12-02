@@ -1,0 +1,386 @@
+{
+ "newCount": 112916,
+ "newBytes": 934600,
+ "groups": [
+  {
+   "type": "code",
+   "name": "system / InstructionStream",
+   "count": 299,
+   "bytes": 515136,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:29]->",
+    "synthetic:C++ Persistent roots -[internal:blink::ScriptState::ScriptState(v8::Loca]->",
+    "native:blink::ScriptStateImpl -[element:1]->",
+    "native:blink::V8PerContextData -[element:3]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<const char *, b -[element:1]->",
+    "native:Modulator -[element:4]->",
+    "native:blink::ModuleRecordResolverImpl -[element:2]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal -[element:865]->",
+    "native:blink::BoxedV8Module -[element:1]->",
+    "native:system / SourceTextModule -[hidden:5]->",
+    "object:Generator -[internal:context]->",
+    "object:system / Context / scope @465047 -[context:eligibleStage]->",
+    "closure:eligibleStage -[internal:code]->",
+    "code:system / Code -[internal:instruction_stream]->",
+    "code:system / InstructionStream"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / TrustedByteArray",
+   "count": 623,
+   "bytes": 103340,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:29]->",
+    "synthetic:C++ Persistent roots -[internal:blink::ScriptState::ScriptState(v8::Loca]->",
+    "native:blink::ScriptStateImpl -[element:1]->",
+    "native:blink::V8PerContextData -[element:3]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<const char *, b -[element:1]->",
+    "native:Modulator -[element:4]->",
+    "native:blink::ModuleRecordResolverImpl -[element:2]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal -[element:791]->",
+    "native:blink::BoxedV8Module -[element:1]->",
+    "native:system / SourceTextModule -[hidden:7]->",
+    "array: -[internal:98]->",
+    "native:system / Cell -[internal:value]->",
+    "closure:soccerV241Rules -[internal:code]->",
+    "code:system / Code -[internal:instruction_stream]->",
+    "code:system / InstructionStream -[internal:relocation_info]->",
+    "code:system / TrustedByteArray"
+   ]
+  },
+  {
+   "type": "native",
+   "name": "system / WeakArrayList",
+   "count": 285,
+   "bytes": 80220,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:8]->",
+    "synthetic:(Eternal handles) -[internal:135]->",
+    "native:system / FunctionTemplateInfo -[internal:6 / part of key (system / FunctionTempla]->",
+    "closure:HTMLFieldSetElement -[property:__proto__]->",
+    "closure:HTMLElement -[internal:initial_map]->",
+    "object shape:system / Map -[internal:dependent_code]->",
+    "native:system / WeakArrayList"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / FeedbackVector",
+   "count": 214,
+   "bytes": 38052,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext:]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:46313 -[property:__island]->",
+    "object:Object -[property:view]->",
+    "object:IslandView -[property:renderer]->",
+    "object:Jl -[property:shadowMap]->",
+    "object:zl -[property:render]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @234717 -[context:o]->",
+    "object:Fl -[property:__proto__]->",
+    "object:ts -[property:copy]->",
+    "closure:copy -[internal:feedback_cell]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / FeedbackVector"
+   ]
+  },
+  {
+   "type": "object",
+   "name": "Object",
+   "count": 865,
+   "bytes": 26240,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext:]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:46313 -[property:__island]->",
+    "object:Object -[property:view]->",
+    "object:IslandView -[property:renderer]->",
+    "object:Jl -[property:getPixelRatio]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @233305 -[context:xt]->",
+    "object:Object -[property:initAttributes]->",
+    "closure:m -[internal:context]->",
+    "object:system / Context / scope @732451 -[context:o]->",
+    "object:Object -[element:2122]->",
+    "object:Object -[element:26]->",
+    "object:Object -[property:false]->",
+    "object:Object -[property:attributes]->",
+    "object:Object"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / ProtectedFixedArray",
+   "count": 73,
+   "bytes": 23492,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:29]->",
+    "synthetic:C++ Persistent roots -[internal:blink::ScriptState::ScriptState(v8::Loca]->",
+    "native:blink::ScriptStateImpl -[element:1]->",
+    "native:blink::V8PerContextData -[element:3]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<const char *, b -[element:1]->",
+    "native:Modulator -[element:4]->",
+    "native:blink::ModuleRecordResolverImpl -[element:2]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal -[element:529]->",
+    "native:blink::BoxedV8Module -[element:1]->",
+    "native:system / SourceTextModule -[hidden:7]->",
+    "array: -[internal:0]->",
+    "native:system / Cell -[internal:value]->",
+    "closure:canHead -[internal:code]->",
+    "code:system / Code -[internal:deoptimization_data]->",
+    "code:system / ProtectedFixedArray"
+   ]
+  },
+  {
+   "type": "object shape",
+   "name": "system / Map",
+   "count": 562,
+   "bytes": 22480,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext:]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:46313 -[property:__island]->",
+    "object:Object -[property:engine]->",
+    "object:Object -[property:state]->",
+    "object:Object -[property:cityMissions]->",
+    "object:Object -[property:next]->",
+    "object:Object -[internal:map]->",
+    "object shape:system / Map"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / Code",
+   "count": 299,
+   "bytes": 21528,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext:]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:46313 -[property:__island]->",
+    "object:Object -[property:view]->",
+    "object:IslandView -[property:renderer]->",
+    "object:Jl -[property:info]->",
+    "object:Object -[property:programs]->",
+    "object:Array -[element:0]->",
+    "object:Ml -[property:getUniforms]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @234847 -[context:A]->",
+    "closure:A -[internal:code]->",
+    "code:system / Code"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / WeakFixedArray",
+   "count": 754,
+   "bytes": 20560,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:1 / blink::ScriptStateProtectingContext:]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:global_object]->",
+    "object:Window [JSGlobalObject] / http://127.0.0.1:46313 -[property:__island]->",
+    "object:Object -[property:view]->",
+    "object:IslandView -[property:renderer]->",
+    "object:Jl -[property:shadowMap]->",
+    "object:zl -[property:render]->",
+    "closure: -[internal:context]->",
+    "object:system / Context / scope @234717 -[context:E]->",
+    "closure:E -[internal:feedback_cell]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / FeedbackVector -[hidden:7]->",
+    "code:system / WeakFixedArray"
+   ]
+  },
+  {
+   "type": "object shape",
+   "name": "system / DescriptorArray",
+   "count": 183,
+   "bytes": 19092,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:29]->",
+    "synthetic:C++ Persistent roots -[internal:blink::ScriptState::ScriptState(v8::Loca]->",
+    "native:blink::ScriptStateImpl -[element:1]->",
+    "native:blink::V8PerContextData -[element:3]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<const char *, b -[element:1]->",
+    "native:Modulator -[element:4]->",
+    "native:blink::ModuleRecordResolverImpl -[element:2]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal -[element:763]->",
+    "native:blink::BoxedV8Module -[element:1]->",
+    "native:system / SourceTextModule -[hidden:0]->",
+    "array: -[internal:8]->",
+    "native:system / Cell -[internal:value]->",
+    "closure:municipalBudget -[internal:feedback_cell]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / FeedbackVector -[hidden:19]->",
+    "code:system / AllocationSite -[internal:transition_info]->",
+    "object:Object -[internal:map]->",
+    "object shape:system / Map -[internal:descriptors]->",
+    "object shape:system / DescriptorArray"
+   ]
+  },
+  {
+   "type": "object shape",
+   "name": "system / TransitionArray",
+   "count": 121,
+   "bytes": 15268,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:10]->",
+    "synthetic:(Global handles) -[internal:279 / V8PerContextData::context_]->",
+    "native:system / NativeContext / http://127.0.0.1:46313 -[internal:iterator_result_map]->",
+    "object shape:system / Map -[internal:back_pointer]->",
+    "object shape:system / Map -[internal:back_pointer]->",
+    "object shape:system / Map -[internal:transitions]->",
+    "object shape:system / TransitionArray"
+   ]
+  },
+  {
+   "type": "code",
+   "name": "system / LoadHandler",
+   "count": 473,
+   "bytes": 7756,
+   "path": [
+    "synthetic: -[element:1]->",
+    "synthetic:(GC roots) -[element:29]->",
+    "synthetic:C++ Persistent roots -[internal:blink::ScriptState::ScriptState(v8::Loca]->",
+    "native:blink::ScriptStateImpl -[element:1]->",
+    "native:blink::V8PerContextData -[element:3]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<const char *, b -[element:1]->",
+    "native:Modulator -[element:4]->",
+    "native:blink::ModuleRecordResolverImpl -[element:2]->",
+    "native:blink::HeapHashTableBacking<blink::HashTable<cppgc::internal -[element:355]->",
+    "native:blink::BoxedV8Module -[element:1]->",
+    "native:system / SourceTextModule -[hidden:5]->",
+    "object:Generator -[internal:function]->",
+    "closure: -[internal:feedback_cell]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / ClosureFeedbackCellArray -[hidden:109]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / FeedbackVector -[hidden:1]->",
+    "code:system / ClosureFeedbackCellArray -[hidden:0]->",
+    "code:system / FeedbackCell -[internal:value]->",
+    "code:system / FeedbackVector -[hidden:3]->",
+    "code:system / LoadHandler"
+   ]
+  },
+  {
+   "type": "number",
+   "name": "heap number",
+   "count": 520,
+   "bytes": 6240
+  },
+  {
+   "type": "code",
+   "name": "system / AllocationSite",
+   "count": 202,
+   "bytes": 5580
+  },
+  {
+   "type": "native",
+   "name": "system / PropertyArray",
+   "count": 182,
+   "bytes": 5428
+  },
+  {
+   "type": "string",
+   "name": "reason.maxLevel",
+   "count": 103,
+   "bytes": 2884
+  },
+  {
+   "type": "code",
+   "name": "system / TrustedWeakFixedArray",
+   "count": 74,
+   "bytes": 2588
+  },
+  {
+   "type": "code",
+   "name": "system / CodeWrapper",
+   "count": 300,
+   "bytes": 2400
+  },
+  {
+   "type": "array",
+   "name": "(object elements)",
+   "count": 29,
+   "bytes": 2256
+  },
+  {
+   "type": "native",
+   "name": "PerformanceMark",
+   "count": 10,
+   "bytes": 1440
+  },
+  {
+   "type": "native",
+   "name": "system / ProtectedFixedArray",
+   "count": 74,
+   "bytes": 1068
+  },
+  {
+   "type": "code",
+   "name": "system / StoreHandler",
+   "count": 59,
+   "bytes": 1060
+  },
+  {
+   "type": "code",
+   "name": "system / BytecodeArray",
+   "count": 8,
+   "bytes": 1056
+  },
+  {
+   "type": "object",
+   "name": "Array",
+   "count": 59,
+   "bytes": 944
+  },
+  {
+   "type": "array",
+   "name": "",
+   "count": 9,
+   "bytes": 684
+  }
+ ],
+ "game": "soccer",
+ "a": 8,
+ "b": 13,
+ "heaps": [
+  29.021,
+  30.359,
+  30.304,
+  30.483,
+  30.253,
+  30.517,
+  30.731,
+  30.862,
+  31.353,
+  31.398,
+  31.465,
+  31.52,
+  32.44,
+  32.76
+ ],
+ "query": {
+  "dev": 1,
+  "quality": "high",
+  "autoIdleMs": 86400000,
+  "adapt": 1
+ }
+}

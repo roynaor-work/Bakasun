@@ -15,14 +15,15 @@ import {createAthleteMaterials,athleteSources} from './soccer-athlete.mjs';
 import {decodeTallPack,buildTallClips,TALL_PROFILES,TALL_REQUIRED,tallEnabled} from './hoops-tall.mjs';
 import {loadV8Motion,buildV8Clips,v8MotionEnabled} from './hoops-v8-motion.mjs';
 import {athletesEnabled,unifyTallPack} from './athletes-gait.mjs';
-import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22HairFor,v22SkinFor,V22_MAP,V22_LEG_RATIO,V22_BODIES} from './athlete-body-v22.mjs?v=island-v2-20261107-34';
-import {decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-34';
-import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-34';
-import {loadHoopsBodyV2,HOOPS_V2_BODY_SHAPES} from './hoops-body-v2.mjs?v=island-v2-20261107-34';
-import {hoopsBodyV2Enabled,hoopsMotionV13Enabled} from './hoops-v241.mjs?v=island-v2-20261107-34';
+import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22HairFor,v22SkinFor,V22_MAP,V22_LEG_RATIO,V22_BODIES} from './athlete-body-v22.mjs?v=island-v2-20261107-35';
+import {decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-35';
+import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-35';
+import {kitsV1Enabled,loadKitsV1Bodies,createKitsV1Wardrobe} from './kits-v1.mjs';
+import {loadHoopsBodyV2,HOOPS_V2_BODY_SHAPES} from './hoops-body-v2.mjs?v=island-v2-20261107-35';
+import {hoopsBodyV2Enabled,hoopsMotionV13Enabled} from './hoops-v241.mjs?v=island-v2-20261107-35';
 import {stopClipsEnabled,stopClipsMode,loadStopClips} from './hoops-stop-clips.mjs';
-import {hoopsLookEnabled,cullBodyGeometry,applyHoopsLook,hoopsLookKit} from './hoops-look-v249.mjs?v=island-v2-20261107-34';
-import {v13Url,prepareV13,alignSharedV12,hoopsV13Gaits,V13_USE} from './hoops-motion-v13.mjs?v=island-v2-20261107-34';
+import {hoopsLookEnabled,cullBodyGeometry,applyHoopsLook,hoopsLookKit} from './hoops-look-v249.mjs?v=island-v2-20261107-35';
+import {v13Url,prepareV13,alignSharedV12,hoopsV13Gaits,V13_USE} from './hoops-motion-v13.mjs?v=island-v2-20261107-35';
 
 /** The athlete body is used when the tall library is on and the flag does not say otherwise. */
 export function hoopsAthleteEnabled(cfg,params,quality=2){return athleteBodyEnabled(params?.toString?.()?'?'+params.toString():'')&&tallEnabled(cfg,params,quality);}
@@ -101,7 +102,9 @@ export async function loadAthleteHoops(cfg,base,onProgress,{params,onFallback}={
  if(athleteBodyV22Enabled(search)){
   // v24.1: the athlete-body-v2 guard / wing / centre first (hands, number on the back and shorts; same rig as v22), the v22 bodies if they fail
   // v3 (athlete-body-v3.mjs, 28/11, `?athleteV3=0` keeps the previous bodies): the new basketball body (jersey, long shorts, sneakers, face, hands); a failure keeps the v2 / v22 bodies
-  if(athleteV3Enabled(search)){try{v22=await loadAthleteV3(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('athlete-body-v3',error);}}
+  // kits v1 (kits-v1.mjs, `?kitsV1=1` only): the kits pack's body (v3 family, atlas coordinates on the clothes); a failure keeps the chain below
+  if(kitsV1Enabled(search)){try{v22=await loadKitsV1Bodies(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('kits-v1',error);}}
+  if(!v22&&athleteV3Enabled(search)){try{v22=await loadAthleteV3(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('athlete-body-v3',error);}}
   if(!v22&&hoopsBodyV2Enabled(search)){try{v22=await loadHoopsBodyV2({T:THREE,GLTFLoader,load:(l,url)=>loadHoopsGLTF(l,url)});}catch(error){v22=null;onFallback?.('athlete-body-v2',error);}}
   if(!v22)try{v22=await loadAthleteV22(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}
   catch(error){v22=null;onFallback?.('athlete-body-v22',error);}
@@ -158,6 +161,7 @@ export async function loadAthleteHoops(cfg,base,onProgress,{params,onFallback}={
  if(stopClips&&gaits13)stopClips.scale=Object.fromEntries(TALL_PROFILES.map(p=>[p,gaits13[p].refScale]));else stopClips=null;
  const retargetMs=(globalThis.performance?.now?.()??0)-t0;tick();
  const sleeves=v22?null:athleteKitGeometry(THREE,source,'basketball');
+ const wardrobe=v22?.kitsV1?createKitsV1Wardrobe(THREE,{track:x=>(wardrobeOwned.push(x),x),onError:(o,error)=>onFallback?.('kits-v1 '+o.texture,error)}):null,wardrobeOwned=[];
  return {tall:true,athlete:true,v22:!!v22,bodyV2:!!v22?.v2,bodyVersion:v22?.v3?'v3':v22?.v2?'v2':v22?'v22':'v10',lookV249,lookCull,pack,v8,unified,bodies:{},clips:new Map(),clipSets,baseHeights:heights,posProfile:t.posProfile,retargetMs,source,motionSource,dunks,motionV13,gaits13,stopClips,fakeV13:params?.get?.('hoopsFakeV13')!=='0',
   /** createAvatarTall calls this instead of cloning a tall body. `look` is the team look ({primary, trim/secondary, shortsBase}). */
   bodyFactory(profile,card,look,{numbers=null,cell=0,track=x=>x}={}){
@@ -172,6 +176,7 @@ export async function loadAthleteHoops(cfg,base,onProgress,{params,onFallback}={
     const instanceOptions={bodyId:profile,cloneRig:cloneSkinned,appearance:{skin:pr.skin,hair:pr.hair,hairStyle:v22HairFor(pr,card.number??cell)},kit:kit22,style:'basketball',height:h22,track};
     const inst=v22.v3?createAthleteV3Instance(THREE,v22,{...instanceOptions,number:card.number??null}):createAthleteV22Instance(THREE,v22,instanceOptions);
     inst.root.userData.characterVersion=v22.v3?13:v22.v2?12:11;
+    const dressed=wardrobe&&look?.kitsV1?wardrobe.dress(inst,look.kitsV1):null;if(dressed)inst.root.userData.kitsV1=dressed.outfit.texture;
     const palmPack=pack.profiles[profile].palms;
     for(const [side,key] of [['Left','l'],['Right','r']]){const pp=palmPack?.[side+'Hand']?.palmPoint;if(pp)inst.palms[key].position.fromArray(pp);}
     // v24.1 body v2: the player's number on the back and the shorts in the kit's trim colour (the soccer v24 decoration, the body's own width)
@@ -195,7 +200,7 @@ export async function loadAthleteHoops(cfg,base,onProgress,{params,onFallback}={
     setLod:level=>inst.setLod(level),get lod(){return inst.lod;},
     dispose(){inst.dispose();}};
   },
-  dispose(){for(const set of Object.values(clipSets))set.clear();}};
+  dispose(){for(const set of Object.values(clipSets))set.clear();wardrobe?.dispose();for(const x of wardrobeOwned.splice(0))x.dispose();}};
 }
 
 let blank=null;
