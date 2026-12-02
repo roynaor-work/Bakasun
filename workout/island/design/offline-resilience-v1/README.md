@@ -16,3 +16,11 @@ python workout/island/design/offline-resilience-v1/tools/run.py
 ```
 
 ברירת המחדל כותבת תיקייה זמנית ומדפיסה את מיקומה. `--out` בוחר תיקיית תוצאות חדשה, `--chromium` בוחר נתיב בינארי ו־`--only` בוחר תרחישים לפי מזהה מהדוח. התוצרים מקוריים לתרגיל. צילומי המסך מתעדים את האפליקציה הקיימת ואת נתוני הניסוי. לא נוסף נכס ריצה.
+
+הפעלת ה־patch בסביבת בדיקה נפרדת, באמצעות עותקים זמניים שמוגשים באותו שרת מקומי
+
+```sh
+python workout/island/design/offline-resilience-v1/tools/run.py --candidate --only airtime pack quota quota-recover tabs local-corrupt clock
+```
+
+אפשר להוסיף `--flag-off` למצב החזרה. בדיקת `update` משתמשת בגרסה המדומה של הבסיס ולכן רצה במצב ברירת המחדל.

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, root):
+    def __init__(self, root, overlay):
         self.root = Path(root).resolve()
         self.cut_path = None
         self.cut_started = threading.Event()
@@ -22,6 +22,8 @@ class Server(ThreadingHTTPServer):
         self.requests = Counter()
         self.lock = threading.Lock()
         self.release = None
+        self.release_files = {}
+        self.overlay = overlay
         super().__init__(("127.0.0.1", 0), partial(Handler, directory=str(self.root)))
 
     @property
@@ -46,6 +48,16 @@ class Handler(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
 
+    def send_bytes(self, data, content_type):
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def do_GET(self):
         path = urlsplit(self.path).path
         server = self.server
@@ -59,12 +71,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(403, "WASM disabled in this run")
             return
         if path == "/workout/island/release.json" and server.release:
-            data = json.dumps({"version": server.release}).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
+            self.send_bytes(json.dumps({"version": server.release}).encode(), "application/json")
+            return
+        if path in server.release_files:
+            self.send_bytes(server.release_files[path], self.guess_type(str(file)))
             return
         if path == server.cut_path and file.is_file():
             total = file.stat().st_size
@@ -85,6 +95,9 @@ class Handler(SimpleHTTPRequestHandler):
                 pass
             self.close_connection = True
             return
+        if path in server.overlay:
+            self.send_bytes(server.overlay[path], self.guess_type(str(file)))
+            return
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
@@ -92,8 +105,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 @contextmanager
-def local_server(root):
-    with Server(root) as server:
+def local_server(root, overlay):
+    with Server(root, overlay) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:

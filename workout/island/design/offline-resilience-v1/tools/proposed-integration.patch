@@ -1,0 +1,301 @@
+diff --git a/workout/island/boot-rescue.js b/workout/island/boot-rescue.js
+--- a/workout/island/boot-rescue.js
++++ b/workout/island/boot-rescue.js
+@@ -47,6 +47,33 @@
+     }).catch(function(){busy=false;return false;});
+   }
+   window.__islandRescue=rescue;
++  if(new URLSearchParams(location.search).get('offlineResilience')==='1'){
++    var card=null,caption=null,retry=null;
++    function showRecovery(){
++      if(window.__islandBooted===true||navigator.onLine!==false)return;
++      var ui=document.getElementById('interface');
++      if(!ui)return;
++      if(!card||!card.isConnected){
++        card=document.createElement('section');card.className='load-error resilience-recovery';
++        card.setAttribute('aria-label','פתיחת האי');
++        caption=document.createElement('p');caption.setAttribute('role','status');
++        retry=document.createElement('button');retry.type='button';retry.className='primary-button';
++        retry.textContent='נסו שוב';retry.addEventListener('click',function(){if(navigator.onLine!==false)location.reload();});
++        card.append(caption,retry);ui.replaceChildren(card);
++      }
++      caption.textContent='אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.';
++      ui.removeAttribute('aria-hidden');
++      var splash=document.querySelector('[data-boot-splash]');
++      if(splash){splash.hidden=true;splash.style.display='none';}
++    }
++    window.addEventListener('offline',showRecovery);
++    window.addEventListener('online',function(){
++      if(card&&card.isConnected&&window.__islandBooted!==true)
++        caption.textContent='אפשר לנסות לפתוח את האי שוב.';
++    });
++    window.addEventListener('load',function(){if(navigator.onLine===false)showRecovery();},{once:true});
++    window.__islandShowBootRecovery=showRecovery;
++  }
+   /* A module script whose graph could not be fetched fires an error event on its element: rescue at once.
+    * A file that arrived but cannot run (a syntax error, a failed start) is an uncaught error on the window
+    * from the island's own code: if the city is still not up 20 seconds later, rescue. */
+diff --git a/workout/island/app.mjs b/workout/island/app.mjs
+--- a/workout/island/app.mjs
++++ b/workout/island/app.mjs
+@@ -31,6 +31,9 @@
+ const strings = await fetch(dataURL('./data/strings.he.json')).then(r => {
+   if (!r.ok) throw new Error('strings');
+   return r.json();
++}).catch(error => {
++  window.__islandShowBootRecovery?.();
++  throw error;
+ });
+ // strings-patches-v1 (v24.7): ?strings=v246 puts the previous wording of the catalog back (online only; the overlay holds only the changed keys).
+ if (new URLSearchParams(location.search).get('strings') === 'v246') {
+@@ -44,6 +47,7 @@
+ try {
+   const cityPreview = previewMode();
+   const query = new URLSearchParams(location.search);
++  const offlineResilience = !cityPreview && query.get('offlineResilience') === '1';
+   // City packages (v24.7). Each one is optional: a failed load or its URL flag leaves the older city.
+   // ?cityMissions=0 brings back the older missions and events; ?cityProgression=1 turns the staged city on (opt-in: it forks the save into its own copy).
+   const optional = (on, load) => on ? load().catch(error => { console.warn(error); return undefined; }) : undefined;
+@@ -67,7 +71,8 @@
+   // ?saveGuard=1 (v25.8, off by default): the save-integrity-v1 guard sits on the physical storage, under the staged-city copy.
+   // Without the flag nothing is loaded and the saves behave as before; if the guard cannot load, the island opens without it.
+   let saveGuard = null;
+-  if (!cityPreview && query.get('saveGuard') === '1') {
++  if (!cityPreview && (query.get('saveGuard') === '1' ||
++      (offlineResilience && query.get('saveGuard') !== '0'))) {
+     try {
+       const guardModule = await import('./engine/save-guard.mjs?v=island-v2-20261107-35');
+       const guard = guardModule.createSaveGuard(storage, { owner: await guardModule.claimOwner() });
+@@ -78,9 +83,10 @@
+     } catch (error) { console.warn(error); }
+   }
+   if (cityProgress) storage = cityProgress.cityProgressStorage(storage);
+-  const engine = createEngine(data, saveGuard
+-    ? { storage, saveGuard, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 }
+-    : { storage, createCityMissions, installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2 });
++  const engine = createEngine(data, {
++    storage, ...(saveGuard ? {saveGuard} : {}), offlineResilience, createCityMissions,
++    installLearningV2: learningV3?.installLearningV3 ?? learningV2?.installLearningV2,
++  });
+   let ui;
+   const view = new IslandView({
+     canvas: document.querySelector('#world'), data: { ...data, registry: engine.registry },
+@@ -90,7 +96,7 @@
+     onReady: () => { document.documentElement.dataset.ready = 'true'; },
+     onError: id => { if (ui) ui.toast(id); else root.textContent = t(id); }
+   });
+-  ui = new IslandInterface({ root, engine, view, data, t });
++  ui = new IslandInterface({ root, engine, view, data, t, offlineResilience, saveGuard });
+   splash.end();window.__islandBooted=true;/* boot-rescue.js stands down */
+   if (cityPreview) window.__cityPreview = installCityPreview({ view, engine, mode: cityPreview });
+   const activity=createActivity(engine,{scheduling:!engine.cityMissions,blocked:()=>Boolean(ui.modalRoot.children.length||navigationActive(view)||ui.cityAccess?.mapPanel?.hidden===false),onLaunch:choice=>games.autoLaunch(choice)});
+@@ -120,6 +126,7 @@
+   // ended complete and verified; otherwise the island stays on the running release and prepares again later
+   // (1, 2, 4 ... up to 30 minutes), silently.
+   const updateGuard=updateGuardOn();let prepareRetry=null,prepareWait=60000;
++  const switchClock=offlineResilience?()=>performance.now():Date.now;
+   const prepareGuarded=version=>{clearTimeout(prepareRetry);prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>r,()=>null).then(r=>{
+     window.__releasePrefetch=r;if(pendingRelease!==version)return;
+     if(r?.ready===true){readyRelease=version;return;}
+@@ -127,8 +134,8 @@
+   });};
+   const releaseWatch=watchRelease({version:DATA_VERSION,onPending:version=>{pendingRelease=version;if(updateGuard){readyRelease=null;prepareWait=60000;prepareGuarded(version);return;}prefetchRelease(version,{gate:async()=>!engine.isMinigameActive()}).then(r=>{window.__releasePrefetch=r;},()=>{}).finally(()=>{readyRelease=version;});},
+     check:async()=>{const response=await fetch(new URL('./release.json?check='+Date.now(),import.meta.url),{cache:'no-store'});if(!response.ok)return null;return (await response.json()).version;},
+-    canRefresh:()=>Date.now()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
+-    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=Date.now()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
++    canRefresh:()=>switchClock()>=switchRetryAt&&maySwitch({hidden:document.hidden,minigame:engine.isMinigameActive(),modals:ui.modalRoot.children.length,updatePanelOpen:Boolean(ui.modalRoot.querySelector('[data-offline-panel][data-update-now]:not([data-busy="true"])')),selected:Boolean(ui.selected),navigating:Boolean(navigationActive(view)),mapOpen:ui.cityAccess?.mapPanel?.hidden===false,prepared:!offlineV25||readyRelease===pendingRelease,updateNow}),
++    save:()=>engine.save(),refresh:version=>{const url=new URL(location.href);url.searchParams.set('release',version);if(offlineV25)return switchRelease(version).then(ok=>{window.__releaseSwitch=ok;if(!ok)switchRetryAt=switchClock()+60000;return updateNow?ok:undefined;});location.replace(url.href);},
+     listen:check=>{const resume=()=>{if(!document.hidden)check();};document.addEventListener('visibilitychange',resume);return ()=>document.removeEventListener('visibilitychange',resume);}
+   });
+   // Every open: look for a newer release at once, keep the asset worker registered and
+@@ -166,5 +173,6 @@
+   root.className = 'load-error';
+   root.textContent = t('error.load');
+   console.error(error);
++  window.__islandShowBootRecovery?.();
+   window.__islandRescue?.('load-error');/* boot-rescue.js: with a network, reload the live release from the server (saves stay) */
+ }
+diff --git a/workout/island/engine/engine.mjs b/workout/island/engine/engine.mjs
+--- a/workout/island/engine/engine.mjs
++++ b/workout/island/engine/engine.mjs
+@@ -36,6 +36,12 @@
+   const config = data.config;
+   const flags = data.featureFlags || {};
+   const now = options.now || Date.now;
++  const stampSave = state => {
++    const at = now();
++    state.updatedAt = options.offlineResilience
++      ? Math.max(at, Number(state.createdAt) || 0, Number(state.updatedAt) || 0)
++      : at;
++  };
+   let storage = options.storage;
+   if (storage === undefined) { try { storage = globalThis.localStorage; } catch { storage = null; } }
+   // ?saveGuard=1 (off by default): app.mjs hands in the guard; without it every line below behaves as before.
+@@ -68,9 +74,11 @@
+     return event;
+   }
+   function save() {
+-    state.updatedAt = now();
++    stampSave(state);
+     if (readBlocked) retryRead();
+-    const result = saveBlocked ? { ok: false, reason: engine.storageStatus.reason } : saveWorld(storage, state);
++    const result = saveBlocked
++      ? (options.offlineResilience ? engine.storageStatus : { ok: false, reason: engine.storageStatus.reason })
++      : saveWorld(storage, state);
+     engine.storageStatus = result;
+     return result;
+   }
+@@ -331,7 +339,7 @@
+   engine.tick = seconds => {
+     if (!Number.isFinite(seconds) || seconds <= 0) return { ok: false, reason: 'reason.invalid' };
+     const duration = Math.min(seconds, config.maxTickSeconds);
+-    state.updatedAt = now();
++    stampSave(state);
+     const gained = {};
+     const developed = [], progressEvents = [];
+     let remaining = duration;
+diff --git a/workout/island/ui/interface.mjs b/workout/island/ui/interface.mjs
+--- a/workout/island/ui/interface.mjs
++++ b/workout/island/ui/interface.mjs
+@@ -95,8 +95,8 @@
+ const list = value => Array.isArray(value) ? value : Object.values(value ?? {});
+ 
+ export class IslandInterface {
+-  constructor({ root, engine, view, data, t }) {
+-    Object.assign(this, { root, engine, view, data, t });
++  constructor({ root, engine, view, data, t, offlineResilience = false, saveGuard = null }) {
++    Object.assign(this, { root, engine, view, data, t, offlineResilience, saveGuard });
+     if(data.featureFlags?.readyPlots!==false)engine.enableReadyBuilding?.();
+     this.category = 'basic';
+     this.selected = null;
+@@ -122,7 +122,7 @@
+       if (completed?.length) this.view.highlightCityBuildings?.(completed);
+     });
+     this.refresh();
+-    if (!engine.state.avatar.created) this.showAvatar();
++    if (!engine.state.avatar.created && !(offlineResilience && engine.storageStatus.reason === 'reason.invalid')) this.showAvatar();
+   }
+   label(record, prefix) { return this.t(record?.title ?? record?.nameId ?? record?.labelId ?? `${prefix}.${record?.id}`); }
+   getBuilding(id) { return this.engine.registry?.buildings?.get(id) ?? list(this.data.buildings).find(b => b.id === id); }
+@@ -260,6 +260,7 @@
+     this.catalogHint.append(el('strong', '', this.t('app.choose')), el('span', '', this.t('app.cameraHint')));
+     dock.append(dockTop, this.catalogHint, this.catalog, this.placement);
+     this.saveBadge = el('div', 'save-badge', `✓ ${this.t('app.saved')}`);
++    if(this.offlineResilience)this.saveBadge.setAttribute('role','status');
+     hud.append(summary, this.mission, document.querySelector('#toast'), this.saveBadge);
+     this.root.append(hud, camera, this.info, dock);
+     // A world tap opens a card on pointerup. Chromium can then retarget its
+@@ -385,7 +386,18 @@
+     }
+     const saveFailed = !this.engine.storageStatus.ok;
+     const saveReason = this.engine.storageStatus.reason === 'reason.invalid' ? 'error.saveInvalid' : this.engine.storageStatus.reason ?? 'reason.storage';
+-    this.saveBadge.textContent = this.t(saveFailed ? saveReason : 'app.saved');
++    let message = this.t(saveFailed ? saveReason : 'app.saved');
++    if(this.offlineResilience){
++      const guard=this.saveGuard?.status();
++      if(saveFailed&&guard?.lastError==='quota')message='אין מקום לשמור עכשיו. כדאי להשאיר את האי פתוח ולבקש עזרה ממבוגר.';
++      if(saveFailed&&saveReason==='error.saveInvalid')message=this.t('resilience.damagedHint');
++      if(!this.engine.isMinigameActive()){
++        if(guard?.readOnly&&!this.saveOwnerNotice)this.showSaveOwnerNotice(guard.readOnly);
++        if(saveReason==='error.saveInvalid'&&!this.modalRoot.children.length)this.showDamagedSave();
++      }
++    }
++    if(this.offlineResilience)this.saveBadge.hidden=this.engine.isMinigameActive();
++    if(!this.saveBadge.hidden&&this.saveBadge.textContent!==message)this.saveBadge.textContent=message;
+     this.saveBadge.classList.toggle('save-error', saveFailed);
+     this.root.dataset.saveStatus = saveFailed ? 'error' : 'saved';
+     this.drawMission();
+@@ -800,6 +812,28 @@
+     // Landscape info cards hide the HUD, so its city toggle cannot receive focus.
+     if(document.activeElement!==this.previousFocus)(this.info.hidden?this.cityToggle:this.info.querySelector('button:not(:disabled)'))?.focus();
+     this.view.setAvatar(this.engine.state.avatar);
++  }
++  showSaveOwnerNotice(reason) {
++    const modal=el('dialog','panel resilience-owner');
++    const title=el('h2','','האי פתוח בלשונית נוספת');
++    title.id='island-save-owner-title';
++    modal.setAttribute('aria-labelledby',title.id);
++    const body=el('p','',reason==='writer-busy'
++      ? 'אפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.'
++      : 'יש שמירה חדשה יותר. פתחו את האי שוב כדי להמשיך ממנה.');
++    const reload=button('לפתוח שוב','resilience-reload','primary-button');
++    reload.onclick=()=>location.reload();
++    modal.addEventListener('cancel',event=>event.preventDefault());
++    modal.append(title,body,reload);document.body.append(modal);
++    modal.showModal();this.saveOwnerNotice=modal;
++  }
++  showDamagedSave() {
++    const modal=this.openModal('resilience.damagedTitle','resilience.damagedHint');
++    modal.querySelector('[data-action=close-modal]').hidden=true;
++    if(this.data.featureFlags.parentTransfer){
++      const help=button('לחיצה ארוכה לעזרה ממבוגר','resilience-parent','primary-button');
++      this.setupParentGate(help);modal.append(help);
++    }
+   }
+   showAvatar() {
+     const modal = this.openModal('avatar.title', 'avatar.subtitle');
+diff --git a/workout/island/data/strings.he.json b/workout/island/data/strings.he.json
+--- a/workout/island/data/strings.he.json
++++ b/workout/island/data/strings.he.json
+@@ -268,6 +268,8 @@
+  "reason.upgraded": "המבנה השתדרג",
+  "reason.undone": "הפעולה בוטלה",
+  "reason.avatar": "המראה שלכם נשמר",
++ "resilience.damagedTitle": "פתיחת השמירה",
++ "resilience.damagedHint": "העיר הקודמת לא נפתחה. אפשר לבקש עזרה ממבוגר.",
+  "error.saveInvalid": "לא הצלחנו לפתוח את השמירה הקודמת. שמרנו עותק שלה. אפשר לבקש מההורים לפתוח גיבוי.",
+  "reason.gameBusy": "כבר פתוח משחק. אפשר לחזור אליו או לצאת לעיר.",
+  "reason.gameStart": "המשחק לא נפתח. אפשר לנסות שוב.",
+diff --git a/workout/island/styles.css b/workout/island/styles.css
+--- a/workout/island/styles.css
++++ b/workout/island/styles.css
+@@ -39,6 +39,11 @@
+ .avatar-preview{position:relative;height:160px;overflow:hidden;border-radius:16px;background:#dfeedd;margin-bottom:16px}.avatar-preview-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+ .avatar-field{border:0;min-inline-size:0;max-width:100%;padding:4px;margin:0 0 14px}.avatar-field legend{display:block;float:none;width:auto;max-width:100%;padding:0;margin-bottom:8px;font-size:12px;font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}.choice{padding:0 12px;font-size:13px;background:#eef2e6;border:2px solid transparent}.swatch{width:56px;height:56px;border:4px solid #fff;border-radius:16px;position:relative}.choice[aria-pressed=true]{border-color:#4b9a83;background:#dceee0}.swatch[aria-pressed=true]{outline:3px solid #255e62;outline-offset:0}.swatch[aria-pressed=true]:after{content:"✓";color:#fff;font-size:23px}.avatar-footer{flex-shrink:0;padding:12px 16px;background:var(--cream);border-top:1px solid var(--line)}.avatar-start{width:100%;margin:0}
+ .load-error{position:fixed;inset:25%;background:var(--cream);border-radius:24px;display:grid;place-items:center;padding:30px;color:var(--ink)}
++.save-badge[hidden]{display:none}
++.resilience-recovery{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 32px));gap:16px;text-align:center}
++.resilience-owner{position:fixed;inset:0;margin:auto;max-width:min(360px,calc(100% - 32px));padding:20px;line-height:1.55}
++.resilience-owner p{margin-block:12px}
++.resilience-owner::backdrop{background:#173b4a75}
+ @media(orientation:landscape) and (max-height:600px){.avatar-preview{height:120px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+ .event-panel>button{width:100%;background:#fff0c9;font-size:13px;padding:8px}.event-details{padding:12px;max-height:calc(100dvh - 320px);overflow:auto;display:grid;gap:8px;font-size:13px;line-height:1.5}.event-details button{width:100%}.repair-status{color:#986d24;font-weight:700}
+diff --git a/workout/island/ui/offline.mjs b/workout/island/ui/offline.mjs
+--- a/workout/island/ui/offline.mjs
++++ b/workout/island/ui/offline.mjs
+@@ -101,7 +101,13 @@
+ export const freshHref=href=>href+(href.includes('?')?'&':'?')+'v25fresh=1';
+ export async function downloadSet({urls,cache,fetcher=globalThis.fetch,onProgress=()=>{},concurrency=3,attempts=3,timeoutMs=60000,wait=ms=>new Promise(r=>setTimeout(r,ms)),signal,gate,pauseMs=0,expect=null,verify=false,digest=digestBlob,direct=false}){
+   const failed=[];let done=0,bytes=0,fresh=0,bad=0;const queue=[...urls],total=urls.length;
+-  const tick=()=>onProgress({done,total,bytes,percent:total?Math.round(done/total*100):100});
++  const resilientProgress=new URLSearchParams(globalThis.location?.search||'').get('offlineResilience')==='1';
++  const tick=()=>{
++    const percent=total?(resilientProgress
++      ? Math.min(failed.length?99:100,Math.floor(done/total*100))
++      : Math.round(done/total*100)):100;
++    onProgress({done,total,bytes,percent});
++  };
+   async function one(href){
+     const want=expect?.[href]||null,hit=await cache.match(href,{ignoreSearch:true});
+     if(hit){
+diff --git a/workout/island/ui/offline-panel.mjs b/workout/island/ui/offline-panel.mjs
+--- a/workout/island/ui/offline-panel.mjs
++++ b/workout/island/ui/offline-panel.mjs
+@@ -149,6 +149,7 @@
+   actions.append(download,check,install);
+   panel.append(heading,status,bar,storageRow,persistBtn,games,actions,installHint,versionRow);
+   }
++  const resilientProgress=new URLSearchParams(location.search).get('offlineResilience')==='1';
+   const packProgress={};let pending=null,busyNow=false,note='';/* note: the last action's result, kept through refreshes until the next action */
+   const busy=value=>{busyNow=value;panel.dataset.busy=String(Boolean(value));update.disabled=value;download.disabled=value;check.disabled=value;bar.hidden=!value;for(const b of games.querySelectorAll('button'))b.disabled=value;};
+   function renderInstall(){
+@@ -158,7 +159,7 @@
+   }
+   function row(id,name,g,update){
+     const li=node('li','offline-pack');li.dataset.game=id;li.dataset.complete=String(Boolean(g?.complete));
+-    const downloading=packProgress[id]||null;li.dataset.state=downloading?'downloading':g?.complete?(update?.changed?'update':'ready'):g?.have?'partial':'missing';
++    const downloading=resilientProgress&&g?.complete?null:packProgress[id]||null;li.dataset.state=downloading?'downloading':g?.complete?(update?.changed?'update':'ready'):g?.have?'partial':'missing';
+     li.append(node('span','offline-pack-name',name),node('span','offline-pack-size',g?`${megabytes(g.bytes)} MB`:''),node('span','offline-pack-state',describePack(g,{downloading,update})));
+     if(g){
+       const action=g.complete&&!update?.changed?btn('מחיקה מהמכשיר','offline-pack-delete'):btn(g.complete?'עדכון':g.have?'השלמה':'הורדה','offline-pack-download');
