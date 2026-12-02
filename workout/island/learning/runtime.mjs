@@ -1,6 +1,6 @@
-import {STATIONS,levelForAge,questionsForAge,syncLearningDay,dailyStatus,recordAnswer,roundReward,completeDailyRound} from './state.mjs?v=island-v2-20261107-33';
-import {createQuestion} from './questions.mjs?v=island-v2-20261107-33';
-import {kidUx} from '../kid-ux.mjs?v=island-v2-20261107-33';
+import {STATIONS,levelForAge,questionsForAge,syncLearningDay,dailyStatus,recordAnswer,roundReward,completeDailyRound} from './state.mjs?v=island-v2-20261107-34';
+import {createQuestion} from './questions.mjs?v=island-v2-20261107-34';
+import {kidUx} from '../kid-ux.mjs?v=island-v2-20261107-34';
 
 /** One in-memory round owns answers and pays once, only after all eight questions. */
 export function installLearning(engine,changed) {

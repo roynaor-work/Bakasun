@@ -1,6 +1,6 @@
-import {buildingCenter,levelFactor,levelValue,population} from './metrics.mjs?v=island-v2-20261107-33';
-import {cellsFor,placementAvailability,validatePlacement} from './rules.mjs?v=island-v2-20261107-33';
-import {cityConnections} from './city-connections.mjs?v=island-v2-20261107-33';
+import {buildingCenter,levelFactor,levelValue,population} from './metrics.mjs?v=island-v2-20261107-34';
+import {cellsFor,placementAvailability,validatePlacement} from './rules.mjs?v=island-v2-20261107-34';
+import {cityConnections} from './city-connections.mjs?v=island-v2-20261107-34';
 export {cityConnections};
 
 export const CITY_DEPARTMENTS=['water','health','education','safety'];
