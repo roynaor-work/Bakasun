@@ -1,0 +1,209 @@
+{
+  "method": "pilot GPU-completion samples via readPixels",
+  "rows": [
+    {
+      "game": "tennis",
+      "offsetMs": 1200,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "browser": "151.0.7922.173",
+      "initialScales": [
+        0.72,
+        0.91,
+        1.02
+      ],
+      "initialShadows": [
+        0,
+        256,
+        512
+      ],
+      "baselineMSAA": 4,
+      "samplesMs": {
+        "before": [
+          264.1,
+          266.5,
+          473,
+          432.5
+        ],
+        "low": [
+          169.3,
+          153.1,
+          239.7,
+          358.7
+        ],
+        "mid": [
+          250,
+          247.1,
+          424.1,
+          484.1
+        ],
+        "high": [
+          514.8,
+          465.8,
+          522.8,
+          566.3
+        ]
+      },
+      "meanOverheadPercent": {
+        "low": -35.88,
+        "mid": -2.14,
+        "high": 44.12
+      }
+    },
+    {
+      "game": "tennis",
+      "offsetMs": 2300,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "browser": "151.0.7922.173",
+      "initialScales": [
+        0.72,
+        0.91,
+        1.02
+      ],
+      "initialShadows": [
+        0,
+        256,
+        512
+      ],
+      "baselineMSAA": 4,
+      "samplesMs": {
+        "before": [
+          269,
+          332.1,
+          278.7,
+          276.4
+        ],
+        "low": [
+          192.4,
+          188.9,
+          147.5,
+          160.5
+        ],
+        "mid": [
+          278.9,
+          277.6,
+          238.4,
+          268
+        ],
+        "high": [
+          340.5,
+          316.2,
+          348.5,
+          321.5
+        ]
+      },
+      "meanOverheadPercent": {
+        "low": -40.38,
+        "mid": -8.07,
+        "high": 14.75
+      }
+    },
+    {
+      "game": "alienDefense",
+      "offsetMs": 400,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "browser": "151.0.7922.173",
+      "initialScales": [
+        0.7,
+        0.87,
+        0.96
+      ],
+      "initialShadows": [
+        null,
+        null,
+        null
+      ],
+      "baselineMSAA": 4,
+      "samplesMs": {
+        "before": [
+          9.9,
+          9.2,
+          7.7,
+          10.2
+        ],
+        "low": [
+          7.8,
+          5.7,
+          11.2,
+          7.9
+        ],
+        "mid": [
+          15,
+          17.7,
+          18.5,
+          33.1
+        ],
+        "high": [
+          15.6,
+          12.9,
+          18.6,
+          14.2
+        ]
+      },
+      "meanOverheadPercent": {
+        "low": -11.89,
+        "mid": 127.84,
+        "high": 65.68
+      }
+    },
+    {
+      "game": "alienDefense",
+      "offsetMs": 1200,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "browser": "151.0.7922.173",
+      "initialScales": [
+        0.7,
+        0.87,
+        0.96
+      ],
+      "initialShadows": [
+        null,
+        null,
+        null
+      ],
+      "baselineMSAA": 4,
+      "samplesMs": {
+        "before": [
+          7.1,
+          6.7,
+          6.2,
+          5.7
+        ],
+        "low": [
+          5.8,
+          9.2,
+          4.7,
+          4.5
+        ],
+        "mid": [
+          8.2,
+          7.9,
+          11,
+          7.9
+        ],
+        "high": [
+          21.4,
+          9,
+          17.5,
+          15.6
+        ]
+      },
+      "meanOverheadPercent": {
+        "low": -5.84,
+        "mid": 36.19,
+        "high": 147.08
+      }
+    }
+  ]
+}

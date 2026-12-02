@@ -1,0 +1,32 @@
+.rqg-quality {
+  direction: ltr;
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #62768f;
+  border-radius: 14px;
+  background: #131e2b;
+}
+.rqg-quality button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  border: 2px solid #8da4be;
+  border-radius: 9px;
+  background: #223449;
+  color: #fff;
+  font: 700 1.125rem/1 system-ui, sans-serif;
+  touch-action: manipulation;
+}
+.rqg-quality button[aria-pressed="true"] {
+  border-color: #f5fbff;
+  background: #d2edff;
+  color: #132031;
+  box-shadow: inset 0 -4px #5286aa;
+}
+.rqg-quality button:focus-visible {
+  outline: 3px solid #f5cc65;
+  outline-offset: 2px;
+}
