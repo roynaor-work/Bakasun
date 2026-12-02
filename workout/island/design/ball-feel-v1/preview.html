@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<title>בדיקת כדור ורשת</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e26;color:#eee9da;font:16px system-ui}main{max-width:1100px;margin:auto;padding:20px}h1{font-size:24px;margin:0 0 8px}p{line-height:1.6;color:#c0ccc8}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button,select,input{font:inherit;background:#263e47;color:inherit;border:1px solid #7a9494;border-radius:8px;min-height:44px;padding:8px}canvas{display:block;width:100%;aspect-ratio:844/390;border-radius:12px}input[type=range]{width:100%}output{font-variant-numeric:tabular-nums}a{color:#f3ca83}body.capture main{padding:0;max-width:none}body.capture .review{display:none}body.capture canvas{width:844px;height:390px;border-radius:0}
+</style>
+<main>
+<div class="review"><h1>כדור ורשת</h1><p>במת ביקורת מבודדת עם מסלולים קבועים. הכפתורים מחוץ למשחק. אין חיבור למנוע המשחק.</p>
+<div class="controls"><select id="sequence" aria-label="רצף"><option value="swish">קליעה נקייה</option><option value="rim">החטאה בטבעת</option><option value="goal">שער</option><option value="wide">בעיטה לצד</option></select><button id="toggle">אחרי</button><button id="play">ניגון</button><button id="reset">התחלה</button><select id="size" aria-label="קוטר הכדור בפיקסלים"><option>12</option><option>8</option><option>10</option><option>14</option></select></div></div>
+<canvas id="scene" width="844" height="390" aria-label="במת בדיקת כדור ורשת ללא מלל"></canvas>
+<div class="review"><input id="time" type="range" min="0" max="1.7" step="0.008333" value="0" aria-label="זמן הרצף"><output id="status"></output><p><a href="REPORT.md">דוח מדידות</a> · <a href="INTEGRATION.md">נקודות חיבור</a></p></div>
+</main><script type="module" src="./preview.mjs"></script>
+</html>
