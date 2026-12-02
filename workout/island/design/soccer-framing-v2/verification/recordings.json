@@ -1,0 +1,3935 @@
+{
+  "sources": {
+    "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+    "recordings": "5047bc76b28a2f3f0af80284b0dc99406e423094",
+    "before": "8675940321e145ed8112a53e373fc0f0dfea35fc",
+    "wire": "362de45a3641228a94f86612c1bbd106449e6186"
+  },
+  "engine": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "recordingSha256": "0ecd8db66b38032f3eff7fb43f2078bd624a2054bf4ce4d34f291038c0a6cde2",
+  "metadataSha256": "42e848d2ad6c5928fd7d9e537685ee4b6ceef8df2f9fda77210f437dc8f93919",
+  "recordings": 100,
+  "sourceFrames": 160629,
+  "sourceHz": 5,
+  "evaluationHz": 60,
+  "viewport": [
+    844,
+    390
+  ],
+  "playerTargetPx": 36,
+  "soccerGames": 50,
+  "hoopsGames": 50,
+  "hoopsFrames": 1306262,
+  "hoopsMismatch": 0,
+  "patched": true,
+  "soccer": {
+    "v1": {
+      "all": {
+        "frames": 620788,
+        "reached": 598097,
+        "playerClips": 10697,
+        "ballClips": 3496,
+        "eitherClips": 12052,
+        "nearSwitchClips": 6650,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.9166633493512886,
+        "maxTurn": 1.0417575283887084,
+        "maxFovStep": 0,
+        "maxClipFrames": 39,
+        "heightRate": 0.9634480692281423,
+        "playerClipRate": 0.017231325347783783,
+        "ballClipRate": 0.005631552156291681,
+        "eitherClipRate": 0.019414035065110795,
+        "meanPx": 45.52997651035787,
+        "minPx": 0,
+        "p05Px": 37.2,
+        "medianPx": 45.4,
+        "jerkRms": 5688.6535095597055
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 523182,
+        "playerClips": 9985,
+        "ballClips": 2635,
+        "eitherClips": 10738,
+        "nearSwitchClips": 6402,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.9166633493512886,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 39,
+        "heightRate": 0.9699224702728557,
+        "playerClipRate": 0.01851110295399013,
+        "ballClipRate": 0.0048850031330760135,
+        "eitherClipRate": 0.01990708297645929,
+        "meanPx": 45.26902929741879,
+        "minPx": 0,
+        "p05Px": 37.4,
+        "medianPx": 45.3,
+        "jerkRms": 5940.975664050731
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 18195,
+        "playerClips": 20,
+        "ballClips": 262,
+        "eitherClips": 262,
+        "nearSwitchClips": 202,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.9145270101447356,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 19,
+        "heightRate": 0.8882542472173404,
+        "playerClipRate": 0.0009763718023823472,
+        "ballClipRate": 0.012790470611208749,
+        "eitherClipRate": 0.012790470611208749,
+        "meanPx": 42.5144307977181,
+        "minPx": 27.750807414990426,
+        "p05Px": 33.3,
+        "medianPx": 43.4,
+        "jerkRms": 1574.5840003130124
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 2,
+        "eitherClips": 2,
+        "nearSwitchClips": 2,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.9109224022009063,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 2,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0.0006313131313131314,
+        "eitherClipRate": 0.0006313131313131314,
+        "meanPx": 45.21799045321552,
+        "minPx": 39.100597794449115,
+        "p05Px": 42.6,
+        "medianPx": 45.4,
+        "jerkRms": 2275.4606056652765
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.49960320661087204,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 54.71628299795043,
+        "minPx": 45.090367194707156,
+        "p05Px": 52.9,
+        "medianPx": 54.1,
+        "jerkRms": 835.5395353458405
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.5578626861661709,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 45.50560813874602,
+        "minPx": 41.060191914346916,
+        "p05Px": 41.2,
+        "medianPx": 45.8,
+        "jerkRms": 2898.264717807071
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 10709,
+        "playerClips": 1,
+        "ballClips": 310,
+        "eitherClips": 311,
+        "nearSwitchClips": 15,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.9155814633724918,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 12,
+        "heightRate": 0.8580929487179487,
+        "playerClipRate": 0.00008012820512820513,
+        "ballClipRate": 0.024839743589743588,
+        "eitherClipRate": 0.024919871794871797,
+        "meanPx": 42.890100500975265,
+        "minPx": 28.83676584024972,
+        "p05Px": 32.8,
+        "medianPx": 43.5,
+        "jerkRms": 4367.773853887463
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 32177,
+        "playerClips": 647,
+        "ballClips": 282,
+        "eitherClips": 693,
+        "nearSwitchClips": 24,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.9166189595669268,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 8,
+        "heightRate": 0.9336950844408334,
+        "playerClipRate": 0.018774302129882188,
+        "ballClipRate": 0.008182926121525158,
+        "eitherClipRate": 0.020109105681620335,
+        "meanPx": 51.8696306353595,
+        "minPx": 23.223376519840986,
+        "p05Px": 34.3,
+        "medianPx": 53.6,
+        "jerkRms": 4408.036852290691
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8914,
+        "playerClips": 44,
+        "ballClips": 5,
+        "eitherClips": 46,
+        "nearSwitchClips": 5,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.9166093454745698,
+        "maxTurn": 1.0417575283887084,
+        "maxFovStep": 0,
+        "maxClipFrames": 6,
+        "heightRate": 0.9864984506418769,
+        "playerClipRate": 0.004869411243913236,
+        "ballClipRate": 0.0005533421868083222,
+        "eitherClipRate": 0.005090748118636565,
+        "meanPx": 46.02040723070156,
+        "minPx": 25.736940330733454,
+        "p05Px": 39.9,
+        "medianPx": 45.7,
+        "jerkRms": 2841.0859305874046
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    },
+    "v2": {
+      "all": {
+        "frames": 620788,
+        "reached": 591486,
+        "playerClips": 3760,
+        "ballClips": 239,
+        "eitherClips": 3991,
+        "nearSwitchClips": 2470,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.8833314178748277,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9527987010058184,
+        "playerClipRate": 0.00605681810859746,
+        "ballClipRate": 0.0003849945553071258,
+        "eitherClipRate": 0.006428925816865017,
+        "meanPx": 52.080190999821546,
+        "minPx": 0,
+        "p05Px": 36.1,
+        "medianPx": 53.9,
+        "jerkRms": 6041.437397524328
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 519844,
+        "playerClips": 3502,
+        "ballClips": 39,
+        "eitherClips": 3540,
+        "nearSwitchClips": 2358,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.8833220012167061,
+        "maxTurn": 0.2579720572395692,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9637341816739153,
+        "playerClipRate": 0.0064923267446042494,
+        "ballClipRate": 0.00007230175415178919,
+        "eitherClipRate": 0.006562774607623942,
+        "meanPx": 52.70920998307319,
+        "minPx": 0,
+        "p05Px": 38.3,
+        "medianPx": 54.2,
+        "jerkRms": 6322.902733456058
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 19910,
+        "playerClips": 11,
+        "ballClips": 102,
+        "eitherClips": 106,
+        "nearSwitchClips": 94,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.8742648900062255,
+        "maxTurn": 0.12898602993792418,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 10,
+        "heightRate": 0.9719781292716266,
+        "playerClipRate": 0.000537004491310291,
+        "ballClipRate": 0.00497949619214997,
+        "eitherClipRate": 0.00517477055262644,
+        "meanPx": 45.484308136983415,
+        "minPx": 25.609190399852086,
+        "p05Px": 36.1,
+        "medianPx": 48.1,
+        "jerkRms": 2089.0103021150085
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 1,
+        "eitherClips": 1,
+        "nearSwitchClips": 1,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.881587932441762,
+        "maxTurn": 0.0644930149693954,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 1,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0.0003156565656565657,
+        "eitherClipRate": 0.0003156565656565657,
+        "meanPx": 57.442277260398775,
+        "minPx": 45.596412000719,
+        "p05Px": 53.9,
+        "medianPx": 57.6,
+        "jerkRms": 2436.870344366528
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.7530204013373227,
+        "maxTurn": 0.2579720598744631,
+        "maxFovStep": 0.000009858988455846429,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 57.01228117705209,
+        "minPx": 43.47418883256208,
+        "p05Px": 43.6,
+        "medianPx": 57.5,
+        "jerkRms": 3698.5991417584737
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.30638008267032907,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 55.2492509223363,
+        "minPx": 49.49597013469627,
+        "p05Px": 49.6,
+        "medianPx": 56,
+        "jerkRms": 2422.64083318036
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 9239,
+        "playerClips": 0,
+        "ballClips": 96,
+        "eitherClips": 96,
+        "nearSwitchClips": 0,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.8833054404219196,
+        "maxTurn": 0.12898602993509858,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 5,
+        "heightRate": 0.7403044871794872,
+        "playerClipRate": 0,
+        "ballClipRate": 0.007692307692307693,
+        "eitherClipRate": 0.007692307692307693,
+        "meanPx": 44.102830593892314,
+        "minPx": 24.02989868274742,
+        "p05Px": 24.2,
+        "medianPx": 49.8,
+        "jerkRms": 4196.336586433888
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 28729,
+        "playerClips": 211,
+        "ballClips": 0,
+        "eitherClips": 211,
+        "nearSwitchClips": 17,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.8833314178748277,
+        "maxTurn": 0.023402696761489945,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.8336428529975045,
+        "playerClipRate": 0.006122685856885845,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.006122685856885845,
+        "meanPx": 47.925640975461555,
+        "minPx": 20.728713404872863,
+        "p05Px": 28.1,
+        "medianPx": 52.1,
+        "jerkRms": 4331.852503263379
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8844,
+        "playerClips": 36,
+        "ballClips": 1,
+        "eitherClips": 37,
+        "nearSwitchClips": 0,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.8832716614841614,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.9787516600265604,
+        "playerClipRate": 0.00398406374501992,
+        "ballClipRate": 0.00011066843736166445,
+        "eitherClipRate": 0.004094732182381585,
+        "meanPx": 53.563535042965256,
+        "minPx": 24.503558693884703,
+        "p05Px": 41.2,
+        "medianPx": 55.1,
+        "jerkRms": 3280.121911914006
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    },
+    "fixed-zoom": {
+      "all": {
+        "frames": 620788,
+        "reached": 591889,
+        "playerClips": 3833,
+        "ballClips": 247,
+        "eitherClips": 4072,
+        "nearSwitchClips": 2527,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.8833314178748277,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9534478759254367,
+        "playerClipRate": 0.0061744105878335275,
+        "ballClipRate": 0.00039788140234669486,
+        "eitherClipRate": 0.006559405143140654,
+        "meanPx": 53.00348826184396,
+        "minPx": 0,
+        "p05Px": 36.1,
+        "medianPx": 55.3,
+        "jerkRms": 6053.516418989636
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 520237,
+        "playerClips": 3572,
+        "ballClips": 43,
+        "eitherClips": 3614,
+        "nearSwitchClips": 2413,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.8833220012167052,
+        "maxTurn": 0.2579720572395692,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9644627608888295,
+        "playerClipRate": 0.006622099123851051,
+        "ballClipRate": 0.00007971731868017782,
+        "eitherClipRate": 0.0066999625513991315,
+        "meanPx": 53.71262328241184,
+        "minPx": 0,
+        "p05Px": 38.5,
+        "medianPx": 55.6,
+        "jerkRms": 6336.358394842296
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 19905,
+        "playerClips": 11,
+        "ballClips": 106,
+        "eitherClips": 110,
+        "nearSwitchClips": 96,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.8753460660013193,
+        "maxTurn": 0.12898602993792418,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 11,
+        "heightRate": 0.9717340363210311,
+        "playerClipRate": 0.000537004491310291,
+        "ballClipRate": 0.00517477055262644,
+        "eitherClipRate": 0.005370044913102909,
+        "meanPx": 45.48298930991355,
+        "minPx": 25.314559404338922,
+        "p05Px": 36.1,
+        "medianPx": 48.1,
+        "jerkRms": 2066.8715271818633
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 1,
+        "eitherClips": 1,
+        "nearSwitchClips": 1,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.8815415309998524,
+        "maxTurn": 0.0644930149693954,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 1,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0.0003156565656565657,
+        "eitherClipRate": 0.0003156565656565657,
+        "meanPx": 59.40683573410522,
+        "minPx": 46.40151794116921,
+        "p05Px": 55.6,
+        "medianPx": 60.1,
+        "jerkRms": 2386.9500102646925
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.7923722198611518,
+        "maxTurn": 0.2579720598744631,
+        "maxFovStep": 0.000010293256458737687,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 57.780094247150416,
+        "minPx": 43.47418883256208,
+        "p05Px": 43.6,
+        "medianPx": 57.5,
+        "jerkRms": 3789.426871884446
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.30638008267032907,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 57.13472439180754,
+        "minPx": 55.73369713122329,
+        "p05Px": 55.7,
+        "medianPx": 56.7,
+        "jerkRms": 2422.59972899877
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 9239,
+        "playerClips": 0,
+        "ballClips": 96,
+        "eitherClips": 96,
+        "nearSwitchClips": 0,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.8833054404219196,
+        "maxTurn": 0.12898602993509858,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 5,
+        "heightRate": 0.7403044871794872,
+        "playerClipRate": 0,
+        "ballClipRate": 0.007692307692307693,
+        "eitherClipRate": 0.007692307692307693,
+        "meanPx": 44.584538250868086,
+        "minPx": 24.02989868274742,
+        "p05Px": 24.2,
+        "medianPx": 50.2,
+        "jerkRms": 4197.98843964572
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 28739,
+        "playerClips": 212,
+        "ballClips": 0,
+        "eitherClips": 212,
+        "nearSwitchClips": 17,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.8833314178748277,
+        "maxTurn": 0.023402696761489945,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.833933027682665,
+        "playerClipRate": 0.006151703325401892,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.006151703325401892,
+        "meanPx": 48.17717216962179,
+        "minPx": 20.728713404872984,
+        "p05Px": 28.1,
+        "medianPx": 52.8,
+        "jerkRms": 4325.492774385686
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8849,
+        "playerClips": 38,
+        "ballClips": 1,
+        "eitherClips": 39,
+        "nearSwitchClips": 0,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.883273678374999,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.9793050022133688,
+        "playerClipRate": 0.0042054006197432495,
+        "ballClipRate": 0.00011066843736166445,
+        "eitherClipRate": 0.004316069057104913,
+        "meanPx": 54.60319172972129,
+        "minPx": 24.8477173283169,
+        "p05Px": 41.2,
+        "medianPx": 55.9,
+        "jerkRms": 3316.7629489697747
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    },
+    "higher-camera": {
+      "all": {
+        "frames": 620788,
+        "reached": 576771,
+        "playerClips": 3969,
+        "ballClips": 224,
+        "eitherClips": 4184,
+        "nearSwitchClips": 2639,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.8833317151577967,
+        "maxTurn": 1.04176614838028,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.929094956732411,
+        "playerClipRate": 0.006393486987506202,
+        "ballClipRate": 0.0003608317171079338,
+        "eitherClipRate": 0.00673982100169462,
+        "meanPx": 51.41773255943168,
+        "minPx": 0,
+        "p05Px": 32.9,
+        "medianPx": 53.7,
+        "jerkRms": 6151.374428727702
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 514313,
+        "playerClips": 3693,
+        "ballClips": 47,
+        "eitherClips": 3739,
+        "nearSwitchClips": 2502,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.8833303417899493,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.953480309822286,
+        "playerClipRate": 0.006846419950834807,
+        "ballClipRate": 0.00008713288320856645,
+        "eitherClipRate": 0.006931698942911277,
+        "meanPx": 52.259849601492256,
+        "minPx": 0,
+        "p05Px": 36.5,
+        "medianPx": 54.1,
+        "jerkRms": 6430.438374717968
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 12559,
+        "playerClips": 13,
+        "ballClips": 125,
+        "eitherClips": 130,
+        "nearSwitchClips": 113,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.8819391664583752,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 13,
+        "heightRate": 0.613112673305995,
+        "playerClipRate": 0.0006346416715485257,
+        "ballClipRate": 0.00610232376488967,
+        "eitherClipRate": 0.006346416715485257,
+        "meanPx": 40.871833880963386,
+        "minPx": 21.988229022023535,
+        "p05Px": 30.5,
+        "medianPx": 42.1,
+        "jerkRms": 2023.4327685247952
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 2,
+        "eitherClips": 2,
+        "nearSwitchClips": 2,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.8797001381663797,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 2,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0.0006313131313131314,
+        "eitherClipRate": 0.0006313131313131314,
+        "meanPx": 57.46939096174384,
+        "minPx": 42.60121121596315,
+        "p05Px": 51.9,
+        "medianPx": 58,
+        "jerkRms": 2459.8782599580113
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.7690158496666145,
+        "maxTurn": 0,
+        "maxFovStep": 0.00001237396012498948,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 55.19800816557953,
+        "minPx": 42.89081400507275,
+        "p05Px": 43,
+        "medianPx": 53.3,
+        "jerkRms": 3682.367301893221
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.30447441047677665,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 56.1677697498546,
+        "minPx": 49.68210095823686,
+        "p05Px": 50,
+        "medianPx": 56.9,
+        "jerkRms": 2432.0070765560986
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 8140,
+        "playerClips": 0,
+        "ballClips": 49,
+        "eitherClips": 49,
+        "nearSwitchClips": 0,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.8833285546987075,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 4,
+        "heightRate": 0.6522435897435898,
+        "playerClipRate": 0,
+        "ballClipRate": 0.003926282051282051,
+        "eitherClipRate": 0.003926282051282051,
+        "meanPx": 41.116464413290615,
+        "minPx": 21.092189652327182,
+        "p05Px": 21.4,
+        "medianPx": 42.8,
+        "jerkRms": 4963.122092817585
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 28134,
+        "playerClips": 224,
+        "ballClips": 0,
+        "eitherClips": 224,
+        "nearSwitchClips": 22,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.8833317151577967,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 7,
+        "heightRate": 0.8163774592304567,
+        "playerClipRate": 0.006499912947594452,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.006499912947594452,
+        "meanPx": 47.01105504100488,
+        "minPx": 20.7064928197342,
+        "p05Px": 27,
+        "medianPx": 50.5,
+        "jerkRms": 4297.305395467993
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8705,
+        "playerClips": 39,
+        "ballClips": 1,
+        "eitherClips": 40,
+        "nearSwitchClips": 0,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.8831838054395701,
+        "maxTurn": 1.04176614838028,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.963368747233289,
+        "playerClipRate": 0.004316069057104913,
+        "ballClipRate": 0.00011066843736166445,
+        "eitherClipRate": 0.004426737494466578,
+        "meanPx": 53.20387682310336,
+        "minPx": 24.40298287893747,
+        "p05Px": 38.6,
+        "medianPx": 55.1,
+        "jerkRms": 3606.7537005869967
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    },
+    "no-attack-bias": {
+      "all": {
+        "frames": 620788,
+        "reached": 591818,
+        "playerClips": 4077,
+        "ballClips": 239,
+        "eitherClips": 4309,
+        "nearSwitchClips": 2678,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.8833317345317416,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 34,
+        "heightRate": 0.9533335051579606,
+        "playerClipRate": 0.006567459422540384,
+        "ballClipRate": 0.0003849945553071258,
+        "eitherClipRate": 0.006941177986687887,
+        "meanPx": 52.0937732245038,
+        "minPx": 0,
+        "p05Px": 36.1,
+        "medianPx": 53.9,
+        "jerkRms": 5806.828933780345
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 520099,
+        "playerClips": 3804,
+        "ballClips": 44,
+        "eitherClips": 3848,
+        "nearSwitchClips": 2573,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.8833218781983455,
+        "maxTurn": 0.2579720572395692,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 34,
+        "heightRate": 0.9642069239126002,
+        "playerClipRate": 0.007052201866497592,
+        "ballClipRate": 0.00008157120981227498,
+        "eitherClipRate": 0.007133773076309867,
+        "meanPx": 52.72310204905257,
+        "minPx": 0,
+        "p05Px": 38.4,
+        "medianPx": 54.2,
+        "jerkRms": 6074.647477502888
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 19910,
+        "playerClips": 11,
+        "ballClips": 99,
+        "eitherClips": 103,
+        "nearSwitchClips": 92,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.8742049289874745,
+        "maxTurn": 0.12898602993792418,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 10,
+        "heightRate": 0.9719781292716266,
+        "playerClipRate": 0.000537004491310291,
+        "ballClipRate": 0.0048330404217926184,
+        "eitherClipRate": 0.005028314782269088,
+        "meanPx": 45.486722857576666,
+        "minPx": 25.781109896528637,
+        "p05Px": 36.1,
+        "medianPx": 48.1,
+        "jerkRms": 1953.80619859164
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.8793715339168062,
+        "maxTurn": 0.0644930149693954,
+        "maxFovStep": 0.454097621058132,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 57.45466628390995,
+        "minPx": 45.590880646483676,
+        "p05Px": 53.9,
+        "medianPx": 57.6,
+        "jerkRms": 2564.2685716509154
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.7653688284456003,
+        "maxTurn": 0.2579720598744631,
+        "maxFovStep": 0.000017915745580410203,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 57.01264357501455,
+        "minPx": 43.47418883256162,
+        "p05Px": 43.6,
+        "medianPx": 57.5,
+        "jerkRms": 3653.897654893165
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.11809932755475198,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 55.249251413881986,
+        "minPx": 49.49597013469627,
+        "p05Px": 49.6,
+        "medianPx": 56,
+        "jerkRms": 197.2012579430208
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 9235,
+        "playerClips": 0,
+        "ballClips": 96,
+        "eitherClips": 96,
+        "nearSwitchClips": 0,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.883305440421916,
+        "maxTurn": 0.12898602993509858,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 5,
+        "heightRate": 0.7399839743589743,
+        "playerClipRate": 0,
+        "ballClipRate": 0.007692307692307693,
+        "eitherClipRate": 0.007692307692307693,
+        "meanPx": 44.10257375602841,
+        "minPx": 24.029898805979368,
+        "p05Px": 24.2,
+        "medianPx": 49.8,
+        "jerkRms": 4100.64256989438
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 28808,
+        "playerClips": 227,
+        "ballClips": 0,
+        "eitherClips": 227,
+        "nearSwitchClips": 13,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.8833317345317416,
+        "maxTurn": 0.023402696761489945,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.8359352330102722,
+        "playerClipRate": 0.006586965353142592,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.006586965353142592,
+        "meanPx": 47.980341030194744,
+        "minPx": 20.812223159863056,
+        "p05Px": 28.3,
+        "medianPx": 52.1,
+        "jerkRms": 4186.0561115823275
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8846,
+        "playerClips": 35,
+        "ballClips": 0,
+        "eitherClips": 35,
+        "nearSwitchClips": 0,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.8832559735642339,
+        "maxTurn": 1.1072392603789234,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.9789729969012837,
+        "playerClipRate": 0.003873395307658256,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.003873395307658256,
+        "meanPx": 53.44922603531777,
+        "minPx": 24.799823598970608,
+        "p05Px": 41,
+        "medianPx": 55.2,
+        "jerkRms": 3254.5186645365893
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    },
+    "generic-restart": {
+      "all": {
+        "frames": 620788,
+        "reached": 591206,
+        "playerClips": 3763,
+        "ballClips": 498,
+        "eitherClips": 4247,
+        "nearSwitchClips": 2484,
+        "phaseEntries": 930,
+        "jumps": 0,
+        "maxStep": 0.8833314178748289,
+        "maxTurn": 1.098768697963753,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9523476613594335,
+        "playerClipRate": 0.006061650676237299,
+        "ballClipRate": 0.0008022062282131742,
+        "eitherClipRate": 0.006841304922131227,
+        "meanPx": 52.2575409037754,
+        "minPx": 0,
+        "p05Px": 36.3,
+        "medianPx": 54,
+        "jerkRms": 6028.457119282082
+      },
+      "playing": {
+        "frames": 539406,
+        "reached": 519825,
+        "playerClips": 3505,
+        "ballClips": 146,
+        "eitherClips": 3644,
+        "nearSwitchClips": 2361,
+        "phaseEntries": 488,
+        "jumps": 0,
+        "maxStep": 0.8833220012167061,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 33,
+        "heightRate": 0.9636989577424055,
+        "playerClipRate": 0.006497888418000542,
+        "ballClipRate": 0.00027066810528618516,
+        "eitherClipRate": 0.006755579285362047,
+        "meanPx": 52.71283859732457,
+        "minPx": 0,
+        "p05Px": 38.3,
+        "medianPx": 54.2,
+        "jerkRms": 6317.329316843518
+      },
+      "corner": {
+        "frames": 20484,
+        "reached": 19788,
+        "playerClips": 11,
+        "ballClips": 107,
+        "eitherClips": 111,
+        "nearSwitchClips": 95,
+        "phaseEntries": 49,
+        "jumps": 0,
+        "maxStep": 0.8799095808997397,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 11,
+        "heightRate": 0.9660222612770943,
+        "playerClipRate": 0.000537004491310291,
+        "ballClipRate": 0.005223589142745557,
+        "eitherClipRate": 0.005418863503222027,
+        "meanPx": 52.35919436926631,
+        "minPx": 25.393236398032183,
+        "p05Px": 38.5,
+        "medianPx": 53.4,
+        "jerkRms": 1922.8432324491832
+      },
+      "freeKick": {
+        "frames": 3168,
+        "reached": 3168,
+        "playerClips": 0,
+        "ballClips": 1,
+        "eitherClips": 1,
+        "nearSwitchClips": 1,
+        "phaseEntries": 15,
+        "jumps": 0,
+        "maxStep": 0.8815960470926006,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 1,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0.0003156565656565657,
+        "eitherClipRate": 0.0003156565656565657,
+        "meanPx": 51.155635242596595,
+        "minPx": 45.59357767311237,
+        "p05Px": 47.8,
+        "medianPx": 50.7,
+        "jerkRms": 2283.5994751187
+      },
+      "penalty": {
+        "frames": 1476,
+        "reached": 1476,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 6,
+        "jumps": 0,
+        "maxStep": 0.48762619313762545,
+        "maxTurn": 0,
+        "maxFovStep": 0.000009858988455846429,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 49.58468191512799,
+        "minPx": 46.165515919500336,
+        "p05Px": 46.3,
+        "medianPx": 48.5,
+        "jerkRms": 681.2996398694281
+      },
+      "throwIn": {
+        "frames": 276,
+        "reached": 276,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 1,
+        "jumps": 0,
+        "maxStep": 0.30638008267032907,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": 1,
+        "playerClipRate": 0,
+        "ballClipRate": 0,
+        "eitherClipRate": 0,
+        "meanPx": 55.2492509223363,
+        "minPx": 49.49597013469627,
+        "p05Px": 49.6,
+        "medianPx": 56,
+        "jerkRms": 2422.64083318036
+      },
+      "goalKick": {
+        "frames": 12480,
+        "reached": 9100,
+        "playerClips": 0,
+        "ballClips": 243,
+        "eitherClips": 243,
+        "nearSwitchClips": 10,
+        "phaseEntries": 62,
+        "jumps": 0,
+        "maxStep": 0.8833054405368913,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 10,
+        "heightRate": 0.7291666666666666,
+        "playerClipRate": 0,
+        "ballClipRate": 0.019471153846153846,
+        "eitherClipRate": 0.019471153846153846,
+        "meanPx": 43.9507415302182,
+        "minPx": 24.02976881475736,
+        "p05Px": 24.2,
+        "medianPx": 49.8,
+        "jerkRms": 3911.628101670219
+      },
+      "otherRestart": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "kickoff": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "goal": {
+        "frames": 34462,
+        "reached": 28729,
+        "playerClips": 211,
+        "ballClips": 0,
+        "eitherClips": 211,
+        "nearSwitchClips": 17,
+        "phaseEntries": 259,
+        "jumps": 0,
+        "maxStep": 0.8833314178748289,
+        "maxTurn": 0,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.8336428529975045,
+        "playerClipRate": 0.006122685856885845,
+        "ballClipRate": 0,
+        "eitherClipRate": 0.006122685856885845,
+        "meanPx": 47.92550156462202,
+        "minPx": 20.728713404872863,
+        "p05Px": 28.1,
+        "medianPx": 52.1,
+        "jerkRms": 4331.824062447025
+      },
+      "halftime": {
+        "frames": 9036,
+        "reached": 8844,
+        "playerClips": 36,
+        "ballClips": 1,
+        "eitherClips": 37,
+        "nearSwitchClips": 0,
+        "phaseEntries": 50,
+        "jumps": 0,
+        "maxStep": 0.8832716614841646,
+        "maxTurn": 1.098768697963753,
+        "maxFovStep": 0.6499999999999986,
+        "maxClipFrames": 6,
+        "heightRate": 0.9787516600265604,
+        "playerClipRate": 0.00398406374501992,
+        "ballClipRate": 0.00011066843736166445,
+        "eitherClipRate": 0.004094732182381585,
+        "meanPx": 53.57419469438587,
+        "minPx": 24.503558693884703,
+        "p05Px": 41.3,
+        "medianPx": 55.1,
+        "jerkRms": 3363.8300884835826
+      },
+      "fulltime": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      },
+      "finished": {
+        "frames": 0,
+        "reached": 0,
+        "playerClips": 0,
+        "ballClips": 0,
+        "eitherClips": 0,
+        "nearSwitchClips": 0,
+        "phaseEntries": 0,
+        "jumps": 0,
+        "maxStep": 0,
+        "maxTurn": 0,
+        "maxFovStep": 0,
+        "maxClipFrames": 0,
+        "heightRate": null,
+        "playerClipRate": null,
+        "ballClipRate": null,
+        "eitherClipRate": null,
+        "meanPx": null,
+        "minPx": null,
+        "p05Px": null,
+        "medianPx": null,
+        "jerkRms": null
+      }
+    }
+  },
+  "perGame": [
+    {
+      "seed": 4242,
+      "stage": 1,
+      "modes": {
+        "v1": {
+          "frames": 14733,
+          "reached": 13740,
+          "playerClips": 280,
+          "ballClips": 167
+        },
+        "v2": {
+          "frames": 14733,
+          "reached": 13318,
+          "playerClips": 103,
+          "ballClips": 14
+        },
+        "fixed-zoom": {
+          "frames": 14733,
+          "reached": 13335,
+          "playerClips": 106,
+          "ballClips": 14
+        },
+        "higher-camera": {
+          "frames": 14733,
+          "reached": 12255,
+          "playerClips": 111,
+          "ballClips": 7
+        },
+        "no-attack-bias": {
+          "frames": 14733,
+          "reached": 13334,
+          "playerClips": 111,
+          "ballClips": 14
+        },
+        "generic-restart": {
+          "frames": 14733,
+          "reached": 13308,
+          "playerClips": 103,
+          "ballClips": 39
+        }
+      }
+    },
+    {
+      "seed": 12161,
+      "stage": 2,
+      "modes": {
+        "v1": {
+          "frames": 12666,
+          "reached": 12159,
+          "playerClips": 266,
+          "ballClips": 77
+        },
+        "v2": {
+          "frames": 12666,
+          "reached": 11969,
+          "playerClips": 108,
+          "ballClips": 7
+        },
+        "fixed-zoom": {
+          "frames": 12666,
+          "reached": 11980,
+          "playerClips": 110,
+          "ballClips": 10
+        },
+        "higher-camera": {
+          "frames": 12666,
+          "reached": 11475,
+          "playerClips": 115,
+          "ballClips": 8
+        },
+        "no-attack-bias": {
+          "frames": 12666,
+          "reached": 11977,
+          "playerClips": 119,
+          "ballClips": 8
+        },
+        "generic-restart": {
+          "frames": 12666,
+          "reached": 11960,
+          "playerClips": 108,
+          "ballClips": 16
+        }
+      }
+    },
+    {
+      "seed": 20080,
+      "stage": 3,
+      "modes": {
+        "v1": {
+          "frames": 11974,
+          "reached": 11645,
+          "playerClips": 218,
+          "ballClips": 63
+        },
+        "v2": {
+          "frames": 11974,
+          "reached": 11523,
+          "playerClips": 86,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11974,
+          "reached": 11528,
+          "playerClips": 88,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11974,
+          "reached": 11395,
+          "playerClips": 92,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11974,
+          "reached": 11531,
+          "playerClips": 95,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11974,
+          "reached": 11523,
+          "playerClips": 86,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 27999,
+      "stage": 4,
+      "modes": {
+        "v1": {
+          "frames": 11502,
+          "reached": 11096,
+          "playerClips": 217,
+          "ballClips": 62
+        },
+        "v2": {
+          "frames": 11502,
+          "reached": 11041,
+          "playerClips": 80,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11502,
+          "reached": 11048,
+          "playerClips": 81,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11502,
+          "reached": 10943,
+          "playerClips": 85,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11502,
+          "reached": 11042,
+          "playerClips": 88,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11502,
+          "reached": 11041,
+          "playerClips": 80,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 35918,
+      "stage": 5,
+      "modes": {
+        "v1": {
+          "frames": 12002,
+          "reached": 11683,
+          "playerClips": 114,
+          "ballClips": 74
+        },
+        "v2": {
+          "frames": 12002,
+          "reached": 11743,
+          "playerClips": 35,
+          "ballClips": 9
+        },
+        "fixed-zoom": {
+          "frames": 12002,
+          "reached": 11746,
+          "playerClips": 36,
+          "ballClips": 10
+        },
+        "higher-camera": {
+          "frames": 12002,
+          "reached": 11640,
+          "playerClips": 37,
+          "ballClips": 14
+        },
+        "no-attack-bias": {
+          "frames": 12002,
+          "reached": 11748,
+          "playerClips": 41,
+          "ballClips": 10
+        },
+        "generic-restart": {
+          "frames": 12002,
+          "reached": 11745,
+          "playerClips": 35,
+          "ballClips": 10
+        }
+      }
+    },
+    {
+      "seed": 43837,
+      "stage": 6,
+      "modes": {
+        "v1": {
+          "frames": 11768,
+          "reached": 11333,
+          "playerClips": 164,
+          "ballClips": 67
+        },
+        "v2": {
+          "frames": 11768,
+          "reached": 11251,
+          "playerClips": 42,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11768,
+          "reached": 11258,
+          "playerClips": 42,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11768,
+          "reached": 11093,
+          "playerClips": 40,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11768,
+          "reached": 11262,
+          "playerClips": 40,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11768,
+          "reached": 11251,
+          "playerClips": 42,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 51756,
+      "stage": 7,
+      "modes": {
+        "v1": {
+          "frames": 12188,
+          "reached": 11827,
+          "playerClips": 134,
+          "ballClips": 60
+        },
+        "v2": {
+          "frames": 12188,
+          "reached": 11704,
+          "playerClips": 26,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12188,
+          "reached": 11710,
+          "playerClips": 26,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12188,
+          "reached": 11612,
+          "playerClips": 30,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12188,
+          "reached": 11711,
+          "playerClips": 28,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12188,
+          "reached": 11704,
+          "playerClips": 26,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 59675,
+      "stage": 8,
+      "modes": {
+        "v1": {
+          "frames": 12180,
+          "reached": 11746,
+          "playerClips": 271,
+          "ballClips": 69
+        },
+        "v2": {
+          "frames": 12180,
+          "reached": 11566,
+          "playerClips": 118,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12180,
+          "reached": 11579,
+          "playerClips": 123,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12180,
+          "reached": 11484,
+          "playerClips": 125,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12180,
+          "reached": 11570,
+          "playerClips": 129,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12180,
+          "reached": 11566,
+          "playerClips": 118,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 67594,
+      "stage": 9,
+      "modes": {
+        "v1": {
+          "frames": 11502,
+          "reached": 10983,
+          "playerClips": 233,
+          "ballClips": 44
+        },
+        "v2": {
+          "frames": 11502,
+          "reached": 10748,
+          "playerClips": 80,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11502,
+          "reached": 10755,
+          "playerClips": 83,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11502,
+          "reached": 10551,
+          "playerClips": 85,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11502,
+          "reached": 10754,
+          "playerClips": 91,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11502,
+          "reached": 10748,
+          "playerClips": 80,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 75513,
+      "stage": 10,
+      "modes": {
+        "v1": {
+          "frames": 12753,
+          "reached": 12077,
+          "playerClips": 91,
+          "ballClips": 65
+        },
+        "v2": {
+          "frames": 12753,
+          "reached": 12163,
+          "playerClips": 19,
+          "ballClips": 3
+        },
+        "fixed-zoom": {
+          "frames": 12753,
+          "reached": 12165,
+          "playerClips": 19,
+          "ballClips": 3
+        },
+        "higher-camera": {
+          "frames": 12753,
+          "reached": 11450,
+          "playerClips": 18,
+          "ballClips": 1
+        },
+        "no-attack-bias": {
+          "frames": 12753,
+          "reached": 12162,
+          "playerClips": 18,
+          "ballClips": 3
+        },
+        "generic-restart": {
+          "frames": 12753,
+          "reached": 12168,
+          "playerClips": 19,
+          "ballClips": 18
+        }
+      }
+    },
+    {
+      "seed": 83432,
+      "stage": 11,
+      "modes": {
+        "v1": {
+          "frames": 13080,
+          "reached": 12444,
+          "playerClips": 304,
+          "ballClips": 86
+        },
+        "v2": {
+          "frames": 13080,
+          "reached": 12234,
+          "playerClips": 113,
+          "ballClips": 9
+        },
+        "fixed-zoom": {
+          "frames": 13080,
+          "reached": 12244,
+          "playerClips": 113,
+          "ballClips": 10
+        },
+        "higher-camera": {
+          "frames": 13080,
+          "reached": 11873,
+          "playerClips": 116,
+          "ballClips": 10
+        },
+        "no-attack-bias": {
+          "frames": 13080,
+          "reached": 12239,
+          "playerClips": 118,
+          "ballClips": 9
+        },
+        "generic-restart": {
+          "frames": 13080,
+          "reached": 12215,
+          "playerClips": 113,
+          "ballClips": 18
+        }
+      }
+    },
+    {
+      "seed": 91351,
+      "stage": 12,
+      "modes": {
+        "v1": {
+          "frames": 11901,
+          "reached": 11611,
+          "playerClips": 227,
+          "ballClips": 73
+        },
+        "v2": {
+          "frames": 11901,
+          "reached": 11349,
+          "playerClips": 80,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 11901,
+          "reached": 11363,
+          "playerClips": 80,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 11901,
+          "reached": 11236,
+          "playerClips": 86,
+          "ballClips": 5
+        },
+        "no-attack-bias": {
+          "frames": 11901,
+          "reached": 11364,
+          "playerClips": 91,
+          "ballClips": 4
+        },
+        "generic-restart": {
+          "frames": 11901,
+          "reached": 11349,
+          "playerClips": 80,
+          "ballClips": 6
+        }
+      }
+    },
+    {
+      "seed": 99270,
+      "stage": 13,
+      "modes": {
+        "v1": {
+          "frames": 12235,
+          "reached": 11854,
+          "playerClips": 171,
+          "ballClips": 87
+        },
+        "v2": {
+          "frames": 12235,
+          "reached": 11711,
+          "playerClips": 64,
+          "ballClips": 3
+        },
+        "fixed-zoom": {
+          "frames": 12235,
+          "reached": 11720,
+          "playerClips": 66,
+          "ballClips": 3
+        },
+        "higher-camera": {
+          "frames": 12235,
+          "reached": 11534,
+          "playerClips": 70,
+          "ballClips": 3
+        },
+        "no-attack-bias": {
+          "frames": 12235,
+          "reached": 11716,
+          "playerClips": 71,
+          "ballClips": 4
+        },
+        "generic-restart": {
+          "frames": 12235,
+          "reached": 11707,
+          "playerClips": 64,
+          "ballClips": 3
+        }
+      }
+    },
+    {
+      "seed": 107189,
+      "stage": 14,
+      "modes": {
+        "v1": {
+          "frames": 12597,
+          "reached": 12073,
+          "playerClips": 271,
+          "ballClips": 82
+        },
+        "v2": {
+          "frames": 12597,
+          "reached": 11890,
+          "playerClips": 93,
+          "ballClips": 5
+        },
+        "fixed-zoom": {
+          "frames": 12597,
+          "reached": 11899,
+          "playerClips": 93,
+          "ballClips": 5
+        },
+        "higher-camera": {
+          "frames": 12597,
+          "reached": 11716,
+          "playerClips": 98,
+          "ballClips": 7
+        },
+        "no-attack-bias": {
+          "frames": 12597,
+          "reached": 11901,
+          "playerClips": 101,
+          "ballClips": 4
+        },
+        "generic-restart": {
+          "frames": 12597,
+          "reached": 11876,
+          "playerClips": 93,
+          "ballClips": 4
+        }
+      }
+    },
+    {
+      "seed": 115108,
+      "stage": 15,
+      "modes": {
+        "v1": {
+          "frames": 12068,
+          "reached": 11727,
+          "playerClips": 249,
+          "ballClips": 35
+        },
+        "v2": {
+          "frames": 12068,
+          "reached": 11612,
+          "playerClips": 77,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 12068,
+          "reached": 11618,
+          "playerClips": 77,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 12068,
+          "reached": 11275,
+          "playerClips": 80,
+          "ballClips": 3
+        },
+        "no-attack-bias": {
+          "frames": 12068,
+          "reached": 11611,
+          "playerClips": 77,
+          "ballClips": 6
+        },
+        "generic-restart": {
+          "frames": 12068,
+          "reached": 11609,
+          "playerClips": 77,
+          "ballClips": 14
+        }
+      }
+    },
+    {
+      "seed": 123027,
+      "stage": 16,
+      "modes": {
+        "v1": {
+          "frames": 13997,
+          "reached": 13360,
+          "playerClips": 271,
+          "ballClips": 80
+        },
+        "v2": {
+          "frames": 13997,
+          "reached": 13087,
+          "playerClips": 71,
+          "ballClips": 17
+        },
+        "fixed-zoom": {
+          "frames": 13997,
+          "reached": 13096,
+          "playerClips": 71,
+          "ballClips": 17
+        },
+        "higher-camera": {
+          "frames": 13997,
+          "reached": 12421,
+          "playerClips": 72,
+          "ballClips": 15
+        },
+        "no-attack-bias": {
+          "frames": 13997,
+          "reached": 13094,
+          "playerClips": 75,
+          "ballClips": 17
+        },
+        "generic-restart": {
+          "frames": 13997,
+          "reached": 13072,
+          "playerClips": 71,
+          "ballClips": 34
+        }
+      }
+    },
+    {
+      "seed": 130946,
+      "stage": 17,
+      "modes": {
+        "v1": {
+          "frames": 11236,
+          "reached": 10869,
+          "playerClips": 168,
+          "ballClips": 26
+        },
+        "v2": {
+          "frames": 11236,
+          "reached": 10860,
+          "playerClips": 63,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11236,
+          "reached": 10862,
+          "playerClips": 67,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11236,
+          "reached": 10780,
+          "playerClips": 67,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11236,
+          "reached": 10858,
+          "playerClips": 70,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11236,
+          "reached": 10860,
+          "playerClips": 63,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 138865,
+      "stage": 18,
+      "modes": {
+        "v1": {
+          "frames": 12367,
+          "reached": 12015,
+          "playerClips": 213,
+          "ballClips": 85
+        },
+        "v2": {
+          "frames": 12367,
+          "reached": 11839,
+          "playerClips": 76,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12367,
+          "reached": 11844,
+          "playerClips": 76,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12367,
+          "reached": 11706,
+          "playerClips": 78,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12367,
+          "reached": 11845,
+          "playerClips": 82,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12367,
+          "reached": 11839,
+          "playerClips": 76,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 146784,
+      "stage": 19,
+      "modes": {
+        "v1": {
+          "frames": 12005,
+          "reached": 11570,
+          "playerClips": 257,
+          "ballClips": 57
+        },
+        "v2": {
+          "frames": 12005,
+          "reached": 11461,
+          "playerClips": 85,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12005,
+          "reached": 11472,
+          "playerClips": 87,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12005,
+          "reached": 11336,
+          "playerClips": 87,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12005,
+          "reached": 11474,
+          "playerClips": 95,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12005,
+          "reached": 11461,
+          "playerClips": 85,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 154703,
+      "stage": 20,
+      "modes": {
+        "v1": {
+          "frames": 11635,
+          "reached": 11270,
+          "playerClips": 223,
+          "ballClips": 63
+        },
+        "v2": {
+          "frames": 11635,
+          "reached": 11195,
+          "playerClips": 46,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11635,
+          "reached": 11201,
+          "playerClips": 46,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11635,
+          "reached": 11033,
+          "playerClips": 48,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11635,
+          "reached": 11191,
+          "playerClips": 52,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11635,
+          "reached": 11195,
+          "playerClips": 46,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 162622,
+      "stage": 21,
+      "modes": {
+        "v1": {
+          "frames": 12034,
+          "reached": 11708,
+          "playerClips": 193,
+          "ballClips": 63
+        },
+        "v2": {
+          "frames": 12034,
+          "reached": 11509,
+          "playerClips": 68,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12034,
+          "reached": 11519,
+          "playerClips": 71,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12034,
+          "reached": 11428,
+          "playerClips": 71,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12034,
+          "reached": 11522,
+          "playerClips": 74,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12034,
+          "reached": 11509,
+          "playerClips": 68,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 170541,
+      "stage": 22,
+      "modes": {
+        "v1": {
+          "frames": 11998,
+          "reached": 11590,
+          "playerClips": 197,
+          "ballClips": 55
+        },
+        "v2": {
+          "frames": 11998,
+          "reached": 11579,
+          "playerClips": 68,
+          "ballClips": 11
+        },
+        "fixed-zoom": {
+          "frames": 11998,
+          "reached": 11582,
+          "playerClips": 69,
+          "ballClips": 11
+        },
+        "higher-camera": {
+          "frames": 11998,
+          "reached": 11368,
+          "playerClips": 70,
+          "ballClips": 14
+        },
+        "no-attack-bias": {
+          "frames": 11998,
+          "reached": 11580,
+          "playerClips": 76,
+          "ballClips": 10
+        },
+        "generic-restart": {
+          "frames": 11998,
+          "reached": 11569,
+          "playerClips": 68,
+          "ballClips": 10
+        }
+      }
+    },
+    {
+      "seed": 178460,
+      "stage": 23,
+      "modes": {
+        "v1": {
+          "frames": 12176,
+          "reached": 11751,
+          "playerClips": 237,
+          "ballClips": 57
+        },
+        "v2": {
+          "frames": 12176,
+          "reached": 11654,
+          "playerClips": 105,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 12176,
+          "reached": 11660,
+          "playerClips": 107,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 12176,
+          "reached": 11328,
+          "playerClips": 113,
+          "ballClips": 4
+        },
+        "no-attack-bias": {
+          "frames": 12176,
+          "reached": 11659,
+          "playerClips": 115,
+          "ballClips": 6
+        },
+        "generic-restart": {
+          "frames": 12176,
+          "reached": 11652,
+          "playerClips": 105,
+          "ballClips": 15
+        }
+      }
+    },
+    {
+      "seed": 186379,
+      "stage": 24,
+      "modes": {
+        "v1": {
+          "frames": 12363,
+          "reached": 12039,
+          "playerClips": 256,
+          "ballClips": 66
+        },
+        "v2": {
+          "frames": 12363,
+          "reached": 11876,
+          "playerClips": 111,
+          "ballClips": 7
+        },
+        "fixed-zoom": {
+          "frames": 12363,
+          "reached": 11882,
+          "playerClips": 111,
+          "ballClips": 7
+        },
+        "higher-camera": {
+          "frames": 12363,
+          "reached": 11683,
+          "playerClips": 113,
+          "ballClips": 11
+        },
+        "no-attack-bias": {
+          "frames": 12363,
+          "reached": 11885,
+          "playerClips": 112,
+          "ballClips": 7
+        },
+        "generic-restart": {
+          "frames": 12363,
+          "reached": 11868,
+          "playerClips": 111,
+          "ballClips": 8
+        }
+      }
+    },
+    {
+      "seed": 194298,
+      "stage": 25,
+      "modes": {
+        "v1": {
+          "frames": 13130,
+          "reached": 12535,
+          "playerClips": 222,
+          "ballClips": 103
+        },
+        "v2": {
+          "frames": 13130,
+          "reached": 12540,
+          "playerClips": 82,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 13130,
+          "reached": 12558,
+          "playerClips": 85,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 13130,
+          "reached": 12025,
+          "playerClips": 90,
+          "ballClips": 3
+        },
+        "no-attack-bias": {
+          "frames": 13130,
+          "reached": 12545,
+          "playerClips": 95,
+          "ballClips": 7
+        },
+        "generic-restart": {
+          "frames": 13130,
+          "reached": 12551,
+          "playerClips": 82,
+          "ballClips": 27
+        }
+      }
+    },
+    {
+      "seed": 202217,
+      "stage": 26,
+      "modes": {
+        "v1": {
+          "frames": 12005,
+          "reached": 11531,
+          "playerClips": 242,
+          "ballClips": 50
+        },
+        "v2": {
+          "frames": 12005,
+          "reached": 11419,
+          "playerClips": 64,
+          "ballClips": 4
+        },
+        "fixed-zoom": {
+          "frames": 12005,
+          "reached": 11425,
+          "playerClips": 65,
+          "ballClips": 4
+        },
+        "higher-camera": {
+          "frames": 12005,
+          "reached": 10993,
+          "playerClips": 60,
+          "ballClips": 2
+        },
+        "no-attack-bias": {
+          "frames": 12005,
+          "reached": 11424,
+          "playerClips": 70,
+          "ballClips": 5
+        },
+        "generic-restart": {
+          "frames": 12005,
+          "reached": 11414,
+          "playerClips": 64,
+          "ballClips": 13
+        }
+      }
+    },
+    {
+      "seed": 210136,
+      "stage": 27,
+      "modes": {
+        "v1": {
+          "frames": 12308,
+          "reached": 11858,
+          "playerClips": 156,
+          "ballClips": 57
+        },
+        "v2": {
+          "frames": 12308,
+          "reached": 11938,
+          "playerClips": 54,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12308,
+          "reached": 11940,
+          "playerClips": 54,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12308,
+          "reached": 11680,
+          "playerClips": 55,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12308,
+          "reached": 11938,
+          "playerClips": 59,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12308,
+          "reached": 11938,
+          "playerClips": 54,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 218055,
+      "stage": 28,
+      "modes": {
+        "v1": {
+          "frames": 11901,
+          "reached": 11483,
+          "playerClips": 239,
+          "ballClips": 88
+        },
+        "v2": {
+          "frames": 11901,
+          "reached": 11304,
+          "playerClips": 66,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11901,
+          "reached": 11310,
+          "playerClips": 67,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11901,
+          "reached": 11205,
+          "playerClips": 67,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11901,
+          "reached": 11318,
+          "playerClips": 74,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11901,
+          "reached": 11304,
+          "playerClips": 66,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 225974,
+      "stage": 29,
+      "modes": {
+        "v1": {
+          "frames": 13434,
+          "reached": 13035,
+          "playerClips": 192,
+          "ballClips": 67
+        },
+        "v2": {
+          "frames": 13434,
+          "reached": 12825,
+          "playerClips": 87,
+          "ballClips": 21
+        },
+        "fixed-zoom": {
+          "frames": 13434,
+          "reached": 12833,
+          "playerClips": 88,
+          "ballClips": 21
+        },
+        "higher-camera": {
+          "frames": 13434,
+          "reached": 12202,
+          "playerClips": 92,
+          "ballClips": 21
+        },
+        "no-attack-bias": {
+          "frames": 13434,
+          "reached": 12834,
+          "playerClips": 89,
+          "ballClips": 20
+        },
+        "generic-restart": {
+          "frames": 13434,
+          "reached": 12810,
+          "playerClips": 87,
+          "ballClips": 40
+        }
+      }
+    },
+    {
+      "seed": 233893,
+      "stage": 30,
+      "modes": {
+        "v1": {
+          "frames": 13015,
+          "reached": 12502,
+          "playerClips": 205,
+          "ballClips": 80
+        },
+        "v2": {
+          "frames": 13015,
+          "reached": 12354,
+          "playerClips": 78,
+          "ballClips": 10
+        },
+        "fixed-zoom": {
+          "frames": 13015,
+          "reached": 12362,
+          "playerClips": 80,
+          "ballClips": 10
+        },
+        "higher-camera": {
+          "frames": 13015,
+          "reached": 11769,
+          "playerClips": 87,
+          "ballClips": 5
+        },
+        "no-attack-bias": {
+          "frames": 13015,
+          "reached": 12358,
+          "playerClips": 89,
+          "ballClips": 10
+        },
+        "generic-restart": {
+          "frames": 13015,
+          "reached": 12348,
+          "playerClips": 78,
+          "ballClips": 27
+        }
+      }
+    },
+    {
+      "seed": 241812,
+      "stage": 1,
+      "modes": {
+        "v1": {
+          "frames": 12806,
+          "reached": 12386,
+          "playerClips": 289,
+          "ballClips": 69
+        },
+        "v2": {
+          "frames": 12806,
+          "reached": 11941,
+          "playerClips": 176,
+          "ballClips": 4
+        },
+        "fixed-zoom": {
+          "frames": 12806,
+          "reached": 11965,
+          "playerClips": 181,
+          "ballClips": 4
+        },
+        "higher-camera": {
+          "frames": 12806,
+          "reached": 11556,
+          "playerClips": 180,
+          "ballClips": 2
+        },
+        "no-attack-bias": {
+          "frames": 12806,
+          "reached": 11944,
+          "playerClips": 191,
+          "ballClips": 5
+        },
+        "generic-restart": {
+          "frames": 12806,
+          "reached": 11931,
+          "playerClips": 176,
+          "ballClips": 13
+        }
+      }
+    },
+    {
+      "seed": 249731,
+      "stage": 2,
+      "modes": {
+        "v1": {
+          "frames": 12974,
+          "reached": 12339,
+          "playerClips": 303,
+          "ballClips": 110
+        },
+        "v2": {
+          "frames": 12974,
+          "reached": 12034,
+          "playerClips": 100,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 12974,
+          "reached": 12047,
+          "playerClips": 101,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 12974,
+          "reached": 11453,
+          "playerClips": 102,
+          "ballClips": 3
+        },
+        "no-attack-bias": {
+          "frames": 12974,
+          "reached": 12037,
+          "playerClips": 109,
+          "ballClips": 6
+        },
+        "generic-restart": {
+          "frames": 12974,
+          "reached": 12026,
+          "playerClips": 100,
+          "ballClips": 24
+        }
+      }
+    },
+    {
+      "seed": 257650,
+      "stage": 3,
+      "modes": {
+        "v1": {
+          "frames": 13184,
+          "reached": 12598,
+          "playerClips": 140,
+          "ballClips": 79
+        },
+        "v2": {
+          "frames": 13184,
+          "reached": 12576,
+          "playerClips": 62,
+          "ballClips": 17
+        },
+        "fixed-zoom": {
+          "frames": 13184,
+          "reached": 12577,
+          "playerClips": 62,
+          "ballClips": 19
+        },
+        "higher-camera": {
+          "frames": 13184,
+          "reached": 12182,
+          "playerClips": 67,
+          "ballClips": 18
+        },
+        "no-attack-bias": {
+          "frames": 13184,
+          "reached": 12582,
+          "playerClips": 57,
+          "ballClips": 17
+        },
+        "generic-restart": {
+          "frames": 13184,
+          "reached": 12541,
+          "playerClips": 62,
+          "ballClips": 25
+        }
+      }
+    },
+    {
+      "seed": 265569,
+      "stage": 4,
+      "modes": {
+        "v1": {
+          "frames": 11841,
+          "reached": 11575,
+          "playerClips": 141,
+          "ballClips": 56
+        },
+        "v2": {
+          "frames": 11841,
+          "reached": 11527,
+          "playerClips": 53,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11841,
+          "reached": 11539,
+          "playerClips": 53,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11841,
+          "reached": 11480,
+          "playerClips": 56,
+          "ballClips": 1
+        },
+        "no-attack-bias": {
+          "frames": 11841,
+          "reached": 11532,
+          "playerClips": 57,
+          "ballClips": 1
+        },
+        "generic-restart": {
+          "frames": 11841,
+          "reached": 11527,
+          "playerClips": 53,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 273488,
+      "stage": 5,
+      "modes": {
+        "v1": {
+          "frames": 11974,
+          "reached": 11565,
+          "playerClips": 141,
+          "ballClips": 57
+        },
+        "v2": {
+          "frames": 11974,
+          "reached": 11592,
+          "playerClips": 51,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11974,
+          "reached": 11595,
+          "playerClips": 51,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11974,
+          "reached": 11503,
+          "playerClips": 51,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11974,
+          "reached": 11598,
+          "playerClips": 56,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11974,
+          "reached": 11592,
+          "playerClips": 51,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 281407,
+      "stage": 6,
+      "modes": {
+        "v1": {
+          "frames": 13172,
+          "reached": 12748,
+          "playerClips": 190,
+          "ballClips": 101
+        },
+        "v2": {
+          "frames": 13172,
+          "reached": 12554,
+          "playerClips": 66,
+          "ballClips": 13
+        },
+        "fixed-zoom": {
+          "frames": 13172,
+          "reached": 12560,
+          "playerClips": 67,
+          "ballClips": 13
+        },
+        "higher-camera": {
+          "frames": 13172,
+          "reached": 12103,
+          "playerClips": 73,
+          "ballClips": 11
+        },
+        "no-attack-bias": {
+          "frames": 13172,
+          "reached": 12558,
+          "playerClips": 69,
+          "ballClips": 13
+        },
+        "generic-restart": {
+          "frames": 13172,
+          "reached": 12548,
+          "playerClips": 66,
+          "ballClips": 21
+        }
+      }
+    },
+    {
+      "seed": 289326,
+      "stage": 7,
+      "modes": {
+        "v1": {
+          "frames": 11841,
+          "reached": 11452,
+          "playerClips": 188,
+          "ballClips": 37
+        },
+        "v2": {
+          "frames": 11841,
+          "reached": 11408,
+          "playerClips": 45,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11841,
+          "reached": 11427,
+          "playerClips": 47,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11841,
+          "reached": 11296,
+          "playerClips": 51,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11841,
+          "reached": 11413,
+          "playerClips": 48,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11841,
+          "reached": 11407,
+          "playerClips": 45,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 297245,
+      "stage": 8,
+      "modes": {
+        "v1": {
+          "frames": 12885,
+          "reached": 12468,
+          "playerClips": 230,
+          "ballClips": 68
+        },
+        "v2": {
+          "frames": 12885,
+          "reached": 12434,
+          "playerClips": 112,
+          "ballClips": 14
+        },
+        "fixed-zoom": {
+          "frames": 12885,
+          "reached": 12439,
+          "playerClips": 114,
+          "ballClips": 15
+        },
+        "higher-camera": {
+          "frames": 12885,
+          "reached": 12199,
+          "playerClips": 119,
+          "ballClips": 18
+        },
+        "no-attack-bias": {
+          "frames": 12885,
+          "reached": 12438,
+          "playerClips": 123,
+          "ballClips": 13
+        },
+        "generic-restart": {
+          "frames": 12885,
+          "reached": 12421,
+          "playerClips": 112,
+          "ballClips": 14
+        }
+      }
+    },
+    {
+      "seed": 305164,
+      "stage": 9,
+      "modes": {
+        "v1": {
+          "frames": 12612,
+          "reached": 12095,
+          "playerClips": 105,
+          "ballClips": 39
+        },
+        "v2": {
+          "frames": 12612,
+          "reached": 12094,
+          "playerClips": 26,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 12612,
+          "reached": 12098,
+          "playerClips": 27,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 12612,
+          "reached": 11461,
+          "playerClips": 27,
+          "ballClips": 4
+        },
+        "no-attack-bias": {
+          "frames": 12612,
+          "reached": 12100,
+          "playerClips": 30,
+          "ballClips": 6
+        },
+        "generic-restart": {
+          "frames": 12612,
+          "reached": 12077,
+          "playerClips": 26,
+          "ballClips": 23
+        }
+      }
+    },
+    {
+      "seed": 313083,
+      "stage": 10,
+      "modes": {
+        "v1": {
+          "frames": 11635,
+          "reached": 11169,
+          "playerClips": 144,
+          "ballClips": 38
+        },
+        "v2": {
+          "frames": 11635,
+          "reached": 11203,
+          "playerClips": 31,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11635,
+          "reached": 11210,
+          "playerClips": 33,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11635,
+          "reached": 11090,
+          "playerClips": 37,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11635,
+          "reached": 11207,
+          "playerClips": 36,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11635,
+          "reached": 11203,
+          "playerClips": 31,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 321002,
+      "stage": 11,
+      "modes": {
+        "v1": {
+          "frames": 11901,
+          "reached": 11521,
+          "playerClips": 295,
+          "ballClips": 65
+        },
+        "v2": {
+          "frames": 11901,
+          "reached": 11201,
+          "playerClips": 123,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11901,
+          "reached": 11211,
+          "playerClips": 127,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11901,
+          "reached": 11081,
+          "playerClips": 136,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11901,
+          "reached": 11212,
+          "playerClips": 135,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11901,
+          "reached": 11201,
+          "playerClips": 123,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 328921,
+      "stage": 12,
+      "modes": {
+        "v1": {
+          "frames": 12670,
+          "reached": 12271,
+          "playerClips": 302,
+          "ballClips": 95
+        },
+        "v2": {
+          "frames": 12670,
+          "reached": 11996,
+          "playerClips": 129,
+          "ballClips": 6
+        },
+        "fixed-zoom": {
+          "frames": 12670,
+          "reached": 12004,
+          "playerClips": 132,
+          "ballClips": 6
+        },
+        "higher-camera": {
+          "frames": 12670,
+          "reached": 11638,
+          "playerClips": 131,
+          "ballClips": 3
+        },
+        "no-attack-bias": {
+          "frames": 12670,
+          "reached": 12010,
+          "playerClips": 141,
+          "ballClips": 6
+        },
+        "generic-restart": {
+          "frames": 12670,
+          "reached": 11993,
+          "playerClips": 129,
+          "ballClips": 14
+        }
+      }
+    },
+    {
+      "seed": 336840,
+      "stage": 13,
+      "modes": {
+        "v1": {
+          "frames": 11835,
+          "reached": 11490,
+          "playerClips": 166,
+          "ballClips": 39
+        },
+        "v2": {
+          "frames": 11835,
+          "reached": 11337,
+          "playerClips": 36,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 11835,
+          "reached": 11349,
+          "playerClips": 37,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 11835,
+          "reached": 11245,
+          "playerClips": 38,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 11835,
+          "reached": 11360,
+          "playerClips": 41,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 11835,
+          "reached": 11337,
+          "playerClips": 36,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 344759,
+      "stage": 14,
+      "modes": {
+        "v1": {
+          "frames": 12597,
+          "reached": 12034,
+          "playerClips": 251,
+          "ballClips": 64
+        },
+        "v2": {
+          "frames": 12597,
+          "reached": 11949,
+          "playerClips": 108,
+          "ballClips": 5
+        },
+        "fixed-zoom": {
+          "frames": 12597,
+          "reached": 11958,
+          "playerClips": 110,
+          "ballClips": 5
+        },
+        "higher-camera": {
+          "frames": 12597,
+          "reached": 11754,
+          "playerClips": 118,
+          "ballClips": 7
+        },
+        "no-attack-bias": {
+          "frames": 12597,
+          "reached": 11959,
+          "playerClips": 116,
+          "ballClips": 5
+        },
+        "generic-restart": {
+          "frames": 12597,
+          "reached": 11934,
+          "playerClips": 108,
+          "ballClips": 5
+        }
+      }
+    },
+    {
+      "seed": 352678,
+      "stage": 15,
+      "modes": {
+        "v1": {
+          "frames": 12647,
+          "reached": 12257,
+          "playerClips": 245,
+          "ballClips": 98
+        },
+        "v2": {
+          "frames": 12647,
+          "reached": 12120,
+          "playerClips": 76,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12647,
+          "reached": 12124,
+          "playerClips": 76,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12647,
+          "reached": 11783,
+          "playerClips": 75,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12647,
+          "reached": 12130,
+          "playerClips": 78,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12647,
+          "reached": 12107,
+          "playerClips": 79,
+          "ballClips": 8
+        }
+      }
+    },
+    {
+      "seed": 360597,
+      "stage": 16,
+      "modes": {
+        "v1": {
+          "frames": 12307,
+          "reached": 11771,
+          "playerClips": 253,
+          "ballClips": 58
+        },
+        "v2": {
+          "frames": 12307,
+          "reached": 11635,
+          "playerClips": 86,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12307,
+          "reached": 11641,
+          "playerClips": 87,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12307,
+          "reached": 11496,
+          "playerClips": 92,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12307,
+          "reached": 11644,
+          "playerClips": 94,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12307,
+          "reached": 11635,
+          "playerClips": 86,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 368516,
+      "stage": 17,
+      "modes": {
+        "v1": {
+          "frames": 13457,
+          "reached": 12936,
+          "playerClips": 163,
+          "ballClips": 94
+        },
+        "v2": {
+          "frames": 13457,
+          "reached": 12795,
+          "playerClips": 54,
+          "ballClips": 14
+        },
+        "fixed-zoom": {
+          "frames": 13457,
+          "reached": 12805,
+          "playerClips": 55,
+          "ballClips": 14
+        },
+        "higher-camera": {
+          "frames": 13457,
+          "reached": 12310,
+          "playerClips": 56,
+          "ballClips": 16
+        },
+        "no-attack-bias": {
+          "frames": 13457,
+          "reached": 12805,
+          "playerClips": 58,
+          "ballClips": 14
+        },
+        "generic-restart": {
+          "frames": 13457,
+          "reached": 12765,
+          "playerClips": 54,
+          "ballClips": 23
+        }
+      }
+    },
+    {
+      "seed": 376435,
+      "stage": 18,
+      "modes": {
+        "v1": {
+          "frames": 12443,
+          "reached": 12032,
+          "playerClips": 215,
+          "ballClips": 33
+        },
+        "v2": {
+          "frames": 12443,
+          "reached": 11892,
+          "playerClips": 96,
+          "ballClips": 2
+        },
+        "fixed-zoom": {
+          "frames": 12443,
+          "reached": 11899,
+          "playerClips": 98,
+          "ballClips": 2
+        },
+        "higher-camera": {
+          "frames": 12443,
+          "reached": 11297,
+          "playerClips": 104,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12443,
+          "reached": 11890,
+          "playerClips": 105,
+          "ballClips": 2
+        },
+        "generic-restart": {
+          "frames": 12443,
+          "reached": 11888,
+          "playerClips": 96,
+          "ballClips": 10
+        }
+      }
+    },
+    {
+      "seed": 384354,
+      "stage": 19,
+      "modes": {
+        "v1": {
+          "frames": 12043,
+          "reached": 11647,
+          "playerClips": 192,
+          "ballClips": 59
+        },
+        "v2": {
+          "frames": 12043,
+          "reached": 11506,
+          "playerClips": 30,
+          "ballClips": 0
+        },
+        "fixed-zoom": {
+          "frames": 12043,
+          "reached": 11512,
+          "playerClips": 32,
+          "ballClips": 0
+        },
+        "higher-camera": {
+          "frames": 12043,
+          "reached": 11362,
+          "playerClips": 36,
+          "ballClips": 0
+        },
+        "no-attack-bias": {
+          "frames": 12043,
+          "reached": 11513,
+          "playerClips": 35,
+          "ballClips": 0
+        },
+        "generic-restart": {
+          "frames": 12043,
+          "reached": 11506,
+          "playerClips": 30,
+          "ballClips": 0
+        }
+      }
+    },
+    {
+      "seed": 392273,
+      "stage": 20,
+      "modes": {
+        "v1": {
+          "frames": 13211,
+          "reached": 12629,
+          "playerClips": 263,
+          "ballClips": 129
+        },
+        "v2": {
+          "frames": 13211,
+          "reached": 12430,
+          "playerClips": 52,
+          "ballClips": 8
+        },
+        "fixed-zoom": {
+          "frames": 13211,
+          "reached": 12435,
+          "playerClips": 56,
+          "ballClips": 8
+        },
+        "higher-camera": {
+          "frames": 13211,
+          "reached": 11993,
+          "playerClips": 62,
+          "ballClips": 8
+        },
+        "no-attack-bias": {
+          "frames": 13211,
+          "reached": 12439,
+          "playerClips": 53,
+          "ballClips": 7
+        },
+        "generic-restart": {
+          "frames": 13211,
+          "reached": 12407,
+          "playerClips": 52,
+          "ballClips": 16
+        }
+      }
+    }
+  ]
+}

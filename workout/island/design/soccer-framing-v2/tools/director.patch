@@ -1,0 +1,67 @@
+diff --git a/workout/island/minigames/camera-director-wire.mjs b/workout/island/minigames/camera-director-wire.mjs
+--- a/workout/island/minigames/camera-director-wire.mjs
++++ b/workout/island/minigames/camera-director-wire.mjs
+@@ -19,6 +19,7 @@
+  *    wire-camera-v25-12/long40s.json): 2.5 m player 59.8 px today, 9.1 px Codex preset, 20.2 px `near`; camera jerk 337845 /
+  *    185 / 267 m/s^3; no safety zoom; ball always in frame. Closer floors (6..12) gave taller players but safety zooms and jumps.
+  *    The portrait floor (35) is the landscape ratio applied to the pack's portrait preset: not measured. */
++import {createSoccerFraming} from './camera-director-soccer-framing-v2.mjs';
+ import {createFraming} from './camera-director-framing-tune.mjs';
+ import {createCameraDirector} from './camera-director.mjs';
+ import {hoopsFrame,soccerFrame} from './camera-director-adapters.mjs';
+@@ -26,6 +27,9 @@
+ export const cameraDirectorEnabled=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('cameraDirector')==='1';
+ export function cameraFramingTuneEnabled(search=globalThis.location?.search||''){
+   return cameraDirectorEnabled(search)&&new URLSearchParams(search).get('cameraDirectorTune')==='1';
++}
++export function soccerFramingV2Enabled(search=globalThis.location?.search||''){
++  return cameraDirectorEnabled(search)&&new URLSearchParams(search).get('soccerFraming')==='2';
+ }
+ export const cameraDirectorFit=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('cameraDirectorFit')==='codex'?'codex':'near';
+ /** Soccer `near` framing: the floor distance in metres (before the pack's x68/30 pitch scale) and the target box in metres. */
+@@ -41,17 +45,19 @@
+ }
+
+ /** One per view. apply() puts the director's pose on the THREE camera; dt = presentation seconds (0 while paused). */
+-export function createDirectorCamera({sport,aspect=16/9,reducedMotion=false,court=null,pitch=null,fit=cameraDirectorFit(),tune=cameraFramingTuneEnabled()}){
++export function createDirectorCamera({sport,aspect=16/9,reducedMotion=false,court=null,pitch=null,fit=cameraDirectorFit(),tune=cameraFramingTuneEnabled(),soccerV2=soccerFramingV2Enabled()}){
+   const framing=sport==='soccer'?soccerFraming(fit):null;
+-  const director=tune?createFraming({sport,aspect,reducedMotion}):createCameraDirector({sport,aspect,reducedMotion,framing});
+-  const glideOn=!tune&&sport==='soccer'&&fit!=='codex';
++  const useSoccerV2=sport==='soccer'&&soccerV2;
++  const director=useSoccerV2?createSoccerFraming({aspect,reducedMotion,pitch:pitch??undefined})
++    :tune?createFraming({sport,aspect,reducedMotion}):createCameraDirector({sport,aspect,reducedMotion,framing});
++  const glideOn=!useSoccerV2&&!tune&&sport==='soccer'&&fit!=='codex';
+   let previous=null,frames=0,safety=0,last=null,glide=null,shownActive=null,switches=0;const log=[];
+   return {
+     apply(camera,s,dt,ball){
+       const t=Math.min(1,Math.max(0,Number.isFinite(dt)?dt:0));
+       // The visible Three.Vector3 carries position only. Keep engine owner,
+       // state and pass metadata when assembling the tuned basketball input.
+-      const subjectBall=tune&&ball?{...s.ball,x:ball.x,y:ball.y,z:ball.z}:ball||s.ball;
++      const subjectBall=(tune||useSoccerV2)&&ball?{...s.ball,x:ball.x,y:ball.y,z:ball.z}:ball||s.ball;
+       const frame=sport==='hoops'
+         ?hoopsFrame(s.controlled==null?{...s,controlled:s.players.find(p=>p.controlled)?.id}:s,{previous,dt:t,ball:subjectBall,court:{rimX:court.rimX}})
+         :soccerFrame(s,{ball:subjectBall,pitch:pitch||{length:105}});
+@@ -59,6 +65,13 @@
+         frame.possession=sport==='hoops'?s.possession:s.ball.lastTeam;
+         frame.phaseTime=s.phaseTime;
+         frame.miss=sport==='soccer'&&previous?.shot===true&&s.restart?.type==='goalKick';
++      }
++      if(useSoccerV2){
++        frame.possession=s.ball.lastTeam;
++        frame.phaseTime=s.phaseTime;
++        frame.restart=s.restart;
++        frame.switchCandidate=s.autoSwitchCandidate;
++        frame.passTarget=s.passTarget?.player;
+       }
+       const jump=previous?Math.hypot(frame.ball.x-previous.ball.x,frame.ball.z-previous.ball.z):0,switched=previous&&previous.active!==frame.active.id;
+       // soccer `near`: a control switch glides the framed subject from the old player to the new one (SWITCH_GLIDE s), so the closer
+@@ -78,6 +91,6 @@
+     setAspect(value){if(Number.isFinite(value)&&value>0)director.setAspect(value);},
+     reset(){director.reset();previous=glide=shownActive=null;},
+     get pose(){return last;},
+-    metrics:()=>({enabled:true,sport,fit:tune?'tune-v1':sport==='soccer'?fit:'codex',frames,switches,safetyFit:safety,safetyLog:log.slice(),distance:last?+last.distance.toFixed(2):null,yaw:last?+last.yaw.toFixed(3):null})
++    metrics:()=>({enabled:true,sport,fit:useSoccerV2?'soccer-v2':tune?'tune-v1':sport==='soccer'?fit:'codex',frames,switches,safetyFit:safety,safetyLog:log.slice(),distance:last?+last.distance.toFixed(2):null,yaw:last?+last.yaw.toFixed(3):null})
+   };
+ }

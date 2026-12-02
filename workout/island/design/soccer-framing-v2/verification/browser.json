@@ -1,0 +1,428 @@
+{
+  "chromium": "151.0.7922.173",
+  "viewport": [
+    844,
+    390
+  ],
+  "seed": 4242,
+  "forcedRestarts": true,
+  "samePhysicsEventsStepsAndBodyHashes": true,
+  "pairs": {
+    "playing": {
+      "before": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=1",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "playing-v1.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "973894b4",
+          "physicsHash": "f1b02ef6",
+          "eventsHash": "2345c1b1",
+          "eventCount": 4,
+          "score": "0,0",
+          "cameraHash": "08d078b0",
+          "bodyHash": "76d181e8",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "tune-v1",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 26.67,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 210,
+        "summary": {
+          "frames": 480,
+          "measuredCameraFrames": 480,
+          "playerClips": 0,
+          "ballClips": 0,
+          "eitherClips": 0,
+          "jumps": 0,
+          "maxStep": 0.9166666099562386,
+          "maxTurn": 0,
+          "maxFovStep": 0,
+          "reached": 470,
+          "mean": 44.15371860392471
+        }
+      },
+      "after": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=2",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "playing-v2.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "973894b4",
+          "physicsHash": "f1b02ef6",
+          "eventsHash": "2345c1b1",
+          "eventCount": 4,
+          "score": "0,0",
+          "cameraHash": "91b0feab",
+          "bodyHash": "76d181e8",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "soccer-v2",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 27.29,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 210,
+        "summary": {
+          "frames": 480,
+          "measuredCameraFrames": 480,
+          "playerClips": 0,
+          "ballClips": 0,
+          "eitherClips": 0,
+          "jumps": 0,
+          "maxStep": 0.6674255061487893,
+          "maxTurn": 0,
+          "maxFovStep": 0,
+          "reached": 480,
+          "mean": 48.345584480947835
+        }
+      }
+    },
+    "corner": {
+      "before": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=1",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "corner-v1.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "b87817ab",
+          "physicsHash": "b86e3a2b",
+          "eventsHash": "bfba2b99",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "a6aa9f71",
+          "bodyHash": "41cd87ad",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "tune-v1",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 26.34,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 3,
+          "ballClips": 25,
+          "eitherClips": 25,
+          "jumps": 0,
+          "maxStep": 0.9166662458721343,
+          "maxTurn": 0,
+          "maxFovStep": 0,
+          "reached": 13,
+          "mean": 28.564555431786992
+        }
+      },
+      "after": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=2",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "corner-v2.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "b87817ab",
+          "physicsHash": "b86e3a2b",
+          "eventsHash": "bfba2b99",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "9b164e58",
+          "bodyHash": "41cd87ad",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "soccer-v2",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 23.09,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 0,
+          "ballClips": 21,
+          "eitherClips": 21,
+          "jumps": 0,
+          "maxStep": 0.8804737602976522,
+          "maxTurn": 0.12898602992748837,
+          "maxFovStep": 0.6500000000000341,
+          "reached": 4,
+          "mean": 30.913192660549946
+        }
+      }
+    },
+    "freeKick": {
+      "before": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=1",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "freeKick-v1.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "9df9e69f",
+          "physicsHash": "6c0d0ebb",
+          "eventsHash": "1f794a3c",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "31a1c054",
+          "bodyHash": "88423a34",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "tune-v1",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 23.41,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 2,
+          "ballClips": 0,
+          "eitherClips": 2,
+          "jumps": 0,
+          "maxStep": 0.7699454690323332,
+          "maxTurn": 0,
+          "maxFovStep": 0,
+          "reached": 240,
+          "mean": 49.11702877536221
+        }
+      },
+      "after": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=2",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "freeKick-v2.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "9df9e69f",
+          "physicsHash": "6c0d0ebb",
+          "eventsHash": "1f794a3c",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "06612ae3",
+          "bodyHash": "88423a34",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "soccer-v2",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 22.08,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 0,
+          "ballClips": 0,
+          "eitherClips": 0,
+          "jumps": 0,
+          "maxStep": 0.4693401584222855,
+          "maxTurn": 0.06449301494760482,
+          "maxFovStep": 0,
+          "reached": 240,
+          "mean": 57.01915778114911
+        }
+      }
+    },
+    "penalty": {
+      "before": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=1",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "penalty-v1.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "4e850ed4",
+          "physicsHash": "3c2b4313",
+          "eventsHash": "a88d7f4f",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "bf5ffec7",
+          "bodyHash": "5dc4ce71",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "tune-v1",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 23.38,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 2,
+          "ballClips": 0,
+          "eitherClips": 2,
+          "jumps": 0,
+          "maxStep": 0.6631420836661005,
+          "maxTurn": 0,
+          "maxFovStep": 0,
+          "reached": 240,
+          "mean": 53.37216152012123
+        }
+      },
+      "after": {
+        "query": "soccerShow=0&soccerCrowd3d=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerPitchAssets=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerFraming=2",
+        "offlineFiles": 164,
+        "blocked": 0,
+        "errors": 0,
+        "image": "penalty-v2.jpg",
+        "metadata": {
+          "game": "soccer",
+          "hz": 60,
+          "drop": 0,
+          "seconds": 8,
+          "warm": 2,
+          "callbacks": 480,
+          "steps": 480,
+          "stepHash": "4e850ed4",
+          "physicsHash": "3c2b4313",
+          "eventsHash": "a88d7f4f",
+          "eventCount": 2,
+          "score": "0,0",
+          "cameraHash": "f688c832",
+          "bodyHash": "5dc4ce71",
+          "pacing": {
+            "enabled": false
+          },
+          "director": {
+            "enabled": true,
+            "sport": "soccer",
+            "fit": "soccer-v2",
+            "frames": 480,
+            "switches": 0,
+            "safetyFit": 0,
+            "safetyLog": [],
+            "distance": 27.95,
+            "yaw": 3.142
+          }
+        },
+        "captureSlot": 285,
+        "summary": {
+          "frames": 240,
+          "measuredCameraFrames": 480,
+          "playerClips": 0,
+          "ballClips": 0,
+          "eitherClips": 0,
+          "jumps": 0,
+          "maxStep": 0.7685045343660825,
+          "maxTurn": 0.25797205987019717,
+          "maxFovStep": 0,
+          "reached": 198,
+          "mean": 46.870429200453934
+        }
+      }
+    }
+  }
+}
