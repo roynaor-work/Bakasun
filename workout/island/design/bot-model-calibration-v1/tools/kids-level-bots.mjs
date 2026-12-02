@@ -192,3 +192,11 @@ GAMES.tennis={stages:[1,3,5,10,15,20,25,30],play({config,stage,seed,profile:p}){
  return {win:!!res?.won,seconds:+s.elapsed.toFixed(1),failAt,errors:lost,hazards:points,note:res?`${res.gamesFor}-${res.gamesAgainst}`:'timeout '+s.phase};
 }};
 //@@NEXT
+
+// Only the measured games use calibration. Preserve every legacy adapter for rollback.
+import {calibrated} from './calibrated.mjs';
+export function modelGame(game, search = '') {
+  const legacy = GAMES[game];
+  const v1 = Object.hasOwn(calibrated, game) && new URLSearchParams(search).get('botModel') !== 'legacy';
+  return v1 ? {...legacy, play: calibrated[game]} : legacy;
+}
