@@ -1,0 +1,9 @@
+before-hoops.json          streetSlam     n=10 heap 14.12->17.57->20.92 lis 141->149 glOpen 2->3 glLost 0->0 fail=None
+before-soccer-alien.json   soccer         n=10 heap 14.2->37.87->41.76 lis 141->206 glOpen 2->2 glLost 0->10 fail=None
+before-soccer-alien.json   alienDefense   n=10 heap 14.21->15.99->17.29 lis 141->161 glOpen 2->2 glLost 0->10 fail=None
+before-soccer-alien.json   streetSlam     n=0 heap 14.21->-->- lis 141->- glOpen 2->- glLost 0->- fail=cycle 1: enter
+after-hoops.json           streetSlam     n=10 heap 14.25->17.57->19.9 lis 142->141 glOpen 2->2 glLost 0->0 fail=None
+after-soccer-alien.json    soccer         n=10 heap 14.24->28.93->31.36 lis 141->141 glOpen 2->2 glLost 0->0 fail=None
+after-soccer-alien.json    alienDefense   n=10 heap 14.53->15.99->17.27 lis 142->153 glOpen 2->2 glLost 0->0 fail=None
+after-soccer-wasm.json     soccer         n=10 heap 14.12->29.25->31.44 lis 141->141 glOpen 2->2 glLost 0->0 fail=None
+flag0-soccer-wasm.json     soccer         n=10 heap 14.19->29.05->32.93 lis 141->202 glOpen 2->2 glLost 0->10 fail=None

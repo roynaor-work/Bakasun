@@ -1,4 +1,4 @@
-import {createSoccer} from './soccer.mjs?v=island-v2-20261107-33';
+import {createSoccer} from './soccer.mjs?v=island-v2-20261107-34';
 /** Bonus penalties after every league match (29/10/2026): the child takes
  * league.penalties.kicks shots from the spot against the rival keeper. Each goal
  * pays coinsPerGoal; the match result is already final and never changes here.

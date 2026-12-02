@@ -1,5 +1,5 @@
-import {runRacingSession} from '../minigames/racing-session.mjs?v=island-v2-20261107-33';
-import {racingResult} from '../minigames/racing-result.mjs?v=island-v2-20261107-33';
+import {runRacingSession} from '../minigames/racing-session.mjs?v=island-v2-20261107-34';
+import {racingResult} from '../minigames/racing-result.mjs?v=island-v2-20261107-34';
 
 /** Uses the same lifecycle and reward contract as the other island games. */
 export function install(registry,data) {

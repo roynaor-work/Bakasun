@@ -14,7 +14,7 @@
 //      diagnostics, and retries the newest value later, so progress held in memory is not dropped.
 // No network, no new text, nothing collected. Export/import of a checksummed file (Codex format
 // island-save-v1.<crc32>.<base64>) is offered as functions only; there is no parent gate yet, so no button.
-import {encodeSave,decodeSave,browserSaveLock,createSaveIntegrity} from '../design/save-integrity-v1/save-integrity.mjs?v=island-v2-20261107-33';
+import {encodeSave,decodeSave,browserSaveLock,createSaveIntegrity} from '../design/save-integrity-v1/save-integrity.mjs?v=island-v2-20261107-34';
 
 export const GUARD_KEY = 'island.saveGuard.v1';
 export const HELD_KEYS = Object.freeze(['island.v1', 'island.cityProgress.v1']);
@@ -212,7 +212,7 @@ export async function claimOwner() {
  * `profile` is built lazily from the modules the Codex profile asks for. After an import the guard turns
  * read-only, so the page in memory cannot overwrite what was imported; the caller reloads the page.
  */
-export function createSaveFiles({guard, storage, data, version = 'island-v2-20261107-33'}) {
+export function createSaveFiles({guard, storage, data, version = 'island-v2-20261107-34'}) {
   let integrity;
   async function open() {
     if (integrity) return integrity;
