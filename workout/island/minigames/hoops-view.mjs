@@ -111,6 +111,9 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   }).catch(error=>{refereeState.status='fallback';refereeState.error=String(error?.message||error);});
  }
  const assets=await loadPlayerAssets(config.assets,assetBase,onProgress,{params,onFallback,quality});assets.engineAnim=config.anim;if(hoopsV250Flags(new URLSearchParams(globalThis.location?.search||'')).feet)assets.feet250=(['1','3'].includes(stopClipsMode(new URLSearchParams(globalThis.location?.search||''))))?{...FEET,heading:{...FEET.heading,slideMax:STOP.slide.to}}:FEET;loadingAssets=assets;mark('playerAssets');
+ // foot contact v1 (Codex, design/foot-contact-v1): planted soles stay put on the floor (two-bone IK) and the gait clip follows the body speed.
+ // Off by default; ?hoopsFootContact=1 turns it on for the canonical athlete bodies (hoops-tall.mjs). Without the flag nothing below changes.
+ if(params.get('hoopsFootContact')==='1')assets.footContact=true;
  // avatars: the ten on the floor are built before the first frame; the bench is built one per
  // half second during stoppages (or on the spot when a substitute appears), not all 25 at load
  const avatars=new Map(),cards=new Map(),pending=[],kits=new Map();
@@ -262,6 +265,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   for(const pp of s.players){
    const p=state.replay?pp:interp.get(pp,alpha);
    const av=avatars.get(p.id)||ensureAvatar(p.id);if(!av)continue;seen.add(p.id);
+   if(av.footContact&&!av.root.visible)av.footContact.reset();
    av.root.visible=true;av.root.position.set(p.x,p.y*0.85,p.z);av.root.rotation.y=p.face;
    const defending=s.possession!==p.team&&s.ball.state==='held';
    const contest=handler&&handler.team!==p.team&&handler.act==='shoot'&&Math.hypot(handler.x-p.x,handler.z-p.z)<1.8?1:0;
@@ -272,7 +276,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
    const attackSide=s.dir?.[p.team]||1,rimDx=attackSide*court.rimX-p.x,rimDz=-p.z,rimDist=Math.hypot(rimDx,rimDz),nearHandler=!!handler&&handler.team!==p.team&&Math.hypot(handler.x-p.x,handler.z-p.z)<3.5;
    if(p.act==='pass'&&p.passTo){const q=s.players.find(o=>o.id===p.passTo);if(q)passDist=Math.hypot(q.x-p.x,q.z-p.z);}
    if(catching)eta=Math.hypot(s.ball.x-p.x,s.ball.z-p.z)/passFlightSpeed(s.ball.passKind,config.pass?.speed);
-   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt},poseDt);
+   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt,...(av.footContact?{footLive:s.phase==='live'&&!state.replay}:null)},poseDt);
   }
   for(const [id,av] of avatars)if(!seen.has(id))av.root.visible=false;
   // the athlete body has an economy mesh: the four players nearest the camera (and the ball handler and the child) keep the full one
