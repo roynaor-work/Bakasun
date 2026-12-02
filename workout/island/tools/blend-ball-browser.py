@@ -218,7 +218,7 @@ def hoops_hold(page):
     """Fake clock (no animation frame runs unless advanced), launch, the dev hold set at the session's first appearance, then the view
     loads on 1 ms clock steps. Returns True when the hold was set before any frame could step the engine."""
     page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
-    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
+    page.clock.pause_at(1798761720)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('streetSlam')) engine.state.instructionsSeen.push('streetSlam');
       games.launch('streetSlam', undefined, 1); const s = games.current?.session; if (s?.debug) { s.debug.hold = true; globalThis.__bbHeldEarly = !s.debug.view; } }""")
@@ -268,7 +268,7 @@ def run_hoops(browser, origin, query, out, label, shots):
 def run_soccer(browser, origin, query, out, label, shots):
     context, page, errors, requests = open_page(browser, origin, query)
     page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
-    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
+    page.clock.pause_at(1798761720)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('soccer')) engine.state.instructionsSeen.push('soccer');
       games.launch('soccer', undefined, 1); }""")
@@ -349,7 +349,7 @@ def replay_identity(browser, servers, game, n, out, extra=()):
         snaps = page.evaluate("n => { const d = __island.games.current.session.debug, out = []; for (let i = 0; i < n; i++) out.push(JSON.stringify(d.step(1))); return out; }", n)
     context.close()
     rows = {}
-    variants = [("main", "main", ""), ("off", "branch", ""), ("off2", "branch", "")] + [(l, "branch", q) for l, q in extra]
+    variants = [("main", "main", ""), ("off", "branch", "")] + [(l, "branch", q) for l, q in extra]
     for label, server, query in variants:
         origin = f"http://127.0.0.1:{servers[server].server_port}"
         context, page, errs, _, _, attempts = open_hoops(browser, origin, query)
@@ -359,6 +359,7 @@ def replay_identity(browser, servers, game, n, out, extra=()):
         blends = page.evaluate("() => [...__island.games.current.session.debug.view.avatars.values()].map(a => a.motionBlend?.stats).filter(Boolean).reduce((s, x) => { s.started += x.started; s.finished += x.finished; s.interrupted += x.interrupted; for (const [k, c] of Object.entries(x.byClass)) s.byClass[k] = (s.byClass[k] || 0) + c; return s; }, {started: 0, finished: 0, interrupted: 0, byClass: {}})")
         print(label, load, blends, len(got["seams"]), flush=True)
         rows[label] = {"hashes": got["hashes"], "seams": got["seams"], "errors": errs, "load": load, "blends": blends}
+        (out / f"replay-partial-{game}.json").write_text(json.dumps(rows) + "\n")
         context.close()
     res = {k: {"errors": v["errors"], "load": v["load"], "blends": v["blends"], "seams": v["seams"], "hashesEqualMain": v["hashes"] == rows["main"]["hashes"], "samples": len(v["hashes"]),
                "firstDiff": next((i for i, (a, b) in enumerate(zip(v["hashes"], rows["main"]["hashes"])) if a != b), None), "hashes": v["hashes"]} for k, v in rows.items()}

@@ -1,0 +1,872 @@
+{
+ "note": "Chromium SwiftShader 844x390, shared 4-core container (load 9-17 from other sessions): timings are relative only.",
+ "replayIdentity": {
+  "what": "one recorded list of 400 engine snapshots drawn through the view of origin/main and of this branch (and with each flag): hash of every player root + bone transform and the shown ball every 10 frames; seams = the same transition instances in every variant",
+  "variants": {
+   "main": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 0,
+     "footAvatars": 0
+    },
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "errors": [],
+    "hashesEqualMain": true,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 802.1,
+      "velJumpDegS_max": 802.1,
+      "peakStepDeg_median": 15.16,
+      "peakStepDeg_max": 16.79
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 14.72
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 15.59
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 16.79
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 13.39
+     }
+    ]
+   },
+   "off": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 0,
+     "footAvatars": 0
+    },
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "errors": [],
+    "hashesEqualMain": true,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 802.1,
+      "velJumpDegS_max": 802.1,
+      "peakStepDeg_median": 15.16,
+      "peakStepDeg_max": 16.79
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 14.72
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 15.59
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 16.79
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 13.39
+     }
+    ]
+   },
+   "blend": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 10,
+     "footAvatars": 0
+    },
+    "blends": {
+     "started": 4,
+     "finished": 4,
+     "interrupted": 0,
+     "byClass": {
+      "ready-run": 4
+     }
+    },
+    "errors": [],
+    "hashesEqualMain": false,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 16.5,
+      "velJumpDegS_max": 16.5,
+      "peakStepDeg_median": 16.0,
+      "peakStepDeg_max": 17.8
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 16.5,
+      "peakStepDeg": 15.51
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 16.5,
+      "peakStepDeg": 16.49
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 16.5,
+      "peakStepDeg": 17.8
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 16.5,
+      "peakStepDeg": 12.35
+     }
+    ]
+   },
+   "feel": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 0,
+     "footAvatars": 0
+    },
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "errors": [],
+    "hashesEqualMain": false,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 802.1,
+      "velJumpDegS_max": 802.1,
+      "peakStepDeg_median": 15.16,
+      "peakStepDeg_max": 16.79
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 14.72
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 15.59
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 16.79
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 13.39
+     }
+    ]
+   },
+   "feet": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 0,
+     "footAvatars": 10
+    },
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "errors": [],
+    "hashesEqualMain": false,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 802.1,
+      "velJumpDegS_max": 802.1,
+      "peakStepDeg_median": 24.0,
+      "peakStepDeg_max": 24
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 24
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 24
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 19.59
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 802.1,
+      "peakStepDeg": 24
+     }
+    ]
+   },
+   "both+feet": {
+    "load": {
+     "athleteBody": true,
+     "motionSource": "v12",
+     "quality": 2,
+     "v8": true,
+     "blendAvatars": 10,
+     "footAvatars": 10
+    },
+    "blends": {
+     "started": 4,
+     "finished": 4,
+     "interrupted": 0,
+     "byClass": {
+      "ready-run": 4
+     }
+    },
+    "errors": [],
+    "hashesEqualMain": false,
+    "samples": 40,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 531.4,
+      "velJumpDegS_max": 533.6,
+      "peakStepDeg_median": 24.0,
+      "peakStepDeg_max": 24
+     }
+    },
+    "seamInstances": [
+     {
+      "id": "waves-1",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 533.6,
+      "peakStepDeg": 24
+     },
+     {
+      "id": "waves-2",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 530.5,
+      "peakStepDeg": 24
+     },
+     {
+      "id": "waves-4",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 529.6,
+      "peakStepDeg": 17.11
+     },
+     {
+      "id": "waves-5",
+      "cls": "ready-run",
+      "from": "idle_ready",
+      "to": "walk",
+      "frame": 42,
+      "velJumpDegS": 532.3,
+      "peakStepDeg": 24
+     }
+    ]
+   }
+  }
+ },
+ "liveRuns": {
+  "what": "basketball 600 engine steps with the dev hold; soccer 900 frames on a fake clock. The engine is not bit-identical between page loads, so these compare transition classes, not instances. main/both of this batch came up in the light version (load timeout on the loaded machine) and are left out.",
+  "streetSlam": {
+   "off": {
+    "load": {
+     "fallbacks": [],
+     "characterVersion": 10,
+     "motionSource": "v12",
+     "v8": true,
+     "quality": 2,
+     "crowd3d": "ready",
+     "referee": "ready"
+    },
+    "errors": [],
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "footContact": false,
+    "seams": {
+     "ready-run": {
+      "n": 4,
+      "velJumpDegS_median": 801.8,
+      "velJumpDegS_max": 801.8,
+      "peakStepDeg_median": 15.16,
+      "peakStepDeg_max": 16.79
+     }
+    },
+    "ballFeel": null,
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.0273
+    },
+    "heldFrameRenderMs": {
+     "median": 3.8,
+     "p25": 2.5,
+     "p75": 5.9,
+     "n": 40
+    }
+   },
+   "blend": {
+    "load": {
+     "fallbacks": [],
+     "characterVersion": 10,
+     "motionSource": "v12",
+     "v8": true,
+     "quality": 2,
+     "crowd3d": "ready",
+     "referee": "ready"
+    },
+    "errors": [],
+    "blends": {
+     "started": 11,
+     "finished": 10,
+     "interrupted": 1,
+     "byClass": {
+      "ready-run": 9,
+      "action-run": 2
+     }
+    },
+    "footContact": false,
+    "seams": {
+     "ready-run": {
+      "n": 9,
+      "velJumpDegS_median": 17.7,
+      "velJumpDegS_max": 21.3,
+      "peakStepDeg_median": 12.74,
+      "peakStepDeg_max": 18.67
+     },
+     "action-run": {
+      "n": 2,
+      "velJumpDegS_median": 19.5,
+      "velJumpDegS_max": 19.7,
+      "peakStepDeg_median": 18.87,
+      "peakStepDeg_max": 18.91
+     }
+    },
+    "ballFeel": null,
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.1354
+    },
+    "heldFrameRenderMs": {
+     "median": 6.6,
+     "p25": 5.7,
+     "p75": 8.4,
+     "n": 40
+    }
+   },
+   "feel": {
+    "load": {
+     "fallbacks": [],
+     "characterVersion": 10,
+     "motionSource": "v12",
+     "v8": true,
+     "quality": 2,
+     "crowd3d": "ready",
+     "referee": "ready"
+    },
+    "errors": [],
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "footContact": false,
+    "seams": {
+     "ready-run": {
+      "n": 9,
+      "velJumpDegS_median": 801.8,
+      "velJumpDegS_max": 1289.3,
+      "peakStepDeg_median": 13.46,
+      "peakStepDeg_max": 150.52
+     },
+     "action-run": {
+      "n": 1,
+      "velJumpDegS_median": 1253.7,
+      "velJumpDegS_max": 1253.7,
+      "peakStepDeg_median": 171.59,
+      "peakStepDeg_max": 171.59
+     }
+    },
+    "ballFeel": {
+     "squash": 0,
+     "shadowScale": 1.2185730744585792,
+     "shadowOpacity": 0.2983614334220249,
+     "trailLength": 0,
+     "dustActive": 0,
+     "angularSpeed": 0,
+     "nets": [
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      }
+     ],
+     "queue": 0,
+     "hits": 0,
+     "impacts": 0
+    },
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.1377
+    },
+    "heldFrameRenderMs": {
+     "median": 4.6,
+     "p25": 3.5,
+     "p75": 10.2,
+     "n": 40
+    }
+   },
+   "both+feet": {
+    "load": {
+     "fallbacks": [],
+     "characterVersion": 10,
+     "motionSource": "v12",
+     "v8": true,
+     "quality": 2,
+     "crowd3d": "ready",
+     "referee": "ready"
+    },
+    "errors": [],
+    "blends": {
+     "started": 8,
+     "finished": 8,
+     "interrupted": 0,
+     "byClass": {
+      "ready-run": 8
+     }
+    },
+    "footContact": true,
+    "seams": {
+     "ready-run": {
+      "n": 8,
+      "velJumpDegS_median": 328.9,
+      "velJumpDegS_max": 533.2,
+      "peakStepDeg_median": 24.0,
+      "peakStepDeg_max": 24
+     }
+    },
+    "ballFeel": {
+     "squash": 0,
+     "shadowScale": 1.0003123813608694,
+     "shadowOpacity": 0.5046139383817619,
+     "trailLength": 0,
+     "dustActive": 0,
+     "angularSpeed": 0,
+     "nets": [
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      },
+      {
+       "nodes": 40,
+       "pinned": 8,
+       "segments": 80,
+       "active": false,
+       "maxDisplacement": 0
+      }
+     ],
+     "queue": 0,
+     "hits": 0,
+     "impacts": 0
+    },
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.1584
+    },
+    "heldFrameRenderMs": {
+     "median": 3.9,
+     "p25": 2.5,
+     "p75": 5.9,
+     "n": 40
+    }
+   }
+  },
+  "soccer": {
+   "off": {
+    "errors": [],
+    "blends": null,
+    "motionBlendCharacters": 0,
+    "ballFeel": null,
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.1017
+    },
+    "heldFrameRenderMs": {
+     "median": 2.6,
+     "p25": 1.8,
+     "p75": 3,
+     "n": 40
+    }
+   },
+   "blend": {
+    "errors": [],
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "motionBlendCharacters": 22,
+    "ballFeel": null,
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.0345
+    },
+    "heldFrameRenderMs": {
+     "median": 1.8,
+     "p25": 1.7,
+     "p75": 2,
+     "n": 40
+    }
+   },
+   "feel": {
+    "errors": [],
+    "blends": null,
+    "motionBlendCharacters": 0,
+    "ballFeel": {
+     "status": "ready",
+     "error": null,
+     "squash": 0,
+     "shadowScale": 1,
+     "shadowOpacity": 0.505,
+     "trailLength": 0,
+     "dustActive": 0,
+     "angularSpeed": 0,
+     "nets": [
+      {
+       "side": 1,
+       "visible": true,
+       "nodes": 631,
+       "segments": 1149,
+       "active": false,
+       "bulge": 0,
+       "centerY": 1.22
+      },
+      {
+       "side": -1,
+       "visible": true,
+       "nodes": 631,
+       "segments": 1149,
+       "active": false,
+       "bulge": 0,
+       "centerY": 0.08
+      }
+     ],
+     "impacts": 2,
+     "netHits": 1
+    },
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.0818
+    },
+    "heldFrameRenderMs": {
+     "median": 3.9,
+     "p25": 3.3,
+     "p75": 7,
+     "n": 40
+    }
+   },
+   "both": {
+    "errors": [],
+    "blends": {
+     "started": 0,
+     "finished": 0,
+     "interrupted": 0,
+     "byClass": {}
+    },
+    "motionBlendCharacters": 22,
+    "ballFeel": {
+     "status": "ready",
+     "error": null,
+     "squash": 0,
+     "shadowScale": 1,
+     "shadowOpacity": 0.505,
+     "trailLength": 0,
+     "dustActive": 0,
+     "angularSpeed": 21.41558569611078,
+     "nets": [
+      {
+       "side": 1,
+       "visible": true,
+       "nodes": 631,
+       "segments": 1149,
+       "active": false,
+       "bulge": 0,
+       "centerY": 1.22
+      },
+      {
+       "side": -1,
+       "visible": true,
+       "nodes": 631,
+       "segments": 1149,
+       "active": false,
+       "bulge": 0,
+       "centerY": 1.22
+      }
+     ],
+     "impacts": 0,
+     "netHits": 0
+    },
+    "isolatedBallFeelMsPerFrame": {
+     "msPerFrameWithActiveNets": 0.0394
+    },
+    "heldFrameRenderMs": {
+     "median": 2.9,
+     "p25": 2.4,
+     "p75": 5.5,
+     "n": 40
+    }
+   }
+  }
+ },
+ "strips": {
+  "plan": {
+   "budget": 1500
+  },
+  "errors": {
+   "hoops": [],
+   "soccer": []
+  },
+  "found": {
+   "off": {
+    "hoops-ready-run": {
+     "id": "stars-1",
+     "cls": "ready-run",
+     "from": "idle_ready",
+     "to": "walk",
+     "frame": 42
+    },
+    "hoops-action-run": {
+     "id": "stars-3",
+     "cls": "action-run",
+     "from": "v8:pass_bounce",
+     "to": "run",
+     "frame": 165
+    },
+    "hoops-net": {
+     "frame": 188
+    }
+   },
+   "on": {
+    "hoops-ready-run": {
+     "id": "waves-1",
+     "cls": "ready-run",
+     "from": "idle_ready",
+     "to": "walk",
+     "frame": 42
+    },
+    "hoops-net": {
+     "frame": 188
+    }
+   }
+  },
+  "soccerThrow": {
+   "off": null,
+   "on": null
+  }
+ }
+}
