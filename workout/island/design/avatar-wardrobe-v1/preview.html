@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ארון האי</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview-data.js" defer></script>
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <svg id="vision-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs></defs></svg>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span class="identity">
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <rect width="36" height="36" rx="12" fill="#3646bc"/>
+          <path d="M8 23c3 0 5-3 8-3s5 3 8 3c1 0 3-1 4-2M9 28c3 0 5-3 8-3s5 3 8 3M13 17l5-8 5 8" fill="none" stroke="#fff7e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        האי שלי
+      </span>
+      <a class="jump" href="#collection">לכל הפריטים <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="title-row">
+      <h1>ארון האי</h1>
+      <div class="controls">
+        <label>דמות
+          <select id="body">
+            <option value="kid">דמות האי</option>
+            <option value="athlete">אתלט כדורגל</option>
+          </select>
+        </label>
+        <label>ראיית צבע <select id="vision"></select></label>
+        <label>רקע
+          <select id="background">
+            <option value="light">בהיר</option>
+            <option value="dark">כהה</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <section class="fitting" id="fitting" aria-labelledby="item-name">
+      <div class="stage surface">
+        <svg class="court" viewBox="0 0 520 284" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-12 240h544M260 136v151M-14 75h548" fill="none"/>
+          <ellipse cx="260" cy="241" rx="181" ry="79" fill="none"/>
+          <ellipse cx="260" cy="240" rx="118" ry="49" fill="none"/>
+          <path d="M28 100V75h27m436 25V75h-27" fill="none"/>
+        </svg>
+        <div class="stage-shadow" aria-hidden="true"></div>
+        <canvas id="closeup" class="visual" role="img"></canvas>
+        <span class="stage-label">תצוגה מוגדלת</span>
+      </div>
+      <div class="fitting-info">
+        <div id="item-summary" class="item-summary" aria-live="polite">
+          <img id="item-art" class="item-art visual" width="76" height="76" alt="">
+          <div>
+            <p class="item-type" id="item-type"></p>
+            <h2 id="item-name" tabindex="-1"></h2>
+            <p class="cue" id="item-cue"></p>
+            <p class="price" id="item-price"></p>
+          </div>
+        </div>
+        <div class="size-title">
+          <h3>בגובה משחק</h3>
+          <button type="button" id="compare" aria-pressed="false">דמות בסיס להשוואה</button>
+        </div>
+        <div id="sizes" class="sizes"></div>
+      </div>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="collection-title">
+        <h2 id="collection-title">כל הפריטים</h2>
+        <label>גובה בתצוגת הקטלוג
+          <select id="catalog-size">
+            <option value="48">48 פיקסלים</option>
+            <option value="65" selected>65 פיקסלים</option>
+            <option value="85">85 פיקסלים</option>
+          </select>
+        </label>
+      </div>
+      <nav id="categories" class="categories" aria-label="סוג פריט"></nav>
+      <div id="catalog" class="catalog"></div>
+      <p id="load-error" role="alert" hidden>קובצי התצוגה חסרים. יש לפתוח את הדף מתוך תיקיית החבילה המלאה.</p>
+      <noscript>יש להפעיל JavaScript כדי לבחור פריטים ולשנות את מצב התצוגה.</noscript>
+    </section>
+  </main>
+</body>
+</html>
