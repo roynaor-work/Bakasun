@@ -223,6 +223,8 @@
   "assets/racing-tracks-v3/tracks.mjs",
   "assets/racing/credits.html",
   "assets/soccer-v24/crowd/runtime/lod-policy.mjs",
+  "assets/sticker-album-v1/animation.css",
+  "assets/sticker-album-v1/eligibility.mjs",
   "assets/tennis-crowd-v22/crowd-lod.mjs",
   "assets/tennis-crowd-v22/lod-policy.mjs",
   "assets/upgrade-offer/offer.css",
@@ -837,6 +839,8 @@
   "ui/ready-plots.mjs",
   "ui/release-watch.mjs",
   "ui/soccer-card.mjs",
+  "ui/sticker-album.css",
+  "ui/sticker-album.mjs",
   "ui/translate.mjs",
   "ui/ui-icons.css",
   "ui/ui-icons.mjs",
@@ -2226,7 +2230,74 @@
    "assets/city-buildings-v2/train-station-foundation.glb",
    "assets/city-buildings-v2/train-station-half-built.glb",
    "assets/game-transitions-v1/icons.svg",
-   "assets/game-transitions-v1/visuals.svg"
+   "assets/game-transitions-v1/visuals.svg",
+   "assets/sticker-album-v1/achievements.json",
+   "assets/sticker-album-v1/pages/basketball.svg",
+   "assets/sticker-album-v1/pages/farm-city.svg",
+   "assets/sticker-album-v1/pages/racing.svg",
+   "assets/sticker-album-v1/pages/soccer.svg",
+   "assets/sticker-album-v1/pages/space.svg",
+   "assets/sticker-album-v1/pages/tennis.svg",
+   "assets/sticker-album-v1/stickers/basketball/ball.svg",
+   "assets/sticker-album-v1/stickers/basketball/bottle.svg",
+   "assets/sticker-album-v1/stickers/basketball/court.svg",
+   "assets/sticker-album-v1/stickers/basketball/cup.svg",
+   "assets/sticker-album-v1/stickers/basketball/high-top.svg",
+   "assets/sticker-album-v1/stickers/basketball/hoop.svg",
+   "assets/sticker-album-v1/stickers/basketball/jersey.svg",
+   "assets/sticker-album-v1/stickers/basketball/pennant.svg",
+   "assets/sticker-album-v1/stickers/basketball/rebound.svg",
+   "assets/sticker-album-v1/stickers/basketball/shot-arc.svg",
+   "assets/sticker-album-v1/stickers/farm-city/delivery-truck.svg",
+   "assets/sticker-album-v1/stickers/farm-city/first-home.svg",
+   "assets/sticker-album-v1/stickers/farm-city/harbor-market.svg",
+   "assets/sticker-album-v1/stickers/farm-city/harvest-basket.svg",
+   "assets/sticker-album-v1/stickers/farm-city/orchard.svg",
+   "assets/sticker-album-v1/stickers/farm-city/schoolhouse.svg",
+   "assets/sticker-album-v1/stickers/farm-city/seedling.svg",
+   "assets/sticker-album-v1/stickers/farm-city/water-tower.svg",
+   "assets/sticker-album-v1/stickers/farm-city/wheelbarrow.svg",
+   "assets/sticker-album-v1/stickers/farm-city/windmill.svg",
+   "assets/sticker-album-v1/stickers/racing/circuit.svg",
+   "assets/sticker-album-v1/stickers/racing/dial.svg",
+   "assets/sticker-album-v1/stickers/racing/finish-flag.svg",
+   "assets/sticker-album-v1/stickers/racing/helmet.svg",
+   "assets/sticker-album-v1/stickers/racing/kart.svg",
+   "assets/sticker-album-v1/stickers/racing/pit-jack.svg",
+   "assets/sticker-album-v1/stickers/racing/podium.svg",
+   "assets/sticker-album-v1/stickers/racing/rally-car.svg",
+   "assets/sticker-album-v1/stickers/racing/start-lights.svg",
+   "assets/sticker-album-v1/stickers/racing/tire.svg",
+   "assets/sticker-album-v1/stickers/soccer/armband.svg",
+   "assets/sticker-album-v1/stickers/soccer/ball.svg",
+   "assets/sticker-album-v1/stickers/soccer/boot.svg",
+   "assets/sticker-album-v1/stickers/soccer/cones.svg",
+   "assets/sticker-album-v1/stickers/soccer/corner-flag.svg",
+   "assets/sticker-album-v1/stickers/soccer/cup.svg",
+   "assets/sticker-album-v1/stickers/soccer/glove.svg",
+   "assets/sticker-album-v1/stickers/soccer/goal.svg",
+   "assets/sticker-album-v1/stickers/soccer/pitch.svg",
+   "assets/sticker-album-v1/stickers/soccer/whistle.svg",
+   "assets/sticker-album-v1/stickers/space/capsule.svg",
+   "assets/sticker-album-v1/stickers/space/dish.svg",
+   "assets/sticker-album-v1/stickers/space/galaxy.svg",
+   "assets/sticker-album-v1/stickers/space/helmet.svg",
+   "assets/sticker-album-v1/stickers/space/lander.svg",
+   "assets/sticker-album-v1/stickers/space/meteor.svg",
+   "assets/sticker-album-v1/stickers/space/ring-planet.svg",
+   "assets/sticker-album-v1/stickers/space/rover.svg",
+   "assets/sticker-album-v1/stickers/space/satellite.svg",
+   "assets/sticker-album-v1/stickers/space/station.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball-can.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball-cart.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball.svg",
+   "assets/sticker-album-v1/stickers/tennis/court.svg",
+   "assets/sticker-album-v1/stickers/tennis/cup.svg",
+   "assets/sticker-album-v1/stickers/tennis/doubles.svg",
+   "assets/sticker-album-v1/stickers/tennis/net.svg",
+   "assets/sticker-album-v1/stickers/tennis/racket.svg",
+   "assets/sticker-album-v1/stickers/tennis/towel.svg",
+   "assets/sticker-album-v1/stickers/tennis/visor.svg"
   ],
   "catch": [
    "assets/catch-v7/audio/barrier-break.mp3",
@@ -2351,8 +2422,8 @@
    4546
   ],
   "app.mjs": [
-   "6cb1c5a445c0a6af",
-   14691
+   "0ce5d654d5c68058",
+   15064
   ],
   "assets/alien-look-v1/copper-eclipse-background.svg": [
    "a0f6e49937b6df91",
@@ -6902,6 +6973,282 @@
    "27d622586eee9fae",
    361053
   ],
+  "assets/sticker-album-v1/achievements.json": [
+   "51b22d0bd2ac2c78",
+   37199
+  ],
+  "assets/sticker-album-v1/animation.css": [
+   "5fe90dfe64a4b7b3",
+   468
+  ],
+  "assets/sticker-album-v1/eligibility.mjs": [
+   "abcea0f0d2cdb2f2",
+   2014
+  ],
+  "assets/sticker-album-v1/pages/basketball.svg": [
+   "9dbbbd32ca18c260",
+   12564
+  ],
+  "assets/sticker-album-v1/pages/farm-city.svg": [
+   "c65361f7e9ce287e",
+   12831
+  ],
+  "assets/sticker-album-v1/pages/racing.svg": [
+   "fd17e5f065d85811",
+   12947
+  ],
+  "assets/sticker-album-v1/pages/soccer.svg": [
+   "d440ab5f95d3b648",
+   12967
+  ],
+  "assets/sticker-album-v1/pages/space.svg": [
+   "ff9d8b132e696e54",
+   13378
+  ],
+  "assets/sticker-album-v1/pages/tennis.svg": [
+   "0ddb571faa2fcf9a",
+   14694
+  ],
+  "assets/sticker-album-v1/stickers/basketball/ball.svg": [
+   "c29ce36845b8aad3",
+   2006
+  ],
+  "assets/sticker-album-v1/stickers/basketball/bottle.svg": [
+   "ac4d557ac7822672",
+   1650
+  ],
+  "assets/sticker-album-v1/stickers/basketball/court.svg": [
+   "0cc4ce907a32e6fa",
+   1610
+  ],
+  "assets/sticker-album-v1/stickers/basketball/cup.svg": [
+   "3f337fa46379d28d",
+   2490
+  ],
+  "assets/sticker-album-v1/stickers/basketball/high-top.svg": [
+   "aaffc0935db89525",
+   1611
+  ],
+  "assets/sticker-album-v1/stickers/basketball/hoop.svg": [
+   "008924203812e7b6",
+   1663
+  ],
+  "assets/sticker-album-v1/stickers/basketball/jersey.svg": [
+   "568c5c900a0f8d6e",
+   1584
+  ],
+  "assets/sticker-album-v1/stickers/basketball/pennant.svg": [
+   "17b6aea07bd91fbc",
+   1764
+  ],
+  "assets/sticker-album-v1/stickers/basketball/rebound.svg": [
+   "e340265f117bd09b",
+   2276
+  ],
+  "assets/sticker-album-v1/stickers/basketball/shot-arc.svg": [
+   "d983e622d49daaaa",
+   1797
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/delivery-truck.svg": [
+   "4278f0a19e61de53",
+   1728
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/first-home.svg": [
+   "b6f682af3efe40cf",
+   1642
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/harbor-market.svg": [
+   "18bf2991cf02c45d",
+   2299
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/harvest-basket.svg": [
+   "2f1018128c99b65c",
+   1725
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/orchard.svg": [
+   "dcf336dc0954977f",
+   2223
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/schoolhouse.svg": [
+   "ff93752af5fd1f4a",
+   1686
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/seedling.svg": [
+   "3408b47b71775fdb",
+   1696
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/water-tower.svg": [
+   "59af0eb272ed6dd1",
+   2178
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/wheelbarrow.svg": [
+   "dc487711e075768a",
+   1624
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/windmill.svg": [
+   "00c7322c02ac0c37",
+   1603
+  ],
+  "assets/sticker-album-v1/stickers/racing/circuit.svg": [
+   "63afb0e440df33cd",
+   1824
+  ],
+  "assets/sticker-album-v1/stickers/racing/dial.svg": [
+   "a83206fab53df8ac",
+   1662
+  ],
+  "assets/sticker-album-v1/stickers/racing/finish-flag.svg": [
+   "bf2088dd2fce8800",
+   1714
+  ],
+  "assets/sticker-album-v1/stickers/racing/helmet.svg": [
+   "0707b8819ba579a0",
+   1641
+  ],
+  "assets/sticker-album-v1/stickers/racing/kart.svg": [
+   "5646df4a2c82a340",
+   1717
+  ],
+  "assets/sticker-album-v1/stickers/racing/pit-jack.svg": [
+   "ead641bd7ca3d50e",
+   1643
+  ],
+  "assets/sticker-album-v1/stickers/racing/podium.svg": [
+   "727f0b875bdb5cd0",
+   2273
+  ],
+  "assets/sticker-album-v1/stickers/racing/rally-car.svg": [
+   "8f7e859814d9708b",
+   1817
+  ],
+  "assets/sticker-album-v1/stickers/racing/start-lights.svg": [
+   "0f9fe06624192880",
+   2150
+  ],
+  "assets/sticker-album-v1/stickers/racing/tire.svg": [
+   "16819b9db7144d55",
+   2245
+  ],
+  "assets/sticker-album-v1/stickers/soccer/armband.svg": [
+   "1f5e6d2c533f5aa8",
+   1573
+  ],
+  "assets/sticker-album-v1/stickers/soccer/ball.svg": [
+   "4b05c0d1976e8f37",
+   2166
+  ],
+  "assets/sticker-album-v1/stickers/soccer/boot.svg": [
+   "ba806233c72ce8cf",
+   1594
+  ],
+  "assets/sticker-album-v1/stickers/soccer/cones.svg": [
+   "fe1f68a606eda17c",
+   1557
+  ],
+  "assets/sticker-album-v1/stickers/soccer/corner-flag.svg": [
+   "6e40716f6d4c47e8",
+   2017
+  ],
+  "assets/sticker-album-v1/stickers/soccer/cup.svg": [
+   "047061ec838be22a",
+   2388
+  ],
+  "assets/sticker-album-v1/stickers/soccer/glove.svg": [
+   "9d9550c720783c22",
+   1591
+  ],
+  "assets/sticker-album-v1/stickers/soccer/goal.svg": [
+   "7564eab29ee40a7e",
+   2054
+  ],
+  "assets/sticker-album-v1/stickers/soccer/pitch.svg": [
+   "92c86bc5f84667a4",
+   1610
+  ],
+  "assets/sticker-album-v1/stickers/soccer/whistle.svg": [
+   "dc214fe5f8658e04",
+   2178
+  ],
+  "assets/sticker-album-v1/stickers/space/capsule.svg": [
+   "1ca3f46bad7dd5e6",
+   2137
+  ],
+  "assets/sticker-album-v1/stickers/space/dish.svg": [
+   "27718af3b7f21959",
+   1590
+  ],
+  "assets/sticker-album-v1/stickers/space/galaxy.svg": [
+   "ea13d749a77aa8d9",
+   2313
+  ],
+  "assets/sticker-album-v1/stickers/space/helmet.svg": [
+   "1ad2c93daf4faac2",
+   1682
+  ],
+  "assets/sticker-album-v1/stickers/space/lander.svg": [
+   "4f0cf99506542906",
+   1567
+  ],
+  "assets/sticker-album-v1/stickers/space/meteor.svg": [
+   "d0df9ee8c0ce489d",
+   1609
+  ],
+  "assets/sticker-album-v1/stickers/space/ring-planet.svg": [
+   "29286962f3ac7794",
+   1734
+  ],
+  "assets/sticker-album-v1/stickers/space/rover.svg": [
+   "37f6290661d84122",
+   1833
+  ],
+  "assets/sticker-album-v1/stickers/space/satellite.svg": [
+   "1d282ad1ac632365",
+   1880
+  ],
+  "assets/sticker-album-v1/stickers/space/station.svg": [
+   "44d883def52efa7e",
+   2581
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball-can.svg": [
+   "ce49baff2012e800",
+   1855
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball-cart.svg": [
+   "44cf1c1efedccac7",
+   2350
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball.svg": [
+   "35f1d406d7011b4b",
+   2086
+  ],
+  "assets/sticker-album-v1/stickers/tennis/court.svg": [
+   "c605ac8d49b1ddae",
+   1541
+  ],
+  "assets/sticker-album-v1/stickers/tennis/cup.svg": [
+   "9ae224c5f2d757c4",
+   2741
+  ],
+  "assets/sticker-album-v1/stickers/tennis/doubles.svg": [
+   "ada7093db639cae5",
+   2801
+  ],
+  "assets/sticker-album-v1/stickers/tennis/net.svg": [
+   "73c387c7487b8346",
+   1891
+  ],
+  "assets/sticker-album-v1/stickers/tennis/racket.svg": [
+   "49645ac56fc428f2",
+   1820
+  ],
+  "assets/sticker-album-v1/stickers/tennis/towel.svg": [
+   "ab76b9cbfc031720",
+   1673
+  ],
+  "assets/sticker-album-v1/stickers/tennis/visor.svg": [
+   "ac782e2843b5d7f1",
+   1527
+  ],
   "assets/tennis-callouts-rec/net-1.mp3": [
    "f28646c753fa7cff",
    6195
@@ -10941,6 +11288,14 @@
   "ui/soccer-card.mjs": [
    "2b18a318c2fa36f3",
    6085
+  ],
+  "ui/sticker-album.css": [
+   "4db72208326a3381",
+   2950
+  ],
+  "ui/sticker-album.mjs": [
+   "4dbf1e6c4ca06f1d",
+   7958
   ],
   "ui/translate.mjs": [
    "9956cdc9c6ffe175",

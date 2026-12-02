@@ -101,6 +101,8 @@ try {
   if (!cityPreview && query.get('gameTransitions') === '1') import('./ui/game-transitions.mjs?v=island-v2-20261107-35').then(m => m.installGameTransitions({games, ui})).catch(error => console.warn(error));
   const cityAccess=new CityAccess({ui,engine,games,learning});
   ui.cityAccess=cityAccess;
+  // ?stickerAlbum=1 (v25.12, off by default): the sticker album; its own key island.stickerAlbum.v1, the saves are only read. Without the flag nothing is loaded.
+  if (!cityPreview && query.get('stickerAlbum') === '1') import('./ui/sticker-album.mjs?v=island-v2-20261107-35').then(m => m.installStickerAlbum({ui, engine, cityAccess})).catch(error => console.warn(error));
   const stopCityMissions=engine.cityMissions?.announceRewards(ui);
   if (!cityPreview && query.get('progressBoard') !== '0') {
     const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-35')

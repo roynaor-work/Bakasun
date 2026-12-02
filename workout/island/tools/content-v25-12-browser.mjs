@@ -17,6 +17,7 @@ const arg = (name, fallback) => { const i = process.argv.indexOf('--' + name); r
 const mainRoot = arg('main') ? path.resolve(arg('main'), 'workout/island') : null;
 const out = path.resolve(arg('out', path.join(island, 'verification/content-v25-12')));
 const only = arg('only', 'transitions,stickers,wardrobe,puzzles').split(',');
+const modes = arg('modes', '') ? arg('modes').split(',') : null;
 const chromiumPath = arg('chrome', process.env.CHROMIUM_PATH || '');
 const csp = (await readFile(path.join(island, 'index.html'), 'utf8')).match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)[1];
 
@@ -84,9 +85,10 @@ async function open(base, query) {
   await page.waitForTimeout(400);
   return {context, page, run};
 }
+const shoot = (page, name) => page.screenshot({path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 82});
 async function step(t, name, shot) {
   t.run.steps.push([name, (await t.page.evaluate(FINGERPRINT)).replaceAll(new URL(t.page.url()).origin, 'ORIGIN')]);
-  if (shot) await t.page.screenshot({path: path.join(out, shot + '.png')});
+  if (shot) await shoot(t.page, shot);
 }
 async function finish(t) {
   const storage = maskSave(await t.page.evaluate(STORAGE));
@@ -114,10 +116,10 @@ const SCENARIOS = {
     if (mode === 'on') {
       await page.waitForTimeout(120);
       seen.enter = await page.locator('.gt-layer[data-gt="enter"]').count() > 0;
-      await page.screenshot({path: path.join(out, shots + '-2-enter.png')});
+      await shoot(page, shots + '-2-enter');
       for (let i = 0; i < 40 && !(seen.count && seen.load); i++) {
         seen.load ||= await page.locator('.gt-layer[data-gt="load"]').count() > 0;
-        if (!seen.count && await page.locator('.gt-layer[data-gt="count"]').count()) { seen.count = true; await page.screenshot({path: path.join(out, shots + '-3-count.png')}); }
+        if (!seen.count && await page.locator('.gt-layer[data-gt="count"]').count()) { seen.count = true; await shoot(page, shots + '-3-count'); }
         await page.waitForTimeout(60);
       }
     }
@@ -128,7 +130,7 @@ const SCENARIOS = {
     await page.click('.game-screen [data-action="game-pause"]');
     await page.click('[data-action="game-exit"]');
     await page.waitForFunction(() => !window.__island.engine.isMinigameActive() && !document.querySelector('#modal-root').children.length);
-    if (mode === 'on') { await page.waitForTimeout(90); seen.back = await page.locator('.gt-layer[data-gt="back"]').count() > 0; await page.screenshot({path: path.join(out, shots + '-5-back.png')}); }
+    if (mode === 'on') { await page.waitForTimeout(90); seen.back = await page.locator('.gt-layer[data-gt="back"]').count() > 0; await shoot(page, shots + '-5-back'); }
     await page.waitForTimeout(700);
     await step(t, 'city');
     await page.evaluate(() => window.__island.games.showResult('tennis', undefined, {outcome: 'win', stars: 2, money: 30, parts: 0, score: 120, stage: 1}));
@@ -139,8 +141,39 @@ const SCENARIOS = {
     seen.layers = await page.evaluate(() => [...new Set(window.__gtSeen)]);
     return seen;
   },
+  async stickers(t, mode) {
+    const {page} = t, on = mode === 'on' || mode === 'guard';
+    // The same saved progress in every run: one soccer win with two stages (earns the soccer ball and more).
+    await page.evaluate(() => { const e = window.__island.engine; e.state.minigameWins.soccer = 1; e.state.minigameProgress.soccer.stars = [3, 2]; e.save(); });
+    await page.waitForTimeout(600);
+    const seen = {button: await page.locator('[data-action="sticker-album"]').count() > 0};
+    await step(t, 'city', mode !== 'main' && `stickers-${mode}-1-city`);
+    if (!on) return seen;
+    await page.click('[data-action="sticker-album"]');
+    await page.waitForSelector('.sticker-album');
+    seen.tray = await page.locator('.sticker-album-pick').count();
+    await shoot(page, `stickers-${mode}-2-album`);
+    const pick = page.locator('.sticker-album-pick').first(), id = await pick.getAttribute('data-sticker');
+    await pick.click();
+    await page.waitForSelector('button.sticker-album-slot[data-state="target"]');
+    await shoot(page, `stickers-${mode}-3-target`);
+    await page.click('button.sticker-album-slot[data-state="target"]');
+    await page.waitForSelector(`.sticker-album-slot[data-state="placed"][data-sticker="${id}"]`);
+    await page.waitForTimeout(500);
+    await shoot(page, `stickers-${mode}-4-placed`);
+    seen.stored = await page.evaluate(() => JSON.parse(localStorage.getItem('island.stickerAlbum.v1')));
+    seen.placed = seen.stored?.placedIds?.includes(id);
+    for (const tab of ['basketball', 'farm-city']) { await page.click(`.sticker-album-tab[data-page="${tab}"]`); await page.waitForSelector(`[data-sticker-album="${tab}"]`); }
+    await shoot(page, `stickers-${mode}-5-page`);
+    seen.saveVersion = await page.evaluate(() => JSON.parse(localStorage.getItem('island.v1')).version);
+    if (mode === 'guard') seen.guard = await page.evaluate(() => window.__islandSaveGuard?.status?.() ?? null);
+    await page.evaluate(() => window.__island.ui.closeModal());
+    return seen;
+  },
 };
 const FLAGS = {transitions: '&gameTransitions=1', stickers: '&stickerAlbum=1', wardrobe: '&wardrobe=1', puzzles: '&logicPuzzles=1&learningV3=1'};
+// Extra runs: the package together with the save guard (it must not collide with ?saveGuard=1).
+const EXTRA = {stickers: [['guard', '&stickerAlbum=1&saveGuard=1']], wardrobe: [['guard', '&wardrobe=1&saveGuard=1']]};
 
 await mkdir(out, {recursive: true});
 const branch = await serve(island), main = mainRoot ? await serve(mainRoot) : null;
@@ -148,15 +181,15 @@ const report = {viewport: '844x390 @1', chromium: browser.version(), packages: {
 try { report.packages = JSON.parse(await readFile(path.join(out, 'report.json'), 'utf8')).packages || {}; } catch {}
 for (const pkg of only.filter(p => SCENARIOS[p])) {
   const row = report.packages[pkg] = {};
-  for (const [mode, base, query] of [['main', main?.url, ''], ['off', branch.url, ''], ['on', branch.url, FLAGS[pkg]]]) {
-    if (!base) continue;
+  for (const [mode, base, query] of [['main', main?.url, ''], ['off', branch.url, ''], ['on', branch.url, FLAGS[pkg]], ...(EXTRA[pkg] || []).map(([m, q]) => [m, branch.url, q])]) {
+    if (!base || (modes && !modes.includes(mode))) continue;
     const t = await open(base, query);
     let seen;
-    try { seen = await SCENARIOS[pkg](t, mode); } catch (error) { t.run.errors.push('scenario: ' + error.message); await t.page.screenshot({path: path.join(out, `${pkg}-${mode}-error.png`)}).catch(() => {}); }
+    try { seen = await SCENARIOS[pkg](t, mode); } catch (error) { t.run.errors.push('scenario: ' + error.message); await shoot(t.page, `${pkg}-${mode}-error`).catch(() => {}); }
     row[mode] = {...await finish(t), seen};
     console.log(pkg, mode, 'requests', row[mode].requests.length, 'errors', row[mode].errors.length, seen ? JSON.stringify(seen) : '');
   }
-  if (row.main) {
+  if (row.main && row.off) {
     const same = k => JSON.stringify(row.main[k]) === JSON.stringify(row.off[k]);
     row.mainEqualsOff = {requests: same('requests'), steps: same('steps'), storage: same('storage'), errors: same('errors')};
     if (!row.mainEqualsOff.requests) row.requestDiff = {mainOnly: row.main.requests.filter(r => !row.off.requests.includes(r)), offOnly: row.off.requests.filter(r => !row.main.requests.includes(r))};
@@ -165,8 +198,8 @@ for (const pkg of only.filter(p => SCENARIOS[p])) {
     if (!row.mainEqualsOff.storage) row.storageDiff = firstDiff(row.main.storage, row.off.storage);
     console.log(pkg, 'main = off:', JSON.stringify(row.mainEqualsOff));
   }
-  row.onOnlyRequests = row.on.requests.filter(r => !row.off.requests.includes(r));
-  for (const m of ['main', 'off', 'on']) if (row[m]) { row[m].requestCount = row[m].requests.length; delete row[m].requests; row[m].steps = row[m].steps.map(([n, f]) => [n, f.length]); }
+  if (row.on && row.off) row.onOnlyRequests = row.on.requests.filter(r => !row.off.requests.includes(r));
+  for (const m of Object.keys(row).filter(k => Array.isArray(row[k]?.steps))) if (row[m]) { row[m].requestCount = row[m].requests.length; delete row[m].requests; row[m].steps = row[m].steps.map(([n, f]) => [n, f.length]); }
 }
 await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 1) + '\n');
 await browser.close(); await branch.close(); await main?.close();
