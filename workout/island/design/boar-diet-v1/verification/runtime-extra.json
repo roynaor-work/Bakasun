@@ -1,0 +1,1808 @@
+{
+  "sourceHashes": {
+    "runtime-adapter.mjs": "6451a935c0c64b967b81dfce7006aff5a7f64c95eddb5ede80c6820702f57a72",
+    "tools/runtime-policy.mjs": "6e274aa1d9b8853a0efe1de565ec4dcbce084df9828ded022c141e5737135e97",
+    "tools/qem.mjs": "f1becae117477c540b1bd590ded34f2d9ec1c8856f2480f09c51bf97487851d7",
+    "tools/project-attributes.mjs": "faa8994acd508a5ec9869578b72f53fe4fb08cf422bf4ec374d88d51dd48c119"
+  },
+  "sourcesUnchangedDuringRun": true,
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "release": "island-v2-20261107-34",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 5678,
+  "browser": "151.0.7922.173",
+  "notes": [
+    "one secondary-seed stage sample, not a gameplay mean",
+    "CPU timings from headless software-rendered Chromium; no phone performance claim",
+    "all draw counts include main framebuffer and shadow framebuffer triangle submissions",
+    "wave metrics compare identical fixed times and camera; RGB MAE range is 0 to 255"
+  ],
+  "wasmUnavailable": true,
+  "scenario": {
+    "id": "stage1",
+    "stage": 1,
+    "seconds": 4
+  },
+  "state": {
+    "shots": 0,
+    "aim": {
+      "x": 0,
+      "y": -0.05
+    },
+    "firing": false,
+    "fireSource": "none",
+    "shotsBy": {
+      "button": 0,
+      "scene": 0,
+      "keyboard": 0,
+      "mouse": 0,
+      "auto": 0,
+      "qa": 0,
+      "unknown": 0
+    },
+    "stickNoButton": 0,
+    "abilityBy": {
+      "rocket": 0,
+      "frost": 0,
+      "fury": 0
+    },
+    "abilityFromLeft": 0,
+    "stick": false,
+    "fireHeld": false,
+    "flags": {
+      "TOUCH": true,
+      "AIMSTICK": true,
+      "FIRE_V21": true,
+      "HUD_V21": true,
+      "STICK_V21": true,
+      "LEGACY": false,
+      "AIM_V24": true,
+      "AIM_V241": true,
+      "FX_V241": true
+    },
+    "aimMode": "v241",
+    "assist": null,
+    "anchor": null,
+    "frames": 0,
+    "elapsed": 4,
+    "aimSens": "mid",
+    "stickR": 80,
+    "stickInfo": null,
+    "overheated": false,
+    "cool": -4,
+    "swapTimer": 0,
+    "paused": false,
+    "mode": "battle",
+    "wave": 1,
+    "hp": 100,
+    "coins": 250,
+    "killed": 0,
+    "campaignEnabled": true,
+    "campaignProgress": {
+      "unlocked": 1,
+      "cleared": [],
+      "upgrades": []
+    },
+    "remaining": 10,
+    "enemies": [
+      {
+        "kind": "scout",
+        "hp": 40,
+        "z": -83.2
+      },
+      {
+        "kind": "scout",
+        "hp": 40,
+        "z": -74.4
+      },
+      {
+        "kind": "scout",
+        "hp": 40,
+        "z": -85.3
+      }
+    ],
+    "current": "mg",
+    "heat": 0,
+    "ammo": 0,
+    "boss": null,
+    "shells": 0,
+    "hits": 0,
+    "crits": 0,
+    "fury": 0,
+    "sound": true,
+    "audio": "running",
+    "save": {
+      "version": 2,
+      "coins": 250,
+      "nextWave": 1,
+      "bestWave": 0,
+      "kills": 0,
+      "weapons": {
+        "mg": 1,
+        "shotgun": 0,
+        "cannon": 0,
+        "tesla": 0,
+        "mg2": 0,
+        "shotgun2": 0,
+        "cannon2": 0,
+        "tesla2": 0,
+        "mg3": 0,
+        "shotgun3": 0,
+        "cannon3": 0,
+        "tesla3": 0
+      },
+      "upgrades": {
+        "armor": 0,
+        "cooling": 0,
+        "rocket": 0,
+        "frost": 0,
+        "turret": 0
+      }
+    }
+  },
+  "before": {
+    "main": {
+      "triangles": 358408,
+      "calls": 217
+    },
+    "shadow": {
+      "triangles": 153740,
+      "calls": 82
+    },
+    "all": {
+      "triangles": 512148,
+      "calls": 299
+    }
+  },
+  "after": {
+    "main": {
+      "triangles": 64620,
+      "calls": 622
+    },
+    "shadow": {
+      "triangles": 22740,
+      "calls": 143
+    },
+    "all": {
+      "triangles": 87360,
+      "calls": 765
+    }
+  },
+  "afterCached": {
+    "main": {
+      "triangles": 64620,
+      "calls": 622
+    },
+    "shadow": {
+      "triangles": 22740,
+      "calls": 143
+    },
+    "all": {
+      "triangles": 87360,
+      "calls": 765
+    }
+  },
+  "firstApplyMs": 25945.5,
+  "cachedApplyMs": 1104.1000000000931,
+  "firstCounts": {
+    "matched": 261,
+    "missed": 232,
+    "chunks": 539
+  },
+  "secondCounts": {
+    "matched": 522,
+    "missed": 464,
+    "chunks": 1078
+  },
+  "waveFrames": [
+    {
+      "time": 0,
+      "metrics": {
+        "beforeMeanRGB": 150.25878296269292,
+        "afterMeanRGB": 150.39337606837606,
+        "mae": 2.581488232673067,
+        "maeNormalized": 0.010123483265384576,
+        "waterMae": 2.1402693146768974,
+        "waterMaeNormalized": 0.00839321299873293,
+        "changedPixelFraction": 0.3563008871065743,
+        "waterRoiTopOrigin": {
+          "x": 0,
+          "y": 165,
+          "width": 844,
+          "height": 105
+        }
+      }
+    },
+    {
+      "time": 1,
+      "metrics": {
+        "beforeMeanRGB": 149.91747073358448,
+        "afterMeanRGB": 149.9998845546239,
+        "mae": 2.6000870903714506,
+        "maeNormalized": 0.010196419962240983,
+        "waterMae": 2.073004588881366,
+        "waterMaeNormalized": 0.008129429760319083,
+        "changedPixelFraction": 0.3583424474419735,
+        "waterRoiTopOrigin": {
+          "x": 0,
+          "y": 165,
+          "width": 844,
+          "height": 105
+        }
+      }
+    },
+    {
+      "time": 3,
+      "metrics": {
+        "beforeMeanRGB": 150.92938996232834,
+        "afterMeanRGB": 151.0965629683639,
+        "mae": 2.6094219629764654,
+        "maeNormalized": 0.01023302730579006,
+        "waterMae": 1.9690024825095915,
+        "waterMaeNormalized": 0.007721578362782712,
+        "changedPixelFraction": 0.35786547575647104,
+        "waterRoiTopOrigin": {
+          "x": 0,
+          "y": 165,
+          "width": 844,
+          "height": 105
+        }
+      }
+    }
+  ],
+  "camera": {
+    "before": {
+      "position": [
+        0,
+        8.6,
+        24
+      ],
+      "quaternion": [
+        -0.037491211555460265,
+        0,
+        0,
+        0.9992969573935987
+      ],
+      "fov": 44,
+      "aspect": 2.164102564102564
+    },
+    "after": {
+      "position": [
+        0,
+        8.6,
+        24
+      ],
+      "quaternion": [
+        -0.037491211555460265,
+        0,
+        0,
+        0.9992969573935987
+      ],
+      "fov": 44,
+      "aspect": 2.164102564102564
+    }
+  },
+  "cameraUnchanged": true,
+  "sourceTexturesUnchanged": true,
+  "textureHashesComplete": true,
+  "textureWarmupControl": {
+    "initial": [
+      {
+        "id": "0a93a989-edcc-4426-b42f-82404ffa6004",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "5cf88620",
+        "hashError": null
+      },
+      {
+        "id": "0ae99c83-ed2a-4432-b4f5-0d854f085e86",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "d325154d",
+        "hashError": null
+      },
+      {
+        "id": "2072e79c-0be5-4190-ba5c-56f71dae6049",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "368f2a4b",
+        "hashError": null
+      },
+      {
+        "id": "26d06c04-590f-4424-b096-7b579ba362a9",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "404824ba",
+        "hashError": null
+      },
+      {
+        "id": "2dd11d93-b4e6-4803-8fc8-3b01ae8271b4",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "59b355c5",
+        "hashError": null
+      },
+      {
+        "id": "36e7fc4b-299b-4570-8090-64d9ebafb674",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "400fca59-ab9f-4ecb-9a97-6758bd6189c1",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "4819a235-1352-4e03-a216-61076588f37a",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "c4cc4686",
+        "hashError": null
+      },
+      {
+        "id": "4ba9e490-3ad4-4b3b-9d3c-bbf724782c50",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "27ddf7c7",
+        "hashError": null
+      },
+      {
+        "id": "5ec0b3e4-3192-4c41-a84b-e47833a406c0",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "405853d6",
+        "hashError": null
+      },
+      {
+        "id": "6b61b508-daed-4176-bd49-b039c4e2f894",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "314ba272",
+        "hashError": null
+      },
+      {
+        "id": "72448a21-353f-45b6-9cad-586ad74bbedf",
+        "width": 128,
+        "height": 128,
+        "version": 3,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "cd6070c5",
+        "hashError": null
+      },
+      {
+        "id": "7332ff62-42bb-42de-8527-4acd6cdc6117",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "c5ca7dc4",
+        "hashError": null
+      },
+      {
+        "id": "78a0bbc3-834f-479a-9295-50e55517c78b",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "7c86693c-b795-457b-b6dd-a6bba91f1ee7",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "648a56dd",
+        "hashError": null
+      },
+      {
+        "id": "86f68b4b-3942-43e9-906c-d6817bb963d7",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "38e3e445",
+        "hashError": null
+      },
+      {
+        "id": "8a82b8fe-6df6-436f-b44a-70c9cf5fed86",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "3ffe8d65",
+        "hashError": null
+      },
+      {
+        "id": "8c175fef-8753-4a94-8661-654bf92d46f5",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "1e03d5bb",
+        "hashError": null
+      },
+      {
+        "id": "8e1b7d86-a153-4b9a-98be-16e623977898",
+        "width": 64,
+        "height": 64,
+        "version": 1,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "e1952af5",
+        "hashError": null
+      },
+      {
+        "id": "9a25e940-3d9e-4419-84b0-a5111fe82a63",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "f345c7b9",
+        "hashError": null
+      },
+      {
+        "id": "9a6f0e5b-3d60-4582-848a-dbea1ffac229",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "75f8e29f",
+        "hashError": null
+      },
+      {
+        "id": "9e7b1fab-7194-408a-a8e9-4de373204b97",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "a00a4a55-8ba3-461b-ba09-3bfb9d703871",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "71fe89b3",
+        "hashError": null
+      },
+      {
+        "id": "a69e490b-d98b-41a2-b0e9-75e51bd477aa",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "34226bc5",
+        "hashError": null
+      },
+      {
+        "id": "b8d2d955-c35c-45f6-92c1-4ef395d690d9",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "f9db73b4",
+        "hashError": null
+      },
+      {
+        "id": "c2abfe3a-455e-4879-aca0-d1d6678d5762",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "8675fcac",
+        "hashError": null
+      },
+      {
+        "id": "d8af1919-6357-4eea-b23b-ef0a35ca7fea",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "2ed56b86",
+        "hashError": null
+      },
+      {
+        "id": "ded423a6-b19c-48bc-a8d4-3f6fb3928f0f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "e103fa58-d831-4fbf-a3f1-3105720deaf8",
+        "width": 64,
+        "height": 64,
+        "version": 3,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "c38a4845",
+        "hashError": null
+      },
+      {
+        "id": "e68e6a19-193f-47f0-b083-8b5d5b29466f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "59c3890c",
+        "hashError": null
+      },
+      {
+        "id": "e8273a3c-33d0-4a5d-823e-049a854ba6cd",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "524587ff",
+        "hashError": null
+      },
+      {
+        "id": "f60ee3d0-e91f-4cc6-80ce-9d3dab52f961",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "23234f77",
+        "hashError": null
+      },
+      {
+        "id": "fa083349-1d6a-4d2a-a44a-2375fffe6d8f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "d531fb90",
+        "hashError": null
+      }
+    ],
+    "afterFirstRender": [
+      {
+        "id": "0a93a989-edcc-4426-b42f-82404ffa6004",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "5cf88620",
+        "hashError": null
+      },
+      {
+        "id": "0ae99c83-ed2a-4432-b4f5-0d854f085e86",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "d325154d",
+        "hashError": null
+      },
+      {
+        "id": "2072e79c-0be5-4190-ba5c-56f71dae6049",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "368f2a4b",
+        "hashError": null
+      },
+      {
+        "id": "26d06c04-590f-4424-b096-7b579ba362a9",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "404824ba",
+        "hashError": null
+      },
+      {
+        "id": "2dd11d93-b4e6-4803-8fc8-3b01ae8271b4",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "59b355c5",
+        "hashError": null
+      },
+      {
+        "id": "36e7fc4b-299b-4570-8090-64d9ebafb674",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "400fca59-ab9f-4ecb-9a97-6758bd6189c1",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "4819a235-1352-4e03-a216-61076588f37a",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "c4cc4686",
+        "hashError": null
+      },
+      {
+        "id": "4ba9e490-3ad4-4b3b-9d3c-bbf724782c50",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "27ddf7c7",
+        "hashError": null
+      },
+      {
+        "id": "5ec0b3e4-3192-4c41-a84b-e47833a406c0",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "405853d6",
+        "hashError": null
+      },
+      {
+        "id": "6b61b508-daed-4176-bd49-b039c4e2f894",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "314ba272",
+        "hashError": null
+      },
+      {
+        "id": "72448a21-353f-45b6-9cad-586ad74bbedf",
+        "width": 128,
+        "height": 128,
+        "version": 3,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "cd6070c5",
+        "hashError": null
+      },
+      {
+        "id": "7332ff62-42bb-42de-8527-4acd6cdc6117",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "c5ca7dc4",
+        "hashError": null
+      },
+      {
+        "id": "78a0bbc3-834f-479a-9295-50e55517c78b",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "7c86693c-b795-457b-b6dd-a6bba91f1ee7",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "648a56dd",
+        "hashError": null
+      },
+      {
+        "id": "86f68b4b-3942-43e9-906c-d6817bb963d7",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "38e3e445",
+        "hashError": null
+      },
+      {
+        "id": "8a82b8fe-6df6-436f-b44a-70c9cf5fed86",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "3ffe8d65",
+        "hashError": null
+      },
+      {
+        "id": "8c175fef-8753-4a94-8661-654bf92d46f5",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "a24d0de6",
+        "hashError": null
+      },
+      {
+        "id": "8e1b7d86-a153-4b9a-98be-16e623977898",
+        "width": 64,
+        "height": 64,
+        "version": 1,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "e1952af5",
+        "hashError": null
+      },
+      {
+        "id": "9a25e940-3d9e-4419-84b0-a5111fe82a63",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "f345c7b9",
+        "hashError": null
+      },
+      {
+        "id": "9a6f0e5b-3d60-4582-848a-dbea1ffac229",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "75f8e29f",
+        "hashError": null
+      },
+      {
+        "id": "9e7b1fab-7194-408a-a8e9-4de373204b97",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "a00a4a55-8ba3-461b-ba09-3bfb9d703871",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "71fe89b3",
+        "hashError": null
+      },
+      {
+        "id": "a69e490b-d98b-41a2-b0e9-75e51bd477aa",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "34226bc5",
+        "hashError": null
+      },
+      {
+        "id": "b8d2d955-c35c-45f6-92c1-4ef395d690d9",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "f9db73b4",
+        "hashError": null
+      },
+      {
+        "id": "c2abfe3a-455e-4879-aca0-d1d6678d5762",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "8675fcac",
+        "hashError": null
+      },
+      {
+        "id": "d8af1919-6357-4eea-b23b-ef0a35ca7fea",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "2ed56b86",
+        "hashError": null
+      },
+      {
+        "id": "ded423a6-b19c-48bc-a8d4-3f6fb3928f0f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "e103fa58-d831-4fbf-a3f1-3105720deaf8",
+        "width": 64,
+        "height": 64,
+        "version": 3,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "c38a4845",
+        "hashError": null
+      },
+      {
+        "id": "e68e6a19-193f-47f0-b083-8b5d5b29466f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "59c3890c",
+        "hashError": null
+      },
+      {
+        "id": "e8273a3c-33d0-4a5d-823e-049a854ba6cd",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "0b341f4d",
+        "hashError": null
+      },
+      {
+        "id": "f60ee3d0-e91f-4cc6-80ce-9d3dab52f961",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "79d8f47c",
+        "hashError": null
+      },
+      {
+        "id": "fa083349-1d6a-4d2a-a44a-2375fffe6d8f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "d531fb90",
+        "hashError": null
+      }
+    ],
+    "afterSecondRender": [
+      {
+        "id": "0a93a989-edcc-4426-b42f-82404ffa6004",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "5cf88620",
+        "hashError": null
+      },
+      {
+        "id": "0ae99c83-ed2a-4432-b4f5-0d854f085e86",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "d325154d",
+        "hashError": null
+      },
+      {
+        "id": "2072e79c-0be5-4190-ba5c-56f71dae6049",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "368f2a4b",
+        "hashError": null
+      },
+      {
+        "id": "26d06c04-590f-4424-b096-7b579ba362a9",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "404824ba",
+        "hashError": null
+      },
+      {
+        "id": "2dd11d93-b4e6-4803-8fc8-3b01ae8271b4",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "59b355c5",
+        "hashError": null
+      },
+      {
+        "id": "36e7fc4b-299b-4570-8090-64d9ebafb674",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "400fca59-ab9f-4ecb-9a97-6758bd6189c1",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "4819a235-1352-4e03-a216-61076588f37a",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "c4cc4686",
+        "hashError": null
+      },
+      {
+        "id": "4ba9e490-3ad4-4b3b-9d3c-bbf724782c50",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "27ddf7c7",
+        "hashError": null
+      },
+      {
+        "id": "5ec0b3e4-3192-4c41-a84b-e47833a406c0",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "405853d6",
+        "hashError": null
+      },
+      {
+        "id": "6b61b508-daed-4176-bd49-b039c4e2f894",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "314ba272",
+        "hashError": null
+      },
+      {
+        "id": "72448a21-353f-45b6-9cad-586ad74bbedf",
+        "width": 128,
+        "height": 128,
+        "version": 3,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "cd6070c5",
+        "hashError": null
+      },
+      {
+        "id": "7332ff62-42bb-42de-8527-4acd6cdc6117",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "c5ca7dc4",
+        "hashError": null
+      },
+      {
+        "id": "78a0bbc3-834f-479a-9295-50e55517c78b",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "7c86693c-b795-457b-b6dd-a6bba91f1ee7",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "648a56dd",
+        "hashError": null
+      },
+      {
+        "id": "86f68b4b-3942-43e9-906c-d6817bb963d7",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "38e3e445",
+        "hashError": null
+      },
+      {
+        "id": "8a82b8fe-6df6-436f-b44a-70c9cf5fed86",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "3ffe8d65",
+        "hashError": null
+      },
+      {
+        "id": "8c175fef-8753-4a94-8661-654bf92d46f5",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "a24d0de6",
+        "hashError": null
+      },
+      {
+        "id": "8e1b7d86-a153-4b9a-98be-16e623977898",
+        "width": 64,
+        "height": 64,
+        "version": 1,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "e1952af5",
+        "hashError": null
+      },
+      {
+        "id": "9a25e940-3d9e-4419-84b0-a5111fe82a63",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "f345c7b9",
+        "hashError": null
+      },
+      {
+        "id": "9a6f0e5b-3d60-4582-848a-dbea1ffac229",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "75f8e29f",
+        "hashError": null
+      },
+      {
+        "id": "9e7b1fab-7194-408a-a8e9-4de373204b97",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "a00a4a55-8ba3-461b-ba09-3bfb9d703871",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "71fe89b3",
+        "hashError": null
+      },
+      {
+        "id": "a69e490b-d98b-41a2-b0e9-75e51bd477aa",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "34226bc5",
+        "hashError": null
+      },
+      {
+        "id": "b8d2d955-c35c-45f6-92c1-4ef395d690d9",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "f9db73b4",
+        "hashError": null
+      },
+      {
+        "id": "c2abfe3a-455e-4879-aca0-d1d6678d5762",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "8675fcac",
+        "hashError": null
+      },
+      {
+        "id": "d8af1919-6357-4eea-b23b-ef0a35ca7fea",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "2ed56b86",
+        "hashError": null
+      },
+      {
+        "id": "ded423a6-b19c-48bc-a8d4-3f6fb3928f0f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "e103fa58-d831-4fbf-a3f1-3105720deaf8",
+        "width": 64,
+        "height": 64,
+        "version": 3,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "c38a4845",
+        "hashError": null
+      },
+      {
+        "id": "e68e6a19-193f-47f0-b083-8b5d5b29466f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "59c3890c",
+        "hashError": null
+      },
+      {
+        "id": "e8273a3c-33d0-4a5d-823e-049a854ba6cd",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "0b341f4d",
+        "hashError": null
+      },
+      {
+        "id": "f60ee3d0-e91f-4cc6-80ce-9d3dab52f961",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "79d8f47c",
+        "hashError": null
+      },
+      {
+        "id": "fa083349-1d6a-4d2a-a44a-2375fffe6d8f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "d531fb90",
+        "hashError": null
+      }
+    ],
+    "stableAfterFirstRender": true
+  },
+  "textureFingerprints": {
+    "before": [
+      {
+        "id": "0a93a989-edcc-4426-b42f-82404ffa6004",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "5cf88620",
+        "hashError": null
+      },
+      {
+        "id": "0ae99c83-ed2a-4432-b4f5-0d854f085e86",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "d325154d",
+        "hashError": null
+      },
+      {
+        "id": "2072e79c-0be5-4190-ba5c-56f71dae6049",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "368f2a4b",
+        "hashError": null
+      },
+      {
+        "id": "26d06c04-590f-4424-b096-7b579ba362a9",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "404824ba",
+        "hashError": null
+      },
+      {
+        "id": "2dd11d93-b4e6-4803-8fc8-3b01ae8271b4",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "59b355c5",
+        "hashError": null
+      },
+      {
+        "id": "36e7fc4b-299b-4570-8090-64d9ebafb674",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "400fca59-ab9f-4ecb-9a97-6758bd6189c1",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "4819a235-1352-4e03-a216-61076588f37a",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "c4cc4686",
+        "hashError": null
+      },
+      {
+        "id": "4ba9e490-3ad4-4b3b-9d3c-bbf724782c50",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "27ddf7c7",
+        "hashError": null
+      },
+      {
+        "id": "5ec0b3e4-3192-4c41-a84b-e47833a406c0",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "405853d6",
+        "hashError": null
+      },
+      {
+        "id": "6b61b508-daed-4176-bd49-b039c4e2f894",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "314ba272",
+        "hashError": null
+      },
+      {
+        "id": "72448a21-353f-45b6-9cad-586ad74bbedf",
+        "width": 128,
+        "height": 128,
+        "version": 3,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "cd6070c5",
+        "hashError": null
+      },
+      {
+        "id": "7332ff62-42bb-42de-8527-4acd6cdc6117",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "c5ca7dc4",
+        "hashError": null
+      },
+      {
+        "id": "78a0bbc3-834f-479a-9295-50e55517c78b",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "7c86693c-b795-457b-b6dd-a6bba91f1ee7",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "648a56dd",
+        "hashError": null
+      },
+      {
+        "id": "86f68b4b-3942-43e9-906c-d6817bb963d7",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "38e3e445",
+        "hashError": null
+      },
+      {
+        "id": "8a82b8fe-6df6-436f-b44a-70c9cf5fed86",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "3ffe8d65",
+        "hashError": null
+      },
+      {
+        "id": "8c175fef-8753-4a94-8661-654bf92d46f5",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "a24d0de6",
+        "hashError": null
+      },
+      {
+        "id": "8e1b7d86-a153-4b9a-98be-16e623977898",
+        "width": 64,
+        "height": 64,
+        "version": 1,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "e1952af5",
+        "hashError": null
+      },
+      {
+        "id": "9a25e940-3d9e-4419-84b0-a5111fe82a63",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "f345c7b9",
+        "hashError": null
+      },
+      {
+        "id": "9a6f0e5b-3d60-4582-848a-dbea1ffac229",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "75f8e29f",
+        "hashError": null
+      },
+      {
+        "id": "9e7b1fab-7194-408a-a8e9-4de373204b97",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "a00a4a55-8ba3-461b-ba09-3bfb9d703871",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "71fe89b3",
+        "hashError": null
+      },
+      {
+        "id": "a69e490b-d98b-41a2-b0e9-75e51bd477aa",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "34226bc5",
+        "hashError": null
+      },
+      {
+        "id": "b8d2d955-c35c-45f6-92c1-4ef395d690d9",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "f9db73b4",
+        "hashError": null
+      },
+      {
+        "id": "c2abfe3a-455e-4879-aca0-d1d6678d5762",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "8675fcac",
+        "hashError": null
+      },
+      {
+        "id": "d8af1919-6357-4eea-b23b-ef0a35ca7fea",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "2ed56b86",
+        "hashError": null
+      },
+      {
+        "id": "ded423a6-b19c-48bc-a8d4-3f6fb3928f0f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "e103fa58-d831-4fbf-a3f1-3105720deaf8",
+        "width": 64,
+        "height": 64,
+        "version": 3,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "c38a4845",
+        "hashError": null
+      },
+      {
+        "id": "e68e6a19-193f-47f0-b083-8b5d5b29466f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "59c3890c",
+        "hashError": null
+      },
+      {
+        "id": "e8273a3c-33d0-4a5d-823e-049a854ba6cd",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "0b341f4d",
+        "hashError": null
+      },
+      {
+        "id": "f60ee3d0-e91f-4cc6-80ce-9d3dab52f961",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "79d8f47c",
+        "hashError": null
+      },
+      {
+        "id": "fa083349-1d6a-4d2a-a44a-2375fffe6d8f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "d531fb90",
+        "hashError": null
+      }
+    ],
+    "after": [
+      {
+        "id": "0a93a989-edcc-4426-b42f-82404ffa6004",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "5cf88620",
+        "hashError": null
+      },
+      {
+        "id": "0ae99c83-ed2a-4432-b4f5-0d854f085e86",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "d325154d",
+        "hashError": null
+      },
+      {
+        "id": "2072e79c-0be5-4190-ba5c-56f71dae6049",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "368f2a4b",
+        "hashError": null
+      },
+      {
+        "id": "26d06c04-590f-4424-b096-7b579ba362a9",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "404824ba",
+        "hashError": null
+      },
+      {
+        "id": "2dd11d93-b4e6-4803-8fc8-3b01ae8271b4",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "59b355c5",
+        "hashError": null
+      },
+      {
+        "id": "36e7fc4b-299b-4570-8090-64d9ebafb674",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "400fca59-ab9f-4ecb-9a97-6758bd6189c1",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "4819a235-1352-4e03-a216-61076588f37a",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "c4cc4686",
+        "hashError": null
+      },
+      {
+        "id": "4ba9e490-3ad4-4b3b-9d3c-bbf724782c50",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "27ddf7c7",
+        "hashError": null
+      },
+      {
+        "id": "5ec0b3e4-3192-4c41-a84b-e47833a406c0",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "405853d6",
+        "hashError": null
+      },
+      {
+        "id": "6b61b508-daed-4176-bd49-b039c4e2f894",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "314ba272",
+        "hashError": null
+      },
+      {
+        "id": "72448a21-353f-45b6-9cad-586ad74bbedf",
+        "width": 128,
+        "height": 128,
+        "version": 3,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "cd6070c5",
+        "hashError": null
+      },
+      {
+        "id": "7332ff62-42bb-42de-8527-4acd6cdc6117",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "c5ca7dc4",
+        "hashError": null
+      },
+      {
+        "id": "78a0bbc3-834f-479a-9295-50e55517c78b",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "7653aada",
+        "hashError": null
+      },
+      {
+        "id": "7c86693c-b795-457b-b6dd-a6bba91f1ee7",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "648a56dd",
+        "hashError": null
+      },
+      {
+        "id": "86f68b4b-3942-43e9-906c-d6817bb963d7",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "38e3e445",
+        "hashError": null
+      },
+      {
+        "id": "8a82b8fe-6df6-436f-b44a-70c9cf5fed86",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "3ffe8d65",
+        "hashError": null
+      },
+      {
+        "id": "8c175fef-8753-4a94-8661-654bf92d46f5",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "a24d0de6",
+        "hashError": null
+      },
+      {
+        "id": "8e1b7d86-a153-4b9a-98be-16e623977898",
+        "width": 64,
+        "height": 64,
+        "version": 1,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "e1952af5",
+        "hashError": null
+      },
+      {
+        "id": "9a25e940-3d9e-4419-84b0-a5111fe82a63",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "f345c7b9",
+        "hashError": null
+      },
+      {
+        "id": "9a6f0e5b-3d60-4582-848a-dbea1ffac229",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "75f8e29f",
+        "hashError": null
+      },
+      {
+        "id": "9e7b1fab-7194-408a-a8e9-4de373204b97",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "a00a4a55-8ba3-461b-ba09-3bfb9d703871",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "71fe89b3",
+        "hashError": null
+      },
+      {
+        "id": "a69e490b-d98b-41a2-b0e9-75e51bd477aa",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "34226bc5",
+        "hashError": null
+      },
+      {
+        "id": "b8d2d955-c35c-45f6-92c1-4ef395d690d9",
+        "width": 256,
+        "height": 256,
+        "version": 3,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "f9db73b4",
+        "hashError": null
+      },
+      {
+        "id": "c2abfe3a-455e-4879-aca0-d1d6678d5762",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "8675fcac",
+        "hashError": null
+      },
+      {
+        "id": "d8af1919-6357-4eea-b23b-ef0a35ca7fea",
+        "width": 256,
+        "height": 256,
+        "version": 1,
+        "pixelBytes": 262144,
+        "contentFNV1a32": "2ed56b86",
+        "hashError": null
+      },
+      {
+        "id": "ded423a6-b19c-48bc-a8d4-3f6fb3928f0f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "cdbca546",
+        "hashError": null
+      },
+      {
+        "id": "e103fa58-d831-4fbf-a3f1-3105720deaf8",
+        "width": 64,
+        "height": 64,
+        "version": 3,
+        "pixelBytes": 16384,
+        "contentFNV1a32": "c38a4845",
+        "hashError": null
+      },
+      {
+        "id": "e68e6a19-193f-47f0-b083-8b5d5b29466f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "59c3890c",
+        "hashError": null
+      },
+      {
+        "id": "e8273a3c-33d0-4a5d-823e-049a854ba6cd",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "0b341f4d",
+        "hashError": null
+      },
+      {
+        "id": "f60ee3d0-e91f-4cc6-80ce-9d3dab52f961",
+        "width": 128,
+        "height": 128,
+        "version": 1,
+        "pixelBytes": 65536,
+        "contentFNV1a32": "79d8f47c",
+        "hashError": null
+      },
+      {
+        "id": "fa083349-1d6a-4d2a-a44a-2375fffe6d8f",
+        "width": 512,
+        "height": 192,
+        "version": 1,
+        "pixelBytes": 393216,
+        "contentFNV1a32": "d531fb90",
+        "hashError": null
+      }
+    ]
+  },
+  "sourceTextureRgbaBytes": 7045120,
+  "textureCount": 33,
+  "errors": [],
+  "denied": [],
+  "checks": {
+    "sourcesUnchangedDuringRun": true,
+    "wasmUnavailable": true,
+    "drawsPresent": true,
+    "cachedDrawsMatch": true,
+    "cameraUnchanged": true,
+    "sourceTexturesUnchanged": true,
+    "textureReadbackControlStable": true,
+    "textureHashesComplete": true,
+    "pixelReadsPresent": true,
+    "noPageErrors": true,
+    "noExternalRequests": true
+  }
+}
