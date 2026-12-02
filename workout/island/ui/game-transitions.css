@@ -1,0 +1,12 @@
+/* Hosts of the game-transitions-v1 layers (?gameTransitions=1 only; loaded with ui/game-transitions.mjs). No input, no reading order. */
+.gt-host{position:absolute;inset:0;pointer-events:none;z-index:2}
+.gt-host:empty{display:none}
+.game-screen>.gt-host[data-gt-host=count]{z-index:12}
+.game-screen[data-gt-count] .shell-countdown i,.game-screen[data-gt-enter] .shell-countdown{opacity:0}
+.gt-reward-host{position:relative;inset:auto;width:100%;height:clamp(96px,28vh,150px);border-radius:16px;overflow:hidden;flex:none}
+.gt-back-host{position:fixed;z-index:9}
+/* In the result card the picture is a band: the dial sits behind, the prize and the stars fit the band's height. */
+.gt-reward-host .gt-reward-card{grid-auto-flow:column;gap:clamp(8px,3vw,24px)}
+.gt-reward-host .gt-dial{position:absolute;inset:0;margin:auto;width:auto;height:100%;opacity:.5}
+.gt-reward-host .gt-prize{width:auto;height:62%}
+.gt-reward-host .gt-stars{margin:0}

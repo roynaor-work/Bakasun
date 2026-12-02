@@ -97,6 +97,8 @@ try {
   const Learning = learningV3?.LearningV3Interface ?? learningV2?.LearningV2Interface ?? LearningInterface;
   const learning=new Learning({ui,engine});
   const games=new ActivityInterface({ui,engine,activity,data,t});
+  // ?gameTransitions=1 (v25.12, off by default): entry, loading, 3-2-1, reward and exit pictures around the games. Without the flag nothing is loaded.
+  if (!cityPreview && query.get('gameTransitions') === '1') import('./ui/game-transitions.mjs?v=island-v2-20261107-35').then(m => m.installGameTransitions({games, ui})).catch(error => console.warn(error));
   const cityAccess=new CityAccess({ui,engine,games,learning});
   ui.cityAccess=cityAccess;
   const stopCityMissions=engine.cityMissions?.announceRewards(ui);

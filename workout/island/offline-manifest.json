@@ -167,6 +167,8 @@
   "assets/city-progression-v1/island-adapter.mjs",
   "assets/city-progression-v1/progression.mjs",
   "assets/city-progression-v1/storage.mjs",
+  "assets/game-transitions-v1/transitions.css",
+  "assets/game-transitions-v1/transitions.mjs",
   "assets/hoops-v241/crowd/runtime/lod-policy.mjs",
   "assets/learning-v2/data/general.json",
   "assets/learning-v2/data/hebrew.json",
@@ -812,6 +814,8 @@
   "ui/fire-bonus-ui.mjs",
   "ui/game-shell.css",
   "ui/game-shell.mjs",
+  "ui/game-transitions.css",
+  "ui/game-transitions.mjs",
   "ui/hangar-preview.mjs",
   "ui/hoops-club.mjs",
   "ui/how-to.mjs",
@@ -2220,7 +2224,9 @@
    "assets/city-buildings-v2/theatre-half-built.glb",
    "assets/city-buildings-v2/train-station-complete.glb",
    "assets/city-buildings-v2/train-station-foundation.glb",
-   "assets/city-buildings-v2/train-station-half-built.glb"
+   "assets/city-buildings-v2/train-station-half-built.glb",
+   "assets/game-transitions-v1/icons.svg",
+   "assets/game-transitions-v1/visuals.svg"
   ],
   "catch": [
    "assets/catch-v7/audio/barrier-break.mp3",
@@ -2345,8 +2351,8 @@
    4546
   ],
   "app.mjs": [
-   "5a8957299bf14c68",
-   14333
+   "6cb1c5a445c0a6af",
+   14691
   ],
   "assets/alien-look-v1/copper-eclipse-background.svg": [
    "a0f6e49937b6df91",
@@ -4647,6 +4653,22 @@
   "assets/game-naval/models/supply_buoy.glb": [
    "1ddb865af083ec1f",
    44876
+  ],
+  "assets/game-transitions-v1/icons.svg": [
+   "d13998dc42f42241",
+   3162
+  ],
+  "assets/game-transitions-v1/transitions.css": [
+   "320fa8b537034508",
+   5044
+  ],
+  "assets/game-transitions-v1/transitions.mjs": [
+   "019ff5fe917c4f25",
+   6245
+  ],
+  "assets/game-transitions-v1/visuals.svg": [
+   "c7c64fba053cee93",
+   4080
   ],
   "assets/hoops-polish-v1/audio/backboard-thud.mp3": [
    "dc7b4da0db1e8d44",
@@ -10827,6 +10849,14 @@
   "ui/game-shell.mjs": [
    "eb6f63e4f0b90aef",
    16881
+  ],
+  "ui/game-transitions.css": [
+   "dfb43c2ff6b9b0be",
+   941
+  ],
+  "ui/game-transitions.mjs": [
+   "abfc111211b37b0a",
+   7369
   ],
   "ui/hangar-preview.mjs": [
    "0967d581dc5225f6",
