@@ -39,7 +39,8 @@ FLAGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshad
 # the measured configuration of design/frame-pacing-v1 (replays, crowd 3D, referee, v8 stadium and fx off in every arm)
 BASE = "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0"
 ARMS = {"main": ("main", ""), "off": ("branch", ""), "smooth": ("branch", "&smoothFrames=1"),
-        "director": ("branch", "&cameraDirector=1"), "both": ("branch", "&smoothFrames=1&cameraDirector=1")}
+        "director": ("branch", "&cameraDirector=1"), "both": ("branch", "&smoothFrames=1&cameraDirector=1"),
+        "directorCodex": ("branch", "&cameraDirector=1&cameraDirectorFit=codex")}
 SHOT_T = [2.5, 3.5, 4.5, 5.5, 6.5, 7.5]
 
 MEASURE = """async ({opts, which}) => {
@@ -108,7 +109,7 @@ def serve(main):
     return server
 
 
-def run_arm(browser, origin, query, game, cases, out, arm):
+def run_arm(browser, origin, query, game, cases, out, arm, seconds=8):
     context = browser.new_context(viewport=VIEWPORT, device_scale_factor=1, service_workers="block")
     page = context.new_page()
     page.set_default_timeout(600000)
@@ -122,7 +123,7 @@ def run_arm(browser, origin, query, game, cases, out, arm):
     rows = []
     for hz, drop in cases:
         shots = [round(t * hz) for t in SHOT_T] if (hz, drop) == (60, 0) else []
-        r = page.evaluate(MEASURE, {"opts": {"hz": hz, "drop": drop, "shots": shots}, "which": game})
+        r = page.evaluate(MEASURE, {"opts": {"hz": hz, "drop": drop, "shots": shots, "seconds": seconds}, "which": game})
         for i, img in enumerate(r.pop("images")):
             (out / f"{game}-{arm}-{i + 1}.jpg").write_bytes(base64.b64decode(img["jpeg"].split(",", 1)[1]))
         rows.append(r)
@@ -141,6 +142,7 @@ def main():
     ap.add_argument("--rates", default="30,60,120")
     ap.add_argument("--drops", default="0,10")
     ap.add_argument("--name", default="browser")
+    ap.add_argument("--seconds", type=int, default=8)
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -156,7 +158,7 @@ def main():
             arms = {}
             for arm in args.arms.split(","):
                 server, query = ARMS[arm]
-                arms[arm] = run_arm(browser, f"http://127.0.0.1:{servers[server].server_port}", query, game, cases, out, arm)
+                arms[arm] = run_arm(browser, f"http://127.0.0.1:{servers[server].server_port}", query, game, cases, out, arm, args.seconds)
             checks = []
             for i, case in enumerate(cases):
                 ref = arms.get("off") or next(iter(arms.values()))

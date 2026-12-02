@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {PerspectiveCamera, Vector3} from '../workout/island/vendor/three.module.js';
-import {smoothFramesEnabled, createCameraPacer, hoopsCameraState, pacingCutKey, PACING_CAMERA, PACING_HOOPS} from '../workout/island/minigames/frame-pacing-wire.mjs';
+import {smoothFramesEnabled, createCameraPacer, hoopsCameraState, pacingCutKey, PACING_CAMERA, PACING_HOOPS, CUT_JUMP, CUT_WINDOW} from '../workout/island/minigames/frame-pacing-wire.mjs';
 
 const island = new URL('../workout/island/', import.meta.url);
 const read = p => readFile(new URL(p, island), 'utf8');
@@ -42,17 +42,21 @@ test('the views create the pacer only behind the flag and never import from desi
 
 function cam(x, z, fov = 30) {const c = new PerspectiveCamera(fov, 844 / 390, .1, 500); c.position.set(x, 7, z); c.lookAt(x, 1, z + 10); c.updateMatrixWorld(true); return c;}
 
-test('the pacer: first frame and cuts pass the controller camera through; a jump is limited by real time; reset starts over', () => {
+test('the pacer: first frame, teleports and resets pass the controller camera through; a jump is limited by real time; reset starts over', () => {
   const pacer = createCameraPacer({foh: true, dir: new Vector3()});
   const a = cam(0, -20), shown = pacer.apply(a, 1 / 60, 'live');
   assert.ok(Math.abs(a.position.x) < 1e-12 && Math.abs(shown.fov - 30) < 1e-12, 'first frame = target');
-  const b = cam(5, -20); pacer.apply(b, 1 / 60, 'live');
-  assert.ok(b.position.x > 0 && b.position.x <= 30 / 60 + 1e-9, 'a 5 m jump moves at most 30 m/s x dt: ' + b.position.x);
-  const c = cam(5, -20); pacer.apply(c, 1 / 60, 'dead');
-  assert.ok(Math.abs(c.position.x - 5) < 1e-9, 'a phase change is a cut');
+  const b = cam(3, -20); pacer.apply(b, 1 / 60, 'live');
+  assert.ok(b.position.x > 0 && b.position.x <= 30 / 60 + 1e-9, 'a 3 m jump moves at most 30 m/s x dt: ' + b.position.x);
+  const x1 = b.position.x, c = cam(3, -20); pacer.apply(c, 1 / 60, 'dead');
+  assert.ok(c.position.x > x1 && c.position.x < 3 - 1, 'a phase change alone keeps filtering (no one-frame snap)');
+  const e = cam(-20, -20); pacer.apply(e, 1 / 60, 'dead');
+  assert.ok(Math.abs(e.position.x + 20) < 1e-9, `a jump over ${CUT_JUMP} m within ${CUT_WINDOW} s of a key change is a cut`);
+  const f = cam(0, -20); pacer.apply(f, 1 / 60, 'dead');
+  assert.ok(f.position.x < -19, 'the same jump without a key change is filtered (the soccer hard-fit shake)');
   pacer.reset(); const d = cam(-8, -20); pacer.apply(d, 1 / 60, 'dead');
   assert.ok(Math.abs(d.position.x + 8) < 1e-9, 'reset = pass through');
-  assert.deepEqual(pacer.metrics(), {enabled: true, foh: true, frames: 4, cuts: 1, active: true});
+  assert.deepEqual(pacer.metrics(), {enabled: true, foh: true, frames: 6, cuts: 1, keyChanges: 1, active: true});
 });
 
 test('the camera copy of the basketball state blends positions only; discrete fields stay current; teleports snap', () => {

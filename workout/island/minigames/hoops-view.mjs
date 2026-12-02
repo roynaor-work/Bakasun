@@ -25,6 +25,7 @@ import {hoopsCrowd3dMode,hoopsV241Flags,hoopsRefereeEnabled} from './hoops-v241.
 import {hoopsLookEnabled,HOOPS_LOOK_CROWD_TINT} from './hoops-look-v249.mjs?v=island-v2-20261107-35';
 import {kitsV1Enabled,kitsV1Outfit} from './kits-v1.mjs';
 import {smoothFramesEnabled,createCameraPacer,hoopsCameraState,pacingCutKey} from './frame-pacing-wire.mjs';
+import {cameraDirectorEnabled,createDirectorCamera} from './camera-director-wire.mjs';
 
 function releaseScene(scene){
  const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
@@ -160,7 +161,9 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  const basketMotion=polish.rim||polish.net?createHoopsBasketMotion(arena,dyn.nets,court,polish,vfx.reducedMotion):null;
  const handoff=polish.transitions?createHoopsBallHandoff(court.ballR):null;
  const feel=createHoopsFeel(await loadHoopsFeel(),{reducedMotion:vfx.reducedMotion,onCue(cue,event,snapshot){if(cue.kind==='audio')onFeelAudio?.(cue.asset,{volume:Math.pow(10,cue.gain_db/20)});else vfx.trigger?.(cue,event,snapshot);}});loadingFeel=feel;
- const replayCam=new THREE.PerspectiveCamera(),replayTarget=new THREE.Vector3();mark('feel');loadTimes.total=Math.round(performance.now()-tStart);
+ const replayCam=new THREE.PerspectiveCamera(),replayTarget=new THREE.Vector3();mark('feel');
+ // camera director v1 (`?cameraDirector=1`, camera-director-wire.mjs): owns the live camera; null when off, so nothing below changes
+ const director=cameraDirectorEnabled(search)?createDirectorCamera({sport:'hoops',aspect:16/9,reducedMotion:vfx.reducedMotion,court}):null;loadTimes.total=Math.round(performance.now()-tStart);
 
  function resize(w,h,dpr){
   state.w=w;state.h=h;state.landscape=w>=h*1.05;
@@ -169,7 +172,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   models.arenaV8?.setHangingBoard(state.landscape);
   const cap=mobile?V.mobileDprCap:V.dprCap;
   renderer.setPixelRatio(Math.min(dpr||1,cap));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();outlines?.resize(w,h);
-  reflection?.resize(canvas.width,canvas.height);pacer?.reset();
+  reflection?.resize(canvas.width,canvas.height);pacer?.reset();director?.setAspect(w/h);
  }
 
  function cameraFor(s,dt){
@@ -353,11 +356,14 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   if(crowd)crowd.update(dt,state.cheer||0,mood);else models.crowdV5?.update(dt,state.cheer||0);state.cheer=Math.max(0,(state.cheer||0)-dt*0.5);
   // the automatic replay computes the live camera itself (showCamera): one follow step per frame, on the live snapshot only
   const snapped=state.snap;
-  if(state.override){camera.position.copy(state.override.pos);camera.fov=state.override.fov||camera.fov;camera.updateProjectionMatrix();camera.lookAt(state.override.look);}else if(!state.replay?.show)cameraFor(pacer&&!state.replay?hoopsCameraState(prev,cur,alpha):s,dt);
+  let directed=false;
+  if(state.override){camera.position.copy(state.override.pos);camera.fov=state.override.fov||camera.fov;camera.updateProjectionMatrix();camera.lookAt(state.override.look);}
+  else if(director&&!state.replay){if(state.snap){director.reset();state.snap=false;}director.apply(camera,s,dt,ball.position);directed=true;} // the visible ball (after the hands, the dribble and the handoff)
+  else if(!state.replay?.show)cameraFor(pacer&&!state.replay?hoopsCameraState(prev,cur,alpha):s,dt);
   if(state.replay?.show&&!state.override)showCamera(state.replay,s,cur,presentationDt);
   else if(state.replay?.dunk&&!vfx.reducedMotion&&!state.override)replayCamera(state.replay,cur,dt);
   const feedback=feel.update(presentationDt,s);
-  if(!state.override){if(!state.replay)camera.fov+=feedback.fov;camera.updateMatrixWorld();const e=camera.matrixWorld.elements,depth=Math.max(1,camera.position.distanceTo(ball.position)),span=2*depth*Math.tan(camera.fov*Math.PI/360);camera.position.x+=(e[0]*feedback.x+e[4]*feedback.y)*span;camera.position.y+=(e[1]*feedback.x+e[5]*feedback.y)*span;camera.position.z+=(e[2]*feedback.x+e[6]*feedback.y)*span;camera.updateProjectionMatrix();}
+  if(!state.override&&!directed){if(!state.replay)camera.fov+=feedback.fov;camera.updateMatrixWorld();const e=camera.matrixWorld.elements,depth=Math.max(1,camera.position.distanceTo(ball.position)),span=2*depth*Math.tan(camera.fov*Math.PI/360);camera.position.x+=(e[0]*feedback.x+e[4]*feedback.y)*span;camera.position.y+=(e[1]*feedback.x+e[5]*feedback.y)*span;camera.position.z+=(e[2]*feedback.x+e[6]*feedback.y)*span;camera.updateProjectionMatrix();}
   // frame pacing: the final live camera, before culling/LOD and the draw; a replay, an override, a snap or the planned score cut own the camera unfiltered
   if(pacer){if(state.override||state.replay||state.cut||snapped)pacer.reset();else pacer.apply(camera,dt,pacingCutKey(cur));}
   models.arenaV8?.update(camera,now/1000,presentationDt||dt||1/60,state.cheer||0,mood);
@@ -457,7 +463,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
    if(e.type==='score'&&e.shotType!=='ft'){
     // the slam itself gets a second, shorter lens punch; every made basket cuts to the baseline angle for 0.4 s (landscape broadcast only)
     if(e.shotType==='dunk'&&!vfx.reducedMotion)state.punch=Math.max(state.punch||0,0.7);
-    if(!vfx.reducedMotion&&state.landscape&&(V.mode||'broadcast')==='broadcast'&&!state.replay){
+    if(!director&&!vfx.reducedMotion&&state.landscape&&(V.mode||'broadcast')==='broadcast'&&!state.replay){
      const scorer=snap.players.find(p=>p.id===e.playerId),side=snap.dir?.[e.team]??1,pose=baselineCamera(scorer,side,court,{landscape:true});
      replayCam.position.set(pose.pos[0],pose.pos[1],pose.pos[2]);replayTarget.set(pose.look[0],pose.look[1],pose.look[2]);replayCam.lookAt(replayTarget);
      state.cut={t:0,pos:replayCam.position.clone(),quat:replayCam.quaternion.clone(),fov:pose.fov};showCounts.liveCuts++;
@@ -505,7 +511,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  function setCameraOverride(pos,look,fov){state.override=pos?{pos:new THREE.Vector3(pos.x,pos.y,pos.z),look:new THREE.Vector3(look.x,look.y,look.z),fov}:null;}
  /** Measurement only (tools/hoops-v241-perf.mjs): true shows the v24 cards in place of the 3D fans on the next frame, false gives them back. */
  function showCrowdCards(value){state.crowdCards=!!value;}
- return {setPaused(value){if(value)feel.pause();pacer?.reset();},get pacing(){return pacer?pacer.metrics():{enabled:false};},setKit(team,kit){kits.set(team,kit);for(const p of teams[team].players)avatars.get(p.id)?.applyKit(kit);},snapCamera(){state.snap=true;},setCameraOverride,showCrowdCards,render,resize,effects,screenBasis,project,metrics,startReplay,startShowReplay,skipReplay,dispose,get replaying(){return !!state.replay;},get replayInfo(){const r=state.replay;return r?{show:!!r.show,reason:r.trigger?.reason||null,cam:r.seg?.cam||null,scale:r.scale??1,wall:r.wallElapsed||0,frames:r.frames.length,contact:r.timeline?.contactT??null,total:r.timeline?.wall??null}:null;},get show(){return show;},renderer,scene,camera,avatars,reflection,get celebrationSeconds(){return vfx.reducedMotion?0:vfx.celebrationSeconds;}};
+ return {setPaused(value){if(value)feel.pause();pacer?.reset();},get pacing(){return pacer?pacer.metrics():{enabled:false};},get director(){return director?director.metrics():{enabled:false};},setKit(team,kit){kits.set(team,kit);for(const p of teams[team].players)avatars.get(p.id)?.applyKit(kit);},snapCamera(){state.snap=true;},setCameraOverride,showCrowdCards,render,resize,effects,screenBasis,project,metrics,startReplay,startShowReplay,skipReplay,dispose,get replaying(){return !!state.replay;},get replayInfo(){const r=state.replay;return r?{show:!!r.show,reason:r.trigger?.reason||null,cam:r.seg?.cam||null,scale:r.scale??1,wall:r.wallElapsed||0,frames:r.frames.length,contact:r.timeline?.contactT??null,total:r.timeline?.wall??null}:null;},get show(){return show;},renderer,scene,camera,avatars,reflection,get celebrationSeconds(){return vfx.reducedMotion?0:vfx.celebrationSeconds;}};
  }catch(error){
   loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();if(LEAK_FIX&&isAborted())loseContext(renderer);throw error;
  }
