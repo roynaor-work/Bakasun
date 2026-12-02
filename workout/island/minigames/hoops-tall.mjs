@@ -14,6 +14,7 @@ import {loadV8Motion,buildV8Clips,chooseV8Motion,createDribbleGuard,v8MotionEnab
 import {splitClip} from './hoops-v7.mjs';
 import {pickStopVariant,slideFastPlan} from './hoops-stop-clips.mjs';
 import {athletesEnabled,unifyTallPack,createHeading,stepHeading} from './athletes-gait.mjs';
+import {createCanonicalFootContact,hoopsLoopClipSpeed} from './hoops-foot-contact-canonical.mjs';
 
 export const TALL_PROFILES=Object.freeze(['guard','wing','center']);
 export const TALL_BONES=Object.freeze(['Root','Hips','Spine','Chest','Neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot']);
@@ -315,6 +316,11 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
   },
   dispose(){mixer.stopAllAction();mixer.uncacheRoot(root);if(body){body.dispose();return;}for(const m of mats)m.dispose();geometry.dispose();},
  };
+ // foot contact v1 (?hoopsFootContact=1, hoops-view.mjs sets assets.footContact): one adapter per canonical body (athlete v11+, or the tall
+ // body with the direct Hips > UpLeg > Leg > Foot chain), calibrated here in the bind pose. Older bodies keep the plain clip.
+ let footContact=null,footPrev=null;
+ if(assets.footContact&&(!body||root.userData.characterVersion>=11)){try{footContact=createCanonicalFootContact(root);}catch{footContact=null;}}
+ if(footContact)av.footContact=footContact;
  av.pose=function(p,ctx={},dt){
   if(!(dt>0))return;dt=Math.min(.05,dt);
   guard.observe(p);st.guardLocked=guard.locked;
@@ -334,6 +340,10 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
    if(hold&&plan.clip!==hold.plan.clip&&hold.t<feet250.dwell&&sp>.4&&!plan.fastSlide&&!hold.plan.fastSlide&&!!plan.dribble===!!hold.plan.dribble&&plan.group!=='idle'){plan=hold.plan;hold.t+=dt;hold.held++;}
    else if(!hold||plan.clip!==hold.plan.clip)hold={plan,t:0,held:0};else{hold.plan=plan;hold.t+=dt;}
   }else hold=null;
+  // foot contact: the moving loop plays at the body's speed (live play only; one-shots and standing keep the engine's rate)
+  if(footContact){const clipSpeed=hoopsLoopClipSpeed(plan,{profileGaits:assets.gaits13?.[profile],clipData:clipData(plan.clip),stopClips:SCa,scale});
+   const active=!!ctx.footLive&&clipSpeed!=null,rate=footContact.playbackRate({dt,bodySpeed:Math.hypot(p.vx||0,p.vz||0),clipSpeed,active,previousRate:plan.rate});
+   if(active)plan={...plan,rate};}
   // weights and times: a layered plan is the upper and lower halves of two clips; everything else is one clip (full-body)
   const layered=plan.kind==='layer';
   cur.mix+=((layered?0:1)-cur.mix)*(1-Math.exp(-dt/(plan.kind==='loop'?.12:.07)));
@@ -362,6 +372,10 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
   // lean into acceleration, back into braking (a few hundredths of a radian)
   const sp=Math.hypot(p.vx||0,p.vz||0),accel=(sp-(av._lastSpeed??sp))/dt;av._lastSpeed=sp;
   av._lean=(av._lean||0)+(clamp(accel*.01+Math.min(.05,sp*.008),-.07,.12)-(av._lean||0))*(1-Math.exp(-dt/.12));root.rotation.x=plan.kind==='full'?0:av._lean;
+  // foot contact: lock the planted sole on the floor (y 0.008, the venue floor top) after the clip, the heading, the jump and the lean.
+  // A replay, a stoppage, a hidden avatar (hoops-view.mjs) or a jump of more than one frame of fast running clears the history.
+  if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
+   av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset});}
   // for the view: state name (the dribble code keys on "dribble"), the bounce phase, the ball track
   const mainName=layered?plan.upper:plan.clip,main=clipData(mainName),t=layered?times[upName]:plan.kind==='loop'?(plan.group==='gait'?gaitPhase*(main?.duration||1):times[plan.clip]):plan.t;
   dribbleSrc=null;
