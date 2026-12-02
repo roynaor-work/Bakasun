@@ -38,6 +38,7 @@ function finite(value,fallback=0) { return Number.isFinite(Number(value)) ? Numb
  */
 export function createRacing({stage: stageValue=1,seed=1,difficulty='easy',config={}}={}) {
   const stage={...getRacingStage(stageValue),...(config.stage||{})};
+  const playerLateralAccel=finite(stage.playerLateralAccel,LAT_CAP);
   const seedUint=Number(seed)>>>0;
   const track=createTrack(stage), random=randomSource(seedUint), sector=track.length/track.checkpoints.length;
   const equipment=config.equipment||{};
@@ -370,7 +371,7 @@ export function createRacing({stage: stageValue=1,seed=1,difficulty='easy',confi
     if(car.offroad)car.speed=Math.max(0,car.speed-dt*8*(offSlowOn?Math.min(1,car.speed/OFF_SLOW.dragFull):1));
     let yaw=car.steer*steeringRate(car.speed,drifting)*(car.isPlayer?grip*steerUp:1)*(1-TYRE.steer*tw);
     // Soft cap on cornering force at speed (about 4 g): full lock stops snapping the car around at 40+ m/s but keeps its authority.
-    if(feel&&car.speed>10&&!drifting){const limit=LAT_CAP*aeroUp*pitCrew.gripOf(car)*(1-TYRE.grip*tw)/car.speed;yaw=limit*Math.tanh(yaw/limit);}
+    if(feel&&car.speed>10&&!drifting){const limit=playerLateralAccel*aeroUp*pitCrew.gripOf(car)*(1-TYRE.grip*tw)/car.speed;yaw=limit*Math.tanh(yaw/limit);}
     // racing-v24.7 tight (Roy: "I want it to be necessary to lower the speed in some of the corners"): above the tyre's grip the front pushes wide: the yaw rate is
     // capped at TIGHT.aLat / speed, so a corner tighter than v^2 / aLat cannot be held at speed v and the car runs out of it. No speed is taken away here.
     car.wide=0;

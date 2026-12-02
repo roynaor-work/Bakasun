@@ -19,7 +19,11 @@ export const KIDS_TUNING={
  // (two everywhere left stages 13-28 at 83-100% for a twelve-year-old), and a little less enemy fire.
  alienDefense(b){b.levels.forEach((l,i)=>{l.lives+=i<10?2:1;});b.v9.boltSecondsMult=1.45;},
  // Ships: the fortified bases of stages 15 and 25 could not be finished inside the clock by any child bot (0 wins of 24 each).
- navalDuel(b){b.levels[14].base.armor=.55;Object.assign(b.levels[24].base,{armor:.4,guns:3});},
+ navalDuel(b,_round,search=globalThis.location?.search||''){
+  const v2=new URLSearchParams(search).get('kidsLevelV2')==='1';
+  b.levels[14].base.armor=v2 ? .38 : .55;
+  Object.assign(b.levels[24].base,{armor:.4,guns:3});
+ },
  // Tennis: from stage 10 a seven-year-old won nothing and from stage 20 nobody did (the ball outran the player). The speed climbs
  // a third as steeply, the rival keeps missing a little, the timing window stops shrinking under 0.3 s, and "easy" is easier
  // (slower rival, more of its misses, a longer reach). "normal" and "hard" keep their own factors.
@@ -34,7 +38,7 @@ export const KIDS_TUNING={
 /** Apply the tuning to a decoded config (data/config.json). Idempotent; returns the same object. */
 export function applyKidsLevel(config,search){
  const games=config?.minigames;if(!games||games.kidsLevel||!kidsLevelEnabled(search))return config;
- for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);
+ for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round,search);
  games.kidsLevel=1;return config;
 }
 /** Not wired (30/11/2026): the island's adaptive step is minigames/adaptive-ease.mjs (`?adaptiveEase=1`, the Codex adaptive-difficulty-v1
