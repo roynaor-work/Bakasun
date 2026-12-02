@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
@@ -525,6 +526,8 @@ export async function createAlpineRunnerView(host, {
     sprayAttribute.needsUpdate = true;
   }
 
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('alpineRush',THREE);
   function render(snapshot) {
     if (disposed) return;
     const distance = snapshot.distance ?? 0;
@@ -547,7 +550,7 @@ export async function createAlpineRunnerView(host, {
     camera.position.set(ground.x + laneX * .23, ground.y + (portrait ? 4.2 : 3.5), -cameraDistance);
     camera.lookAt(ahead.x, ahead.y + .9, 13);
     if (pack) themeStage.update(distance, camera.position.x);
-    renderer.render(scene, camera);
+    if (!rqg?.draw(renderer, scene, camera, player)) renderer.render(scene, camera);
     const {triangles, calls, points} = renderer.info.render;
     last = {triangles, calls, points, tiles: TILE_COUNT, visibleEvents};
   }
@@ -565,6 +568,7 @@ export async function createAlpineRunnerView(host, {
     dispose() {
       if (disposed) return;
       disposed = true;
+      rqg?.dispose();
       release();
     },
   };

@@ -220,6 +220,8 @@
   "assets/progress-board-v1/src/view.mjs",
   "assets/racing-tracks-v3/tracks.mjs",
   "assets/racing/credits.html",
+  "assets/render-quality-games-v1/profiles.mjs",
+  "assets/render-quality-games-v1/render-quality.mjs",
   "assets/render-quality-v1/aa.mjs",
   "assets/render-quality-v1/contrast.mjs",
   "assets/render-quality-v1/profiles.mjs",
@@ -678,6 +680,7 @@
   "minigames/racing-view.mjs",
   "minigames/racing.css",
   "minigames/readable-players.mjs",
+  "minigames/render-quality-games-wire.mjs",
   "minigames/render-quality-wire.mjs",
   "minigames/result.mjs",
   "minigames/rider-fallback.mjs",
@@ -6553,6 +6556,14 @@
    "40faad642c60d5a2",
    2508
   ],
+  "assets/render-quality-games-v1/profiles.mjs": [
+   "69a97cbe941199d3",
+   1761
+  ],
+  "assets/render-quality-games-v1/render-quality.mjs": [
+   "ea02726b4bd833d1",
+   3111
+  ],
   "assets/render-quality-v1/aa.mjs": [
    "66270852e8f35ca9",
    4930
@@ -8998,8 +9009,8 @@
    840
   ],
   "minigames/alien-view.mjs": [
-   "19b7cb6f87a8155f",
-   12359
+   "03fa89741a31e27e",
+   12649
   ],
   "minigames/alien.css": [
    "219caa3ccee23f3d",
@@ -9166,8 +9177,8 @@
    13377
   ],
   "minigames/alpine-runner-view.mjs": [
-   "a20a6b9b9ad05998",
-   22795
+   "2350554a83fc1b8f",
+   23101
   ],
   "minigames/alpine-runner-weather.mjs": [
    "741898f58bdfa243",
@@ -9222,8 +9233,8 @@
    16194
   ],
   "minigames/alpine-view.mjs": [
-   "39f31f953d65ffa1",
-   74883
+   "275c3d8c2ccc306e",
+   75203
   ],
   "minigames/alpine.css": [
    "3e75567d65a82b67",
@@ -9278,8 +9289,8 @@
    20402
   ],
   "minigames/boar-island/game.js": [
-   "9eb5bda84e92ca21",
-   153554
+   "b84ea26d9eb93fad",
+   153894
   ],
   "minigames/boar-island/guns.js": [
    "14a972a0df710e2b",
@@ -9350,8 +9361,8 @@
    23262
   ],
   "minigames/boar-session.mjs": [
-   "698238c1624fe1eb",
-   6770
+   "1790b89c1845ceb0",
+   7032
   ],
   "minigames/canvas-session.mjs": [
    "a056206c46969f40",
@@ -9446,8 +9457,8 @@
    50066
   ],
   "minigames/catch-view6.mjs": [
-   "ca3cee46299d857b",
-   39418
+   "3e37d488f924af4f",
+   39786
   ],
   "minigames/catch-weapons.mjs": [
    "4b6d3eaab664f248",
@@ -9586,8 +9597,8 @@
    18091
   ],
   "minigames/fire-view.mjs": [
-   "40b41f1ccb068d27",
-   37908
+   "f48dca809fe22448",
+   38221
   ],
   "minigames/fire.css": [
    "e51bf40e55c1298f",
@@ -10078,8 +10089,8 @@
    5488
   ],
   "minigames/naval-view.mjs": [
-   "6c5cd81329bbda01",
-   36944
+   "c13273737b61be21",
+   37242
   ],
   "minigames/naval-visual-atlases.mjs": [
    "ccf431beafeb0d17",
@@ -10286,8 +10297,8 @@
    4718
   ],
   "minigames/racing-view.mjs": [
-   "738baac71158575b",
-   50262
+   "6536a8c0c9a01a22",
+   50559
   ],
   "minigames/racing.css": [
    "18fa9a640fcec8c8",
@@ -10296,6 +10307,10 @@
   "minigames/readable-players.mjs": [
    "ec174c7045968190",
    8594
+  ],
+  "minigames/render-quality-games-wire.mjs": [
+   "fdb659897602598e",
+   4481
   ],
   "minigames/render-quality-wire.mjs": [
    "1c7333ae97f02a4d",
@@ -10686,8 +10701,8 @@
    6046
   ],
   "minigames/tennis-view.mjs": [
-   "80a4760500e01dd2",
-   44752
+   "5353b9359246b708",
+   45042
   ],
   "minigames/tennis.css": [
    "7ad6728dcb5fc584",

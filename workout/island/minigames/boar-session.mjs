@@ -41,6 +41,8 @@ export function runBoarSession(ctx) {
   if(new URLSearchParams(globalThis.location?.search).get('boar')==='v1')url.searchParams.set('boar','v1');
   // 30/11/2026 `?boarBalance=1` on the island URL: the Codex difficulty patch for the 40 stages (boar-island/levels.mjs). Off by default.
   if(new URLSearchParams(globalThis.location?.search).get('boarBalance')==='1')url.searchParams.set('boarBalance','1');
+  // v25.12 render quality: `?renderQ=1|low|mid|high` on the island URL reaches the frame (render-quality-games-wire.mjs); absent = nothing added
+  {const v=new URLSearchParams(globalThis.location?.search).get('renderQ');if(v)url.searchParams.set('renderQ',v);}
   // 11/11/2026 kill switch: `?boarFire=v20` on the island URL restores the v20 touch layout and firing paths inside the frame.
   if(new URLSearchParams(globalThis.location?.search).get('boarFire')==='v20')url.searchParams.set('boarFire','v20');
   if(new URLSearchParams(globalThis.location?.search).get('boarHud')==='v20')url.searchParams.set('boarHud','v20');

@@ -1,6 +1,7 @@
 import {createNavalProjectiles} from './naval-projectiles.mjs?v=island-v2-20261107-35';
 import {createNavalImpacts} from './naval-impacts.mjs?v=island-v2-20261107-35';
 import * as THREE from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 import {navalWorldPoint,navalProjectileHeight} from './naval-camera.mjs?v=island-v2-20261107-35';
@@ -227,7 +228,9 @@ export function createNavalView(ctx,model,adapters={}) {
     v.flag.visible=false;v.flag.rotation.y=Math.sin(model.time*4)*.2;v.shield.visible=e.shield>0;v.smoke.visible=e.hp<e.maxHp;v.flame.visible=e.hp<e.maxHp;
     v.smoke.position.y=3+(model.time%2);v.smoke.scale.setScalar(.6+(model.time%2)*.5);v.flame.position.set(.95,e.hp<e.maxHp?2.6:.85,1.35);v.flame.quaternion.copy(v.root.quaternion).invert().multiply(camera.quaternion);v.flame.scale.set(.6+Math.sin(model.time*17)*.05,1.6+Math.sin(model.time*12)*.18,1);v.foam.visible=false;
   }
-  function dispose(){if(disposed)return;disposed=true;canvas.removeEventListener('webglcontextlost',onLost);arc.dispose();dressing.dispose();battleVisuals?.dispose();v7api?.dispose();environment.dispose();adventure.dispose();player.dispose();for(const v of vessels)v.dispose();projectiles.dispose();airView.dispose();supplyView.dispose();basePlate?.dispose();impacts.dispose();scenery.dispose();smokeTexture.dispose();smokeMaterial.dispose();flashMaterial.dispose();gatlingMaterial.dispose();for(const g of [seaGeometry,sunGeometry,aimGeometry,flashGeometry,gatlingGeometry,salvoGeometry,muzzleSmokeGeometry])g.dispose();for(const m of [seaMaterial,sunMaterial,aimMaterial])m.dispose();renderer.dispose();loseContext(renderer);canvas.width=canvas.height=0;}
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('navalDuel',THREE);
+  function dispose(){if(disposed)return;disposed=true;rqg?.dispose();canvas.removeEventListener('webglcontextlost',onLost);arc.dispose();dressing.dispose();battleVisuals?.dispose();v7api?.dispose();environment.dispose();adventure.dispose();player.dispose();for(const v of vessels)v.dispose();projectiles.dispose();airView.dispose();supplyView.dispose();basePlate?.dispose();impacts.dispose();scenery.dispose();smokeTexture.dispose();smokeMaterial.dispose();flashMaterial.dispose();gatlingMaterial.dispose();for(const g of [seaGeometry,sunGeometry,aimGeometry,flashGeometry,gatlingGeometry,salvoGeometry,muzzleSmokeGeometry])g.dispose();for(const m of [seaMaterial,sunMaterial,aimMaterial])m.dispose();renderer.dispose();loseContext(renderer);canvas.width=canvas.height=0;}
   /** Share of the screen height the player's hull occupies (aim framing target). */
   const frameBox=new THREE.Box3(),corner=new THREE.Vector3();
   // Measured from the hull's actual vertices (every 4th), not its bounding box.
@@ -257,7 +260,7 @@ export function createNavalView(ctx,model,adapters={}) {
         const b=model.blast;dressing.update(hulls,model.time,{life:b.life,critical:b.critical,wx:b.z*r.enemySpacing/balance.combat.laneSpacing,wz:-(b.x-balance.shipX)*r.worldScale},config.visuals.blastSeconds);
         projectiles.update(camera);airView.update();supplyView.update();impacts.update(camera);arc.update(camera);battleVisuals?.update(camera);
         aimLine.visible=false;
-        renderer.info.reset();renderer.render(scene,camera);peakTriangles=Math.max(peakTriangles,renderer.info.render.triangles);peakDrawCalls=Math.max(peakDrawCalls,renderer.info.render.calls);p.drawImage(canvas,0,0,config.width,config.height);
+        renderer.info.reset();if(!rqg?.draw(renderer,scene,camera,player.root))renderer.render(scene,camera);peakTriangles=Math.max(peakTriangles,renderer.info.render.triangles);peakDrawCalls=Math.max(peakDrawCalls,renderer.info.render.calls);p.drawImage(canvas,0,0,config.width,config.height);
         return true;
       }catch{failed=true;dispose();return false;}
     }

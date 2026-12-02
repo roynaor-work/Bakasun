@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {createRacingScenery} from './racing-scenery.mjs?v=island-v2-20261107-35';
@@ -39,6 +40,8 @@ export async function createRacingView(canvas,track,{stage=track.stage,seed=1,v7
  // metres beyond the asphalt so a car on the open run-off never drives through one (the off-track flip brings it back before it gets there). 0 = the old layout.
  const wallsOn=racingWallsOn(),clear=wallsOn?0:CLEAR_ZONE;
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+ // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+ const rqg=wireGameRenderQuality('islandRacing',T);
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=night?1.12:1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.info.autoReset=false;
  const scene=new T.Scene(),sky=night?'#233649':golden?'#c6bbab':colors.sky;scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,135,480);
@@ -297,8 +300,8 @@ const FORMULA_CARS=3; // the player and the two nearest rivals; the other cars k
   updateVegetation(player);pickups.forEach((p,i)=>{const live=state.collectibles?.find?.(x=>x.id===p.id);p.root.visible=!live||!(live.cooldown>0||live.active===false);p.root.rotation.y=state.time*1.6+i;p.root.position.y=p.base+Math.sin(state.time*2+i)*.15;});effects.update(state,dt,camera,quality);
   if(v7){for(const car of cars){if(!car.v7||!car.root.visible)continue;car.v7.frame(car.root.position.distanceTo(camera.position),quality);car.v7.wheels(car.spin,car.steerVis);}v7.parts.crowd.update(player,quality,state.time);}
   if(lookOn){blurMaterial.opacity=Math.min(.5,Math.max(0,(player.speed-14)/50));speedLines?.update(dt,player.speed/45,player.boosting);}
-  formulaAll?.update(camera,data,dt);pitCrew?.update(state,dt);renderer.info.reset();renderer.render(scene,camera);
+  formulaAll?.update(camera,data,dt);pitCrew?.update(state,dt);renderer.info.reset();if(!rqg?.draw(renderer,scene,camera,cars[0]?.root))renderer.render(scene,camera);
  }
- function dispose(){if(disposed)return;disposed=true;observer?.disconnect();sun.shadow.dispose();scenery.dispose();effects.dispose();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const r of resources)r.dispose?.();resources.clear();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);}
+ function dispose(){if(disposed)return;disposed=true;rqg?.dispose();observer?.disconnect();sun.shadow.dispose();scenery.dispose();effects.dispose();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const r of resources)r.dispose?.();resources.clear();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);}
  return {render,observeFrame,dispose,obstacles:()=>obstacles.map(o=>({...o})),setStartLamps(n){gantry?.light(n,night);},kick(a=.5){shakeA=.3+Math.max(0,Math.min(1,a))*.5;shakeT=.28;},metrics:()=>({mode:'webgl',quality,frames,frameMilliseconds,cameraBad,cameraFinite:Number.isFinite(camera.position.x+camera.position.y+camera.position.z),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,countsIncludeShadowPasses:true,shadowsEnabled:renderer.shadowMap.enabled,visibleTrees:foliageParts[0]?.inst.count||0,treeLimit:[28,18,10][quality],scenery:scenery.metrics(),effects:effects.metrics(),crashAssets,gantry:gantry?gantry.metrics():null,f1:f1Look?.metrics?.()||null,envV2:envV2?.metrics()||null,envV3:envV3?.metrics()||null,v7:{enabled:v7On,active:!!v7,reason:v7Reason,lods:cars.map(c=>c.v7?c.v7.lod:-1),spectators:v7?{visible:v7.parts.crowd.visible,capacity:v7.parts.crowd.capacity,triangles:Math.round(v7.parts.crowd.triangles())}:null},modelLoaded,carAsset:carAssetName,vegetationLoaded:!!treeAsset,failures,formulaAll:formulaAll?.metrics()||null,pitCrew:pitCrew?.metrics()||null,disposed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures})};
 }

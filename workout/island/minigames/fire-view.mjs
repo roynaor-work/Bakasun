@@ -5,6 +5,7 @@ import {fireScreenMovement} from './fire-navigation.mjs?v=island-v2-20261107-35'
 import {polishLegacy,polishValue,fireV20,fireV21} from './polish-flag.mjs';
 import {ladderArmPose} from './fire-ladder.mjs?v=island-v2-20261107-35';
 import * as T from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 import {palette} from '../view/environment.mjs?v=island-v2-20261107-35';
@@ -235,7 +236,9 @@ export function createFireView(ctx,model,createRenderer=options=>new T.WebGLRend
   const gov={level:2,pinned:/^[012]$/.test(new URLSearchParams(globalThis.location?.search||'').get('fireLevel')||'x'),ema:0,slow:0,gap:0,last:0,changes:0};
   if(gov.pinned)gov.level=Number(new URLSearchParams(globalThis.location.search).get('fireLevel'));
   const onLost=event=>{event.preventDefault();failed=true;dispose();};
-  function dispose(){if(disposed)return;disposed=true;surface.removeEventListener('webglcontextlost',onLost);world?.dispose();renderer.dispose();loseContext(renderer);surface.width=surface.height=0;}
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('fireRescue',T);
+  function dispose(){if(disposed)return;disposed=true;rqg?.dispose();surface.removeEventListener('webglcontextlost',onLost);world?.dispose();renderer.dispose();loseContext(renderer);surface.width=surface.height=0;}
   try{
     renderer.setPixelRatio(r.dpr);renderer.setSize(r.width,r.height,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;if(renderer.shadowMap){renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;}
     world=createFireScene(ctx,model);surface.addEventListener('webglcontextlost',onLost);if(gov.level!==2)world.setQuality(gov.level);
@@ -301,7 +304,7 @@ export function createFireView(ctx,model,createRenderer=options=>new T.WebGLRend
       try{
         governor();
         world.animate();
-        renderer.render(world.scene,world.camera);p.drawImage(surface,0,0,ctx.config.width,ctx.config.height);
+        if(!rqg?.draw(renderer,world.scene,world.camera,world.truckRoot()))renderer.render(world.scene,world.camera);p.drawImage(surface,0,0,ctx.config.width,ctx.config.height);
         const {palette:colors}=ctx.config.visuals;p.font=r.markerFont;p.textAlign='center';
         for(const f of model.flames){if(!f.active)continue;world.worldPoint(f.x,f.y,point);point.y+=1.8;world.project(point,screen);
           if(f.warning>0){p.globalAlpha=.4+.6*Math.abs(Math.sin(model.time*14));p.strokeStyle=colors.embers;p.lineWidth=3;p.beginPath();p.arc(screen.x,screen.y+15,16,0,Math.PI*2);p.stroke();p.globalAlpha=1;}
