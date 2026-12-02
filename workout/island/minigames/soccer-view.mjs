@@ -18,6 +18,7 @@ import {soccerShowEnabled,soccerShowConfig} from './soccer-show.mjs';
 import {createSoccerShowView} from './soccer-show-view.mjs';
 import {selectedSoccerKit} from './soccer-design-screens.mjs';
 import {kitsV1Enabled,kitsV1Colors} from './kits-v1.mjs';
+import {smoothFramesEnabled,createCameraPacer,pacingCutKey} from './frame-pacing-wire.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-35';
 import {soccerV7FullDetail,SOCCER_V7_FULL_DETAIL,withSoccerV7Kits} from './soccer-v7.mjs';
@@ -67,6 +68,8 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,config.view.maxPixelRatio));adventureRenderer(renderer,.98);
   const scene=new T.Scene();scene.background=new T.Color('#7d9592');scene.fog=config.full?new T.Fog('#7d9592',80,230):new T.Fog('#7d9592',48,125);
   const camera=new T.PerspectiveCamera(config.view.camera.fovDegrees,1,config.view.camera.nearPlane,config.view.camera.farPlane),target=new T.Vector3(),dummy=new T.Object3D(),color=new T.Color();
+  // frame pacing v1 (`?smoothFrames=1`, frame-pacing-wire.mjs): null when off, so nothing below changes
+  const pacer=smoothFramesEnabled(globalThis.location?.search||'')?createCameraPacer({foh:false,dir:new T.Vector3()}):null;
   const resources=new Set(),track=o=>(resources.add(o),o);
   const mat=(c,extra={})=>track(new T.MeshLambertMaterial({color:c,...extra}));
   const lighting=createSoccerLighting(scene,renderer,config);
@@ -318,7 +321,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   const observer=new ResizeObserver(resize);for(const node of [canvas,...layoutNodes])observer.observe(node);
   // readable players (28/11): a thin outline around the child's player and around another ball holder; `?readablePlayers=0` = none
   const outlines=readablePlayersEnabled()?createPlayerOutlines(T):null,outlinePlan=[];
-  function resize(){if(disposed)return;replay.skip('resize');const rect=canvas.getBoundingClientRect(),area=playArea?.()||{x:0,y:0,width:rect.width,height:rect.height};lastWidth=area.width;lastHeight=area.height;renderer.setSize(rect.width,rect.height,false);renderer.setViewport(area.x,rect.height-area.y-area.height,area.width,area.height);camera.aspect=lastWidth/Math.max(1,lastHeight);camera.updateProjectionMatrix();outlines?.resize(lastWidth,lastHeight);}
+  function resize(){if(disposed)return;replay.skip('resize');const rect=canvas.getBoundingClientRect(),area=playArea?.()||{x:0,y:0,width:rect.width,height:rect.height};lastWidth=area.width;lastHeight=area.height;renderer.setSize(rect.width,rect.height,false);renderer.setViewport(area.x,rect.height-area.y-area.height,area.width,area.height);camera.aspect=lastWidth/Math.max(1,lastHeight);camera.updateProjectionMatrix();outlines?.resize(lastWidth,lastHeight);pacer?.reset();}
   resize();globalThis.performance?.mark?.('soccer:view-construct-end');
   // Adaptive quality measures wall-clock frame time (not the capped simulation dt): a long window
   // decides on the average; a short one steps down at once when frames stay far over budget.
@@ -399,6 +402,8 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     cameraState=config.full?soccerFullCamera(s,camera.aspect,config,cameraState,dt):soccerCamera(s,camera.aspect,config,cameraState,dt,show?showCfg.camera.boxZoom:0);
     referee?.update(s,dt);
     camera.position.set(cameraState.x,cameraState.distance*Math.sin(angle),cameraState.z+s.attackDir*cameraState.distance*Math.cos(angle));camera.lookAt(cameraState.x,0,cameraState.z);camera.updateMatrixWorld();if(poseFocus!==null){const p=s.players[poseFocus];camera.position.set(p.x,1.9,p.z+5.5);camera.lookAt(p.x,.8,p.z);camera.updateMatrixWorld();}
+    // frame pacing: the live camera (the framing and edge arrow keep reading the controller's own camera state)
+    if(pacer){if(poseFocus!==null)pacer.reset();else pacer.apply(camera,frameMs>0?frameMs/1000:0,pacingCutKey(s));}
     const ballProjection=projectSoccerPoint(s.ball,cameraState,camera.aspect,config),playerProjection=projectSoccerPoint(s.players[s.controlled],cameraState,camera.aspect,config);
     framing=framingShown;framing.ball=ballProjection;framing.controlled=playerProjection;Object.assign(framing.camera,cameraState);framing.elevationDegrees=elevation;
     if(Math.abs(playerProjection.x)>1||Math.abs(playerProjection.y)>1){
@@ -414,13 +419,14 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
       // same at every tier: a tier-2 phone gets the replay too. `rate` slows the design clips inside the half-speed cut.
       liveTarget[0]=cameraState.x;liveTarget[1]=0;liveTarget[2]=cameraState.z;
       const shown=show.update(live,dt,camera,liveTarget,quality);s=shown.state;rate=shown.rate;markers=shown.markers;if(shown.owned||shown.hold)onEdge(null);
+      if(shown.owned)pacer?.reset(); // the show's camera owns the frame: no live filtering across it
     }
     // The existing economy tiers spend their budget on the athletes and pitch.
     // Replays never extend the goal pause or force a weaker device to render a
     // second camera workload. The normal tiers retain the full presentation.
     else if(quality>=2||config.view.designReplay===false)replay.skip('quality');
     else s=replay.sample(live,dt,camera);
-    if(replay.active)onEdge(null);
+    if(replay.active){onEdge(null);pacer?.reset();}
     designVfx.update(live,dt,quality,camera,{skip:fxUp?FX_REPLACED:null}); // v24: confetti and slide dust come from soccer-fx-v1
     const stadiumDirection=-Math.sign(camera.getWorldDirection(target).z)||live.attackDir;
     if(designSceneReady){designScene.update(stadiumDirection,lastWidth,lastHeight);designScene.netRipple(goalPulse,(goalTeam===0?1:-1)*live.attackDir,time);}else stadium.update(stadiumDirection);
@@ -588,7 +594,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   function report(){if(loadReport.ms===null&&assetStatus!=='loading')loadReport.ms=Math.round((globalThis.performance?.now?.()??0)-loadStart);let gpu=null;try{const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');gpu=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null;}catch{}return {...loadReport,assetStatus,scene:designSceneReady?'design':designScene?.metrics().status||'disabled',sceneFailure:designScene?.metrics().failure||null,quality,gpu,warmup:warmed,webgl2:!!renderer.capabilities?.isWebGL2};}
   if(lite){lowerQuality();lowerQuality();loadReport.lite=true;}
   if(pinQuality)for(let i=0;i<Math.min(3,Math.floor(Number(pinParam)));i++)lowerQuality();
-  return {ready,render,qualitySample,report,loading:()=>assetStatus==='loading',get renderer(){return renderer;},get replaying(){return show?show.replaying:replay.active;},
+  return {ready,render,qualitySample,report,loading:()=>assetStatus==='loading',get renderer(){return renderer;},get replaying(){return show?show.replaying:replay.active;},get pacing(){return pacer?pacer.metrics():{enabled:false};},
     /** soccerShow v1: the session does not step the model while `hold` is true; `noteEvent` feeds drained match events (short replays, crowd mood). */
     get hold(){return Boolean(show?.hold);},get show(){return show;},get showPhase(){return show?.phase||'live';},get finaleSeconds(){return show?show.finaleSeconds:0;},get crowdMood(){return show?.mood||null;},noteEvent(event){show?.event(event);fx?.noteEvent(event);referee?.noteEvent(event);},
     poseCamera(id,mode){poseFocus=id;poseMode=mode;},
