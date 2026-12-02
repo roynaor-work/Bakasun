@@ -1,0 +1,135 @@
+{
+  "chromium": "Chrome/151.0.7922.173",
+  "trustedGesture": true,
+  "externalPageRequests": 0,
+  "suites": {
+    "soccer": {
+      "pcmBytes": 1387200,
+      "scenario": {
+        "preparedMs": 161.8,
+        "initializedMs": 1.7,
+        "renderMs": 150.5,
+        "peakDbfs": -12.75,
+        "activityRmsRatio": 2.15,
+        "buildRmsRatio": 1.97,
+        "cheerRmsRatio": 3.62,
+        "groanRmsRatio": 1.87
+      },
+      "overlap": [
+        {
+          "sampleRate": 44100,
+          "peakVoices": 4,
+          "peakDbfs": -9.45
+        },
+        {
+          "sampleRate": 48000,
+          "peakVoices": 4,
+          "peakDbfs": -9.96
+        }
+      ]
+    },
+    "hoops": {
+      "pcmBytes": 1344000,
+      "scenario": {
+        "preparedMs": 119.9,
+        "initializedMs": 1,
+        "renderMs": 127.6,
+        "peakDbfs": -19.64,
+        "activityRmsRatio": 3.03,
+        "buildRmsRatio": 1.93,
+        "cheerRmsRatio": 2.54,
+        "groanRmsRatio": 1.7
+      },
+      "overlap": [
+        {
+          "sampleRate": 44100,
+          "peakVoices": 4,
+          "peakDbfs": -16.06
+        },
+        {
+          "sampleRate": 48000,
+          "peakVoices": 4,
+          "peakDbfs": -16
+        }
+      ]
+    }
+  },
+  "legacyDecode": {
+    "assets/soccer-v24/fx/audio/kick-strong.ogg": {
+      "firstMs": 14,
+      "medianMs": 1.7
+    },
+    "assets/soccer-v24/fx/audio/kick-soft.ogg": {
+      "firstMs": 3.2,
+      "medianMs": 1.65
+    },
+    "assets/soccer-v24/fx/audio/ball-land.ogg": {
+      "firstMs": 1.9,
+      "medianMs": 1.7
+    },
+    "assets/soccer-v24/fx/audio/post-hit.ogg": {
+      "firstMs": 2,
+      "medianMs": 1.85
+    },
+    "assets/soccer-v24/fx/audio/crossbar-hit.ogg": {
+      "firstMs": 6.1,
+      "medianMs": 2
+    },
+    "assets/soccer-v24/fx/audio/net-rustle.ogg": {
+      "firstMs": 2.3,
+      "medianMs": 1.8
+    },
+    "assets/soccer-v24/fx/audio/keeper-catch.ogg": {
+      "firstMs": 2.7,
+      "medianMs": 2.55
+    },
+    "assets/soccer-v241/audio/whistle-kickoff.ogg": {
+      "firstMs": 31.7,
+      "medianMs": 18.5
+    },
+    "assets/soccer-v241/audio/whistle-halftime.ogg": {
+      "firstMs": 28.7,
+      "medianMs": 25.95
+    },
+    "assets/soccer-v241/audio/whistle-fulltime.ogg": {
+      "firstMs": 32.1,
+      "medianMs": 32.85
+    },
+    "design/audio/soccer/crowd-excited.ogg": {
+      "firstMs": 23.1,
+      "medianMs": 23.15
+    },
+    "design/audio/soccer/crowd-goal.ogg": {
+      "firstMs": 23.6,
+      "medianMs": 24.25
+    },
+    "assets/audio/g3h/pass.ogg": {
+      "firstMs": 5.4,
+      "medianMs": 4.7
+    },
+    "assets/hoops-polish-v1/audio/ball-parquet-medium.ogg": {
+      "firstMs": 5.9,
+      "medianMs": 6.95
+    },
+    "assets/hoops-polish-v1/audio/rim-hit-02.ogg": {
+      "firstMs": 2,
+      "medianMs": 2.9
+    },
+    "assets/hoops-polish-v1/audio/backboard-thud.ogg": {
+      "firstMs": 2.8,
+      "medianMs": 3.95
+    },
+    "assets/hoops-polish-v1/audio/net-swish.ogg": {
+      "firstMs": 3.5,
+      "medianMs": 2.45
+    },
+    "assets/hoops-v241/referee-audio/whistle-foul-long.ogg": {
+      "firstMs": 7.5,
+      "medianMs": 5.25
+    },
+    "design/audio/basketball/crowd-excited.ogg": {
+      "firstMs": 36.8,
+      "medianMs": 31.55
+    }
+  }
+}
