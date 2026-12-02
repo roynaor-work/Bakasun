@@ -765,3 +765,8 @@ Codex עצר נכון (PR #338 נסגר): אין לו קול עברי מאומת
 - הגיעו, אפס שינוי/מחיקה בקבצים קיימים ואפס מחוץ ל-design/: motion-blend-v1, ball-feel-v1, parent-gate-v1, frame-pacing-v1, camera-director-v1, texture-diet-v1, bot-model-calibration-v1, hud-consistency-v1, boar-diet-v1, kids-levels-patches-v2. Codex פותח PR טיוטה לבד (489, 490, 491): לא ממזגים.
 - ממצאים: parent-gate: אב-טיפוס, בן 7 לא עובר אותו, נדרשת בדיקה עם ילדים והורים. texture-diet: חיסכון 7.0MB (5.97%), SSIM מינימלי 0.98. camera-director: מסגור רחב מקטין דמויות כדורגל ב-8-9 פיקסלים. frame-pacing: רעידת מצלמה ירדה בכל 32 ההשוואות והפיזיקה זהה. hud: יעדי מגע 31 פיקסלים בסקי. bot-model-calibration: פערי ניצחון 35, 7.5, 25 נקודות ירדו ל-0.
 - נותר לחבר (מאחורי דגלים) לפי סדר מומלץ: frame-pacing, motion-blend, ball-feel, camera-director, texture-diet. לא לחבר: parent-gate עד אישור רועי.
+
+## 02/12/2026 · סדר עבודה: קודם כל הגלים ב-GPT, אחר כך איחוד אחד
+- רועי: "אפשר לסיים קודם כל את כל הגלי משימות אצל GPT, ואז בעצם לבצע איחוד להכל, מאשר לעשות 80 פעם איחודים." נשארה משימה אחת בריצה: render-quality-v1.
+- החלטה: אין עוד שחרורים עד שכל גלי Codex מגיעים. סוכני חיבור (wire-frame-camera, wire-blend-ball, wire-kids-levels-v2) עובדים בענפים נפרדים, בלי PR. אחרי סיום הגלים: איחוד אחד לגרסה אחת (25.12) ושחרור אחד.
+- גל 6 (ממשק ספורט, מעברים) https://claude.ai/artifact/4p6B1YiNPcCqhchidHTZRc ; גל 3 https://claude.ai/artifact/Ek4cbU9F9mtAtMary7nPgm לריצה במקביל.
