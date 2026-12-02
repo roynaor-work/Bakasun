@@ -5,8 +5,8 @@
 // take no input, animate transform and opacity only, and the package itself skips enter/count/back under
 // prefers-reduced-motion (load and reward are then static). The nine HOWTO games only; catchCriminal and any other id
 // keep the existing path. Nothing is written to any storage.
-import {createTransitions,GAME_COLORS} from '../assets/game-transitions-v1/transitions.mjs?v=island-v2-20261107-35';
-import {loadState} from './load-rescue.mjs?v=island-v2-20261107-35';
+import {createTransitions,GAME_COLORS} from '../assets/game-transitions-v1/transitions.mjs?v=island-v2-20261107-36';
+import {loadState} from './load-rescue.mjs?v=island-v2-20261107-36';
 
 export const transitionsOn=(search=globalThis.location?.search)=>{
   try{return typeof search==='string'&&new URLSearchParams(search).get('gameTransitions')==='1';}catch{return false;}
@@ -21,9 +21,9 @@ export function rewardOf(result){
 function stylesheet(doc){
   if(doc.head.querySelector('link[data-game-transitions]'))return;
   const css=doc.createElement('link');css.rel='stylesheet';css.dataset.gameTransitions='';
-  css.href=new URL('../assets/game-transitions-v1/transitions.css?v=island-v2-20261107-35',import.meta.url).href;
+  css.href=new URL('../assets/game-transitions-v1/transitions.css?v=island-v2-20261107-36',import.meta.url).href;
   const own=doc.createElement('link');own.rel='stylesheet';own.dataset.gameTransitions='host';
-  own.href=new URL('./game-transitions.css?v=island-v2-20261107-35',import.meta.url).href;
+  own.href=new URL('./game-transitions.css?v=island-v2-20261107-36',import.meta.url).href;
   doc.head.append(css,own);
 }
 function hostIn(parent,kind){

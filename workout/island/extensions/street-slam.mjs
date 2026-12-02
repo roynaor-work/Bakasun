@@ -1,5 +1,5 @@
-import {startHoops} from '../minigames/hoops-session.mjs?v=island-v2-20261107-35';
-import {hoopsResult} from '../minigames/hoops-result.mjs?v=island-v2-20261107-35';
+import {startHoops} from '../minigames/hoops-session.mjs?v=island-v2-20261107-36';
+import {hoopsResult} from '../minigames/hoops-result.mjs?v=island-v2-20261107-36';
 
 /** Island Pro Basketball: 5 on 5 in the island arena (game id kept as streetSlam for saves). */
 export function install(registry,data) {

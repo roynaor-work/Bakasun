@@ -1,5 +1,5 @@
-import {gameResult} from '../minigames/result.mjs?v=island-v2-20261107-35';
-import { startAliens } from '../minigames/aliens.mjs?v=island-v2-20261107-35';
+import {gameResult} from '../minigames/result.mjs?v=island-v2-20261107-36';
+import { startAliens } from '../minigames/aliens.mjs?v=island-v2-20261107-36';
 
 export function install(registry,data) {
   const balance=data.config.minigames.alienDefense;
