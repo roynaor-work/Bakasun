@@ -1,0 +1,62 @@
+{
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844,
+      "count_order": [
+        "3",
+        "2",
+        "1"
+      ],
+      "rtl_reward": true,
+      "keyboard_then_cancel": true,
+      "sequence": [
+        "enter",
+        "load",
+        "count",
+        "reward",
+        "back"
+      ],
+      "external_requests": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "count_order": [
+        "3",
+        "2",
+        "1"
+      ],
+      "rtl_reward": true,
+      "keyboard_then_cancel": true,
+      "sequence": null,
+      "external_requests": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "count_order": [
+        "3",
+        "2",
+        "1"
+      ],
+      "rtl_reward": true,
+      "keyboard_then_cancel": true,
+      "sequence": null,
+      "external_requests": []
+    }
+  ],
+  "reduced": {
+    "absent": [
+      "enter",
+      "count",
+      "back"
+    ],
+    "unknown": true,
+    "filled": "scaleX(0.55)",
+    "animationCount": 0,
+    "prep": 0,
+    "prize": true,
+    "cleared": true
+  }
+}
