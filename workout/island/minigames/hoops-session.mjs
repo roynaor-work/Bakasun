@@ -24,6 +24,7 @@ import {engineStopClips} from './hoops-stop-clips.mjs';
 import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
 import {createHoopsV250Hud} from './hoops-v250-hud.mjs';
 import {hoopsV252Flags} from './hoops-v252.mjs';
+import {LEAK_FIX} from './leak-fix.mjs'; // v25.11: the 45 s load watchdog is cleared on exit (it kept every match closed while loading for 45 s)
 
 const PASS_HE={chest:'מסירת חזה',bounce:'מסירת קרקע',lob:'מסירה מעל הראש',jump:'מסירה בקפיצה',oop:'אלי-הופ'};
 const fmtClock=s=>{s=Math.max(0,s);if(s<60)return `${Math.floor(s)}.${Math.floor((s*10)%10)}`;const m=Math.floor(s/60);return `${m}:${String(Math.floor(s%60)).padStart(2,'0')}`;};
@@ -62,7 +63,7 @@ export function startHoops(ctx){
  try{audio=createHoopsAudio({config:balance.audio,storage,impactPolish:polish.audio});}catch{audio=createHoopsAudio({config:balance.audio,storage:null,impactPolish:polish.audio});}
  const session={
   setPaused(value){paused=!!value;last=0;loop.reset();const hidden=!!ctx.canvas?.ownerDocument?.hidden;controls?.setEnabled(!paused&&!hidden&&!view?.replaying);audio.setPaused(paused||hidden);view?.setPaused?.(paused||hidden);},
-  dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();screens?.dispose();roleLabels?.dispose();v250Hud?.dispose();controls?.dispose();audio.dispose();view?.dispose();view=null;engine.dispose();
+  dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);if(LEAK_FIX)clearTimeout(loadTimer);abort.abort();screens?.dispose();roleLabels?.dispose();v250Hud?.dispose();controls?.dispose();audio.dispose();view?.dispose();view=null;engine.dispose();
    try{if(document.fullscreenElement)void screen.orientation?.lock?.('landscape')?.catch(()=>{});}catch{}},
   get ready(){return Boolean(view)&&!error;},get loadFailed(){return error;},
   get snapshot(){return {...engine.snapshot(),paused,disposed,stepsRun,error,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),input:controls?.held,replaying:!!view?.replaying,replayInfo:view?.replayInfo||null,show:{enabled:show,...showCounts,pending:!!autoReplay},v250:{flags:v250,hud:v250Hud?.metrics||null}};},
