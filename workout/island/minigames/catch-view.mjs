@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {loseContext,LEAK_FIX,sceneSpriteQuad} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {createActor} from './catch-actors.mjs?v=island-v2-20261107-34';
 import {ROAD_WAVES, roadShape} from './catch-chase.mjs?v=island-v2-20261107-34';
@@ -164,7 +165,7 @@ export async function createCatchView({canvas, arch: archOn = false, engine: ini
   const actorUrl = n => new URL('../assets/models/' + n + '.glb', import.meta.url).href;
   jobs.push(load('officer', actorUrl('adult-woman-rigged-512')), load('thief', actorUrl('adult-man-rigged-512')));
   await Promise.all(jobs);
-  if (signal?.aborted) { renderer.dispose(); throw Error('aborted'); }
+  if (signal?.aborted) { renderer.dispose(); if (LEAK_FIX) loseContext(renderer); throw Error('aborted'); } // v25.11: the aborted load gives its context back
 
   // ----- street -----
   const P = balance.physics, S = balance.chase?.period || 66, streetEnd = 134, shadowTex = glowTexture('#000000');
@@ -213,7 +214,7 @@ export async function createCatchView({canvas, arch: archOn = false, engine: ini
   for (let x = -8 - S; x < streetEnd; x += 11) {
     const lamp = fitModel(models.lamp, {height: 5.4}); lamp.position.set(x, .16, -3.1); scene.add(lamp);
     if (theme.lamps) {
-      const s = new T.Sprite(new T.SpriteMaterial({map: glowTex, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})); s.scale.set(3.6, 3.6, 1); s.position.set(x, 5.3, -3); scene.add(s); bendSprites.push({o: s, z0: -3});
+      const s = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: glowTex, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})),scene); s.scale.set(3.6, 3.6, 1); s.position.set(x, 5.3, -3); scene.add(s); bendSprites.push({o: s, z0: -3});
       const pool = new T.Mesh(new T.CircleGeometry(3, 24), new T.MeshBasicMaterial({map: glowTex, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .55})); pool.rotation.x = -Math.PI / 2; pool.position.set(x, .2, -2.6); scene.add(pool); lamps.push(s);
     }
     if ((Math.round((x + 8) / 11) % 3 + 3) % 3 === 1) { const tree = fitModel(models.tree, {height: 6.4}); tree.position.set(x + 5, .16, -4.6); scene.add(tree); }
@@ -283,13 +284,13 @@ export async function createCatchView({canvas, arch: archOn = false, engine: ini
   const trail = new T.Line(new T.BufferGeometry().setFromPoints(Array.from({length: 18}, () => new T.Vector3())), new T.LineBasicMaterial({color: '#ffffff', transparent: true, opacity: .55})); trail.frustumCulled = false; trail.visible = false; scene.add(trail);
   const trailPts = [];
   const dots = []; const dotGroup = new T.Group(); scene.add(dotGroup);
-  for (let i = 0; i < 42; i++) { const s = new T.Sprite(new T.SpriteMaterial({map: dotTex, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, color: '#8fdcff', fog: false})); s.renderOrder = 8; s.visible = false; dotGroup.add(s); dots.push(s); }
+  for (let i = 0; i < 42; i++) { const s = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: dotTex, transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, color: '#8fdcff', fog: false})),scene); s.renderOrder = 8; s.visible = false; dotGroup.add(s); dots.push(s); }
   const mark = new T.Mesh(new T.RingGeometry(.28, .4, 24), new T.MeshBasicMaterial({color: '#ff6a5c', transparent: true, depthTest: false, side: T.DoubleSide})); mark.renderOrder = 9; mark.visible = false; scene.add(mark);
   const landRing = new T.Mesh(new T.RingGeometry(.42, .58, 32), new T.MeshBasicMaterial({color: '#ffd37a', transparent: true, opacity: .9, depthTest: false, side: T.DoubleSide})); landRing.renderOrder = 9; landRing.visible = false; scene.add(landRing);
   const sparks = new Particles(scene, {texture: starTex, size: .55, additive: true}), dust = new Particles(scene, {texture: glowTexture('#c9b79a'), size: 1.1, additive: false, max: 60});
   for (const ps of [sparks, dust]) { const emit = ps.emit.bind(ps); ps.emit = (x, y, z, ...r) => emit(x, y, mode === 'chase' ? z + bz(x) : z, ...r); } // chase effects follow the bent road
   const caughtNets = thieves.map(() => { const n = new T.Mesh(new T.SphereGeometry(1, 18, 12), netMat.clone()); n.visible = false; n.userData = {t: 0, fade: 0, scale: 1}; scene.add(n); return n; });
-  const flash = new T.Sprite(new T.SpriteMaterial({map: glowTexture('#ffffff'), transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, fog: false})); flash.visible = false; flash.renderOrder = 10; scene.add(flash);
+  const flash = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: glowTexture('#ffffff'), transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, fog: false})),scene); flash.visible = false; flash.renderOrder = 10; scene.add(flash);
   const groundNet = new T.Mesh(new T.CircleGeometry(1, 20), new T.MeshBasicMaterial({map: netTex, transparent: true, alphaTest: .2, side: T.DoubleSide, depthWrite: false})); groundNet.rotation.x = -Math.PI / 2; groundNet.visible = false; scene.add(groundNet);
 
   // ----- camera -----
@@ -399,7 +400,7 @@ export async function createCatchView({canvas, arch: archOn = false, engine: ini
   const throwStuff = [officer.root, ...thieves.map(t => t.actor.root), squad, getaway, ...obstacleViews, ...moverViews.map(m => m.root), ...(bossVan ? [bossVan] : []), dotGroup, mark];
   const chaseGroup = new T.Group(); chaseGroup.visible = false; scene.add(chaseGroup);
   let handoff = null, chase = null, mode = 'throw', chaseShift = 0, chaseCam = {x: 0, fov: 30}, sirenPhase = 0, crimBrake = 1, chaseEnded = 0;
-  const carGlow = (color, size) => { const sp = new T.Sprite(new T.SpriteMaterial({map: glowTexture(color), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})); sp.scale.set(size, size, 1); return sp; };
+  const carGlow = (color, size) => { const sp = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: glowTexture(color), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})),scene); sp.scale.set(size, size, 1); return sp; };
   const playerCar = rigCar(fitModel(models.policeCar, {width: 4.4})), crimCar = rigCar(fitModel(models.getawayCar, {width: 4.2}));
   chaseGroup.add(playerCar, crimCar);
   const flameP = carGlow('#ffb347', 2.6), flameC = carGlow('#ff8a3d', 2.2), redLight = carGlow('#ff3b3b', 1.3), blueLight = carGlow('#3b6bff', 1.3);
@@ -579,7 +580,7 @@ export async function createCatchView({canvas, arch: archOn = false, engine: ini
       observer?.disconnect();
       scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m) for (const mm of Array.isArray(m) ? m : [m]) { mm.map?.dispose?.(); mm.dispose?.(); } });
       officer.dispose(); for (const t of thieves) t.actor.dispose();
-      renderer.dispose(); renderer.forceContextLoss?.();
+      renderer.dispose(); loseContext(renderer);
     },
   };
   return api;

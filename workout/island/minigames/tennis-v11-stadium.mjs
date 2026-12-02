@@ -1,3 +1,4 @@
+import {sceneSpriteQuad} from './leak-fix.mjs';
 /** Tennis v11 stadium dressing: evening sky, lit city blocks and trees, brand-free sponsor boards, floodlight glow and a second, cheap
  * layer of billboard fans between the 3D spectators (about 450 quads = under 1k triangles, no download: every texture is painted
  * on a canvas). It is an upgrade, never a requirement: ?tennisStadium=0, a missing canvas or any error leaves the v7 venue as it was.
@@ -55,7 +56,7 @@ export async function createTennisV11Stadium({T,scene,renderer,hemi,sun,keep,v7,
  // 4. Floodlight glow.
  const gl=canvas(64,64),gx=gl.getContext('2d'),gg=gx.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,244,214,.95)');gg.addColorStop(.3,'rgba(255,226,170,.45)');gg.addColorStop(1,'rgba(255,220,160,0)');gx.fillStyle=gg;gx.fillRect(0,0,64,64);
  const glowTexture=track(new T.CanvasTexture(gl)),glowMaterial=track(new T.SpriteMaterial({map:glowTexture,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
- for(const [x,z] of [[-12,-14],[12,-14],[-12,13],[12,13]]){const s=new T.Sprite(glowMaterial);s.position.set(x,17,z);s.scale.setScalar(9);group.add(s);}
+ for(const [x,z] of [[-12,-14],[12,-14],[-12,13],[12,13]]){const s=sceneSpriteQuad(new T.Sprite(glowMaterial),scene);s.position.set(x,17,z);s.scale.setScalar(9);group.add(s);}
  // 5. Billboard fans between the 3D spectators.
  const slots=fanSlots(v7.spectators),floor=v7.floorOffset??.08;fanCount=slots.length;
  if(slots.length){

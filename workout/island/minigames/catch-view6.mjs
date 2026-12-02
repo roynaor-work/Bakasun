@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {loseContext,LEAK_FIX,sceneSpriteQuad,adoptSceneSprites} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {createActor} from './catch-actors.mjs?v=island-v2-20261107-34';
 import {DATA_VERSION} from '../release.mjs?v=island-v2-20261107-34';
@@ -90,7 +91,7 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
     jobs.push(import('./catch-props7.mjs?v=island-v2-20261107-34').then(m => { P7mod = m; return m.loadProps7({T, version: DATA_VERSION, signal}); }).then(p => { props7 = p; }).catch(() => { props7 = null; }).finally(() => onProgress(++pending.done / pending.total)));
   }
   await Promise.all(jobs);
-  if (signal?.aborted) { renderer.dispose(); throw Error('aborted'); }
+  if (signal?.aborted) { renderer.dispose(); if (LEAK_FIX) loseContext(renderer); throw Error('aborted'); } // v25.11: the aborted load gives its context back
 
   // ----- the street along the track -----
   const S0 = -80, S1 = track.length + 240, world = []; // world = [{obj, s}] for the visibility window
@@ -139,7 +140,7 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
   for (let s = S0 + 6; s < S1; s += 11) {
     const n = Math.round((s - S0) / 11), side = n % 2 ? 1 : -1, d = side * (ROAD_W / 2 + WALK_W - .7), p = track.toWorld(s, d);
     if (n % 3 === 0) { const lamp = fitModel(models.lamp, {height: 5.4}); lamp.position.set(p.x, KERB_H, p.z); keep(lamp, s);
-      if (theme.lamps) { const sp = new T.Sprite(new T.SpriteMaterial({map: lampGlow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})); sp.scale.set(3.6, 3.6, 1); sp.position.set(p.x, 5.3, p.z); keep(sp, s); lamps.push(sp); } }
+      if (theme.lamps) { const sp = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: lampGlow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})),scene); sp.scale.set(3.6, 3.6, 1); sp.position.set(p.x, 5.3, p.z); keep(sp, s); lamps.push(sp); } }
     else if (n % 3 === 1) { const tree = fitModel(models.tree, {height: 6.4}); tree.position.set(p.x, KERB_H, p.z); keep(tree, s); }
     else { const bush = fitModel(models.bush, {width: 2}); bush.position.set(p.x, KERB_H, p.z); keep(bush, s); }
   }
@@ -189,7 +190,7 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
   // ----- cars -----
   const playerCar = rigCar(fitModel(models.policeCar, {width: 4.4})), crimCar = rigCar(fitModel(models.getawayCar, {width: 4.2}));
   scene.add(playerCar, crimCar);
-  const carGlow = (color, size) => { const sp = new T.Sprite(new T.SpriteMaterial({map: glowTexture(color), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})); sp.scale.set(size, size, 1); return sp; };
+  const carGlow = (color, size) => { const sp = sceneSpriteQuad(new T.Sprite(new T.SpriteMaterial({map: glowTexture(color), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false})),scene); sp.scale.set(size, size, 1); return sp; };
   const flameP = carGlow('#ffb347', 2.6), flameC = carGlow('#ff8a3d', 2.2); flameP.position.set(-2.6, .55, 0); flameC.position.set(-2.4, .55, 0);
   const redLight = carGlow('#ff3b3b', 1.4), blueLight = carGlow('#3b6bff', 1.4); redLight.position.set(.2, 1.7, -.35); blueLight.position.set(.2, 1.7, .35);
   playerCar.add(flameP, redLight, blueLight); crimCar.add(flameC);
@@ -239,12 +240,12 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
   const placeOnTrack = (obj, s, d, yawExtra = 0) => { track.toWorld(s, d, tmp2); obj.position.set(tmp2.x, obj.position.y, tmp2.z); obj.rotation.y = track.yawAt(s) + yawExtra; };
 
   let mode = 'chase', phase = 0, fx = null, fx7 = null, bow = null, engine = null, frame = null, skidSpin = 0;
-  import('./catch-tyre-fx.mjs?v=island-v2-20261107-34').then(m => { if (m.createTyreFx && !signal?.aborted) fx = m.createTyreFx({T, scene, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture, blobShadow}}); }).catch(() => { fx = null; });
+  import('./catch-tyre-fx.mjs?v=island-v2-20261107-34').then(m => { if (m.createTyreFx && !signal?.aborted) fx = m.createTyreFx({T, scene, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture, blobShadow}}); adoptSceneSprites(scene); }).catch(() => { fx = null; });
   // v7: nitro orbs, police roadblocks, the tools (spike strip, sticky net, pulse, tracker and helicopter), oil on the thief
-  if (chase.v7?.weapons || chase.v7?.elements) import('./catch-chase-fx7.mjs?v=island-v2-20261107-34').then(m => { if (m.createChaseFx7 && !signal?.aborted && mode === 'chase') fx7 = m.createChaseFx7({T, scene, track, chase, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture, netTexture}, theme, low, props7}); }).catch(() => { fx7 = null; });
+  if (chase.v7?.weapons || chase.v7?.elements) import('./catch-chase-fx7.mjs?v=island-v2-20261107-34').then(m => { if (m.createChaseFx7 && !signal?.aborted && mode === 'chase') fx7 = m.createChaseFx7({T, scene, track, chase, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture, netTexture}, theme, low, props7}); adoptSceneSprites(scene); }).catch(() => { fx7 = null; });
   // v8: the burst of a fire tap (tracers, muzzle flashes, sparks and dust per round); a small kick of the camera per round
   let burst = null;
-  if (burst8) import('./catch-burst8.mjs?v=island-v2-20261107-34').then(m => { if (m.createBurstFx && !signal?.aborted && mode === 'chase') burst = m.createBurstFx({T, scene, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture}, onRound: () => { cam.shake = Math.min(1.6, cam.shake + m.BURST8.shake); }}); }).catch(() => { burst = null; });
+  if (burst8) import('./catch-burst8.mjs?v=island-v2-20261107-34').then(m => { if (m.createBurstFx && !signal?.aborted && mode === 'chase') burst = m.createBurstFx({T, scene, playerCar, crimCar, sparks, dust, gfx: {glowTexture, canvasTexture}, onRound: () => { cam.shake = Math.min(1.6, cam.shake + m.BURST8.shake); }}); adoptSceneSprites(scene); }).catch(() => { burst = null; });
   const hop = {p: 0, c: 0, yP: 0, yC: 0}; // v7 ramps: the drawn nose pitch (damped) and the last height, for the landing puff
 
   function updateChase(dt) {
@@ -343,7 +344,7 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
     try {
       const m = await import('./catch-bow-view.mjs?v=island-v2-20261107-34');
       bow = m.createBowStage({T, scene, camera, models, officer, thieves, frame: fr, track, balance, level, stage, engine: eng, sparks, dust, gfx: {glowTexture, canvasTexture, blobShadow, starTexture, fitModel}, theme});
-      bow.bind?.(eng); bow.enter?.();
+      bow.bind?.(eng); bow.enter?.(); adoptSceneSprites(scene);
     } catch (err) { bow = null; bowFallback = makeFallbackBow(eng, fr); }
   }
   /** Until catch-bow-view.mjs exists: a first-person look down the street with the thief and a plain net. */
@@ -395,7 +396,7 @@ export async function createCatchView6({canvas, balance, stage = 1, chase, quali
       observer?.disconnect(); bow?.dispose?.(); bowFallback?.dispose?.(); fx?.dispose?.(); fx7?.dispose?.(); burst?.dispose?.();
       scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m) for (const mm of Array.isArray(m) ? m : [m]) { mm.map?.dispose?.(); mm.dispose?.(); } });
       officer?.dispose(); for (const t of thieves) t.actor.dispose(); props7?.dispose?.();
-      renderer.dispose(); renderer.forceContextLoss?.();
+      renderer.dispose(); loseContext(renderer);
     },
   };
   return api;

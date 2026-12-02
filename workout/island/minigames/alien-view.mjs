@@ -1,7 +1,7 @@
 import {wingVisible} from './alien-v10-draw.mjs';
 import {alienV13Enabled,V13_SHIP_URL,fitScale} from './alien-v13.mjs';
 import * as T from '../vendor/three.module.js';
-import {ownSpriteQuad} from './leak-fix.mjs';
+import {ownSpriteQuad,loseContext} from './leak-fix.mjs';
 import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-34';
 import {alienModelSpecs,alienAppearance} from './alien-assets.mjs';
 import {alienEnvironment} from './ultra-alien-environment.mjs';
@@ -77,7 +77,7 @@ export function createAlienView(ctx,model,adapters={}){
   for(const g of ownedG)g.dispose();for(const m of ownedM)m.dispose();for(const t of fallbackTextures)t.dispose();
   fallbackPlayer?.material.map.dispose();for(const i of impostors)if(i){i.material.dispose();i.texture.dispose();}
   if(ship13){ship13.wrap.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [].concat(o.material||[]))m.dispose();}});ship13=null;model.shipV13=false;}ship13Loader?.dispose();ship13Loader=null;
-  enemyShields.dispose();scene.clear();player.clear();wingModels.length=0;entities.clear();renderer.dispose();renderer.forceContextLoss();surface.width=surface.height=0;
+  enemyShields.dispose();scene.clear();player.clear();wingModels.length=0;entities.clear();renderer.dispose();loseContext(renderer);surface.width=surface.height=0;
  }
  function lost(e){e.preventDefault();failed=true;dispose();}surface.addEventListener('webglcontextlost',lost);resize();
  function entryFor(a,live){

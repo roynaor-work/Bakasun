@@ -1,4 +1,5 @@
 import * as T from '../vendor/three.module.js';
+import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {createRacingScenery} from './racing-scenery.mjs?v=island-v2-20261107-34';
 import {createRacingEffects} from './racing-effects.mjs?v=island-v2-20261107-34';
@@ -298,6 +299,6 @@ const FORMULA_CARS=3; // the player and the two nearest rivals; the other cars k
   if(lookOn){blurMaterial.opacity=Math.min(.5,Math.max(0,(player.speed-14)/50));speedLines?.update(dt,player.speed/45,player.boosting);}
   formulaAll?.update(camera,data,dt);pitCrew?.update(state,dt);renderer.info.reset();renderer.render(scene,camera);
  }
- function dispose(){if(disposed)return;disposed=true;observer?.disconnect();sun.shadow.dispose();scenery.dispose();effects.dispose();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const r of resources)r.dispose?.();resources.clear();renderer.renderLists.dispose();renderer.dispose();renderer.forceContextLoss();}
+ function dispose(){if(disposed)return;disposed=true;observer?.disconnect();sun.shadow.dispose();scenery.dispose();effects.dispose();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const r of resources)r.dispose?.();resources.clear();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);}
  return {render,observeFrame,dispose,obstacles:()=>obstacles.map(o=>({...o})),setStartLamps(n){gantry?.light(n,night);},kick(a=.5){shakeA=.3+Math.max(0,Math.min(1,a))*.5;shakeT=.28;},metrics:()=>({mode:'webgl',quality,frames,frameMilliseconds,cameraBad,cameraFinite:Number.isFinite(camera.position.x+camera.position.y+camera.position.z),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,countsIncludeShadowPasses:true,shadowsEnabled:renderer.shadowMap.enabled,visibleTrees:foliageParts[0]?.inst.count||0,treeLimit:[28,18,10][quality],scenery:scenery.metrics(),effects:effects.metrics(),crashAssets,gantry:gantry?gantry.metrics():null,f1:f1Look?.metrics?.()||null,envV2:envV2?.metrics()||null,envV3:envV3?.metrics()||null,v7:{enabled:v7On,active:!!v7,reason:v7Reason,lods:cars.map(c=>c.v7?c.v7.lod:-1),spectators:v7?{visible:v7.parts.crowd.visible,capacity:v7.parts.crowd.capacity,triangles:Math.round(v7.parts.crowd.triangles())}:null},modelLoaded,carAsset:carAssetName,vegetationLoaded:!!treeAsset,failures,formulaAll:formulaAll?.metrics()||null,pitCrew:pitCrew?.metrics()||null,disposed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures})};
 }

@@ -1,5 +1,6 @@
 import {loadAlpineFeel,createAlpineFeel} from './alpine-feel.mjs';
 import * as THREE from '../vendor/three.module.js';
+import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js?v=island-v2-20261107-34';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=island-v2-20261107-34';
 import {createAlpineVfx,inertAlpineVfx} from './alpine-vfx.mjs';
@@ -77,7 +78,7 @@ export async function createSkiView(host, {canvas, modelUrl = new URL('../design
     // This await precedes course/actor construction. The complete scene
     // disposer below is not initialized yet, so release the boot resources.
     env?.dispose();for(const m of [snow,ice,navy,orange,white,stone,green,red,gold,...trackMats])m.dispose();
-    envTarget.dispose();renderer.renderLists.dispose();renderer.dispose();renderer.forceContextLoss();
+    envTarget.dispose();renderer.renderLists.dispose();renderer.dispose();loseContext(renderer);
     if(!canvas)renderer.domElement.remove();
     throw error;
   }
@@ -661,7 +662,7 @@ export async function createSkiView(host, {canvas, modelUrl = new URL('../design
     themeLayers?.dispose();disposeBackplate?.();if(ghostRider)leagueLook?.disposeGhost(ghostRider.root);
     vfx?.dispose();gltf?.dispose();scene.background?.dispose?.();scenery.dispose();art.dispose();envRig?.dispose();env?.dispose();designWorld.dispose();contactTex.dispose();granite.dispose();
     for (const m of [...treeMeshes, flagPole, flagCloth, coins]) m.dispose?.();
-    sun.shadow.map?.dispose();envTarget.dispose(); renderer.renderLists.dispose(); renderer.dispose();renderer.forceContextLoss();
+    sun.shadow.map?.dispose();envTarget.dispose(); renderer.renderLists.dispose(); renderer.dispose();loseContext(renderer);
     if (!canvas) renderer.domElement.remove();
   }
   /** Dev/perf audit: triangles the GPU processes per frame by category (perf tags on objects),

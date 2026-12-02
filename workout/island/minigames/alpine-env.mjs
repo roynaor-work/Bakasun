@@ -2,6 +2,7 @@ import {decalCorners} from './alpine-arrows.mjs';
 import * as T from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
+import {sceneSpriteQuad} from './leak-fix.mjs';
 
 /** Alpine Rush environments from design/alpine-v5: sunset, fog and floodlit night.
  * Everything here is optional dressing. loadAlpineEnv() resolves to null when the environment, its first background,
@@ -173,7 +174,7 @@ export function createEnvRig(scene, env, {course, deckEdge, terrainY, place, wor
   function spriteEffect(atlas, max) {
     if (!atlas) return null; const {meta, tex} = atlas, sprites = [], duration = reduced ? .15 : meta.durationSeconds, base = meta.sizeMeters?.[0] ?? 1.5;
     for (let i = 0; i < max; i++) {
-      const map = tex.clone(); map.needsUpdate = true; const material = new T.SpriteMaterial({map, transparent: true, depthWrite: false, depthTest: true}), sprite = new T.Sprite(material);
+      const map = tex.clone(); map.needsUpdate = true; const material = new T.SpriteMaterial({map, transparent: true, depthWrite: false, depthTest: true}), sprite = sceneSpriteQuad(new T.Sprite(material),scene);
       sprite.center.set(meta.pivot?.[0] ?? .5, 1 - (meta.pivot?.[1] ?? .8)); sprite.visible = false; sprite.frustumCulled = false; register(sprite, 'effects'); sprites.push({sprite, material, map, age: Infinity});
     }
     const setFrame = (p, index) => { const [u0, v0, u1, v1] = meta.frames[Math.max(0, Math.min(meta.frames.length - 1, index))].uv; p.map.repeat.set(u1 - u0, v1 - v0); p.map.offset.set(u0, v0); };
