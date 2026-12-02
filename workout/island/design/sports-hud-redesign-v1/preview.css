@@ -1,0 +1,171 @@
+/* Gallery only. Nothing in this file is needed by either game. */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, Arial, sans-serif;
+  color: #f6f9fb;
+  background: #101b26;
+  --gallery-muted: #bdcfdb;
+  --gallery-accent: #c5f1b4;
+  --gallery-seam: #344b5a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.gallery-sprite { position: absolute; pointer-events: none; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-block-end: 1px solid #435967;
+  background: radial-gradient(ellipse at 18% 74%, #274c50, transparent 66%), #162736;
+}
+.hero-inner {
+  width: min(100%, 892px);
+  min-height: 223px;
+  margin-inline: auto;
+  padding: 39px 24px 37px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.section-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--gallery-accent);
+  font-size: .9rem;
+  font-weight: 650;
+}
+.section-name::before { content: ""; width: 19px; height: 2px; background: currentColor; }
+.hero h1 {
+  margin: 9px 0 5px;
+  font-size: clamp(2.15rem, 5.9vw, 4.1rem);
+  line-height: 1.09;
+  letter-spacing: -.06em;
+}
+.hero-description { margin: 12px 0 0; font-size: 1.075rem; color: var(--gallery-muted); }
+.hero-art {
+  position: relative;
+  flex: 0 0 158px;
+  height: 118px;
+  color: #9bcbbe;
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 13px 1px 5px;
+  border: 1px solid #759f9b;
+  border-radius: 16px;
+  transform: rotate(-12deg);
+}
+.hero-art .sh-icon { position: absolute; width: 70px; height: 70px; stroke-width: 1.1; }
+.hero-art .sh-icon:first-child { left: 79px; top: 1px; color: #ffce87; transform: rotate(23deg); }
+.hero-art .sh-icon:last-child { left: 9px; top: 45px; color: #c6f1bc; transform: rotate(-18deg); }
+.comparison { margin: 0 auto; width: 100%; }
+.scenes {
+  width: min(100%, 892px);
+  min-inline-size: 0;
+  padding: 0 24px;
+  margin: 28px auto 22px;
+  border: 0;
+}
+.scenes legend { margin: 0 0 9px; padding: 0; font-size: .95rem; font-weight: 700; }
+.scene-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.scene-options label { position: relative; }
+.scene-options input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.scene-options span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border: 1px solid #667d90;
+  border-radius: 8px;
+  background: #182a39;
+  color: #ebf1f5;
+  font-size: .875rem;
+  font-weight: 650;
+  pointer-events: none;
+}
+.scene-options span .sh-icon { width: 20px; height: 20px; }
+.scene-options input:checked + span { background: var(--gallery-accent); color: #1a3328; border-color: var(--gallery-accent); }
+.scene-options input:focus-visible + span { outline: 2px solid #f9fcff; outline-offset: 3px; }
+.directions {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 844px;
+  margin-inline: auto;
+}
+.direction {
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--gallery-seam);
+  border-radius: 14px;
+  background: #182a37;
+}
+.direction-head {
+  min-height: 81px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+}
+.direction-head h2 { margin: 0; font-size: 1.37rem; letter-spacing: -.035em; }
+.direction-head p { margin: 3px 0 0; color: var(--gallery-muted); font-size: .9rem; }
+.direction-choice {
+  border: 1px solid #659677;
+  border-radius: 20px;
+  padding: 5px 11px;
+  color: var(--gallery-accent);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.sh-scene {
+  position: relative;
+  display: none;
+  width: 100%;
+  aspect-ratio: 844 / 390;
+  min-height: 350px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #293e51 url("art/court.svg") center / cover no-repeat;
+}
+.sh-scene[data-scene^="soccer"] { background-color: #294c45; background-image: url("art/pitch.svg"); }
+.comparison:has(#hoops-live:checked) [data-scene="hoops-live"],
+.comparison:has(#hoops-shot:checked) [data-scene="hoops-shot"],
+.comparison:has(#soccer-live:checked) [data-scene="soccer-live"],
+.comparison:has(#soccer-shot:checked) [data-scene="soccer-shot"] { display: block; }
+.gallery-footer {
+  max-width: 892px;
+  margin: 0 auto;
+  padding: 18px 24px 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--gallery-muted);
+  font-size: .875rem;
+}
+.gallery-footer p { margin: 0; }
+.gallery-footer a { color: var(--gallery-accent); text-underline-offset: 3px; }
+@media (min-width: 1560px) {
+  .directions { max-width: min(calc(100% - 48px), 2568px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .scene-options { grid-template-columns: 1fr 1fr; }
+  .hero-art { flex-basis: 75px; transform: scale(.7); transform-origin: left center; }
+  .hero-art .sh-icon:first-child { left: 36px; }
+  .direction { border-radius: 0; }
+}

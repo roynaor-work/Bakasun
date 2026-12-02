@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>ממשק הספורט של האי</title>
+  <link rel="stylesheet" href="hud.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg width="0" height="0" class="gallery-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sh-pause" viewBox="0 0 32 32">
+    <rect x="8" y="6" width="5" height="20" rx="1.5" fill="currentColor" stroke="none"/>
+    <rect x="19" y="6" width="5" height="20" rx="1.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-clock" viewBox="0 0 32 32">
+    <circle cx="16" cy="17" r="11"/><path d="M16 11v6l4 2M12 2h8"/>
+  </symbol>
+  <symbol id="sh-shotclock" viewBox="0 0 32 32">
+    <path d="M8 4h16M8 28h16M10 4v5l6 7-6 7v5M22 4v5l-6 7 6 7v5M12 24h8"/>
+  </symbol>
+  <symbol id="sh-hoops" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="12"/><path d="M7.5 7.5l17 17m0-17-17 17M14 4.2c6 7.2 6.9 16.4 14 11M4.2 14c7.2 6 16.4 6.9 11 14"/>
+  </symbol>
+  <symbol id="sh-soccer" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="12"/><path d="m16 10 5.7 4.2-2.2 6.6h-7l-2.2-6.6z" fill="currentColor"/><path d="M16 10V4m5.7 10.2 5.5-1.8m-7.7 8.4 3.5 4.9m-10.5-4.9-3.5 4.9m1.3-11.5-5.5-1.8"/>
+  </symbol>
+  <symbol id="sh-hoop" viewBox="0 0 32 32">
+    <path d="M4 7V4h24v10h-5M10 13h12m-12 0 2 12h8l2-12m-11 0 9 12m1-12-9 12"/><ellipse cx="16" cy="13" rx="9" ry="2.5"/>
+  </symbol>
+  <symbol id="sh-boot" viewBox="0 0 32 32">
+    <path d="M5 9h9l3 8 8 2a3 3 0 0 1 0 6H5zM6 20h9M9 25v3m12-3v3M13 12l4-1m-2 5 4-1"/>
+  </symbol>
+  <symbol id="sh-pass" viewBox="0 0 32 32">
+    <path d="M5 21h5a5 5 0 0 0 5-5 5 5 0 0 1 5-5h7m-6-6 6 6-6 6"/><circle cx="5" cy="21" r="2.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-bolt" viewBox="0 0 32 32">
+    <path d="M18 3 7 18h8l-1 11 11-16h-8z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-switch" viewBox="0 0 32 32">
+    <path d="M5 11h22m-5-5 5 5-5 5M27 21H5m5-5-5 5 5 5"/>
+  </symbol>
+  <symbol id="sh-loft" viewBox="0 0 32 32">
+    <path d="M4 25C8 11 14 6 24 8m-6-4 7 4-4 7"/><circle cx="10" cy="25" r="2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-spin" viewBox="0 0 32 32">
+    <path d="M24 20a9 9 0 1 0-5 4m0-6v7h7"/><circle cx="16" cy="15" r="2.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-lock" viewBox="0 0 32 32">
+    <rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14V9a5 5 0 0 1 10 0v5m-5 5v3"/>
+  </symbol>
+  <symbol id="sh-alert" viewBox="0 0 32 32">
+    <path d="m16 4 13 23H3zM16 12v7m0 4v.2"/>
+  </symbol>
+  <symbol id="sh-aim" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="10"/><path d="M16 3v7m0 12v7M3 16h7m12 0h7"/><circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-vector" viewBox="0 0 32 32">
+    <path d="m16 5 8 21-8-4-8 4z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="sh-stick" viewBox="0 0 32 32">
+    <path d="M16 3v9m0 8v9M3 16h9m8 0h9m-17-9 4-4 4 4m-8 18 4 4 4-4M7 12l-4 4 4 4m18-8 4 4-4 4"/>
+  </symbol>
+  <symbol id="sh-flag" viewBox="0 0 32 32">
+    <path d="M8 28V5m0 1c6-5 10 5 17 1v12c-7 4-11-6-17-1"/>
+  </symbol>
+  <symbol id="sh-timeout" viewBox="0 0 32 32">
+    <path d="M7 10h18M16 10v15M5 5h22"/>
+  </symbol>
+  <symbol id="sh-spark" viewBox="0 0 32 32">
+    <path d="m16 3 2.8 9.2L28 16l-9.2 3.2L16 29l-3.2-9.8L4 16l8.8-3.8z"/>
+  </symbol>
+  <symbol id="sh-block" viewBox="0 0 32 32">
+    <path d="M16 29 5 22V9l11-5 11 5v13zM11 17l3 3 7-8"/>
+  </symbol>
+  <symbol id="sh-steal" viewBox="0 0 32 32">
+    <circle cx="22" cy="9" r="4"/><path d="M4 16h16m-5-5 5 5-5 5M7 22h7M4 27h8"/>
+  </symbol>
+  <symbol id="sh-fake" viewBox="0 0 32 32">
+    <path d="M9 26V12m-5 5 5-5 5 5M15 9h11m-5-5 5 5-5 5"/><circle cx="23" cy="24" r="3"/>
+  </symbol>
+  <symbol id="sh-slide" viewBox="0 0 32 32">
+    <circle cx="10" cy="11" r="3"/><path d="m8 17 7 4 6-2 7 2M4 26h25m-10-3-4 3"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="section-name">האי שלי · כדורסל וכדורגל</p>
+      <h1>ממשק הספורט של האי</h1>
+      <p class="hero-description">ארבעה מצבי משחק, שלוש הצעות לאותו מסך</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="sh-icon"><use href="#sh-hoops"/></svg>
+      <svg class="sh-icon"><use href="#sh-soccer"/></svg>
+    </div>
+  </div>
+</header>
+<main class="comparison">
+  <fieldset class="scenes">
+    <legend>מצב להשוואה</legend>
+    <div class="scene-options">
+<label><input type="radio" id="hoops-live" name="scene" value="hoops-live" checked><span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-hoops"/></svg>כדורסל · הגנה</span></label>
+<label><input type="radio" id="hoops-shot" name="scene" value="hoops-shot"><span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-hoops"/></svg>כדורסל · תזמון זריקה</span></label>
+<label><input type="radio" id="soccer-live" name="scene" value="soccer-live"><span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-soccer"/></svg>כדורגל · הגנה</span></label>
+<label><input type="radio" id="soccer-shot" name="scene" value="soccer-shot"><span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-soccer"/></svg>כדורגל · בעיטה חופשית</span></label>
+    </div>
+  </fieldset>
+  <div class="directions">
+<article class="direction" aria-labelledby="direction-arena">
+  <div class="direction-head">
+    <div><h2 id="direction-arena">לוח הזירה</h2><p>תוצאה גדולה במרכז ומד צמוד לאשכול הפעולות</p></div><span class="direction-choice">מומלץ</span>
+  </div>
+  <div class="sh-scene" data-scene="hoops-live">
+  <div class="sh-hud" data-sport="hoops" data-direction="arena" dir="rtl"
+       role="group" aria-label="כדורסל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 1 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">18</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 2 מתוך 4"><i data-step="done"></i><i data-step="current"></i><i data-step="next"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:34</bdi></span>
+    <span class="sh-shotclock" data-low="false" role="group" aria-label="שעון זריקה, 16 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-shotclock"/></svg><bdi dir="ltr">16</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">21</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:76%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" data-ready="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:35%"></i></span></span>
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="חסימה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-block"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="hoops-shot">
+  <div class="sh-hud" data-sport="hoops" data-direction="arena" dir="rtl"
+       role="group" aria-label="כדורסל · תזמון זריקה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 3 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">24</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 4 מתוך 4"><i data-step="done"></i><i data-step="done"></i><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">00:41</bdi></span>
+    <span class="sh-shotclock" data-low="true" role="group" aria-label="שעון זריקה, 4 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-alert"/></svg><bdi dir="ltr">04</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">23</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="28" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:28%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-ready="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:100%"></i></span></span>
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="timing">
+  <span class="sh-aim" role="img" aria-label="כיוון אל הסל, באלכסון ימינה למעלה" style="--sh-angle:46deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="תזמון שחרור הזריקה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" aria-valuetext="בתוך חלון השחרור המדויק" style="--sh-value:76%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-zone sh-zone-good" style="--sh-start:60%;--sh-span:32%"></i><i class="sh-zone sh-zone-ideal" style="--sh-start:71%;--sh-span:11%"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:76"/>
+      <circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-60"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-64"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-68"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-72"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-76"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-80"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-84"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-88"/><circle class="sh-arc-ideal" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:11;--sh-arc-start:-71"/>
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:273.6deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="זריקה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-hoop"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הצלבה או סיבוב"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spin"/></svg></button><button type="button" class="sh-button sh-extra" data-hit="extra" aria-label="הטעיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-fake"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-live">
+  <div class="sh-hud" data-sport="soccer" data-direction="arena" dir="rtl"
+       role="group" aria-label="כדורגל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">1</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 1 מתוך 2"><i data-step="current"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">01:24</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">0</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="83" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:83%"></i></span>
+  </span>
+
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="גלישה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-slide"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-shot">
+  <div class="sh-hud" data-sport="soccer" data-direction="arena" dir="rtl"
+       role="group" aria-label="כדורגל · בעיטה חופשית">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 2 מתוך 2"><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:54</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט, ספרינט נעול" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0" data-locked="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:0%"></i></span>
+  </span>
+
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="power">
+  <span class="sh-aim" role="img" aria-label="כיוון הבעיטה, באלכסון שמאלה למעלה" style="--sh-angle:-54deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="עוצמת בעיטה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="68" style="--sh-value:68%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:68"/>
+
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:244.8deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="בעיטה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-boot"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט לא זמין" aria-disabled="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הגבהה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-loft"/></svg></button></div>
+  </div>
+</div>
+</article>
+<article class="direction" aria-labelledby="direction-line">
+  <div class="direction-head">
+    <div><h2 id="direction-line">קו המגרש</h2><p>לוח רחב ונמוך ומד אופקי בתחתית המגרש</p></div>
+  </div>
+  <div class="sh-scene" data-scene="hoops-live">
+  <div class="sh-hud" data-sport="hoops" data-direction="line" dir="rtl"
+       role="group" aria-label="כדורסל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 1 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">18</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 2 מתוך 4"><i data-step="done"></i><i data-step="current"></i><i data-step="next"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:34</bdi></span>
+    <span class="sh-shotclock" data-low="false" role="group" aria-label="שעון זריקה, 16 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-shotclock"/></svg><bdi dir="ltr">16</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">21</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:76%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" data-ready="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:35%"></i></span></span>
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="חסימה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-block"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="hoops-shot">
+  <div class="sh-hud" data-sport="hoops" data-direction="line" dir="rtl"
+       role="group" aria-label="כדורסל · תזמון זריקה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 3 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">24</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 4 מתוך 4"><i data-step="done"></i><i data-step="done"></i><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">00:41</bdi></span>
+    <span class="sh-shotclock" data-low="true" role="group" aria-label="שעון זריקה, 4 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-alert"/></svg><bdi dir="ltr">04</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">23</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="28" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:28%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-ready="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:100%"></i></span></span>
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="timing">
+  <span class="sh-aim" role="img" aria-label="כיוון אל הסל, באלכסון ימינה למעלה" style="--sh-angle:46deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="תזמון שחרור הזריקה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" aria-valuetext="בתוך חלון השחרור המדויק" style="--sh-value:76%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-zone sh-zone-good" style="--sh-start:60%;--sh-span:32%"></i><i class="sh-zone sh-zone-ideal" style="--sh-start:71%;--sh-span:11%"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:76"/>
+      <circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-60"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-64"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-68"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-72"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-76"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-80"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-84"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-88"/><circle class="sh-arc-ideal" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:11;--sh-arc-start:-71"/>
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:273.6deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="זריקה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-hoop"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הצלבה או סיבוב"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spin"/></svg></button><button type="button" class="sh-button sh-extra" data-hit="extra" aria-label="הטעיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-fake"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-live">
+  <div class="sh-hud" data-sport="soccer" data-direction="line" dir="rtl"
+       role="group" aria-label="כדורגל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">1</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 1 מתוך 2"><i data-step="current"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">01:24</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">0</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="83" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:83%"></i></span>
+  </span>
+
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="גלישה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-slide"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-shot">
+  <div class="sh-hud" data-sport="soccer" data-direction="line" dir="rtl"
+       role="group" aria-label="כדורגל · בעיטה חופשית">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 2 מתוך 2"><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:54</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט, ספרינט נעול" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0" data-locked="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:0%"></i></span>
+  </span>
+
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="power">
+  <span class="sh-aim" role="img" aria-label="כיוון הבעיטה, באלכסון שמאלה למעלה" style="--sh-angle:-54deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="עוצמת בעיטה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="68" style="--sh-value:68%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:68"/>
+
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:244.8deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="בעיטה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-boot"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט לא זמין" aria-disabled="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הגבהה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-loft"/></svg></button></div>
+  </div>
+</div>
+</article>
+<article class="direction" aria-labelledby="direction-pulse">
+  <div class="direction-head">
+    <div><h2 id="direction-pulse">טבעות קצב</h2><p>לוח צר ומד מעגלי לצד כפתור הפעולה</p></div>
+  </div>
+  <div class="sh-scene" data-scene="hoops-live">
+  <div class="sh-hud" data-sport="hoops" data-direction="pulse" dir="rtl"
+       role="group" aria-label="כדורסל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 1 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">18</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 2 מתוך 4"><i data-step="done"></i><i data-step="current"></i><i data-step="next"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:34</bdi></span>
+    <span class="sh-shotclock" data-low="false" role="group" aria-label="שעון זריקה, 16 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-shotclock"/></svg><bdi dir="ltr">16</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">21</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:76%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" data-ready="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:35%"></i></span></span>
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="חסימה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-block"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="hoops-shot">
+  <div class="sh-hud" data-sport="hoops" data-direction="pulse" dir="rtl"
+       role="group" aria-label="כדורסל · תזמון זריקה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי, 3 עבירות, מחזיקה בכדור"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">24</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+  <div class="sh-period" role="img" aria-label="רבע 4 מתוך 4"><i data-step="done"></i><i data-step="done"></i><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">00:41</bdi></span>
+    <span class="sh-shotclock" data-low="true" role="group" aria-label="שעון זריקה, 4 שניות"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-alert"/></svg><bdi dir="ltr">04</bdi></span>
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה, 2 עבירות"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">23</bdi><span class="sh-team-state" aria-hidden="true"><i class="sh-possession" data-active="false"></i><i data-used="true"></i><i data-used="true"></i><i data-used="false"></i><i data-used="false"></i><i data-used="false"></i></span></span>
+</div>
+    <button type="button" class="sh-button sh-timeout" data-hit="timeout" aria-label="פסק זמן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-timeout"/></svg></button>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="28" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:28%"></i></span>
+  </span>
+  <span class="sh-special-status" role="meter" aria-label="מהלך מיוחד" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-ready="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spark"/></svg><span class="sh-status-track"><i style="--sh-value:100%"></i></span></span>
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="timing">
+  <span class="sh-aim" role="img" aria-label="כיוון אל הסל, באלכסון ימינה למעלה" style="--sh-angle:46deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="תזמון שחרור הזריקה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="76" aria-valuetext="בתוך חלון השחרור המדויק" style="--sh-value:76%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-zone sh-zone-good" style="--sh-start:60%;--sh-span:32%"></i><i class="sh-zone sh-zone-ideal" style="--sh-start:71%;--sh-span:11%"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:76"/>
+      <circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-60"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-64"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-68"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-72"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-76"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-80"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-84"/><circle class="sh-arc-good" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:1.5;--sh-arc-start:-88"/><circle class="sh-arc-ideal" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:11;--sh-arc-start:-71"/>
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:273.6deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="זריקה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-hoop"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הצלבה או סיבוב"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-spin"/></svg></button><button type="button" class="sh-button sh-extra" data-hit="extra" aria-label="הטעיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-fake"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-live">
+  <div class="sh-hud" data-sport="soccer" data-direction="pulse" dir="rtl"
+       role="group" aria-label="כדורגל · הגנה">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">1</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 1 מתוך 2"><i data-step="current"></i><i data-step="next"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">01:24</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">0</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="83" data-locked="false"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:83%"></i></span>
+  </span>
+
+</div>
+
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="גלישה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-slide"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="חטיפה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-steal"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-bolt"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="החלפת שחקן"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-switch"/></svg></button></div>
+  </div>
+</div>
+<div class="sh-scene" data-scene="soccer-shot">
+  <div class="sh-hud" data-sport="soccer" data-direction="pulse" dir="rtl"
+       role="group" aria-label="כדורגל · בעיטה חופשית">
+    <button type="button" class="sh-button sh-pause" data-hit="pause" aria-label="השהיה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pause"/></svg></button>
+    <div class="sh-board" data-box="board" role="group" aria-label="לוח תוצאות">
+  <span class="sh-team sh-home" role="group" aria-label="הקבוצה שלי"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+  <div class="sh-period" role="img" aria-label="מחצית 2 מתוך 2"><i data-step="done"></i><i data-step="current"></i></div>
+  <div class="sh-clockline">
+    <span class="sh-clock" role="group" aria-label="שעון משחק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-clock"/></svg><bdi dir="ltr">02:54</bdi></span>
+
+  </div>
+  <span class="sh-team sh-away" role="group" aria-label="הקבוצה היריבה"><i class="sh-team-mark" aria-hidden="true"></i><bdi class="sh-score" dir="ltr">2</bdi></span>
+</div>
+    <div class="sh-objective" data-box="objective" role="group" aria-label="שלב 3, יעד 1 מתוך 2"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-flag"/></svg><bdi dir="ltr">3</bdi><span aria-hidden="true"></span><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><bdi dir="ltr">1/2</bdi></div>
+    <div class="sh-status" data-box="status">
+  <span class="sh-energy" role="meter" aria-label="סיבולת ספרינט, ספרינט נעול" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0" data-locked="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg>
+    <span class="sh-status-track"><i style="--sh-value:0%"></i></span>
+  </span>
+
+</div>
+    <div class="sh-gauge" data-box="gauge" data-kind="power">
+  <span class="sh-aim" role="img" aria-label="כיוון הבעיטה, באלכסון שמאלה למעלה" style="--sh-angle:-54deg">
+    <svg class="sh-icon sh-reticle" aria-hidden="true" focusable="false"><use href="#sh-aim"/></svg><svg class="sh-icon sh-vector" aria-hidden="true" focusable="false"><use href="#sh-vector"/></svg>
+  </span>
+  <span class="sh-gauge-meter" role="meter" aria-label="עוצמת בעיטה" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="68" style="--sh-value:68%">
+    <span class="sh-linear" aria-hidden="true"><i class="sh-track"></i><i class="sh-marker"></i></span>
+    <svg class="sh-ring" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <circle class="sh-arc-edge" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-track" cx="30" cy="30" r="21"/>
+      <circle class="sh-arc-fill" cx="30" cy="30" r="21" pathLength="100" style="--sh-arc-length:68"/>
+
+      <path class="sh-arc-marker" d="m30 4 5 5-5 5-5-5z" style="--sh-ring-angle:244.8deg"/>
+    </svg>
+  </span>
+</div>
+    <button type="button" class="sh-button sh-joystick" data-hit="joystick" aria-label="תנועה, ג׳ויסטיק"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-stick"/></svg></button>
+    <div class="sh-actions" role="group" aria-label="פעולות"><button type="button" class="sh-button sh-primary" data-hit="primary" aria-label="בעיטה" data-held="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-boot"/></svg></button><button type="button" class="sh-button sh-secondary" data-hit="secondary" aria-label="מסירה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-pass"/></svg></button><button type="button" class="sh-button sh-sprint" data-hit="sprint" aria-label="ספרינט לא זמין" aria-disabled="true"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-lock"/></svg></button><button type="button" class="sh-button sh-utility" data-hit="utility" aria-label="הגבהה"><svg class="sh-icon" aria-hidden="true" focusable="false"><use href="#sh-loft"/></svg></button></div>
+  </div>
+</div>
+</article>
+  </div>
+  <footer class="gallery-footer">
+    <p>הדמיה בלבד. הכפתורים מציגים את מיקומי המגע והפעולות במשחק.</p>
+    <a href="REPORT.md">דוח המדידות</a>
+  </footer>
+</main>
+</body>
+</html>

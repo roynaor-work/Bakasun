@@ -1,0 +1,491 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "version": "island-v2-20261107-34",
+  "browser": "151.0.7922.173",
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "hasTouch": true,
+  "physicalDevice": false,
+  "audit": "da0b34955f30f83622b05740d2e8640903958429",
+  "games": {
+    "soccer": {
+      "method": "production running frame, approximately 1.6 wall seconds after start",
+      "wasm": "undefined",
+      "touch": 1,
+      "nodes": [
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "secondary-button game-pause",
+          "action": "game-pause",
+          "rect": [
+            12,
+            12,
+            56,
+            56
+          ],
+          "clipped": [
+            12,
+            12,
+            56,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "",
+          "classes": "soccer-scoreboard",
+          "action": null,
+          "rect": [
+            76,
+            12,
+            260.69,
+            42
+          ],
+          "clipped": [
+            76,
+            12,
+            260.69,
+            0
+          ],
+          "centerHit": false,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "",
+          "classes": "soccer-stick-pad",
+          "action": null,
+          "rect": [
+            0,
+            132.61,
+            388.23,
+            257.39
+          ],
+          "clipped": [
+            0,
+            132.61,
+            388.23,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "joystick",
+          "classes": "soccer-joystick",
+          "action": null,
+          "rect": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "clipped": [
+            12,
+            274,
+            104,
+            0
+          ],
+          "centerHit": false,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "shoot",
+          "classes": "primary-button",
+          "action": "shoot",
+          "rect": [
+            752,
+            298,
+            80,
+            80
+          ],
+          "clipped": [
+            752,
+            298,
+            80,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "pass",
+          "classes": "secondary-button",
+          "action": "pass",
+          "rect": [
+            680,
+            314,
+            64,
+            64
+          ],
+          "clipped": [
+            680,
+            314,
+            64,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "sprint",
+          "classes": "secondary-button soccer-sprint",
+          "action": "sprint",
+          "rect": [
+            752,
+            226,
+            80,
+            64
+          ],
+          "clipped": [
+            752,
+            226,
+            80,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "soccer-switch",
+          "classes": "secondary-button soccer-swap",
+          "action": null,
+          "rect": [
+            608,
+            314,
+            64,
+            64
+          ],
+          "clipped": [
+            608,
+            314,
+            64,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        }
+      ],
+      "typography": {
+        "score": {
+          "selector": ".soccer-score bdi",
+          "size": 25,
+          "digits": "tabular-nums"
+        },
+        "clock": {
+          "selector": ".soccer-clock",
+          "size": 16,
+          "digits": "tabular-nums"
+        },
+        "period": {
+          "selector": ".soccer-half",
+          "size": 12,
+          "digits": "tabular-nums"
+        }
+      },
+      "nativeDecoded": [
+        {
+          "source": "/workout/island/design/models/soccer-goal.glb",
+          "sha256": "d3254bc4386dd68c8016a1ce1e2dace8bd9cf43bee96d1bc4838ebfa0f18f7c4"
+        },
+        {
+          "source": "/workout/island/assets/soccer-v6/goals.glb",
+          "sha256": "fdd9487bfd4ad08e7edb3b2b1beff6178609b5d62ebc7a09e7d6c0b7b2aa8be7"
+        },
+        {
+          "source": "/workout/island/design/models/soccer-ball.glb",
+          "sha256": "a1fefe6f0cb4d75a6914ea945f157d07e9563f47331594e86c7f1ac90ad46b3d"
+        },
+        {
+          "source": "/workout/island/assets/soccer-v8/stadium-lod2.glb",
+          "sha256": "e94a93b676287718ed5c77d46d451a0bb83bcc25a273905b49daec277bf56999"
+        },
+        {
+          "source": "/workout/island/assets/soccer-v8/stadium-lod1.glb",
+          "sha256": "037bb0d8ed06d3be16490964719d66700089d25611581231a054a68f03799026"
+        },
+        {
+          "source": "/workout/island/assets/soccer-v8/stadium-lod0.glb",
+          "sha256": "1569026cf7ddbd1222102f890dff11bc179aa318ffbfa8bc3c227f852d192690"
+        },
+        {
+          "source": "/workout/island/design/models2/soccer-stadium.glb",
+          "sha256": "777ddbc6a38df64b282a96b070923907486c54799f4b47d3ce7b7b3334a3f8f6"
+        }
+      ],
+      "blocked": 0,
+      "missing": 0
+    },
+    "streetSlam": {
+      "method": "production running frame, approximately 1.6 wall seconds after start",
+      "wasm": "undefined",
+      "touch": 1,
+      "nodes": [
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "secondary-button game-pause",
+          "action": "game-pause",
+          "rect": [
+            12,
+            12,
+            56,
+            56
+          ],
+          "clipped": [
+            12,
+            12,
+            56,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "",
+          "classes": "hoops-bug",
+          "action": null,
+          "rect": [
+            237.5,
+            12,
+            369,
+            46
+          ],
+          "clipped": [
+            237.5,
+            12,
+            369,
+            0
+          ],
+          "centerHit": false,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "hoops-kit-trigger",
+          "action": null,
+          "rect": [
+            784,
+            12,
+            48,
+            48
+          ],
+          "clipped": [
+            784,
+            12,
+            48,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "",
+          "classes": "hoops-stick-zone",
+          "action": null,
+          "rect": [
+            12,
+            117,
+            410,
+            176
+          ],
+          "clipped": [
+            12,
+            117,
+            410,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "div",
+          "id": "",
+          "classes": "hoops-stick",
+          "action": null,
+          "rect": [
+            12,
+            189,
+            104,
+            104
+          ],
+          "clipped": [
+            12,
+            189,
+            104,
+            0
+          ],
+          "centerHit": false,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "ih-button ih-action ih-primary hoops-action hoops-block",
+          "action": "block",
+          "rect": [
+            752,
+            298,
+            60,
+            60
+          ],
+          "clipped": [
+            752,
+            298,
+            60,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "ih-button ih-action hoops-action hoops-steal",
+          "action": "steal",
+          "rect": [
+            680,
+            314,
+            60,
+            60
+          ],
+          "clipped": [
+            680,
+            314,
+            60,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "ih-button ih-action hoops-action hoops-switch",
+          "action": "switch",
+          "rect": [
+            608,
+            314,
+            60,
+            60
+          ],
+          "clipped": [
+            608,
+            314,
+            60,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "ih-button ih-action hoops-action hoops-sprint",
+          "action": "sprint",
+          "rect": [
+            752,
+            226,
+            80,
+            64
+          ],
+          "clipped": [
+            752,
+            226,
+            80,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "ih-button ih-action hoops-action hoops-timeout hoops-small",
+          "action": "timeout",
+          "rect": [
+            72,
+            12,
+            48,
+            48
+          ],
+          "clipped": [
+            72,
+            12,
+            48,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "classes": "kid-hoops-pass-launch",
+          "action": null,
+          "rect": [
+            716,
+            12,
+            48,
+            48
+          ],
+          "clipped": [
+            716,
+            12,
+            48,
+            0
+          ],
+          "centerHit": true,
+          "disabled": false
+        }
+      ],
+      "typography": {
+        "score": {
+          "selector": ".hoops-score",
+          "size": 28,
+          "digits": "tabular-nums"
+        },
+        "clock": {
+          "selector": ".hoops-clock",
+          "size": 20,
+          "digits": "tabular-nums"
+        },
+        "otherClock": {
+          "selector": ".hoops-shotclock",
+          "size": 16,
+          "digits": "tabular-nums"
+        }
+      },
+      "nativeDecoded": [
+        {
+          "source": "/workout/island/assets/hoops-v8/arena/arena-lod2.glb",
+          "sha256": "dbdcb9c7d3d9b39020316d3541693fd9a97e8485c61953f86ce0a33df0e8188d"
+        },
+        {
+          "source": "/workout/island/assets/hoops-v8/arena/arena-lod1.glb",
+          "sha256": "ac1be0a12e49f36ae1372004f1900fbae7fbd0b5e463213de3ac6db57676d400"
+        },
+        {
+          "source": "/workout/island/assets/hoops-v8/arena/arena-lod0.glb",
+          "sha256": "10413730ec0fb1a0adf7c7b62a53fc24517907f6c22d592355dd6c0e93a9910b"
+        }
+      ],
+      "blocked": 0,
+      "missing": 0
+    }
+  }
+}

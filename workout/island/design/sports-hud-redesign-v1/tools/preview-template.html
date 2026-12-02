@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>ממשק הספורט של האי</title>
+  <link rel="stylesheet" href="hud.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+{{SPRITE}}
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="section-name">האי שלי · כדורסל וכדורגל</p>
+      <h1>ממשק הספורט של האי</h1>
+      <p class="hero-description">ארבעה מצבי משחק, שלוש הצעות לאותו מסך</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="sh-icon"><use href="#sh-hoops"/></svg>
+      <svg class="sh-icon"><use href="#sh-soccer"/></svg>
+    </div>
+  </div>
+</header>
+<main class="comparison">
+  <fieldset class="scenes">
+    <legend>מצב להשוואה</legend>
+    <div class="scene-options">
+{{CHOICES}}
+    </div>
+  </fieldset>
+  <div class="directions">
+{{DIRECTIONS}}
+  </div>
+  <footer class="gallery-footer">
+    <p>הדמיה בלבד. הכפתורים מציגים את מיקומי המגע והפעולות במשחק.</p>
+    <a href="REPORT.md">דוח המדידות</a>
+  </footer>
+</main>
+</body>
+</html>

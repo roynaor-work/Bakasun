@@ -1,0 +1,7453 @@
+{
+  "browser": "151.0.7922.173",
+  "dpr": 1,
+  "physicalDevice": false,
+  "cases": [
+    {
+      "profile": "target",
+      "state": "hoops-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#bdcddd",
+          "bg": "#112035",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "home team circle",
+          "fg": "#ffd27d",
+          "bg": "#112035",
+          "ratio": 11.519915553398796
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec5ff",
+          "bg": "#112035",
+          "ratio": 10.184414817133227
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#112035",
+          "ratio": 11.519915553398796
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#112035",
+          "ratio": 12.098425147643281
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#8ea9c2",
+          "bg": "#17263b",
+          "ratio": 6.249391473990982
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#21354a",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 12.096055283043473
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "hoops-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(23, 45, 57)",
+          "bg": "rgb(248, 243, 230)",
+          "ratio": 12.886382226433248
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#41596a",
+          "bg": "#f8f3e6",
+          "ratio": 6.623076996120608
+        },
+        {
+          "label": "home team circle",
+          "fg": "#804118",
+          "bg": "#f8f3e6",
+          "ratio": 7.053637896051585
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#554498",
+          "bg": "#f8f3e6",
+          "ratio": 7.108235228988247
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#162c38",
+          "ratio": 10.173510307860273
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#162c38",
+          "ratio": 10.684405834217312
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a3bbc9",
+          "bg": "#17263b",
+          "ratio": 7.632635990963013
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#254453",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 8.915227684445266
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(37, 68, 83)",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(23, 45, 57)",
+          "bg": "rgb(226, 227, 217)",
+          "ratio": 11.029772121536874
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "hoops-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#d3c8ed",
+          "bg": "#221d3d",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "home team circle",
+          "fg": "#ffd27d",
+          "bg": "#221d3d",
+          "ratio": 11.262487039785313
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec1ff",
+          "bg": "#221d3d",
+          "ratio": 9.683393479019687
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#221d3d",
+          "ratio": 11.262487039785313
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#221d3d",
+          "ratio": 11.828069033626203
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a89bcf",
+          "bg": "#17263b",
+          "ratio": 5.995294143916993
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#332b50",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(211, 200, 237)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(51, 43, 80)",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(55, 45, 86)",
+          "ratio": 12.100494762436975
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "hoops-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 101,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          664,
+          168,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#bdcddd",
+          "bg": "#112035",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "home team circle",
+          "fg": "#ffd27d",
+          "bg": "#112035",
+          "ratio": 11.519915553398796
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec5ff",
+          "bg": "#112035",
+          "ratio": 10.184414817133227
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#112035",
+          "ratio": 11.519915553398796
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#112035",
+          "ratio": 12.098425147643281
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#8ea9c2",
+          "bg": "#17263b",
+          "ratio": 6.249391473990982
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#21354a",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "extra icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(255, 216, 149)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 9.270936144433538
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#ffd27d",
+          "bg": "#21354a",
+          "ratio": 8.827628404646633
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#8ea9c2",
+          "bg": "#21354a",
+          "ratio": 5.143712196738712
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        },
+        {
+          "label": "ideal timing window",
+          "fg": "#9ee6f5",
+          "bg": "#17263b",
+          "ratio": 10.960726132765675
+        },
+        {
+          "label": "timing hatch",
+          "fg": "#f7bb82",
+          "bg": "#49332d",
+          "ratio": 6.900980079789654
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "hoops-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 169,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          304,
+          320,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(23, 45, 57)",
+          "bg": "rgb(248, 243, 230)",
+          "ratio": 12.886382226433248
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#41596a",
+          "bg": "#f8f3e6",
+          "ratio": 6.623076996120608
+        },
+        {
+          "label": "home team circle",
+          "fg": "#804118",
+          "bg": "#f8f3e6",
+          "ratio": 7.053637896051585
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#554498",
+          "bg": "#f8f3e6",
+          "ratio": 7.108235228988247
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#162c38",
+          "ratio": 10.173510307860273
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#162c38",
+          "ratio": 10.684405834217312
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a3bbc9",
+          "bg": "#17263b",
+          "ratio": 7.632635990963013
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#254453",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 8.915227684445266
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(37, 68, 83)",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "extra icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(120, 57, 8)",
+          "bg": "rgb(226, 227, 217)",
+          "ratio": 6.79548062227882
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#ffd27d",
+          "bg": "#254453",
+          "ratio": 7.272772207451129
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#a3bbc9",
+          "bg": "#254453",
+          "ratio": 5.1757039025606995
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        },
+        {
+          "label": "ideal timing window",
+          "fg": "#9ee6f5",
+          "bg": "#17263b",
+          "ratio": 10.960726132765675
+        },
+        {
+          "label": "timing hatch",
+          "fg": "#f7bb82",
+          "bg": "#49332d",
+          "ratio": 6.900980079789654
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "hoops-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          564,
+          306,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#d3c8ed",
+          "bg": "#221d3d",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "home team circle",
+          "fg": "#ffd27d",
+          "bg": "#221d3d",
+          "ratio": 11.262487039785313
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec1ff",
+          "bg": "#221d3d",
+          "ratio": 9.683393479019687
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#ffd27d",
+          "bg": "#221d3d",
+          "ratio": 11.262487039785313
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#221d3d",
+          "ratio": 11.828069033626203
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#ffd27d",
+          "bg": "#17263b",
+          "ratio": 10.725192930222113
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a89bcf",
+          "bg": "#17263b",
+          "ratio": 5.995294143916993
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#332b50",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "timeout icon",
+          "fg": "rgb(211, 200, 237)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(51, 43, 80)",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(255, 210, 125)",
+          "ratio": 11.394048245861656
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "extra icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "shot clock",
+          "fg": "rgb(255, 216, 149)",
+          "bg": "rgb(55, 45, 86)",
+          "ratio": 9.274338752061281
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#ffd27d",
+          "bg": "#332b50",
+          "ratio": 9.21684871990831
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#a89bcf",
+          "bg": "#332b50",
+          "ratio": 5.152142205304905
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        },
+        {
+          "label": "ideal timing window",
+          "fg": "#9ee6f5",
+          "bg": "#17263b",
+          "ratio": 10.960726132765675
+        },
+        {
+          "label": "timing hatch",
+          "fg": "#f7bb82",
+          "bg": "#17263b",
+          "ratio": 8.995517973562512
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#bdcddd",
+          "bg": "#112035",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "home team circle",
+          "fg": "#c2f6a9",
+          "bg": "#112035",
+          "ratio": 13.30040640508457
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec5ff",
+          "bg": "#112035",
+          "ratio": 10.184414817133227
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#112035",
+          "ratio": 13.30040640508457
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#112035",
+          "ratio": 12.098425147643281
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#8ea9c2",
+          "bg": "#17263b",
+          "ratio": 6.249391473990982
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#21354a",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(23, 45, 57)",
+          "bg": "rgb(248, 243, 230)",
+          "ratio": 12.886382226433248
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#41596a",
+          "bg": "#f8f3e6",
+          "ratio": 6.623076996120608
+        },
+        {
+          "label": "home team circle",
+          "fg": "#225941",
+          "bg": "#f8f3e6",
+          "ratio": 7.365707221478075
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#554498",
+          "bg": "#f8f3e6",
+          "ratio": 7.108235228988247
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#162c38",
+          "ratio": 11.745903955080358
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#162c38",
+          "ratio": 10.684405834217312
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a3bbc9",
+          "bg": "#17263b",
+          "ratio": 7.632635990963013
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#254453",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(37, 68, 83)",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#d3c8ed",
+          "bg": "#221d3d",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "home team circle",
+          "fg": "#c2f6a9",
+          "bg": "#221d3d",
+          "ratio": 13.003190350379551
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec1ff",
+          "bg": "#221d3d",
+          "ratio": 9.683393479019687
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#221d3d",
+          "ratio": 13.003190350379551
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#221d3d",
+          "ratio": 11.828069033626203
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a89bcf",
+          "bg": "#17263b",
+          "ratio": 5.995294143916993
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#332b50",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(51, 43, 80)",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 101,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          664,
+          168,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#bdcddd",
+          "bg": "#112035",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "home team circle",
+          "fg": "#c2f6a9",
+          "bg": "#112035",
+          "ratio": 13.30040640508457
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec5ff",
+          "bg": "#112035",
+          "ratio": 10.184414817133227
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#112035",
+          "ratio": 13.30040640508457
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#112035",
+          "ratio": 12.098425147643281
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#8ea9c2",
+          "bg": "#17263b",
+          "ratio": 6.249391473990982
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#21354a",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(33, 53, 74)",
+          "ratio": 12.096055283043473
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 10.09510650269674
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(17, 32, 53)",
+          "ratio": 15.78516097444205
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#c2f6a9",
+          "bg": "#21354a",
+          "ratio": 10.192005733950715
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#8ea9c2",
+          "bg": "#21354a",
+          "ratio": 5.143712196738712
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 169,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          304,
+          320,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(23, 45, 57)",
+          "bg": "rgb(248, 243, 230)",
+          "ratio": 12.886382226433248
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#41596a",
+          "bg": "#f8f3e6",
+          "ratio": 6.623076996120608
+        },
+        {
+          "label": "home team circle",
+          "fg": "#225941",
+          "bg": "#f8f3e6",
+          "ratio": 7.365707221478075
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#554498",
+          "bg": "#f8f3e6",
+          "ratio": 7.108235228988247
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#162c38",
+          "ratio": 11.745903955080358
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#162c38",
+          "ratio": 10.684405834217312
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a3bbc9",
+          "bg": "#17263b",
+          "ratio": 7.632635990963013
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#254453",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(37, 68, 83)",
+          "ratio": 9.965514025942106
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(189, 205, 221)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 8.915227684445266
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(22, 44, 56)",
+          "ratio": 13.94024957390767
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#c2f6a9",
+          "bg": "#254453",
+          "ratio": 8.396834647122471
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#a3bbc9",
+          "bg": "#254453",
+          "ratio": 5.1757039025606995
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        }
+      ]
+    },
+    {
+      "profile": "target",
+      "state": "soccer-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          564,
+          306,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      },
+      "contrastRows": [
+        {
+          "label": "score and clock",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "period and court clock icon",
+          "fg": "#d3c8ed",
+          "bg": "#221d3d",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "home team circle",
+          "fg": "#c2f6a9",
+          "bg": "#221d3d",
+          "ratio": 13.003190350379551
+        },
+        {
+          "label": "away team diamond",
+          "fg": "#cec1ff",
+          "bg": "#221d3d",
+          "ratio": 9.683393479019687
+        },
+        {
+          "label": "stamina icon",
+          "fg": "#c2f6a9",
+          "bg": "#221d3d",
+          "ratio": 13.003190350379551
+        },
+        {
+          "label": "locked status icon",
+          "fg": "#ffd895",
+          "bg": "#221d3d",
+          "ratio": 11.828069033626203
+        },
+        {
+          "label": "stamina fill",
+          "fg": "#c2f6a9",
+          "bg": "#17263b",
+          "ratio": 12.382853336351683
+        },
+        {
+          "label": "special fill",
+          "fg": "#dec5ff",
+          "bg": "#17263b",
+          "ratio": 9.831581693465333
+        },
+        {
+          "label": "status track outline",
+          "fg": "#a89bcf",
+          "bg": "#17263b",
+          "ratio": 5.995294143916993
+        },
+        {
+          "label": "joystick direction",
+          "fg": "#f8fbff",
+          "bg": "#332b50",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "white focus outline and dark outer ring",
+          "fg": "#ffffff",
+          "bg": "#141c2b",
+          "ratio": 17.0630485924774
+        },
+        {
+          "label": "pause icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "joystick icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(51, 43, 80)",
+          "ratio": 12.629384308108762
+        },
+        {
+          "label": "primary icon",
+          "fg": "rgb(22, 33, 49)",
+          "bg": "rgb(194, 246, 169)",
+          "ratio": 13.155085344734973
+        },
+        {
+          "label": "secondary icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "sprint icon",
+          "fg": "rgb(211, 200, 237)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 10.108993766526217
+        },
+        {
+          "label": "utility icon",
+          "fg": "rgb(248, 251, 255)",
+          "bg": "rgb(34, 29, 61)",
+          "ratio": 15.432419627687882
+        },
+        {
+          "label": "aim arrow",
+          "fg": "#c2f6a9",
+          "bg": "#332b50",
+          "ratio": 10.641383018888199
+        },
+        {
+          "label": "aim reticle",
+          "fg": "#a89bcf",
+          "bg": "#332b50",
+          "ratio": 5.152142205304905
+        },
+        {
+          "label": "marker dark core against white",
+          "fg": "#101825",
+          "bg": "#ffffff",
+          "ratio": 17.805668387411274
+        }
+      ]
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          289,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          261,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          306,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 101,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          289,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          664,
+          147,
+          168,
+          58
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 169,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          261,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          304,
+          299,
+          236,
+          58
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "hoops-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          306,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          56,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          56,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          564,
+          285,
+          116,
+          72
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          289,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          261,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          306,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 101,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          289,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          664,
+          147,
+          168,
+          58
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 169,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          261,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          304,
+          299,
+          236,
+          58
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "left-notch",
+      "state": "soccer-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        44,
+        0,
+        0,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          306,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          56,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          56,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          564,
+          285,
+          116,
+          72
+        ],
+        "joystick": [
+          56,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          245,
+          20,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          217,
+          20,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          262,
+          20,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 101,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          245,
+          20,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          620,
+          147,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          580,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 169,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          217,
+          20,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          304,
+          299,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          580,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 176,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "hoops-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          262,
+          20,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          20,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          190,
+          128,
+          51
+        ],
+        "gauge": [
+          520,
+          285,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ],
+        "extra": [
+          580,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          245,
+          20,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          217,
+          20,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          262,
+          20,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 101,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          245,
+          20,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          620,
+          147,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 169,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          217,
+          20,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          304,
+          299,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 176,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "right-notch",
+      "state": "soccer-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        8,
+        44,
+        21
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          732,
+          20,
+          56,
+          56
+        ],
+        "board": [
+          262,
+          20,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          20,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          30
+        ],
+        "gauge": [
+          520,
+          285,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          253,
+          104,
+          104
+        ],
+        "primary": [
+          716,
+          285,
+          72,
+          72
+        ],
+        "secondary": [
+          648,
+          301,
+          56,
+          56
+        ],
+        "sprint": [
+          648,
+          217,
+          56,
+          56
+        ],
+        "utility": [
+          724,
+          217,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 101,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          664,
+          168,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 169,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          304,
+          320,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "hoops-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          211,
+          128,
+          51
+        ],
+        "gauge": [
+          564,
+          306,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ],
+        "extra": [
+          624,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-live",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-live",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 21,
+      "scoreSize": 38,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 101,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          267,
+          12,
+          310,
+          68
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          664,
+          168,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-shot",
+      "direction": "line",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 20,
+      "scoreSize": 32,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 169,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          239,
+          12,
+          366,
+          56
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          304,
+          320,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 220,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "left-to-right",
+      "state": "soccer-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 844,
+        "height": 390
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "ltr",
+      "digits": "ltr",
+      "clockSize": 19,
+      "scoreSize": 33,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          284,
+          12,
+          276,
+          64
+        ],
+        "objective": [
+          12,
+          12,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          232,
+          128,
+          30
+        ],
+        "gauge": [
+          564,
+          306,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          274,
+          104,
+          104
+        ],
+        "primary": [
+          760,
+          306,
+          72,
+          72
+        ],
+        "secondary": [
+          692,
+          322,
+          56,
+          56
+        ],
+        "sprint": [
+          692,
+          238,
+          56,
+          56
+        ],
+        "utility": [
+          768,
+          238,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-live",
+      "direction": "arena",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-live",
+      "direction": "line",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          60
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-shotclock",
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 7,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 101,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          68
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "gauge": [
+          210,
+          128,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ],
+        "extra": [
+          170,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-shot",
+      "direction": "line",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 169,
+        "track": "linear",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          60
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "gauge": [
+          142,
+          128,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ],
+        "extra": [
+          170,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "hoops-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "warningIcon": "#sh-alert",
+      "gauge": {
+        "kind": "timing",
+        "value": 76,
+        "angle": 46,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": true,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          64
+        ],
+        "timeout": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "status": [
+          12,
+          171,
+          128,
+          51
+        ],
+        "gauge": [
+          262,
+          114,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ],
+        "extra": [
+          170,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 8,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-live",
+      "direction": "arena",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          68
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#8ea9c2",
+        "bg": "#17263b",
+        "ratio": 6.249391473990982
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-live",
+      "direction": "line",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          60
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "period and court clock icon",
+        "fg": "#41596a",
+        "bg": "#f8f3e6",
+        "ratio": 6.623076996120608
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-live",
+      "direction": "pulse",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "gauge": null,
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          64
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": null,
+      "worstContrast": {
+        "label": "status track outline",
+        "fg": "#a89bcf",
+        "bg": "#17263b",
+        "ratio": 5.995294143916993
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-shot",
+      "direction": "arena",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 101,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          68
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "gauge": [
+          210,
+          128,
+          168,
+          58
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#8ea9c2",
+        "bg": "#21354a",
+        "ratio": 5.143712196738712
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-shot",
+      "direction": "line",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 169,
+        "track": "linear",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          60
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "gauge": [
+          142,
+          128,
+          236,
+          58
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a3bbc9",
+        "bg": "#254453",
+        "ratio": 5.1757039025606995
+      }
+    },
+    {
+      "profile": "narrow-preview",
+      "state": "soccer-shot",
+      "direction": "pulse",
+      "stage": {
+        "width": 390,
+        "height": 350
+      },
+      "safe": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "textDirection": "rtl",
+      "digits": "ltr",
+      "clockSize": 17,
+      "scoreSize": 26,
+      "scoreDigits": "tabular-nums",
+      "teamDistinct": true,
+      "stageDistinct": true,
+      "lockedShape": "#sh-lock",
+      "gauge": {
+        "kind": "power",
+        "value": 68,
+        "angle": -54,
+        "length": 131.94689145077132,
+        "track": "circular",
+        "ideal": false,
+        "hatched": true,
+        "ticks": true,
+        "meterUsesShape": true
+      },
+      "boxes": {
+        "pause": [
+          322,
+          12,
+          56,
+          56
+        ],
+        "board": [
+          80,
+          12,
+          230,
+          64
+        ],
+        "objective": [
+          12,
+          86,
+          98.265625,
+          34
+        ],
+        "status": [
+          12,
+          192,
+          128,
+          30
+        ],
+        "gauge": [
+          262,
+          114,
+          116,
+          72
+        ],
+        "joystick": [
+          12,
+          234,
+          104,
+          104
+        ],
+        "primary": [
+          306,
+          266,
+          72,
+          72
+        ],
+        "secondary": [
+          238,
+          282,
+          56,
+          56
+        ],
+        "sprint": [
+          238,
+          198,
+          56,
+          56
+        ],
+        "utility": [
+          314,
+          198,
+          56,
+          56
+        ]
+      },
+      "hitCount": 6,
+      "hitGap": 12,
+      "gaugeGap": 80,
+      "worstContrast": {
+        "label": "aim reticle",
+        "fg": "#a89bcf",
+        "bg": "#332b50",
+        "ratio": 5.152142205304905
+      }
+    }
+  ],
+  "requests": [
+    {
+      "profile": "target",
+      "local": [
+        "/art/court.svg",
+        "/art/pitch.svg",
+        "/hud.css",
+        "/preview.css",
+        "/preview.html"
+      ],
+      "blocked": [],
+      "errors": []
+    },
+    {
+      "profile": "left-notch",
+      "local": [
+        "/art/court.svg",
+        "/art/pitch.svg",
+        "/hud.css",
+        "/preview.css",
+        "/preview.html"
+      ],
+      "blocked": [],
+      "errors": []
+    },
+    {
+      "profile": "right-notch",
+      "local": [
+        "/art/court.svg",
+        "/art/pitch.svg",
+        "/hud.css",
+        "/preview.css",
+        "/preview.html"
+      ],
+      "blocked": [],
+      "errors": []
+    },
+    {
+      "profile": "left-to-right",
+      "local": [
+        "/art/court.svg",
+        "/art/pitch.svg",
+        "/hud.css",
+        "/preview.css",
+        "/preview.html"
+      ],
+      "blocked": [],
+      "errors": []
+    },
+    {
+      "profile": "narrow-preview",
+      "local": [
+        "/art/court.svg",
+        "/art/pitch.svg",
+        "/hud.css",
+        "/preview.css",
+        "/preview.html"
+      ],
+      "blocked": [],
+      "errors": []
+    }
+  ],
+  "keyboard": [
+    "tab to radio",
+    "arrow key switches all three previews",
+    "tab to pause",
+    "visible pause focus ring"
+  ],
+  "wideScore": "128 on both sides, all three boards fit and do not overlap"
+}
