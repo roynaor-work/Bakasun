@@ -1,0 +1,12 @@
+[
+  {
+    "path": "workout/island/minigames/tennis-session.mjs",
+    "before": " const {balance,canvas,controls,status,t}=ctx,opponent=",
+    "after": " const tuneStage30 = ctx.level === 30 && ctx.difficulty === 'easy' &&\n   new URLSearchParams(globalThis.location?.search || '').get('kidsLevelV2') === '1';\n const modelBalance = tuneStage30 ? {\n   ...ctx.balance,\n   levels: ctx.balance.levels.map(level => level.stage === 30 ? {\n     ...level, rallyPace: 0.77, netChance: 0.17, accuracy: 0.8,\n   } : level),\n } : ctx.balance;\n const {balance,canvas,controls,status,t}=ctx,opponent="
+  },
+  {
+    "path": "workout/island/minigames/tennis-session.mjs",
+    "before": "config:adaptTennis(balance,ctx.difficulty,ctx.adaptive)",
+    "after": "config:adaptTennis(modelBalance,ctx.difficulty,ctx.adaptive)"
+  }
+]

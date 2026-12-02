@@ -1,0 +1,363 @@
+{
+  "game": "navalDuel",
+  "stage": 15,
+  "comparison": [
+    "outcome",
+    "seconds",
+    "details except renderMode"
+  ],
+  "fullRenderProbe": {
+    "metadata": {
+      "engineBotsCommit": "c58394eb488221e6cf9a06a142ec0153b5ac5a71",
+      "patchManifest": [
+        {
+          "name": "ships.json",
+          "sha256": "7c08e0e4b2b55046a71234c929f1e8b328f8717e9c74156d0687376f806feb95"
+        }
+      ],
+      "kidsLevelV2": "1",
+      "baseCommit": "c59996e92114cbe2f5d1d7dae6c311126e6bef71",
+      "baseRelease": "island-v2-20261107-30",
+      "engineCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "release": "island-v2-20261107-34",
+      "toolFingerprint": "89974684f4261a695d5ebf78902c2495660dff0137762424b5e16f795448d752",
+      "repeatReady": true,
+      "browser": "151.0.7922.173",
+      "mode": "quick",
+      "requestedRuns": 3,
+      "seed": 1,
+      "generatedAt": "2026-12-02T09:48:46.891Z",
+      "gameNames": {
+        "soccer": "כדורגל",
+        "tennis": "טניס",
+        "streetSlam": "כדורסל",
+        "alpineRush": "סקי",
+        "islandRacing": "מרוצים",
+        "navalDuel": "ספינות",
+        "fireRescue": "כיבוי אש",
+        "alienDefense": "הגנה מחייזרים",
+        "boarDefense": "אי החזירים"
+      }
+    },
+    "status": "Stage 15 probe trials completed. The multi-stage exploratory run was stopped before completing stage 30, so its run-wide audit is unavailable.",
+    "candidateArmor": 0.38
+  },
+  "fastRepeatQuick": {
+    "metadata": {
+      "engineBotsCommit": "c58394eb488221e6cf9a06a142ec0153b5ac5a71",
+      "patchManifest": [
+        {
+          "name": "ships.json",
+          "sha256": "e8bce651d45f9ac1fbe94fb6728f9f031955f7a72d389f86d95bce8b42a797eb"
+        }
+      ],
+      "kidsLevelV2": "1",
+      "fastRepeat": true,
+      "baseCommit": "c59996e92114cbe2f5d1d7dae6c311126e6bef71",
+      "baseRelease": "island-v2-20261107-30",
+      "engineCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "release": "island-v2-20261107-34",
+      "toolFingerprint": "51c80a7647134a4a2aa4e215ed94ff5713bf12ab9acfa6961181605c75dfa804",
+      "repeatReady": true,
+      "browser": "151.0.7922.173",
+      "mode": "quick",
+      "requestedRuns": 3,
+      "seed": 1,
+      "generatedAt": "2026-12-02T09:54:01.692Z",
+      "gameNames": {
+        "soccer": "כדורגל",
+        "tennis": "טניס",
+        "streetSlam": "כדורסל",
+        "alpineRush": "סקי",
+        "islandRacing": "מרוצים",
+        "navalDuel": "ספינות",
+        "fireRescue": "כיבוי אש",
+        "alienDefense": "הגנה מחייזרים",
+        "boarDefense": "אי החזירים"
+      }
+    },
+    "audit": [
+      {
+        "patchedLocalFiles": [
+          "/workout/island/minigames/kids-level.mjs"
+        ],
+        "localFixtureResponses": 658,
+        "renderedTrials": 1,
+        "externalRequests": [],
+        "blockedWasm": [],
+        "decodedDraco": [
+          "/workout/island/assets/naval-v7/ships/carrier-lod1.glb",
+          "/workout/island/assets/naval-v7/ships/corvette-lod1.glb",
+          "/workout/island/assets/naval-v7/ships/cruiser-lod1.glb",
+          "/workout/island/assets/naval-v7/ships/destroyer-lod0.glb"
+        ],
+        "missingLocalFiles": [],
+        "assetErrors": [],
+        "pageErrors": []
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "age": 7,
+      "seed": 1,
+      "outcome": "win",
+      "seconds": 351,
+      "renderedSetupMs": 9101,
+      "fastRepeatSetupMs": 63088,
+      "renderedMode": "three",
+      "fastRepeatMode": "three",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 54,
+        "hits": 52,
+        "lives": 3.1129431034482726,
+        "enemyFired": 312,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 0.9999999999356127,
+        "pilot": {
+          "fireTaps": 106,
+          "lockTaps": 75,
+          "dodges": 45,
+          "torpedoTaps": 5,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 7,
+      "seed": 2,
+      "outcome": "win",
+      "seconds": 275.867,
+      "renderedSetupMs": 21506,
+      "fastRepeatSetupMs": 524,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 47,
+        "hits": 46,
+        "lives": 5.199012499999997,
+        "enemyFired": 209,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 76.13333333326719,
+        "pilot": {
+          "fireTaps": 62,
+          "lockTaps": 72,
+          "dodges": 27,
+          "torpedoTaps": 26,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 7,
+      "seed": 3,
+      "outcome": "loss",
+      "seconds": 352,
+      "renderedSetupMs": 6499,
+      "fastRepeatSetupMs": 209,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 50,
+        "hits": 50,
+        "lives": 5.1418599137931,
+        "enemyFired": 272,
+        "missionCompleted": 5,
+        "missionTotal": 6,
+        "seaSecondsLeft": 0,
+        "pilot": {
+          "fireTaps": 91,
+          "lockTaps": 92,
+          "dodges": 41,
+          "torpedoTaps": 7,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 9,
+      "seed": 1,
+      "outcome": "win",
+      "seconds": 347.167,
+      "renderedSetupMs": 11460,
+      "fastRepeatSetupMs": 433,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 50,
+        "hits": 50,
+        "lives": 5.113283620689653,
+        "enemyFired": 343,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 4.833333333268939,
+        "pilot": {
+          "fireTaps": 100,
+          "lockTaps": 68,
+          "dodges": 50,
+          "torpedoTaps": 6,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 9,
+      "seed": 2,
+      "outcome": "win",
+      "seconds": 236.4,
+      "renderedSetupMs": 10143,
+      "fastRepeatSetupMs": 217,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 44,
+        "hits": 44,
+        "lives": 6.9993189655172365,
+        "enemyFired": 177,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 115.59999999993161,
+        "pilot": {
+          "fireTaps": 50,
+          "lockTaps": 62,
+          "dodges": 37,
+          "torpedoTaps": 24,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 9,
+      "seed": 3,
+      "outcome": "win",
+      "seconds": 334.933,
+      "renderedSetupMs": 8691,
+      "fastRepeatSetupMs": 336,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 50,
+        "hits": 50,
+        "lives": 8.056641810344821,
+        "enemyFired": 264,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 17.066666666602284,
+        "pilot": {
+          "fireTaps": 91,
+          "lockTaps": 74,
+          "dodges": 45,
+          "torpedoTaps": 6,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 12,
+      "seed": 1,
+      "outcome": "win",
+      "seconds": 308.567,
+      "renderedSetupMs": 7905,
+      "fastRepeatSetupMs": 247,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 51,
+        "hits": 51,
+        "lives": 6.027724999999996,
+        "enemyFired": 256,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 43.43333333326905,
+        "pilot": {
+          "fireTaps": 89,
+          "lockTaps": 60,
+          "dodges": 44,
+          "torpedoTaps": 5,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 12,
+      "seed": 2,
+      "outcome": "win",
+      "seconds": 257.567,
+      "renderedSetupMs": 12748,
+      "fastRepeatSetupMs": 305,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 48,
+        "hits": 47,
+        "lives": 8.94250689655172,
+        "enemyFired": 190,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 94.43333333326615,
+        "pilot": {
+          "fireTaps": 58,
+          "lockTaps": 64,
+          "dodges": 43,
+          "torpedoTaps": 22,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    },
+    {
+      "age": 12,
+      "seed": 3,
+      "outcome": "win",
+      "seconds": 332.033,
+      "renderedSetupMs": 5538,
+      "fastRepeatSetupMs": 178,
+      "renderedMode": "three",
+      "fastRepeatMode": "verification-repeat",
+      "engineDetails": {
+        "input": "naval-session-debug-drive",
+        "stage": 15,
+        "fired": 52,
+        "hits": 52,
+        "lives": 7.342234482758616,
+        "enemyFired": 307,
+        "missionCompleted": 6,
+        "missionTotal": 6,
+        "seaSecondsLeft": 19.96666666660243,
+        "pilot": {
+          "fireTaps": 90,
+          "lockTaps": 72,
+          "dodges": 55,
+          "torpedoTaps": 5,
+          "vulcanHeld": 0
+        },
+        "resultCard": true
+      }
+    }
+  ]
+}

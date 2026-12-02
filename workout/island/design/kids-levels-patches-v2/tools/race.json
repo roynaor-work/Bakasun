@@ -1,0 +1,27 @@
+[
+  {
+    "path": "workout/island/minigames/racing-session.mjs",
+    "before": " const model=createRacing(",
+    "after": " // Stage-local campaign pace. The league uses its existing separate balance.\n const kidsV2Query=new URLSearchParams(globalThis.location?.search||'');\n const kidsV2Stage=!ctx.league&&kidsV2Query.get('kidsLevelV2')==='1'?Number(ctx.level):0;\n const kidsV2Pace={\"15\":{\"aiSpeed\":33.55,\"aiCorner\":22.4,\"playerSpeed\":33.0,\"playerLateralAccel\":65.0},\"30\":{\"aiSpeed\":34.0,\"aiCorner\":22.5,\"playerSpeed\":35.0,\"playerLateralAccel\":62.0}}[kidsV2Stage];\n const kidsV2Tight={\"15\":45.0,\"30\":43.0}[kidsV2Stage];\n const model=createRacing("
+  },
+  {
+    "path": "workout/island/minigames/racing-session.mjs",
+    "before": "...(ctx.adaptive?{stage:adaptRacingStage(getRacingStage(ctx.level||1),ctx.league?.stageOverride,ctx.adaptive)}:{})",
+    "after": "...(ctx.adaptive?{stage:adaptRacingStage(getRacingStage(ctx.level||1),ctx.league?.stageOverride??kidsV2Pace,ctx.adaptive)}:kidsV2Pace?{stage:kidsV2Pace}:{})"
+  },
+  {
+    "path": "workout/island/minigames/racing-session.mjs",
+    "before": "...v247PhysicsConfig(v247,v245.gears)",
+    "after": "...v247PhysicsConfig(v247,v245.gears),...(kidsV2Tight&&v247.tight&&!kidsV2Query.has('racingTightA')?{tight:kidsV2Tight}:{})"
+  },
+  {
+    "path": "workout/island/minigames/racing-physics.mjs",
+    "before": "  const stage={...getRacingStage(stageValue),...(config.stage||{})};",
+    "after": "  const stage={...getRacingStage(stageValue),...(config.stage||{})};\n  const playerLateralAccel=finite(stage.playerLateralAccel,LAT_CAP);"
+  },
+  {
+    "path": "workout/island/minigames/racing-physics.mjs",
+    "before": "LAT_CAP*aeroUp",
+    "after": "playerLateralAccel*aeroUp"
+  }
+]

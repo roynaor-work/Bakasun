@@ -1,0 +1,12 @@
+[
+  {
+    "path": "workout/island/minigames/kids-level.mjs",
+    "before": " navalDuel(b){b.levels[14].base.armor=.55;Object.assign(b.levels[24].base,{armor:.4,guns:3});},",
+    "after": " navalDuel(b,_round,search=globalThis.location?.search||''){\n  const v2=new URLSearchParams(search).get('kidsLevelV2')==='1';\n  b.levels[14].base.armor=v2 ? .38 : .55;\n  Object.assign(b.levels[24].base,{armor:.4,guns:3});\n },"
+  },
+  {
+    "path": "workout/island/minigames/kids-level.mjs",
+    "before": " for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);",
+    "after": " for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round,search);"
+  }
+]

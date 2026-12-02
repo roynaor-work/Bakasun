@@ -1,0 +1,17 @@
+[
+  {
+    "path": "workout/island/minigames/alpine-runner-engine.mjs",
+    "before": "  const {physics} = generateCourse({...options, segmentCount: 0});",
+    "after": "  const {physics} = generateCourse({...options, segmentCount: 0});\n  const tunedStage = difficulty === 3 && new URLSearchParams(globalThis.location?.search ?? '').get('kidsLevelV2') === '1';\n  const crashHalfLength = tunedStage ? 0 : physics.playerHalfLengthM;\n  const crashClearance = tunedStage ? 0 : physics.longitudinalClearanceM;\n  const jumpClearance = tunedStage ? .1 : .38;"
+  },
+  {
+    "path": "workout/island/minigames/alpine-runner-engine.mjs",
+    "before": "        const end = event.endDistance + length + physics.longitudinalClearanceM;\n        if (end < distance) continue;\n        const start = event.startDistance - length - physics.longitudinalClearanceM;",
+    "after": "        const end = event.endDistance + crashHalfLength + crashClearance;\n        if (end < distance) continue;\n        const start = event.startDistance - crashHalfLength - crashClearance;"
+  },
+  {
+    "path": "workout/island/minigames/alpine-runner-engine.mjs",
+    "before": "          const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= .38;",
+    "after": "          const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= jumpClearance;"
+  }
+]
