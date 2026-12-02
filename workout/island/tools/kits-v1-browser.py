@@ -40,10 +40,11 @@ globalThis.__kitsPrint = () => {
   s.traverse(o => {
     if (!o.isSkinnedMesh) return;
     const g = o.geometry, m = o.material, col = g.attributes.color;
-    let sum = 0; if (col) for (let i = 0; i < col.array.length; i += 7) sum += Math.round(col.array[i] * 1000);
+    const pal = new Set(); if (col) for (let i = 0; i < col.count; i++) pal.add([col.getX(i), col.getY(i), col.getZ(i)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''));
+    const sum = [...pal].sort().slice(0, 48).join(' ');
     const map = m && m.map && m.map.image && (m.map.image.currentSrc || m.map.image.src || '');
     rows.push([o.name, g.attributes.position.count, Object.keys(g.attributes).sort().join(','), m ? m.type : '-', m ? m.name : '-',
-      map ? String(map).split('/').slice(-2).join('/').split('?')[0] : (m && m.map ? 'map' : ''), sum, o.visible && (o.parent ? o.parent.visible : true)].join('|'));
+      map ? String(map).split('/').slice(-2).join('/').split('?')[0] : (m && m.map ? 'map' : ''), sum].join('|'));
   });
   rows.sort();
   return rows;
@@ -109,14 +110,18 @@ def run(browser, origin, game, query, shot):
       games.launch(id, undefined, 1); }""", game)
     page.wait_for_function("id => document.querySelector('.game-screen')?.dataset.game === id && Boolean(__island.games.current)", arg=game)
     # the players are in: at least ten skinned meshes and the same print for two seconds
-    page.wait_for_function("""() => { const p = __kitsPrint(); if (!p || p.length < 10) return false; const k = JSON.stringify(p);
+    page.wait_for_function("""() => { const p = __kitsPrint(); if (!p || p.length < 10) return false; const k = String(p.length);
       if (globalThis.__kitsLast !== k) { globalThis.__kitsLast = k; globalThis.__kitsAt = performance.now(); return false; }
-      return performance.now() - globalThis.__kitsAt > 2000; }""", polling=500)
+      return performance.now() - globalThis.__kitsAt > 8000; }""", polling=500)
     page.wait_for_timeout(4000)
     printed = page.evaluate("__kitsPrint()")
+    page.wait_for_timeout(1500)
+    later = page.evaluate("__kitsPrint()")
+    moving = sorted(set(printed) ^ set(later))  # rows that change frame to frame (animated colours / visibility): reported, not compared
+    printed = [r for r in printed if r in later]
     page.screenshot(path=str(shot))
     context.close()
-    return {"prints": printed, "errors": errors, "requests": sorted(requests)}
+    return {"prints": printed, "moving": moving, "errors": errors, "requests": sorted(requests)}
 
 
 def main():
@@ -141,12 +146,14 @@ def main():
             textile = [r for r in rows["on"]["prints"] if "kits_v1_textile" in r]
             report[game] = {
                 "identicalPrintsMainOff": rows["main"]["prints"] == rows["off"]["prints"],
+                "identicalPlayerPrintsMainOff": [r for r in rows["main"]["prints"] if r.startswith("athlete")] == [r for r in rows["off"]["prints"] if r.startswith("athlete")],
                 "identicalRequestsMainOff": rows["main"]["requests"] == rows["off"]["requests"],
                 "kitsRequestsOff": [r for r in rows["off"]["requests"] if "kits-v1" in r],
                 "kitsRequestsOn": kits,
                 "textileMeshesOn": len(textile),
                 "textilesOn": sorted({r.split("|")[5] for r in textile}),
                 "skinnedMeshes": {k: len(v["prints"]) for k, v in rows.items()},
+                "movingRows": {k: len(v["moving"]) for k, v in rows.items()},
                 "errors": {k: v["errors"] for k, v in rows.items()},
                 "printDiffMainOff": sorted(set(rows["main"]["prints"]) ^ set(rows["off"]["prints"]))[:20],
                 "requestDiffMainOff": sorted(set(rows["main"]["requests"]) ^ set(rows["off"]["requests"]))[:20],
