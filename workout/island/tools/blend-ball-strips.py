@@ -79,7 +79,7 @@ def frames_hoops(browser, origin, query, plan, step_every=2, count=8):
 def frames_soccer(browser, origin, query, count=8):
     context, page, errors, _ = bb.open_page(browser, origin, query)
     page.clock.install(time=1798761600)  # one fixed date: a session seed may come from the clock
-    page.clock.pause_at(1798761601)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
+    page.clock.pause_at(1798761720)  # the fake time only moves through run_for (a running clock let a slow load hit the 45 s load timeout)
     page.evaluate("__bbReseed()")
     page.evaluate("""() => { const {engine, games} = __island; if (!engine.state.instructionsSeen.includes('soccer')) engine.state.instructionsSeen.push('soccer'); games.launch('soccer', undefined, 1); }""")
     for _ in range(4000):
