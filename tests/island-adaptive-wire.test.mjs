@@ -49,7 +49,7 @@ test('every session reads the slot only through ctx.adaptive, and the engine kee
   const engine=read('engine/engine.mjs');
   assert.match(engine,/const adaptive = adaptiveSlot\(id, \{ storage \}\);\n    if \(adaptive\) \{/);
   assert.match(engine,/\} else \{\n    ctx\.finish = raw => finish\(raw\);\n    ctx\.cancel = \(\) => finish\(null, true\);\n    \}/);
-  const wired={'tennis-session.mjs':/config:adaptTennis\(balance,ctx\.difficulty,ctx\.adaptive\)/,'alien-session.mjs':/\.\.\.\(ctx\.adaptive\?\{balance:adaptAliens/,
+  const wired={'tennis-session.mjs':/config:adaptTennis\((?:model)?[Bb]alance,ctx\.difficulty,ctx\.adaptive\)/,'alien-session.mjs':/\.\.\.\(ctx\.adaptive\?\{balance:adaptAliens/,
     'racing-session.mjs':/\.\.\.\(ctx\.adaptive\?\{stage:adaptRacingStage/,'naval.mjs':/\.\.\.\(ctx\.adaptive\?\{balance:adaptNaval/,'fire.mjs':/if\(ctx\.adaptive\)\{session\.balance=adaptFire/,
     'hoops-session.mjs':/matchTeams\(adaptHoops\(balance,ctx\.adaptive\)/,'soccer-session.mjs':/config:context\.drill\?balance:adaptSoccer/,'catch-session6.mjs':/adaptCatch\(\{\.\.\.balance/,
     'alpine-runner-session.mjs':/if \(ctx\.adaptive\) engine = createAlpineRunner/,'boar-session.mjs':/if\(ctx\.adaptive\)bridge\.adaptiveStart=/};
