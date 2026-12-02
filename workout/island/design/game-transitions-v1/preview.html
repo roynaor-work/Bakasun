@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>מעברי המשחק של האי</title>
+  <link rel="stylesheet" href="./transitions.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.mjs"></script>
+</head>
+<body>
+  <main class="workbench">
+    <header class="heading">
+      <div>
+        <p class="context">העיר שלי <span></span> תצוגה מקדימה</p>
+        <h1>מעברי המשחק של האי</h1>
+      </div>
+      <button type="button" class="play" data-action="sequence">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7Z" fill="currentColor"/></svg>
+        כל הרצף
+      </button>
+    </header>
+    <div class="body-grid">
+      <section class="viewer">
+        <div class="viewer-bar">
+          <span id="phase-label" aria-live="polite">העיר</span>
+          <span id="game-label">כדורגל</span>
+        </div>
+        <div class="stage" id="stage" data-scene="city">
+          <div class="city">
+            <img src="./island-map.svg" alt="" width="960" height="640">
+            <div id="pins"></div>
+          </div>
+          <div class="field" aria-hidden="true">
+            <svg viewBox="0 0 520 330" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="court" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#e4f7d6" opacity=".25"/></pattern>
+              </defs>
+              <rect width="520" height="330" fill="url(#court)"/>
+              <g stroke="#ecf6cf" stroke-width="2" fill="none" opacity=".7">
+                <rect x="42" y="40" width="436" height="250" rx="24"/>
+                <path d="M260 40v250M42 101h69v128H42M478 101h-69v128h69"/>
+                <circle cx="260" cy="165" r="45"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <aside class="controls">
+        <div class="pick">
+          <h2>משחק</h2>
+          <div id="games"></div>
+        </div>
+        <div class="pick">
+          <h2>מעבר</h2>
+          <div id="phases"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

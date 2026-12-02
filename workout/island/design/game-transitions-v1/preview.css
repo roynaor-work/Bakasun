@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, Arial, sans-serif;
+  color: #f3f6ec;
+  background: #0d232e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 68% 0%, #1c4651, #0d232e 66%); min-height: 100vh; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #f5c985; outline-offset: 3px; }
+.workbench { width: min(75rem, 100%); margin-inline: auto; padding: clamp(1rem, 4vw, 3.5rem); }
+.heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-block-end: 1.35rem; }
+.context { display: flex; align-items: center; gap: .5rem; margin: 0 0 .45rem; color: #b7d0c9; font-size: .81rem; }
+.context span { inline-size: .28rem; block-size: .28rem; border-radius: 50%; background: #81c7b6; }
+h1 { font-size: clamp(1.65rem, 4.3vw, 3.3rem); line-height: 1.04; margin: 0; letter-spacing: -.035em; }
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  flex: none;
+  min-height: 44px;
+  padding: .6rem .95rem;
+  border: 1px solid #a8e4ce;
+  border-radius: 12px;
+  background: #92dbbe;
+  color: #132e37;
+  font-weight: 750;
+}
+.play svg { width: 1.05rem; height: 1.05rem; }
+.body-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); align-items: start; gap: 1rem; }
+.viewer { min-width: 0; overflow: hidden; border: 1px solid #638e90; border-radius: 18px; background: #132f3c; box-shadow: 0 18px 34px #07192180; }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.7rem; padding-inline: 1rem; font-size: .88rem; }
+.viewer-bar #phase-label { font-weight: 750; color: #f6e7bc; }
+.viewer-bar #game-label { color: #b9d4c8; }
+.stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #113440; }
+.city, .field { position: absolute; inset: 0; }
+.city > img { width: 100%; height: 100%; object-fit: cover; }
+.field { display: none; background: radial-gradient(ellipse, #387574, #184d53 75%, #163948); }
+.field svg { width: 100%; height: 100%; }
+.stage[data-scene="field"] .field { display: block; }
+.stage:is([data-scene="field"], [data-scene="loading"]) .city { visibility: hidden; }
+.pin {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: clamp(44px, 8vw, 64px);
+  aspect-ratio: 1;
+  border: 2px solid #fff1cb;
+  border-radius: 50%;
+  background: #163b4a;
+  box-shadow: inset 0 0 0 3px #2b5c63, 0 4px 0 #173741, 0 5px 12px #0b232f8a;
+}
+.pin[aria-pressed="true"] { background: #357174; box-shadow: inset 0 0 0 3px #214c57, 0 0 0 4px #ffd68d70, 0 4px 0 #173741; }
+.pin svg { width: 76%; height: 76%; }
+.controls { display: grid; gap: .8rem; }
+.pick { padding: .8rem; background: #173440; border: 1px solid #365966; border-radius: 14px; }
+.pick h2 { font-size: .84rem; font-weight: 650; color: #c2d9d0; margin: 0 0 .55rem; }
+#games, #phases { display: grid; gap: .42rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: .4rem;
+  padding: .38rem .48rem;
+  min-height: 44px;
+  border: 1px solid #4e727a;
+  border-radius: 9px;
+  background: #1b3c49;
+  color: #f0f5ea;
+  text-align: start;
+  font-size: .82rem;
+  line-height: 1.18;
+}
+.choice:is(:hover, [aria-pressed="true"]) { border-color: #8ccebb; background: #2a565d; }
+.choice svg { width: 1.45rem; height: 1.45rem; flex: none; }
+.choice-dot { display: block; width: .46rem; height: .46rem; flex: none; border: 1px solid #a0c9c0; border-radius: 50%; }
+.choice[aria-pressed="true"] .choice-dot { background: #a0dfc1; }
+[data-capture] .gt-fill { transition: none; }
+
+@media (max-width: 52rem) {
+  .body-grid { grid-template-columns: minmax(0, 1fr); }
+  .controls { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+@media (max-width: 32rem) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  #games, #phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .heading { gap: .65rem; margin-block-end: 1rem; }
+  .play { padding-inline: .55rem; font-size: .82rem; }
+}
+@media (orientation: landscape) and (max-height: 35rem) {
+  .workbench { padding-block: .7rem; }
+  .stage { aspect-ratio: 16 / 9; }
+}
