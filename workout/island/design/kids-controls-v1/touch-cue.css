@@ -1,0 +1,17 @@
+.game-screen [data-kids-touch] :is(.hoops-stick-zone, .soccer-stick-pad)::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgb(232 249 249 / 23%);
+  border-radius: 18px;
+  background: linear-gradient(35deg, rgb(9 28 38 / 17%), transparent 66%);
+}
+
+.game-screen [data-kids-touch] :is(.hoops-stick-zone.active, .soccer-stick-pad:active)::after {
+  border-color: rgb(232 249 249 / 42%);
+}
+
+.game-screen [data-kids-touch] .hoops-stick-zone[aria-disabled="true"]::after {
+  display: none;
+}
