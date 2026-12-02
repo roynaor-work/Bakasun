@@ -1,0 +1,657 @@
+{
+  "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+  "fileCounts": {
+    "(root)": 19,
+    "activity": 12,
+    "scanned": 933,
+    "assets": 1591,
+    "data": 16,
+    "dictionaryKeys": 2010,
+    "dictionaryDuplicateKeys": [],
+    "legacyDictionaryKeys": 256,
+    "legacyDictionaryDuplicateKeys": [],
+    "design": 11351,
+    "engine": 19,
+    "episodes": 2,
+    "extensions": 17,
+    "learning": 8,
+    "minigames": 494,
+    "notes": 60,
+    "presentation": 2,
+    "tests": 147,
+    "tools": 215,
+    "ui": 49,
+    "vendor": 11,
+    "verification": 1715,
+    "view": 35
+  },
+  "kindCounts": {
+    "data": 373,
+    "asset-metadata": 61,
+    "candidate": 2782,
+    "direct": 763,
+    "attribute": 145,
+    "data-label": 220,
+    "bank-display": 33642,
+    "bank-voice": 36364,
+    "voice": 10,
+    "dictionary": 2010,
+    "dictionary-legacy": 256,
+    "markup": 157,
+    "manifest": 2,
+    "canvas": 30,
+    "css": 19
+  },
+  "rows": 76834,
+  "edits": {
+    "שיקול דעת": 149,
+    "ודאי": 29
+  },
+  "allBeforeAndSimulatedAfter": {
+    "hebrewExclamation": [
+      2,
+      0
+    ],
+    "arabicLetters": [
+      0,
+      0
+    ],
+    "mixedLatin": [
+      1684,
+      1677
+    ],
+    "colloquialCandidates": [
+      0,
+      0
+    ],
+    "directAddressCandidates": [
+      181,
+      131
+    ],
+    "speechNoVowel": [
+      7560,
+      7546
+    ],
+    "speechWordWithoutVowel": [
+      7560,
+      7546
+    ]
+  },
+  "groups": {
+    "dictionary": {
+      "rows": 2010,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          10,
+          7
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          52,
+          8
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "dictionary-legacy": {
+      "rows": 256,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          4,
+          4
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          13,
+          13
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "learning-v2/bank-display": {
+      "rows": 4410,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "learning-v2/bank-voice": {
+      "rows": 4410,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "learning-v3/bank-display": {
+      "rows": 29232,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          1560,
+          1560
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "learning-v3/bank-voice": {
+      "rows": 31954,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          7560,
+          7546
+        ],
+        "speechWordWithoutVowel": [
+          7560,
+          7546
+        ]
+      }
+    },
+    "other-source": {
+      "rows": 4562,
+      "metrics": {
+        "hebrewExclamation": [
+          2,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          110,
+          106
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          116,
+          110
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "editedUiTextLengths": [
+    {
+      "rows": 159,
+      "mean": 10.62,
+      "wholeEntriesOver16Words": 29
+    },
+    {
+      "rows": 159,
+      "mean": 10.0,
+      "wholeEntriesOver16Words": 30
+    }
+  ],
+  "bankFiles": {
+    "assets/learning-v2/data/general.json": {
+      "questions": 126,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v2/data/hebrew.json": {
+      "questions": 126,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v2/data/logic.json": {
+      "questions": 126,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v2/data/math.json": {
+      "questions": 126,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v2/data/science.json": {
+      "questions": 126,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v3/data/english.json": {
+      "questions": 1080,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          1560,
+          1560
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v3/data/geo.json": {
+      "questions": 540,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          3780,
+          3773
+        ],
+        "speechWordWithoutVowel": [
+          3780,
+          3773
+        ]
+      }
+    },
+    "assets/learning-v3/data/hebrew.json": {
+      "questions": 962,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v3/data/math.json": {
+      "questions": 1054,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          0,
+          0
+        ],
+        "speechWordWithoutVowel": [
+          0,
+          0
+        ]
+      }
+    },
+    "assets/learning-v3/data/science.json": {
+      "questions": 540,
+      "metrics": {
+        "hebrewExclamation": [
+          0,
+          0
+        ],
+        "arabicLetters": [
+          0,
+          0
+        ],
+        "mixedLatin": [
+          0,
+          0
+        ],
+        "colloquialCandidates": [
+          0,
+          0
+        ],
+        "directAddressCandidates": [
+          0,
+          0
+        ],
+        "speechNoVowel": [
+          3780,
+          3773
+        ],
+        "speechWordWithoutVowel": [
+          3780,
+          3773
+        ]
+      }
+    }
+  }
+}

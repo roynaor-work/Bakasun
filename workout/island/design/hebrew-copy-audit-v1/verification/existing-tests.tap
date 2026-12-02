@@ -1,0 +1,77 @@
+✔ kid UX: on by default in a page, ?kidUx=0 restores the previous interface, single fixes can be kept or dropped (1.213884ms)
+✔ kid UX: all forty fixes are wired through the one switch and its modules are in the offline shell (274.946235ms)
+✔ strings: no exclamation marks and no Arabic script in the catalog; ?strings=v246 overlays only changed keys (6.365345ms)
+✔ strings: kid UX texts in the shipped modules carry no exclamation marks and no Arabic script (2.26877ms)
+✔ privacy: only voices installed on the device read aloud; ?privacy=v246 restores network voices for one visit (1.313725ms)
+✔ privacy: camera upload has no approved destination, so nothing can be sent (0.425331ms)
+✔ privacy: the island loads nothing from another host (page policy and shipped code) (164.735917ms)
+✔ privacy: listening to the child is off until a parent turns it on and needs on-device recognition (22.10887ms)
+✔ privacy: the published site holds runtime files only (no evidence, tests, tools or review packages) (372.680853ms)
+✔ privacy: the business app caches its own shell only and reads PDF files without eval (2.990132ms)
+✔ a streak changes only the answered subject and selects a matching follow-up (4.76914ms)
+✔ skipping reduces difficulty, and the allowed age band has hard limits (9.330617ms)
+✔ recent selections survive reload and prevent repeats in both narrow and mixed sessions (7.908258ms)
+✔ changing age keeps recent selections and resets levels; small pools never repeat (0.673519ms)
+✔ the bank covers ages 6–12 and all five domains at three difficulties (6.919079ms)
+✔ questions have unique prompts, one marked answer, and pointed speech (85.184091ms)
+✔ both outcomes link to distinct follow-up questions in the same domain (1.625591ms)
+✔ bank files load once on demand and can be retried after a failed request (3.938788ms)
+✔ manual construction needs a correct answer and rewards the first building once, including after undo (20.561857ms)
+✔ prepared plots and direct builds share the gate and revalidate an open question before paying (198.408368ms)
+✔ a transient save error keeps the reward and building together and can be retried (10.551938ms)
+✔ the city hall serves geography, records hints, and completes a daily round once (11.549703ms)
+✔ backup import restores the new age and takes the highest geography stars (8.185888ms)
+✔ ages four and five and the legacy engine build without the new gate (4.998391ms)
+✔ offline shell includes and hashes the integration and all five data files (793.895875ms)
+✔ learning v3 banks: five files load whole, ages 7-12, every age and difficulty in every subject (40.658791ms)
+✔ learning v3 banks: every question has four different options, one answer in range and a source (44.712016ms)
+✔ learning v3 banks: the files on disk are exactly the derivation from the Codex deliveries, with nothing unverifiable (616.962619ms)
+✔ learning v3 selector: age filter (one year each side, clamped to 7-12) and no near repeat (81.99062ms)
+✔ learning v3 arranger: the right answer stays right and its position is balanced (4.38674ms)
+✔ learning v3 in the engine: a building round per subject, science and geo included, eight new questions (58.051611ms)
+✔ learning v3 flag: off by default, ?learningV3=1 turns it on, the app imports it only then (3.908848ms)
+✔ learning v3 without the flag: the v2 runtime keeps its own banks and saves (6.10658ms)
+learning v3 banks MB 4.99
+✔ learning v3 size: the banks are measured, managed assets, and not part of the offline shell or any game pack (10.229883ms)
+✔ v24.9 flag: the naval voice is off unless ?navalVoice=1 (1.532004ms)
+✔ v24.9 picker: choosing each of the six weapons makes no speech call, and the written hint is still there (7.083988ms)
+✔ v24.9 picker: ?navalVoice=1 speaks the weapon sentence again, once a choice (so the counters above do see speech) (4.784872ms)
+✔ v24.9 battle: stages 1 and 30 played by the child bot with the HUD drawn make sounds and not one speech call (854.037609ms)
+✔ v24.8 lock lost in a v24.9 battle: the message is small written text ("slow down"), a sound effect, and no speech call (168.253093ms)
+✔ v24.9 code: the naval modules hold no speech engine and no voice clip; the only spoken line is the picker's, behind the flag (33.357371ms)
+✔ quietUi: on by default, ?quietUi=0 turns it off (3.211245ms)
+✔ quietUi: the mark is set on the screen of the game, its rules are installed once, and dispose removes the mark (0.712063ms)
+✔ quietUi: every rule is scoped to the marked screen of its own game, so ?quietUi=0 and the other games are untouched (1.642857ms)
+✔ quietUi: every game of the group marks its screen and has rules and a line for the opening card (4.515819ms)
+✔ quietUi: the words stay in the dictionary (2.886415ms)
+﹣ quietUi in the browser: soccer small shows no word while it is played (0.322459ms) # SKIP
+﹣ quietUi in the browser: soccer 11 v 11 shows no word while it is played (0.143819ms) # SKIP
+﹣ quietUi in the browser: basketball shows no word while it is played (0.111954ms) # SKIP
+﹣ quietUi in the browser: tennis shows no word while it is played (0.13347ms) # SKIP
+﹣ quietUi in the browser: racing shows no word while it is played (0.439337ms) # SKIP
+﹣ quietUi in the browser: ski runner shows no word while it is played (0.159851ms) # SKIP
+﹣ quietUi in the browser: ski league shows no word while it is played (0.155413ms) # SKIP
+﹣ quietUi in the browser: ?quietUi=0 keeps the earlier labels (soccer) (0.179628ms) # SKIP
+✔ the flag: quiet by default on a page, ?quietUi=0 brings the words back, each module reads it on its own (35.377332ms)
+✔ ships: an empty magazine and the supply buoy say it without words (red pulse, a crate in the ring); ?quietUi=0 writes the sentence (3.445848ms)
+✔ ships: the lock hint, the lock status and the lost-lock reason draw brackets, padlock and rings only (4.937784ms)
+✔ ships: the weapon hint chip, the weapon names and the pause caption are hidden by the quiet attribute only (1.898639ms)
+✔ fire: the coach sentence shows only before the first action; afterwards the distance, the bar and the cancel button at most (0.698382ms)
+✔ fire: captions, the door word, the room words and the interior coach are hidden while playing; cards before the action keep their words (1.641756ms)
+✔ aliens: captions, the press banner and the notice line are hidden; the boss bar has no label (0.803457ms)
+✔ catch: an event is a small sign, readouts are numbers, captions and hints are hidden (1.622627ms)
+✔ boars: in battle the titles, names, hint, banner and toast are hidden and the readouts are numbers; the garage and the briefing keep their words (1.884293ms)
+✔ opening card: the signs of the ships battle are explained there, in plain words (3.515306ms)
+﹣ browser: navalDuel at 844x390 with touch shows no words over the field while playing; ?quietUi=0 shows them (0.482582ms) # SKIP
+﹣ browser: alienDefense at 844x390 with touch shows no words over the field while playing; ?quietUi=0 shows them (0.120467ms) # SKIP
+﹣ browser: fireRescue at 844x390 with touch shows no words over the field while playing; ?quietUi=0 shows them (0.069619ms) # SKIP
+﹣ browser: catchCriminal at 844x390 with touch shows no words over the field while playing; ?quietUi=0 shows them (0.223506ms) # SKIP
+﹣ browser: boarDefense at 844x390 with touch shows no words over the field while playing; ?quietUi=0 shows them (0.108392ms) # SKIP
+ℹ tests 68
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 13
+ℹ todo 0
+ℹ duration_ms 2206.4682
