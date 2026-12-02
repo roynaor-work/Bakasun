@@ -279,7 +279,8 @@ def run_game(browser, origin, game, args):
     elapsed = monotonic()
     stage = "city boot"
     try:
-        query = urlencode({"dev": 1, "quality": args.quality, "autoIdleMs": 86400000, "adapt": 1})
+        query = urlencode({"dev": 1, "quality": args.quality, "autoIdleMs": 86400000, "adapt": 1,
+                           **dict(kv.split("=", 1) for kv in os.environ.get("SOAK_QUERY", "").split("&") if "=" in kv)})
         page.goto(f"{origin}/workout/island/?{query}", wait_until="domcontentloaded")
         page.wait_for_function("() => window.__island?.view.metrics().avatarLoaded", timeout=args.timeout_ms)
         row["enabledGames"] = page.evaluate("() => __island.games.enabledGames().map(g => g.id)")
