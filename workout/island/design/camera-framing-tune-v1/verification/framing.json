@@ -1,0 +1,594 @@
+{
+  "browser": "151.0.7922.173",
+  "note": "Recorded camera and engine subjects from branch view harness, without HUD",
+  "runs": [
+    {
+      "sport": "hoops",
+      "viewport": [
+        844,
+        390
+      ],
+      "arm": "wire",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&hoopsV8=0&hoopsV5=0&hoopsV4=0&hoopsV7=0&hoopsTall=0&cameraDirectorTune=0&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "codex",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 155,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": null,
+      "image": "hoops-844x390-wire.jpg",
+      "metadata": {
+        "game": "hoops",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "99c763ce",
+        "physicsHash": "e6ba0755",
+        "eventsHash": "90d647b6",
+        "eventCount": 21,
+        "score": "0,0",
+        "cameraHash": "002a51b1",
+        "bodyHash": "8b0f2e68",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "codex",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 29.22,
+          "yaw": 0
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.11412960550447204,
+        "jerkRms": 109.94295024415122,
+        "minimum": 24.836955295256583,
+        "p05": 24.954001627998903,
+        "mean": 26.844867498775077
+      }
+    },
+    {
+      "sport": "hoops",
+      "viewport": [
+        844,
+        390
+      ],
+      "arm": "tune",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&hoopsV8=0&hoopsV5=0&hoopsV4=0&hoopsV7=0&hoopsTall=0&cameraDirectorTune=1&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "tune-v1",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 155,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": {
+        "physicsHash": true,
+        "eventsHash": true,
+        "stepHash": true,
+        "bodyHash": true
+      },
+      "image": "hoops-844x390-tune.jpg",
+      "metadata": {
+        "game": "hoops",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "99c763ce",
+        "physicsHash": "e6ba0755",
+        "eventsHash": "90d647b6",
+        "eventCount": 21,
+        "score": "0,0",
+        "cameraHash": "2bdecdf7",
+        "bodyHash": "8b0f2e68",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "tune-v1",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 15.68,
+          "yaw": 0
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.43063243014560115,
+        "jerkRms": 4654.563759227971,
+        "minimum": 71.89932320414039,
+        "p05": 73.37130531263269,
+        "mean": 85.50472423143053
+      }
+    },
+    {
+      "sport": "hoops",
+      "viewport": [
+        390,
+        844
+      ],
+      "arm": "wire",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&hoopsV8=0&hoopsV5=0&hoopsV4=0&hoopsV7=0&hoopsTall=0&cameraDirectorTune=0&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "codex",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 155,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": null,
+      "image": "hoops-390x844-wire.jpg",
+      "metadata": {
+        "game": "hoops",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "99c763ce",
+        "physicsHash": "e6ba0755",
+        "eventsHash": "90d647b6",
+        "eventCount": 21,
+        "score": "0,0",
+        "cameraHash": "921fe8a8",
+        "bodyHash": "8b0f2e68",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "codex",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 60.22,
+          "yaw": 1.571
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.10871528757678267,
+        "jerkRms": 100.60702204505796,
+        "minimum": 27.070124617711553,
+        "p05": 27.127625873740143,
+        "mean": 28.24335358008624
+      }
+    },
+    {
+      "sport": "hoops",
+      "viewport": [
+        390,
+        844
+      ],
+      "arm": "tune",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&hoopsV8=0&hoopsV5=0&hoopsV4=0&hoopsV7=0&hoopsTall=0&cameraDirectorTune=1&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "tune-v1",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 155,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": {
+        "physicsHash": true,
+        "eventsHash": true,
+        "stepHash": true,
+        "bodyHash": true
+      },
+      "image": "hoops-390x844-tune.jpg",
+      "metadata": {
+        "game": "hoops",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "99c763ce",
+        "physicsHash": "e6ba0755",
+        "eventsHash": "90d647b6",
+        "eventCount": 21,
+        "score": "0,0",
+        "cameraHash": "e8eb135b",
+        "bodyHash": "8b0f2e68",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "hoops",
+          "fit": "tune-v1",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 26.29,
+          "yaw": 0
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.4587942050995518,
+        "jerkRms": 4084.626943112876,
+        "minimum": 72.21579570332428,
+        "p05": 76.88271907177689,
+        "mean": 85.3860044742807
+      }
+    },
+    {
+      "sport": "soccer",
+      "viewport": [
+        844,
+        390
+      ],
+      "arm": "wire",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=0&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "near",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 168,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": null,
+      "image": "soccer-844x390-wire.jpg",
+      "metadata": {
+        "game": "soccer",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "a8e8724a",
+        "physicsHash": "220df650",
+        "eventsHash": "5cf80b67",
+        "eventCount": 6,
+        "score": "0,0",
+        "cameraHash": "8d84e6f2",
+        "bodyHash": "50bf0930",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "near",
+          "frames": 720,
+          "switches": 4,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 38.78,
+          "yaw": 3.142
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.26628321111116565,
+        "jerkRms": 247.21205721199019,
+        "minimum": 18.23848548411155,
+        "p05": 18.37883317804868,
+        "mean": 21.818766494216543
+      }
+    },
+    {
+      "sport": "soccer",
+      "viewport": [
+        844,
+        390
+      ],
+      "arm": "tune",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "tune-v1",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 168,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": {
+        "physicsHash": true,
+        "eventsHash": true,
+        "stepHash": true,
+        "bodyHash": true
+      },
+      "image": "soccer-844x390-tune.jpg",
+      "metadata": {
+        "game": "soccer",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "a8e8724a",
+        "physicsHash": "220df650",
+        "eventsHash": "5cf80b67",
+        "eventCount": 6,
+        "score": "0,0",
+        "cameraHash": "70774336",
+        "bodyHash": "50bf0930",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "tune-v1",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 23.65,
+          "yaw": 3.142
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.9166666099562386,
+        "jerkRms": 4735.243474944696,
+        "minimum": 32.32411572336776,
+        "p05": 37.393953519501444,
+        "mean": 44.54004171451808
+      }
+    },
+    {
+      "sport": "soccer",
+      "viewport": [
+        390,
+        844
+      ],
+      "arm": "wire",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=0&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "near",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 168,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": null,
+      "image": "soccer-390x844-wire.jpg",
+      "metadata": {
+        "game": "soccer",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "a8e8724a",
+        "physicsHash": "220df650",
+        "eventsHash": "5cf80b67",
+        "eventCount": 6,
+        "score": "0,0",
+        "cameraHash": "25e6bfce",
+        "bodyHash": "50bf0930",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "near",
+          "frames": 720,
+          "switches": 4,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 86.38,
+          "yaw": 3.142
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 0,
+        "jumps": 0,
+        "maxStep": 0.5883887881053065,
+        "jerkRms": 315.2948278209318,
+        "minimum": 15.503815073317266,
+        "p05": 16.063751696979548,
+        "mean": 19.576215750938722
+      }
+    },
+    {
+      "sport": "soccer",
+      "viewport": [
+        390,
+        844
+      ],
+      "arm": "tune",
+      "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1&cameraDirectorTune=1&soccerTurfFix=1",
+      "opened": {
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "tune-v1",
+          "frames": 0,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": null,
+          "yaw": null
+        }
+      },
+      "offlineFiles": 168,
+      "blocked": 0,
+      "errors": 0,
+      "sameAsWire": {
+        "physicsHash": true,
+        "eventsHash": true,
+        "stepHash": true,
+        "bodyHash": true
+      },
+      "image": "soccer-390x844-tune.jpg",
+      "metadata": {
+        "game": "soccer",
+        "hz": 60,
+        "drop": 0,
+        "seconds": 12,
+        "warm": 2,
+        "callbacks": 720,
+        "steps": 720,
+        "stepHash": "a8e8724a",
+        "physicsHash": "220df650",
+        "eventsHash": "5cf80b67",
+        "eventCount": 6,
+        "score": "0,0",
+        "cameraHash": "9258cd96",
+        "bodyHash": "50bf0930",
+        "pacing": {
+          "enabled": false
+        },
+        "director": {
+          "enabled": true,
+          "sport": "soccer",
+          "fit": "tune-v1",
+          "frames": 720,
+          "switches": 0,
+          "safetyFit": 0,
+          "safetyLog": [],
+          "distance": 53.75,
+          "yaw": 3.142
+        }
+      },
+      "summary": {
+        "frames": 720,
+        "ballClip": 0,
+        "playerClip": 11,
+        "jumps": 0,
+        "maxStep": 0.9166664421457262,
+        "jerkRms": 7411.572911901347,
+        "minimum": 15.18526827802455,
+        "p05": 16.461690649707975,
+        "mean": 33.99563694149163
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+--- a/workout/island/minigames/ultra-soccer-stadium.mjs
++++ b/workout/island/minigames/ultra-soccer-stadium.mjs
+@@ -150,5 +150,5 @@
+   const shadowBytes=new Uint8Array(64*64*4);
+   for(let y=0;y<64;y++)for(let x=0;x<64;x++){const r=Math.hypot((x-31.5)/31.5,(y-31.5)/31.5),at=(y*64+x)*4;shadowBytes[at]=12;shadowBytes[at+1]=27;shadowBytes[at+2]=21;shadowBytes[at+3]=Math.round(Math.max(0,1-r)**2*210);}
+   const shadowMap=track(new T.DataTexture(shadowBytes,64,64));shadowMap.needsUpdate=true;
+-  return {shadowMap,ready,finishCount:batches.size,identity:'The Island Ground',metrics:()=>({turfStatus,turfMaps:maps.length,turfSet:turfSet?.id||null}),setQuality(level){quality=level;pitchMaterial.normalScale.setScalar(quality>=2?.12:.28);},update(direction){for(const {mesh,side}of roofs)mesh.visible=side!==direction;},dispose(){disposed=true;}};
++  return {shadowMap,ready,setPitchVisible(value){pitch.visible=value;},finishCount:batches.size,identity:'The Island Ground',metrics:()=>({turfStatus,turfMaps:maps.length,turfSet:turfSet?.id||null}),setQuality(level){quality=level;pitchMaterial.normalScale.setScalar(quality>=2?.12:.28);},update(direction){for(const {mesh,side}of roofs)mesh.visible=side!==direction;},dispose(){disposed=true;}};
+ }
+--- a/workout/island/minigames/soccer-design-scene.mjs
++++ b/workout/island/minigames/soccer-design-scene.mjs
+@@ -21,6 +21,7 @@
+   scene.add(root);ballRoot.add(ball);
+   let disposed=false,status='loading',failure=null,textureCount=0,residentTriangles=0,lastWidth=0,lastHeight=0,viewDirection=1,renderQuality=0,seatLodStats=null;
+   let goalsV6Used=false;const goalsV6Status=()=>goalsV6Used?'v6':'v5';
++  let pitchMesh=null,pitchVisible=true;
+   let skyMaterial=null,skyLandscape=null,skyPortrait=null,netRipple=()=>{};
+   const loadedTextures=[],loadedModels=[];
+   const hx=config.pitch.length/2;
+@@ -157,7 +158,7 @@
+     // existing .018m lines and every contact shadow retain their depth order.
+     const pitchGeometry=merged([get('pitch_surface')],stadiumTransform);pitchGeometry.translate(0,-.04*sy,0);
+     soccerPitchUv(pitchGeometry,config.pitch.length,config.pitch.width);
+-    mesh(pitchGeometry,pitchMaterial);
++    pitchMesh=mesh(pitchGeometry,pitchMaterial);pitchMesh.visible=pitchVisible;
+     skyMaterial=track(new T.MeshBasicMaterial({map:skyLandscape,depthTest:false,depthWrite:false,fog:false,toneMapped:false}));
+     skyMaterial.onBeforeCompile=shader=>{shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','gl_Position=vec4(transformed.xy,.9999,1.);');};
+     const sky=mesh(new T.PlaneGeometry(2,2),skyMaterial);sky.frustumCulled=false;sky.renderOrder=-1000;sky.receiveShadow=false;
+@@ -239,6 +240,7 @@
+       lastWidth=width;lastHeight=height;const texture=height>width?skyPortrait:skyLandscape;
+       skyCrop(texture,width,height);skyMaterial.map=texture;
+     },
++    setPitchVisible(value){pitchVisible=value;if(pitchMesh)pitchMesh.visible=value;},
+     setQuality(level){renderQuality=level;refreshVisibility();},
+     /** Goal-net billow: pulse 0..1 decaying after a goal, side = sign of the scoring goal's x. */
+     netRipple(pulse,side,time){netRipple(pulse,side,time);},
+--- a/workout/island/minigames/soccer-view.mjs
++++ b/workout/island/minigames/soccer-view.mjs
+@@ -162,6 +162,7 @@
+   // v24.1: the referee follows play and makes the calls; a failed load plays on without him (status in metrics().referee).
+   let referee=null,refereeStatus=config.full&&soccerRefereeEnabled()?'loading':'off';
+   if(refereeStatus==='loading')createSoccerReferee({T,GLTFLoader,scene,pitch:config.pitch}).then(r=>{if(disposed){r.dispose();return;}referee=r;refereeStatus='ready';}).catch(error=>{refereeStatus='failed: '+String(error?.message||error);});
++  const fixDuplicateTurf=new URLSearchParams(globalThis.location?.search||'').get('soccerTurfFix')==='1';
+   let kitReady=false,kitHidden=null;
+   // 3D fans (budget: the far long stand's front rows, turned with the camera at half time; full: Codex's 1,200 all round).
+   const crowdMode=v24Flags.crowd3d,crowdSpec=crowdMode==='full'?SOCCER_CROWD_FULL:SOCCER_CROWD_BUDGET,crowdSections=crowdMode==='full'?null:[4];
+@@ -193,7 +194,15 @@
+     for(const child of [...ballRoot.children])if(child!==designScene.ball&&child!==kit?.ball)child.removeFromParent();
+   }}):null;
+   // v24 pitch kit up: the game's lines go when the kit paints the same ones, the v8 turf, flags and LED ring when the stadium is up.
+-  const kitDone=kit?kit.ready.then(ok=>{kitReady=ok&&!disposed;if(kitReady&&kit.lines.use)for(const mesh of gameLines)mesh.visible=false;return kitReady;}):Promise.resolve(false);
++  const kitDone=kit?kit.ready.then(ok=>{
++    kitReady=ok&&!disposed;
++    if(kitReady&&kit.lines.use)for(const mesh of gameLines)mesh.visible=false;
++    if(kitReady&&fixDuplicateTurf){
++      stadium.setPitchVisible(false);
++      designScene?.setPitchVisible(false);
++    }
++    return kitReady;
++  }):Promise.resolve(false);
+   Promise.all([kitDone,v8Ready]).then(([ok,stadiumUp])=>{if(ok&&stadiumUp&&v8&&!disposed)kitHidden=hideV8KitParts(v8);});
+   // v24 3D fans: loaded beside the match, shown once measured against the tier budget (render below).
+   if(crowdLayout)Promise.all([v8Ready,createSoccerCrowd3d({T,GLTFLoader,seats:crowdLayout.seats,mode:crowdMode})]).then(([stadiumUp,loaded])=>{

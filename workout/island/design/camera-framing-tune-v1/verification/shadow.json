@@ -1,0 +1,153 @@
+{
+  "browser": "151.0.7922.173",
+  "viewport": [
+    844,
+    390
+  ],
+  "query": "hoopsShow=0&soccerShow=0&hoopsCrowd3d=0&soccerCrowd3d=0&hoopsReferee=0&soccerReferee=0&soccerTier=1&soccerV8=0&soccerFxV1=0&soccerChars=athlete-old&cameraDirector=1",
+  "patchChecks": [
+    {
+      "flag": "0",
+      "expected": "before",
+      "pixelsDifferentAtLeast16": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "flag": "1",
+      "expected": "after",
+      "pixelsDifferentAtLeast16": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "counts": {
+    "offlineFiles": 167,
+    "blocked": 0,
+    "errors": 0
+  },
+  "opened": {
+    "pacing": {
+      "enabled": false
+    },
+    "director": {
+      "enabled": true,
+      "sport": "soccer",
+      "fit": "codex",
+      "frames": 0,
+      "switches": 0,
+      "safetyFit": 0,
+      "safetyLog": [],
+      "distance": null,
+      "yaw": null
+    }
+  },
+  "frames": [
+    {
+      "seconds": 2.5,
+      "pixelsChangedAtLeast16": {
+        "before": 0,
+        "map-off": 316,
+        "bias": 19,
+        "after": 4777,
+        "after-map-off": 5093,
+        "kit-off": 130242,
+        "after_vs_after-map-off": 316
+      },
+      "shadow": "OrthographicCamera",
+      "bounds": [
+        -65.5479815821422,
+        65.5479815821422,
+        65.5479815821422,
+        -65.5479815821422,
+        1,
+        75
+      ],
+      "resolution": [
+        1024,
+        1024
+      ],
+      "bias": -0.0002,
+      "normalBias": 0.025,
+      "viewNear": 0.1,
+      "viewFar": 500,
+      "grassWorldY": [
+        0,
+        0,
+        0.014999999664723873
+      ]
+    },
+    {
+      "seconds": 3.5,
+      "pixelsChangedAtLeast16": {
+        "before": 0,
+        "map-off": 350,
+        "bias": 22,
+        "after": 90156,
+        "after-map-off": 90249,
+        "kit-off": 119958,
+        "after_vs_after-map-off": 327
+      },
+      "shadow": "OrthographicCamera",
+      "bounds": [
+        -65.5479815821422,
+        65.5479815821422,
+        65.5479815821422,
+        -65.5479815821422,
+        1,
+        75
+      ],
+      "resolution": [
+        1024,
+        1024
+      ],
+      "bias": -0.0002,
+      "normalBias": 0.025,
+      "viewNear": 0.1,
+      "viewFar": 500,
+      "grassWorldY": [
+        0,
+        0,
+        0.014999999664723873
+      ]
+    },
+    {
+      "seconds": 4.5,
+      "pixelsChangedAtLeast16": {
+        "before": 0,
+        "map-off": 406,
+        "bias": 17,
+        "after": 138374,
+        "after-map-off": 138394,
+        "kit-off": 33974,
+        "after_vs_after-map-off": 344
+      },
+      "shadow": "OrthographicCamera",
+      "bounds": [
+        -65.5479815821422,
+        65.5479815821422,
+        65.5479815821422,
+        -65.5479815821422,
+        1,
+        75
+      ],
+      "resolution": [
+        1024,
+        1024
+      ],
+      "bias": -0.0002,
+      "normalBias": 0.025,
+      "viewNear": 0.1,
+      "viewFar": 500,
+      "grassWorldY": [
+        0,
+        0,
+        0.014999999664723873
+      ]
+    }
+  ]
+}
