@@ -22,7 +22,9 @@ export function fit(points,target,aspect,yaw=0,elevation=.72,fov=45,safe=.78){
  return d;
 }
 export function subjects(frame){
- const p=frame.active,b=frame.ball,r=frame.sport==='hoops'?.14:.12,h=p.height||2.5;
- return [{x:b.x-r,y:b.y-r,z:b.z-r},{x:b.x+r,y:b.y+r,z:b.z+r},
- {x:p.x-.45,y:p.y||0,z:p.z-.45},{x:p.x+.45,y:(p.y||0)+h,z:p.z+.45}];
+ const p=frame.active,b=frame.ball,r=frame.sport==='hoops'?.14:.12,h=p.height||2.5,out=[];
+ for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+  out.push({x:b.x+x*r,y:b.y+y*r,z:b.z+z*r});
+  out.push({x:p.x+x*.45,y:(p.y||0)+(y+1)*h/2,z:p.z+z*.45});
+ }return out;
 }

@@ -1,0 +1,216 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "fileCount": 40,
+  "totalBytes": 7411482,
+  "ceilingBytes": 8000000,
+  "ceilingFiles": 50,
+  "referencedAtlas": {
+    "path": "workout/island/design/soccer-pitch-v1/atlas.png",
+    "bytes": 398211,
+    "sha256": "deeeaa9a405c05ce3b9b9d493d7a7f479fb92934be4a74f7b1a7f472858112f3",
+    "license": "CC0-1.0, existing repository asset, not copied"
+  },
+  "referencedAsset": {
+    "path": "workout/island/design/soccer-pitch-v1/reference_player.glb",
+    "bytes": 168788,
+    "sha256": "2add80d2a97e38e0be7300945839c53f4e8f9c7eff3b46903e1a326f276cdacf",
+    "license": "CC0-1.0, existing repository asset, not copied"
+  },
+  "files": [
+    {
+      "path": "adapters.mjs",
+      "bytes": 1256,
+      "sha256": "00976943b075eb4a211c33507a360b0b243b409883d312541346ebdc06971a75"
+    },
+    {
+      "path": "director.mjs",
+      "bytes": 2926,
+      "sha256": "2359769d6b02fa42dd773844f8cb5903faae6dc23bcf188aaaacf42271e79ee7"
+    },
+    {
+      "path": "existing-camera.mjs",
+      "bytes": 8121,
+      "sha256": "98243b96442e0c18e90567a31782b5f44d85d9205c91ee856414b4d1ebe7db94"
+    },
+    {
+      "path": "geometry.mjs",
+      "bytes": 1751,
+      "sha256": "62d2bdfedc77bec1a599d48984967af9d9ff6aa7e1dec41ae40ed9ace4434336"
+    },
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 10596,
+      "sha256": "4dc19614033ab474f96666594c72ed2945f355fa11b65ed00fefa1648aaa1db3"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 2318,
+      "sha256": "e8613fda810cc5837265bf9b965f8b544e344f4303bf6659817aeeba8373e54c"
+    },
+    {
+      "path": "metrics.mjs",
+      "bytes": 2356,
+      "sha256": "da6e3a0ed72664be31c10e9ffddc42a22a74b4ad671eb94f011a097179837372"
+    },
+    {
+      "path": "preview.css",
+      "bytes": 3328,
+      "sha256": "a2dbd54daa5a42edaed03aded27b5e4d0f9bb61395711f2a2b4d69a1622df13a"
+    },
+    {
+      "path": "preview.html",
+      "bytes": 3583,
+      "sha256": "d9e802876961f59d2248b2aad8bee428daa3a2ea322ba699985b045d68d97c81"
+    },
+    {
+      "path": "preview.mjs",
+      "bytes": 7817,
+      "sha256": "4ab68831c5d70309d96caaa10b4b943c32f4b6303fa15fd4e59573c527acc64c"
+    },
+    {
+      "path": "profiles.mjs",
+      "bytes": 1490,
+      "sha256": "e2fe23adb33b8a41b6cbce65cb92144ec1385c7d3d038035a0dd7f962f81a639"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4806,
+      "sha256": "9a8007b9b02c30870be5377bc256661b15fe87672d49cc84cb7b2c4c2cb60656"
+    },
+    {
+      "path": "recordings.mjs",
+      "bytes": 4547,
+      "sha256": "23be82c1ac4508aa34f8cf4a2bccd8e3e463a2a4bb5e70ae991578558ec55b98"
+    },
+    {
+      "path": "replay.mjs",
+      "bytes": 4684,
+      "sha256": "1b32e09daf2e96ed9271ec3553db71d43ac6b58cb083d964c4bdbf9589bf4b87"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 14571,
+      "sha256": "276c6f5053f52b334e1dc388d3a64e8cdf352412cf7883eab63ca668aebbd4e0"
+    },
+    {
+      "path": "scene.mjs",
+      "bytes": 4307,
+      "sha256": "97cc5d509633aea73a9dec706b4d904b97d06f970d2e3d10cee18bfd95ebdc94"
+    },
+    {
+      "path": "tools/build-baseline.mjs",
+      "bytes": 4497,
+      "sha256": "3ce892b564d29ae97f9e3a1408e9b12dd41d3e3a1c298f14700f51066df03563"
+    },
+    {
+      "path": "tools/capture.mjs",
+      "bytes": 6113,
+      "sha256": "d8d971b6d878f2b9346d83a6e8add53a68ce27009ba50398bfbee7708d381f7d"
+    },
+    {
+      "path": "tools/check-engine-60hz.mjs",
+      "bytes": 4421,
+      "sha256": "b62d185eb31ac42fa49b74f1a900c75507a49406db0f3a573805ed1f2e0e4ba8"
+    },
+    {
+      "path": "tools/finalize.mjs",
+      "bytes": 20512,
+      "sha256": "bf8808d2ff7b3a422a2e84155efada5a5b96d5b3f79d1c4c1af9b7bd6051d052"
+    },
+    {
+      "path": "tools/measure.mjs",
+      "bytes": 5421,
+      "sha256": "704638ca3b6d8aea7627076504b0a469310b31e0fa36f4386b1324c65caf7a5c"
+    },
+    {
+      "path": "tools/record.mjs",
+      "bytes": 4121,
+      "sha256": "bac872aa9719ec5635eb807896d0daf1923c8a7ea34d0f26cf909727620799ee"
+    },
+    {
+      "path": "tools/verify.mjs",
+      "bytes": 7697,
+      "sha256": "dd1fc76dbfd4031280af944d2398e28c2005fce391e5eba68c8c601dafccaf2e"
+    },
+    {
+      "path": "verification/baseline-source.json",
+      "bytes": 453,
+      "sha256": "8ecdf9658133376119636f0943437b799452e0f7a549c9295b44b9a88b0709c0"
+    },
+    {
+      "path": "verification/browser.json",
+      "bytes": 7646,
+      "sha256": "987cfaafbcaafde79b84bef83b4f01e62110c77cdafb701cb099b263cb9d1446"
+    },
+    {
+      "path": "verification/checks.json",
+      "bytes": 633,
+      "sha256": "5d74cab2eaae4a997da96ccc96b979f25b325a1de4db7f1057c305aa1db84ffa"
+    },
+    {
+      "path": "verification/engine-60hz.json",
+      "bytes": 32028,
+      "sha256": "6b2c30505b7b5954445ad7257782f9e632a672815c7d1756ce6a9007b33ed673"
+    },
+    {
+      "path": "verification/hoops-landscape.jpg",
+      "bytes": 75914,
+      "sha256": "bf0031a95687b9be20bd94a87cd3b421287601c3fa11da82fb28d72b8cc88346"
+    },
+    {
+      "path": "verification/hoops-portrait.jpg",
+      "bytes": 88839,
+      "sha256": "73f28e2270201d58be84681adf5b62e5b83e1528126e65042c7fc749a3be4e70"
+    },
+    {
+      "path": "verification/measurements.json",
+      "bytes": 603629,
+      "sha256": "c50fd0e3ca6cc55eb5bfd4cd1663a65c8138149c3b284075cd80863480044727"
+    },
+    {
+      "path": "verification/mobile.jpg",
+      "bytes": 35866,
+      "sha256": "7ff0367614e27de0f40a223b63136bae90fb5f55aae123dd7dfac6c9b9b27647"
+    },
+    {
+      "path": "verification/prior-work.json",
+      "bytes": 3240,
+      "sha256": "b8ebc2254dc0c19bb142ddd977312ac1de2002af10d9ae9283ab64b758abe139"
+    },
+    {
+      "path": "verification/recordings.bin.gz",
+      "bytes": 5967618,
+      "sha256": "0ecd8db66b38032f3eff7fb43f2078bd624a2054bf4ce4d34f291038c0a6cde2"
+    },
+    {
+      "path": "verification/recordings.json.gz",
+      "bytes": 166588,
+      "sha256": "42e848d2ad6c5928fd7d9e537685ee4b6ceef8df2f9fda77210f437dc8f93919"
+    },
+    {
+      "path": "verification/replay-a.jpg",
+      "bytes": 73836,
+      "sha256": "6d24120ba6ee52d9826cab7e74690e1698df1cee08e9cc96d232f85722f45ece"
+    },
+    {
+      "path": "verification/replay-b.jpg",
+      "bytes": 73039,
+      "sha256": "54f52ae7b90114cda6a320c3ec1d74cb0b1eb33f3758c140e4972b4cd4d98f1f"
+    },
+    {
+      "path": "verification/soccer-landscape.jpg",
+      "bytes": 69235,
+      "sha256": "5c846f1c7ac04e94e7ae50da5080d1fcabae2d5940c7cf89c8ea0dff8369e1c4"
+    },
+    {
+      "path": "verification/soccer-portrait.jpg",
+      "bytes": 71954,
+      "sha256": "b90cf60fb5a1942d97c3c25180860dd3a463e744098a64e2b76bbe70181d84df"
+    },
+    {
+      "path": "verification/VISUAL_REVIEW.md",
+      "bytes": 2967,
+      "sha256": "d31398e9323827a675ef0c47ac119a4453441575fae83b9e451b829faa04725c"
+    }
+  ]
+}

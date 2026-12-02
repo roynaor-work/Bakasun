@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob: data:; font-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<title>מעבדת מצלמה</title><link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<header><div><span class="eyebrow">האי · מעבדת תנועה</span><h1>לתת למשחק לנשום</h1><p>אותו מסלול מוקלט. שתי דרכים לעקוב.</p></div><span class="version">01 / CAMERA DIRECTOR</span></header>
+<main>
+<nav aria-label="אפשרויות התצוגה">
+<div class="segmented"><button data-sport="hoops" aria-pressed="true">כדורסל</button><button data-sport="soccer" aria-pressed="false">כדורגל</button></div>
+<div class="segmented"><button data-layout="landscape" aria-pressed="true">לרוחב</button><button data-layout="portrait" aria-pressed="false">לאורך</button></div>
+<label class="select">משחק <select id="match" aria-label="מספר המשחק"></select></label>
+<button id="replay">חזרה על נקודת ניקוד</button>
+</nav>
+<section class="comparison" aria-label="השוואת מצלמות">
+<div class="labels"><div><span class="dot old"></span><strong>המצלמה הקיימת</strong><span>מסלול המצלמה החיה בבסיס</span></div><div><span class="dot"></span><strong>במאי מצלמה</strong><span>מעקב מקדים · מרווח נשימה</span></div></div>
+<div class="stage" data-layout="landscape"><canvas id="view" aria-label="שתי מצלמות על אותו מסלול מוקלט"></canvas></div>
+<div class="transport"><button id="play" aria-label="השהיה">Ⅱ</button><button id="restart" aria-label="מהתחלה">↶</button><input id="time" aria-label="זמן במסלול" type="range" min="0.2" max="440" value="0.2" step="0.0166667"><output id="clock">00:00</output><span id="mode">תנועה חיה</span></div>
+</section>
+<section class="readout"><div><span>משחקים מוקלטים</span><strong>50 + 50</strong></div><div><span>מסלול נבחר</span><strong id="seed">—</strong></div><div><span>כדור מחוץ לפריים · קיימת / חדשה</span><strong id="framing">—</strong></div><div><span>מקור המדידה</span><strong>מנוע מקומי</strong></div></section>
+<p class="note" id="status" role="status">טוען הקלטות מקומיות</p>
+<details><summary>על ההשוואה והמדידה</summary><p>המשחקים המלאים נשמרו ב־5 הרץ ובדיוק של סנטימטר ושוחזרו ב־60 הרץ. הדמויות הן נכס השוואה קיים בתנוחה קבועה. תנועות גוף, אולם הייצור וההילוך החוזר הישן אינם משוחזרים כאן. בכפתור הניקוד שתי המצלמות מציגות את אותם שחקנים וכדור, והמצלמה הקיימת ממשיכה את חוק המעקב החי.</p><p>הבמאי שומר מסגור רחב כדי למנוע תיקוני זום פתאומיים. לאורך, המצלמה מביטה לאורך המגרש. הדמויות קטנות יותר. זו בחירת נוחות שעדיין דורשת בדיקת ילד ומכשיר.</p><a href="REPORT.md">דוח המדידות</a> · <a href="INTEGRATION.md">מפת החיבור</a></details>
+</main>
+<script type="module" src="preview.mjs"></script>
+</body></html>

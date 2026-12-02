@@ -1,0 +1,23 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "repository": {
+    "command": "NODE_OPTIONS=--test-reporter=tap npm test",
+    "tests": 5042,
+    "pass": 4919,
+    "fail": 0,
+    "skipped": 123,
+    "logSha256": "b0c54390abc502d99c2aea0961c3b0c8a11519fd3a35f3280e93c51558bb3edf"
+  },
+  "package": {
+    "command": "node --test workout/island/design/camera-director-v1/tools/verify.mjs",
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "logSha256": "badb2b24beb10902467e9a15e0e39d23b8faefdd78767022ea7723c225704c4c"
+  },
+  "browser": {
+    "version": "151.0.7922.173",
+    "errors": [],
+    "externalRequests": 0
+  }
+}
