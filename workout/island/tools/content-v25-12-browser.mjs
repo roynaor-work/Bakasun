@@ -71,6 +71,7 @@ async function open(base, query) {
   await context.addInitScript(() => {
     // The same random sequence in every run, so questions and picks can be compared between main and this tree.
     let seed = 20261202; Math.random = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    window.__seedRandom = value => { seed = value; };
     window.__gtSeen = [];
     new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.classList?.contains('gt-layer')) window.__gtSeen.push(n.dataset.gt); })
       .observe(document, {childList: true, subtree: true});
@@ -212,9 +213,9 @@ const SCENARIOS = {
 };
 SCENARIOS.puzzles = async (t, mode) => {
   const {page} = t, on = mode === 'on';
-  await page.evaluate(() => window.__island.engine.learningV2.setAge(8));
+  await page.evaluate(() => { window.__seedRandom(7); window.__island.engine.learningV2.setAge(8); });
   await page.waitForTimeout(300);
-  await page.evaluate(() => window.__island.learning.start('general'));
+  await page.evaluate(async () => { await window.__island.engine.learningV2.prepare(); window.__seedRandom(7); window.__island.learning.start('general'); });
   await page.waitForSelector('.learning-screen, .learning-v3-pick');
   await page.waitForTimeout(1200);
   const seen = {picker: await page.locator('.learning-v3-pick').count() > 0, logicTab: await page.locator('[data-domain="logic"]').count() > 0};
