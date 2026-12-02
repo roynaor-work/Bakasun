@@ -76,14 +76,15 @@ export function createSoccerFxV1({scene,config,track=x=>x,fetchTexture=url=>new 
     get ringActive(){return status==='ready'&&ring!==null;},
     /** Drained match events (soccer-session -> view.noteEvent), handled at the next update with the then-current positions. */
     noteEvent(event){if(event&&pending.length<32)pending.push(event);},
-    update(s,dt,{quality=0,camera=null,markers=true,kitGoals=false,controlled=null,calm=false,ringScale=1}={}){
+    update(s,dt,{quality=0,camera=null,markers=true,kitGoals=false,controlled=null,calm=false,ringScale=1,skip=null}={}){
+      // `skip` (ball feel v1, `?ballFeel=1` only): the ids its own ball effects replace ('ball-trail', 'goal-net-ripple', 'landing-turf')
       if(disposed||status!=='ready')return;
       const reduced=calm||motionPreference?.matches===true,economy=quality>=2;
       for(const event of pending.splice(0)){
         if(event.type==='goal'){
           if(reduced||economy)continue;
           const side=Math.sign(s.ball.x)||1;emit('goal-confetti',side*(hx-1.2),2.2,s.ball.z*.5);
-          if(kitGoals){const n=netPlanes.find(p=>p.side===side);if(n){n.age=0;n.plane.visible=true;counts['goal-net-ripple']=(counts['goal-net-ripple']||0)+1;}}
+          if(kitGoals&&!skip?.has('goal-net-ripple')){const n=netPlanes.find(p=>p.side===side);if(n){n.age=0;n.plane.visible=true;counts['goal-net-ripple']=(counts['goal-net-ripple']||0)+1;}}
           continue;
         }
         const id=soccerFxForEvent(event,s);if(!id||(reduced||economy)&&id!=='click-ring')continue;
@@ -93,7 +94,7 @@ export function createSoccerFxV1({scene,config,track=x=>x,fetchTexture=url=>new 
         else if(id==='power-kick')emit(id,s.ball.x,Math.max(.25,s.ball.y),s.ball.z,{rotation:travelAngle(camera,s.ball)});
       }
       // landing dust: a free ball back on the grass after a real flight
-      if(!reduced&&!economy&&soccerBallLanded(previousY,s.ball,radius))emit('landing-turf',s.ball.x,.04,s.ball.z);
+      if(!reduced&&!economy&&!skip?.has('landing-turf')&&soccerBallLanded(previousY,s.ball,radius))emit('landing-turf',s.ball.x,.04,s.ball.z);
       previousY=s.ball.y;active=0;
       for(const slot of slots){
         slot.age+=Math.max(0,dt);const spec=slot.spec,alive=slot.age<spec.seconds;slot.node.visible=alive;if(!alive)continue;active++;
@@ -105,7 +106,7 @@ export function createSoccerFxV1({scene,config,track=x=>x,fetchTexture=url=>new 
       // selection ring under the controlled player (markers off during the show's cuts, as the old selector)
       if(ring){ringAge+=Math.max(0,dt);const c=controlled||s.players[s.controlled];ring.mesh.visible=Boolean(markers&&c);if(ring.mesh.visible){ring.mesh.position.set(c.x,.05,c.z);const grow=(1+Math.max(0,s.selectionTime||0)*.35)*ringScale;ring.mesh.scale.set(grow,grow,1);frameUv(ring.texture,ring.spec,reduced?0:ringAge);active++;}}
       // trail: a free ball faster than 12 m/s (the old ribbon's rule), at most 140 ms of flight, tapered, U scrolling
-      if(trail){const b=s.ball,speed=Math.hypot(b.vx||0,b.vz||0),show=!economy&&!reduced&&(b.owner===null||b.owner===undefined)&&speed>12;trail.mesh.visible=show;
+      if(trail){const b=s.ball,speed=Math.hypot(b.vx||0,b.vz||0),show=!economy&&!reduced&&!skip?.has('ball-trail')&&(b.owner===null||b.owner===undefined)&&speed>12;trail.mesh.visible=show;
         if(show){const ux=-(b.vz||0)/speed,uz=(b.vx||0)/speed,g=config.physics.gravity??12;
           for(let i=0;i<=trail.segments;i++){const t=i*.0175,w=.075*(1-i/trail.segments)+.004,x=b.x-(b.vx||0)*t,y=Math.max(.05,b.y-(b.vy||0)*t-.5*g*t*t),z=b.z-(b.vz||0)*t;
             trail.positions.set([x+ux*w,y,z+uz*w,x-ux*w,y,z-uz*w],i*6);}

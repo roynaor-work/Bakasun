@@ -426,6 +426,9 @@
   "minigames/athlete-body.mjs",
   "minigames/athletes-core.mjs",
   "minigames/athletes-gait.mjs",
+  "minigames/ball-feel-atlas.mjs",
+  "minigames/ball-feel-nets.mjs",
+  "minigames/ball-feel.mjs",
   "minigames/boar-island/aim-v24.mjs",
   "minigames/boar-island/boar-balance-v1.mjs",
   "minigames/boar-island/chain.mjs",
@@ -536,6 +539,7 @@
   "minigames/hoops-athlete.mjs",
   "minigames/hoops-audio.mjs",
   "minigames/hoops-baked.mjs",
+  "minigames/hoops-ball-feel.mjs",
   "minigames/hoops-ball.mjs",
   "minigames/hoops-body-v2.mjs",
   "minigames/hoops-controls-profile.mjs",
@@ -600,6 +604,9 @@
   "minigames/kits-v1.mjs",
   "minigames/leak-fix.mjs",
   "minigames/model-art.mjs",
+  "minigames/motion-blend-math.mjs",
+  "minigames/motion-blend-runtime.mjs",
+  "minigames/motion-blend.mjs",
   "minigames/naval-aim-flag.mjs",
   "minigames/naval-aim-view.mjs",
   "minigames/naval-aim.css",
@@ -704,6 +711,7 @@
   "minigames/soccer-athlete-body.mjs",
   "minigames/soccer-athlete-motion.mjs",
   "minigames/soccer-athlete.mjs",
+  "minigames/soccer-ball-feel.mjs",
   "minigames/soccer-boundary.mjs",
   "minigames/soccer-campaign.mjs",
   "minigames/soccer-codex-motion.mjs",
@@ -12864,6 +12872,18 @@
    "2d67d7817fe5bfed",
    10747
   ],
+  "minigames/ball-feel-atlas.mjs": [
+   "89b798ec092575bf",
+   1319
+  ],
+  "minigames/ball-feel-nets.mjs": [
+   "8c42856f3f7e8253",
+   5925
+  ],
+  "minigames/ball-feel.mjs": [
+   "6f0bf6e12edcf0ef",
+   6758
+  ],
   "minigames/boar-island/aim-v24.mjs": [
    "13bb137c6b23c23d",
    9415
@@ -13304,6 +13324,10 @@
    "7f240cc78e7d8cc6",
    3934
   ],
+  "minigames/hoops-ball-feel.mjs": [
+   "438bb42f4a01f085",
+   4845
+  ],
   "minigames/hoops-ball.mjs": [
    "e316045eb6fef8bc",
    6314
@@ -13465,8 +13489,8 @@
    10234
   ],
   "minigames/hoops-tall.mjs": [
-   "dbd38e15fa76690b",
-   34086
+   "5dd0a6d52e02feac",
+   35531
   ],
   "minigames/hoops-textures.mjs": [
    "23d51541c5b9befc",
@@ -13521,8 +13545,8 @@
    11390
   ],
   "minigames/hoops-view.mjs": [
-   "56f573e9177fcbb1",
-   53752
+   "77b61ee028b04b3c",
+   55285
   ],
   "minigames/hoops.css": [
    "6279c61f2bc1a0c4",
@@ -13559,6 +13583,18 @@
   "minigames/model-art.mjs": [
    "fb781ebb0d633a29",
    5182
+  ],
+  "minigames/motion-blend-math.mjs": [
+   "0fa1f3197acf28b0",
+   6162
+  ],
+  "minigames/motion-blend-runtime.mjs": [
+   "41653f7a5fdc54f5",
+   9561
+  ],
+  "minigames/motion-blend.mjs": [
+   "b92cda71a648d1e7",
+   12940
   ],
   "minigames/naval-aim-flag.mjs": [
    "dcebd389523950a7",
@@ -13976,6 +14012,10 @@
    "2bb4a7cd9e8389da",
    10063
   ],
+  "minigames/soccer-ball-feel.mjs": [
+   "695687d4cc5354b4",
+   4962
+  ],
   "minigames/soccer-boundary.mjs": [
    "7df794793fd91075",
    2568
@@ -14009,8 +14049,8 @@
    16760
   ],
   "minigames/soccer-design-character.mjs": [
-   "61c470dc7a66c8a4",
-   89090
+   "89c099e5b06d65f8",
+   90607
   ],
   "minigames/soccer-design-contracts.mjs": [
    "be71e6a4d29b41b2",
@@ -14209,8 +14249,8 @@
    9682
   ],
   "minigames/soccer-v24-fx.mjs": [
-   "077cb2bd7abc1682",
-   10715
+   "b95bb0e541dac36a",
+   10949
   ],
   "minigames/soccer-v24-pitch.mjs": [
    "02aaa165853449b9",
@@ -14241,8 +14281,8 @@
    2970
   ],
   "minigames/soccer-view.mjs": [
-   "10d8773b9e602bb0",
-   83030
+   "9f59f0830e996f53",
+   84077
   ],
   "minigames/soccer.mjs": [
    "f6657a697e0fc246",

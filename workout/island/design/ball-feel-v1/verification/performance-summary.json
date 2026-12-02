@@ -1,0 +1,210 @@
+{
+  "method": "gl.finish wall time, 180 frames after 60 warmup, 8 alternating blocks per sport; no browser CPU throttling",
+  "measured": [
+    {
+      "sport": "hoops",
+      "enabled": false,
+      "frames": 720,
+      "cpu": {
+        "mean": 0.04288888889261418,
+        "median": 0.005000000121071935,
+        "p95": 0.14000000013038516
+      },
+      "draw": {
+        "mean": 0.2952291666646488,
+        "median": 0.11999999987892807,
+        "p95": 1.5412500000442366
+      },
+      "total": {
+        "mean": 0.338118055557263,
+        "median": 0.125,
+        "p95": 1.7602500000037251
+      },
+      "batchCpu": {
+        "mean": 0.005794375000007373,
+        "median": 0.005257916666683741,
+        "p95": 0.008955083333338066
+      },
+      "calls": 30,
+      "triangles": 1928,
+      "lines": 144
+    },
+    {
+      "sport": "hoops",
+      "enabled": true,
+      "frames": 720,
+      "cpu": {
+        "mean": 0.10364583333656709,
+        "median": 0.019999999785795808,
+        "p95": 0.20499999985331668
+      },
+      "draw": {
+        "mean": 0.6134166666636399,
+        "median": 0.18500000005587935,
+        "p95": 3.0397500001359687
+      },
+      "total": {
+        "mean": 0.717062500000207,
+        "median": 0.20750000001862645,
+        "p95": 3.230249999987427
+      },
+      "batchCpu": {
+        "mean": 0.02257916666666279,
+        "median": 0.022423749999996898,
+        "p95": 0.0293765833333251
+      },
+      "calls": 30,
+      "triangles": 1912,
+      "lines": 80
+    },
+    {
+      "sport": "soccer",
+      "enabled": false,
+      "frames": 720,
+      "cpu": {
+        "mean": 0.004368055561078816,
+        "median": 0.004999999888241291,
+        "p95": 0.010000000009313226
+      },
+      "draw": {
+        "mean": 0.24594444443711028,
+        "median": 0.10000000009313226,
+        "p95": 1.1762500000419083
+      },
+      "total": {
+        "mean": 0.2503124999981891,
+        "median": 0.10499999998137355,
+        "p95": 1.1862500000512215
+      },
+      "batchCpu": {
+        "mean": 0.0019089583333213038,
+        "median": 0.002046249999994567,
+        "p95": 0.0027413749999948772
+      },
+      "calls": 10,
+      "triangles": 842,
+      "lines": 0
+    },
+    {
+      "sport": "soccer",
+      "enabled": true,
+      "frames": 720,
+      "cpu": {
+        "mean": 0.04388888888837149,
+        "median": 0.014999999897554517,
+        "p95": 0.10499999998137355
+      },
+      "draw": {
+        "mean": 0.18147916666736516,
+        "median": 0.09000000008381903,
+        "p95": 0.6314999998896369
+      },
+      "total": {
+        "mean": 0.22536805555573663,
+        "median": 0.11000000010244548,
+        "p95": 0.7420000000973168
+      },
+      "batchCpu": {
+        "mean": 0.015386666666667829,
+        "median": 0.014036250000004656,
+        "p95": 0.020822874999989287
+      },
+      "calls": 10,
+      "triangles": 818,
+      "lines": 1149
+    }
+  ],
+  "estimates": [
+    {
+      "sport": "hoops",
+      "pairDeltas": [
+        {
+          "cpu": 0.013089166666652698,
+          "draw": -0.09499999997206032,
+          "drawMean": 0.03930555555270987
+        },
+        {
+          "cpu": 0.024039166666644934,
+          "draw": 0.015000000013969839,
+          "drawMean": 0.6352777777860561
+        },
+        {
+          "cpu": 0.010914166666644937,
+          "draw": 0.094999999855645,
+          "drawMean": 0.17383333333224676
+        },
+        {
+          "cpu": 0.019096666666679085,
+          "draw": 0.12000000011175871,
+          "drawMean": 0.4243333333249514
+        }
+      ],
+      "medianCpuDelta": 0.01609291666666589,
+      "medianDrawDelta": 0.05499999993480742,
+      "sensitivity": [
+        {
+          "ratio": 0.25,
+          "estimatedExtraMs": 0.07812166665036542
+        },
+        {
+          "ratio": 0.5,
+          "estimatedExtraMs": 0.09187166663406728
+        },
+        {
+          "ratio": 1,
+          "estimatedExtraMs": 0.11937166660147099
+        }
+      ],
+      "passesPlanningTarget": true,
+      "maxRatioForHalfMs": 7.92051516090355
+    },
+    {
+      "sport": "soccer",
+      "pairDeltas": [
+        {
+          "cpu": 0.010338333333337989,
+          "draw": -0.01999999990221113,
+          "drawMean": 0.07299999999943087
+        },
+        {
+          "cpu": 0.018864999999990688,
+          "draw": -0.024999999906867743,
+          "drawMean": -0.04633333330275491
+        },
+        {
+          "cpu": 0.015272500000040356,
+          "draw": 0.0400000000372529,
+          "drawMean": 0.13911111109838303
+        },
+        {
+          "cpu": 0.009435000000017076,
+          "draw": -0.0849999999627471,
+          "drawMean": -0.42363888887403944
+        }
+      ],
+      "medianCpuDelta": 0.012805416666689173,
+      "medianDrawDelta": -0.022499999904539436,
+      "sensitivity": [
+        {
+          "ratio": 0.25,
+          "estimatedExtraMs": 0.05122166666675669
+        },
+        {
+          "ratio": 0.5,
+          "estimatedExtraMs": 0.05122166666675669
+        },
+        {
+          "ratio": 1,
+          "estimatedExtraMs": 0.05122166666675669
+        }
+      ],
+      "passesPlanningTarget": true,
+      "maxRatioForHalfMs": null
+    }
+  ],
+  "assumptions": {
+    "cpuMultiplier": 4,
+    "drawRatio": 0.25,
+    "explanation": "Planning hypothesis only: phone JS costs 4x the measured browser JS delta; hardware drawing costs 0.25x the SwiftShader draw-wall delta. No phone calibration. Draw wall includes CPU submission and driver completion, so this may double count some CPU."
+  }
+}

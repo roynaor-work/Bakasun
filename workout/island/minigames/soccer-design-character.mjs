@@ -13,6 +13,7 @@ import {soccerV8Enabled,soccerV8ClipsUrl,soccerV8States,soccerV8KickClip,soccerV
 import {soccerFeelEnabled,soccerFeelDiveClip,soccerFeelDivePlan,soccerFeelSlidePlan,slideFeelCursor,slideFeelRecoverRate} from './soccer-feel.mjs';
 import {soccerCharacterSet,SOCCER_V5_FILES,SOCCER_V5_REGIONS,SOCCER_V5_RIG_URL,soccerV5Url,soccerV5Map,assignSoccerV5Regions} from './soccer-v5.mjs';
 import {loadAthleteSource,athleteRetargetMap,createAthleteInstance,athleteKitFor,athleteHeight,ATHLETE_ALIASES} from './athlete-body.mjs';
+import {motionBlendEnabled,createMotionBlender,canonicalBones,soccerBlendClass,MOTION_BLEND_CLASSES} from './motion-blend-runtime.mjs';
 import {createAthleteMaterials,athleteSources} from './soccer-athlete.mjs';
 import {LEAK_FIX} from './leak-fix.mjs';
 import {createLocomotionGate,heldClipRelease,soccerSwitchVersion,soccerGlitchVersion,capYawStep,softenCut} from './soccer-v23.mjs?v=island-v2-20261107-35'; // v23 (13/11): locomotion gate (?soccerGlitch=v22), selected player leaves held clips (?soccerSwitch=v22)
@@ -326,9 +327,16 @@ export function createSoccerDesignMotion(mixer,clips,data,config) {
   const standLayer={weight:0,breath:0},standPose={},standOn=soccerMotionV9Enabled();
   const arm={phase:0,weight:0,sprint:0,carry:0},armPose={},applyArms=createArmSwingApplier(T,mixer.getRoot(),boneByName);
   const LOCOMOTION=new Set(['run','dribble_run','turn_left','turn_right','decelerate']),ARM_PHASE={run:0,dribble_run:0}; // both authored cycles start with the left foot in front
+  // motion blend v1 (`?motionBlend=1`, motion-blend-runtime.mjs): a v24 throw-in or keeper throw into a standing idle is an inertial blend
+  // over the live target instead of the crossfade. Written over the mixer's pose before the clean copy, so the arm layers run on it as usual.
+  let blender=null,pendingBlend=null;
+  if(motionBlendEnabled()){try{blender=createMotionBlender(canonicalBones(mixer.getRoot()));}catch{blender=null;}}
   const updateMixer=dt=>{
     if(cleanSaved)for(const pose of clean){pose.bone.quaternion.copy(pose.q);pose.bone.position.copy(pose.p);}
-    mixer.update(dt);for(const pose of clean){pose.q.copy(pose.bone.quaternion);pose.p.copy(pose.bone.position);}cleanSaved=true;
+    blender?.restore();
+    mixer.update(dt);
+    if(blender){if(pendingBlend){blender.begin(pendingBlend);pendingBlend=null;}blender.apply(dt);blender.record(dt);}
+    for(const pose of clean){pose.q.copy(pose.bone.quaternion);pose.p.copy(pose.bone.position);}cleanSaved=true;
   };
   actions[state].play();
   const change=(name,event,force=false,{at=0,rate=1,fadeSeconds}={})=>{
@@ -336,15 +344,25 @@ export function createSoccerDesignMotion(mixer,clips,data,config) {
     const transition=data.transitions.find(t=>(t.source===state||t.source==='*')&&t.target===name&&(!event||t.on===event));
     const fade=fadeSeconds??nextFade??(soccerHeaderState(state)?SOCCER_HEADER_EXIT_FADE:null)??transition?.visualBlendSeconds??.12;nextFade=null;
     const outgoing=actions[state],incoming=actions[name];
+    const cls=blender&&blender.ready&&incoming!==outgoing?soccerBlendClass(state,name):null;
+    if(cls){
+      // motion blend: the target plays alone at full weight; the blend starts in the next mixer update from the displayed pose
+      for(const a of Object.values(actions))if(a!==incoming)a.stopFading().setEffectiveWeight(0);
+      incoming.reset().setEffectiveWeight(1).setEffectiveTimeScale(rate);incoming.time=at;incoming.play();
+      const C=MOTION_BLEND_CLASSES.soccer[cls];pendingBlend={clip:incoming.getClip(),at,rate,loop:Boolean(data.states[name]?.loop),cls,method:C.method,duration:C.duration};
+    }else{
     if(incoming!==outgoing)outgoing.fadeOut(fade);
     incoming.reset().setEffectiveWeight(1).setEffectiveTimeScale(rate);incoming.time=at;
     if(incoming!==outgoing)incoming.fadeIn(fade);incoming.play();
+    }
     state=name;lastTransition=event||name;gate?.changed();
   };
   return {
     actions,/** Seconds into a state at which its authored ball contact happens (null if it has none). */contactTime(name){const st=data.states[name],c=st?.ballContacts?.find(c=>/strike|contact/.test(c.event));return c?c.time*st.durationSeconds:null;},get state(){return state;},get lastTransition(){return lastTransition;},get armSwing(){return arm;},get slide(){return slide?{name:slide.name,time:slide.time,rate:slide.rate,follow:slide.follow,v2:Boolean(slide.plan||slide.v24)||Boolean(slide.v241),v24:Boolean(slide.v24),v241:Boolean(slide.v241)}:null;},
     /** v24: the clip a restart is scrubbing, when it is one of the Codex v13 clips (the view eases the held ball onto the simulation's). */
     get restartClip(){return restartV24;},
+    /** motion blend v1 (`?motionBlend=1` only): counts and the blend in progress; null without the flag. */
+    get motionBlend(){return blender?blender.stats:null;},
     /** The Codex header clip is playing: its hips carry the jump, so the view must not lift the body a second time. */
     get ownsHeight(){return headersOn&&soccerHeaderState(state);},
     get header(){return soccerHeaderState(state)&&actions[state]?{name:state,time:actions[state].time,contact:headerPlan?.contact??null,phase:soccerHeaderPhase(data.states[state],actions[state].time),events:headerEvents.map(e=>e.name)}:null;},
