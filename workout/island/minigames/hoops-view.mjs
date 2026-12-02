@@ -3,7 +3,7 @@
  * half-court camera in portrait. Instant replay plays back recorded snapshots only. */
 import * as THREE from '../vendor/three.module.js';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
-import {LEAK_FIX} from './leak-fix.mjs';
+import {LEAK_FIX,loseContext} from './leak-fix.mjs';
 import {createHoopsBasketMotion,createHoopsBallHandoff,updateHoopsBallShadow} from './hoops-polish-view.mjs';
 import {buildArena,drawDisplays} from './hoops-arena.mjs?v=island-v2-20261107-34';
 import {loadPlayerAssets,createAvatar} from './hoops-players.mjs?v=island-v2-20261107-34';
@@ -32,7 +32,9 @@ function releaseScene(scene){
 const lerp=(a,b,t)=>a+(b-a)*t;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-export async function createHoopsView(canvas,config,{court,teams,quality=2,assetBase,insets,onProgress,onFeelAudio,polish=readHoopsPolish()}){
+export async function createHoopsView(canvas,config,{court,teams,quality=2,assetBase,insets,onProgress,onFeelAudio,polish=readHoopsPolish(),isAborted=()=>false}){
+ // v25.11: a match closed while loading stops at the next stage instead of loading the whole hall in the background (`?leakFix=0` = as before)
+ const stopIfAborted=()=>{if(LEAK_FIX&&isAborted())throw new Error('aborted');};
  const V=config.view,mobile=/Android|iPhone|iPad|Mobile/i.test(globalThis.navigator?.userAgent||'');
  // load-time breakdown (ms) for the perf page and the phone: where a slow start actually goes
  const loadTimes={},tStart=performance.now();let tMark=tStart;const mark=name=>{const now=performance.now();loadTimes[name]=Math.round(now-tMark);tMark=now;};
@@ -66,7 +68,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
   try{models=await replaceArenaAssets(arena,dyn,court,{...arenaOptions,venue:config.assets.v4.arena});}catch(error){onFallback('arena',error);}
  }
  if(!models)models=await replaceArenaAssets(arena,dyn,court,arenaOptions);
- loadingModels=models;mark('models');
+ loadingModels=models;mark('models');stopIfAborted();
  // lacquered floor: the players, the ball and the baskets mirrored into a small target that the
  // parquet mixes in (quality 2 only; one extra pass over the reflection layer, shadow map reused)
  const reflectable=o=>o.traverse(c=>c.layers.enable(REFLECTION_LAYER));
@@ -110,7 +112,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
    referee=loaded;scene.add(loaded.group);refereeState.status='ready';
   }).catch(error=>{refereeState.status='fallback';refereeState.error=String(error?.message||error);});
  }
- const assets=await loadPlayerAssets(config.assets,assetBase,onProgress,{params,onFallback,quality});assets.engineAnim=config.anim;if(hoopsV250Flags(new URLSearchParams(globalThis.location?.search||'')).feet)assets.feet250=(['1','3'].includes(stopClipsMode(new URLSearchParams(globalThis.location?.search||''))))?{...FEET,heading:{...FEET.heading,slideMax:STOP.slide.to}}:FEET;loadingAssets=assets;mark('playerAssets');
+ const assets=await loadPlayerAssets(config.assets,assetBase,onProgress,{params,onFallback,quality});assets.engineAnim=config.anim;if(hoopsV250Flags(new URLSearchParams(globalThis.location?.search||'')).feet)assets.feet250=(['1','3'].includes(stopClipsMode(new URLSearchParams(globalThis.location?.search||''))))?{...FEET,heading:{...FEET.heading,slideMax:STOP.slide.to}}:FEET;loadingAssets=assets;stopIfAborted();mark('playerAssets');
  // avatars: the ten on the floor are built before the first frame; the bench is built one per
  // half second during stoppages (or on the spot when a substitute appears), not all 25 at load
  const avatars=new Map(),cards=new Map(),pending=[],kits=new Map();
@@ -145,7 +147,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
 
  const state={camX:0,camZ:0,shake:0,replay:null,lastFrameMs:16,frames:0,slow:0,landscape:true,w:1,h:1,portraitT:1,ballVis:null,casts:[]};
  const v=new THREE.Vector3(),v2=new THREE.Vector3();
- const vfx=await createHoopsVfx(scene,assetBase,{quality,court});loadingVfx=vfx;mark('vfx');
+ stopIfAborted();const vfx=await createHoopsVfx(scene,assetBase,{quality,court});loadingVfx=vfx;mark('vfx');stopIfAborted();
  const basketMotion=polish.rim||polish.net?createHoopsBasketMotion(arena,dyn.nets,court,polish,vfx.reducedMotion):null;
  const handoff=polish.transitions?createHoopsBallHandoff(court.ballR):null;
  const feel=createHoopsFeel(await loadHoopsFeel(),{reducedMotion:vfx.reducedMotion,onCue(cue,event,snapshot){if(cue.kind==='audio')onFeelAudio?.(cue.asset,{volume:Math.pow(10,cue.gain_db/20)});else vfx.trigger?.(cue,event,snapshot);}});loadingFeel=feel;
@@ -492,7 +494,7 @@ export async function createHoopsView(canvas,config,{court,teams,quality=2,asset
  function showCrowdCards(value){state.crowdCards=!!value;}
  return {setPaused(value){if(value)feel.pause();},setKit(team,kit){kits.set(team,kit);for(const p of teams[team].players)avatars.get(p.id)?.applyKit(kit);},snapCamera(){state.snap=true;},setCameraOverride,showCrowdCards,render,resize,effects,screenBasis,project,metrics,startReplay,startShowReplay,skipReplay,dispose,get replaying(){return !!state.replay;},get replayInfo(){const r=state.replay;return r?{show:!!r.show,reason:r.trigger?.reason||null,cam:r.seg?.cam||null,scale:r.scale??1,wall:r.wallElapsed||0,frames:r.frames.length,contact:r.timeline?.contactT??null,total:r.timeline?.wall??null}:null;},get show(){return show;},renderer,scene,camera,avatars,reflection,get celebrationSeconds(){return vfx.reducedMotion?0:vfx.celebrationSeconds;}};
  }catch(error){
-  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();throw error;
+  loadingFeel?.dispose();loadingVfx?.dispose();loadingAssets?.dispose();loadingModels?.dispose();releaseScene(loadingScene);loadingEnv?.dispose();loadingPm?.dispose();renderer.dispose();if(LEAK_FIX&&isAborted())loseContext(renderer);throw error;
  }
 }
 
