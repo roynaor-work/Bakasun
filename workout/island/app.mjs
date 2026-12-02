@@ -62,8 +62,12 @@ try {
   const learningV2 = query.get('learningV2') === '0' ? null
     : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-35').catch(() => null);
   // ?learningV3=1 (off by default): the audited Codex banks plus science and geo; without the flag nothing below changes.
-  const learningV3 = learningV2 && query.get('learningV3') === '1'
-    ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-35').catch(() => null) : null;
+  // ?logicPuzzles=1 (v25.12, off by default) brings learning v3 with it and adds the picture puzzles as its sixth subject (same exports, same lazy banks).
+  const logicPuzzles = query.get('logicPuzzles') === '1';
+  const learningV3Base = learningV2 && (logicPuzzles || query.get('learningV3') === '1'
+    ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-35').catch(() => null) : null);
+  const learningV3 = learningV3Base && logicPuzzles
+    ? await import('./assets/logic-puzzles-v1/src/integration.mjs?v=island-v2-20261107-35').catch(() => learningV3Base) : learningV3Base;
   // ?saveGuard=1 (v25.8, off by default): the save-integrity-v1 guard sits on the physical storage, under the staged-city copy.
   // Without the flag nothing is loaded and the saves behave as before; if the guard cannot load, the island opens without it.
   let saveGuard = null;

@@ -69,6 +69,8 @@ async function open(base, query) {
   page.setDefaultTimeout(30000);
   const run = {requests: new Set(), errors: [], steps: []};
   await context.addInitScript(() => {
+    // The same random sequence in every run, so questions and picks can be compared between main and this tree.
+    let seed = 20261202; Math.random = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     window.__gtSeen = [];
     new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.classList?.contains('gt-layer')) window.__gtSeen.push(n.dataset.gt); })
       .observe(document, {childList: true, subtree: true});
@@ -146,6 +148,7 @@ const SCENARIOS = {
     // The same saved progress in every run: one soccer win with two stages (earns the soccer ball and more).
     await page.evaluate(() => { const e = window.__island.engine; e.state.minigameWins.soccer = 1; e.state.minigameProgress.soccer.stars = [3, 2]; e.save(); });
     await page.waitForTimeout(600);
+    if (on) await page.waitForSelector('[data-action="sticker-album"]', {timeout: 30000}).catch(() => {});
     const seen = {button: await page.locator('[data-action="sticker-album"]').count() > 0};
     await step(t, 'city', mode !== 'main' && `stickers-${mode}-1-city`);
     if (!on) return seen;
@@ -173,6 +176,7 @@ const SCENARIOS = {
   async wardrobe(t, mode) {
     const {page} = t, on = mode === 'on' || mode === 'guard';
     await page.waitForTimeout(600);
+    if (on) await page.waitForSelector('[data-action="wardrobe"]', {timeout: 30000}).catch(() => {});
     const seen = {button: await page.locator('[data-action="wardrobe"]').count() > 0};
     await step(t, 'city', mode !== 'main' && `wardrobe-${mode}-1-city`);
     if (!on) return seen;
@@ -205,6 +209,38 @@ const SCENARIOS = {
     seen.afterReload = await page.evaluate(() => { let n = 0; window.__island.ui.view.avatar?.root?.traverse(o => { if (o.name === 'wardrobe-v1') n++; }); return {decals: n, money: Math.round(window.__island.engine.state.money)}; });
     return seen;
   },
+};
+SCENARIOS.puzzles = async (t, mode) => {
+  const {page} = t, on = mode === 'on';
+  await page.evaluate(() => window.__island.engine.learningV2.setAge(8));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.__island.learning.start('general'));
+  await page.waitForSelector('.learning-screen, .learning-v3-pick');
+  await page.waitForTimeout(1200);
+  const seen = {picker: await page.locator('.learning-v3-pick').count() > 0, logicTab: await page.locator('[data-domain="logic"]').count() > 0};
+  await step(t, 'learning', mode !== 'main' && `puzzles-${mode}-1-open`);
+  if (!on) { await page.evaluate(() => window.__island.ui.closeModal()); return seen; }
+  await page.click('[data-domain="logic"]');
+  await page.waitForSelector('.logic-board img');
+  await page.waitForFunction(() => document.querySelector('.logic-board img')?.complete && document.querySelector('.logic-board img').naturalWidth > 0);
+  await shoot(page, `puzzles-${mode}-2-puzzle`);
+  seen.first = await page.evaluate(() => { const q = window.__island.engine.learningV2.current().question; return {id: q.id, type: q.topic, age: q.age, answer: q.answer, buttons: document.querySelectorAll('.logic-board .learning-answer').length}; });
+  const wrong = (seen.first.answer + 1) % 4;
+  await page.click(`.logic-board .learning-answer[data-index="${wrong}"]`);
+  await page.waitForTimeout(300);
+  seen.retryState = await page.evaluate(() => document.querySelector('.learning-feedback')?.dataset.state);
+  await page.click(`.logic-board .learning-answer[data-index="${seen.first.answer}"]`);
+  await page.waitForTimeout(400);
+  seen.resolved = await page.evaluate(() => document.querySelector('.learning-feedback')?.dataset.state);
+  await shoot(page, `puzzles-${mode}-3-answered`);
+  await page.click('[data-action="learning-next"]');
+  await page.waitForFunction(id => { const q = window.__island.engine.learningV2.current()?.question; return q && q.id !== id && document.querySelector('.logic-board img')?.complete; }, seen.first.id);
+  await page.waitForTimeout(400);
+  seen.second = await page.evaluate(() => window.__island.engine.learningV2.current().question.id);
+  await shoot(page, `puzzles-${mode}-4-next`);
+  seen.svgRequests = [...t.run.requests].filter(r => r.includes('logic-puzzles-v1/svg/')).length;
+  await page.evaluate(() => window.__island.ui.closeModal());
+  return seen;
 };
 const FLAGS = {transitions: '&gameTransitions=1', stickers: '&stickerAlbum=1', wardrobe: '&wardrobe=1', puzzles: '&logicPuzzles=1&learningV3=1'};
 // Extra runs: the package together with the save guard (it must not collide with ?saveGuard=1).
