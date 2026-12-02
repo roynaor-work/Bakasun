@@ -774,3 +774,8 @@ Codex עצר נכון (PR #338 נסגר): אין לו קול עברי מאומת
 ## 02/12/2026 · כל גלי Codex הגיעו
 - הגיעו ונבדקו (אפס שינוי/מחיקה בקבצים קיימים, אפס מחוץ ל-design/): render-quality-v1, game-transitions-v1, sports-hud-redesign-v1, logic-puzzles-v1, sticker-album-v1, avatar-wardrobe-v1. יחד עם גלים 2, 4, 5 קודמים.
 - סוכני חיבור פעילים (בלי PR): wire-frame-camera-v25-12, wire-blend-ball-v25-12, wire-content-v25-12 (מעברים, מדבקות, ארון, חידות). מוכן: wire-kids-levels-v2-v25-12. לאחר סיומם: חיבור render-quality ו-sports-hud לכדורסל/כדורגל (אחרי שני סוכני התנועה, אותם קבצים), ואז איחוד אחד ל-v25.12 ושחרור אחד.
+
+## 02/12/2026 (ערב): נוהל סגירת משימות Codex + גלים 9-11 (רועי)
+- נוהל (רועי, בחזרה): רועי מצלם רק את החלק התחתון של כל דוח; Claude שואב את כל המידע לבד מהענף ב-GitHub (REPORT.md, INTEGRATION.md). רועי מעביר כל שיחה שהסתיימה לארכיון, לכן תיקון או תוספת = משימה ושיחה חדשות (עמוד העתקה נפרד).
+- גל 9 (רץ): soccer-framing-v2, asset-licence-audit-v1, sports-arena-art-v1. גל 10 (רץ): sports-audio-v1, store-listing-pack-v1. גל 11 (רץ): low-end-device-v1, offline-resilience-v1, node24-test-fix-v1, hebrew-copy-audit-v1. הוריד ענפים: כולם קיימים ב-origin/codex/*.
+- הגיע soccer-framing-v2 (ענף b96c1d64c, 21 קבצים, רק תיקיית design): גובה ממוצע 45.53→52.08, בגובה 36+ 96.35%→95.28%, חיתוך שחקן 1.72%→0.61%, כדור 0.56%→0.04%, קפיצות 0. הרעה: בעיטת שוער 85.8%→74.0% בגובה, עצירה אחרי שער 93.4%→83.4%. תיקון לטעות שלי: "37.2%" מגל 8 היה אחוזון 5 בפיקסלים, לא שיעור עמידה (שיעור העמידה היה 96.35%). חיבור: `?cameraDirector=1&cameraDirectorTune=1&soccerFraming=2`, עדיין לא מחובר. לא נבדק: טלפון, ילדים, מסך לאורך, האצטדיון המלא.
