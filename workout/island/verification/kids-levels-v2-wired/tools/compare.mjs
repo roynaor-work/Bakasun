@@ -5,7 +5,7 @@ const off=load(process.argv[2]),on=load(process.argv[3]);
 const TUNED={tennis:[30],alpineRush:[3],islandRacing:[15,30],navalDuel:[15]};
 const NAME={tennis:'טניס',alpineRush:'סקי',islandRacing:'מרוצים',navalDuel:'ספינות'};
 function wilson(k,n,z=1.96){if(!n)return[0,0];const p=k/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-m)/d,(c+m)/d];}
-const pct=x=>(x*100).toFixed(1)+'%';
+const pct=x=>Math.max(0,x*100).toFixed(1)+'%';
 const key=r=>[r.game,r.stage,r.age].join('/');
 const cells=new Map();
 for(const [arm,runs] of [['off',off],['on',on]])for(const r of runs){const k=key(r);if(!cells.has(k))cells.set(k,{game:r.game,stage:r.stage,age:r.age,off:new Map(),on:new Map()});cells.get(k)[arm].set(r.seed,r);}
