@@ -8,6 +8,7 @@ import {aerialMeet,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-35';
 /** Air v23 prompt: a high ball the controlled player can meet within the header window. */
 const airPromptMeet=s=>{const p=s.players[s.controlled];return Boolean(p&&aerialMeet(p,s.ball,{aerial:{minHeight:.8,maxHeight:2.4,reach:1.9},physics:{ballRadius:.11},ball:{gravity:12}},{horizon:SOCCER_LOB.promptSeconds,speed:5.6}));};
 import {stageObjective} from './soccer-campaign.mjs?v=island-v2-20261107-35';
+import {sportsHudOn,mountSportsHud,sportsHudCss,soccerHudModel,sportsHudSoccerContract} from './sports-hud.mjs?v=island-v2-20261107-35';
 import {createSoccerPenalties} from './soccer-penalties.mjs?v=island-v2-20261107-35';
 import {createSoccerDrill} from './soccer-drill.mjs?v=island-v2-20261107-35';
 import {createSoccerView} from './soccer-view.mjs?v=island-v2-20261107-35';
@@ -201,6 +202,8 @@ export function startSoccer(ctx) {
       window.addEventListener('pointercancel',releaseCue,{...options,capture:true});
     }
     const fixture=element('div','soccer-fixture'),stageLabel=element('span'),objectiveLabel=element('span','soccer-objective');fixture.append(stageLabel,objectiveLabel);canvas.after(fixture);fixture.hidden=Boolean(context.drill);
+    // ?sportsHud=1: the arena board (sports-hud.mjs) over the stage; off = this HUD exactly as before.
+    const sportsHud=sportsHudOn()&&canvas.parentElement&&canvas.closest('.game-screen')?mountSportsHud({stage:canvas.parentElement,screen:canvas.closest('.game-screen'),sport:'soccer',doc:document,signal:events.signal,cssHref:sportsHudCss}):null;
     const feedback=element('div','soccer-action-feedback');feedback.hidden=true;feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');canvas.after(feedback);let feedbackTime=0;
     // Full match radar (top right): the whole pitch, both teams, the ball, the selected player ringed and what the camera shows; 10 Hz with the HUD.
     const radarSize=balance.full?.radar||{width:132,height:86},radarScale=Math.min(2,globalThis.devicePixelRatio||1),radar=fullOn&&soccerRadarEnabled()?element('canvas','soccer-radar'):null;
@@ -290,6 +293,7 @@ export function startSoccer(ctx) {
       shoot.style.setProperty('--charge',`${s.charging&&s.chargeKind==='shot'?Math.round(s.charge/balance.physics.chargeSeconds*100):0}%`);
       pass.style.setProperty('--charge',`${s.charging&&s.chargeKind==='pass'?Math.round(s.charge/balance.passing.chargeSeconds*100):0}%`);
       syncControls(s);drawRadar();
+      if(sportsHud){const o=s.campaign&&!context.drill&&!shootout?stageObjective(s):null;sportsHud.update(soccerHudModel(s,{score,clock:clock.textContent,objective:o&&{current:o.current,target:o.target,complete:o.complete},balance,screenPoint:view.screenPoint&&((x,y,z)=>view.screenPoint(x,y,z)),pitch:balance.pitch}));}
 
 
     }
@@ -331,7 +335,7 @@ export function startSoccer(ctx) {
     // Kickoff waits for the approved athletes; no old figure is shown meanwhile.
     const loader=element('div','soccer-loading');loader.setAttribute('role','status');loader.setAttribute('aria-label',t('soccer.loading'));canvas.after(loader);
     void loadSoccerDesignContracts().then(data=>{
-      if(disposed)return;contracts=data;model.setDesignTactics?.(data.tactics);
+      if(disposed)return;contracts=sportsHud?sportsHudSoccerContract(data):data;model.setDesignTactics?.(data.tactics);
       input=createSoccerDesignInput({root:controls,nodes,config:balance.controls,interaction:data.interaction,onGesture:()=>void audio.unlock(),onCancel:()=>model.clearInput(),autoAim});
       input.setHanded(handed);contractsReady=true;layoutControls();mode='';updateHud();
     }).catch(error=>{

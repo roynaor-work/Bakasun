@@ -24,7 +24,8 @@ import {engineStopClips} from './hoops-stop-clips.mjs';
 import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
 import {createHoopsV250Hud} from './hoops-v250-hud.mjs';
 import {hoopsV252Flags} from './hoops-v252.mjs';
-import {LEAK_FIX} from './leak-fix.mjs'; // v25.11: the 45 s load watchdog is cleared on exit (it kept every match closed while loading for 45 s)
+import {LEAK_FIX} from './leak-fix.mjs';
+import {sportsHudOn,mountSportsHud,sportsHudCss,hoopsHudModel} from './sports-hud.mjs?v=island-v2-20261107-35'; // v25.11: the 45 s load watchdog is cleared on exit (it kept every match closed while loading for 45 s)
 
 const PASS_HE={chest:'מסירת חזה',bounce:'מסירת קרקע',lob:'מסירה מעל הראש',jump:'מסירה בקפיצה',oop:'אלי-הופ'};
 const fmtClock=s=>{s=Math.max(0,s);if(s<60)return `${Math.floor(s)}.${Math.floor((s*10)%10)}`;const m=Math.floor(s/60);return `${m}:${String(Math.floor(s%60)).padStart(2,'0')}`;};
@@ -120,6 +121,8 @@ export function startHoops(ctx){
  const stamina=node('div','hoops-stamina');stamina.setAttribute('role','progressbar');stamina.setAttribute('aria-label','סיבולת ספרינט · נגמרת אחרי כ-3.5 שניות ריצה וחוזרת לאט');stamina.setAttribute('aria-valuemin','0');stamina.setAttribute('aria-valuemax','100');
  const staminaTrack=node('span','hoops-stamina-track'),staminaFill=node('i'),staminaValue=node('bdi','hoops-stamina-value','100');staminaValue.dir='ltr';staminaTrack.append(staminaFill);stamina.append(staminaTrack,staminaValue);
  stageEl.append(bug,meter,grade,toast,stepEl,replayBtn,replayTag,benchPanel,loading,stamina);
+ // ?sportsHud=1: the arena board (sports-hud.mjs) over the stage; off = this HUD exactly as before.
+ const sportsHud=sportsHudOn()?mountSportsHud({stage:stageEl,screen:screenEl,sport:'hoops',doc,signal:abort.signal,cssHref:sportsHudCss}):null,sportsCourt=sportsHud?createCourt(balance.court):null;
  // ?hoopsLabels=all puts a position label over all ten players (old behaviour).
  // v25.0 quiet HUD: no floating labels at all (the ring and the arrow mark the child's player); ?hoopsLabels=team|all brings them back
  if(!v250.hud||params.get('hoopsLabels'))roleLabels=createHoopsRoleLabels(stageEl,{scope:params.get('hoopsLabels')==='all'?'all':'team'});
@@ -260,6 +263,7 @@ export function startHoops(ctx){
   setHidden(replayBtn,!(now<replayOffer&&!view?.replaying));setHidden(replayTag,!view?.replaying);if(v250.hud)setData(screenEl,'hoopsReplaying',String(!!view?.replaying));
   if(s.phase!=='timeout'&&!benchPanel.hidden&&(childBench||timeoutFeedback||s.phase==='live'))benchPanel.hidden=true;
   setData(screenEl,'hoopsPhase',s.phase);
+  if(sportsHud)sportsHud.update(hoopsHudModel(s,me,{clock:c,balance,rim:me&&sportsCourt.rim(s.dir[me.team]),project:view&&((x,y,z)=>view.project(x,y,z))}));
  }
 
  function tick(now){
