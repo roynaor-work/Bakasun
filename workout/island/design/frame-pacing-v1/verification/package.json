@@ -1,0 +1,215 @@
+{
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "branch": "codex/frame-pacing-v1",
+  "newFilesOnly": true,
+  "physicsModuleSha256": "7a17889621d58d420995ee48ee8b849f945dd88be0bb44edd6aa19a53ad01e92",
+  "primaryPass": true,
+  "scanoutPass": true,
+  "fileCount": 41,
+  "totalBytes": 9567902,
+  "byteLimit": 10000000,
+  "fileLimit": 50,
+  "manifestSelfHashExcluded": true,
+  "files": [
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 14766,
+      "sha256": "b9f74ae8f85911f4fa94afe831eec2cc3570409aa5623132efe45efedd9e6f0a"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 2251,
+      "sha256": "ad4022b9aba738b9fc5e2492c644bb7141387e14cd92c4d943c2fc8309e53f98"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4535,
+      "sha256": "e61996605fbbfc8d6d3a0d95ea877c7161f2f597ec3a0a32a0d911d4b3ed437b"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 22768,
+      "sha256": "2f4892522ebf6334698364b8c4bb90ff8d151d8028df49f0c95cf39b354cdb17"
+    },
+    {
+      "path": "frame-pacing.mjs",
+      "bytes": 10076,
+      "sha256": "7a17889621d58d420995ee48ee8b849f945dd88be0bb44edd6aa19a53ad01e92"
+    },
+    {
+      "path": "index.html",
+      "bytes": 699,
+      "sha256": "7c6ec86c41867349a8fd5b98fc010e75a83d931c9d82afb989d17e4d46872509"
+    },
+    {
+      "path": "source/hoops-engine.mjs",
+      "bytes": 74658,
+      "sha256": "fb4ecbe4033d0d581489a0e389eeb2b0082116bbab996ccc582ee90184a0976d"
+    },
+    {
+      "path": "source/hoops-view.mjs",
+      "bytes": 51280,
+      "sha256": "022438c3d9a8b32e45e42140c55d44b6ea6c05f85eeecc00149ae5ecee3dc7fb"
+    },
+    {
+      "path": "source/soccer-view.mjs",
+      "bytes": 81217,
+      "sha256": "0ea58e527a12dd017cf8c6a7bba04ecfee6cbb5ef21e76d9ddd40d5ad392ffe7"
+    },
+    {
+      "path": "source/soccer.mjs",
+      "bytes": 115432,
+      "sha256": "e6ef7c71ad0434ad66fd135fc55941262f70c5f214fd6ad70e1c337f25cfcbf5"
+    },
+    {
+      "path": "tools/browser-harness.mjs",
+      "bytes": 9120,
+      "sha256": "fc9a19a14c9d41a2a2f02d995e93d5fbfde42393697df320785461be027af1cd"
+    },
+    {
+      "path": "tools/build-report.mjs",
+      "bytes": 23021,
+      "sha256": "a23d00ab709139c375057d889485295e67f1704e5d3951a0a4ce5ea3e4c81f1d"
+    },
+    {
+      "path": "tools/metrics.mjs",
+      "bytes": 8047,
+      "sha256": "4b7fb3fe89aa665af79d53bb3ae8871270de3e0bf20ed4895e32155f8cd3504f"
+    },
+    {
+      "path": "tools/pack-evidence.mjs",
+      "bytes": 4063,
+      "sha256": "a3c9cf37b13e20e00d5a2cfa805f7af3205deab12a762be96373e3ab8361fae3"
+    },
+    {
+      "path": "tools/prepare-fixtures.mjs",
+      "bytes": 8111,
+      "sha256": "a92ca263d92424fd4601f0b4834941b2834951e59501631c549fb5440afadaed"
+    },
+    {
+      "path": "tools/read-trace.mjs",
+      "bytes": 811,
+      "sha256": "e3f8a91275c021b9e2f76a3e7795e24fbb3a76e8139c93a51cb751bb1b8a6056"
+    },
+    {
+      "path": "tools/reproduce.mjs",
+      "bytes": 1414,
+      "sha256": "d1563390de0e6bab28c8d1c4b27fa3b4dbdbb06bebdfaca5b2b13a59e742c866"
+    },
+    {
+      "path": "tools/run-browser.mjs",
+      "bytes": 7766,
+      "sha256": "b915652047689dee67d06e9d9742027b4acdcea65eff4e5b496c0a65bdfa6bff"
+    },
+    {
+      "path": "tools/scenarios.mjs",
+      "bytes": 1854,
+      "sha256": "6bf5f49051f8ecb2f93121d2cf86f8d2ff6fa11b7519c06c2c03a3193aab5e88"
+    },
+    {
+      "path": "tools/trace-codec.mjs",
+      "bytes": 2898,
+      "sha256": "70dafd706d543e3ff5aad9f869a67f5993411b33e7de8238c5dc29dbd6c2f374"
+    },
+    {
+      "path": "tools/verify-package.mjs",
+      "bytes": 4709,
+      "sha256": "ea375383bd07ba178562bcfd895651e5314b3bfa12870d26a239df3c151835fa"
+    },
+    {
+      "path": "tools/verify-physics.mjs",
+      "bytes": 17031,
+      "sha256": "9b86762e51594e20d9be0081099ec564a3cd41ee299f57bb3690ac0a2f09f0cc"
+    },
+    {
+      "path": "verification/browser-hoops-run.txt",
+      "bytes": 1964,
+      "sha256": "15ac0cb238080504ea50adc64cf04457c49774061938e02f7e8dfb4704d37776"
+    },
+    {
+      "path": "verification/browser-hoops.json.gz",
+      "bytes": 30928,
+      "sha256": "cbdb18fcd194c721f8eccadd674ab665111ae11231a3114338aabc5647fde535"
+    },
+    {
+      "path": "verification/browser-soccer-run.txt",
+      "bytes": 2064,
+      "sha256": "685b8f7bc83448afd7d49aff7091f5925dd876aa39f1b15956182e60bc3cd7df"
+    },
+    {
+      "path": "verification/browser-soccer.json.gz",
+      "bytes": 23542,
+      "sha256": "b6809395882eebfc72ad8663875fa4f5caff071e58e80f4763d7a960a6c5f35c"
+    },
+    {
+      "path": "verification/browser.json",
+      "bytes": 1230277,
+      "sha256": "7564f1f922bba8ddd2a73ca516b7e0749de20a90c45f7a341e6f4118ed61a76f"
+    },
+    {
+      "path": "verification/hoops-after.png",
+      "bytes": 342103,
+      "sha256": "3b74844d389412b66febdf4e0d609ec2d4812ba1358ddd4207992f0d5cf6d2ed"
+    },
+    {
+      "path": "verification/hoops-before.png",
+      "bytes": 340892,
+      "sha256": "84b5f0582384a60300e125b38d54cc2a9665db984f6730a0f589db44877a74f4"
+    },
+    {
+      "path": "verification/metrics.test.mjs",
+      "bytes": 6887,
+      "sha256": "4736f8d1f6d81a821601d3cecb11a11daf67675cecc46b70bca4407b9e65f631"
+    },
+    {
+      "path": "verification/module-tests.txt",
+      "bytes": 5955,
+      "sha256": "e61056fd1130a866ce51811ef934b0df5ede475d44d0ef3a4d0455de47469acc"
+    },
+    {
+      "path": "verification/module.test.mjs",
+      "bytes": 12069,
+      "sha256": "d94c90237863c73ef64816e299f84b66d32d51866142285485be4a217db639ce"
+    },
+    {
+      "path": "verification/physics.json",
+      "bytes": 106999,
+      "sha256": "4bcc992e58518cb6aef182cf5fe83336473f4ed66ee74a6e170716329cb68d64"
+    },
+    {
+      "path": "verification/repository-tests.tap.gz",
+      "bytes": 259636,
+      "sha256": "075817ece6a18e0612292c5a874a6b192b745cb8ea4e2c1aa7a6bb0d2482423a"
+    },
+    {
+      "path": "verification/repository-tests.txt",
+      "bytes": 260,
+      "sha256": "1c0929cfb916a428a2662f953d81a6bfba909efc2c47d0ed9e34a12f1587d6eb"
+    },
+    {
+      "path": "verification/soccer-after.png",
+      "bytes": 368894,
+      "sha256": "1731ef5696084ab4122b5998dc836dc5f934ef3a00e4d33f8c7fd9c9558c1770"
+    },
+    {
+      "path": "verification/soccer-before.png",
+      "bytes": 364977,
+      "sha256": "33c6c80fc23d2d0aeb11878b45ea878adf1d7f065574f25530c5b2b6e454a49b"
+    },
+    {
+      "path": "verification/sources.json",
+      "bytes": 20182,
+      "sha256": "75f822db5327508c9a5041129c6472c7b30a5265045f59d331a257655b41c531"
+    },
+    {
+      "path": "verification/traces-hoops.jsonl.gz",
+      "bytes": 2748129,
+      "sha256": "6f25ac98f2a96be2c370b1dc5b26d74dfa3de4cd77da6af6498f611e7aa887bf"
+    },
+    {
+      "path": "verification/traces-soccer.jsonl.gz",
+      "bytes": 3228815,
+      "sha256": "e91e5f08c5903bc58c43c8c8db3717fd3817ccca8543b66b8ec99ac816c9f151"
+    }
+  ]
+}

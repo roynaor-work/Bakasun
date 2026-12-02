@@ -1,0 +1,530 @@
+{
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "version": "island-v2-20261107-34",
+  "scope": "Isolated source copies; all dependencies are existing local repository files.",
+  "engines": "Simulation bodies byte-identical after removing static import lines and the exact read-only soccer pacingClock hook.",
+  "files": [
+    {
+      "originalPath": "workout/island/minigames/hoops-engine.mjs",
+      "copyPath": "source/hoops-engine.mjs",
+      "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourceSha256": "4d25e741951d2ae94fd7a4d49eb17d47a4c57ee2c511a67c472f6d0250fc17f5",
+      "copySha256": "fb4ecbe4033d0d581489a0e389eeb2b0082116bbab996ccc582ee90184a0976d",
+      "sourceBytes": 74539,
+      "copyBytes": 74658,
+      "transforms": [
+        {
+          "kind": "local-import-rebase",
+          "imports": [
+            {
+              "from": "./hoops-stop-clips.mjs",
+              "to": "../../../minigames/hoops-stop-clips.mjs"
+            },
+            {
+              "from": "./hoops-v250.mjs",
+              "to": "../../../minigames/hoops-v250.mjs"
+            },
+            {
+              "from": "./hoops-court.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-court.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-ball.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-ball.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-ai.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-ai.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-roles.mjs",
+              "to": "../../../minigames/hoops-roles.mjs"
+            },
+            {
+              "from": "./hoops-tactics.mjs",
+              "to": "../../../minigames/hoops-tactics.mjs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "originalPath": "workout/island/minigames/soccer.mjs",
+      "copyPath": "source/soccer.mjs",
+      "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourceSha256": "a92eb48bf744b155ca243ed8d32596941d00c4a12ea7b60899d27021428387e5",
+      "copySha256": "e6ef7c71ad0434ad66fd135fc55941262f70c5f214fd6ad70e1c337f25cfcbf5",
+      "sourceBytes": 114989,
+      "copyBytes": 115432,
+      "transforms": [
+        {
+          "kind": "local-import-rebase",
+          "imports": [
+            {
+              "from": "../activity/soccer-roster.mjs?v=island-v2-20261107-34",
+              "to": "../../../activity/soccer-roster.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-sprint.mjs",
+              "to": "../../../minigames/soccer-sprint.mjs"
+            },
+            {
+              "from": "./soccer-physics.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-physics.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "../activity/soccer-card.mjs?v=island-v2-20261107-34",
+              "to": "../../../activity/soccer-card.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-boundary.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-boundary.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-tactics.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-tactics.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-teamplay.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-teamplay.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-shot.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-shot.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-campaign.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-campaign.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-assistance.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-assistance.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-loft.mjs",
+              "to": "../../../minigames/soccer-loft.mjs"
+            },
+            {
+              "from": "./soccer-squad.mjs",
+              "to": "../../../minigames/soccer-squad.mjs"
+            },
+            {
+              "from": "./soccer-design-tactics.mjs",
+              "to": "../../../minigames/soccer-design-tactics.mjs"
+            },
+            {
+              "from": "./soccer-tactics-data.mjs",
+              "to": "../../../minigames/soccer-tactics-data.mjs"
+            },
+            {
+              "from": "./soccer-restarts.mjs",
+              "to": "../../../minigames/soccer-restarts.mjs"
+            },
+            {
+              "from": "./soccer-ai-flag.mjs",
+              "to": "../../../minigames/soccer-ai-flag.mjs"
+            },
+            {
+              "from": "./soccer-rules.mjs",
+              "to": "../../../minigames/soccer-rules.mjs"
+            },
+            {
+              "from": "./soccer-feel.mjs",
+              "to": "../../../minigames/soccer-feel.mjs"
+            },
+            {
+              "from": "./soccer-control-depth.mjs",
+              "to": "../../../minigames/soccer-control-depth.mjs"
+            },
+            {
+              "from": "./soccer-v23.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v23.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-full.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-full.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-r249.mjs",
+              "to": "../../../minigames/soccer-r249.mjs"
+            },
+            {
+              "from": "./soccer-r250.mjs",
+              "to": "../../../minigames/soccer-r250.mjs"
+            },
+            {
+              "from": "./soccer-r241.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-r241.mjs?v=island-v2-20261107-34"
+            }
+          ]
+        },
+        {
+          "kind": "engine-observation-only-hook",
+          "signature": "pacingClock:()=>({tick:tickCount,accumulator,step})",
+          "purpose": "Read actual fixed-step count and interpolation remainder, including restarts where match elapsed time does not advance. No update, tick or remember changes."
+        }
+      ]
+    },
+    {
+      "originalPath": "workout/island/minigames/hoops-view.mjs",
+      "copyPath": "source/hoops-view.mjs",
+      "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourceSha256": "2f022a33f96aeabad0a7e7cdd643ddcd1eddc07e27b8d401ca20339427b47146",
+      "copySha256": "022438c3d9a8b32e45e42140c55d44b6ea6c05f85eeecc00149ae5ecee3dc7fb",
+      "sourceBytes": 50332,
+      "copyBytes": 51280,
+      "transforms": [
+        {
+          "kind": "local-import-rebase",
+          "imports": [
+            {
+              "from": "../vendor/three.module.js",
+              "to": "../../../vendor/three.module.js"
+            },
+            {
+              "from": "./hoops-polish-flags.mjs",
+              "to": "../../../minigames/hoops-polish-flags.mjs"
+            },
+            {
+              "from": "./leak-fix.mjs",
+              "to": "../../../minigames/leak-fix.mjs"
+            },
+            {
+              "from": "./hoops-polish-view.mjs",
+              "to": "../../../minigames/hoops-polish-view.mjs"
+            },
+            {
+              "from": "./hoops-arena.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-arena.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-players.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-players.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-athlete.mjs",
+              "to": "../../../minigames/hoops-athlete.mjs"
+            },
+            {
+              "from": "./hoops-players-v1.mjs",
+              "to": "../../../minigames/hoops-players-v1.mjs"
+            },
+            {
+              "from": "./hoops-models.mjs",
+              "to": "../../../minigames/hoops-models.mjs"
+            },
+            {
+              "from": "./hoops-vfx.mjs",
+              "to": "../../../minigames/hoops-vfx.mjs"
+            },
+            {
+              "from": "./hoops-feel.mjs",
+              "to": "../../../minigames/hoops-feel.mjs"
+            },
+            {
+              "from": "./hoops-perf.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-perf.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-reflection.mjs",
+              "to": "../../../minigames/hoops-reflection.mjs"
+            },
+            {
+              "from": "./hoops-v4.mjs",
+              "to": "../../../minigames/hoops-v4.mjs"
+            },
+            {
+              "from": "./hoops-v5.mjs",
+              "to": "../../../minigames/hoops-v5.mjs"
+            },
+            {
+              "from": "./hoops-v8-motion.mjs",
+              "to": "../../../minigames/hoops-v8-motion.mjs"
+            },
+            {
+              "from": "./hoops-stop-clips.mjs",
+              "to": "../../../minigames/hoops-stop-clips.mjs"
+            },
+            {
+              "from": "./hoops-v250.mjs",
+              "to": "../../../minigames/hoops-v250.mjs"
+            },
+            {
+              "from": "./readable-players.mjs",
+              "to": "../../../minigames/readable-players.mjs"
+            },
+            {
+              "from": "./hoops-show.mjs",
+              "to": "../../../minigames/hoops-show.mjs"
+            },
+            {
+              "from": "./hoops-v241.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-v241.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-look-v249.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-look-v249.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-v8-venue.mjs",
+              "to": "../../../minigames/hoops-v8-venue.mjs"
+            },
+            {
+              "from": "./hoops-v5-venue.mjs",
+              "to": "../../../minigames/hoops-v5-venue.mjs"
+            },
+            {
+              "from": "./hoops-crowd3d.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-crowd3d.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./hoops-v8-venue.mjs",
+              "to": "../../../minigames/hoops-v8-venue.mjs"
+            },
+            {
+              "from": "../vendor/GLTFLoader.js",
+              "to": "../../../vendor/GLTFLoader.js"
+            },
+            {
+              "from": "./hoops-gltf.mjs",
+              "to": "../../../minigames/hoops-gltf.mjs"
+            },
+            {
+              "from": "./hoops-referee.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/hoops-referee.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "../vendor/GLTFLoader.js",
+              "to": "../../../vendor/GLTFLoader.js"
+            },
+            {
+              "from": "./hoops-gltf.mjs",
+              "to": "../../../minigames/hoops-gltf.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "neutral-comment-wording",
+          "effect": "No runtime change; remove commercial game names from the copied comment."
+        },
+        {
+          "kind": "optional-live-camera-state",
+          "signature": "render(prev,cur,alpha,dt,pacing=null)",
+          "default": "original state",
+          "replay": "unchanged"
+        },
+        {
+          "kind": "test-only-venue-injection",
+          "option": "fixtureModels=null",
+          "default": "original model loading",
+          "purpose": "Use a caller-supplied local uncompressed ball and the original buildArena without attempting DRACO/WASM venue loading. This option exists only in this isolated fixture copy."
+        },
+        {
+          "kind": "read-only-probe",
+          "fields": [
+            "players[].id/visible/x/y/z",
+            "ball.x/y/z",
+            "camera.x/y/z/qx/qy/qz/qw/fov"
+          ]
+        }
+      ]
+    },
+    {
+      "originalPath": "workout/island/minigames/soccer-view.mjs",
+      "copyPath": "source/soccer-view.mjs",
+      "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+      "sourceSha256": "040b9313eeb857b4e856ee2a725e24fcdb074c3b9240c9e7edd5acf3e46d16f6",
+      "copySha256": "0ea58e527a12dd017cf8c6a7bba04ecfee6cbb5ef21e76d9ddd40d5ad392ffe7",
+      "sourceBytes": 79966,
+      "copyBytes": 81217,
+      "transforms": [
+        {
+          "kind": "local-import-rebase",
+          "imports": [
+            {
+              "from": "../presentation/surfaces.mjs?v=island-v2-20261107-34",
+              "to": "../../../presentation/surfaces.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./ultra-soccer-stadium.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/ultra-soccer-stadium.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./ultra-soccer-effects.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/ultra-soccer-effects.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-lighting.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-lighting.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-crowd.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-crowd.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-surround.mjs",
+              "to": "../../../minigames/soccer-surround.mjs"
+            },
+            {
+              "from": "./soccer-v8.mjs",
+              "to": "../../../minigames/soccer-v8.mjs"
+            },
+            {
+              "from": "./soccer-v8-stadium.mjs",
+              "to": "../../../minigames/soccer-v8-stadium.mjs"
+            },
+            {
+              "from": "../vendor/three.module.js",
+              "to": "../../../vendor/three.module.js"
+            },
+            {
+              "from": "../vendor/GLTFLoader.js",
+              "to": "../../../vendor/GLTFLoader.js"
+            },
+            {
+              "from": "./soccer-design-character.mjs",
+              "to": "../../../minigames/soccer-design-character.mjs"
+            },
+            {
+              "from": "./soccer-squad.mjs",
+              "to": "../../../minigames/soccer-squad.mjs"
+            },
+            {
+              "from": "./soccer-design-loader.mjs",
+              "to": "../../../minigames/soccer-design-loader.mjs"
+            },
+            {
+              "from": "./soccer-design-scene.mjs",
+              "to": "../../../minigames/soccer-design-scene.mjs"
+            },
+            {
+              "from": "./soccer-design-vfx.mjs",
+              "to": "../../../minigames/soccer-design-vfx.mjs"
+            },
+            {
+              "from": "./soccer-design-replay.mjs",
+              "to": "../../../minigames/soccer-design-replay.mjs"
+            },
+            {
+              "from": "./soccer-show.mjs",
+              "to": "../../../minigames/soccer-show.mjs"
+            },
+            {
+              "from": "./soccer-show-view.mjs",
+              "to": "../../../minigames/soccer-show-view.mjs"
+            },
+            {
+              "from": "./soccer-design-screens.mjs",
+              "to": "../../../minigames/soccer-design-screens.mjs"
+            },
+            {
+              "from": "../vendor/BufferGeometryUtils.js",
+              "to": "../../../vendor/BufferGeometryUtils.js"
+            },
+            {
+              "from": "./soccer-rig.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-rig.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v7.mjs",
+              "to": "../../../minigames/soccer-v7.mjs"
+            },
+            {
+              "from": "./soccer-presentation.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-presentation.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-shot.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-shot.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-poses.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-poses.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-athlete.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-athlete.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-athlete-motion.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-athlete-motion.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-restart-motion.mjs",
+              "to": "../../../minigames/soccer-restart-motion.mjs"
+            },
+            {
+              "from": "./soccer-restarts.mjs",
+              "to": "../../../minigames/soccer-restarts.mjs"
+            },
+            {
+              "from": "./soccer-r250.mjs",
+              "to": "../../../minigames/soccer-r250.mjs"
+            },
+            {
+              "from": "./soccer-athlete-body.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-athlete-body.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v23.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v23.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v24.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v24.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v24-pitch.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v24-pitch.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v24-fx.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v24-fx.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-referee.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-referee.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-r241.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-r241.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v24-crowd.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-v24-crowd.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./soccer-v8-layout.mjs",
+              "to": "../../../minigames/soccer-v8-layout.mjs"
+            },
+            {
+              "from": "./soccer-full.mjs?v=island-v2-20261107-34",
+              "to": "../../../minigames/soccer-full.mjs?v=island-v2-20261107-34"
+            },
+            {
+              "from": "./readable-players.mjs",
+              "to": "../../../minigames/readable-players.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "preserve-original-url-base",
+          "originalRelative": "../../../minigames/soccer-view.mjs",
+          "occurrences": 2
+        },
+        {
+          "kind": "read-only-probe",
+          "fields": [
+            "players[].id/visible/x/y/z",
+            "ball.x/y/z",
+            "camera.x/y/z/qx/qy/qz/qw/fov"
+          ]
+        }
+      ]
+    }
+  ]
+}

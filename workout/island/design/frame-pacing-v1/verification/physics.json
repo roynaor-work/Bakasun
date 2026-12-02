@@ -1,0 +1,4217 @@
+{
+  "schema": "frame-pacing-physics-v1",
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "generatedAt": "2026-12-02T10:09:39.796Z",
+  "runtime": {
+    "node": "v24.19.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "configSha256": "c6febb7bbc87467d52921b6a9f2c7be62fec3c48b0587c2cd681bc5e528e18a7",
+  "moduleSha256": "7a17889621d58d420995ee48ee8b849f945dd88be0bb44edd6aa19a53ad01e92",
+  "comparison": "Every exposed own live-state property, including non-enumerable properties; exact canonical binary64 JSON; all fixed ticks and emitted events; no rounded snapshot is used.",
+  "branches": [
+    "production engine",
+    "relocated engine before presentation",
+    "relocated engine after presentation and output-isolation probes"
+  ],
+  "alphas": [
+    0,
+    0.25,
+    0.5,
+    0.999,
+    1
+  ],
+  "cameraDtSeconds": [
+    0.03333333333333333,
+    0.016666666666666666,
+    0.011111111111111112,
+    0.008333333333333333,
+    0.03333333333333333,
+    0.06666666666666667,
+    0.36666666666666664
+  ],
+  "cameraBranches": [
+    "Default held-target exponential smoothing",
+    "FOH previousTarget with gapThreshold=0.04 seconds and gapMotionScale=0.9; independent persistent camera history"
+  ],
+  "contactDefinition": "Emitted event types matching ownership/receive/release/steal/rebound/block/bounce/rim/board/post/catch/save/tackle/slide/foul/header/volley/basket/score/goal/net/contact/land; full event payload hashed. Score/goal/release are included as crossing/release boundaries, not claimed as surface collisions.",
+  "contactTiming": "fixedTick is the external fixed-step call boundary, time=fixedTick*fixedStep; native event tick/time and soccer elapsed are retained. This is exact emitted-event timing, not an independent continuous collision-time measurement.",
+  "trajectoryDefinition": "Full-precision complete ball object after every fixed tick, including position, velocity, ownership, shot/pass/flight state.",
+  "unobserved": [
+    "Private closure variables are not serialized; any effect they have on exposed state/events is compared each tick.",
+    "This test does not alter the production loop or prove equality between different display schedules.",
+    "It does not measure pixels, animation/IK contact, browser scheduling, mobile hardware or audio."
+  ],
+  "cases": [
+    {
+      "name": "hoops-autopilot-4242",
+      "kind": "hoops",
+      "seed": 4242,
+      "ticks": 7200,
+      "checks": 43206,
+      "alphaCalls": 36005,
+      "cameraCalls": 14402,
+      "cameraPurityChecks": 14402,
+      "elapsedWallMs": 58597.822723,
+      "score": [
+        6,
+        9
+      ],
+      "phase": "live",
+      "result": null,
+      "eventCounts": {
+        "control": 11,
+        "jumpBall": 1,
+        "tip": 1,
+        "possession": 30,
+        "shotStart": 9,
+        "jump": 13,
+        "release": 9,
+        "contact": 4,
+        "miss": 2,
+        "rebound": 2,
+        "passStart": 26,
+        "pass": 26,
+        "catch": 24,
+        "bounce": 3,
+        "interception": 2,
+        "score": 7,
+        "inbound": 9,
+        "stealTry": 3,
+        "steal": 1,
+        "foul": 1,
+        "move": 4,
+        "moveResult": 4,
+        "stealMiss": 1,
+        "sub": 1,
+        "buzzer": 1,
+        "quarterEnd": 1
+      },
+      "contactEventCounts": {
+        "possession": 30,
+        "release": 9,
+        "contact": 4,
+        "rebound": 2,
+        "catch": 24,
+        "bounce": 3,
+        "interception": 2,
+        "score": 7,
+        "stealTry": 3,
+        "steal": 1,
+        "foul": 1,
+        "stealMiss": 1
+      },
+      "ownershipTransitionCount": 59,
+      "ownershipTransitionSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "owner": null
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 272,
+          "time": 4.533333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 322,
+          "time": 5.366666666666666,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 536,
+          "time": 8.933333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 542,
+          "time": 9.033333333333333,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 600,
+          "time": 10,
+          "owner": null
+        },
+        {
+          "fixedTick": 627,
+          "time": 10.45,
+          "owner": "stars-4"
+        },
+        {
+          "fixedTick": 898,
+          "time": 14.966666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 915,
+          "time": 15.25,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 971,
+          "time": 16.183333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 1061,
+          "time": 17.683333333333334,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 1319,
+          "time": 21.983333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 1336,
+          "time": 22.266666666666666,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 1482,
+          "time": 24.7,
+          "owner": null
+        },
+        {
+          "fixedTick": 1516,
+          "time": 25.266666666666666,
+          "owner": "stars-2"
+        },
+        {
+          "fixedTick": 1639,
+          "time": 27.316666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 1805,
+          "time": 30.083333333333332,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 2047,
+          "time": 34.11666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 2065,
+          "time": 34.416666666666664,
+          "owner": "waves-5"
+        },
+        {
+          "fixedTick": 2112,
+          "time": 35.2,
+          "owner": null
+        },
+        {
+          "fixedTick": 2118,
+          "time": 35.3,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 2255,
+          "time": 37.583333333333336,
+          "owner": null
+        },
+        {
+          "fixedTick": 2261,
+          "time": 37.68333333333333,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 2291,
+          "time": 38.18333333333333,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 2429,
+          "time": 40.483333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 2452,
+          "time": 40.86666666666667,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 2566,
+          "time": 42.766666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 2729,
+          "time": 45.483333333333334,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 2960,
+          "time": 49.333333333333336,
+          "owner": null
+        },
+        {
+          "fixedTick": 2978,
+          "time": 49.63333333333333,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 3038,
+          "time": 50.63333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 3235,
+          "time": 53.916666666666664,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 3376,
+          "time": 56.266666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 3468,
+          "time": 57.8,
+          "owner": "waves-4"
+        },
+        {
+          "fixedTick": 3632,
+          "time": 60.53333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 3825,
+          "time": 63.75,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 4080,
+          "time": 68,
+          "owner": null
+        },
+        {
+          "fixedTick": 4114,
+          "time": 68.56666666666666,
+          "owner": "stars-4"
+        },
+        {
+          "fixedTick": 4551,
+          "time": 75.85,
+          "owner": null
+        }
+      ],
+      "eventSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "event": {
+            "seq": 1,
+            "tick": 0,
+            "time": 0,
+            "type": "control",
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "event": {
+            "seq": 2,
+            "tick": 0,
+            "time": 0,
+            "type": "jumpBall",
+            "quarter": 1
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 3,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "tip",
+            "team": 0,
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 4,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "possession",
+            "playerId": "waves-3",
+            "team": 0,
+            "reason": "tip"
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 5,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "control",
+            "playerId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 211,
+          "time": 3.5166666666666666,
+          "event": {
+            "seq": 6,
+            "tick": 211,
+            "time": 3.5166666666666666,
+            "type": "shotStart",
+            "playerId": "waves-3",
+            "shotType": "layup"
+          }
+        },
+        {
+          "fixedTick": 221,
+          "time": 3.683333333333333,
+          "event": {
+            "seq": 7,
+            "tick": 221,
+            "time": 3.683333333333333,
+            "type": "jump",
+            "playerId": "stars-5",
+            "kind": "block"
+          }
+        },
+        {
+          "fixedTick": 272,
+          "time": 4.533333333333333,
+          "event": {
+            "seq": 8,
+            "tick": 272,
+            "time": 4.533333333333333,
+            "type": "release",
+            "playerId": "waves-3",
+            "shotId": 1,
+            "shotType": "layup",
+            "points": 2,
+            "quality": 0.856,
+            "chance": 0.528,
+            "contest": 0.763,
+            "x": 12.18,
+            "z": -0.28,
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 291,
+          "time": 4.85,
+          "event": {
+            "seq": 9,
+            "tick": 291,
+            "time": 4.85,
+            "type": "contact",
+            "speed": 2.46,
+            "x": 12.580066981132369,
+            "y": 3.1796145890663468,
+            "z": -0.1882184190230276,
+            "side": 1,
+            "ny": 0.9819287050480814,
+            "what": "rim"
+          }
+        },
+        {
+          "fixedTick": 300,
+          "time": 5,
+          "event": {
+            "seq": 10,
+            "tick": 300,
+            "time": 5,
+            "type": "jump",
+            "playerId": "stars-5",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 306,
+          "time": 5.1,
+          "event": {
+            "seq": 11,
+            "tick": 306,
+            "time": 5.1,
+            "type": "contact",
+            "speed": 0.93,
+            "x": 12.545579906010445,
+            "y": 3.1576117186684107,
+            "z": -0.2264164266817722,
+            "side": 1,
+            "ny": 0.8152402929425083,
+            "what": "rim"
+          }
+        },
+        {
+          "fixedTick": 311,
+          "time": 5.183333333333334,
+          "event": {
+            "seq": 12,
+            "tick": 311,
+            "time": 5.183333333333334,
+            "type": "jump",
+            "playerId": "stars-4",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 312,
+          "time": 5.2,
+          "event": {
+            "seq": 13,
+            "tick": 312,
+            "time": 5.2,
+            "type": "jump",
+            "playerId": "stars-2",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 314,
+          "time": 5.233333333333333,
+          "event": {
+            "seq": 14,
+            "tick": 314,
+            "time": 5.233333333333333,
+            "type": "jump",
+            "playerId": "stars-1",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 322,
+          "time": 5.366666666666666,
+          "event": {
+            "seq": 15,
+            "tick": 322,
+            "time": 5.366666666666666,
+            "type": "miss",
+            "shotId": 1,
+            "playerId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 322,
+          "time": 5.366666666666666,
+          "event": {
+            "seq": 16,
+            "tick": 322,
+            "time": 5.366666666666666,
+            "type": "rebound",
+            "playerId": "stars-5",
+            "offensive": false
+          }
+        },
+        {
+          "fixedTick": 322,
+          "time": 5.366666666666666,
+          "event": {
+            "seq": 17,
+            "tick": 322,
+            "time": 5.366666666666666,
+            "type": "possession",
+            "playerId": "stars-5",
+            "team": 1,
+            "reason": "rebound"
+          }
+        },
+        {
+          "fixedTick": 527,
+          "time": 8.783333333333333,
+          "event": {
+            "seq": 18,
+            "tick": 527,
+            "time": 8.783333333333333,
+            "type": "passStart",
+            "playerId": "stars-5",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 536,
+          "time": 8.933333333333334,
+          "event": {
+            "seq": 19,
+            "tick": 536,
+            "time": 8.933333333333334,
+            "type": "pass",
+            "playerId": "stars-5",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.742,
+            "speed": 11.53
+          }
+        },
+        {
+          "fixedTick": 542,
+          "time": 9.033333333333333,
+          "event": {
+            "seq": 20,
+            "tick": 542,
+            "time": 9.033333333333333,
+            "type": "possession",
+            "playerId": "stars-1",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 542,
+          "time": 9.033333333333333,
+          "event": {
+            "seq": 21,
+            "tick": 542,
+            "time": 9.033333333333333,
+            "type": "catch",
+            "playerId": "stars-1"
+          }
+        },
+        {
+          "fixedTick": 591,
+          "time": 9.85,
+          "event": {
+            "seq": 22,
+            "tick": 591,
+            "time": 9.85,
+            "type": "passStart",
+            "playerId": "stars-1",
+            "targetId": "stars-4",
+            "kind": "bounce",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 600,
+          "time": 10,
+          "event": {
+            "seq": 23,
+            "tick": 600,
+            "time": 10,
+            "type": "pass",
+            "playerId": "stars-1",
+            "targetId": "stars-4",
+            "kind": "bounce",
+            "oop": false,
+            "human": false,
+            "precision": 0.944,
+            "speed": 9.04
+          }
+        },
+        {
+          "fixedTick": 618,
+          "time": 10.3,
+          "event": {
+            "seq": 24,
+            "tick": 618,
+            "time": 10.3,
+            "type": "bounce",
+            "playerId": "stars-1"
+          }
+        },
+        {
+          "fixedTick": 627,
+          "time": 10.45,
+          "event": {
+            "seq": 25,
+            "tick": 627,
+            "time": 10.45,
+            "type": "possession",
+            "playerId": "stars-4",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 627,
+          "time": 10.45,
+          "event": {
+            "seq": 26,
+            "tick": 627,
+            "time": 10.45,
+            "type": "catch",
+            "playerId": "stars-4"
+          }
+        },
+        {
+          "fixedTick": 889,
+          "time": 14.816666666666666,
+          "event": {
+            "seq": 27,
+            "tick": 889,
+            "time": 14.816666666666666,
+            "type": "passStart",
+            "playerId": "stars-4",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 898,
+          "time": 14.966666666666667,
+          "event": {
+            "seq": 28,
+            "tick": 898,
+            "time": 14.966666666666667,
+            "type": "pass",
+            "playerId": "stars-4",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.75,
+            "speed": 11.56
+          }
+        },
+        {
+          "fixedTick": 915,
+          "time": 15.25,
+          "event": {
+            "seq": 29,
+            "tick": 915,
+            "time": 15.25,
+            "type": "possession",
+            "playerId": "stars-1",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 915,
+          "time": 15.25,
+          "event": {
+            "seq": 30,
+            "tick": 915,
+            "time": 15.25,
+            "type": "catch",
+            "playerId": "stars-1"
+          }
+        },
+        {
+          "fixedTick": 925,
+          "time": 15.416666666666666,
+          "event": {
+            "seq": 31,
+            "tick": 925,
+            "time": 15.416666666666666,
+            "type": "shotStart",
+            "playerId": "stars-1",
+            "shotType": "jumpshot"
+          }
+        },
+        {
+          "fixedTick": 971,
+          "time": 16.183333333333334,
+          "event": {
+            "seq": 32,
+            "tick": 971,
+            "time": 16.183333333333334,
+            "type": "release",
+            "playerId": "stars-1",
+            "shotId": 2,
+            "shotType": "jumpshot",
+            "points": 3,
+            "quality": 0.937,
+            "chance": 0.33,
+            "contest": 0.539,
+            "x": -5.16,
+            "z": 0.75,
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 1051,
+          "time": 17.516666666666666,
+          "event": {
+            "seq": 33,
+            "tick": 1051,
+            "time": 17.516666666666666,
+            "type": "contact",
+            "speed": 7.39,
+            "x": -12.403004896948971,
+            "y": 3.104853625204976,
+            "z": 0.03406108874042602,
+            "side": -1,
+            "ny": 0.4155577667043646,
+            "what": "rim"
+          }
+        },
+        {
+          "fixedTick": 1057,
+          "time": 17.616666666666667,
+          "event": {
+            "seq": 34,
+            "tick": 1057,
+            "time": 17.616666666666667,
+            "type": "jump",
+            "playerId": "stars-4",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 1057,
+          "time": 17.616666666666667,
+          "event": {
+            "seq": 35,
+            "tick": 1057,
+            "time": 17.616666666666667,
+            "type": "miss",
+            "shotId": 2,
+            "playerId": "stars-1"
+          }
+        },
+        {
+          "fixedTick": 1059,
+          "time": 17.65,
+          "event": {
+            "seq": 36,
+            "tick": 1059,
+            "time": 17.65,
+            "type": "jump",
+            "playerId": "waves-3",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 1061,
+          "time": 17.683333333333334,
+          "event": {
+            "seq": 37,
+            "tick": 1061,
+            "time": 17.683333333333334,
+            "type": "rebound",
+            "playerId": "waves-3",
+            "offensive": false
+          }
+        },
+        {
+          "fixedTick": 1061,
+          "time": 17.683333333333334,
+          "event": {
+            "seq": 38,
+            "tick": 1061,
+            "time": 17.683333333333334,
+            "type": "possession",
+            "playerId": "waves-3",
+            "team": 0,
+            "reason": "rebound"
+          }
+        },
+        {
+          "fixedTick": 1310,
+          "time": 21.833333333333332,
+          "event": {
+            "seq": 39,
+            "tick": 1310,
+            "time": 21.833333333333332,
+            "type": "passStart",
+            "playerId": "waves-3",
+            "targetId": "waves-5",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 1319,
+          "time": 21.983333333333334,
+          "event": {
+            "seq": 40,
+            "tick": 1319,
+            "time": 21.983333333333334,
+            "type": "pass",
+            "playerId": "waves-3",
+            "targetId": "waves-5",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.708,
+            "speed": 11.41
+          }
+        },
+        {
+          "fixedTick": 1335,
+          "time": 22.25,
+          "event": {
+            "seq": 41,
+            "tick": 1335,
+            "time": 22.25,
+            "type": "interception",
+            "playerId": "stars-5",
+            "fromId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 1336,
+          "time": 22.266666666666666,
+          "event": {
+            "seq": 42,
+            "tick": 1336,
+            "time": 22.266666666666666,
+            "type": "possession",
+            "playerId": "stars-5",
+            "team": 1,
+            "reason": "rebound"
+          }
+        },
+        {
+          "fixedTick": 1473,
+          "time": 24.55,
+          "event": {
+            "seq": 43,
+            "tick": 1473,
+            "time": 24.55,
+            "type": "passStart",
+            "playerId": "stars-5",
+            "targetId": "stars-2",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 1482,
+          "time": 24.7,
+          "event": {
+            "seq": 44,
+            "tick": 1482,
+            "time": 24.7,
+            "type": "pass",
+            "playerId": "stars-5",
+            "targetId": "stars-2",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.727,
+            "speed": 11.48
+          }
+        },
+        {
+          "fixedTick": 1516,
+          "time": 25.266666666666666,
+          "event": {
+            "seq": 45,
+            "tick": 1516,
+            "time": 25.266666666666666,
+            "type": "possession",
+            "playerId": "stars-2",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 1516,
+          "time": 25.266666666666666,
+          "event": {
+            "seq": 46,
+            "tick": 1516,
+            "time": 25.266666666666666,
+            "type": "catch",
+            "playerId": "stars-2"
+          }
+        },
+        {
+          "fixedTick": 1583,
+          "time": 26.383333333333333,
+          "event": {
+            "seq": 47,
+            "tick": 1583,
+            "time": 26.383333333333333,
+            "type": "shotStart",
+            "playerId": "stars-2",
+            "shotType": "dunk"
+          }
+        },
+        {
+          "fixedTick": 1615,
+          "time": 26.916666666666668,
+          "event": {
+            "seq": 48,
+            "tick": 1615,
+            "time": 26.916666666666668,
+            "type": "jump",
+            "playerId": "waves-1",
+            "kind": "block"
+          }
+        },
+        {
+          "fixedTick": 1643,
+          "time": 27.383333333333333,
+          "event": {
+            "seq": 50,
+            "tick": 1643,
+            "time": 27.383333333333333,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-2",
+            "shotType": "dunk",
+            "shotId": 3,
+            "goaltend": false,
+            "score": [
+              0,
+              2
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 2570,
+          "time": 42.833333333333336,
+          "event": {
+            "seq": 85,
+            "tick": 2570,
+            "time": 42.833333333333336,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-5",
+            "shotType": "dunk",
+            "shotId": 4,
+            "goaltend": false,
+            "score": [
+              0,
+              4
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 3073,
+          "time": 51.21666666666667,
+          "event": {
+            "seq": 98,
+            "tick": 3073,
+            "time": 51.21666666666667,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-3",
+            "shotType": "jumpshot",
+            "shotId": 5,
+            "goaltend": false,
+            "score": [
+              2,
+              4
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 3663,
+          "time": 61.05,
+          "event": {
+            "seq": 114,
+            "tick": 3663,
+            "time": 61.05,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-4",
+            "shotType": "layup",
+            "shotId": 6,
+            "goaltend": false,
+            "score": [
+              4,
+              4
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 4701,
+          "time": 78.35,
+          "event": {
+            "seq": 133,
+            "tick": 4701,
+            "time": 78.35,
+            "type": "score",
+            "team": 1,
+            "points": 3,
+            "playerId": "stars-1",
+            "shotType": "jumpshot",
+            "shotId": 7,
+            "goaltend": false,
+            "score": [
+              4,
+              7
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 5164,
+          "time": 86.06666666666666,
+          "event": {
+            "seq": 148,
+            "tick": 5164,
+            "time": 86.06666666666666,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-3",
+            "shotType": "layup",
+            "shotId": 8,
+            "goaltend": false,
+            "score": [
+              6,
+              7
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 6455,
+          "time": 107.58333333333333,
+          "event": {
+            "seq": 174,
+            "tick": 6455,
+            "time": 107.58333333333333,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-1",
+            "shotType": "jumpshot",
+            "shotId": 9,
+            "goaltend": false,
+            "score": [
+              6,
+              9
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 6666,
+          "time": 111.1,
+          "event": {
+            "seq": 183,
+            "tick": 6666,
+            "time": 111.1,
+            "type": "quarterEnd",
+            "quarter": 1,
+            "score": [
+              6,
+              9
+            ]
+          }
+        }
+      ],
+      "streams": {
+        "production": {
+          "state": "85614455a9e6d9d3b31c74965a3710be8257c14f207a1d27fb244c0dfe207df3",
+          "ball": "4594314e537aec8203d2af3b11b3fbfc860a7feba0f1fa460a1d72f1a5e4c9b0",
+          "events": "3b1b8b2b901f0f666c3912f760074993ecfc01ffe02983b5f0a2b7385c2e8594",
+          "contacts": "e72a7a6ba9a09fe8a910e6a03582b791424288d9d2f09608894b31a0cdbac792",
+          "input": "d5a549631e0d0dab36c78b1aef2c5fcb8aa91f39a5337fa16038850a32f766a8"
+        },
+        "relocatedBefore": {
+          "state": "85614455a9e6d9d3b31c74965a3710be8257c14f207a1d27fb244c0dfe207df3",
+          "ball": "4594314e537aec8203d2af3b11b3fbfc860a7feba0f1fa460a1d72f1a5e4c9b0",
+          "events": "3b1b8b2b901f0f666c3912f760074993ecfc01ffe02983b5f0a2b7385c2e8594",
+          "contacts": "e72a7a6ba9a09fe8a910e6a03582b791424288d9d2f09608894b31a0cdbac792",
+          "input": "d5a549631e0d0dab36c78b1aef2c5fcb8aa91f39a5337fa16038850a32f766a8"
+        },
+        "relocatedAfterPresentation": {
+          "state": "85614455a9e6d9d3b31c74965a3710be8257c14f207a1d27fb244c0dfe207df3",
+          "ball": "4594314e537aec8203d2af3b11b3fbfc860a7feba0f1fa460a1d72f1a5e4c9b0",
+          "events": "3b1b8b2b901f0f666c3912f760074993ecfc01ffe02983b5f0a2b7385c2e8594",
+          "contacts": "e72a7a6ba9a09fe8a910e6a03582b791424288d9d2f09608894b31a0cdbac792",
+          "input": "d5a549631e0d0dab36c78b1aef2c5fcb8aa91f39a5337fa16038850a32f766a8"
+        }
+      },
+      "exactAllExposedStateAndEvents": true,
+      "exactBallStream": true,
+      "exactContactStream": true,
+      "presentationDidNotMutateState": true
+    },
+    {
+      "name": "hoops-scripted-2026",
+      "kind": "hoops",
+      "seed": 2026,
+      "ticks": 7200,
+      "checks": 43206,
+      "alphaCalls": 36005,
+      "cameraCalls": 14402,
+      "cameraPurityChecks": 14402,
+      "elapsedWallMs": 41599.969393,
+      "score": [
+        6,
+        10
+      ],
+      "phase": "dead",
+      "result": null,
+      "eventCounts": {
+        "control": 80,
+        "jumpBall": 1,
+        "tip": 1,
+        "possession": 26,
+        "move": 20,
+        "moveResult": 20,
+        "shotStart": 12,
+        "release": 12,
+        "contact": 12,
+        "jump": 22,
+        "miss": 4,
+        "rebound": 4,
+        "foul": 2,
+        "inbound": 11,
+        "passStart": 22,
+        "pass": 22,
+        "catch": 19,
+        "stealTry": 10,
+        "stealMiss": 10,
+        "score": 8,
+        "timing": 4,
+        "bounce": 1,
+        "goaltending": 1,
+        "sub": 1,
+        "interception": 1,
+        "outOfBounds": 2,
+        "violation": 2
+      },
+      "contactEventCounts": {
+        "possession": 26,
+        "release": 12,
+        "contact": 12,
+        "rebound": 4,
+        "foul": 2,
+        "catch": 19,
+        "stealTry": 10,
+        "stealMiss": 10,
+        "score": 8,
+        "bounce": 1,
+        "goaltending": 1,
+        "interception": 1
+      },
+      "ownershipTransitionCount": 53,
+      "ownershipTransitionSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "owner": null
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 242,
+          "time": 4.033333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 286,
+          "time": 4.766666666666667,
+          "owner": "waves-3"
+        },
+        {
+          "fixedTick": 614,
+          "time": 10.233333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 701,
+          "time": 11.683333333333334,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 865,
+          "time": 14.416666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 874,
+          "time": 14.566666666666666,
+          "owner": "stars-2"
+        },
+        {
+          "fixedTick": 911,
+          "time": 15.183333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 934,
+          "time": 15.566666666666666,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 984,
+          "time": 16.4,
+          "owner": null
+        },
+        {
+          "fixedTick": 1405,
+          "time": 23.416666666666668,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 1657,
+          "time": 27.616666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 1855,
+          "time": 30.916666666666668,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 2030,
+          "time": 33.833333333333336,
+          "owner": null
+        },
+        {
+          "fixedTick": 2054,
+          "time": 34.233333333333334,
+          "owner": "stars-4"
+        },
+        {
+          "fixedTick": 2120,
+          "time": 35.333333333333336,
+          "owner": null
+        },
+        {
+          "fixedTick": 2596,
+          "time": 43.266666666666666,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 2827,
+          "time": 47.11666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 2847,
+          "time": 47.45,
+          "owner": "waves-2"
+        },
+        {
+          "fixedTick": 2917,
+          "time": 48.61666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 3129,
+          "time": 52.15,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 3296,
+          "time": 54.93333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 3395,
+          "time": 56.583333333333336,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 3549,
+          "time": 59.15,
+          "owner": null
+        },
+        {
+          "fixedTick": 3606,
+          "time": 60.1,
+          "owner": "stars-5"
+        },
+        {
+          "fixedTick": 3673,
+          "time": 61.21666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 3869,
+          "time": 64.48333333333333,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 3997,
+          "time": 66.61666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 4126,
+          "time": 68.76666666666667,
+          "owner": "stars-1"
+        },
+        {
+          "fixedTick": 4296,
+          "time": 71.6,
+          "owner": null
+        },
+        {
+          "fixedTick": 4302,
+          "time": 71.7,
+          "owner": "stars-3"
+        },
+        {
+          "fixedTick": 4352,
+          "time": 72.53333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 4370,
+          "time": 72.83333333333333,
+          "owner": "stars-4"
+        },
+        {
+          "fixedTick": 4434,
+          "time": 73.9,
+          "owner": null
+        },
+        {
+          "fixedTick": 4749,
+          "time": 79.15,
+          "owner": "waves-1"
+        },
+        {
+          "fixedTick": 5018,
+          "time": 83.63333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 5108,
+          "time": 85.13333333333333,
+          "owner": "waves-5"
+        },
+        {
+          "fixedTick": 5277,
+          "time": 87.95,
+          "owner": null
+        },
+        {
+          "fixedTick": 5438,
+          "time": 90.63333333333333,
+          "owner": "stars-1"
+        }
+      ],
+      "eventSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "event": {
+            "seq": 1,
+            "tick": 0,
+            "time": 0,
+            "type": "control",
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "event": {
+            "seq": 2,
+            "tick": 0,
+            "time": 0,
+            "type": "jumpBall",
+            "quarter": 1
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 3,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "tip",
+            "team": 0,
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 4,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "possession",
+            "playerId": "waves-3",
+            "team": 0,
+            "reason": "tip"
+          }
+        },
+        {
+          "fixedTick": 41,
+          "time": 0.6833333333333333,
+          "event": {
+            "seq": 5,
+            "tick": 41,
+            "time": 0.6833333333333333,
+            "type": "control",
+            "playerId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 72,
+          "time": 1.2,
+          "event": {
+            "seq": 6,
+            "tick": 72,
+            "time": 1.2,
+            "type": "move",
+            "playerId": "waves-3",
+            "kind": "cross"
+          }
+        },
+        {
+          "fixedTick": 82,
+          "time": 1.3666666666666667,
+          "event": {
+            "seq": 7,
+            "tick": 82,
+            "time": 1.3666666666666667,
+            "type": "moveResult",
+            "playerId": "waves-3",
+            "kind": "cross",
+            "success": false,
+            "reason": "space"
+          }
+        },
+        {
+          "fixedTick": 143,
+          "time": 2.3833333333333333,
+          "event": {
+            "seq": 8,
+            "tick": 143,
+            "time": 2.3833333333333333,
+            "type": "move",
+            "playerId": "waves-3",
+            "kind": "cross"
+          }
+        },
+        {
+          "fixedTick": 153,
+          "time": 2.55,
+          "event": {
+            "seq": 9,
+            "tick": 153,
+            "time": 2.55,
+            "type": "moveResult",
+            "playerId": "waves-3",
+            "kind": "cross",
+            "success": false,
+            "reason": "space"
+          }
+        },
+        {
+          "fixedTick": 181,
+          "time": 3.0166666666666666,
+          "event": {
+            "seq": 10,
+            "tick": 181,
+            "time": 3.0166666666666666,
+            "type": "shotStart",
+            "playerId": "waves-3",
+            "shotType": "layup"
+          }
+        },
+        {
+          "fixedTick": 242,
+          "time": 4.033333333333333,
+          "event": {
+            "seq": 11,
+            "tick": 242,
+            "time": 4.033333333333333,
+            "type": "release",
+            "playerId": "waves-3",
+            "shotId": 1,
+            "shotType": "layup",
+            "points": 2,
+            "quality": 0.8,
+            "chance": 0.488,
+            "contest": 0.828,
+            "x": 12.45,
+            "z": 0.96,
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 270,
+          "time": 4.5,
+          "event": {
+            "seq": 12,
+            "tick": 270,
+            "time": 4.5,
+            "type": "contact",
+            "speed": 2.61,
+            "x": 12.815834243388855,
+            "y": 3.134357945239736,
+            "z": 0.3234960678421545,
+            "side": 1,
+            "ny": 0.6390753427252726,
+            "what": "rim"
+          }
+        },
+        {
+          "fixedTick": 272,
+          "time": 4.533333333333333,
+          "event": {
+            "seq": 13,
+            "tick": 272,
+            "time": 4.533333333333333,
+            "type": "jump",
+            "playerId": "stars-4",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 278,
+          "time": 4.633333333333333,
+          "event": {
+            "seq": 14,
+            "tick": 278,
+            "time": 4.633333333333333,
+            "type": "jump",
+            "playerId": "stars-2",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 280,
+          "time": 4.666666666666667,
+          "event": {
+            "seq": 15,
+            "tick": 280,
+            "time": 4.666666666666667,
+            "type": "jump",
+            "playerId": "stars-1",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 280,
+          "time": 4.666666666666667,
+          "event": {
+            "seq": 16,
+            "tick": 280,
+            "time": 4.666666666666667,
+            "type": "jump",
+            "playerId": "stars-5",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 285,
+          "time": 4.75,
+          "event": {
+            "seq": 17,
+            "tick": 285,
+            "time": 4.75,
+            "type": "control",
+            "playerId": "waves-1"
+          }
+        },
+        {
+          "fixedTick": 285,
+          "time": 4.75,
+          "event": {
+            "seq": 18,
+            "tick": 285,
+            "time": 4.75,
+            "type": "miss",
+            "shotId": 1,
+            "playerId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 286,
+          "time": 4.766666666666667,
+          "event": {
+            "seq": 19,
+            "tick": 286,
+            "time": 4.766666666666667,
+            "type": "jump",
+            "playerId": "waves-3",
+            "kind": "rebound"
+          }
+        },
+        {
+          "fixedTick": 286,
+          "time": 4.766666666666667,
+          "event": {
+            "seq": 20,
+            "tick": 286,
+            "time": 4.766666666666667,
+            "type": "rebound",
+            "playerId": "waves-3",
+            "offensive": true
+          }
+        },
+        {
+          "fixedTick": 286,
+          "time": 4.766666666666667,
+          "event": {
+            "seq": 21,
+            "tick": 286,
+            "time": 4.766666666666667,
+            "type": "possession",
+            "playerId": "waves-3",
+            "team": 0,
+            "reason": "rebound"
+          }
+        },
+        {
+          "fixedTick": 286,
+          "time": 4.766666666666667,
+          "event": {
+            "seq": 22,
+            "tick": 286,
+            "time": 4.766666666666667,
+            "type": "control",
+            "playerId": "waves-3"
+          }
+        },
+        {
+          "fixedTick": 356,
+          "time": 5.933333333333334,
+          "event": {
+            "seq": 23,
+            "tick": 356,
+            "time": 5.933333333333334,
+            "type": "move",
+            "playerId": "waves-3",
+            "kind": "cross"
+          }
+        },
+        {
+          "fixedTick": 366,
+          "time": 6.1,
+          "event": {
+            "seq": 24,
+            "tick": 366,
+            "time": 6.1,
+            "type": "moveResult",
+            "playerId": "waves-3",
+            "targetId": "stars-2",
+            "kind": "cross",
+            "success": true,
+            "timed": false
+          }
+        },
+        {
+          "fixedTick": 427,
+          "time": 7.116666666666666,
+          "event": {
+            "seq": 25,
+            "tick": 427,
+            "time": 7.116666666666666,
+            "type": "move",
+            "playerId": "waves-3",
+            "kind": "cross"
+          }
+        },
+        {
+          "fixedTick": 437,
+          "time": 7.283333333333333,
+          "event": {
+            "seq": 26,
+            "tick": 437,
+            "time": 7.283333333333333,
+            "type": "moveResult",
+            "playerId": "waves-3",
+            "targetId": "stars-1",
+            "kind": "cross",
+            "success": true,
+            "timed": false
+          }
+        },
+        {
+          "fixedTick": 498,
+          "time": 8.3,
+          "event": {
+            "seq": 27,
+            "tick": 498,
+            "time": 8.3,
+            "type": "move",
+            "playerId": "waves-3",
+            "kind": "cross"
+          }
+        },
+        {
+          "fixedTick": 508,
+          "time": 8.466666666666667,
+          "event": {
+            "seq": 28,
+            "tick": 508,
+            "time": 8.466666666666667,
+            "type": "moveResult",
+            "playerId": "waves-3",
+            "targetId": "stars-1",
+            "kind": "cross",
+            "success": false,
+            "timed": false
+          }
+        },
+        {
+          "fixedTick": 530,
+          "time": 8.833333333333334,
+          "event": {
+            "seq": 29,
+            "tick": 530,
+            "time": 8.833333333333334,
+            "type": "foul",
+            "playerId": "waves-3",
+            "victimId": "stars-5",
+            "kind": "offensive",
+            "personal": 1,
+            "teamFouls": 0,
+            "bonus": false
+          }
+        },
+        {
+          "fixedTick": 614,
+          "time": 10.233333333333333,
+          "event": {
+            "seq": 30,
+            "tick": 614,
+            "time": 10.233333333333333,
+            "type": "inbound",
+            "team": 1,
+            "reason": "turnover",
+            "x": 12.825,
+            "z": -8.02
+          }
+        },
+        {
+          "fixedTick": 686,
+          "time": 11.433333333333334,
+          "event": {
+            "seq": 31,
+            "tick": 686,
+            "time": 11.433333333333334,
+            "type": "passStart",
+            "playerId": "stars-2",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 686,
+          "time": 11.433333333333334,
+          "event": {
+            "seq": 32,
+            "tick": 686,
+            "time": 11.433333333333334,
+            "type": "pass",
+            "playerId": "stars-2",
+            "targetId": "stars-1",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.776,
+            "speed": 11.65
+          }
+        },
+        {
+          "fixedTick": 701,
+          "time": 11.683333333333334,
+          "event": {
+            "seq": 33,
+            "tick": 701,
+            "time": 11.683333333333334,
+            "type": "possession",
+            "playerId": "stars-1",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 701,
+          "time": 11.683333333333334,
+          "event": {
+            "seq": 34,
+            "tick": 701,
+            "time": 11.683333333333334,
+            "type": "catch",
+            "playerId": "stars-1"
+          }
+        },
+        {
+          "fixedTick": 711,
+          "time": 11.85,
+          "event": {
+            "seq": 35,
+            "tick": 711,
+            "time": 11.85,
+            "type": "control",
+            "playerId": "waves-1"
+          }
+        },
+        {
+          "fixedTick": 721,
+          "time": 12.016666666666666,
+          "event": {
+            "seq": 36,
+            "tick": 721,
+            "time": 12.016666666666666,
+            "type": "jump",
+            "playerId": "waves-1",
+            "kind": "block"
+          }
+        },
+        {
+          "fixedTick": 782,
+          "time": 13.033333333333333,
+          "event": {
+            "seq": 37,
+            "tick": 782,
+            "time": 13.033333333333333,
+            "type": "control",
+            "playerId": "waves-2"
+          }
+        },
+        {
+          "fixedTick": 843,
+          "time": 14.049999999999999,
+          "event": {
+            "seq": 38,
+            "tick": 843,
+            "time": 14.049999999999999,
+            "type": "control",
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 853,
+          "time": 14.216666666666667,
+          "event": {
+            "seq": 39,
+            "tick": 853,
+            "time": 14.216666666666667,
+            "type": "control",
+            "playerId": "waves-4"
+          }
+        },
+        {
+          "fixedTick": 856,
+          "time": 14.266666666666666,
+          "event": {
+            "seq": 40,
+            "tick": 856,
+            "time": 14.266666666666666,
+            "type": "passStart",
+            "playerId": "stars-1",
+            "targetId": "stars-2",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 865,
+          "time": 14.416666666666666,
+          "event": {
+            "seq": 41,
+            "tick": 865,
+            "time": 14.416666666666666,
+            "type": "pass",
+            "playerId": "stars-1",
+            "targetId": "stars-2",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.943,
+            "speed": 12.22
+          }
+        },
+        {
+          "fixedTick": 874,
+          "time": 14.566666666666666,
+          "event": {
+            "seq": 42,
+            "tick": 874,
+            "time": 14.566666666666666,
+            "type": "possession",
+            "playerId": "stars-2",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 874,
+          "time": 14.566666666666666,
+          "event": {
+            "seq": 43,
+            "tick": 874,
+            "time": 14.566666666666666,
+            "type": "catch",
+            "playerId": "stars-2"
+          }
+        },
+        {
+          "fixedTick": 901,
+          "time": 15.016666666666666,
+          "event": {
+            "seq": 44,
+            "tick": 901,
+            "time": 15.016666666666666,
+            "type": "jump",
+            "playerId": "waves-4",
+            "kind": "block"
+          }
+        },
+        {
+          "fixedTick": 902,
+          "time": 15.033333333333333,
+          "event": {
+            "seq": 45,
+            "tick": 902,
+            "time": 15.033333333333333,
+            "type": "passStart",
+            "playerId": "stars-2",
+            "targetId": "stars-5",
+            "kind": "chest",
+            "oop": false
+          }
+        },
+        {
+          "fixedTick": 911,
+          "time": 15.183333333333334,
+          "event": {
+            "seq": 46,
+            "tick": 911,
+            "time": 15.183333333333334,
+            "type": "pass",
+            "playerId": "stars-2",
+            "targetId": "stars-5",
+            "kind": "chest",
+            "oop": false,
+            "human": false,
+            "precision": 0.766,
+            "speed": 11.61
+          }
+        },
+        {
+          "fixedTick": 924,
+          "time": 15.4,
+          "event": {
+            "seq": 47,
+            "tick": 924,
+            "time": 15.4,
+            "type": "control",
+            "playerId": "waves-5"
+          }
+        },
+        {
+          "fixedTick": 934,
+          "time": 15.566666666666666,
+          "event": {
+            "seq": 48,
+            "tick": 934,
+            "time": 15.566666666666666,
+            "type": "possession",
+            "playerId": "stars-5",
+            "team": 1,
+            "reason": "pass"
+          }
+        },
+        {
+          "fixedTick": 1022,
+          "time": 17.03333333333333,
+          "event": {
+            "seq": 55,
+            "tick": 1022,
+            "time": 17.03333333333333,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-5",
+            "shotType": "jumpshot",
+            "shotId": 2,
+            "goaltend": false,
+            "score": [
+              0,
+              2
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 1693,
+          "time": 28.216666666666665,
+          "event": {
+            "seq": 75,
+            "tick": 1693,
+            "time": 28.216666666666665,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-1",
+            "shotType": "pullup",
+            "shotId": 3,
+            "goaltend": false,
+            "score": [
+              2,
+              2
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 2160,
+          "time": 36,
+          "event": {
+            "seq": 96,
+            "tick": 2160,
+            "time": 36,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-4",
+            "shotType": "layup",
+            "shotId": 4,
+            "goaltend": false,
+            "score": [
+              2,
+              4
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 2968,
+          "time": 49.46666666666667,
+          "event": {
+            "seq": 123,
+            "tick": 2968,
+            "time": 49.46666666666667,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-2",
+            "shotType": "pullup",
+            "shotId": 5,
+            "goaltend": false,
+            "score": [
+              4,
+              4
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 3706,
+          "time": 61.766666666666666,
+          "event": {
+            "seq": 158,
+            "tick": 3706,
+            "time": 61.766666666666666,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-5",
+            "shotType": "layup",
+            "shotId": 7,
+            "goaltend": false,
+            "score": [
+              4,
+              6
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 4451,
+          "time": 74.18333333333334,
+          "event": {
+            "seq": 203,
+            "tick": 4451,
+            "time": 74.18333333333334,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-4",
+            "shotType": "dunk",
+            "shotId": 9,
+            "goaltend": false,
+            "score": [
+              4,
+              8
+            ],
+            "side": -1
+          }
+        },
+        {
+          "fixedTick": 5277,
+          "time": 87.95,
+          "event": {
+            "seq": 239,
+            "tick": 5277,
+            "time": 87.95,
+            "type": "goaltending",
+            "playerId": "stars-4"
+          }
+        },
+        {
+          "fixedTick": 5277,
+          "time": 87.95,
+          "event": {
+            "seq": 240,
+            "tick": 5277,
+            "time": 87.95,
+            "type": "score",
+            "team": 0,
+            "points": 2,
+            "playerId": "waves-5",
+            "shotType": "dunk",
+            "shotId": 10,
+            "goaltend": true,
+            "score": [
+              6,
+              8
+            ],
+            "side": 1
+          }
+        },
+        {
+          "fixedTick": 5788,
+          "time": 96.46666666666667,
+          "event": {
+            "seq": 264,
+            "tick": 5788,
+            "time": 96.46666666666667,
+            "type": "score",
+            "team": 1,
+            "points": 2,
+            "playerId": "stars-3",
+            "shotType": "layup",
+            "shotId": 11,
+            "goaltend": false,
+            "score": [
+              6,
+              10
+            ],
+            "side": -1
+          }
+        }
+      ],
+      "streams": {
+        "production": {
+          "state": "76d61ccc4046e2e6ed98130a1de3744b788bb06bbd09dcbbcbfbf371cc5df3d4",
+          "ball": "ce613daae3827f7648a334257cf171542289b970c41f74f7c49e457158307119",
+          "events": "91f6cf68ae019bb5fb0d1e3fc53f02df31454a9de6be887042ba3c8ebd71662c",
+          "contacts": "3768ef9067e78af680946d7e67f1ecb522ca5cbd036441c297da5ebe29b1904d",
+          "input": "6f2330b948e5bbc9c440b57ce6d4b229676bf9c541c26569d1170870b2592787"
+        },
+        "relocatedBefore": {
+          "state": "76d61ccc4046e2e6ed98130a1de3744b788bb06bbd09dcbbcbfbf371cc5df3d4",
+          "ball": "ce613daae3827f7648a334257cf171542289b970c41f74f7c49e457158307119",
+          "events": "91f6cf68ae019bb5fb0d1e3fc53f02df31454a9de6be887042ba3c8ebd71662c",
+          "contacts": "3768ef9067e78af680946d7e67f1ecb522ca5cbd036441c297da5ebe29b1904d",
+          "input": "6f2330b948e5bbc9c440b57ce6d4b229676bf9c541c26569d1170870b2592787"
+        },
+        "relocatedAfterPresentation": {
+          "state": "76d61ccc4046e2e6ed98130a1de3744b788bb06bbd09dcbbcbfbf371cc5df3d4",
+          "ball": "ce613daae3827f7648a334257cf171542289b970c41f74f7c49e457158307119",
+          "events": "91f6cf68ae019bb5fb0d1e3fc53f02df31454a9de6be887042ba3c8ebd71662c",
+          "contacts": "3768ef9067e78af680946d7e67f1ecb522ca5cbd036441c297da5ebe29b1904d",
+          "input": "6f2330b948e5bbc9c440b57ce6d4b229676bf9c541c26569d1170870b2592787"
+        }
+      },
+      "exactAllExposedStateAndEvents": true,
+      "exactBallStream": true,
+      "exactContactStream": true,
+      "presentationDidNotMutateState": true
+    },
+    {
+      "name": "soccer-full-strong-4242",
+      "kind": "soccer",
+      "seed": 4242,
+      "ticks": 12948,
+      "checks": 77694,
+      "alphaCalls": 64745,
+      "cameraCalls": 25898,
+      "cameraPurityChecks": 25898,
+      "elapsedWallMs": 61184.43898600001,
+      "score": [
+        4,
+        0
+      ],
+      "phase": "finished",
+      "result": {
+        "won": true,
+        "goalsFor": 4,
+        "goalsAgainst": 0,
+        "stage": 5,
+        "stars": 3,
+        "seed": 4242,
+        "difficulty": "normal",
+        "durationSeconds": 180
+      },
+      "eventCounts": {
+        "pass": 127,
+        "possession": 132,
+        "shot": 12,
+        "steal": 12,
+        "goal": 4,
+        "play": 5,
+        "distribution-windup": 2,
+        "restart": 6,
+        "restart-windup": 6,
+        "throw": 1,
+        "parry": 2,
+        "loft": 1,
+        "halftime": 1,
+        "post": 1,
+        "advantage": 1,
+        "foul": 1,
+        "fulltime": 1
+      },
+      "contactEventCounts": {
+        "possession": 132,
+        "steal": 12,
+        "goal": 4,
+        "post": 1,
+        "foul": 1
+      },
+      "ownershipTransitionCount": 286,
+      "ownershipTransitionSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "owner": 0
+        },
+        {
+          "fixedTick": 76,
+          "time": 1.2666666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 97,
+          "time": 1.6166666666666667,
+          "owner": 20
+        },
+        {
+          "fixedTick": 130,
+          "time": 2.1666666666666665,
+          "owner": null
+        },
+        {
+          "fixedTick": 163,
+          "time": 2.716666666666667,
+          "owner": 12
+        },
+        {
+          "fixedTick": 184,
+          "time": 3.0666666666666664,
+          "owner": null
+        },
+        {
+          "fixedTick": 217,
+          "time": 3.6166666666666667,
+          "owner": 20
+        },
+        {
+          "fixedTick": 238,
+          "time": 3.966666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 270,
+          "time": 4.5,
+          "owner": 0
+        },
+        {
+          "fixedTick": 292,
+          "time": 4.866666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 325,
+          "time": 5.416666666666667,
+          "owner": 14
+        },
+        {
+          "fixedTick": 349,
+          "time": 5.816666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 600,
+          "time": 10,
+          "owner": 6
+        },
+        {
+          "fixedTick": 641,
+          "time": 10.683333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 661,
+          "time": 11.016666666666666,
+          "owner": 17
+        },
+        {
+          "fixedTick": 681,
+          "time": 11.35,
+          "owner": 14
+        },
+        {
+          "fixedTick": 695,
+          "time": 11.583333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 833,
+          "time": 13.883333333333333,
+          "owner": 14
+        },
+        {
+          "fixedTick": 839,
+          "time": 13.983333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 871,
+          "time": 14.516666666666666,
+          "owner": 0
+        },
+        {
+          "fixedTick": 893,
+          "time": 14.883333333333333,
+          "owner": 15
+        },
+        {
+          "fixedTick": 923,
+          "time": 15.383333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 963,
+          "time": 16.05,
+          "owner": 19
+        },
+        {
+          "fixedTick": 1015,
+          "time": 16.916666666666668,
+          "owner": null
+        },
+        {
+          "fixedTick": 1089,
+          "time": 18.15,
+          "owner": 21
+        },
+        {
+          "fixedTick": 1137,
+          "time": 18.95,
+          "owner": null
+        },
+        {
+          "fixedTick": 1176,
+          "time": 19.6,
+          "owner": 3
+        },
+        {
+          "fixedTick": 1206,
+          "time": 20.1,
+          "owner": 16
+        },
+        {
+          "fixedTick": 1212,
+          "time": 20.2,
+          "owner": null
+        },
+        {
+          "fixedTick": 1238,
+          "time": 20.633333333333333,
+          "owner": 14
+        },
+        {
+          "fixedTick": 1285,
+          "time": 21.416666666666668,
+          "owner": null
+        },
+        {
+          "fixedTick": 1323,
+          "time": 22.05,
+          "owner": 0
+        },
+        {
+          "fixedTick": 1482,
+          "time": 24.7,
+          "owner": null
+        },
+        {
+          "fixedTick": 1660,
+          "time": 27.666666666666668,
+          "owner": 3
+        },
+        {
+          "fixedTick": 1736,
+          "time": 28.933333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 1774,
+          "time": 29.566666666666666,
+          "owner": 4
+        },
+        {
+          "fixedTick": 1826,
+          "time": 30.433333333333334,
+          "owner": 20
+        },
+        {
+          "fixedTick": 1832,
+          "time": 30.53333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 1839,
+          "time": 30.65,
+          "owner": 0
+        },
+        {
+          "fixedTick": 1886,
+          "time": 31.433333333333334,
+          "owner": null
+        }
+      ],
+      "eventSamples": [
+        {
+          "fixedTick": 76,
+          "time": 1.2666666666666666,
+          "gameElapsedAfter": 1.266666666666667,
+          "event": {
+            "id": 1,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 20,
+            "x": 9.71459345380012,
+            "z": 6.053231237587612,
+            "distance": 6.482344860356485,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 97,
+          "time": 1.6166666666666667,
+          "gameElapsedAfter": 1.6166666666666658,
+          "event": {
+            "id": 2,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 130,
+          "time": 2.1666666666666665,
+          "gameElapsedAfter": 2.166666666666664,
+          "event": {
+            "id": 3,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 12,
+            "x": 8.412502041893223,
+            "z": 20.753319703385255,
+            "distance": 14.023325133251365,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 163,
+          "time": 2.716666666666667,
+          "gameElapsedAfter": 2.716666666666662,
+          "event": {
+            "id": 4,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 184,
+          "time": 3.0666666666666664,
+          "gameElapsedAfter": 3.0666666666666607,
+          "event": {
+            "id": 5,
+            "type": "pass",
+            "team": 0,
+            "player": 12,
+            "target": 20,
+            "x": 25.072647372527076,
+            "z": 5.5863470774746355,
+            "distance": 17.887303497873795,
+            "power": 0,
+            "kind": "through"
+          }
+        },
+        {
+          "fixedTick": 217,
+          "time": 3.6166666666666667,
+          "gameElapsedAfter": 3.6166666666666587,
+          "event": {
+            "id": 6,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 238,
+          "time": 3.966666666666667,
+          "gameElapsedAfter": 3.9666666666666575,
+          "event": {
+            "id": 7,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 0,
+            "x": 30.157187923052184,
+            "z": -5.99931583713402,
+            "distance": 16.704702298498432,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 270,
+          "time": 4.5,
+          "gameElapsedAfter": 4.499999999999989,
+          "event": {
+            "id": 8,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 292,
+          "time": 4.866666666666666,
+          "gameElapsedAfter": 4.866666666666655,
+          "event": {
+            "id": 9,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 14,
+            "x": 15.116048074556799,
+            "z": -6.3998361143584965,
+            "distance": 15.454750647853906,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 325,
+          "time": 5.416666666666667,
+          "gameElapsedAfter": 5.416666666666653,
+          "event": {
+            "id": 10,
+            "type": "possession",
+            "team": 0,
+            "player": 14
+          }
+        },
+        {
+          "fixedTick": 349,
+          "time": 5.816666666666666,
+          "gameElapsedAfter": 5.816666666666651,
+          "event": {
+            "id": 11,
+            "type": "shot",
+            "team": 0,
+            "player": 14,
+            "power": 0.2727272727272727,
+            "assisted": false
+          }
+        },
+        {
+          "fixedTick": 600,
+          "time": 10,
+          "gameElapsedAfter": 10.000000000000076,
+          "event": {
+            "id": 12,
+            "type": "possession",
+            "team": 0,
+            "player": 6
+          }
+        },
+        {
+          "fixedTick": 641,
+          "time": 10.683333333333334,
+          "gameElapsedAfter": 10.683333333333444,
+          "event": {
+            "id": 13,
+            "type": "pass",
+            "team": 0,
+            "player": 6,
+            "target": 14,
+            "x": 35.974295653435064,
+            "z": -20.178968897161614,
+            "distance": 15.495791009023376,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 661,
+          "time": 11.016666666666666,
+          "gameElapsedAfter": 11.016666666666794,
+          "event": {
+            "id": 14,
+            "type": "possession",
+            "team": 1,
+            "player": 17
+          }
+        },
+        {
+          "fixedTick": 681,
+          "time": 11.35,
+          "gameElapsedAfter": 11.350000000000144,
+          "event": {
+            "id": 15,
+            "type": "steal",
+            "player": 14,
+            "won": true
+          }
+        },
+        {
+          "fixedTick": 695,
+          "time": 11.583333333333334,
+          "gameElapsedAfter": 11.583333333333488,
+          "event": {
+            "id": 16,
+            "type": "pass",
+            "team": 0,
+            "player": 14,
+            "target": null,
+            "x": 32.57371521750529,
+            "z": -24.795614673041616,
+            "distance": 8.084,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 833,
+          "time": 13.883333333333333,
+          "gameElapsedAfter": 13.883333333333603,
+          "event": {
+            "id": 17,
+            "type": "possession",
+            "team": 0,
+            "player": 14
+          }
+        },
+        {
+          "fixedTick": 839,
+          "time": 13.983333333333333,
+          "gameElapsedAfter": 13.983333333333608,
+          "event": {
+            "id": 18,
+            "type": "pass",
+            "team": 0,
+            "player": 14,
+            "target": 0,
+            "x": 31.28459965124565,
+            "z": -10.830355706935856,
+            "distance": 16.649008996569165,
+            "power": 0,
+            "kind": "through"
+          }
+        },
+        {
+          "fixedTick": 871,
+          "time": 14.516666666666666,
+          "gameElapsedAfter": 14.516666666666968,
+          "event": {
+            "id": 19,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 893,
+          "time": 14.883333333333333,
+          "gameElapsedAfter": 14.883333333333653,
+          "event": {
+            "id": 20,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 20,
+            "x": 26.949824191283746,
+            "z": 1.394182295554014,
+            "distance": 18.9621732537134,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 893,
+          "time": 14.883333333333333,
+          "gameElapsedAfter": 14.883333333333653,
+          "event": {
+            "id": 21,
+            "type": "possession",
+            "team": 1,
+            "player": 15
+          }
+        },
+        {
+          "fixedTick": 923,
+          "time": 15.383333333333333,
+          "gameElapsedAfter": 15.383333333333677,
+          "event": {
+            "id": 22,
+            "type": "pass",
+            "team": 1,
+            "player": 15,
+            "target": 19,
+            "x": 33.3973837942678,
+            "z": 13.048536143584142,
+            "distance": 28.5820829429735,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 963,
+          "time": 16.05,
+          "gameElapsedAfter": 16.05000000000037,
+          "event": {
+            "id": 23,
+            "type": "possession",
+            "team": 1,
+            "player": 19
+          }
+        },
+        {
+          "fixedTick": 1015,
+          "time": 16.916666666666668,
+          "gameElapsedAfter": 16.916666666666988,
+          "event": {
+            "id": 24,
+            "type": "pass",
+            "team": 1,
+            "player": 19,
+            "target": 21,
+            "x": -5.3603629645219435,
+            "z": 7.142465534740058,
+            "distance": 34.48747668920804,
+            "power": 0,
+            "kind": "through"
+          }
+        },
+        {
+          "fixedTick": 1089,
+          "time": 18.15,
+          "gameElapsedAfter": 18.15000000000025,
+          "event": {
+            "id": 25,
+            "type": "possession",
+            "team": 1,
+            "player": 21
+          }
+        },
+        {
+          "fixedTick": 1130,
+          "time": 18.833333333333332,
+          "gameElapsedAfter": 18.833333333333545,
+          "event": {
+            "id": 26,
+            "type": "steal",
+            "player": 1,
+            "won": false
+          }
+        },
+        {
+          "fixedTick": 1137,
+          "time": 18.95,
+          "gameElapsedAfter": 18.950000000000205,
+          "event": {
+            "id": 27,
+            "type": "pass",
+            "team": 1,
+            "player": 21,
+            "target": 3,
+            "x": -12.481269304268642,
+            "z": -5.7754492194633515,
+            "distance": 18.87444285536931,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1176,
+          "time": 19.6,
+          "gameElapsedAfter": 19.60000000000017,
+          "event": {
+            "id": 28,
+            "type": "possession",
+            "team": 1,
+            "player": 3
+          }
+        },
+        {
+          "fixedTick": 1206,
+          "time": 20.1,
+          "gameElapsedAfter": 20.10000000000014,
+          "event": {
+            "id": 29,
+            "type": "steal",
+            "player": 16,
+            "won": true
+          }
+        },
+        {
+          "fixedTick": 1212,
+          "time": 20.2,
+          "gameElapsedAfter": 20.200000000000134,
+          "event": {
+            "id": 30,
+            "type": "pass",
+            "team": 0,
+            "player": 16,
+            "target": 14,
+            "x": -5.758219798169508,
+            "z": -6.970608984791814,
+            "distance": 10.295512810594104,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1238,
+          "time": 20.633333333333333,
+          "gameElapsedAfter": 20.633333333333443,
+          "event": {
+            "id": 31,
+            "type": "possession",
+            "team": 0,
+            "player": 14
+          }
+        },
+        {
+          "fixedTick": 1285,
+          "time": 21.416666666666668,
+          "gameElapsedAfter": 21.416666666666732,
+          "event": {
+            "id": 32,
+            "type": "pass",
+            "team": 0,
+            "player": 14,
+            "target": 0,
+            "x": 16.628012807841575,
+            "z": -2.673806797532224,
+            "distance": 17.977167515458163,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1323,
+          "time": 22.05,
+          "gameElapsedAfter": 22.05000000000003,
+          "event": {
+            "id": 33,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 1482,
+          "time": 24.7,
+          "gameElapsedAfter": 24.69999999999988,
+          "event": {
+            "id": 34,
+            "type": "shot",
+            "team": 0,
+            "player": 0,
+            "power": 0.34848484848484845,
+            "assisted": true
+          }
+        },
+        {
+          "fixedTick": 1527,
+          "time": 25.45,
+          "gameElapsedAfter": 25.449999999999836,
+          "event": {
+            "id": 35,
+            "type": "goal",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 1660,
+          "time": 27.666666666666668,
+          "gameElapsedAfter": 25.449999999999836,
+          "event": {
+            "id": 36,
+            "type": "play"
+          }
+        },
+        {
+          "fixedTick": 1736,
+          "time": 28.933333333333334,
+          "gameElapsedAfter": 26.71666666666643,
+          "event": {
+            "id": 37,
+            "type": "pass",
+            "team": 1,
+            "player": 3,
+            "target": 4,
+            "x": 8.7000958118815,
+            "z": 5.457179183851846,
+            "distance": 15.9058198780749,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1774,
+          "time": 29.566666666666666,
+          "gameElapsedAfter": 27.349999999999728,
+          "event": {
+            "id": 38,
+            "type": "possession",
+            "team": 1,
+            "player": 4
+          }
+        },
+        {
+          "fixedTick": 1826,
+          "time": 30.433333333333334,
+          "gameElapsedAfter": 28.216666666666345,
+          "event": {
+            "id": 39,
+            "type": "pass",
+            "team": 1,
+            "player": 4,
+            "target": 15,
+            "x": 11.724689973665033,
+            "z": -4.493199607518653,
+            "distance": 12.817121231014022,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1826,
+          "time": 30.433333333333334,
+          "gameElapsedAfter": 28.216666666666345,
+          "event": {
+            "id": 40,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 1832,
+          "time": 30.53333333333333,
+          "gameElapsedAfter": 28.31666666666634,
+          "event": {
+            "id": 41,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 0,
+            "x": 3.9853676249524863,
+            "z": 4.660280923818252,
+            "distance": 1.5262065440799257,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1839,
+          "time": 30.65,
+          "gameElapsedAfter": 28.433333333333,
+          "event": {
+            "id": 42,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 1886,
+          "time": 31.433333333333334,
+          "gameElapsedAfter": 29.21666666666629,
+          "event": {
+            "id": 43,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 20,
+            "x": 11.574292014763543,
+            "z": 5.668767658348105,
+            "distance": 3.3538573990857863,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1899,
+          "time": 31.65,
+          "gameElapsedAfter": 29.433333333332943,
+          "event": {
+            "id": 44,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 1940,
+          "time": 32.333333333333336,
+          "gameElapsedAfter": 30.116666666666237,
+          "event": {
+            "id": 45,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 12,
+            "x": 7.855340666775708,
+            "z": 20.226893994742248,
+            "distance": 17.587151300793206,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1976,
+          "time": 32.93333333333333,
+          "gameElapsedAfter": 30.716666666666203,
+          "event": {
+            "id": 46,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 2023,
+          "time": 33.71666666666667,
+          "gameElapsedAfter": 31.499999999999492,
+          "event": {
+            "id": 47,
+            "type": "pass",
+            "team": 0,
+            "player": 12,
+            "target": 20,
+            "x": 27.32897260775918,
+            "z": 3.578868334397253,
+            "distance": 15.999436040120264,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 2055,
+          "time": 34.25,
+          "gameElapsedAfter": 32.0333333333328,
+          "event": {
+            "id": 48,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 3412,
+          "time": 56.86666666666667,
+          "gameElapsedAfter": 54.64999999999818,
+          "event": {
+            "id": 85,
+            "type": "goal",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 4952,
+          "time": 82.53333333333333,
+          "gameElapsedAfter": 74.76666666666371,
+          "event": {
+            "id": 122,
+            "type": "goal",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 10691,
+          "time": 178.18333333333334,
+          "gameElapsedAfter": 147.9333333333432,
+          "event": {
+            "id": 260,
+            "type": "goal",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 12948,
+          "time": 215.79999999999998,
+          "gameElapsedAfter": 180,
+          "event": {
+            "id": 315,
+            "type": "fulltime"
+          }
+        }
+      ],
+      "streams": {
+        "production": {
+          "state": "1ad70212b1619b3f14991985421b88b30fd6df95c640ebc99ffc1523d283eb0a",
+          "ball": "550630c79da3f0ea75a4663d04861def6ebea565e6c328b2b03c724402a972aa",
+          "events": "63558b56639959b566b23eea25b0c4165f37d47fefb90b20376728958a851378",
+          "contacts": "f0d9bc94204364daf1fa1fc95c80f3a1847079630b14f113ffbb05532d86b2d2",
+          "input": "4d8c5eec0821c636ba2f5c23d37f5f3a45115b8388b8d85ceba90e5584a77528"
+        },
+        "relocatedBefore": {
+          "state": "1ad70212b1619b3f14991985421b88b30fd6df95c640ebc99ffc1523d283eb0a",
+          "ball": "550630c79da3f0ea75a4663d04861def6ebea565e6c328b2b03c724402a972aa",
+          "events": "63558b56639959b566b23eea25b0c4165f37d47fefb90b20376728958a851378",
+          "contacts": "f0d9bc94204364daf1fa1fc95c80f3a1847079630b14f113ffbb05532d86b2d2",
+          "input": "4d8c5eec0821c636ba2f5c23d37f5f3a45115b8388b8d85ceba90e5584a77528"
+        },
+        "relocatedAfterPresentation": {
+          "state": "1ad70212b1619b3f14991985421b88b30fd6df95c640ebc99ffc1523d283eb0a",
+          "ball": "550630c79da3f0ea75a4663d04861def6ebea565e6c328b2b03c724402a972aa",
+          "events": "63558b56639959b566b23eea25b0c4165f37d47fefb90b20376728958a851378",
+          "contacts": "f0d9bc94204364daf1fa1fc95c80f3a1847079630b14f113ffbb05532d86b2d2",
+          "input": "4d8c5eec0821c636ba2f5c23d37f5f3a45115b8388b8d85ceba90e5584a77528"
+        }
+      },
+      "exactAllExposedStateAndEvents": true,
+      "exactBallStream": true,
+      "exactContactStream": true,
+      "presentationDidNotMutateState": true
+    },
+    {
+      "name": "soccer-full-eager-2026",
+      "kind": "soccer",
+      "seed": 2026,
+      "ticks": 12446,
+      "checks": 74682,
+      "alphaCalls": 62235,
+      "cameraCalls": 24894,
+      "cameraPurityChecks": 24894,
+      "elapsedWallMs": 56130.878173000005,
+      "score": [
+        5,
+        0
+      ],
+      "phase": "finished",
+      "result": {
+        "won": true,
+        "goalsFor": 5,
+        "goalsAgainst": 0,
+        "stage": 12,
+        "stars": 3,
+        "seed": 2026,
+        "difficulty": "normal",
+        "durationSeconds": 180
+      },
+      "eventCounts": {
+        "pass": 115,
+        "possession": 122,
+        "lunge": 18,
+        "steal": 11,
+        "shot": 11,
+        "slide": 15,
+        "distribution-windup": 1,
+        "restart": 4,
+        "restart-windup": 4,
+        "slide-contact": 4,
+        "foul": 2,
+        "goal": 5,
+        "play": 6,
+        "advantage": 2,
+        "halftime": 1,
+        "parry": 1,
+        "advantage-over": 1,
+        "fulltime": 1
+      },
+      "contactEventCounts": {
+        "possession": 122,
+        "steal": 11,
+        "slide": 15,
+        "slide-contact": 4,
+        "foul": 2,
+        "goal": 5
+      },
+      "ownershipTransitionCount": 258,
+      "ownershipTransitionSamples": [
+        {
+          "fixedTick": 0,
+          "time": 0,
+          "owner": 0
+        },
+        {
+          "fixedTick": 90,
+          "time": 1.5,
+          "owner": null
+        },
+        {
+          "fixedTick": 124,
+          "time": 2.0666666666666664,
+          "owner": 1
+        },
+        {
+          "fixedTick": 153,
+          "time": 2.55,
+          "owner": null
+        },
+        {
+          "fixedTick": 168,
+          "time": 2.8,
+          "owner": 4
+        },
+        {
+          "fixedTick": 200,
+          "time": 3.3333333333333335,
+          "owner": null
+        },
+        {
+          "fixedTick": 239,
+          "time": 3.9833333333333334,
+          "owner": 7
+        },
+        {
+          "fixedTick": 281,
+          "time": 4.683333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 321,
+          "time": 5.35,
+          "owner": 13
+        },
+        {
+          "fixedTick": 374,
+          "time": 6.233333333333333,
+          "owner": 12
+        },
+        {
+          "fixedTick": 376,
+          "time": 6.266666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 535,
+          "time": 8.916666666666666,
+          "owner": 20
+        },
+        {
+          "fixedTick": 545,
+          "time": 9.083333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 578,
+          "time": 9.633333333333333,
+          "owner": 12
+        },
+        {
+          "fixedTick": 611,
+          "time": 10.183333333333334,
+          "owner": null
+        },
+        {
+          "fixedTick": 629,
+          "time": 10.483333333333333,
+          "owner": 11
+        },
+        {
+          "fixedTick": 674,
+          "time": 11.233333333333333,
+          "owner": 12
+        },
+        {
+          "fixedTick": 676,
+          "time": 11.266666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 840,
+          "time": 14,
+          "owner": 0
+        },
+        {
+          "fixedTick": 868,
+          "time": 14.466666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 989,
+          "time": 16.483333333333334,
+          "owner": 0
+        },
+        {
+          "fixedTick": 999,
+          "time": 16.65,
+          "owner": null
+        },
+        {
+          "fixedTick": 1027,
+          "time": 17.116666666666667,
+          "owner": 20
+        },
+        {
+          "fixedTick": 1053,
+          "time": 17.55,
+          "owner": null
+        },
+        {
+          "fixedTick": 1186,
+          "time": 19.766666666666666,
+          "owner": 20
+        },
+        {
+          "fixedTick": 1196,
+          "time": 19.933333333333334,
+          "owner": 21
+        },
+        {
+          "fixedTick": 1216,
+          "time": 20.266666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 1255,
+          "time": 20.916666666666668,
+          "owner": 7
+        },
+        {
+          "fixedTick": 1293,
+          "time": 21.55,
+          "owner": null
+        },
+        {
+          "fixedTick": 1333,
+          "time": 22.216666666666665,
+          "owner": 13
+        },
+        {
+          "fixedTick": 1411,
+          "time": 23.516666666666666,
+          "owner": null
+        },
+        {
+          "fixedTick": 1450,
+          "time": 24.166666666666668,
+          "owner": 19
+        },
+        {
+          "fixedTick": 1528,
+          "time": 25.466666666666665,
+          "owner": null
+        },
+        {
+          "fixedTick": 1565,
+          "time": 26.083333333333332,
+          "owner": 13
+        },
+        {
+          "fixedTick": 1583,
+          "time": 26.383333333333333,
+          "owner": null
+        },
+        {
+          "fixedTick": 1608,
+          "time": 26.8,
+          "owner": 12
+        },
+        {
+          "fixedTick": 1618,
+          "time": 26.966666666666665,
+          "owner": null
+        },
+        {
+          "fixedTick": 1644,
+          "time": 27.4,
+          "owner": 1
+        },
+        {
+          "fixedTick": 1672,
+          "time": 27.866666666666667,
+          "owner": null
+        },
+        {
+          "fixedTick": 1695,
+          "time": 28.25,
+          "owner": 12
+        }
+      ],
+      "eventSamples": [
+        {
+          "fixedTick": 90,
+          "time": 1.5,
+          "gameElapsedAfter": 1.4999999999999996,
+          "event": {
+            "id": 1,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 1,
+            "x": -1.859199687888374,
+            "z": 3.6926999241366443,
+            "distance": 16.042043327946967,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 124,
+          "time": 2.0666666666666664,
+          "gameElapsedAfter": 2.066666666666664,
+          "event": {
+            "id": 2,
+            "type": "possession",
+            "team": 0,
+            "player": 1
+          }
+        },
+        {
+          "fixedTick": 153,
+          "time": 2.55,
+          "gameElapsedAfter": 2.549999999999996,
+          "event": {
+            "id": 3,
+            "type": "pass",
+            "team": 0,
+            "player": 1,
+            "target": 0,
+            "x": 22.284037486549014,
+            "z": -4.440892098500626e-16,
+            "distance": 17.080917260661415,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 168,
+          "time": 2.8,
+          "gameElapsedAfter": 2.799999999999995,
+          "event": {
+            "id": 4,
+            "type": "possession",
+            "team": 1,
+            "player": 4
+          }
+        },
+        {
+          "fixedTick": 199,
+          "time": 3.3166666666666664,
+          "gameElapsedAfter": 3.3166666666666598,
+          "event": {
+            "id": 5,
+            "type": "lunge",
+            "player": 1,
+            "team": 0
+          }
+        },
+        {
+          "fixedTick": 200,
+          "time": 3.3333333333333335,
+          "gameElapsedAfter": 3.3333333333333264,
+          "event": {
+            "id": 6,
+            "type": "pass",
+            "team": 1,
+            "player": 4,
+            "target": 7,
+            "x": 8.241300982041444,
+            "z": -17.866206341776763,
+            "distance": 19.816626133923734,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 239,
+          "time": 3.9833333333333334,
+          "gameElapsedAfter": 3.983333333333324,
+          "event": {
+            "id": 7,
+            "type": "possession",
+            "team": 1,
+            "player": 7
+          }
+        },
+        {
+          "fixedTick": 278,
+          "time": 4.633333333333333,
+          "gameElapsedAfter": 4.633333333333322,
+          "event": {
+            "id": 8,
+            "type": "lunge",
+            "player": 6,
+            "team": 0
+          }
+        },
+        {
+          "fixedTick": 281,
+          "time": 4.683333333333334,
+          "gameElapsedAfter": 4.683333333333322,
+          "event": {
+            "id": 9,
+            "type": "pass",
+            "team": 1,
+            "player": 7,
+            "target": 13,
+            "x": 4.815848684209108,
+            "z": 21.229661432881617,
+            "distance": 38.141555881765456,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 321,
+          "time": 5.35,
+          "gameElapsedAfter": 5.349999999999986,
+          "event": {
+            "id": 10,
+            "type": "possession",
+            "team": 1,
+            "player": 13
+          }
+        },
+        {
+          "fixedTick": 373,
+          "time": 6.216666666666667,
+          "gameElapsedAfter": 6.21666666666665,
+          "event": {
+            "id": 11,
+            "type": "lunge",
+            "player": 12,
+            "team": 0
+          }
+        },
+        {
+          "fixedTick": 374,
+          "time": 6.233333333333333,
+          "gameElapsedAfter": 6.2333333333333165,
+          "event": {
+            "id": 12,
+            "type": "steal",
+            "player": 12,
+            "won": true
+          }
+        },
+        {
+          "fixedTick": 376,
+          "time": 6.266666666666667,
+          "gameElapsedAfter": 6.26666666666665,
+          "event": {
+            "id": 13,
+            "type": "shot",
+            "team": 0,
+            "player": 12,
+            "power": 0.01515151515151515,
+            "assisted": true
+          }
+        },
+        {
+          "fixedTick": 535,
+          "time": 8.916666666666666,
+          "gameElapsedAfter": 8.91666666666669,
+          "event": {
+            "id": 14,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 545,
+          "time": 9.083333333333334,
+          "gameElapsedAfter": 9.083333333333364,
+          "event": {
+            "id": 15,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 12,
+            "x": 13.752084287946566,
+            "z": 20.18668050210536,
+            "distance": 15.579428537944136,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 578,
+          "time": 9.633333333333333,
+          "gameElapsedAfter": 9.633333333333391,
+          "event": {
+            "id": 16,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 611,
+          "time": 10.183333333333334,
+          "gameElapsedAfter": 10.183333333333419,
+          "event": {
+            "id": 17,
+            "type": "pass",
+            "team": 0,
+            "player": 12,
+            "target": 20,
+            "x": 34.31546290126891,
+            "z": 7.952526636661125,
+            "distance": 16.604990616909987,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 629,
+          "time": 10.483333333333333,
+          "gameElapsedAfter": 10.483333333333434,
+          "event": {
+            "id": 18,
+            "type": "possession",
+            "team": 1,
+            "player": 11
+          }
+        },
+        {
+          "fixedTick": 674,
+          "time": 11.233333333333333,
+          "gameElapsedAfter": 11.233333333333471,
+          "event": {
+            "id": 19,
+            "type": "steal",
+            "player": 12,
+            "won": true
+          }
+        },
+        {
+          "fixedTick": 676,
+          "time": 11.266666666666666,
+          "gameElapsedAfter": 11.266666666666806,
+          "event": {
+            "id": 20,
+            "type": "shot",
+            "team": 0,
+            "player": 12,
+            "power": 0.01515151515151515,
+            "assisted": false
+          }
+        },
+        {
+          "fixedTick": 840,
+          "time": 14,
+          "gameElapsedAfter": 14.000000000000275,
+          "event": {
+            "id": 21,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 868,
+          "time": 14.466666666666667,
+          "gameElapsedAfter": 14.466666666666965,
+          "event": {
+            "id": 22,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": null,
+            "x": 25.98775860762885,
+            "z": -14.497364149653885,
+            "distance": 8.084,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 989,
+          "time": 16.483333333333334,
+          "gameElapsedAfter": 16.48333333333368,
+          "event": {
+            "id": 23,
+            "type": "possession",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 999,
+          "time": 16.65,
+          "gameElapsedAfter": 16.650000000000336,
+          "event": {
+            "id": 24,
+            "type": "pass",
+            "team": 0,
+            "player": 0,
+            "target": 20,
+            "x": 24.216564862145795,
+            "z": -6.5662803352793535,
+            "distance": 12.474919929511286,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1027,
+          "time": 17.116666666666667,
+          "gameElapsedAfter": 17.116666666666976,
+          "event": {
+            "id": 25,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 1053,
+          "time": 17.55,
+          "gameElapsedAfter": 17.550000000000285,
+          "event": {
+            "id": 26,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": null,
+            "x": 18.082879475238343,
+            "z": -3.426085208949349,
+            "distance": 8.084,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1186,
+          "time": 19.766666666666666,
+          "gameElapsedAfter": 19.766666666666826,
+          "event": {
+            "id": 27,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 1196,
+          "time": 19.933333333333334,
+          "gameElapsedAfter": 19.933333333333483,
+          "event": {
+            "id": 28,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 12,
+            "x": 21.835921651644007,
+            "z": 0.020790676029835753,
+            "distance": 11.834574035968542,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1196,
+          "time": 19.933333333333334,
+          "gameElapsedAfter": 19.933333333333483,
+          "event": {
+            "id": 29,
+            "type": "possession",
+            "team": 1,
+            "player": 21
+          }
+        },
+        {
+          "fixedTick": 1216,
+          "time": 20.266666666666666,
+          "gameElapsedAfter": 20.266666666666797,
+          "event": {
+            "id": 30,
+            "type": "pass",
+            "team": 1,
+            "player": 21,
+            "target": 7,
+            "x": 13.839759625322284,
+            "z": -17.681561056509135,
+            "distance": 19.086794931223384,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1255,
+          "time": 20.916666666666668,
+          "gameElapsedAfter": 20.91666666666676,
+          "event": {
+            "id": 31,
+            "type": "possession",
+            "team": 1,
+            "player": 7
+          }
+        },
+        {
+          "fixedTick": 1293,
+          "time": 21.55,
+          "gameElapsedAfter": 21.550000000000058,
+          "event": {
+            "id": 32,
+            "type": "pass",
+            "team": 1,
+            "player": 7,
+            "target": 13,
+            "x": 7.3770174467935945,
+            "z": 19.87648242132012,
+            "distance": 37.306262188672775,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1333,
+          "time": 22.216666666666665,
+          "gameElapsedAfter": 22.216666666666686,
+          "event": {
+            "id": 33,
+            "type": "possession",
+            "team": 1,
+            "player": 13
+          }
+        },
+        {
+          "fixedTick": 1411,
+          "time": 23.516666666666666,
+          "gameElapsedAfter": 23.516666666666612,
+          "event": {
+            "id": 34,
+            "type": "pass",
+            "team": 1,
+            "player": 13,
+            "target": 19,
+            "x": 17.396562995373824,
+            "z": 28.22324062315959,
+            "distance": 17.986670187576184,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1450,
+          "time": 24.166666666666668,
+          "gameElapsedAfter": 24.166666666666575,
+          "event": {
+            "id": 35,
+            "type": "possession",
+            "team": 1,
+            "player": 19
+          }
+        },
+        {
+          "fixedTick": 1528,
+          "time": 25.466666666666665,
+          "gameElapsedAfter": 25.4666666666665,
+          "event": {
+            "id": 36,
+            "type": "pass",
+            "team": 1,
+            "player": 19,
+            "target": 13,
+            "x": 0.6524268080790366,
+            "z": 27.728219851618505,
+            "distance": 11.331334032593558,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1565,
+          "time": 26.083333333333332,
+          "gameElapsedAfter": 26.083333333333133,
+          "event": {
+            "id": 37,
+            "type": "possession",
+            "team": 1,
+            "player": 13
+          }
+        },
+        {
+          "fixedTick": 1583,
+          "time": 26.383333333333333,
+          "gameElapsedAfter": 26.383333333333116,
+          "event": {
+            "id": 38,
+            "type": "pass",
+            "team": 1,
+            "player": 13,
+            "target": 4,
+            "x": 6.998624224258342,
+            "z": 16.39849537778445,
+            "distance": 14.089116327499939,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1608,
+          "time": 26.8,
+          "gameElapsedAfter": 26.79999999999976,
+          "event": {
+            "id": 39,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 1618,
+          "time": 26.966666666666665,
+          "gameElapsedAfter": 26.966666666666416,
+          "event": {
+            "id": 40,
+            "type": "pass",
+            "team": 0,
+            "player": 12,
+            "target": 1,
+            "x": 1.6582689878944015,
+            "z": 25.10077918342305,
+            "distance": 7.669242589104941,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1644,
+          "time": 27.4,
+          "gameElapsedAfter": 27.399999999999725,
+          "event": {
+            "id": 41,
+            "type": "possession",
+            "team": 0,
+            "player": 1
+          }
+        },
+        {
+          "fixedTick": 1672,
+          "time": 27.866666666666667,
+          "gameElapsedAfter": 27.866666666666365,
+          "event": {
+            "id": 42,
+            "type": "pass",
+            "team": 0,
+            "player": 1,
+            "target": 12,
+            "x": 17.363803795080738,
+            "z": 13.399234581665604,
+            "distance": 15.822723150358742,
+            "power": 0,
+            "kind": "through"
+          }
+        },
+        {
+          "fixedTick": 1695,
+          "time": 28.25,
+          "gameElapsedAfter": 28.249999999999677,
+          "event": {
+            "id": 43,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 1811,
+          "time": 30.183333333333334,
+          "gameElapsedAfter": 30.1833333333329,
+          "event": {
+            "id": 44,
+            "type": "pass",
+            "team": 0,
+            "player": 12,
+            "target": 20,
+            "x": 22.5769213212427,
+            "z": 11.607531963936985,
+            "distance": 1.463125579855238,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1816,
+          "time": 30.266666666666666,
+          "gameElapsedAfter": 30.26666666666623,
+          "event": {
+            "id": 45,
+            "type": "possession",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 1840,
+          "time": 30.666666666666668,
+          "gameElapsedAfter": 30.666666666666206,
+          "event": {
+            "id": 46,
+            "type": "slide",
+            "player": 11,
+            "team": 1,
+            "kind": "straight"
+          }
+        },
+        {
+          "fixedTick": 1865,
+          "time": 31.083333333333332,
+          "gameElapsedAfter": 31.08333333333285,
+          "event": {
+            "id": 47,
+            "type": "pass",
+            "team": 0,
+            "player": 20,
+            "target": 12,
+            "x": 31.13626748793166,
+            "z": 9.161480595657672,
+            "distance": 3.518332019987793,
+            "power": 0,
+            "kind": "ground"
+          }
+        },
+        {
+          "fixedTick": 1880,
+          "time": 31.333333333333332,
+          "gameElapsedAfter": 31.333333333332835,
+          "event": {
+            "id": 48,
+            "type": "possession",
+            "team": 0,
+            "player": 12
+          }
+        },
+        {
+          "fixedTick": 5563,
+          "time": 92.71666666666667,
+          "gameElapsedAfter": 82.71666666666326,
+          "event": {
+            "id": 139,
+            "type": "goal",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 7293,
+          "time": 121.55,
+          "gameElapsedAfter": 102.98333333332877,
+          "event": {
+            "id": 185,
+            "type": "goal",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 8036,
+          "time": 133.93333333333334,
+          "gameElapsedAfter": 113.14999999999486,
+          "event": {
+            "id": 203,
+            "type": "goal",
+            "team": 0,
+            "player": 6
+          }
+        },
+        {
+          "fixedTick": 8724,
+          "time": 145.4,
+          "gameElapsedAfter": 122.39999999999434,
+          "event": {
+            "id": 218,
+            "type": "goal",
+            "team": 0,
+            "player": 0
+          }
+        },
+        {
+          "fixedTick": 9735,
+          "time": 162.25,
+          "gameElapsedAfter": 137.03333333333453,
+          "event": {
+            "id": 243,
+            "type": "goal",
+            "team": 0,
+            "player": 20
+          }
+        },
+        {
+          "fixedTick": 12446,
+          "time": 207.43333333333334,
+          "gameElapsedAfter": 180,
+          "event": {
+            "id": 324,
+            "type": "fulltime"
+          }
+        }
+      ],
+      "streams": {
+        "production": {
+          "state": "bb846a798147b894f8b14945d46fd5f4cf809d81b7ce01e11e2ba82606e28594",
+          "ball": "e828d74c82a645e9b4d6fca401da6c31449eb97c38c4a06aa507b2d144a8146c",
+          "events": "a57c1530193fd272bca91b911036d6a6b9076862e5b709e9a221d60282ddd2ed",
+          "contacts": "d23ba44ae7756b6257645755b99f80009bea59dd404e093a76730cca685fbd33",
+          "input": "9c07d3fd257df4985213b6ffcf11a300f8ed8262a8285a1899a80832880627c4"
+        },
+        "relocatedBefore": {
+          "state": "bb846a798147b894f8b14945d46fd5f4cf809d81b7ce01e11e2ba82606e28594",
+          "ball": "e828d74c82a645e9b4d6fca401da6c31449eb97c38c4a06aa507b2d144a8146c",
+          "events": "a57c1530193fd272bca91b911036d6a6b9076862e5b709e9a221d60282ddd2ed",
+          "contacts": "d23ba44ae7756b6257645755b99f80009bea59dd404e093a76730cca685fbd33",
+          "input": "9c07d3fd257df4985213b6ffcf11a300f8ed8262a8285a1899a80832880627c4"
+        },
+        "relocatedAfterPresentation": {
+          "state": "bb846a798147b894f8b14945d46fd5f4cf809d81b7ce01e11e2ba82606e28594",
+          "ball": "e828d74c82a645e9b4d6fca401da6c31449eb97c38c4a06aa507b2d144a8146c",
+          "events": "a57c1530193fd272bca91b911036d6a6b9076862e5b709e9a221d60282ddd2ed",
+          "contacts": "d23ba44ae7756b6257645755b99f80009bea59dd404e093a76730cca685fbd33",
+          "input": "9c07d3fd257df4985213b6ffcf11a300f8ed8262a8285a1899a80832880627c4"
+        }
+      },
+      "exactAllExposedStateAndEvents": true,
+      "exactBallStream": true,
+      "exactContactStream": true,
+      "presentationDidNotMutateState": true
+    }
+  ],
+  "totals": {
+    "ticks": 39794,
+    "exactChecks": 238788,
+    "alphaCalls": 198990,
+    "cameraCalls": 79596,
+    "cameraPurityChecks": 79596
+  },
+  "passed": true
+}
