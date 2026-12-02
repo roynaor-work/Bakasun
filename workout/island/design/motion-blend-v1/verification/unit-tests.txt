@@ -1,0 +1,29 @@
+✔ quaternion rotations, antipodes and log branches are physical (4.053629ms)
+✔ crossfade matches moving endpoints and C1 angular velocity (18.738724ms)
+✔ inertial matches moving endpoints and C1 angular velocity (11.421509ms)
+✔ inertial C1 is unchanged by antipodal representations at large angles (2.780184ms)
+✔ inertial sampling after preparation never advances or fades the source (4.055096ms)
+✔ root alignment wraps yaw and persists after the transition (8.891786ms)
+✔ interrupting a displayed blend preserves its outgoing rotation velocity (22.357193ms)
+✔ support phase search selects matching planted foot without skipping action events (1.848243ms)
+✔ support locks world sole, releases continuously before lift-off and reports floor (6.765876ms)
+✔ support has explicit inertial fallback without a common foot (7.206945ms)
+✔ support root alignment removes persistent planted-sole offset while preserving t0 (9.629895ms)
+✔ incoming contacts acquire smoothly after the transition begins (1.500489ms)
+✔ IK returns residual for unreachable targets and never stretches bones (0.22981ms)
+✔ input poses and metadata remain immutable and repeated samples deterministic (6.487529ms)
+✔ invalid clocks, durations, methods, poses and zero quaternions reject eagerly (3.750256ms)
+✔ live crossfade remains continuous when endpoint separation crosses 180 degrees (17.211842ms)
+✔ IK release converges to raw pose even when the sampled knee crosses straight (5.649027ms)
+✔ frozen football regressions do not restore 109-degree crossfade or 120-degree IK snaps (482.491416ms)
+✔ all frozen clips keep their native frame world transforms without double root or hips rest (350.874422ms)
+✔ authored supports have priority and missing reference metadata stays labelled as inferred (298.632081ms)
+✔ forty scheduled pairs across both sports are sampled without modifying frozen source data (2460.633485ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3987.345415

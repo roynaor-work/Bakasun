@@ -1,0 +1,117 @@
+/* Sports HUD "arena board" (?sportsHud=1): the arena direction of design/sports-hud-redesign-v1/hud.css, scoped to
+   .game-screen[data-sports-hud=v1] (basketball and soccer only). The line/pulse directions and the ring gauge are not wired. */
+.game-screen[data-sports-hud=v1]{
+  --sh-left:calc(12px + var(--sh-safe-left,env(safe-area-inset-left,0px)));
+  --sh-right:calc(12px + var(--sh-safe-right,env(safe-area-inset-right,0px)));
+  --sh-top:calc(12px + var(--sh-safe-top,env(safe-area-inset-top,0px)));
+  --sh-bottom:calc(12px + var(--sh-safe-bottom,env(safe-area-inset-bottom,0px)));
+  --sh-ink:#f8fbff;--sh-muted:#bdcddd;--sh-edge:#8ea9c2;--sh-surface:#112035;--sh-raised:#21354a;--sh-track:#17263b;
+  --sh-accent:#ffd27d;--sh-accent-ink:#162131;--sh-alert:#ffd895;--sh-rim:#dec5ff;--sh-radius:16px;
+}
+.game-screen[data-sports-hud=v1][data-game=soccer]{--sh-accent:#c2f6a9}
+.game-screen[data-sports-hud=v1] .sh-hud{
+  --sh-board-surface:var(--sh-surface);--sh-board-ink:var(--sh-ink);--sh-board-muted:var(--sh-muted);--sh-board-edge:var(--sh-edge);
+  --sh-board-home:var(--sh-accent);--sh-board-away:#cec5ff;--sh-board-chip:#21354a;--sh-board-alert:var(--sh-alert);
+  --sh-board-width:310px;--sh-score-size:38px;--sh-clock-size:21px;
+  position:absolute;z-index:5;inset:0;container-type:inline-size;color:var(--sh-ink);font:600 16px/1 Arial,system-ui,sans-serif;pointer-events:none;
+}
+.game-screen[data-sports-hud=v1] .sh-hud *,.game-screen[data-sports-hud=v1] .sh-hud *::before,.game-screen[data-sports-hud=v1] .sh-hud *::after{box-sizing:border-box}
+.game-screen[data-sports-hud=v1] .sh-hud [hidden]{display:none!important}
+.game-screen[data-sports-hud=v1] .sh-hud bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.game-screen[data-sports-hud=v1] .sh-icon{width:24px;height:24px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+/* board */
+.game-screen[data-sports-hud=v1] .sh-board{position:absolute;top:var(--sh-top);left:var(--sh-left);right:var(--sh-right);margin-inline:auto;
+  width:min(var(--sh-board-width),calc(100% - var(--sh-left) - var(--sh-right) - 136px));min-height:68px;display:grid;
+  grid-template:"home period away" 16px "home clocks away" 30px / 1fr auto 1fr;align-items:center;padding:8px;
+  border:1px solid var(--sh-board-edge);border-radius:var(--sh-radius);color:var(--sh-board-ink);background:var(--sh-board-surface);
+  box-shadow:0 3px 0 #071421,0 7px 17px #07142155;direction:ltr}
+.game-screen[data-sports-hud=v1] .sh-team{display:grid;grid-template-rows:38px 8px;align-items:center;justify-content:center;column-gap:6px;min-width:0}
+.game-screen[data-sports-hud=v1] .sh-home{grid-area:home;grid-template-columns:auto auto}
+.game-screen[data-sports-hud=v1] .sh-away{grid-area:away;grid-template-columns:auto auto}
+.game-screen[data-sports-hud=v1] .sh-away .sh-team-mark{grid-column:2;grid-row:1}
+.game-screen[data-sports-hud=v1] .sh-away .sh-score{grid-column:1;grid-row:1}
+.game-screen[data-sports-hud=v1] .sh-hud[data-sport=soccer] .sh-team{grid-template-rows:38px}
+.game-screen[data-sports-hud=v1] .sh-score{font-size:var(--sh-score-size);font-weight:800;letter-spacing:-.05em}
+.game-screen[data-sports-hud=v1] .sh-team-mark{width:14px;height:14px;border:2px solid var(--sh-board-home);border-radius:50%;background:var(--sh-board-home);box-shadow:inset 0 0 0 2px var(--sh-board-surface)}
+.game-screen[data-sports-hud=v1] .sh-away .sh-team-mark{width:12px;height:12px;border-color:var(--sh-board-away);border-radius:2px;background:var(--sh-board-away);transform:rotate(45deg)}
+.game-screen[data-sports-hud=v1] .sh-team-state{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:3px;color:var(--sh-board-muted)}
+.game-screen[data-sports-hud=v1] .sh-team-state i:not(.sh-possession){width:6px;height:6px;border:1px solid currentColor;border-radius:50%}
+.game-screen[data-sports-hud=v1] .sh-team-state i[data-used="true"]{background:currentColor}
+.game-screen[data-sports-hud=v1] .sh-possession{width:0;height:0;border:4px solid transparent;border-bottom:6px solid currentColor;border-top:0;visibility:hidden}
+.game-screen[data-sports-hud=v1] .sh-possession[data-active="true"]{visibility:visible}
+.game-screen[data-sports-hud=v1] .sh-period{grid-area:period;justify-self:center;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--sh-board-muted)}
+.game-screen[data-sports-hud=v1] .sh-period i{width:8px;height:8px;border:1px solid currentColor;border-radius:2px}
+.game-screen[data-sports-hud=v1] .sh-period [data-step="done"]{background:currentColor}
+.game-screen[data-sports-hud=v1] .sh-period [data-step="current"]{width:9px;height:9px;color:var(--sh-board-home);background:currentColor;outline:1px solid currentColor;outline-offset:1px;transform:rotate(45deg)}
+.game-screen[data-sports-hud=v1] .sh-period:not([data-ot="0"])::after{content:"";width:8px;height:8px;border:2px solid var(--sh-board-alert);border-radius:50%}
+.game-screen[data-sports-hud=v1] .sh-clockline{grid-area:clocks;display:flex;justify-content:center;align-items:center;gap:5px;padding-inline:4px}
+.game-screen[data-sports-hud=v1] .sh-clock,.game-screen[data-sports-hud=v1] .sh-shotclock{display:flex;align-items:center;gap:4px}
+.game-screen[data-sports-hud=v1] .sh-clock{font-size:var(--sh-clock-size);font-weight:800}
+.game-screen[data-sports-hud=v1] .sh-clock .sh-icon{width:15px;height:15px;color:var(--sh-board-muted)}
+.game-screen[data-sports-hud=v1] .sh-shotclock{padding:4px;border:1px solid var(--sh-board-edge);border-radius:6px;background:var(--sh-board-chip);font-size:15px}
+.game-screen[data-sports-hud=v1] .sh-shotclock .sh-icon{width:13px;height:13px}
+.game-screen[data-sports-hud=v1] .sh-shotclock[data-low="true"]{border-style:dashed;color:var(--sh-board-alert)}
+
+/* objective, status, gauge: panels without pointer input */
+.game-screen[data-sports-hud=v1] :is(.sh-objective,.sh-status,.sh-gauge){position:absolute;border:1px solid var(--sh-edge);border-radius:12px;background:var(--sh-surface);color:var(--sh-ink);box-shadow:0 3px 0 #071421,0 7px 17px #07142150}
+.game-screen[data-sports-hud=v1] .sh-objective{top:var(--sh-top);left:var(--sh-left);display:flex;align-items:center;gap:5px;height:34px;padding:0 8px;direction:ltr;font-size:14px}
+.game-screen[data-sports-hud=v1] .sh-objective .sh-icon{width:16px;height:16px;color:var(--sh-accent)}
+.game-screen[data-sports-hud=v1] .sh-objective[data-complete="true"] .sh-icon{fill:currentColor}
+.game-screen[data-sports-hud=v1] .sh-objective span{width:1px;height:12px;background:var(--sh-edge)}
+/* the status sits under the top-left corner (the stick owns the bottom-left in both games); basketball keeps its own
+   special flame next to the timeout, so the status shows the stamina row only and stays clear of the stick zone */
+.game-screen[data-sports-hud=v1] .sh-status{left:var(--sh-left);top:calc(var(--sh-top) + 58px);display:grid;gap:5px;width:128px;padding:6px 8px;direction:ltr}
+.game-screen[data-sports-hud=v1][data-game=soccer] .sh-status{top:calc(var(--sh-top) + 46px)}
+.game-screen[data-sports-hud=v1] :is(.sh-energy,.sh-special-status){display:flex;align-items:center;gap:6px}
+.game-screen[data-sports-hud=v1] .sh-status .sh-icon{width:16px;height:16px;color:var(--sh-accent)}
+.game-screen[data-sports-hud=v1] .sh-energy[data-locked="true"] .sh-icon{color:var(--sh-alert)}
+.game-screen[data-sports-hud=v1] .sh-special-status .sh-icon{color:var(--sh-rim)}
+.game-screen[data-sports-hud=v1] .sh-special-status[data-ready="true"] .sh-icon{fill:currentColor}
+.game-screen[data-sports-hud=v1] .sh-status-track{flex:1;height:8px;overflow:hidden;border:1px solid var(--sh-edge);border-radius:3px;background:var(--sh-track)}
+.game-screen[data-sports-hud=v1] .sh-status-track i{width:var(--sh-value);height:100%;display:block;background:var(--sh-accent)}
+.game-screen[data-sports-hud=v1] .sh-special-status .sh-status-track i{background:var(--sh-rim)}
+.game-screen[data-sports-hud=v1] .sh-energy[data-locked="true"] .sh-status-track{border-style:dashed}
+.game-screen[data-sports-hud=v1] .sh-gauge{right:var(--sh-right);bottom:calc(var(--sh-bottom) + 160px);width:168px;height:58px;display:flex;gap:9px;align-items:center;padding:7px 11px 7px 7px;direction:ltr}
+.game-screen[data-sports-hud=v1] .sh-aim{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--sh-raised);color:var(--sh-ink)}
+.game-screen[data-sports-hud=v1] .sh-aim .sh-icon{grid-area:1/1}
+.game-screen[data-sports-hud=v1] .sh-aim .sh-reticle{width:30px;height:30px;color:var(--sh-edge)}
+.game-screen[data-sports-hud=v1] .sh-aim .sh-vector{width:25px;height:25px;color:var(--sh-accent);transform:rotate(var(--sh-angle,0deg))}
+.game-screen[data-sports-hud=v1] .sh-gauge-meter{flex:1;min-width:0}
+.game-screen[data-sports-hud=v1] .sh-linear{position:relative;display:block;height:19px}
+.game-screen[data-sports-hud=v1] :is(.sh-track,.sh-zone,.sh-marker){display:block;position:absolute}
+.game-screen[data-sports-hud=v1] .sh-track{inset:0;border:1px solid var(--sh-edge);border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--sh-edge) calc(25% - 1px) 25%),var(--sh-track);overflow:hidden}
+.game-screen[data-sports-hud=v1] .sh-gauge[data-kind="power"] .sh-track::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--sh-value);background:repeating-linear-gradient(90deg,var(--sh-accent) 0 8px,var(--sh-accent-ink) 8px 9px)}
+.game-screen[data-sports-hud=v1] .sh-zone{left:var(--sh-start);width:var(--sh-span)}
+.game-screen[data-sports-hud=v1] .sh-zone-good{top:2px;bottom:2px;background:repeating-linear-gradient(135deg,#f7bb82 0 2px,#49332d 2px 4px)}
+.game-screen[data-sports-hud=v1] .sh-zone-ideal{top:-3px;bottom:-3px;outline:2px solid var(--sh-surface);border:1px solid var(--sh-accent-ink);border-radius:2px;background:#9ee6f5}
+.game-screen[data-sports-hud=v1] .sh-marker{top:50%;left:clamp(4px,var(--sh-value),calc(100% - 4px));width:11px;height:11px;border:2px solid #101825;background:#fff;box-shadow:0 0 0 1px #fff;transform:translate(-50%,-50%) rotate(45deg)}
+
+/* with ?kidsControls=1 the action cluster grows (x1.18 at age 7): the gauge moves up to stay clear of the sprint button */
+.game-screen[data-sports-hud=v1]:has([data-kids-touch]) .sh-gauge{bottom:calc(var(--sh-bottom) + 206px)}
+/* and the basketball stick zone starts higher (y 97.5 at age 7): the status row sits right under the top buttons */
+.game-screen[data-game=streetSlam][data-sports-hud=v1]:has([data-kids-touch]) .sh-status{top:calc(var(--sh-top) + 52px)}
+/* the game's own controls in the arena palette: same nodes, same listeners. Pause moves to the top right corner. */
+.game-screen[data-game][data-sports-hud=v1] .game-header .game-pause{position:fixed;left:auto;right:var(--sh-right);top:var(--sh-top);width:56px;height:56px;min-width:56px;min-height:56px;padding:0;
+  border:1px solid var(--sh-edge);border-radius:var(--sh-radius);background:var(--sh-surface);color:var(--sh-ink);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #071421,0 6px 14px #07142160}
+.game-screen[data-sports-hud=v1] :is(.hoops-action,.soccer-actions button,.hoops-topbar button){
+  border-color:var(--sh-edge);border-radius:var(--sh-radius);background:var(--sh-surface);color:var(--sh-ink);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #071421,0 6px 14px #07142160}
+.game-screen[data-sports-hud=v1] :is([data-hoops-control=shoot],[data-hoops-control=block],#shoot){
+  border:2px solid var(--sh-accent);background:var(--sh-accent);color:var(--sh-accent-ink);box-shadow:inset 0 -5px 0 #16213123,0 4px 0 #071421,0 7px 17px #07142170}
+.game-screen[data-sports-hud=v1] :is(.hoops-action,.soccer-actions button,.game-pause):focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* basketball corners: timeout top left (the pause's old place); the kit and the passing help step left of the pause, 12 px apart */
+.game-screen[data-game=streetSlam][data-sports-hud=v1] .hoops-topbar{left:var(--sh-left)}
+.game-screen[data-game=streetSlam][data-sports-hud=v1] .hoops-kit-trigger{right:calc(var(--sh-right) + 68px);left:auto}
+.game-screen[data-game=streetSlam][data-sports-hud=v1] .kid-hoops-pass-launch{right:calc(var(--sh-right) + 128px);left:auto}
+/* soccer: the full-match radar (top right) moves under the pause */
+.game-screen[data-game=soccer][data-sports-hud=v1] .soccer-radar{top:calc(var(--sh-top) + 68px)}
+/* the old score bug, stamina strip and floating meters give way to the board, the status and the gauge */
+.game-screen[data-sports-hud=v1] :is(.hoops-bug,.hoops-stamina,.hoops-meter,.hv250-meter,.soccer-scoreboard,.soccer-fixture){display:none!important}
+
+@container (max-width:590px){.game-screen[data-sports-hud=v1] .sh-hud .sh-objective{top:calc(var(--sh-top) + 74px)}}
+@container (max-width:430px){
+  .game-screen[data-sports-hud=v1] .sh-hud .sh-board{--sh-score-size:26px;--sh-clock-size:17px}
+  .game-screen[data-sports-hud=v1] .sh-team{column-gap:4px}
+  .game-screen[data-sports-hud=v1] .sh-clock .sh-icon{display:none}
+  .game-screen[data-sports-hud=v1] .sh-shotclock{font-size:12px}
+}

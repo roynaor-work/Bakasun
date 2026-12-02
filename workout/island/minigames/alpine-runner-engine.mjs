@@ -1,6 +1,6 @@
-import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-35';
-import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-35';
-import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-35';
+import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-36';
+import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-36';
+import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-36';
 
 const STEP = 1 / 120;
 const LEAD_IN = 32;
@@ -22,6 +22,10 @@ const jumpHeightAt = remaining => remaining > 0 && remaining < JUMP_SECONDS
 export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled(), collisionHalfWidthScale = 1} = {}) {
   const options = {seed, difficulty, theme};
   const {physics} = generateCourse({...options, segmentCount: 0});
+  const tunedStage = difficulty === 3 && new URLSearchParams(globalThis.location?.search ?? '').get('kidsLevelV2') === '1';
+  const crashHalfLength = tunedStage ? 0 : physics.playerHalfLengthM;
+  const crashClearance = tunedStage ? 0 : physics.longitudinalClearanceM;
+  const jumpClearance = tunedStage ? .1 : .38;
   let seedForEra = seed, currentEra = 0;
   let generated = 0, distance = 0, elapsed = 0, remainder = 0;
   let lane = 1, lanePosition = 1, jump = 0, slide = 0, coins = 0;
@@ -120,12 +124,12 @@ export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, them
 
     for (const event of courseEvents) {
       if (event.startDistance !== undefined) {
-        const end = event.endDistance + length + physics.longitudinalClearanceM;
+        const end = event.endDistance + crashHalfLength + crashClearance;
         if (end < distance) continue;
-        const start = event.startDistance - length - physics.longitudinalClearanceM;
+        const start = event.startDistance - crashHalfLength - crashClearance;
         const collisionWidth = collisionHalfWidthScale === 1 ? event.halfWidth + width + physics.lateralClearanceM : (event.halfWidth + width + physics.lateralClearanceM) * collisionHalfWidthScale;
         if (touches(previousX, nextX, event, start, end, collisionWidth, nextDistance)) {
-          const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= .38;
+          const clearsJump = event.kind === 'jump' && Math.min(jumpHeightAt(jump), jumpHeightAt(wasJumping)) >= jumpClearance;
           const clearsSlide = event.kind === 'slide' && slide > 0;
           if (!clearsJump && !clearsSlide && status === 'running') {
             const shielded = powerups.shield;

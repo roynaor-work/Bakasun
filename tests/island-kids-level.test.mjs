@@ -43,7 +43,7 @@ test('the changes are the measured ones, only in the games that asked for them',
 
 test('the app applies it once, where the config is decoded',()=>{
  const load=readFileSync(new URL('engine/load-data.mjs',island),'utf8');
- assert.match(load,/import \{ applyKidsLevel \} from '\.\.\/minigames\/kids-level\.mjs\?v=island-v2-20261107-35'/);assert.match(load,/if \(typeof globalThis\.location === 'object'\) applyKidsLevel\(data\.config\);/);
+ assert.match(load,/import \{ applyKidsLevel \} from '\.\.\/minigames\/kids-level\.mjs\?v=island-v2-20261107-36'/);assert.match(load,/if \(typeof globalThis\.location === 'object'\) applyKidsLevel\(data\.config\);/);
  const manifest=JSON.parse(readFileSync(new URL('offline-manifest.json',island),'utf8'));assert.ok(JSON.stringify(manifest).includes('minigames/kids-level.mjs'),'the module is in the offline shell');
 });
 

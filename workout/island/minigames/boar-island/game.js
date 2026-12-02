@@ -1,15 +1,16 @@
 // אי החזירים — הגנת החווה · v0.4
 // Fixed first-person beach turret vs. robot boars. All models, textures and sounds are generated in code.
-import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-35';
+import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-36';
 import * as THREE from './vendor/three.module.js';
+import {wireGameRenderQuality} from '../render-quality-games-wire.mjs';
 import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
 import {createWorld} from './world.js';
 import {createGuns} from './guns.js';
 import {makeShark,makeManta,makeCrab,makeTurtle,makeLeviathan} from './creatures.js';
 import {createWeather} from './weather.js';
-import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-35';
-import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-35';
-import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-35';
+import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-36';
+import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-36';
+import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-36';
 import {freshSave,sanitizeSave,stats,weaponStats,WEAPONS,WEAPON_ORDER,WEAPON_MAX,BASE_WEAPONS,fam,weaponMax,weaponLocked,setLegacy,PHONE_FIX_F,UPGRADE_DEFS,PERKS,ENEMIES,buyUpgrade,upgradeCost,buyWeapon,weaponCost,wavePlan,enemyStats,tickHeat,computeDamage,waveBonus,sustainedDps,isBoss,waveWeather,WEATHER} from './chain.mjs';
 
 import {
@@ -31,6 +32,8 @@ const LEGACY=new URLSearchParams(location.search).get('boar')==='v1';
 if(LEGACY){setLegacy(true);WEAPON_ORDER.length=4;}
 const CAMPAIGN_ENABLED=!LEGACY&&new URLSearchParams(location.search).get('boarsLevels')!=='0';
 const battleWeather=CAMPAIGN_ENABLED?WEATHERS:WEATHER;
+// v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+const rqg=wireGameRenderQuality('boarDefense',THREE);
 let lastStandUsed=false,lowWarned=false;
 // 07/11/2026 (Roy): on touch the aim is the left stick and a screen touch never fires; only the big fire button shoots. `?boar=v1` restores touch-to-aim-and-fire.
 const AIMSTICK=!LEGACY&&(TOUCH||new URLSearchParams(location.search).get('touch')==='1');
@@ -1133,7 +1136,7 @@ function frame(t){
   if(mode==='battle'||mode==='paused')updateLabels();
   if(elapsed-lastHud>.08){updateHud();lastHud=elapsed;}
   if(shadowsOff&&(++shadowTick%4===0))renderer.shadowMap.needsUpdate=true;
-  renderer.render(scene,camera);
+  if(!rqg?.draw(renderer,scene,camera,enemies.find(e=>!e.dead&&e.root.visible)?.root||gunRig))renderer.render(scene,camera);
 }
 // gun aim, recoil, swap and the weapon model's own animation
 function updateGunRig(dt){
@@ -1309,7 +1312,7 @@ if(ISLAND){
     get snapshot(){return {mode,wave,time:waveTime,hp,coins:save.coins,bestWave:save.bestWave,nextWave:save.nextWave,muted:!soundEnabled,paused:islandPaused};},
     setPaused(value){islandPaused=Boolean(value);releaseFire();touchAim=null;keys.clear();lastTime=performance.now();if(islandPaused&&sfx.ctx?.state==='running')void sfx.ctx.suspend().catch(()=>{});else if(!islandPaused&&soundEnabled&&sfx.ctx?.state==='suspended')void sfx.ctx.resume().catch(()=>{});},
     setMuted(value){soundEnabled=!value;if(sfx.master)sfx.master.gain.value=value?0:.75;if(value&&sfx.rainGain)sfx.rainGain.gain.value=0;},
-    dispose(){if(islandDisposed)return;islandDisposed=true;islandPaused=true;releaseFire();touchAim=null;keys.clear();cancelAnimationFrame(islandFrame);persist();void sfx.ctx?.close().catch(()=>{});renderer?.dispose();renderer?.forceContextLoss();},
+    dispose(){if(islandDisposed)return;islandDisposed=true;rqg?.dispose();islandPaused=true;releaseFire();touchAim=null;keys.clear();cancelAnimationFrame(islandFrame);persist();void sfx.ctx?.close().catch(()=>{});renderer?.dispose();renderer?.forceContextLoss();},
     onExit:null,onPause:null
   };
   const back=document.createElement('button');back.className='text-btn';back.id='island-back';back.textContent=kidUx('024')?'⌂ חזרה לאי':'חזרה לעיר';back.onclick=()=>window.__boarIsland.onExit?.();document.querySelector('.menu-links').append(back);

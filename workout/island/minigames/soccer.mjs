@@ -1,13 +1,13 @@
-import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-35';
+import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-36';
 import {sprintMeterStep} from './soccer-sprint.mjs';
-import {inPenaltyArea,keeperSaveChance,rollBall,stealApproach} from './soccer-physics.mjs?v=island-v2-20261107-35';
-import {cardEffects} from '../activity/soccer-card.mjs?v=island-v2-20261107-35';
-import {pitchCrossing,goalFrameContact} from './soccer-boundary.mjs?v=island-v2-20261107-35';
-import {fieldTarget,separatePlayers,selectTeamPass,keeperTarget,hasShootingLane,teamPassPoint,passLaneClearance,meetPoint} from './soccer-tactics.mjs?v=island-v2-20261107-35';
-import {aiPassLaneOpen,rivalPassBudget} from './soccer-teamplay.mjs?v=island-v2-20261107-35';
-import {shotLift,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-35';
-import {campaignConfig,createCampaignStats,recordCampaignEvent,leagueMatch} from './soccer-campaign.mjs?v=island-v2-20261107-35';
-import {autoSwitchDwell,assistedPassDestination,groundPassSeconds,passExecutionError,selectControlledPlayer,canContactBall,receiveBallMotion,followDribbleBall} from './soccer-assistance.mjs?v=island-v2-20261107-35';
+import {inPenaltyArea,keeperSaveChance,rollBall,stealApproach} from './soccer-physics.mjs?v=island-v2-20261107-36';
+import {cardEffects} from '../activity/soccer-card.mjs?v=island-v2-20261107-36';
+import {pitchCrossing,goalFrameContact} from './soccer-boundary.mjs?v=island-v2-20261107-36';
+import {fieldTarget,separatePlayers,selectTeamPass,keeperTarget,hasShootingLane,teamPassPoint,passLaneClearance,meetPoint} from './soccer-tactics.mjs?v=island-v2-20261107-36';
+import {aiPassLaneOpen,rivalPassBudget} from './soccer-teamplay.mjs?v=island-v2-20261107-36';
+import {shotLift,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-36';
+import {campaignConfig,createCampaignStats,recordCampaignEvent,leagueMatch} from './soccer-campaign.mjs?v=island-v2-20261107-36';
+import {autoSwitchDwell,assistedPassDestination,groundPassSeconds,passExecutionError,selectControlledPlayer,canContactBall,receiveBallMotion,followDribbleBall} from './soccer-assistance.mjs?v=island-v2-20261107-36';
 import {loftDestination,safeLoftPoint,createLoftFlight,stepLoftBall,loftReceptionTarget} from './soccer-loft.mjs';
 import {expandSoccerConfig,soccerMatchCards,SOCCER_EXTRAS} from './soccer-squad.mjs';
 import {compileSoccerTactics} from './soccer-design-tactics.mjs';
@@ -17,13 +17,15 @@ import {resolveSoccerAI} from './soccer-ai-flag.mjs';
 import {resolveSoccerRules,slideFoul,foulRestart,penaltySpot,throughBallPoint,throughBallSpeed,throughMeetPoint,aiSlideAim} from './soccer-rules.mjs';
 import {resolveSoccerFeel,soccerFeelConfig,feelSwitchDwell} from './soccer-feel.mjs';
 import {chooseSlideKind,slideVariant,slideVelocityScale,sweptSlideContact,slideRecoverySeconds} from './soccer-control-depth.mjs';
-import {soccerSwitchVersion,switchSnapMotion,goalKickSpot,soccerAirVersion,aerialMeet,headerAim,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-35';
-import {soccerAdvantage} from './soccer-full.mjs?v=island-v2-20261107-35';
+import {soccerSwitchVersion,switchSnapMotion,goalKickSpot,soccerAirVersion,aerialMeet,headerAim,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-36';
+import {soccerAdvantage} from './soccer-full.mjs?v=island-v2-20261107-36';
 // v24.1 (soccer-r241.mjs): fouls on standing tackles and the carrier's fall or stumble, volley / header / scissor on a high ball, the shorter slide get-up.
 import {SOCCER_V249,soccerV249Rules,soccerLungeAllowed,soccerLungeTarget,soccerMagnetSteer,soccerParry,soccerGoTarget} from './soccer-r249.mjs';
 // v25.0 (soccer-r250.mjs): team defence, the wall, aimed set pieces, the curled shot, taps on the pitch.
 import {SOCCER_V250,soccerV250Rules,soccerDefenceLevel,soccerDefencePlan,soccerWall,soccerWallBlock,soccerCurvedLaunch,soccerCurveIntent,soccerFreeKickAimed,soccerAimStart,soccerAimMove,soccerFreeKickLaunch,soccerTapPass,soccerTapSpace} from './soccer-r250.mjs';
-import {soccerLevelV241,SOCCER_LEVEL_V241,soccerV241Rules,soccerAirOptions,soccerAirSteady,soccerAirContact,soccerAirMeet,soccerAirAim,SOCCER_AIR_V241,soccerStandingFoul,soccerFoulRoll,soccerFouledSeconds,SOCCER_FOULS_V241} from './soccer-r241.mjs?v=island-v2-20261107-35';
+import {soccerLevelV241,SOCCER_LEVEL_V241,soccerV241Rules,soccerAirOptions,soccerAirSteady,soccerAirContact,soccerAirMeet,soccerAirAim,SOCCER_AIR_V241,soccerStandingFoul,soccerFoulRoll,soccerFouledSeconds,SOCCER_FOULS_V241} from './soccer-r241.mjs?v=island-v2-20261107-36';
+// ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
+import {soccerBuffer, soccerShot} from './kids-controls.mjs?v=island-v2-20261107-36';
 // Pure simulation. No browser, Three.js, storage, wall clock or Math.random.
 const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 const distance = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
@@ -52,7 +54,7 @@ export function passDestination(state,config,power=0,{snap=false}={}){
 }
 export function soccerPassAim(state){return state.passAim?.manual?state.passAim:state.moving?state.aim:state.passAim||state.aim;}
 export function canHead(player,ball,config){return canContactBall(player,ball,config,{kind:'head'});}
-export function createSoccer({config,seed=1,stage=1,team=config.team,random,difficulty='normal',card,role='field',league=false,aiVersion,rulesVersion,feelVersion,switchVersion,airVersion,v241:v241Option,v249:v249Option,v250:v250Option}={}) {
+export function createSoccer({config,seed=1,stage=1,team=config.team,random,difficulty='normal',card,role='field',league=false,aiVersion,rulesVersion,feelVersion,switchVersion,airVersion,v241:v241Option,v249:v249Option,v250:v250Option,kids=null}={}) {
   if (!config?.stages?.length || !Number.isFinite(config.match?.fixedStep) || config.match.fixedStep<=0) throw Error('Invalid soccer config');
   config=expandSoccerConfig(config);
   seed=Number(seed)>>>0; stage=clamp(Math.round(finite(stage))||1,1,30);const leagueStage=stage,ladder=league?leagueMatch(config,stage):null;if(ladder?.leagues)stage=clamp(finite(ladder.tuning)||1,1,30);
@@ -155,12 +157,13 @@ export function createSoccer({config,seed=1,stage=1,team=config.team,random,diff
     }
     return best;
   }
+  const bufferFor=(kind,p)=>soccerBuffer(config.assistance?.contact?.inputBufferSeconds??.18,kids,kind,s,p);
   function kick(p,power=0,pass=false,forceLoft=false,release=false,toward=null) {
     if(s.ball.owner!==p.id)return;
     // A tap that lands in the last moments of kick cooldown (a one-two return) is kept for the
     // input-buffer window instead of being dropped; it fires with the power it was released at.
     if(p.cooldown>0){
-      if(p.id===s.controlled&&!p.hands&&!p.distribution&&!release&&!s.bufferedAction&&p.cooldown<=(config.assistance?.contact?.inputBufferSeconds??.18)){rememberAction(pass?'pass':'shot',p,pass?s.passAim:s.kickAim);s.bufferedAction.released=true;s.bufferedAction.power=power;}
+      if(p.id===s.controlled&&!p.hands&&!p.distribution&&!release&&!s.bufferedAction&&p.cooldown<=bufferFor(pass?'pass':'shot',p)){rememberAction(pass?'pass':'shot',p,pass?s.passAim:s.kickAim);s.bufferedAction.released=true;s.bufferedAction.power=power;}
       return;
     }
     if(p.distribution)return;
@@ -177,7 +180,10 @@ export function createSoccer({config,seed=1,stage=1,team=config.team,random,diff
     const action=manual?(pass?s.passAim:s.kickAim):null;
     const inward={x:d*(hx-config.pitch.penaltyDepth/2)-s.ball.x,z:-s.ball.z},length=Math.hypot(inward.x,inward.z)||1;
     const rawAim=pass&&manual&&!forceLoft?soccerPassAim(s):forceLoft?{x:inward.x/length,z:inward.z/length}:action&&(action.manual||pass)?action:manual?s.aim:{x:p.fx,z:p.fz};
-    const aim=pass||!manual?rawAim:safeShotAim(rawAim,action,d,power,config);
+    let aim=pass||!manual?rawAim:safeShotAim(rawAim,action,d,power,config);
+    if(kids?.strength&&!pass&&manual&&action?.manual&&action.kidsTouch&&s.phase==='playing'&&role!=='keeper'&&!p.hands&&!forceLoft&&!shot250){
+      aim=soccerShot(aim,{x:d*hx-s.ball.x,z:-s.ball.z},config.pitch.goalWidth/2,kids);
+    }
     if(pass) {
       if(p.team===1)rivalPasses++;
 
@@ -534,7 +540,7 @@ export function createSoccer({config,seed=1,stage=1,team=config.team,random,diff
     return cosine>Math.cos((config.assistance?.contact?.staleStickDegrees??30)*Math.PI/180);
   }
   function rememberAction(kind,p,aim){
-    s.bufferedAction={kind,player:p.id,remaining:config.assistance?.contact?.inputBufferSeconds??.18,released:false,aim:aim?{...aim}:null};
+    s.bufferedAction={kind,player:p.id,remaining:bufferFor(kind,p),released:false,aim:aim?{...aim}:null};
   }
   function resolveAction(input,p){
     const action=s.bufferedAction;if(!action)return;
@@ -1102,6 +1108,14 @@ export function createSoccer({config,seed=1,stage=1,team=config.team,random,diff
     /** For tools and tests: the defending jobs of v25.0 for one side this tick (null when it does not defend or the rule is off). */
     defencePlan:teamId=>v250.defence?defencePlan(teamId):null,
     clearInput,
+    cancelTouchAction(channel){
+      const kind=channel==='kick'?'shot':channel==='pass'?'pass':null;
+      if(!kind)return;
+      if(channel==='kick'){held=previousKick=pendingKick=pendingRelease=pendingSlide=false;rawKickHeld=consumedKick=false;curveFrom=null;s.headerArm=null;}
+      else {previousPassHeld=pendingPassStart=pendingPassRelease=false;rawPassHeld=consumedPass=false;}
+      if(s.bufferedAction?.kind===kind)s.bufferedAction=null;
+      if(s.chargeKind===kind){s.charging=false;s.charge=0;s.chargeKind=null;}
+    },
     snapshot:()=>JSON.parse(JSON.stringify(s)),
     get result(){return s.result;}
   };

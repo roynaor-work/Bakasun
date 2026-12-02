@@ -1,8 +1,8 @@
-import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-35';
-import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-35';
-import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-35';
-import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-35';
-import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-35';
+import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-36';
+import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-36';
+import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-36';
+import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-36';
+import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-36';
 import {createSoccerSurround} from './soccer-surround.mjs';
 import {soccerV8Enabled} from './soccer-v8.mjs';
 import {loadStadium as loadV8Stadium} from './soccer-v8-stadium.mjs';
@@ -18,33 +18,36 @@ import {soccerShowEnabled,soccerShowConfig} from './soccer-show.mjs';
 import {createSoccerShowView} from './soccer-show-view.mjs';
 import {selectedSoccerKit} from './soccer-design-screens.mjs';
 import {kitsV1Enabled,kitsV1Colors} from './kits-v1.mjs';
+import {smoothFramesEnabled,createCameraPacer,pacingCutKey} from './frame-pacing-wire.mjs';
+import {cameraDirectorEnabled,createDirectorCamera} from './camera-director-wire.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-35';
+import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-36';
 import {soccerV7FullDetail,SOCCER_V7_FULL_DETAIL,withSoccerV7Kits} from './soccer-v7.mjs';
-import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-35';
-import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-35';
-import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-35';
-import {passDestination} from './soccer.mjs?v=island-v2-20261107-35';
-import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-35';
-import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-35';
+import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-36';
+import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-36';
+import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-36';
+import {passDestination} from './soccer.mjs?v=island-v2-20261107-36';
+import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-36';
+import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-36';
 import {soccerRestartBallAttachment,alignSoccerRestartStrike,SOCCER_RESTART_SEQUENCES} from './soccer-restart-motion.mjs';
 import {restartAimPreview} from './soccer-restarts.mjs';
 // v25.0 (soccer-r250.mjs): the dotted flight and the target of the child's aimed free kick and corner; screen <-> grass for taps on the pitch.
 import {soccerAimGuide} from './soccer-r250.mjs';
-import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-35';
-import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-35';
+import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-36';
+import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-36';
 // v24 (13/11): Codex pitch kit, effects, 3D fans (each behind its own switch, see soccer-v24.mjs)
-import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-35';
-import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-35';
-import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-35';
+import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-36';
+import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-36';
+import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-36';
 // v24.1 (14/11): the referee on the pitch (`?soccerReferee=0` = none), full match only
-import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-35';
-import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-35';
-import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-35';
+import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-36';
+import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-36';
+import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-36';
 import {crowdPlacements,LEVELS as V8_LEVELS,TIERS as V8_TIERS} from './soccer-v8-layout.mjs';
 // Soccer full (14/11): the 11 against 11 broadcast camera and the distance LOD / off-camera culling of the 22 bodies (`?soccerFull=0` = none of it).
-import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-35';
+import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-36';
 import {readablePlayersEnabled,readableOutlinePlan,createPlayerOutlines} from './readable-players.mjs';
+import {renderQualityFlag,sportsAntialias,wireSportsRenderQuality,soccerSurfaces} from './render-quality-wire.mjs';
 const FX_REPLACED=new Set(['confetti','landing-dust']);
 const hypot2=(x,z)=>Math.sqrt(x*x+z*z); // Math.hypot is a non-inlined builtin that boxes its result on every call
 
@@ -63,10 +66,15 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     config={...config,team:{...config.team,colors:[...selectedKit.colors]},opponent:distance<.2?{...config.opponent,colors:['#18364f','#f4f0df']}:config.opponent};
   }
   const roster=config.players.roster;let poseFocus=null,poseMode=null,poses=[];
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const RQ=renderQualityFlag(),renderer=new T.WebGLRenderer({canvas,antialias:sportsAntialias(RQ,true),alpha:false,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,config.view.maxPixelRatio));adventureRenderer(renderer,.98);
   const scene=new T.Scene();scene.background=new T.Color('#7d9592');scene.fog=config.full?new T.Fog('#7d9592',80,230):new T.Fog('#7d9592',48,125);
   const camera=new T.PerspectiveCamera(config.view.camera.fovDegrees,1,config.view.camera.nearPlane,config.view.camera.farPlane),target=new T.Vector3(),dummy=new T.Object3D(),color=new T.Color();
+  // frame pacing v1 (`?smoothFrames=1`, frame-pacing-wire.mjs): null when off, so nothing below changes
+  const pacer=smoothFramesEnabled(globalThis.location?.search||'')?createCameraPacer({foh:false,dir:new T.Vector3()}):null;
+  // camera director v1 (`?cameraDirector=1`, camera-director-wire.mjs): owns the live camera; null when off, so nothing below changes
+  const director=cameraDirectorEnabled(globalThis.location?.search||'')?createDirectorCamera({sport:'soccer',reducedMotion:globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true,pitch:config.pitch}):null,directorProbe=director?new T.Vector3():null;
+  const projectDrawn=p=>{directorProbe.set(p.x,p.y||0,p.z).project(camera);return {x:directorProbe.x,y:directorProbe.y,depth:directorProbe.z};};
   const resources=new Set(),track=o=>(resources.add(o),o);
   const mat=(c,extra={})=>track(new T.MeshLambertMaterial({color:c,...extra}));
   const lighting=createSoccerLighting(scene,renderer,config);
@@ -152,6 +160,11 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   const v24Flags=soccerV24Flags();
   const kit=v24Flags.pitchAssets?createSoccerPitchKit({scene,config,track,renderer}):null;if(kit)ballRoot.add(kit.ball);
   const fx=v24Flags.fxV1?createSoccerFxV1({scene,config,track}):null;
+  // ball feel v1 (Codex, design/ball-feel-v1): `?ballFeel=1` loads soccer-ball-feel.mjs beside the match (spin, squash, one shadow, shot trail,
+  // new goal nets on the pitch kit). Off by default; a failed load plays on without it.
+  let ballFeel=null;const ballFeelState={status:'off',error:null};
+  if(new URLSearchParams(globalThis.location?.search||'').get('ballFeel')==='1'){ballFeelState.status='loading';
+    import('./soccer-ball-feel.mjs').then(m=>{if(disposed)return;ballFeel=m.createSoccerBallFeel({scene,config,ballRoot});ballFeelState.status='ready';}).catch(error=>{ballFeelState.status='failed';ballFeelState.error=String(error?.message||error);});}
   // v24.1: the referee follows play and makes the calls; a failed load plays on without him (status in metrics().referee).
   let referee=null,refereeStatus=config.full&&soccerRefereeEnabled()?'loading':'off';
   if(refereeStatus==='loading')createSoccerReferee({T,GLTFLoader,scene,pitch:config.pitch}).then(r=>{if(disposed){r.dispose();return;}referee=r;refereeStatus='ready';}).catch(error=>{refereeStatus='failed: '+String(error?.message||error);});
@@ -318,7 +331,9 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   const observer=new ResizeObserver(resize);for(const node of [canvas,...layoutNodes])observer.observe(node);
   // readable players (28/11): a thin outline around the child's player and around another ball holder; `?readablePlayers=0` = none
   const outlines=readablePlayersEnabled()?createPlayerOutlines(T):null,outlinePlan=[];
-  function resize(){if(disposed)return;replay.skip('resize');const rect=canvas.getBoundingClientRect(),area=playArea?.()||{x:0,y:0,width:rect.width,height:rect.height};lastWidth=area.width;lastHeight=area.height;renderer.setSize(rect.width,rect.height,false);renderer.setViewport(area.x,rect.height-area.y-area.height,area.width,area.height);camera.aspect=lastWidth/Math.max(1,lastHeight);camera.updateProjectionMatrix();outlines?.resize(lastWidth,lastHeight);}
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-wire.mjs; it owns the pixel ratio and shadows while on
+  const rqw=wireSportsRenderQuality({flag:RQ,sport:'soccer',renderer,roots:()=>characters.map(c=>c.pivot),sceneSurfaces:()=>soccerSurfaces(scene),contacts:()=>[shadows],shadowObjects:()=>[{root:ballRoot,shadowScale:[config.physics.ballRadius*3,config.physics.ballRadius*3]}],ready:()=>assetStatus==='ready'&&characters.length>0}),rqFocus=s=>[characters[s.controlled]?.pivot,characters[s.ball.owner]?.pivot];
+  function resize(){if(disposed)return;replay.skip('resize');const rect=canvas.getBoundingClientRect(),area=playArea?.()||{x:0,y:0,width:rect.width,height:rect.height};lastWidth=area.width;lastHeight=area.height;renderer.setSize(rect.width,rect.height,false);renderer.setViewport(area.x,rect.height-area.y-area.height,area.width,area.height);camera.aspect=lastWidth/Math.max(1,lastHeight);camera.updateProjectionMatrix();outlines?.resize(lastWidth,lastHeight);pacer?.reset();director?.setAspect(camera.aspect);rqw?.resize(rect.width,rect.height,globalThis.devicePixelRatio||1);}
   resize();globalThis.performance?.mark?.('soccer:view-construct-end');
   // Adaptive quality measures wall-clock frame time (not the capped simulation dt): a long window
   // decides on the average; a short one steps down at once when frames stay far over budget.
@@ -392,14 +407,17 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   }
   function render(s,dt=0,frameMs=0) {
     if(disposed)return;time+=dt;qualitySample(frameMs,dt);
-    const fxUp=fx?.status==='ready';effects.update(s,dt,quality,{ribbon:!fxUp}); // v24: the soccer-fx-v1 trail replaces the plain ribbon once loaded
+    const fxUp=fx?.status==='ready';effects.update(s,dt,quality,{ribbon:!fxUp&&!ballFeel}); // v24: the soccer-fx-v1 trail replaces the plain ribbon once loaded
     let changed=numbersShown.length!==s.players.length;for(let i=0;i<s.players.length&&!changed;i++)changed=numbersShown[i]!==s.players[i].card.number;
     if(changed){numbersShown.length=s.players.length;for(let i=0;i<s.players.length;i++)numbersShown[i]=s.players[i].card.number;numberSignature=numbersShown.join(',');numberContext.clearRect(0,0,numberCanvas.width,64);numberContext.font='bold 46px sans-serif';numberContext.textAlign='center';numberContext.textBaseline='middle';numberContext.fillStyle='#fff7da';numberContext.strokeStyle='#243d59';numberContext.lineWidth=3;for(const p of s.players){numberContext.strokeText(String(p.card.number),p.id*64+32,32);numberContext.fillText(String(p.card.number),p.id*64+32,32);}numberTexture.needsUpdate=true;}
     const c=config.view.camera,elevation=soccerElevationDegrees(camera.aspect,config),angle=elevation*Math.PI/180;
     cameraState=config.full?soccerFullCamera(s,camera.aspect,config,cameraState,dt):soccerCamera(s,camera.aspect,config,cameraState,dt,show?showCfg.camera.boxZoom:0);
     referee?.update(s,dt);
-    camera.position.set(cameraState.x,cameraState.distance*Math.sin(angle),cameraState.z+s.attackDir*cameraState.distance*Math.cos(angle));camera.lookAt(cameraState.x,0,cameraState.z);camera.updateMatrixWorld();if(poseFocus!==null){const p=s.players[poseFocus];camera.position.set(p.x,1.9,p.z+5.5);camera.lookAt(p.x,.8,p.z);camera.updateMatrixWorld();}
-    const ballProjection=projectSoccerPoint(s.ball,cameraState,camera.aspect,config),playerProjection=projectSoccerPoint(s.players[s.controlled],cameraState,camera.aspect,config);
+    camera.position.set(cameraState.x,cameraState.distance*Math.sin(angle),cameraState.z+s.attackDir*cameraState.distance*Math.cos(angle));camera.lookAt(cameraState.x,0,cameraState.z);camera.updateMatrixWorld();if(director)director.apply(camera,s,dt,null);if(poseFocus!==null){const p=s.players[poseFocus];camera.position.set(p.x,1.9,p.z+5.5);camera.lookAt(p.x,.8,p.z);camera.updateMatrixWorld();}
+    // frame pacing: the live camera (the framing and edge arrow keep reading the controller's own camera state)
+    if(pacer){if(poseFocus!==null)pacer.reset();else pacer.apply(camera,frameMs>0?frameMs/1000:0,pacingCutKey(s));}
+    // with the director the framing and the edge arrow project through the camera actually drawn
+    const ballProjection=director?projectDrawn(s.ball):projectSoccerPoint(s.ball,cameraState,camera.aspect,config),playerProjection=director?projectDrawn(s.players[s.controlled]):projectSoccerPoint(s.players[s.controlled],cameraState,camera.aspect,config);
     framing=framingShown;framing.ball=ballProjection;framing.controlled=playerProjection;Object.assign(framing.camera,cameraState);framing.elevationDegrees=elevation;
     if(Math.abs(playerProjection.x)>1||Math.abs(playerProjection.y)>1){
       const x=playerProjection.x,y=-playerProjection.y,r=Math.max(Math.abs(x),Math.abs(y));
@@ -412,15 +430,16 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     if(show){
       // The show renders the same scene with the same live avatars (recorded frames read back into one reused state copy), so it costs the
       // same at every tier: a tier-2 phone gets the replay too. `rate` slows the design clips inside the half-speed cut.
-      liveTarget[0]=cameraState.x;liveTarget[1]=0;liveTarget[2]=cameraState.z;
+      liveTarget[0]=director?director.pose.target.x:cameraState.x;liveTarget[1]=0;liveTarget[2]=director?director.pose.target.z:cameraState.z;
       const shown=show.update(live,dt,camera,liveTarget,quality);s=shown.state;rate=shown.rate;markers=shown.markers;if(shown.owned||shown.hold)onEdge(null);
+      if(shown.owned)pacer?.reset(); // the show's camera owns the frame: no live filtering across it
     }
     // The existing economy tiers spend their budget on the athletes and pitch.
     // Replays never extend the goal pause or force a weaker device to render a
     // second camera workload. The normal tiers retain the full presentation.
     else if(quality>=2||config.view.designReplay===false)replay.skip('quality');
     else s=replay.sample(live,dt,camera);
-    if(replay.active)onEdge(null);
+    if(replay.active){onEdge(null);pacer?.reset();}
     designVfx.update(live,dt,quality,camera,{skip:fxUp?FX_REPLACED:null}); // v24: confetti and slide dust come from soccer-fx-v1
     const stadiumDirection=-Math.sign(camera.getWorldDirection(target).z)||live.attackDir;
     if(designSceneReady){designScene.update(stadiumDirection,lastWidth,lastHeight);designScene.netRipple(goalPulse,(goalTeam===0?1:-1)*live.attackDir,time);}else stadium.update(stadiumDirection);
@@ -536,7 +555,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
       guideRing.position.set(guide.target.x,guide.target.y,guide.target.z);guideRing.rotation.set(guide.flat?-Math.PI/2:0,guide.flat?0:Math.PI/2,0);guideRing.scale.setScalar((guide.flat?1.9:1)*(1+.08*Math.sin(time*7)));}
     turfG.attributes.position.needsUpdate=true;turf.visible=s.players.some(p=>p.slideTime>0);requests.count=s.players.some(p=>p.request||receiver===p.id)?roster.length:0;const groundLanding=arc?null:passLanding(s,config);landing.visible=Boolean(arc||groundLanding)&&!guide;if(arc)landing.position.set(arc.x,.04,arc.z);else if(groundLanding)landing.position.set(groundLanding.x,.04,groundLanding.z);
     boxes.count=boxIndex;spheres.count=sphereIndex;boxes.instanceMatrix.needsUpdate=true;spheres.instanceMatrix.needsUpdate=true;if(boxes.instanceColor)boxes.instanceColor.needsUpdate=true;if(spheres.instanceColor)spheres.instanceColor.needsUpdate=true;requests.instanceMatrix.needsUpdate=true;
-    const controlled=s.players[s.controlled];selector.position.set(controlled.x,.055,controlled.z);selector.scale.setScalar(1+Math.max(0,s.selectionTime||0)*.35);arrow.position.set(controlled.x,(look249?look249.arrowHeight:2.4)+Math.sin(time*4)*.08,controlled.z);arrow.visible=markers;selector.visible=markers&&!fx?.ringActive;if(!markers)requests.count=0;fx?.update(s,dt,{quality,camera,markers,kitGoals:kitReady,controlled,calm,ringScale:look249?look249.ringScale:1}); // v24: the soccer-fx-v1 selection ring replaces the plain one
+    const controlled=s.players[s.controlled];selector.position.set(controlled.x,.055,controlled.z);selector.scale.setScalar(1+Math.max(0,s.selectionTime||0)*.35);arrow.position.set(controlled.x,(look249?look249.arrowHeight:2.4)+Math.sin(time*4)*.08,controlled.z);arrow.visible=markers;selector.visible=markers&&!fx?.ringActive;if(!markers)requests.count=0;fx?.update(s,dt,{quality,camera,markers,kitGoals:kitReady,controlled,calm,ringScale:look249?look249.ringScale:1,...(ballFeel?{skip:ballFeel.fxSkip}:null)}); // v24: the soccer-fx-v1 selection ring replaces the plain one
     if(outlines){outlinePlan.length=0;for(const o of readableOutlinePlan({controlled:s.controlled,holder:s.ball.owner,replay:!markers||Boolean(show?.replaying||replay.active)})){const ch=characters[o.id];if(ch?.pivot?.visible){o.root=ch.pivot;outlinePlan.push(o);}}outlines.update(outlinePlan);}
     const destination=!restartCue&&s.chargeKind==='pass'&&s.charging?passDestination(s,config,s.charge/config.passing.chargeSeconds):null;
     const aim=destination?{x:destination.x-controlled.x,z:destination.z-controlled.z}:safeShotAim(s.actionAim||s.kickAim||s.aim,s.kickAim,s.attackDir,s.charge/config.physics.chargeSeconds,config);
@@ -546,7 +565,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     {// Dribble touches: a visual offset along the carrier's facing, eased out when the ball leaves the foot.
       const holder=s.ball.owner===null||s.ball.owner===undefined?null:s.players[s.ball.owner],hc=holder&&characters[holder.id],off=hc?.athlete&&s.ball.y<.6?hc.dribbleOffset||0:0,dx=holder?holder.fx*off:0,dz=holder?holder.fz*off:0;
       const drift=ballDrift,k=off?1:1-Math.exp(-dt/.07),px=drift.x,pz=drift.z;drift.x+=(dx-drift.x)*k;drift.z+=(dz-drift.z)*k;drift.vx=dt>0?(drift.x-px)/dt:0;drift.vz=dt>0?(drift.z-pz)/dt:0;}
-    ballRoot.position.set(s.ball.x+ballDrift.x,s.ball.y,s.ball.z+ballDrift.z);{ballRoot.rotation.z-=(s.ball.vx+ballDrift.vx)*dt/config.ball.spinRadius;ballRoot.rotation.x+=(s.ball.vz+ballDrift.vz)*dt/config.ball.spinRadius;}
+    ballRoot.position.set(s.ball.x+ballDrift.x,s.ball.y,s.ball.z+ballDrift.z);if(!ballFeel){ballRoot.rotation.z-=(s.ball.vx+ballDrift.vx)*dt/config.ball.spinRadius;ballRoot.rotation.x+=(s.ball.vz+ballDrift.vz)*dt/config.ball.spinRadius;}
     // Glitch v23 (`?soccerGlitch=v22` = as before): a keeper's catch and the start of his throw moved the ball 0.5-1.5 m in one frame (the
     // simulation puts it in his hands at once); the shown ball now travels there in about 0.1 s. Teleports (kickoff, restarts) stay instant.
     if(glitchV23){const holderNow=s.ball.owner==null?null:s.players[s.ball.owner],gap=Math.hypot(ballRoot.position.x-ballShown.x,ballRoot.position.y-ballShown.y,ballRoot.position.z-ballShown.z);
@@ -571,12 +590,13 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     if(releaseBlend.age>=0){const u=Math.min(1,releaseBlend.age/.12),w=(1-u)*(1-u);ballRoot.position.x+=releaseBlend.ox*w;ballRoot.position.y+=releaseBlend.oy*w;ballRoot.position.z+=releaseBlend.oz*w;releaseBlend.age=u>=1?-1:releaseBlend.age+dt;}
     trail.count=0; // The height-correct tapered ribbon owns the flight cue.
     for(let i=0;i<trail.count;i++){dummy.position.set(s.ball.x-s.ball.vx*trailConfig.spacingSeconds*(i+1),s.ball.y,s.ball.z-s.ball.vz*trailConfig.spacingSeconds*(i+1));dummy.rotation.set(0,0,0);dummy.scale.setScalar(1-i/trailConfig.count);dummy.updateMatrix();trail.setMatrixAt(i,dummy.matrix);}trail.instanceMatrix.needsUpdate=true;
-    dummy.position.set(s.ball.x,.032,s.ball.z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.setScalar(config.view.ballShadowScale+Math.min(s.ball.y,config.pitch.goalHeight)*config.view.ballShadowHeightScale);dummy.updateMatrix();shadows.setMatrixAt(roster.length,dummy.matrix);shadows.instanceMatrix.needsUpdate=true;
+    if(ballFeel)ballFeel.update(dt,{live,shown:s,held:Boolean(holder?.hands||restartAttachment),camera,kitReady,replay:Boolean(show?.replaying||replay.active)});
+    dummy.position.set(s.ball.x,.032,s.ball.z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.setScalar(ballFeel?0:config.view.ballShadowScale+Math.min(s.ball.y,config.pitch.goalHeight)*config.view.ballShadowHeightScale);dummy.updateMatrix();shadows.setMatrixAt(roster.length,dummy.matrix);shadows.instanceMatrix.needsUpdate=true;
     if(!designSceneReady)for(const net of nets){const array=net.geometry.attributes.position.array;for(let i=0;i<array.length;i+=3){const attachment=Math.max(0,(Math.abs(net.base[i])-hx)/gd),edge=Math.max(0,1-Math.abs(net.base[i+2])/(gw/2)),wave=Math.sin(time*25+net.base[i+2]*2+net.base[i+1]*2);array[i]=net.base[i]+(net.direction*s.attackDir===(goalTeam===0?1:-1)?net.direction*wave*goalPulse*.34*attachment*edge:0);}net.geometry.attributes.position.needsUpdate=true;}
-    if(poseMode==='split'&&poseFocus!==null){const p=s.players[poseFocus];camera.aspect=lastWidth/2/lastHeight;camera.updateProjectionMatrix();renderer.setScissorTest(true);renderer.setViewport(0,0,lastWidth/2,lastHeight);renderer.setScissor(0,0,lastWidth/2,lastHeight);renderer.render(scene,camera);camera.position.set(p.x,6,p.z+.1);camera.lookAt(p.x,0,p.z);camera.updateMatrixWorld();renderer.setViewport(lastWidth/2,0,lastWidth/2,lastHeight);renderer.setScissor(lastWidth/2,0,lastWidth/2,lastHeight);renderer.render(scene,camera);renderer.setScissorTest(false);renderer.setViewport(0,0,lastWidth,lastHeight);camera.aspect=lastWidth/lastHeight;camera.updateProjectionMatrix();}else renderer.render(scene,camera);
+    if(poseMode==='split'&&poseFocus!==null){const p=s.players[poseFocus];camera.aspect=lastWidth/2/lastHeight;camera.updateProjectionMatrix();renderer.setScissorTest(true);renderer.setViewport(0,0,lastWidth/2,lastHeight);renderer.setScissor(0,0,lastWidth/2,lastHeight);renderer.render(scene,camera);camera.position.set(p.x,6,p.z+.1);camera.lookAt(p.x,0,p.z);camera.updateMatrixWorld();renderer.setViewport(lastWidth/2,0,lastWidth/2,lastHeight);renderer.setScissor(lastWidth/2,0,lastWidth/2,lastHeight);renderer.render(scene,camera);renderer.setScissorTest(false);renderer.setViewport(0,0,lastWidth,lastHeight);camera.aspect=lastWidth/lastHeight;camera.updateProjectionMatrix();}else if(!rqw?.draw(scene,camera,rqFocus(s)))renderer.render(scene,camera);
     // v7 near meshes are the biggest single line in the budget: shed one before the tier machinery steps down.
     if(v7Full&&!pinQuality&&quality<2&&v7Cap>0&&renderer.info.render.triangles>config.view.maxTriangles&&renderer.info.render.calls<=config.view.maxDrawCalls)v7Cap--;
-    else if(!pinQuality&&quality<2&&(renderer.info.render.triangles>config.view.maxTriangles||renderer.info.render.calls>config.view.maxDrawCalls)){lowerQuality();renderer.render(scene,camera);}
+    else if(!pinQuality&&quality<2&&(renderer.info.render.triangles>config.view.maxTriangles||renderer.info.render.calls>config.view.maxDrawCalls)){lowerQuality();if(!rqw?.draw(scene,camera,rqFocus(s)))renderer.render(scene,camera);}
   }
   const lost=event=>{event.preventDefault();onContextLost();};canvas.addEventListener('webglcontextlost',lost);
   const skipReplay=()=>{replay.skip('touch');show?.skip();};canvas.addEventListener('pointerdown',skipReplay);
@@ -588,7 +608,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   function report(){if(loadReport.ms===null&&assetStatus!=='loading')loadReport.ms=Math.round((globalThis.performance?.now?.()??0)-loadStart);let gpu=null;try{const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');gpu=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null;}catch{}return {...loadReport,assetStatus,scene:designSceneReady?'design':designScene?.metrics().status||'disabled',sceneFailure:designScene?.metrics().failure||null,quality,gpu,warmup:warmed,webgl2:!!renderer.capabilities?.isWebGL2};}
   if(lite){lowerQuality();lowerQuality();loadReport.lite=true;}
   if(pinQuality)for(let i=0;i<Math.min(3,Math.floor(Number(pinParam)));i++)lowerQuality();
-  return {ready,render,qualitySample,report,loading:()=>assetStatus==='loading',get renderer(){return renderer;},get replaying(){return show?show.replaying:replay.active;},
+  return {ready,render,qualitySample,report,loading:()=>assetStatus==='loading',get renderer(){return renderer;},get replaying(){return show?show.replaying:replay.active;},get pacing(){return pacer?pacer.metrics():{enabled:false};},get director(){return director?director.metrics():{enabled:false};},
     /** soccerShow v1: the session does not step the model while `hold` is true; `noteEvent` feeds drained match events (short replays, crowd mood). */
     get hold(){return Boolean(show?.hold);},get show(){return show;},get showPhase(){return show?.phase||'live';},get finaleSeconds(){return show?show.finaleSeconds:0;},get crowdMood(){return show?.mood||null;},noteEvent(event){show?.event(event);fx?.noteEvent(event);referee?.noteEvent(event);},
     poseCamera(id,mode){poseFocus=id;poseMode=mode;},
@@ -600,7 +620,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     skyProbe(on,surroundOn=true){if(on&&!probeBackground)probeBackground=scene.background;scene.background=on?new T.Color('#ff00ff'):probeBackground||new T.Color('#7d9592');if(!on)probeBackground=null;scene.traverse(o=>{if(o.renderOrder===-1000)o.visible=!on;});if(v8)v8.root.visible=surroundOn;else surround.root.visible=surroundOn;},
     /** Soccer full: the camera's footprint on the grass (radar), null in the small match. */
     groundFrame:()=>fullStats?groundFrame:null,
-    metrics:()=>({referee:referee?.metrics()||refereeStatus,full:fullStats?{...fullStats,camera:cameraState?{x:+cameraState.x.toFixed(2),z:+cameraState.z.toFixed(2),distance:+cameraState.distance.toFixed(2),zoom:+(cameraState.zoom??cameraState.distance).toFixed(2)}:null}:null,v24:v24Metrics(),v8:{...v8Report,lod:v8?.lod??null,roofCutaway:v8?.roofCutawayActive??null,parts:v8?.metrics().parts??null,triangles:v8?.metrics().total??null},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,programs:renderer.info.programs?.length||0,warmup:warmed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,quality,pixelRatio:renderer.getPixelRatio(),crowdCount:crowd.count,shadows:shadows.visible,lighting:lighting.metrics(),turf:designSceneReady?{turfStatus:'ready',turfMaps:1,source:'design/environment'}:stadium.metrics(),turfSet:stadium.metrics().turfSet,stadium:v8?'Soccer v8 evening stadium':designSceneReady?'Island Design Stadium':stadium.identity,designScene:designScene?.metrics()||{status:'disabled'},effects:effects.metrics(),designVfx:designVfx.metrics(),replay:replay.metrics(),show:show?.metrics()||null,assetStatus,assetStats,restartAttachment,restartStrike,ballPosition:{x:ballRoot.position.x,y:ballRoot.position.y,z:ballRoot.position.z},kit:selectedKit?.id||null,modelCount:characters.filter(c=>c.pivot.visible).length,fallbackCount:roster.length-characters.filter(c=>c.pivot.visible).length,shirtNumbers:numberSignature.split(',').map(Number),appearances:config.view.appearance,aimVisible:aimArrow.visible,aimColor:aimMaterial.color.getHexString(),crowd3D:true,animations:characters.map(c=>c.mode),poses,landingVisible:landing.visible,arcDots:arcDots.count,framing,pitchBounds:pitchBounds(),width:lastWidth,height:lastHeight}),
-    dispose(){if(disposed)return;disposed=true;outlines?.dispose();kit?.dispose();fx?.dispose();referee?.dispose();referee=null;crowd3d?.dispose();v8?.dispose();show?.dispose();replay.dispose();designVfx.dispose();designScene?.dispose();designSceneLoader?.dispose();stadium.dispose();lighting.dispose();observer.disconnect();canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',skipReplay);for(const c of characters){if(c.design)c.dispose();else{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);c.root.traverse(o=>o.skeleton?.dispose());}}characters.length=0;for(const resource of resources)resource.dispose();resources.clear();scene.clear();renderer.dispose();renderer.forceContextLoss();}
+    metrics:()=>({...(ballFeelState.status!=='off'?{ballFeel:{...ballFeelState,...(ballFeel?ballFeel.metrics():null)}}:null),referee:referee?.metrics()||refereeStatus,full:fullStats?{...fullStats,camera:cameraState?{x:+cameraState.x.toFixed(2),z:+cameraState.z.toFixed(2),distance:+cameraState.distance.toFixed(2),zoom:+(cameraState.zoom??cameraState.distance).toFixed(2)}:null}:null,v24:v24Metrics(),v8:{...v8Report,lod:v8?.lod??null,roofCutaway:v8?.roofCutawayActive??null,parts:v8?.metrics().parts??null,triangles:v8?.metrics().total??null},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,programs:renderer.info.programs?.length||0,warmup:warmed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,quality,pixelRatio:renderer.getPixelRatio(),crowdCount:crowd.count,shadows:shadows.visible,lighting:lighting.metrics(),turf:designSceneReady?{turfStatus:'ready',turfMaps:1,source:'design/environment'}:stadium.metrics(),turfSet:stadium.metrics().turfSet,stadium:v8?'Soccer v8 evening stadium':designSceneReady?'Island Design Stadium':stadium.identity,designScene:designScene?.metrics()||{status:'disabled'},effects:effects.metrics(),designVfx:designVfx.metrics(),replay:replay.metrics(),show:show?.metrics()||null,assetStatus,assetStats,restartAttachment,restartStrike,ballPosition:{x:ballRoot.position.x,y:ballRoot.position.y,z:ballRoot.position.z},kit:selectedKit?.id||null,modelCount:characters.filter(c=>c.pivot.visible).length,fallbackCount:roster.length-characters.filter(c=>c.pivot.visible).length,shirtNumbers:numberSignature.split(',').map(Number),appearances:config.view.appearance,aimVisible:aimArrow.visible,aimColor:aimMaterial.color.getHexString(),crowd3D:true,animations:characters.map(c=>c.mode),poses,landingVisible:landing.visible,arcDots:arcDots.count,framing,pitchBounds:pitchBounds(),width:lastWidth,height:lastHeight}),
+    dispose(){if(disposed)return;disposed=true;ballFeel?.dispose();ballFeel=null;rqw?.dispose();outlines?.dispose();kit?.dispose();fx?.dispose();referee?.dispose();referee=null;crowd3d?.dispose();v8?.dispose();show?.dispose();replay.dispose();designVfx.dispose();designScene?.dispose();designSceneLoader?.dispose();stadium.dispose();lighting.dispose();observer.disconnect();canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',skipReplay);for(const c of characters){if(c.design)c.dispose();else{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);c.root.traverse(o=>o.skeleton?.dispose());}}characters.length=0;for(const resource of resources)resource.dispose();resources.clear();scene.clear();renderer.dispose();renderer.forceContextLoss();}
   };
 }

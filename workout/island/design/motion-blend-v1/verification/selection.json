@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "dataSha256": "a875dab36ee83fde72271c350cc6e5c2b896ffff4af861f9ac12112202f81176",
+  "policy": {
+    "candidates": [
+      "crossfade",
+      "inertial",
+      "support"
+    ],
+    "limits": {
+      "poseJumpDeg": 3,
+      "angularVelocityJumpDegPerSec": 120,
+      "lockedFootSlideCm": 2,
+      "floorPenetrationCm": 0.5
+    },
+    "order": "Eligible candidates only; lexicographically fewest exceeded metric limits, then sum(metric/limit) + abs(phaseShift)/0.2, then candidate order. Thresholds are engineering scales, not child perception evidence.",
+    "noSkippedFunctionalEvent": true,
+    "interiorStepGuardDeg": 15,
+    "guardReason": "A 120Hz angular step over 15 degrees blocks selection as a numerical continuity guard; it does not prove smaller steps are perceptually smooth. All raw metrics remain published. A blocked pair returns none plus preferredCandidate.",
+    "typeDefaultOrder": "Fewest ineligible pairs, then total exceeded metric limits across the type, then mean pair score; pairOverrides preserve more suitable per-pair choices."
+  },
+  "typeDefaults": [
+    {
+      "sport": "hoops",
+      "type": "run-stop",
+      "pairs": 3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 5,
+          "meanScore": 30.256167,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.08084,
+            "lockedFootSlideCm": 62.12044,
+            "floorPenetrationCm": 4.967935
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 2,
+          "totalMetricViolations": 6,
+          "meanScore": 41.501865,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.005648,
+            "lockedFootSlideCm": 53.815675,
+            "floorPenetrationCm": 16.74207
+          }
+        },
+        "support": {
+          "ineligiblePairs": 2,
+          "totalMetricViolations": 6,
+          "meanScore": 35.953117,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000002,
+            "angularVelocityJumpDegPerSec": 178.618182,
+            "lockedFootSlideCm": 83.120838,
+            "floorPenetrationCm": 17.640373
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "hoops-jog-stop",
+          "method": "support"
+        }
+      ]
+    },
+    {
+      "sport": "hoops",
+      "type": "stop-ready",
+      "pairs": 1,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 17.391027,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.062628,
+            "lockedFootSlideCm": 34.725709,
+            "floorPenetrationCm": 0.013825
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 17.363562,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.000211,
+            "lockedFootSlideCm": 34.725709,
+            "floorPenetrationCm": 0.000353
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 17.365954,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.346957,
+            "lockedFootSlideCm": 34.725705,
+            "floorPenetrationCm": 0.000105
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "hoops",
+      "type": "stop-shot",
+      "pairs": 2,
+      "method": "support",
+      "preferredCandidate": "support",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 8.927563,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.122178,
+            "lockedFootSlideCm": 17.274064,
+            "floorPenetrationCm": 0.264232
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 4,
+          "meanScore": 9.99625,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.001136,
+            "lockedFootSlideCm": 17.274064,
+            "floorPenetrationCm": 0.693538
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 6.019268,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.350106,
+            "lockedFootSlideCm": 11.957695,
+            "floorPenetrationCm": 0.019556
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "hoops",
+      "type": "ready-run",
+      "pairs": 2,
+      "method": "support",
+      "preferredCandidate": "support",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 4,
+          "meanScore": 17.321222,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 54.129662,
+            "lockedFootSlideCm": 32.231058,
+            "floorPenetrationCm": 2.822809
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 16.148774,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.01431,
+            "lockedFootSlideCm": 33.555309,
+            "floorPenetrationCm": 1.96434
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 7.781796,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.01431,
+            "lockedFootSlideCm": 23.182183,
+            "floorPenetrationCm": 1.96434
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "hoops-pivot-launch",
+          "method": "inertial"
+        }
+      ]
+    },
+    {
+      "sport": "hoops",
+      "type": "defense-stop",
+      "pairs": 2,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 4,
+          "meanScore": 36.330914,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.095092,
+            "lockedFootSlideCm": 69.175882,
+            "floorPenetrationCm": 2.767136
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 21.269329,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.016722,
+            "lockedFootSlideCm": 52.111144,
+            "floorPenetrationCm": 1.73119
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 21.269329,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.016722,
+            "lockedFootSlideCm": 52.111144,
+            "floorPenetrationCm": 1.73119
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "hoops",
+      "type": "direction-change",
+      "pairs": 4,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 9,
+          "meanScore": 35.838037,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 453.904948,
+            "lockedFootSlideCm": 52.993592,
+            "floorPenetrationCm": 9.340866
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 7,
+          "meanScore": 35.886534,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.055237,
+            "lockedFootSlideCm": 62.209684,
+            "floorPenetrationCm": 11.606994
+          }
+        },
+        "support": {
+          "ineligiblePairs": 1,
+          "totalMetricViolations": 9,
+          "meanScore": 17.629684,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 164.450353,
+            "lockedFootSlideCm": 56.681703,
+            "floorPenetrationCm": 6.826186
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "hoops-slide-switch",
+          "method": "crossfade"
+        },
+        {
+          "id": "hoops-cut-stop",
+          "method": "crossfade"
+        }
+      ]
+    },
+    {
+      "sport": "hoops",
+      "type": "dribble-pass",
+      "pairs": 1,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 6.228916,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.163659,
+            "lockedFootSlideCm": 9.70002,
+            "floorPenetrationCm": 0.688771
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 6.313296,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.046432,
+            "lockedFootSlideCm": 9.70002,
+            "floorPenetrationCm": 0.731449
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 11.367632,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 13.777212,
+            "lockedFootSlideCm": 19.399971,
+            "floorPenetrationCm": 0.776418
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "hoops",
+      "type": "dribble-shot",
+      "pairs": 1,
+      "method": "support",
+      "preferredCandidate": "support",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 5.478325,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 134.514916,
+            "lockedFootSlideCm": 3.647324,
+            "floorPenetrationCm": 1.266853
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 2.124969,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.008246,
+            "lockedFootSlideCm": 3.671543,
+            "floorPenetrationCm": 0.144565
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.907856,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 15.013463,
+            "lockedFootSlideCm": 0.971697,
+            "floorPenetrationCm": 0.148448
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "hoops",
+      "type": "action-run",
+      "pairs": 3,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 7,
+          "meanScore": 16.741624,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 453.921416,
+            "lockedFootSlideCm": 21.245031,
+            "floorPenetrationCm": 6.652248
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 6,
+          "meanScore": 21.175369,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 453.85174,
+            "lockedFootSlideCm": 22.094275,
+            "floorPenetrationCm": 15.965516
+          }
+        },
+        "support": {
+          "ineligiblePairs": 1,
+          "totalMetricViolations": 3,
+          "meanScore": 15.746853,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 453.85174,
+            "lockedFootSlideCm": 18.587966,
+            "floorPenetrationCm": 15.965516
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "hoops-layup-run",
+          "method": "support"
+        },
+        {
+          "id": "hoops-pass-run",
+          "method": "support"
+        },
+        {
+          "id": "hoops-steal-run",
+          "method": "crossfade"
+        }
+      ]
+    },
+    {
+      "sport": "hoops",
+      "type": "action-ready",
+      "pairs": 1,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 1.667162,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.116523,
+            "lockedFootSlideCm": 3.19992,
+            "floorPenetrationCm": 0.033115
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 1.623282,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.000118,
+            "lockedFootSlideCm": 3.19992,
+            "floorPenetrationCm": 0.011661
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 3.376063,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.327364,
+            "lockedFootSlideCm": 6.399498,
+            "floorPenetrationCm": 0.086793
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "run-stop",
+      "pairs": 1,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 10.645438,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.077164,
+            "lockedFootSlideCm": 21.038435,
+            "floorPenetrationCm": 0.062789
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 10.902368,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.009694,
+            "lockedFootSlideCm": 21.014715,
+            "floorPenetrationCm": 0.197465
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 10.902368,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.009694,
+            "lockedFootSlideCm": 21.014715,
+            "floorPenetrationCm": 0.197465
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "speed-change",
+      "pairs": 3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 5.76299,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.087015,
+            "lockedFootSlideCm": 21.105266,
+            "floorPenetrationCm": 0.124052
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 4,
+          "meanScore": 7.683886,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.002358,
+            "lockedFootSlideCm": 21.014722,
+            "floorPenetrationCm": 1.963874
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 4,
+          "meanScore": 7.63598,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 2.990028,
+            "lockedFootSlideCm": 21.014722,
+            "floorPenetrationCm": 1.963874
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "soccer-run-jog",
+          "method": "inertial"
+        }
+      ]
+    },
+    {
+      "sport": "soccer",
+      "type": "stop-kick",
+      "pairs": 1,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 5.492702,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 113.778896,
+            "lockedFootSlideCm": 9.07877,
+            "floorPenetrationCm": 0.00258
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 6.07604,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 113.784554,
+            "lockedFootSlideCm": 9.07877,
+            "floorPenetrationCm": 0.294225
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 6.07604,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 113.784554,
+            "lockedFootSlideCm": 9.07877,
+            "floorPenetrationCm": 0.294225
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "run-kick",
+      "pairs": 1,
+      "method": "support",
+      "preferredCandidate": "support",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 1.105256,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.08326,
+            "lockedFootSlideCm": 1.285547,
+            "floorPenetrationCm": 0.230894
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.376092,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.005703,
+            "lockedFootSlideCm": 0.169366,
+            "floorPenetrationCm": 0.145681
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.050666,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 1.942779,
+            "lockedFootSlideCm": 0.004735,
+            "floorPenetrationCm": 0.016054
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "kick-run",
+      "pairs": 3,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 6,
+          "meanScore": 25.451755,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.192753,
+            "lockedFootSlideCm": 52.73605,
+            "floorPenetrationCm": 1.130494
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 5,
+          "meanScore": 32.922343,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.119301,
+            "lockedFootSlideCm": 69.982199,
+            "floorPenetrationCm": 0.545035
+          }
+        },
+        "support": {
+          "ineligiblePairs": 3,
+          "totalMetricViolations": 7,
+          "meanScore": 33.717807,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000002,
+            "angularVelocityJumpDegPerSec": 478.920022,
+            "lockedFootSlideCm": 52.554565,
+            "floorPenetrationCm": 6.887841
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "soccer-kick-run",
+          "method": "crossfade"
+        },
+        {
+          "id": "soccer-volley-run",
+          "method": "crossfade"
+        }
+      ]
+    },
+    {
+      "sport": "soccer",
+      "type": "direction-change",
+      "pairs": 4,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 7.015579,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.17844,
+            "lockedFootSlideCm": 35.247061,
+            "floorPenetrationCm": 0.174229
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 6.066362,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.006323,
+            "lockedFootSlideCm": 35.811048,
+            "floorPenetrationCm": 2.07395
+          }
+        },
+        "support": {
+          "ineligiblePairs": 1,
+          "totalMetricViolations": 1,
+          "meanScore": 4.218435,
+          "allLimitsPassedPairs": 3,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 2.99004,
+            "lockedFootSlideCm": 29.059227,
+            "floorPenetrationCm": 0.384228
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "soccer-feint-left-run",
+          "method": "crossfade"
+        },
+        {
+          "id": "soccer-feint-right-run",
+          "method": "support"
+        },
+        {
+          "id": "soccer-turn-run",
+          "method": "crossfade"
+        }
+      ]
+    },
+    {
+      "sport": "soccer",
+      "type": "receive-kick",
+      "pairs": 2,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.101841,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.086035,
+            "lockedFootSlideCm": 0.065418,
+            "floorPenetrationCm": 0.038055
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.211777,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.00351,
+            "lockedFootSlideCm": 0.205021,
+            "floorPenetrationCm": 0.085842
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 1.626663,
+          "allLimitsPassedPairs": 1,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.371772,
+            "lockedFootSlideCm": 0.255863,
+            "floorPenetrationCm": 1.389647
+          }
+        }
+      },
+      "pairOverrides": [
+        {
+          "id": "soccer-receive-pass",
+          "method": "support"
+        }
+      ]
+    },
+    {
+      "sport": "soccer",
+      "type": "receive-run",
+      "pairs": 1,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 2,
+          "meanScore": 26.66518,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 37.603029,
+            "lockedFootSlideCm": 50.038355,
+            "floorPenetrationCm": 0.666322
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 1,
+          "meanScore": 26.868488,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.003145,
+            "lockedFootSlideCm": 52.174714,
+            "floorPenetrationCm": 0.390552
+          }
+        },
+        "support": {
+          "ineligiblePairs": 1,
+          "totalMetricViolations": 3,
+          "meanScore": 32.026827,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000002,
+            "angularVelocityJumpDegPerSec": 478.920018,
+            "lockedFootSlideCm": 36.611937,
+            "floorPenetrationCm": 4.823262
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "recover-run",
+      "pairs": 2,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 14.929348,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.089887,
+            "lockedFootSlideCm": 39.494696,
+            "floorPenetrationCm": 2.007628
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 3,
+          "meanScore": 13.459519,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.049149,
+            "lockedFootSlideCm": 26.185829,
+            "floorPenetrationCm": 4.117162
+          }
+        },
+        "support": {
+          "ineligiblePairs": 1,
+          "totalMetricViolations": 3,
+          "meanScore": 16.255107,
+          "allLimitsPassedPairs": 0,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.049149,
+            "lockedFootSlideCm": 37.602687,
+            "floorPenetrationCm": 4.058535
+          }
+        }
+      },
+      "pairOverrides": []
+    },
+    {
+      "sport": "soccer",
+      "type": "action-ready",
+      "pairs": 2,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "methods": {
+        "crossfade": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.013191,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0.000001,
+            "angularVelocityJumpDegPerSec": 0.159207,
+            "lockedFootSlideCm": 0.007051,
+            "floorPenetrationCm": 0.008634
+          }
+        },
+        "inertial": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.005537,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 0.019129,
+            "lockedFootSlideCm": 0.0064,
+            "floorPenetrationCm": 0.001984
+          }
+        },
+        "support": {
+          "ineligiblePairs": 0,
+          "totalMetricViolations": 0,
+          "meanScore": 0.123989,
+          "allLimitsPassedPairs": 2,
+          "max": {
+            "poseJumpDeg": 0,
+            "angularVelocityJumpDegPerSec": 24.819492,
+            "lockedFootSlideCm": 0.008275,
+            "floorPenetrationCm": 0.016302
+          }
+        }
+      },
+      "pairOverrides": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "hoops-run-stop",
+      "sport": "hoops",
+      "type": "run-stop",
+      "from": "hoops-locomotion-v2/launch",
+      "to": "hoops-locomotion-v2/stop_sprint",
+      "fromTime": 0.43,
+      "requestedToTime": 0,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-run-stop-long",
+      "sport": "hoops",
+      "type": "run-stop",
+      "from": "hoops-locomotion-v2/launch",
+      "to": "hoops-locomotion-v2/stop_sprint_long",
+      "fromTime": 0.45,
+      "requestedToTime": 0.02,
+      "duration": 0.3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.02,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-jog-stop",
+      "sport": "hoops",
+      "type": "run-stop",
+      "from": "hoops-locomotion-v2/slow_jog",
+      "to": "hoops-locomotion-v2/stop_run",
+      "fromTime": 0.08,
+      "requestedToTime": 0,
+      "duration": 0.24,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.066667,
+      "phaseShiftSeconds": 0.066667,
+      "passedAllLimits": false,
+      "violations": [
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-stop-ready",
+      "sport": "hoops",
+      "type": "stop-ready",
+      "from": "hoops-locomotion-v2/stop_sprint",
+      "to": "hoops-locomotion-v2/ready",
+      "fromTime": 0.39,
+      "requestedToTime": 0,
+      "duration": 0.24,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-stop-shot",
+      "sport": "hoops",
+      "type": "stop-shot",
+      "from": "hoops-locomotion-v2/stop_run",
+      "to": "hoops-motion-v14/free_throw_release",
+      "fromTime": 0.22,
+      "requestedToTime": 0.25,
+      "duration": 0.28,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.25,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-stop-fadeaway",
+      "sport": "hoops",
+      "type": "stop-shot",
+      "from": "hoops-locomotion-v2/stop_run",
+      "to": "hoops-motion-v14/fadeaway",
+      "fromTime": 0.22,
+      "requestedToTime": 0.65,
+      "duration": 0.28,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.65,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-ready-launch",
+      "sport": "hoops",
+      "type": "ready-run",
+      "from": "hoops-locomotion-v2/ready",
+      "to": "hoops-locomotion-v2/launch",
+      "fromTime": 0.18,
+      "requestedToTime": 0,
+      "duration": 0.24,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "hoops-slide-left-stop",
+      "sport": "hoops",
+      "type": "defense-stop",
+      "from": "hoops-locomotion-v2/slide_left",
+      "to": "hoops-locomotion-v2/defense_stop_left",
+      "fromTime": 0.17,
+      "requestedToTime": 0,
+      "duration": 0.24,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-slide-right-stop",
+      "sport": "hoops",
+      "type": "defense-stop",
+      "from": "hoops-locomotion-v2/slide_right",
+      "to": "hoops-locomotion-v2/defense_stop_right",
+      "fromTime": 0.17,
+      "requestedToTime": 0,
+      "duration": 0.24,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-slide-switch",
+      "sport": "hoops",
+      "type": "direction-change",
+      "from": "hoops-locomotion-v2/slide_left",
+      "to": "hoops-locomotion-v2/slide_right",
+      "fromTime": 0.19,
+      "requestedToTime": 0.02,
+      "duration": 0.24,
+      "method": "crossfade",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.02,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-run-cut-left",
+      "sport": "hoops",
+      "type": "direction-change",
+      "from": "hoops-locomotion-v2/launch",
+      "to": "hoops-locomotion-v2/cut_left_90",
+      "fromTime": 0.4,
+      "requestedToTime": 0.1,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.1,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-run-cut-right",
+      "sport": "hoops",
+      "type": "direction-change",
+      "from": "hoops-locomotion-v2/launch",
+      "to": "hoops-locomotion-v2/cut_right_45",
+      "fromTime": 0.4,
+      "requestedToTime": 0.1,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.1,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-cut-stop",
+      "sport": "hoops",
+      "type": "direction-change",
+      "from": "hoops-locomotion-v2/cut_left_90",
+      "to": "hoops-locomotion-v2/stop_run",
+      "fromTime": 0.38,
+      "requestedToTime": 0,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-pivot-launch",
+      "sport": "hoops",
+      "type": "ready-run",
+      "from": "hoops-locomotion-v2/pivot_right",
+      "to": "hoops-locomotion-v2/launch",
+      "fromTime": 0.4,
+      "requestedToTime": 0.03,
+      "duration": 0.26,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.03,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-dribble-pass",
+      "sport": "hoops",
+      "type": "dribble-pass",
+      "from": "hoops-motion-v14/dribble_between",
+      "to": "hoops-motion-v14/pass_chest",
+      "fromTime": 0.62,
+      "requestedToTime": 0.55,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.55,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-dribble-layup",
+      "sport": "hoops",
+      "type": "dribble-shot",
+      "from": "hoops-motion-v14/dribble_behind",
+      "to": "hoops-motion-v14/layup_right",
+      "fromTime": 0.7,
+      "requestedToTime": 0.65,
+      "duration": 0.3,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.65,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "hoops-layup-run",
+      "sport": "hoops",
+      "type": "action-run",
+      "from": "hoops-motion-v14/layup_left",
+      "to": "hoops-locomotion-v2/launch",
+      "fromTime": 2.65,
+      "requestedToTime": 0.05,
+      "duration": 0.3,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.05,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "hoops-block-ready",
+      "sport": "hoops",
+      "type": "action-ready",
+      "from": "hoops-motion-v14/block_jump",
+      "to": "hoops-locomotion-v2/ready",
+      "fromTime": 2.55,
+      "requestedToTime": 0,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "hoops-pass-run",
+      "sport": "hoops",
+      "type": "action-run",
+      "from": "hoops-motion-v14/pass_chest",
+      "to": "hoops-locomotion-v2/launch",
+      "fromTime": 1.55,
+      "requestedToTime": 0.03,
+      "duration": 0.26,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.013333,
+      "phaseShiftSeconds": -0.016667,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "hoops-steal-run",
+      "sport": "hoops",
+      "type": "action-run",
+      "from": "hoops-motion-v14/steal_sprint",
+      "to": "hoops-locomotion-v2/launch",
+      "fromTime": 1.8,
+      "requestedToTime": 0.1,
+      "duration": 0.3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.1,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "angularVelocityJumpDegPerSec",
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-run-stop",
+      "sport": "soccer",
+      "type": "run-stop",
+      "from": "soccer-animation-v2/dribble_fast",
+      "to": "soccer-animation-v2/stop_sprint",
+      "fromTime": 1.13,
+      "requestedToTime": 0.35,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.35,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-run-jog",
+      "sport": "soccer",
+      "type": "speed-change",
+      "from": "soccer-animation-v2/dribble_fast",
+      "to": "soccer-animation-v2/decelerate_jog",
+      "fromTime": 1.13,
+      "requestedToTime": 0.35,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.35,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-slow-fast",
+      "sport": "soccer",
+      "type": "speed-change",
+      "from": "soccer-animation-v2/dribble_slow",
+      "to": "soccer-animation-v2/dribble_fast",
+      "fromTime": 1.03,
+      "requestedToTime": 0.47,
+      "duration": 0.26,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.47,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-fast-medium",
+      "sport": "soccer",
+      "type": "speed-change",
+      "from": "soccer-animation-v2/dribble_fast",
+      "to": "soccer-animation-v2/dribble_medium",
+      "fromTime": 1.13,
+      "requestedToTime": 0.63,
+      "duration": 0.26,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.63,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-stop-pass",
+      "sport": "soccer",
+      "type": "stop-kick",
+      "from": "soccer-animation-v2/stop_sprint",
+      "to": "soccer-animation-v2/pass_inside",
+      "fromTime": 1.77,
+      "requestedToTime": 0.42,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.42,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-run-pass",
+      "sport": "soccer",
+      "type": "run-kick",
+      "from": "soccer-animation-v2/dribble_medium",
+      "to": "soccer-animation-v2/pass_deep",
+      "fromTime": 1.13,
+      "requestedToTime": 0.47,
+      "duration": 0.28,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.47,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-kick-run",
+      "sport": "soccer",
+      "type": "kick-run",
+      "from": "soccer-clips-v13/goal_kick",
+      "to": "soccer-clips-v13/run",
+      "fromTime": 1.13,
+      "requestedToTime": 0.13,
+      "duration": 0.28,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.13,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-lob-run",
+      "sport": "soccer",
+      "type": "kick-run",
+      "from": "soccer-clips-v13/lob_pass",
+      "to": "soccer-clips-v13/run",
+      "fromTime": 0.83,
+      "requestedToTime": 0.17,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.17,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-volley-run",
+      "sport": "soccer",
+      "type": "kick-run",
+      "from": "soccer-clips-v13/volley",
+      "to": "soccer-clips-v13/run",
+      "fromTime": 0.83,
+      "requestedToTime": 0.13,
+      "duration": 0.3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.13,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-feint-left-run",
+      "sport": "soccer",
+      "type": "direction-change",
+      "from": "soccer-animation-v2/feint_left",
+      "to": "soccer-animation-v2/dribble_medium",
+      "fromTime": 1.13,
+      "requestedToTime": 0.47,
+      "duration": 0.26,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.47,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-feint-right-run",
+      "sport": "soccer",
+      "type": "direction-change",
+      "from": "soccer-animation-v2/feint_right",
+      "to": "soccer-animation-v2/dribble_fast",
+      "fromTime": 1.13,
+      "requestedToTime": 0.47,
+      "duration": 0.26,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.403333,
+      "phaseShiftSeconds": -0.066667,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-run-turn",
+      "sport": "soccer",
+      "type": "direction-change",
+      "from": "soccer-animation-v2/dribble_fast",
+      "to": "soccer-animation-v2/turn_180",
+      "fromTime": 1.13,
+      "requestedToTime": 0.37,
+      "duration": 0.3,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.37,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-turn-run",
+      "sport": "soccer",
+      "type": "direction-change",
+      "from": "soccer-animation-v2/turn_180",
+      "to": "soccer-animation-v2/dribble_medium",
+      "fromTime": 1.83,
+      "requestedToTime": 0.47,
+      "duration": 0.3,
+      "method": "crossfade",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.47,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-receive-pass",
+      "sport": "soccer",
+      "type": "receive-kick",
+      "from": "soccer-animation-v2/receive_foot",
+      "to": "soccer-animation-v2/pass_inside",
+      "fromTime": 1.13,
+      "requestedToTime": 0.43,
+      "duration": 0.26,
+      "method": "support",
+      "preferredCandidate": "support",
+      "blockedReason": null,
+      "toTime": 0.43,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-chest-volley",
+      "sport": "soccer",
+      "type": "receive-kick",
+      "from": "soccer-clips-v13/chest_control",
+      "to": "soccer-clips-v13/volley",
+      "fromTime": 0.77,
+      "requestedToTime": 0.23,
+      "duration": 0.3,
+      "method": "crossfade",
+      "preferredCandidate": "crossfade",
+      "blockedReason": null,
+      "toTime": 0.23,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-thigh-run",
+      "sport": "soccer",
+      "type": "receive-run",
+      "from": "soccer-animation-v2/receive_thigh",
+      "to": "soccer-clips-v13/run",
+      "fromTime": 1.2,
+      "requestedToTime": 0.17,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.17,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-slide-run",
+      "sport": "soccer",
+      "type": "recover-run",
+      "from": "soccer-clips-v13/slide_tackle",
+      "to": "soccer-clips-v13/run",
+      "fromTime": 0.83,
+      "requestedToTime": 0.13,
+      "duration": 0.3,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.13,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm",
+        "floorPenetrationCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-recover-run",
+      "sport": "soccer",
+      "type": "recover-run",
+      "from": "soccer-animation-v2/slide_tackle_rise",
+      "to": "soccer-animation-v2/dribble_slow",
+      "fromTime": 2.27,
+      "requestedToTime": 0.43,
+      "duration": 0.3,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.43,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": false,
+      "violations": [
+        "lockedFootSlideCm"
+      ],
+      "measured": true
+    },
+    {
+      "id": "soccer-throw-idle",
+      "sport": "soccer",
+      "type": "action-ready",
+      "from": "soccer-clips-v13/throw_in",
+      "to": "soccer-clips-v13/idle_relaxed",
+      "fromTime": 1.13,
+      "requestedToTime": 0.1,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.1,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    },
+    {
+      "id": "soccer-keeper-throw-ready",
+      "sport": "soccer",
+      "type": "action-ready",
+      "from": "soccer-clips-v13/keeper_throw",
+      "to": "soccer-clips-v13/idle_relaxed",
+      "fromTime": 0.93,
+      "requestedToTime": 0.1,
+      "duration": 0.28,
+      "method": "inertial",
+      "preferredCandidate": "inertial",
+      "blockedReason": null,
+      "toTime": 0.1,
+      "phaseShiftSeconds": 0,
+      "passedAllLimits": true,
+      "violations": [],
+      "measured": true
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import {loadAlpineFeel,createAlpineFeel} from './alpine-feel.mjs';
 import * as THREE from '../vendor/three.module.js';
+import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
-import {GLTFLoader} from '../vendor/GLTFLoader.js?v=island-v2-20261107-35';
-import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=island-v2-20261107-35';
+import {GLTFLoader} from '../vendor/GLTFLoader.js?v=island-v2-20261107-36';
+import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=island-v2-20261107-36';
 import {createAlpineVfx,inertAlpineVfx} from './alpine-vfx.mjs';
 import {loadAlpineWorld} from './alpine-design-world.mjs';
 import {loadAlpineEnv,createEnvRig,resolveEnvironmentId} from './alpine-env.mjs';
@@ -12,8 +13,8 @@ import {presentationFrame,dampWeight} from './alpine-presentation.mjs';
 import {bodyTarget,followBody,carvePose,travelYaw,curveBank} from './alpine-steer.mjs';
 import {createProRider as createFallbackRider} from './rider-fallback.mjs';
 import {snowMaterial,rockMaterial,createArtWorld} from './alpine-art.mjs';
-import {pipeProfile, surfaceHeight, wallAngle} from './alpine-track.mjs?v=island-v2-20261107-35';
-import {ghostAt} from './alpine-league-ghost.mjs?v=island-v2-20261107-35';
+import {pipeProfile, surfaceHeight, wallAngle} from './alpine-track.mjs?v=island-v2-20261107-36';
+import {ghostAt} from './alpine-league-ghost.mjs?v=island-v2-20261107-36';
 
 /** Track heading is positive toward +X; with downhill -Z the root's Y rotation
  * must have the opposite sign. Keep travelYaw's track-space contract for callers.
@@ -34,6 +35,8 @@ export function riderRootYaw(tilt, frame = {}, speed = 20, lateralSpeed = 8.5, v
 export async function createSkiView(host, {canvas, modelUrl = new URL('../design/skier3/skier.glb', import.meta.url).href, rockTextureUrl = new URL('../assets/alpine-rush/granite-v5.webp',import.meta.url).href, maxPlayerSpeedKmh = null, quality: initialQuality = 'high', mobileProfile: forcedMobile = null, maxDpr = 1.7, lowDpr = 1, isDisposed = () => false, course, physics, visual = {}, v7 = null, ghost = null} = {}) {
   if (!course?.path || !physics) throw new Error('alpine.view.course');
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: false, powerPreference: 'high-performance'});
+  // v25.12 render quality (`?renderQ=1|low|mid|high`, off by default = null): render-quality-games-wire.mjs
+  const rqg=wireGameRenderQuality('alpineRush',THREE);
   let vfx=null,feel=null;
   const reduced=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches??false;
   let quality = initialQuality, disposed = false, ro = null;
@@ -64,7 +67,7 @@ export async function createSkiView(host, {canvas, modelUrl = new URL('../design
   // Ski league v23: a league stage names its theme (visual.theme); its look module grades the scene and adds the theme layers.
   // Regular stages never load it. Any failure keeps the regular look.
   let leagueLook = null, theme = null, themeLayers = null, disposeBackplate = null;
-  if (visual.theme) { try { leagueLook = await import('./alpine-league-look.mjs?v=island-v2-20261107-35'); theme = leagueLook.themeOf(visual.theme); if (theme) leagueLook.gradeLights(theme, {scene, renderer, hemi, sun, look}); } catch { leagueLook = theme = null; } }
+  if (visual.theme) { try { leagueLook = await import('./alpine-league-look.mjs?v=island-v2-20261107-36'); theme = leagueLook.themeOf(visual.theme); if (theme) leagueLook.gradeLights(theme, {scene, renderer, hemi, sun, look}); } catch { leagueLook = theme = null; } }
   const mat = (c, roughness = .8) => new THREE.MeshStandardMaterial({color: c, roughness,envMapIntensity:.2});
   const trackMats=[],snow=snowMaterial(),ice=mat('#90b5c4',.5),navy=mat('#263f4a'),orange=mat('#c97550'),white=mat('#e4e3d7'),stone=rockMaterial(),green=mat('#254e40'),red=mat('#b65e48',.8),gold=new THREE.MeshStandardMaterial({color:'#f3cb77',emissive:'#9c6f23',emissiveIntensity:.15,roughness:.28,metalness:.55});
   function mesh(geo, material, parent, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; }
@@ -651,11 +654,11 @@ export async function createSkiView(host, {canvas, modelUrl = new URL('../design
       snowPos[i * 3] = camAt.x + x; snowPos[i * 3 + 1] = camAt.y + y; snowPos[i * 3 + 2] = camAt.z + snowOffsets[i * 3 + 2];
     }
     snowGeo.setDrawRange(0, count); snowGeo.attributes.position.needsUpdate = true;
-    renderer.render(scene, camera);
+    if (!rqg?.draw(renderer, scene, camera, riders.get('player')?.root)) renderer.render(scene, camera);
   }
   function setQuality(value) { if (disposed) return; const next = value === 'low' ? 'low' : 'high'; if (next === quality) return; quality = next; applyQuality(); gltf?.setQuality?.(quality); const t0 = performance.now(); resize(); lastSwitch.resizeMs = +(performance.now() - t0).toFixed(2); lastSwitch.totalMs = +(lastSwitch.totalMs + lastSwitch.resizeMs).toFixed(2); }
   function disposeAll() {
-    if (disposed) return; disposed = true; ro?.disconnect();
+    if (disposed) return; disposed = true; rqg?.dispose(); ro?.disconnect();
     const materials = new Set(), geometries = new Set();
     scene.traverse(o => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of [].concat(o.material)) materials.add(m); });
     geometries.forEach(g => g.dispose()); materials.forEach(m => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); });

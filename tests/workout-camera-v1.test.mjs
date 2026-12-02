@@ -203,7 +203,7 @@ test('the earlier app is untouched by the flag: index loads app.js, and app.js o
 
 test('the pack replay: its own 140 checks pass against the wired modules', () => {
   const dir = fileURLToPath(new URL(pack + 'tests/', root));
-  const run = spawnSync(process.execPath, ['--test', dir + 'replay.test.mjs', dir + 'tracking.test.mjs'], { encoding: 'utf8', env: cleanEnv });
+  const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', dir + 'replay.test.mjs', dir + 'tracking.test.mjs'], { encoding: 'utf8', env: cleanEnv });
   assert.equal(run.status, 0, run.stdout.slice(-2000));
   assert.match(run.stdout, /# pass 140/);
   assert.match(run.stdout, /# fail 0/);

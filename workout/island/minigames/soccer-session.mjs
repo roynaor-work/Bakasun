@@ -1,40 +1,44 @@
-import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-35';
-import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-35';
+import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-36';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-36';
 import {createSoccerDesignAudio} from './soccer-design-audio.mjs';
-import {actionIcon} from './soccer-icons.mjs?v=island-v2-20261107-35';
-import {createSoccer} from './soccer.mjs?v=island-v2-20261107-35';
-import {soccerShotIcon} from './soccer-presentation.mjs?v=island-v2-20261107-35';
-import {aerialMeet,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-35';
+import {actionIcon} from './soccer-icons.mjs?v=island-v2-20261107-36';
+import {createSoccer} from './soccer.mjs?v=island-v2-20261107-36';
+import {soccerShotIcon} from './soccer-presentation.mjs?v=island-v2-20261107-36';
+import {aerialMeet,SOCCER_LOB} from './soccer-v23.mjs?v=island-v2-20261107-36';
 /** Air v23 prompt: a high ball the controlled player can meet within the header window. */
 const airPromptMeet=s=>{const p=s.players[s.controlled];return Boolean(p&&aerialMeet(p,s.ball,{aerial:{minHeight:.8,maxHeight:2.4,reach:1.9},physics:{ballRadius:.11},ball:{gravity:12}},{horizon:SOCCER_LOB.promptSeconds,speed:5.6}));};
-import {stageObjective} from './soccer-campaign.mjs?v=island-v2-20261107-35';
-import {createSoccerPenalties} from './soccer-penalties.mjs?v=island-v2-20261107-35';
-import {createSoccerDrill} from './soccer-drill.mjs?v=island-v2-20261107-35';
-import {createSoccerView} from './soccer-view.mjs?v=island-v2-20261107-35';
-import {createControls} from './controls.mjs?v=island-v2-20261107-35';
+import {stageObjective} from './soccer-campaign.mjs?v=island-v2-20261107-36';
+import {sportsHudOn,mountSportsHud,sportsHudCss,soccerHudModel,sportsHudSoccerContract} from './sports-hud.mjs?v=island-v2-20261107-36';
+import {createSoccerPenalties} from './soccer-penalties.mjs?v=island-v2-20261107-36';
+import {createSoccerDrill} from './soccer-drill.mjs?v=island-v2-20261107-36';
+import {createSoccerView} from './soccer-view.mjs?v=island-v2-20261107-36';
+import {createControls} from './controls.mjs?v=island-v2-20261107-36';
 import {withSoccerV7Kits} from './soccer-v7.mjs';
-import {soccerViewConfig} from '../activity/soccer-team.mjs?v=island-v2-20261107-35';
-import {gameContext} from './context.mjs?v=island-v2-20261107-35';
+import {soccerViewConfig} from '../activity/soccer-team.mjs?v=island-v2-20261107-36';
+import {gameContext} from './context.mjs?v=island-v2-20261107-36';
 import {expandSoccerConfig} from './soccer-squad.mjs';
 import {soccerMotionLoadReport} from './soccer-design-character.mjs';
 import {applySoccerTeams,resolveSoccerTeams,SOCCER_PRODUCT_TEAMS} from './soccer-teams.mjs';
 import {createSoccerTelemetry} from './soccer-telemetry.mjs';
-import {manualReportLines} from '../ui/load-report.mjs?v=island-v2-20261107-35';
+import {manualReportLines} from '../ui/load-report.mjs?v=island-v2-20261107-36';
 import {loadSoccerDesignContracts} from './soccer-design-contracts.mjs';
 import {LEAK_FIX} from './leak-fix.mjs';
 import {createSoccerDesignInput,soccerDesignControlPlan,soccerDesignControlState,applySoccerDesignLayout,soccerPadRect} from './soccer-design-controls.mjs';
 import {soccerShowEnabled} from './soccer-show.mjs';
-import {applySoccerPitchV23,applySoccerControlV23,soccerAirVersion} from './soccer-v23.mjs?v=island-v2-20261107-35';
+import {applySoccerPitchV23,applySoccerControlV23,soccerAirVersion} from './soccer-v23.mjs?v=island-v2-20261107-36';
 // Soccer full (14/11): 11 against 11 on the 105 x 68 m pitch, the radar in the corner, the advantage call. `?soccerFull=0` = the v24 small match.
-import {soccerFullEnabled,applySoccerFull,soccerRadarLayout,drawSoccerRadar} from './soccer-full.mjs?v=island-v2-20261107-35';
+import {soccerFullEnabled,applySoccerFull,soccerRadarLayout,drawSoccerRadar} from './soccer-full.mjs?v=island-v2-20261107-36';
 // v24.1 (14/11): no radar (Roy: "לא צריך אחד כזה", `?soccerRadar=1` brings it back); volley / header / scissor on the kick and fourth buttons.
-import {soccerRadarEnabled,soccerAirChoiceEnabled,SOCCER_AIR_LABELS} from './soccer-r241.mjs?v=island-v2-20261107-35';
+import {soccerRadarEnabled,soccerAirChoiceEnabled,SOCCER_AIR_LABELS} from './soccer-r241.mjs?v=island-v2-20261107-36';
 // v24.9 (soccer-r249.mjs, `?soccerV249=0` = v24.8): closer camera and brighter markers, no text pill for ordinary touches, the stage card steps aside.
 import {applySoccerV249View,soccerHud249Enabled,soccerCueShown,SOCCER_V249} from './soccer-r249.mjs';
 // v25.0 (soccer-r250.mjs, `?soccerV250=0` = v24.9): closer camera, taps on the pitch (pass to a team-mate, into space, select in defence), aimed set pieces.
 import {applySoccerV250View,soccerTap250Enabled,soccerTapMate,soccerIsTap} from './soccer-r250.mjs';
 import {applyReadablePlayersSoccer} from './readable-players.mjs';
-import {adaptSoccer} from './adaptive-ease.mjs?v=island-v2-20261107-35';
+import {adaptSoccer} from './adaptive-ease.mjs?v=island-v2-20261107-36';
+// ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
+import {kidsControls, soccerControlContract, soccerStickConfig, mountTouchCue} from './kids-controls.mjs?v=island-v2-20261107-36';
+const searchFor = ctx => ctx.kidsSearch ?? globalThis.location?.search;
 
 /** Native focused buttons support the same hold/release contract as touch.
  * This adapter is soccer-only; the shared pointer/arrow controls stay separate. */
@@ -75,13 +79,15 @@ export function soccerActionLabels(state,config){
 
 /** Uses the island's modal/result lifecycle; owns only this round's renderer and input. */
 export function startSoccer(ctx) {
+  const kids=kidsControls(searchFor(ctx));
   const {balance:sourceBalance,canvas,controls,status,t}=ctx,fullOn=!ctx.drill&&soccerFullEnabled(),teamsKey=fullOn?'11':resolveSoccerTeams(undefined,SOCCER_PRODUCT_TEAMS);
   const balance=applyReadablePlayersSoccer(applySoccerV250View(applySoccerV249View(applySoccerControlV23(applySoccerPitchV23(expandSoccerConfig(fullOn?applySoccerFull(sourceBalance):applySoccerTeams(sourceBalance,teamsKey)))),ctx.drill?{enabled:false,look:false}:{}),ctx.drill?{enabled:false,saveReplay:false}:{}),ctx.drill?{enabled:false}:{}),hud249=!ctx.drill&&soccerHud249Enabled();
+  balance.controls=soccerStickConfig(balance.controls,kids);
   const defaults=gameContext(ctx.engine,ctx.engine.data.config.minigames,ctx.seed??0,'soccer',ctx.level);
   const context={...defaults,...ctx},seed=context.seed>>>0,viewConfig=withSoccerV7Kits(soccerViewConfig(context,balance)),{team,opponent}=viewConfig;
-  let model=(context.drill?createSoccerDrill:createSoccer)({config:context.drill?balance:adaptSoccer(balance,context.difficulty,ctx.adaptive),kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill});
+  let model=(context.drill?createSoccerDrill:createSoccer)({config:context.drill?balance:adaptSoccer(balance,context.difficulty,ctx.adaptive),kind:context.drill,stage:context.level,seed,random:context.random,team,difficulty:context.difficulty,card:context.soccerCard,role:context.role,league:!context.drill,kids});
   let storage;try{storage=globalThis.localStorage;}catch{}
-  const telemetry=context.drill?null:createSoccerTelemetry({teams:teamsKey,stage:context.level,difficulty:context.difficulty,pitch:[balance.pitch.length,balance.pitch.width]});
+  const telemetry=context.drill||kids?null:createSoccerTelemetry({teams:teamsKey,stage:context.level,difficulty:context.difficulty,pitch:[balance.pitch.length,balance.pitch.width]});
   // soccerShow v1 (M4 broadcast): the view holds the model during the replay and the celebration, the audio gets the home/rival goal crowd and the swell.
   const showOn=soccerShowEnabled(balance.show?.version),audio=createSoccerDesignAudio({storage,pitchLength:balance.pitch.length,show:showOn});
   // Air v23 (soccer-v23.mjs): with the ball the switch slot is "הגבהה" (a high pass, like the lofted-kick button of mobile football games:
@@ -101,6 +107,7 @@ export function startSoccer(ctx) {
   /** A short plain-text report of what the match loaded (saved for the soccer menu's
    * "last load report", so a phone test can be pasted into the chat). */
   function saveLoadReport(){
+    if(kids)return;
     try{
       const r=view?.report?.();if(!r)return;
       const lines=[`island ${new URL(import.meta.url).searchParams.get('v')||'dev'} · ${new Date().toISOString()}`,`assets ${r.assetStatus} · characters ${r.characters} · scene ${r.scene} · ${r.ms} ms · quality ${r.quality}`,`screen ${innerWidth}x${innerHeight} @${devicePixelRatio} · webgl2 ${r.webgl2} · gpu ${r.gpu||'?'}`,`ua ${navigator.userAgent}`];
@@ -118,11 +125,11 @@ export function startSoccer(ctx) {
   if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('dev')==='1')session.debug={get model(){return model;},get view(){return view;},qualitySample:(...args)=>view?.qualitySample(...args),poseCamera:(...args)=>view?.poseCamera(...args)};
   // Engine tests can exercise a full model round without DOM/WebGL.
   if(!canvas)return session;
-  const styleURL=new URL('./g3h-soccer.css?v=island-v2-20261107-35',import.meta.url).href;
+  const styleURL=new URL('./g3h-soccer.css?v=island-v2-20261107-36',import.meta.url).href;
   if(!document.querySelector('link[data-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=styleURL;link.dataset.soccerStyle='';document.head.append(link);}
-  if(!document.querySelector('link[data-g3j-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./g3j-soccer.css?v=island-v2-20261107-35',import.meta.url).href;link.dataset.g3jSoccerStyle='';document.head.append(link);}
+  if(!document.querySelector('link[data-g3j-soccer-style]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./g3j-soccer.css?v=island-v2-20261107-36',import.meta.url).href;link.dataset.g3jSoccerStyle='';document.head.append(link);}
   if(!document.querySelector('link[data-soccer-controls-assets]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-controls-assets.css',import.meta.url).href;link.dataset.soccerControlsAssets='';document.head.append(link);}
-  if(fullOn&&!document.querySelector('link[data-soccer-full]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-full.css?v=island-v2-20261107-35',import.meta.url).href;link.dataset.soccerFull='';document.head.append(link);}
+  if(fullOn&&!document.querySelector('link[data-soccer-full]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./soccer-full.css?v=island-v2-20261107-36',import.meta.url).href;link.dataset.soccerFull='';document.head.append(link);}
   const element=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls||'';if(text)node.textContent=text;return node;};
   // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the match is played.
   const quiet=quietUiOn();events.signal.addEventListener('abort',quietMark(canvas.closest('.game-screen'),'soccer',quiet),{once:true});
@@ -142,7 +149,7 @@ export function startSoccer(ctx) {
     const keyName=code=>code==='Space'?'Space':code?.startsWith('Shift')?'Shift':code?.replace(/^Key/,'')||'';
     const labelNode=(node,label,key)=>{const name=element('span','soccer-action-label',label),hint=element('kbd','soccer-action-key',keyName(key));hint.setAttribute('aria-hidden','true');node.append(name,hint);node.setAttribute('aria-keyshortcuts',keyName(key));};
     labelNode(sprint,t('soccer.sprint'),balance.controls.sprintKeys[0]);labelNode(swap,t('minigame.soccer.switch'),balance.controls.switchKey);
-    actions.append(shoot,pass,sprint,swap);controls.classList.add('soccer-controls');
+    actions.append(shoot,pass,sprint,swap);controls.classList.add('soccer-controls');mountTouchCue(controls,kids);
     // Floating stick: the whole lower-left of the screen is the touch pad (the stick appears under the thumb).
     const pad=element('div','soccer-stick-pad');pad.setAttribute('aria-hidden','true');controls.append(pad,zone,actions);
     for(const node of [shoot,pass,sprint,swap])node.disabled=true;
@@ -201,6 +208,8 @@ export function startSoccer(ctx) {
       window.addEventListener('pointercancel',releaseCue,{...options,capture:true});
     }
     const fixture=element('div','soccer-fixture'),stageLabel=element('span'),objectiveLabel=element('span','soccer-objective');fixture.append(stageLabel,objectiveLabel);canvas.after(fixture);fixture.hidden=Boolean(context.drill);
+    // ?sportsHud=1: the arena board (sports-hud.mjs) over the stage; off = this HUD exactly as before.
+    const sportsHud=sportsHudOn()&&canvas.parentElement&&canvas.closest('.game-screen')?mountSportsHud({stage:canvas.parentElement,screen:canvas.closest('.game-screen'),sport:'soccer',doc:document,signal:events.signal,cssHref:sportsHudCss}):null;
     const feedback=element('div','soccer-action-feedback');feedback.hidden=true;feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');canvas.after(feedback);let feedbackTime=0;
     // Full match radar (top right): the whole pitch, both teams, the ball, the selected player ringed and what the camera shows; 10 Hz with the HUD.
     const radarSize=balance.full?.radar||{width:132,height:86},radarScale=Math.min(2,globalThis.devicePixelRatio||1),radar=fullOn&&soccerRadarEnabled()?element('canvas','soccer-radar'):null;
@@ -290,6 +299,7 @@ export function startSoccer(ctx) {
       shoot.style.setProperty('--charge',`${s.charging&&s.chargeKind==='shot'?Math.round(s.charge/balance.physics.chargeSeconds*100):0}%`);
       pass.style.setProperty('--charge',`${s.charging&&s.chargeKind==='pass'?Math.round(s.charge/balance.passing.chargeSeconds*100):0}%`);
       syncControls(s);drawRadar();
+      if(sportsHud){const o=s.campaign&&!context.drill&&!shootout?stageObjective(s):null;sportsHud.update(soccerHudModel(s,{score,clock:clock.textContent,objective:o&&{current:o.current,target:o.target,complete:o.complete},balance,screenPoint:view.screenPoint&&((x,y,z)=>view.screenPoint(x,y,z)),pitch:balance.pitch}));}
 
 
     }
@@ -331,8 +341,8 @@ export function startSoccer(ctx) {
     // Kickoff waits for the approved athletes; no old figure is shown meanwhile.
     const loader=element('div','soccer-loading');loader.setAttribute('role','status');loader.setAttribute('aria-label',t('soccer.loading'));canvas.after(loader);
     void loadSoccerDesignContracts().then(data=>{
-      if(disposed)return;contracts=data;model.setDesignTactics?.(data.tactics);
-      input=createSoccerDesignInput({root:controls,nodes,config:balance.controls,interaction:data.interaction,onGesture:()=>void audio.unlock(),onCancel:()=>model.clearInput(),autoAim});
+      if(disposed)return;data=soccerControlContract(data,kids);contracts=sportsHud?sportsHudSoccerContract(data):data;model.setDesignTactics?.(data.tactics);
+      input=createSoccerDesignInput({root:controls,nodes,config:balance.controls,interaction:data.interaction,onGesture:()=>void audio.unlock(),onCancel:kind=>kind?model.cancelTouchAction?.(kind):model.clearInput(),autoAim,kids});
       input.setHanded(handed);contractsReady=true;layoutControls();mode='';updateHud();
     }).catch(error=>{
       if(disposed)return;contractsError=String(error?.message||error);contractsReady=false;input?.setEnabled(false);

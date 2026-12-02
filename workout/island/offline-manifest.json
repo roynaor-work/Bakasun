@@ -167,6 +167,8 @@
   "assets/city-progression-v1/island-adapter.mjs",
   "assets/city-progression-v1/progression.mjs",
   "assets/city-progression-v1/storage.mjs",
+  "assets/game-transitions-v1/transitions.css",
+  "assets/game-transitions-v1/transitions.mjs",
   "assets/hoops-v241/crowd/runtime/lod-policy.mjs",
   "assets/learning-v2/data/general.json",
   "assets/learning-v2/data/hebrew.json",
@@ -181,6 +183,8 @@
   "assets/learning-v3/src/bank.mjs",
   "assets/learning-v3/src/integration.css",
   "assets/learning-v3/src/integration.mjs",
+  "assets/logic-puzzles-v1/src/integration.css",
+  "assets/logic-puzzles-v1/src/integration.mjs",
   "assets/progress-board-v1/art/badges/city-helper.svg",
   "assets/progress-board-v1/art/badges/explorer.svg",
   "assets/progress-board-v1/art/badges/first-step.svg",
@@ -220,7 +224,15 @@
   "assets/progress-board-v1/src/view.mjs",
   "assets/racing-tracks-v3/tracks.mjs",
   "assets/racing/credits.html",
+  "assets/render-quality-games-v1/profiles.mjs",
+  "assets/render-quality-games-v1/render-quality.mjs",
+  "assets/render-quality-v1/aa.mjs",
+  "assets/render-quality-v1/contrast.mjs",
+  "assets/render-quality-v1/profiles.mjs",
+  "assets/render-quality-v1/render-quality.mjs",
   "assets/soccer-v24/crowd/runtime/lod-policy.mjs",
+  "assets/sticker-album-v1/animation.css",
+  "assets/sticker-album-v1/eligibility.mjs",
   "assets/tennis-crowd-v22/crowd-lod.mjs",
   "assets/tennis-crowd-v22/lod-policy.mjs",
   "assets/upgrade-offer/offer.css",
@@ -414,6 +426,9 @@
   "minigames/athlete-body.mjs",
   "minigames/athletes-core.mjs",
   "minigames/athletes-gait.mjs",
+  "minigames/ball-feel-atlas.mjs",
+  "minigames/ball-feel-nets.mjs",
+  "minigames/ball-feel.mjs",
   "minigames/boar-island/aim-v24.mjs",
   "minigames/boar-island/boar-balance-v1.mjs",
   "minigames/boar-island/chain.mjs",
@@ -438,6 +453,10 @@
   "minigames/boar-island/weather.js",
   "minigames/boar-island/world.js",
   "minigames/boar-session.mjs",
+  "minigames/camera-director-adapters.mjs",
+  "minigames/camera-director-geometry.mjs",
+  "minigames/camera-director-wire.mjs",
+  "minigames/camera-director.mjs",
   "minigames/canvas-session.mjs",
   "minigames/catch-actors.mjs",
   "minigames/catch-arsenal-hud.mjs",
@@ -499,6 +518,8 @@
   "minigames/fire-view.mjs",
   "minigames/fire.css",
   "minigames/fire.mjs",
+  "minigames/frame-pacing-wire.mjs",
+  "minigames/frame-pacing.mjs",
   "minigames/g2m-audio.mjs",
   "minigames/g2m-effects.mjs",
   "minigames/g2m-motion.mjs",
@@ -518,6 +539,7 @@
   "minigames/hoops-athlete.mjs",
   "minigames/hoops-audio.mjs",
   "minigames/hoops-baked.mjs",
+  "minigames/hoops-ball-feel.mjs",
   "minigames/hoops-ball.mjs",
   "minigames/hoops-body-v2.mjs",
   "minigames/hoops-controls-profile.mjs",
@@ -576,10 +598,15 @@
   "minigames/hoops.css",
   "minigames/icons.mjs",
   "minigames/kid-hoops-pass-demo.mjs",
+  "minigames/kids-controls.css",
+  "minigames/kids-controls.mjs",
   "minigames/kids-level.mjs",
   "minigames/kits-v1.mjs",
   "minigames/leak-fix.mjs",
   "minigames/model-art.mjs",
+  "minigames/motion-blend-math.mjs",
+  "minigames/motion-blend-runtime.mjs",
+  "minigames/motion-blend.mjs",
   "minigames/naval-aim-flag.mjs",
   "minigames/naval-aim-view.mjs",
   "minigames/naval-aim.css",
@@ -674,6 +701,8 @@
   "minigames/racing-view.mjs",
   "minigames/racing.css",
   "minigames/readable-players.mjs",
+  "minigames/render-quality-games-wire.mjs",
+  "minigames/render-quality-wire.mjs",
   "minigames/result.mjs",
   "minigames/rider-fallback.mjs",
   "minigames/soccer-ai-flag.mjs",
@@ -682,6 +711,7 @@
   "minigames/soccer-athlete-body.mjs",
   "minigames/soccer-athlete-motion.mjs",
   "minigames/soccer-athlete.mjs",
+  "minigames/soccer-ball-feel.mjs",
   "minigames/soccer-boundary.mjs",
   "minigames/soccer-campaign.mjs",
   "minigames/soccer-codex-motion.mjs",
@@ -752,6 +782,8 @@
   "minigames/soccer.mjs",
   "minigames/sound.mjs",
   "minigames/sports-audio-rules.mjs",
+  "minigames/sports-hud.css",
+  "minigames/sports-hud.mjs",
   "minigames/tennis-callouts.mjs",
   "minigames/tennis-controls.mjs",
   "minigames/tennis-crowd.mjs",
@@ -812,6 +844,8 @@
   "ui/fire-bonus-ui.mjs",
   "ui/game-shell.css",
   "ui/game-shell.mjs",
+  "ui/game-transitions.css",
+  "ui/game-transitions.mjs",
   "ui/hangar-preview.mjs",
   "ui/hoops-club.mjs",
   "ui/how-to.mjs",
@@ -833,6 +867,8 @@
   "ui/ready-plots.mjs",
   "ui/release-watch.mjs",
   "ui/soccer-card.mjs",
+  "ui/sticker-album.css",
+  "ui/sticker-album.mjs",
   "ui/translate.mjs",
   "ui/ui-icons.css",
   "ui/ui-icons.mjs",
@@ -841,6 +877,8 @@
   "ui/update-now.mjs",
   "ui/upgrade-offer-core.mjs",
   "ui/upgrade-offer.mjs",
+  "ui/wardrobe.css",
+  "ui/wardrobe.mjs",
   "vendor/BufferGeometryUtils.js",
   "vendor/DRACOLoader.js",
   "vendor/GLTFLoader.js",
@@ -2220,7 +2258,717 @@
    "assets/city-buildings-v2/theatre-half-built.glb",
    "assets/city-buildings-v2/train-station-complete.glb",
    "assets/city-buildings-v2/train-station-foundation.glb",
-   "assets/city-buildings-v2/train-station-half-built.glb"
+   "assets/city-buildings-v2/train-station-half-built.glb",
+   "assets/game-transitions-v1/icons.svg",
+   "assets/game-transitions-v1/visuals.svg",
+   "assets/sticker-album-v1/achievements.json",
+   "assets/sticker-album-v1/pages/basketball.svg",
+   "assets/sticker-album-v1/pages/farm-city.svg",
+   "assets/sticker-album-v1/pages/racing.svg",
+   "assets/sticker-album-v1/pages/soccer.svg",
+   "assets/sticker-album-v1/pages/space.svg",
+   "assets/sticker-album-v1/pages/tennis.svg",
+   "assets/sticker-album-v1/stickers/basketball/ball.svg",
+   "assets/sticker-album-v1/stickers/basketball/bottle.svg",
+   "assets/sticker-album-v1/stickers/basketball/court.svg",
+   "assets/sticker-album-v1/stickers/basketball/cup.svg",
+   "assets/sticker-album-v1/stickers/basketball/high-top.svg",
+   "assets/sticker-album-v1/stickers/basketball/hoop.svg",
+   "assets/sticker-album-v1/stickers/basketball/jersey.svg",
+   "assets/sticker-album-v1/stickers/basketball/pennant.svg",
+   "assets/sticker-album-v1/stickers/basketball/rebound.svg",
+   "assets/sticker-album-v1/stickers/basketball/shot-arc.svg",
+   "assets/sticker-album-v1/stickers/farm-city/delivery-truck.svg",
+   "assets/sticker-album-v1/stickers/farm-city/first-home.svg",
+   "assets/sticker-album-v1/stickers/farm-city/harbor-market.svg",
+   "assets/sticker-album-v1/stickers/farm-city/harvest-basket.svg",
+   "assets/sticker-album-v1/stickers/farm-city/orchard.svg",
+   "assets/sticker-album-v1/stickers/farm-city/schoolhouse.svg",
+   "assets/sticker-album-v1/stickers/farm-city/seedling.svg",
+   "assets/sticker-album-v1/stickers/farm-city/water-tower.svg",
+   "assets/sticker-album-v1/stickers/farm-city/wheelbarrow.svg",
+   "assets/sticker-album-v1/stickers/farm-city/windmill.svg",
+   "assets/sticker-album-v1/stickers/racing/circuit.svg",
+   "assets/sticker-album-v1/stickers/racing/dial.svg",
+   "assets/sticker-album-v1/stickers/racing/finish-flag.svg",
+   "assets/sticker-album-v1/stickers/racing/helmet.svg",
+   "assets/sticker-album-v1/stickers/racing/kart.svg",
+   "assets/sticker-album-v1/stickers/racing/pit-jack.svg",
+   "assets/sticker-album-v1/stickers/racing/podium.svg",
+   "assets/sticker-album-v1/stickers/racing/rally-car.svg",
+   "assets/sticker-album-v1/stickers/racing/start-lights.svg",
+   "assets/sticker-album-v1/stickers/racing/tire.svg",
+   "assets/sticker-album-v1/stickers/soccer/armband.svg",
+   "assets/sticker-album-v1/stickers/soccer/ball.svg",
+   "assets/sticker-album-v1/stickers/soccer/boot.svg",
+   "assets/sticker-album-v1/stickers/soccer/cones.svg",
+   "assets/sticker-album-v1/stickers/soccer/corner-flag.svg",
+   "assets/sticker-album-v1/stickers/soccer/cup.svg",
+   "assets/sticker-album-v1/stickers/soccer/glove.svg",
+   "assets/sticker-album-v1/stickers/soccer/goal.svg",
+   "assets/sticker-album-v1/stickers/soccer/pitch.svg",
+   "assets/sticker-album-v1/stickers/soccer/whistle.svg",
+   "assets/sticker-album-v1/stickers/space/capsule.svg",
+   "assets/sticker-album-v1/stickers/space/dish.svg",
+   "assets/sticker-album-v1/stickers/space/galaxy.svg",
+   "assets/sticker-album-v1/stickers/space/helmet.svg",
+   "assets/sticker-album-v1/stickers/space/lander.svg",
+   "assets/sticker-album-v1/stickers/space/meteor.svg",
+   "assets/sticker-album-v1/stickers/space/ring-planet.svg",
+   "assets/sticker-album-v1/stickers/space/rover.svg",
+   "assets/sticker-album-v1/stickers/space/satellite.svg",
+   "assets/sticker-album-v1/stickers/space/station.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball-can.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball-cart.svg",
+   "assets/sticker-album-v1/stickers/tennis/ball.svg",
+   "assets/sticker-album-v1/stickers/tennis/court.svg",
+   "assets/sticker-album-v1/stickers/tennis/cup.svg",
+   "assets/sticker-album-v1/stickers/tennis/doubles.svg",
+   "assets/sticker-album-v1/stickers/tennis/net.svg",
+   "assets/sticker-album-v1/stickers/tennis/racket.svg",
+   "assets/sticker-album-v1/stickers/tennis/towel.svg",
+   "assets/sticker-album-v1/stickers/tennis/visor.svg",
+   "assets/avatar-wardrobe-v1/anchors.json",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-blocks.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-knotted.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-stripe.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/band-tail.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-beads.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-double.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-notch.svg",
+   "assets/avatar-wardrobe-v1/assets/accessory/wrist-wide.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-belt.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-bisect.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-classic.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/court-dark.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-cross.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-half.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-panels.svg",
+   "assets/avatar-wardrobe-v1/assets/ball/pitch-rings.svg",
+   "assets/avatar-wardrobe-v1/assets/head/bob.svg",
+   "assets/avatar-wardrobe-v1/assets/head/braid-pair.svg",
+   "assets/avatar-wardrobe-v1/assets/head/curl-cloud.svg",
+   "assets/avatar-wardrobe-v1/assets/head/earflap.svg",
+   "assets/avatar-wardrobe-v1/assets/head/open-visor.svg",
+   "assets/avatar-wardrobe-v1/assets/head/rib-beanie.svg",
+   "assets/avatar-wardrobe-v1/assets/head/ridge.svg",
+   "assets/avatar-wardrobe-v1/assets/head/side-sweep.svg",
+   "assets/avatar-wardrobe-v1/assets/head/sun-cap.svg",
+   "assets/avatar-wardrobe-v1/assets/head/top-knot.svg",
+   "assets/avatar-wardrobe-v1/assets/head/trail-bucket.svg",
+   "assets/avatar-wardrobe-v1/assets/head/twin-puffs.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/ankle-wrap.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/court-low.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/dot-pair.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/heel-tab.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/high-top.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/split-toe.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/strap.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/trail-lug.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/wave-sole.svg",
+   "assets/avatar-wardrobe-v1/assets/shoes/zig-tread.svg",
+   "assets/avatar-wardrobe-v1/wardrobe.json",
+   "assets/logic-puzzles-v1/puzzles.json",
+   "assets/logic-puzzles-v1/svg/lp-07-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-07-100.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-08-100.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-09-100.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-10-100.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-11-100.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-001.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-002.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-003.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-004.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-005.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-006.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-007.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-008.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-009.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-010.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-011.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-012.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-013.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-014.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-015.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-016.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-017.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-018.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-019.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-020.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-021.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-022.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-023.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-024.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-025.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-026.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-027.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-028.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-029.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-030.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-031.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-032.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-033.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-034.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-035.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-036.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-037.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-038.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-039.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-040.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-041.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-042.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-043.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-044.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-045.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-046.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-047.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-048.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-049.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-050.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-051.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-052.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-053.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-054.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-055.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-056.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-057.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-058.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-059.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-060.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-061.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-062.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-063.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-064.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-065.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-066.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-067.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-068.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-069.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-070.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-071.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-072.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-073.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-074.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-075.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-076.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-077.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-078.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-079.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-080.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-081.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-082.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-083.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-084.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-085.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-086.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-087.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-088.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-089.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-090.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-091.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-092.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-093.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-094.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-095.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-096.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-097.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-098.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-099.svg",
+   "assets/logic-puzzles-v1/svg/lp-12-100.svg"
   ],
   "catch": [
    "assets/catch-v7/audio/barrier-break.mp3",
@@ -2293,7 +3041,7 @@
  },
  "files": {
   "": [
-   "0e6672a4698158d5",
+   "2eb0f2c6b126d596",
    2846
   ],
   "activity/alien-upgrades.mjs": [
@@ -2301,7 +3049,7 @@
    800
   ],
   "activity/availability.mjs": [
-   "dbab4d292bbcda76",
+   "8f8aade0b5483fa0",
    550
   ],
   "activity/eligibility.mjs": [
@@ -2325,7 +3073,7 @@
    2080
   ],
   "activity/runtime.mjs": [
-   "ed6d67471270c504",
+   "08a110d021a32897",
    8378
   ],
   "activity/soccer-card.mjs": [
@@ -2341,12 +3089,12 @@
    1781
   ],
   "activity/state.mjs": [
-   "5fc4ed816961c66b",
+   "3af7ac49a4702f53",
    4546
   ],
   "app.mjs": [
-   "5a8957299bf14c68",
-   14333
+   "72410a7944e35489",
+   15864
   ],
   "assets/alien-look-v1/copper-eclipse-background.svg": [
    "a0f6e49937b6df91",
@@ -3484,6 +4232,166 @@
    "8d4a2e110610d538",
    92340
   ],
+  "assets/avatar-wardrobe-v1/anchors.json": [
+   "d9f50c49e48374cf",
+   3526
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-blocks.svg": [
+   "eb965fa897ae335c",
+   398
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-knotted.svg": [
+   "b2960d5c1338577c",
+   480
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-stripe.svg": [
+   "2776c222b0f833e7",
+   360
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/band-tail.svg": [
+   "eee07d5b8f123578",
+   391
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-beads.svg": [
+   "9df9671a2c63a6ff",
+   479
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-double.svg": [
+   "b6dcb53f00174c6f",
+   378
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-notch.svg": [
+   "eb9fecbdb8bb69c5",
+   356
+  ],
+  "assets/avatar-wardrobe-v1/assets/accessory/wrist-wide.svg": [
+   "5b9c33ed864bf700",
+   360
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-belt.svg": [
+   "6b898ba588a1b03b",
+   782
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-bisect.svg": [
+   "a47b7d5da495c4f4",
+   787
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-classic.svg": [
+   "ffe69d22626e3198",
+   659
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/court-dark.svg": [
+   "6c1746287e13c1ac",
+   657
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-cross.svg": [
+   "c0f4f1426c2c4aaf",
+   703
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-half.svg": [
+   "45ea1f70b5e13cdd",
+   741
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-panels.svg": [
+   "4df6442859a06958",
+   784
+  ],
+  "assets/avatar-wardrobe-v1/assets/ball/pitch-rings.svg": [
+   "0cd4afd15267e952",
+   804
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/bob.svg": [
+   "473c919606541c74",
+   413
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/braid-pair.svg": [
+   "98317285a2e0fc1c",
+   601
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/curl-cloud.svg": [
+   "33510d834e5b39fe",
+   471
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/earflap.svg": [
+   "76a6c5daa0f5f8d4",
+   569
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/open-visor.svg": [
+   "40e87ceeb74571fa",
+   398
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/rib-beanie.svg": [
+   "56cd09712bfa7750",
+   619
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/ridge.svg": [
+   "5cc6e08d57e2c582",
+   410
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/side-sweep.svg": [
+   "35bf5ed26ef60310",
+   392
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/sun-cap.svg": [
+   "0d52a99b8e0f25f0",
+   546
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/top-knot.svg": [
+   "1737161a5bda531c",
+   557
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/trail-bucket.svg": [
+   "cad617c124abcfee",
+   531
+  ],
+  "assets/avatar-wardrobe-v1/assets/head/twin-puffs.svg": [
+   "c2141bba1f8e97a0",
+   644
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/ankle-wrap.svg": [
+   "7ac41454243efb3d",
+   563
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/court-low.svg": [
+   "5c0ea588f3704390",
+   567
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/dot-pair.svg": [
+   "0666584d24fe87f6",
+   589
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/heel-tab.svg": [
+   "d2044733b1cbaa8e",
+   583
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/high-top.svg": [
+   "66ddffc99829fef1",
+   562
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/split-toe.svg": [
+   "c494f1ddddb86dd1",
+   573
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/strap.svg": [
+   "be18e0f7ddc46b11",
+   683
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/trail-lug.svg": [
+   "18823faa6f80024d",
+   671
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/wave-sole.svg": [
+   "65ef59409af9516b",
+   552
+  ],
+  "assets/avatar-wardrobe-v1/assets/shoes/zig-tread.svg": [
+   "55a41a974a551f2e",
+   574
+  ],
+  "assets/avatar-wardrobe-v1/wardrobe.json": [
+   "9d9b231e1e9d4d4a",
+   9555
+  ],
   "assets/boars-levels-v1/icons/brass-fuse.svg": [
    "ffc9e22ad9d20f5b",
    1775
@@ -4021,7 +4929,7 @@
    12500
   ],
   "assets/city-missions-v1/runtime.mjs": [
-   "142acc3fac2be01b",
+   "850fa6a94982a8f3",
    11817
   ],
   "assets/city-progression-v1/catalog.mjs": [
@@ -4029,11 +4937,11 @@
    9769
   ],
   "assets/city-progression-v1/island-adapter.mjs": [
-   "b155b22c9dd17f40",
+   "63831adf675256aa",
    6980
   ],
   "assets/city-progression-v1/progression.mjs": [
-   "b4ef867e9908f176",
+   "b2568690308db9d7",
    12123
   ],
   "assets/city-progression-v1/storage.mjs": [
@@ -4648,6 +5556,22 @@
    "1ddb865af083ec1f",
    44876
   ],
+  "assets/game-transitions-v1/icons.svg": [
+   "d13998dc42f42241",
+   3162
+  ],
+  "assets/game-transitions-v1/transitions.css": [
+   "320fa8b537034508",
+   5044
+  ],
+  "assets/game-transitions-v1/transitions.mjs": [
+   "019ff5fe917c4f25",
+   6245
+  ],
+  "assets/game-transitions-v1/visuals.svg": [
+   "c7c64fba053cee93",
+   4080
+  ],
   "assets/hoops-polish-v1/audio/backboard-thud.mp3": [
    "dc7b4da0db1e8d44",
    3781
@@ -5237,15 +6161,15 @@
    216620
   ],
   "assets/learning-v2/src/adaptive.mjs": [
-   "7e5c55dbbd92db89",
+   "62c481b1cd6df642",
    4353
   ],
   "assets/learning-v2/src/data.mjs": [
-   "8cb80a115ce312b8",
+   "b3576d7ee0281921",
    1159
   ],
   "assets/learning-v2/src/integration-runtime.mjs": [
-   "d1cb6d441a7f8c63",
+   "5ef96c9d72abab30",
    8714
   ],
   "assets/learning-v2/src/integration.css": [
@@ -5253,11 +6177,11 @@
    740
   ],
   "assets/learning-v2/src/integration.mjs": [
-   "1170a89e374dbd77",
+   "56bdd6c6538aa70d",
    13145
   ],
   "assets/learning-v3/src/bank.mjs": [
-   "cf6c6b82b8ff7811",
+   "77dbc57d9ddeb303",
    6572
   ],
   "assets/learning-v3/src/integration.css": [
@@ -5265,8 +6189,2420 @@
    912
   ],
   "assets/learning-v3/src/integration.mjs": [
-   "d45fcb9d9a3184f5",
+   "9bc589d2664f0384",
    3968
+  ],
+  "assets/logic-puzzles-v1/puzzles.json": [
+   "1428c6471c492a7a",
+   255909
+  ],
+  "assets/logic-puzzles-v1/src/integration.css": [
+   "70a0748e96517c78",
+   1169
+  ],
+  "assets/logic-puzzles-v1/src/integration.mjs": [
+   "95321f0ab42a5c54",
+   9257
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-001.svg": [
+   "290b0dee8fce8c0f",
+   2630
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-002.svg": [
+   "5750fea81604d5a1",
+   3439
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-003.svg": [
+   "8e3c53255dc2399b",
+   4920
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-004.svg": [
+   "740e962197718f1d",
+   2516
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-005.svg": [
+   "f4c06a0313b5f089",
+   3284
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-006.svg": [
+   "5e9c2835210332df",
+   4683
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-007.svg": [
+   "50546cc8c5d3dd6a",
+   3351
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-008.svg": [
+   "c91c5a74039dede9",
+   4795
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-009.svg": [
+   "800d76f5e85d0f9d",
+   2606
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-010.svg": [
+   "0864d6fa0f10d7bf",
+   3498
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-011.svg": [
+   "c8fb762c1c8cf216",
+   3490
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-012.svg": [
+   "159b4fe9fddb31c6",
+   2606
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-013.svg": [
+   "1cf8de44d5395c79",
+   3651
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-014.svg": [
+   "be64256b95adfd23",
+   3250
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-015.svg": [
+   "bffe75207036a29a",
+   3351
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-016.svg": [
+   "d7f21814e954f998",
+   4967
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-017.svg": [
+   "ec0d07ede75d3125",
+   2701
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-018.svg": [
+   "e8e80f9021e93b6e",
+   3459
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-019.svg": [
+   "c913282889d2d8c0",
+   3874
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-020.svg": [
+   "7d68211875ba8272",
+   2582
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-021.svg": [
+   "ebfba0dc7f1888c4",
+   3656
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-022.svg": [
+   "31f943c3dfd1741d",
+   4808
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-023.svg": [
+   "6b9eefdf9dcdb373",
+   3337
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-024.svg": [
+   "f038392f51d5527d",
+   4907
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-025.svg": [
+   "6ed59400cdad0874",
+   2732
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-026.svg": [
+   "1a70d3c85f5968c9",
+   3465
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-027.svg": [
+   "e0cadb3385dbc57f",
+   4113
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-028.svg": [
+   "de42d4a247b54074",
+   2536
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-029.svg": [
+   "92e58d8050941723",
+   3310
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-030.svg": [
+   "31630a5d96670490",
+   3625
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-031.svg": [
+   "18aa413b92d41267",
+   3361
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-032.svg": [
+   "32d36ff2976517e1",
+   4812
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-033.svg": [
+   "a52dabf5e31dcc25",
+   2649
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-034.svg": [
+   "508f871f99ce8f58",
+   3429
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-035.svg": [
+   "cbcad3a2805a8de0",
+   3937
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-036.svg": [
+   "3f01d8a41e25da98",
+   2411
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-037.svg": [
+   "55804936bbd5e323",
+   3652
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-038.svg": [
+   "533ba2e886fa2256",
+   4244
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-039.svg": [
+   "c1a49726dc20160c",
+   3359
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-040.svg": [
+   "e31be631cf6ea1b8",
+   4735
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-041.svg": [
+   "cd16ca8827496ccb",
+   2659
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-042.svg": [
+   "7ac5fcdd0b1161e2",
+   3308
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-043.svg": [
+   "8de41528365fc086",
+   4264
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-044.svg": [
+   "ce4e4bbf98c5541a",
+   2564
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-045.svg": [
+   "15f52e2523b26254",
+   3256
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-046.svg": [
+   "93a941181eb6b9a6",
+   3957
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-047.svg": [
+   "0ecd5225d0ac13fd",
+   3413
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-048.svg": [
+   "2fbb08feccb6bc15",
+   4877
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-049.svg": [
+   "666de8a07737a93a",
+   2671
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-050.svg": [
+   "0a7b0443693da062",
+   3372
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-051.svg": [
+   "0cbfb0e78438e90d",
+   4351
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-052.svg": [
+   "7eab9be0ce2da2de",
+   2549
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-053.svg": [
+   "03e5f05bddb3d967",
+   3598
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-054.svg": [
+   "20c458d56675aa5b",
+   4236
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-055.svg": [
+   "8c98db844f312a63",
+   3415
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-056.svg": [
+   "7d0f07c7683cf641",
+   4949
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-057.svg": [
+   "e35c50195dc5bf59",
+   2844
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-058.svg": [
+   "7ad38bb02df124c4",
+   3434
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-059.svg": [
+   "aae0c12c924e1ab6",
+   3873
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-060.svg": [
+   "19f8ce49541789c0",
+   2558
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-061.svg": [
+   "861a83ede54fa6ba",
+   3313
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-062.svg": [
+   "9dc1275925877fe6",
+   5125
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-063.svg": [
+   "c9d5a23bdf91dee7",
+   3482
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-064.svg": [
+   "236e3729076f5c8d",
+   4991
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-065.svg": [
+   "f6d4c755b391b086",
+   2747
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-066.svg": [
+   "75b64fb43295b915",
+   3506
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-067.svg": [
+   "31dddef60258c645",
+   3807
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-068.svg": [
+   "dcf527d35471d4ac",
+   2522
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-069.svg": [
+   "68b79ee4dd843305",
+   3572
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-070.svg": [
+   "f73d2755fab0c0c8",
+   4439
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-071.svg": [
+   "612f43deab2b7be4",
+   3463
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-072.svg": [
+   "26cbaaeac3ab1590",
+   4853
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-073.svg": [
+   "8158b0dc02b11a3e",
+   2684
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-074.svg": [
+   "3047ffbaede38805",
+   3297
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-075.svg": [
+   "68bfb7f07030f2ca",
+   4274
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-076.svg": [
+   "78ea6b0d3d57fe7f",
+   2573
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-077.svg": [
+   "255554798f43cc9b",
+   3314
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-078.svg": [
+   "da895bd16a3398fd",
+   4343
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-079.svg": [
+   "3a50d30352604f3d",
+   3338
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-080.svg": [
+   "6462a1285e7ab9d2",
+   4854
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-081.svg": [
+   "28352488ca5dccd8",
+   2851
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-082.svg": [
+   "e2c548de60c10132",
+   3522
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-083.svg": [
+   "606a639029a4ccc7",
+   4454
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-084.svg": [
+   "99652b276d4900ac",
+   2550
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-085.svg": [
+   "cde3b7729c2ccb2b",
+   3284
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-086.svg": [
+   "35ba2a9e7a396616",
+   4164
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-087.svg": [
+   "5550d8b482889d1d",
+   3337
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-088.svg": [
+   "f4e3477b07ac23c1",
+   5005
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-089.svg": [
+   "2552fc249d0cc9b5",
+   2868
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-090.svg": [
+   "899eb8bfc5355cf3",
+   3611
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-091.svg": [
+   "4bf304a3f33e92b6",
+   3643
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-092.svg": [
+   "9e0a4c68bf675eb4",
+   2512
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-093.svg": [
+   "f18c29c2065604eb",
+   3626
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-094.svg": [
+   "2a95b91778001c98",
+   4410
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-095.svg": [
+   "30d68a2a51e5642a",
+   3390
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-096.svg": [
+   "9d47dfa567b2652f",
+   4957
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-097.svg": [
+   "3a96fe01df51d51f",
+   2605
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-098.svg": [
+   "250a1dc3cdd5e62f",
+   3318
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-099.svg": [
+   "0a02b1ba58689496",
+   5079
+  ],
+  "assets/logic-puzzles-v1/svg/lp-07-100.svg": [
+   "1537c67e6e610588",
+   2536
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-001.svg": [
+   "3a4b5034b4e798e6",
+   2882
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-002.svg": [
+   "19e8bed794cf013e",
+   3592
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-003.svg": [
+   "76b96eefceccbb00",
+   4511
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-004.svg": [
+   "a1458c354841af75",
+   2589
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-005.svg": [
+   "5bd2c5508b7514f5",
+   3656
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-006.svg": [
+   "eead55e02bdd9130",
+   5163
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-007.svg": [
+   "8e6b8b63f0610484",
+   3765
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-008.svg": [
+   "e2461d9a33b20046",
+   5325
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-009.svg": [
+   "377b746a58334bff",
+   2714
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-010.svg": [
+   "3b67396c076a9508",
+   3383
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-011.svg": [
+   "b05c05b3a36b6c8d",
+   4015
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-012.svg": [
+   "17dc7ad4369d00df",
+   2621
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-013.svg": [
+   "3195572443f4dbc3",
+   3941
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-014.svg": [
+   "343f079833e9988e",
+   5108
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-015.svg": [
+   "5a926639ebe65a07",
+   3822
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-016.svg": [
+   "5796cb940f6c5ed7",
+   5224
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-017.svg": [
+   "1e389aac5bf40e44",
+   2714
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-018.svg": [
+   "ddd08c487152dd3e",
+   3543
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-019.svg": [
+   "b93cadb838a16615",
+   4172
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-020.svg": [
+   "fcee39296936ab24",
+   2447
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-021.svg": [
+   "65df6116fe7c3242",
+   3595
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-022.svg": [
+   "e18f81e6f262d201",
+   5143
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-023.svg": [
+   "11cc90bdd769e56c",
+   3805
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-024.svg": [
+   "bd63b3b83cca1d05",
+   5210
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-025.svg": [
+   "0688c2fb7b2de1de",
+   2781
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-026.svg": [
+   "b19c61e2af035126",
+   3482
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-027.svg": [
+   "48bc6dd23ea7d64d",
+   3401
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-028.svg": [
+   "a73efb478569d721",
+   2488
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-029.svg": [
+   "181b7095fc7d01bc",
+   3997
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-030.svg": [
+   "45eeb5fac8082abb",
+   5728
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-031.svg": [
+   "6e2d79f7481d9cdd",
+   3671
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-032.svg": [
+   "04871f2bc79fed8c",
+   5294
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-033.svg": [
+   "25a3713e8b044f42",
+   2700
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-034.svg": [
+   "c0d919dd9898bc5f",
+   3319
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-035.svg": [
+   "b4932e88c15d7b4b",
+   4303
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-036.svg": [
+   "38b13581dbcaadb0",
+   2514
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-037.svg": [
+   "3bb1320b4b5c07e6",
+   3655
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-038.svg": [
+   "46187ea2ce403df6",
+   4602
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-039.svg": [
+   "8b1d4798030ee6e9",
+   3716
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-040.svg": [
+   "8f223d725a5a0f0f",
+   5325
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-041.svg": [
+   "f2267d4cf4071a9e",
+   2771
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-042.svg": [
+   "3b207912a6cc28dd",
+   3476
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-043.svg": [
+   "d42cca349f5d6e5c",
+   4233
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-044.svg": [
+   "2f547a759304812e",
+   2625
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-045.svg": [
+   "d51e127b4ae8c19b",
+   3964
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-046.svg": [
+   "b848c2a87d373ba6",
+   4399
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-047.svg": [
+   "0ad7b953e4f8b86d",
+   3782
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-048.svg": [
+   "27b54ca41f7598e9",
+   5266
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-049.svg": [
+   "92c59e06ba8f479a",
+   2796
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-050.svg": [
+   "9570d5ebd8094406",
+   3437
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-051.svg": [
+   "e61924bc4f28cf11",
+   4184
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-052.svg": [
+   "b671261bc14bb349",
+   2541
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-053.svg": [
+   "f3e840bf71bcb1a3",
+   3999
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-054.svg": [
+   "24ed6f285d7e93a5",
+   4202
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-055.svg": [
+   "4c8c6ddca89e7f7f",
+   3732
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-056.svg": [
+   "30aed88164b36fde",
+   5354
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-057.svg": [
+   "44ceca218799cd0f",
+   2690
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-058.svg": [
+   "e607d780561d42be",
+   3505
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-059.svg": [
+   "73bc8594a8b15694",
+   4565
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-060.svg": [
+   "9b97e158e53813d7",
+   2534
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-061.svg": [
+   "e1d0b0aa70f41e8e",
+   3647
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-062.svg": [
+   "3855c476c7b64b39",
+   4656
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-063.svg": [
+   "92391e16b276ba3c",
+   3745
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-064.svg": [
+   "3e1bd707902151d5",
+   5157
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-065.svg": [
+   "e71d085c30e47ced",
+   2581
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-066.svg": [
+   "c7d27ca30ffe47f9",
+   3417
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-067.svg": [
+   "cf2ce1ba8d555e8e",
+   5003
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-068.svg": [
+   "5b67b71fe3a84f2b",
+   2530
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-069.svg": [
+   "a0bf9ff8ac96b31f",
+   3997
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-070.svg": [
+   "4bfcbdb18a5f2721",
+   5241
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-071.svg": [
+   "bdb1a365c9fd191d",
+   3745
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-072.svg": [
+   "73499f781fee85a3",
+   5268
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-073.svg": [
+   "2e85d467612858de",
+   2761
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-074.svg": [
+   "4e682b3cc9bc57fb",
+   3372
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-075.svg": [
+   "68de6f189ae70afd",
+   3659
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-076.svg": [
+   "1f4f27d560906b5b",
+   2523
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-077.svg": [
+   "8ece79acbf8987cd",
+   3942
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-078.svg": [
+   "a905faac26522695",
+   4612
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-079.svg": [
+   "fd82e81b4790797e",
+   3731
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-080.svg": [
+   "c948f042075cd241",
+   5339
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-081.svg": [
+   "b58a8390b8f0fe56",
+   2802
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-082.svg": [
+   "bf214bce81519efe",
+   3611
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-083.svg": [
+   "a38d2595331494b7",
+   3981
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-084.svg": [
+   "ed414adda0c0402e",
+   2625
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-085.svg": [
+   "392b3b7bb5d3e9bc",
+   3992
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-086.svg": [
+   "1cea7abf8cccbd1f",
+   4461
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-087.svg": [
+   "1f555334ec090c5e",
+   3712
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-088.svg": [
+   "1669a107c4192520",
+   5361
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-089.svg": [
+   "f8866e2fd26bf21b",
+   2711
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-090.svg": [
+   "a7f5f849c322e800",
+   3454
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-091.svg": [
+   "b0b3ebabe542698b",
+   3522
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-092.svg": [
+   "f4e83104dc08cffd",
+   2439
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-093.svg": [
+   "6068cdb5daaaea0d",
+   4000
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-094.svg": [
+   "9a4499613e896079",
+   4955
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-095.svg": [
+   "170c4b8f8a25c5c1",
+   3732
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-096.svg": [
+   "42ac29a770b2d438",
+   5339
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-097.svg": [
+   "9f9cd684529531f8",
+   2662
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-098.svg": [
+   "93f8f8019f3d20c8",
+   3655
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-099.svg": [
+   "05a5a1ece9506735",
+   4385
+  ],
+  "assets/logic-puzzles-v1/svg/lp-08-100.svg": [
+   "827741bbe8b1df9d",
+   2599
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-001.svg": [
+   "a5a18e3ef896bd95",
+   3568
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-002.svg": [
+   "4d3a9a546d607fb6",
+   4773
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-003.svg": [
+   "83e1681d7a6f182c",
+   4577
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-004.svg": [
+   "61fb26275c0bc102",
+   2497
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-005.svg": [
+   "1381a587a2dbc587",
+   4273
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-006.svg": [
+   "2eb43a50e2d26748",
+   5311
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-007.svg": [
+   "8dcea21cf91f2887",
+   4147
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-008.svg": [
+   "da1a3ff7ea01ef02",
+   5328
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-009.svg": [
+   "a9b6ac7b551e8709",
+   3291
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-010.svg": [
+   "da4d6f2cb3335642",
+   4588
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-011.svg": [
+   "690c171a5f12e8cc",
+   3870
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-012.svg": [
+   "777bf52700e49d7e",
+   2599
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-013.svg": [
+   "182a60f84c73db71",
+   4199
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-014.svg": [
+   "7c56aeea951431e1",
+   6570
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-015.svg": [
+   "ca21fed02cafef2a",
+   4131
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-016.svg": [
+   "cb9e468299463b7f",
+   5270
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-017.svg": [
+   "c3d9b8ac529be42e",
+   3279
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-018.svg": [
+   "7f777816d3c43af2",
+   4651
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-019.svg": [
+   "06eeebe27f139268",
+   3812
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-020.svg": [
+   "11323984def53f5c",
+   2579
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-021.svg": [
+   "aa46d036baba4eef",
+   3966
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-022.svg": [
+   "0704b0cbaf2437e5",
+   4719
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-023.svg": [
+   "3e89b80298c8e94f",
+   4036
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-024.svg": [
+   "6ac722f96c2cd9a6",
+   5216
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-025.svg": [
+   "1832904d10bda0a0",
+   3174
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-026.svg": [
+   "b0c93a3aac3d75af",
+   4625
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-027.svg": [
+   "314511111749734a",
+   3874
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-028.svg": [
+   "edb5536d9f468e61",
+   2572
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-029.svg": [
+   "254ee8a4eb608649",
+   3915
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-030.svg": [
+   "334b7de8d2e657b6",
+   6116
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-031.svg": [
+   "bd15776729f076ad",
+   4207
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-032.svg": [
+   "eca79494f1a3e07f",
+   5208
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-033.svg": [
+   "082513f9b8dc928c",
+   3096
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-034.svg": [
+   "27f08deb0b27f537",
+   4526
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-035.svg": [
+   "835e613bca910cd8",
+   4208
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-036.svg": [
+   "9d44082bf618abb8",
+   2509
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-037.svg": [
+   "da9c1430dffb1a17",
+   3908
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-038.svg": [
+   "63da6fb5cd81b5ce",
+   4813
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-039.svg": [
+   "489dfc16f1faf025",
+   4148
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-040.svg": [
+   "2ccdd9f413c9340a",
+   5207
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-041.svg": [
+   "59ad969abec7471b",
+   3598
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-042.svg": [
+   "e516cdd697d497f4",
+   4690
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-043.svg": [
+   "538a728b31ac3ca2",
+   4810
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-044.svg": [
+   "247c68f86049114e",
+   2554
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-045.svg": [
+   "0fcf210b2d92c3aa",
+   4225
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-046.svg": [
+   "1a9eb11d9712f83d",
+   5822
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-047.svg": [
+   "fe490570a6bddb0d",
+   4158
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-048.svg": [
+   "e26cc6b65a804c21",
+   5261
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-049.svg": [
+   "6c93d4d8fea7bc7b",
+   3399
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-050.svg": [
+   "2b34881d6cfb1d76",
+   4612
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-051.svg": [
+   "226a487746616336",
+   4545
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-052.svg": [
+   "3e5cdee23002d773",
+   2557
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-053.svg": [
+   "9c61b078fd5bce4d",
+   4226
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-054.svg": [
+   "fa4c7507b3865319",
+   5314
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-055.svg": [
+   "3e5e0d973bbae6fc",
+   4081
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-056.svg": [
+   "dafd65492c4631df",
+   5249
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-057.svg": [
+   "347ea6d9123325f9",
+   3189
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-058.svg": [
+   "7600617740f06e27",
+   4925
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-059.svg": [
+   "b29a5c163dc8a660",
+   4835
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-060.svg": [
+   "fed38794618132da",
+   2619
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-061.svg": [
+   "c607b93d7851a7bc",
+   4258
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-062.svg": [
+   "a2bbf6919a89ca4e",
+   5509
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-063.svg": [
+   "742dd642cfcefce5",
+   4057
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-064.svg": [
+   "13a555f94618b8c8",
+   5247
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-065.svg": [
+   "e0b52c28e688caf2",
+   3184
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-066.svg": [
+   "1e98585081cb3815",
+   4668
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-067.svg": [
+   "491731e4e7cd52e4",
+   4122
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-068.svg": [
+   "1ab26613a2600c5e",
+   2589
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-069.svg": [
+   "674b8f42d5e5971a",
+   4303
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-070.svg": [
+   "8d1144568e049ac6",
+   5443
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-071.svg": [
+   "c6a309640d4e9cd6",
+   4157
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-072.svg": [
+   "c224180b64f3d544",
+   5285
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-073.svg": [
+   "c40282d93f23e313",
+   3397
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-074.svg": [
+   "e26d6694798a9e90",
+   4724
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-075.svg": [
+   "c09a0fbf708622a2",
+   4178
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-076.svg": [
+   "3963814fccbb2402",
+   2617
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-077.svg": [
+   "8eed8183abe70db3",
+   4315
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-078.svg": [
+   "c023a580d3e56f4c",
+   6072
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-079.svg": [
+   "09f89d277ccf65c2",
+   4158
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-080.svg": [
+   "2c61e06bb0d65234",
+   5268
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-081.svg": [
+   "917d453e22e6e522",
+   3301
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-082.svg": [
+   "73156ddb3621b0be",
+   4958
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-083.svg": [
+   "1bea66a60d0bb4a7",
+   4499
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-084.svg": [
+   "5b8c22baca14d0c5",
+   2592
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-085.svg": [
+   "17082fa3edfb5441",
+   4145
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-086.svg": [
+   "fc5f429d8af4bf1b",
+   6025
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-087.svg": [
+   "d057ad7f493e49da",
+   4206
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-088.svg": [
+   "d6eb2d291e0cbb0a",
+   5288
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-089.svg": [
+   "437652b5d12c97df",
+   3197
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-090.svg": [
+   "a34e8e454473132d",
+   4760
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-091.svg": [
+   "cf097d24d311f723",
+   5103
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-092.svg": [
+   "f4c91856d6d9a0e4",
+   2555
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-093.svg": [
+   "06ef1fa5df72f794",
+   3915
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-094.svg": [
+   "beb557c56512b67d",
+   4438
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-095.svg": [
+   "06c4669c5f5a431f",
+   4083
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-096.svg": [
+   "cd61c1ce0d60a9fb",
+   5204
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-097.svg": [
+   "885434b14804afb9",
+   3435
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-098.svg": [
+   "10caebf53b82487d",
+   4630
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-099.svg": [
+   "e918e746eeecb8df",
+   4708
+  ],
+  "assets/logic-puzzles-v1/svg/lp-09-100.svg": [
+   "9fc149d4740ad335",
+   2480
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-001.svg": [
+   "961a89c9c9bea8ab",
+   3340
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-002.svg": [
+   "3bf7780115cd70cc",
+   4594
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-003.svg": [
+   "09a01c9c286f2208",
+   5223
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-004.svg": [
+   "efe777ecab5613a9",
+   2669
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-005.svg": [
+   "fa6e6bd0212b2f82",
+   4568
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-006.svg": [
+   "c2918ec604c28737",
+   5851
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-007.svg": [
+   "659dbb3fa8170adb",
+   4499
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-008.svg": [
+   "1d8dd8d5b373f8da",
+   5802
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-009.svg": [
+   "d305f4844792d80a",
+   3189
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-010.svg": [
+   "22a91c9436636b7b",
+   4750
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-011.svg": [
+   "2a6f25f259f773b1",
+   4978
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-012.svg": [
+   "3fde955ce825bf0b",
+   2674
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-013.svg": [
+   "0dc16e7e3aaffa8e",
+   4334
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-014.svg": [
+   "2c3d0d15164276f8",
+   4749
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-015.svg": [
+   "1b778535d0988558",
+   4476
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-016.svg": [
+   "82b3355243de86a4",
+   5689
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-017.svg": [
+   "39c8bb45a692f562",
+   3199
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-018.svg": [
+   "60089a3230e570f8",
+   4403
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-019.svg": [
+   "9b6ee26db9ac3f5e",
+   4500
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-020.svg": [
+   "c0d61f95ab756bf0",
+   2673
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-021.svg": [
+   "62fa9e0c9b35370b",
+   4674
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-022.svg": [
+   "5743e88244dc1b20",
+   5488
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-023.svg": [
+   "e0d63238eae9aae8",
+   4498
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-024.svg": [
+   "c45098fb2a9c5afa",
+   5863
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-025.svg": [
+   "cc35746e185360fa",
+   3595
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-026.svg": [
+   "7a353a430adae438",
+   4406
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-027.svg": [
+   "1da0dbd7f1d11f59",
+   5791
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-028.svg": [
+   "ba4e33893b7aeb17",
+   2616
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-029.svg": [
+   "977bd32d474940b7",
+   4682
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-030.svg": [
+   "eb8954ca4144277d",
+   5083
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-031.svg": [
+   "70cdc7f513e7247f",
+   4498
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-032.svg": [
+   "b39d5f2665fb9b1c",
+   5948
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-033.svg": [
+   "1e52c93f473cdc14",
+   3590
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-034.svg": [
+   "a784a5b057307739",
+   4342
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-035.svg": [
+   "1471726dfab9c474",
+   3693
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-036.svg": [
+   "adf74c4436ea2662",
+   2682
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-037.svg": [
+   "38ca6a70370d60c0",
+   4330
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-038.svg": [
+   "58f8c112dd056af3",
+   4681
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-039.svg": [
+   "1b732fc73419cd66",
+   4460
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-040.svg": [
+   "728c883f914aad13",
+   5874
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-041.svg": [
+   "d6b6ca1cb9cdfb50",
+   3147
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-042.svg": [
+   "e15aa6ca25b872dc",
+   4585
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-043.svg": [
+   "7c77f7182444daf6",
+   3661
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-044.svg": [
+   "e20e7617a3443235",
+   2690
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-045.svg": [
+   "17962ea1562a8b45",
+   4452
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-046.svg": [
+   "c59b56e5dd7cbb2c",
+   5072
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-047.svg": [
+   "5c09744b04cacdb8",
+   4500
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-048.svg": [
+   "8869d4993e3a59f2",
+   5856
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-049.svg": [
+   "d73db7fd5c2b60ac",
+   3406
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-050.svg": [
+   "78cf19109b570938",
+   4457
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-051.svg": [
+   "26ed153f9960a500",
+   3694
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-052.svg": [
+   "4cb85b446a7633ce",
+   2689
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-053.svg": [
+   "e70db8f9791271c1",
+   4283
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-054.svg": [
+   "1ec036d716d4f6f6",
+   5577
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-055.svg": [
+   "8a4b249a2c9c16ee",
+   4416
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-056.svg": [
+   "1287b6d1b0650919",
+   6022
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-057.svg": [
+   "d80b8f2745881656",
+   3477
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-058.svg": [
+   "0e5eea57bdb254c9",
+   4517
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-059.svg": [
+   "1b727a7091fc8da3",
+   5565
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-060.svg": [
+   "b66a705d1fb095c6",
+   2730
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-061.svg": [
+   "57c3bffefe9e45d2",
+   4615
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-062.svg": [
+   "81ed7d15413d2573",
+   5783
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-063.svg": [
+   "7fcd00ac305e1af9",
+   4462
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-064.svg": [
+   "62879ddbcd311e27",
+   5787
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-065.svg": [
+   "91b8ccd213736637",
+   3299
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-066.svg": [
+   "34a3f4e05c5307ae",
+   4525
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-067.svg": [
+   "f9ad1591a61b1c6c",
+   4939
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-068.svg": [
+   "66020542af24d0d3",
+   2759
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-069.svg": [
+   "7333cc166d07671f",
+   4595
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-070.svg": [
+   "0b15cddb7e7bde27",
+   5935
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-071.svg": [
+   "d4d38d48b47432a1",
+   4508
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-072.svg": [
+   "441cfb87c4161a4b",
+   5769
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-073.svg": [
+   "c9b5568f658c56f1",
+   2981
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-074.svg": [
+   "073d892a0d872987",
+   4509
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-075.svg": [
+   "bfee3266383268a9",
+   5660
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-076.svg": [
+   "8da27f3982348087",
+   2780
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-077.svg": [
+   "45186d3e7fd841fc",
+   4203
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-078.svg": [
+   "37d57468c13bbbba",
+   4836
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-079.svg": [
+   "99d4f3e352faa58d",
+   4566
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-080.svg": [
+   "11333888782e3860",
+   6024
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-081.svg": [
+   "64c4ce0505fd1a6b",
+   3762
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-082.svg": [
+   "cf1717e46c2e503f",
+   4636
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-083.svg": [
+   "8ee8f5fee590aa46",
+   4643
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-084.svg": [
+   "6af1d7279753a718",
+   2761
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-085.svg": [
+   "55f8ade38c68f735",
+   4309
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-086.svg": [
+   "a0d3fd67e44e1fb4",
+   5669
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-087.svg": [
+   "6c8f27492711cf23",
+   4568
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-088.svg": [
+   "c3195aa1dd2f3bb6",
+   5798
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-089.svg": [
+   "d3e78997d522ec55",
+   3571
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-090.svg": [
+   "d2ef2648d2c95311",
+   4723
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-091.svg": [
+   "0444d6e85c454b21",
+   3842
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-092.svg": [
+   "4efd1271c3099b43",
+   2651
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-093.svg": [
+   "98ace513b19b1f6f",
+   4166
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-094.svg": [
+   "1bd1e050c55c46cb",
+   5041
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-095.svg": [
+   "f04f22ddb902df70",
+   4451
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-096.svg": [
+   "554dca7880abe6c5",
+   5873
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-097.svg": [
+   "7d66e2621677472e",
+   3605
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-098.svg": [
+   "a0a1e095345f61df",
+   4672
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-099.svg": [
+   "ed2eaf2695f4aaaf",
+   5217
+  ],
+  "assets/logic-puzzles-v1/svg/lp-10-100.svg": [
+   "ff60e9b998738174",
+   2818
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-001.svg": [
+   "06a10ea304d5c1d1",
+   3930
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-002.svg": [
+   "89d618d2b0769b63",
+   5739
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-003.svg": [
+   "da5a6173600a881e",
+   6335
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-004.svg": [
+   "72359ba8e7c2a564",
+   2797
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-005.svg": [
+   "acc9d72df7e93d05",
+   4590
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-006.svg": [
+   "5a0b02bae9c3fbc5",
+   5922
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-007.svg": [
+   "bf4421f37b5a5eda",
+   4766
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-008.svg": [
+   "77f43ced9e6fb1f9",
+   6135
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-009.svg": [
+   "248805daa84f97d1",
+   3523
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-010.svg": [
+   "7e55e26377821672",
+   6041
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-011.svg": [
+   "a1fc99f677ca608a",
+   5193
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-012.svg": [
+   "258dbbccd2b6d37e",
+   2857
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-013.svg": [
+   "4472b913eb6e06f9",
+   4958
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-014.svg": [
+   "c8609d15eda295b7",
+   5588
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-015.svg": [
+   "206ac793360f72a6",
+   4917
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-016.svg": [
+   "66a1cb0908d3d8a6",
+   5758
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-017.svg": [
+   "0c13e56fc290ce20",
+   3608
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-018.svg": [
+   "caf82637778f2627",
+   5806
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-019.svg": [
+   "d90e62e875583640",
+   5568
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-020.svg": [
+   "466d17aad75e87fe",
+   2682
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-021.svg": [
+   "ed274060b111ba32",
+   5022
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-022.svg": [
+   "a757f0bbcd34a71f",
+   5520
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-023.svg": [
+   "2b6e55c01e401491",
+   4867
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-024.svg": [
+   "3cddc009eb052545",
+   5782
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-025.svg": [
+   "5a717e126bb40fa0",
+   3881
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-026.svg": [
+   "c8e40d247461b125",
+   5580
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-027.svg": [
+   "d5b8bdc1380154a7",
+   4386
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-028.svg": [
+   "bcc5c99936ab9a6f",
+   2699
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-029.svg": [
+   "da62d6b8f3a24f37",
+   4959
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-030.svg": [
+   "13c1f0bfd007df4a",
+   6038
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-031.svg": [
+   "6915e9d3df5a5706",
+   4838
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-032.svg": [
+   "ef51b67c0e7b8e17",
+   5862
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-033.svg": [
+   "1da21208d381a3b2",
+   3732
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-034.svg": [
+   "6acd5f6154aeefe3",
+   5344
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-035.svg": [
+   "0603735c78a10156",
+   4992
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-036.svg": [
+   "ba66e9550333f4ff",
+   2736
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-037.svg": [
+   "eb4c4363a726f98f",
+   4744
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-038.svg": [
+   "1def00af53b7796f",
+   5853
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-039.svg": [
+   "5a0ee06c70f33a56",
+   4771
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-040.svg": [
+   "6734272cf02342c4",
+   5866
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-041.svg": [
+   "369ed19fcaec92bd",
+   3663
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-042.svg": [
+   "238e8dd8948b96b2",
+   5792
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-043.svg": [
+   "3ddee380d4287a1b",
+   4123
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-044.svg": [
+   "9eb070b0c1e779c7",
+   2687
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-045.svg": [
+   "86622568299c993e",
+   4612
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-046.svg": [
+   "9b388811e0ba5e1e",
+   6327
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-047.svg": [
+   "987c91aa1e4e3ff5",
+   4765
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-048.svg": [
+   "2dbaad450374c0de",
+   5933
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-049.svg": [
+   "b2abb1d33ce0f04e",
+   3605
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-050.svg": [
+   "0b3ae8686c0d5dd9",
+   5657
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-051.svg": [
+   "378c7bb3bb7456a3",
+   5077
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-052.svg": [
+   "4395554ccaab2c72",
+   2695
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-053.svg": [
+   "c020b19687cf2c32",
+   4677
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-054.svg": [
+   "63177c824da2b590",
+   4845
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-055.svg": [
+   "0d4262becfc28fe6",
+   4819
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-056.svg": [
+   "f96775459c9bf8b5",
+   5605
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-057.svg": [
+   "04cdd6a51f13f4d0",
+   3952
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-058.svg": [
+   "597d4e822af9eba7",
+   5641
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-059.svg": [
+   "20737442b631530b",
+   5091
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-060.svg": [
+   "7bd427482d29d44f",
+   2838
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-061.svg": [
+   "89a5310a9d6d508b",
+   4565
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-062.svg": [
+   "fcca24605ea9f45e",
+   5520
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-063.svg": [
+   "8fa8a927a9e55992",
+   4773
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-064.svg": [
+   "8d4ec1372386239c",
+   6137
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-065.svg": [
+   "46ae54cd80f7d87c",
+   4128
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-066.svg": [
+   "3e5dcb454780b994",
+   5559
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-067.svg": [
+   "f23c107d5c5a82be",
+   5331
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-068.svg": [
+   "b15f180b28857f47",
+   2745
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-069.svg": [
+   "6ed661e24ed3e51a",
+   4586
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-070.svg": [
+   "8057e5b2631e274e",
+   5488
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-071.svg": [
+   "4a966bed482f1012",
+   4867
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-072.svg": [
+   "5691e97fac49e784",
+   5837
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-073.svg": [
+   "2bb1a4082cfa5a5f",
+   3577
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-074.svg": [
+   "02131f7ed38d488e",
+   5847
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-075.svg": [
+   "68fb21b19365dbd8",
+   6022
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-076.svg": [
+   "a206e0652e0f8168",
+   2731
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-077.svg": [
+   "e9f3fe3d4715f345",
+   4566
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-078.svg": [
+   "1e67d6a1734083c5",
+   5122
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-079.svg": [
+   "785990d57cfdd86b",
+   4727
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-080.svg": [
+   "ab68f81617e4bcac",
+   5905
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-081.svg": [
+   "bfd563bf37c41299",
+   3956
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-082.svg": [
+   "2bc1348dd9b3af65",
+   5620
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-083.svg": [
+   "89edf66507a23493",
+   5372
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-084.svg": [
+   "36a12535071741fc",
+   2835
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-085.svg": [
+   "f8b8057de47863c6",
+   4347
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-086.svg": [
+   "7bd76a3f6adbefe8",
+   6623
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-087.svg": [
+   "15473d45bd3c1ec1",
+   4822
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-088.svg": [
+   "738d12a929a3250f",
+   5700
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-089.svg": [
+   "544ad47092156357",
+   3952
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-090.svg": [
+   "1b0e54918d1e81cc",
+   5552
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-091.svg": [
+   "232df50dad4f0749",
+   5907
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-092.svg": [
+   "401cc8d225202540",
+   2799
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-093.svg": [
+   "d6e51c236c6bf32d",
+   4543
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-094.svg": [
+   "2a4bc0023a8b4d35",
+   5920
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-095.svg": [
+   "75bb3d02bf8de293",
+   4824
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-096.svg": [
+   "aec187e4bbcf1c16",
+   5845
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-097.svg": [
+   "a3ef156df6120196",
+   3700
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-098.svg": [
+   "ca85f01b1a802b0e",
+   5888
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-099.svg": [
+   "f43e707f99ee805f",
+   4373
+  ],
+  "assets/logic-puzzles-v1/svg/lp-11-100.svg": [
+   "4369bb32f3bf3a31",
+   2744
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-001.svg": [
+   "42041bfcaf293465",
+   4013
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-002.svg": [
+   "a3fbd650cf7260b8",
+   5438
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-003.svg": [
+   "5d7ab139e9284484",
+   4951
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-004.svg": [
+   "4c7ad4b5cd177fc5",
+   2820
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-005.svg": [
+   "fc8d0b6844f8a470",
+   5010
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-006.svg": [
+   "bc22d6637c176dd8",
+   5853
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-007.svg": [
+   "eb51f86e7f1d12e8",
+   5234
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-008.svg": [
+   "9015b81816b85715",
+   6223
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-009.svg": [
+   "2bc2d8c1f5f3ee00",
+   3623
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-010.svg": [
+   "df7fa4912dc20672",
+   5326
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-011.svg": [
+   "45d8e43e0b3e5cfd",
+   4392
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-012.svg": [
+   "0bf6c46bba0da2f5",
+   2840
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-013.svg": [
+   "27dcabe489678469",
+   5162
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-014.svg": [
+   "fee627b0f9fd217a",
+   6747
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-015.svg": [
+   "9001119684a497f1",
+   5169
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-016.svg": [
+   "986243f383b77a29",
+   6123
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-017.svg": [
+   "d2f5def084667be3",
+   3708
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-018.svg": [
+   "bb601243248c9dd7",
+   5597
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-019.svg": [
+   "57fe9052618e6875",
+   5553
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-020.svg": [
+   "23dbeb091c107f7f",
+   2803
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-021.svg": [
+   "0cba59b1f0ec71c5",
+   4877
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-022.svg": [
+   "006607e75e240192",
+   6290
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-023.svg": [
+   "76d2d8d44929d73e",
+   5167
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-024.svg": [
+   "f50c29609426c03c",
+   6297
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-025.svg": [
+   "007b8c2bfdafbd27",
+   3912
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-026.svg": [
+   "53be4f65c7f08bbd",
+   5668
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-027.svg": [
+   "114b104cc740013b",
+   5477
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-028.svg": [
+   "8ced9da4a8561a3f",
+   2825
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-029.svg": [
+   "22614bea54ff74c0",
+   5026
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-030.svg": [
+   "f7797ff7bafb45b6",
+   6038
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-031.svg": [
+   "a8f8e6bb9faf5184",
+   5165
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-032.svg": [
+   "0fa45dbca49a83e4",
+   6245
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-033.svg": [
+   "5f0a2c44228badf4",
+   4014
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-034.svg": [
+   "d0485551e7c4a7a1",
+   5828
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-035.svg": [
+   "54939152fcc4aa97",
+   6019
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-036.svg": [
+   "9bcc5d13f97f0074",
+   2800
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-037.svg": [
+   "5591fcc326d46959",
+   4821
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-038.svg": [
+   "947f67651ba36cb0",
+   6231
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-039.svg": [
+   "7d9a0cb799781887",
+   5218
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-040.svg": [
+   "e4ebc3decfffa2bc",
+   6152
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-041.svg": [
+   "e597b6b26836385e",
+   3766
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-042.svg": [
+   "f79524227bbef24b",
+   5409
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-043.svg": [
+   "03933a7fec7cfb49",
+   4495
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-044.svg": [
+   "3fbe3165499219c1",
+   2921
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-045.svg": [
+   "fe09d16cd946046c",
+   5144
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-046.svg": [
+   "4ad06fb1b336eb92",
+   6761
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-047.svg": [
+   "d04a570de7aae4c5",
+   5236
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-048.svg": [
+   "72c16a696cae389b",
+   6220
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-049.svg": [
+   "beb9e18ac004afac",
+   3592
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-050.svg": [
+   "0ec244310e696b72",
+   5836
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-051.svg": [
+   "95b09281132762af",
+   5385
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-052.svg": [
+   "04dce4b18371e305",
+   2803
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-053.svg": [
+   "a0a14955b22ed766",
+   5229
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-054.svg": [
+   "100416a107c605e4",
+   6716
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-055.svg": [
+   "f4032575a70b39e6",
+   5234
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-056.svg": [
+   "1438cdaaa894a35f",
+   6216
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-057.svg": [
+   "a31b92e6b9986cef",
+   3856
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-058.svg": [
+   "f58a789942afc27e",
+   5336
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-059.svg": [
+   "4e06bda2855f31ec",
+   5448
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-060.svg": [
+   "e3ed52e1f084b7fa",
+   2827
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-061.svg": [
+   "92233d2506984251",
+   4685
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-062.svg": [
+   "25e0cddef6b5c073",
+   6876
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-063.svg": [
+   "6eb09babc5107f7b",
+   5159
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-064.svg": [
+   "5d531696f1153191",
+   6345
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-065.svg": [
+   "b5af46d923f1ce3b",
+   3931
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-066.svg": [
+   "112e9c0d27f9f367",
+   5524
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-067.svg": [
+   "b1b9c9b5339b53ab",
+   5190
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-068.svg": [
+   "c1a1cce3bdc4c8b1",
+   2734
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-069.svg": [
+   "5c15318295e2dc91",
+   4776
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-070.svg": [
+   "0ff2fdacf6c50a78",
+   5980
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-071.svg": [
+   "71f53b600a0c2573",
+   5124
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-072.svg": [
+   "df1d4420a8988e68",
+   6142
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-073.svg": [
+   "e359071b5e66db85",
+   3794
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-074.svg": [
+   "776c00a8b56554a9",
+   5948
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-075.svg": [
+   "3892e6aebad35dd5",
+   4224
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-076.svg": [
+   "b6d2d4ab1bd4d6d4",
+   2746
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-077.svg": [
+   "bcb99a1e7b5fe3c5",
+   4649
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-078.svg": [
+   "55e1071a1f0b7137",
+   5522
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-079.svg": [
+   "8bd64292b7c730b2",
+   5186
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-080.svg": [
+   "564d4455b84e8b6b",
+   6189
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-081.svg": [
+   "face84b7af347a5b",
+   3521
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-082.svg": [
+   "04127fec0f41c01b",
+   5819
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-083.svg": [
+   "73abb679ec644810",
+   4168
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-084.svg": [
+   "326ab96796828bbd",
+   2928
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-085.svg": [
+   "61cf8dd45e147bed",
+   5098
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-086.svg": [
+   "01ae0254d4f5b721",
+   6050
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-087.svg": [
+   "a74f9a92bf4727a7",
+   5186
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-088.svg": [
+   "970cb79bf5c4db96",
+   6229
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-089.svg": [
+   "31e2f6ea7746cd1e",
+   3890
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-090.svg": [
+   "655da5c6152d53bf",
+   5925
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-091.svg": [
+   "1601c90c01a5ca1d",
+   4352
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-092.svg": [
+   "51520f26630cbdca",
+   2800
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-093.svg": [
+   "454dfffe4bce80e9",
+   5017
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-094.svg": [
+   "db972d63d257dd36",
+   6759
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-095.svg": [
+   "e004dc8ece5e51f0",
+   5234
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-096.svg": [
+   "000ab782a3ab8584",
+   6114
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-097.svg": [
+   "53b04db3f91ab347",
+   3535
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-098.svg": [
+   "b4ac8e10705afff2",
+   5796
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-099.svg": [
+   "153e603e544cb645",
+   4140
+  ],
+  "assets/logic-puzzles-v1/svg/lp-12-100.svg": [
+   "52cd1799888da6d3",
+   2876
   ],
   "assets/models/adult-man-512.glb": [
    "951e88d622fda3c2",
@@ -5585,19 +8921,19 @@
    5534
   ],
   "assets/progress-board-v1/src/integration.mjs": [
-   "aae6190219088ddd",
+   "11eae2b0d5785806",
    4801
   ],
   "assets/progress-board-v1/src/progress.mjs": [
-   "5da93fe1f6a12ec1",
+   "578dea98bc090ba0",
    10336
   ],
   "assets/progress-board-v1/src/store.mjs": [
-   "9e9de37e98df4412",
+   "36732e0e1ac16c8c",
    2793
   ],
   "assets/progress-board-v1/src/view.mjs": [
-   "cd919977ad249e18",
+   "0b8a88787683f493",
    16894
   ],
   "assets/racing-audio-v2/engine-high.mp3": [
@@ -6548,6 +9884,30 @@
    "40faad642c60d5a2",
    2508
   ],
+  "assets/render-quality-games-v1/profiles.mjs": [
+   "69a97cbe941199d3",
+   1761
+  ],
+  "assets/render-quality-games-v1/render-quality.mjs": [
+   "ea02726b4bd833d1",
+   3111
+  ],
+  "assets/render-quality-v1/aa.mjs": [
+   "66270852e8f35ca9",
+   4930
+  ],
+  "assets/render-quality-v1/contrast.mjs": [
+   "3b13f8040d093eb5",
+   3097
+  ],
+  "assets/render-quality-v1/profiles.mjs": [
+   "66b2815164223b18",
+   2173
+  ],
+  "assets/render-quality-v1/render-quality.mjs": [
+   "444ddb576aa3de20",
+   11330
+  ],
   "assets/soccer-realism/turf-albedo-1k.jpg": [
    "72761bb3c2461114",
    356383
@@ -6879,6 +10239,282 @@
   "assets/soccer-v9/clips.json": [
    "27d622586eee9fae",
    361053
+  ],
+  "assets/sticker-album-v1/achievements.json": [
+   "51b22d0bd2ac2c78",
+   37199
+  ],
+  "assets/sticker-album-v1/animation.css": [
+   "5fe90dfe64a4b7b3",
+   468
+  ],
+  "assets/sticker-album-v1/eligibility.mjs": [
+   "abcea0f0d2cdb2f2",
+   2014
+  ],
+  "assets/sticker-album-v1/pages/basketball.svg": [
+   "9dbbbd32ca18c260",
+   12564
+  ],
+  "assets/sticker-album-v1/pages/farm-city.svg": [
+   "c65361f7e9ce287e",
+   12831
+  ],
+  "assets/sticker-album-v1/pages/racing.svg": [
+   "fd17e5f065d85811",
+   12947
+  ],
+  "assets/sticker-album-v1/pages/soccer.svg": [
+   "d440ab5f95d3b648",
+   12967
+  ],
+  "assets/sticker-album-v1/pages/space.svg": [
+   "ff9d8b132e696e54",
+   13378
+  ],
+  "assets/sticker-album-v1/pages/tennis.svg": [
+   "0ddb571faa2fcf9a",
+   14694
+  ],
+  "assets/sticker-album-v1/stickers/basketball/ball.svg": [
+   "c29ce36845b8aad3",
+   2006
+  ],
+  "assets/sticker-album-v1/stickers/basketball/bottle.svg": [
+   "ac4d557ac7822672",
+   1650
+  ],
+  "assets/sticker-album-v1/stickers/basketball/court.svg": [
+   "0cc4ce907a32e6fa",
+   1610
+  ],
+  "assets/sticker-album-v1/stickers/basketball/cup.svg": [
+   "3f337fa46379d28d",
+   2490
+  ],
+  "assets/sticker-album-v1/stickers/basketball/high-top.svg": [
+   "aaffc0935db89525",
+   1611
+  ],
+  "assets/sticker-album-v1/stickers/basketball/hoop.svg": [
+   "008924203812e7b6",
+   1663
+  ],
+  "assets/sticker-album-v1/stickers/basketball/jersey.svg": [
+   "568c5c900a0f8d6e",
+   1584
+  ],
+  "assets/sticker-album-v1/stickers/basketball/pennant.svg": [
+   "17b6aea07bd91fbc",
+   1764
+  ],
+  "assets/sticker-album-v1/stickers/basketball/rebound.svg": [
+   "e340265f117bd09b",
+   2276
+  ],
+  "assets/sticker-album-v1/stickers/basketball/shot-arc.svg": [
+   "d983e622d49daaaa",
+   1797
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/delivery-truck.svg": [
+   "4278f0a19e61de53",
+   1728
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/first-home.svg": [
+   "b6f682af3efe40cf",
+   1642
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/harbor-market.svg": [
+   "18bf2991cf02c45d",
+   2299
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/harvest-basket.svg": [
+   "2f1018128c99b65c",
+   1725
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/orchard.svg": [
+   "dcf336dc0954977f",
+   2223
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/schoolhouse.svg": [
+   "ff93752af5fd1f4a",
+   1686
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/seedling.svg": [
+   "3408b47b71775fdb",
+   1696
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/water-tower.svg": [
+   "59af0eb272ed6dd1",
+   2178
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/wheelbarrow.svg": [
+   "dc487711e075768a",
+   1624
+  ],
+  "assets/sticker-album-v1/stickers/farm-city/windmill.svg": [
+   "00c7322c02ac0c37",
+   1603
+  ],
+  "assets/sticker-album-v1/stickers/racing/circuit.svg": [
+   "63afb0e440df33cd",
+   1824
+  ],
+  "assets/sticker-album-v1/stickers/racing/dial.svg": [
+   "a83206fab53df8ac",
+   1662
+  ],
+  "assets/sticker-album-v1/stickers/racing/finish-flag.svg": [
+   "bf2088dd2fce8800",
+   1714
+  ],
+  "assets/sticker-album-v1/stickers/racing/helmet.svg": [
+   "0707b8819ba579a0",
+   1641
+  ],
+  "assets/sticker-album-v1/stickers/racing/kart.svg": [
+   "5646df4a2c82a340",
+   1717
+  ],
+  "assets/sticker-album-v1/stickers/racing/pit-jack.svg": [
+   "ead641bd7ca3d50e",
+   1643
+  ],
+  "assets/sticker-album-v1/stickers/racing/podium.svg": [
+   "727f0b875bdb5cd0",
+   2273
+  ],
+  "assets/sticker-album-v1/stickers/racing/rally-car.svg": [
+   "8f7e859814d9708b",
+   1817
+  ],
+  "assets/sticker-album-v1/stickers/racing/start-lights.svg": [
+   "0f9fe06624192880",
+   2150
+  ],
+  "assets/sticker-album-v1/stickers/racing/tire.svg": [
+   "16819b9db7144d55",
+   2245
+  ],
+  "assets/sticker-album-v1/stickers/soccer/armband.svg": [
+   "1f5e6d2c533f5aa8",
+   1573
+  ],
+  "assets/sticker-album-v1/stickers/soccer/ball.svg": [
+   "4b05c0d1976e8f37",
+   2166
+  ],
+  "assets/sticker-album-v1/stickers/soccer/boot.svg": [
+   "ba806233c72ce8cf",
+   1594
+  ],
+  "assets/sticker-album-v1/stickers/soccer/cones.svg": [
+   "fe1f68a606eda17c",
+   1557
+  ],
+  "assets/sticker-album-v1/stickers/soccer/corner-flag.svg": [
+   "6e40716f6d4c47e8",
+   2017
+  ],
+  "assets/sticker-album-v1/stickers/soccer/cup.svg": [
+   "047061ec838be22a",
+   2388
+  ],
+  "assets/sticker-album-v1/stickers/soccer/glove.svg": [
+   "9d9550c720783c22",
+   1591
+  ],
+  "assets/sticker-album-v1/stickers/soccer/goal.svg": [
+   "7564eab29ee40a7e",
+   2054
+  ],
+  "assets/sticker-album-v1/stickers/soccer/pitch.svg": [
+   "92c86bc5f84667a4",
+   1610
+  ],
+  "assets/sticker-album-v1/stickers/soccer/whistle.svg": [
+   "dc214fe5f8658e04",
+   2178
+  ],
+  "assets/sticker-album-v1/stickers/space/capsule.svg": [
+   "1ca3f46bad7dd5e6",
+   2137
+  ],
+  "assets/sticker-album-v1/stickers/space/dish.svg": [
+   "27718af3b7f21959",
+   1590
+  ],
+  "assets/sticker-album-v1/stickers/space/galaxy.svg": [
+   "ea13d749a77aa8d9",
+   2313
+  ],
+  "assets/sticker-album-v1/stickers/space/helmet.svg": [
+   "1ad2c93daf4faac2",
+   1682
+  ],
+  "assets/sticker-album-v1/stickers/space/lander.svg": [
+   "4f0cf99506542906",
+   1567
+  ],
+  "assets/sticker-album-v1/stickers/space/meteor.svg": [
+   "d0df9ee8c0ce489d",
+   1609
+  ],
+  "assets/sticker-album-v1/stickers/space/ring-planet.svg": [
+   "29286962f3ac7794",
+   1734
+  ],
+  "assets/sticker-album-v1/stickers/space/rover.svg": [
+   "37f6290661d84122",
+   1833
+  ],
+  "assets/sticker-album-v1/stickers/space/satellite.svg": [
+   "1d282ad1ac632365",
+   1880
+  ],
+  "assets/sticker-album-v1/stickers/space/station.svg": [
+   "44d883def52efa7e",
+   2581
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball-can.svg": [
+   "ce49baff2012e800",
+   1855
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball-cart.svg": [
+   "44cf1c1efedccac7",
+   2350
+  ],
+  "assets/sticker-album-v1/stickers/tennis/ball.svg": [
+   "35f1d406d7011b4b",
+   2086
+  ],
+  "assets/sticker-album-v1/stickers/tennis/court.svg": [
+   "c605ac8d49b1ddae",
+   1541
+  ],
+  "assets/sticker-album-v1/stickers/tennis/cup.svg": [
+   "9ae224c5f2d757c4",
+   2741
+  ],
+  "assets/sticker-album-v1/stickers/tennis/doubles.svg": [
+   "ada7093db639cae5",
+   2801
+  ],
+  "assets/sticker-album-v1/stickers/tennis/net.svg": [
+   "73c387c7487b8346",
+   1891
+  ],
+  "assets/sticker-album-v1/stickers/tennis/racket.svg": [
+   "49645ac56fc428f2",
+   1820
+  ],
+  "assets/sticker-album-v1/stickers/tennis/towel.svg": [
+   "ab76b9cbfc031720",
+   1673
+  ],
+  "assets/sticker-album-v1/stickers/tennis/visor.svg": [
+   "ac782e2843b5d7f1",
+   1527
   ],
   "assets/tennis-callouts-rec/net-1.mp3": [
    "f28646c753fa7cff",
@@ -8613,7 +12249,7 @@
    1389
   ],
   "engine/city-depth.mjs": [
-   "296fa92ef1485a73",
+   "78f826c0448461f8",
    9259
   ],
   "engine/city-hall.mjs": [
@@ -8621,23 +12257,23 @@
    1618
   ],
   "engine/city-management.mjs": [
-   "3aee1a1356b5527e",
+   "28c7fc47cff43af5",
    14412
   ],
   "engine/city-runtime.mjs": [
-   "676fdaee662387a6",
+   "f15574c2280708ca",
    4056
   ],
   "engine/city-sites.mjs": [
-   "36baa7adf187794e",
+   "d05b495f686eea67",
    6043
   ],
   "engine/economy.mjs": [
-   "9d06d442d3aa8a6d",
+   "644b76c565a6f1f0",
    3804
   ],
   "engine/engine.mjs": [
-   "0849287284d0c4f5",
+   "c7e9782ec04d9f20",
    46165
   ],
   "engine/episodes.mjs": [
@@ -8649,27 +12285,27 @@
    499
   ],
   "engine/load-data.mjs": [
-   "a19f29e447ed5b7c",
+   "1aee8c1de6ebb277",
    2939
   ],
   "engine/metrics.mjs": [
-   "064b71837d955c2d",
+   "fe4a2b8bf4f1f582",
    4146
   ],
   "engine/paths.mjs": [
-   "64050b7b9dd00f0f",
+   "119b07a60c4ce990",
    2081
   ],
   "engine/persistence.mjs": [
-   "a36702a150200cf7",
+   "676482e8e405f69c",
    30048
   ],
   "engine/placement-help.mjs": [
-   "00634087be5350ba",
+   "6f37fe2cfe6a76e6",
    2501
   ],
   "engine/ready-plots.mjs": [
-   "d93538d542318b04",
+   "6fead85a5fdb072b",
    16721
   ],
   "engine/registry.mjs": [
@@ -8677,11 +12313,11 @@
    2810
   ],
   "engine/rules.mjs": [
-   "ffc65ab7dade1dc1",
+   "e0c16d45e96e6734",
    5975
   ],
   "engine/save-guard.mjs": [
-   "f9520cf724833554",
+   "3bd0f1e608c83e58",
    13124
   ],
   "episodes/example-first-visit.json": [
@@ -8697,19 +12333,19 @@
    364
   ],
   "extensions/alien-defense.mjs": [
-   "5d3378d157dbf25b",
+   "4278350731760dc0",
    867
   ],
   "extensions/alpine-rush.mjs": [
-   "e24ebf47dd1d9f79",
+   "08bc501d2fb950a1",
    760
   ],
   "extensions/boar-defense.mjs": [
-   "8214896f478603ef",
+   "5ffbd1032e0a741a",
    415
   ],
   "extensions/catch-criminal.mjs": [
-   "e01402db212afc5f",
+   "78425343e556e647",
    2198
   ],
   "extensions/example-building.mjs": [
@@ -8733,35 +12369,35 @@
    93
   ],
   "extensions/fire-rescue.mjs": [
-   "1ab2c9b28a2016e8",
+   "21c8f57ef064170a",
    521
   ],
   "extensions/island-events.mjs": [
-   "e18d86bc162d9ff5",
+   "f211e50bdbeea514",
    759
   ],
   "extensions/naval-duel.mjs": [
-   "5568c775320a7151",
+   "82cc504165b9026b",
    512
   ],
   "extensions/racing.mjs": [
-   "9fcbf24194b13c04",
+   "60d53df36876d04c",
    519
   ],
   "extensions/soccer.mjs": [
-   "913a58f8af20e7cd",
+   "5f3208111cda4d3b",
    414
   ],
   "extensions/street-slam.mjs": [
-   "b8be0a06ce661704",
+   "7106bfbfb3e1e761",
    569
   ],
   "extensions/tennis.mjs": [
-   "a78f0d44d3c28f7d",
+   "0cc00c6f4ce7f9e1",
    400
   ],
   "index.html": [
-   "0e6672a4698158d5",
+   "2eb0f2c6b126d596",
    2846
   ],
   "kid-ux.mjs": [
@@ -8777,7 +12413,7 @@
    8214
   ],
   "learning/interface.mjs": [
-   "35fc09403f719162",
+   "016b28143d419055",
    31860
   ],
   "learning/learning.css": [
@@ -8785,11 +12421,11 @@
    10071
   ],
   "learning/questions.mjs": [
-   "a829b3e70fc1bc3b",
+   "2bcfe382838ff015",
    20766
   ],
   "learning/runtime.mjs": [
-   "2b3489471743d869",
+   "fc3e91ec2681c69b",
    4065
   ],
   "learning/spoken-copy.mjs": [
@@ -8809,7 +12445,7 @@
    716
   ],
   "minigames/adaptive-ease.mjs": [
-   "253d445236c07728",
+   "579ee9c1a52d15d6",
    6133
   ],
   "minigames/alien-assets.mjs": [
@@ -8829,7 +12465,7 @@
    6082
   ],
   "minigames/alien-flight-model.mjs": [
-   "42973e0d65f88398",
+   "ad7ad96e447b6f4c",
    54373
   ],
   "minigames/alien-hull.mjs": [
@@ -8853,11 +12489,11 @@
    5313
   ],
   "minigames/alien-session.mjs": [
-   "12e074501a8e2506",
+   "7e7af6454cd34960",
    23358
   ],
   "minigames/alien-ui.mjs": [
-   "f4417b22ebd96f21",
+   "62865259b0375a4b",
    6145
   ],
   "minigames/alien-v10-draw.mjs": [
@@ -8885,11 +12521,11 @@
    2016
   ],
   "minigames/alien-v13.mjs": [
-   "cf81b5ef423c7f04",
+   "5b0021688eff7116",
    1415
   ],
   "minigames/alien-v14-draw.mjs": [
-   "563a875619823b96",
+   "bcb4724bd51e05cf",
    2658
   ],
   "minigames/alien-v14.mjs": [
@@ -8897,7 +12533,7 @@
    1895
   ],
   "minigames/alien-v15-audio.mjs": [
-   "1d981e1242b4003d",
+   "64082eaca267eb8d",
    1908
   ],
   "minigames/alien-v15.mjs": [
@@ -8905,11 +12541,11 @@
    7436
   ],
   "minigames/alien-v23-draw.mjs": [
-   "ed2a67ed88736109",
+   "ce818a26acabd80a",
    1496
   ],
   "minigames/alien-v23-ui.mjs": [
-   "808ee5eb05219fb6",
+   "7b1382173a3414d5",
    6309
   ],
   "minigames/alien-v23.css": [
@@ -8921,11 +12557,11 @@
    5427
   ],
   "minigames/alien-v24-audio.mjs": [
-   "37da04a83aa6427c",
+   "330919042c7eb11b",
    2498
   ],
   "minigames/alien-v24-draw.mjs": [
-   "583b2342289706a8",
+   "d79a26584a7c3654",
    4511
   ],
   "minigames/alien-v24.css": [
@@ -8949,15 +12585,15 @@
    6626
   ],
   "minigames/alien-v25-audio.mjs": [
-   "96d9419ab2bcb19b",
+   "5e71166d739e5e51",
    6610
   ],
   "minigames/alien-v25-draw.mjs": [
-   "84eabea28a531dd7",
+   "168ca42fcb785fb5",
    9008
   ],
   "minigames/alien-v25-ui.mjs": [
-   "8494a8fb5c659d45",
+   "e93c839c0a02ba79",
    4986
   ],
   "minigames/alien-v25.css": [
@@ -8965,7 +12601,7 @@
    4853
   ],
   "minigames/alien-v25.mjs": [
-   "e3a0e40f0390887c",
+   "1f7b1d148c692ff9",
    4890
   ],
   "minigames/alien-v7.mjs": [
@@ -8977,15 +12613,15 @@
    840
   ],
   "minigames/alien-view.mjs": [
-   "19b7cb6f87a8155f",
-   12359
+   "079d0c4313980987",
+   12649
   ],
   "minigames/alien.css": [
    "219caa3ccee23f3d",
    15027
   ],
   "minigames/aliens.mjs": [
-   "acf6523e867c467c",
+   "270ed6bbf46e5cc2",
    5952
   ],
   "minigames/alpine-arrows.mjs": [
@@ -8993,7 +12629,7 @@
    1702
   ],
   "minigames/alpine-art.mjs": [
-   "1a1267a142daf39d",
+   "86003428fc5689d0",
    9839
   ],
   "minigames/alpine-audio.mjs": [
@@ -9033,7 +12669,7 @@
    2459
   ],
   "minigames/alpine-engine.mjs": [
-   "21f5764790db9da1",
+   "0ee50946e9bcc48f",
    49116
   ],
   "minigames/alpine-env.mjs": [
@@ -9049,7 +12685,7 @@
    4427
   ],
   "minigames/alpine-fir.mjs": [
-   "3136b65865d1acc2",
+   "0944a402f41a381b",
    6946
   ],
   "minigames/alpine-hud.mjs": [
@@ -9065,23 +12701,23 @@
    4903
   ],
   "minigames/alpine-league-island.mjs": [
-   "8105235fcc8b9de3",
+   "1500c619193d9b3e",
    6131
   ],
   "minigames/alpine-league-look.mjs": [
-   "acf2510f56071261",
+   "ac8f7145ee00cacd",
    16239
   ],
   "minigames/alpine-league-result.mjs": [
-   "a6723542530c1dd0",
+   "35a39e15e655b2ed",
    2121
   ],
   "minigames/alpine-league-stages.mjs": [
-   "0480bf561f92cbe6",
+   "dee9d80426e5411d",
    14897
   ],
   "minigames/alpine-league-store.mjs": [
-   "b76c1ecf20d7f222",
+   "dd046bf4105c00d8",
    2268
   ],
   "minigames/alpine-league-theme.mjs": [
@@ -9105,23 +12741,23 @@
    1387
   ],
   "minigames/alpine-records.mjs": [
-   "34df6b274ccc9ae8",
+   "d358921249a6e843",
    5786
   ],
   "minigames/alpine-result.mjs": [
-   "813f5c4b726f9a3e",
+   "dabc367174e1d5fd",
    3042
   ],
   "minigames/alpine-runner-engine.mjs": [
-   "765a0e459bd736cf",
-   9554
+   "691123a825276075",
+   9865
   ],
   "minigames/alpine-runner-generator/generate.mjs": [
-   "eb3349686389370a",
+   "16c84b310b04e17e",
    6685
   ],
   "minigames/alpine-runner-generator/index.mjs": [
-   "9ea94ac6e3469686",
+   "b2f887e1eff1b0dd",
    342
   ],
   "minigames/alpine-runner-generator/profiles.mjs": [
@@ -9129,7 +12765,7 @@
    4788
   ],
   "minigames/alpine-runner-generator/validate.mjs": [
-   "0a45a42349ccdc93",
+   "7602cb8cc8747c7e",
    12123
   ],
   "minigames/alpine-runner-rules.mjs": [
@@ -9137,16 +12773,16 @@
    2949
   ],
   "minigames/alpine-runner-session.mjs": [
-   "20d88d64d6d273cd",
+   "7be768354239b22a",
    15885
   ],
   "minigames/alpine-runner-themes.mjs": [
-   "0dfa1a979d87487b",
+   "f9c051fd390a2ec0",
    13377
   ],
   "minigames/alpine-runner-view.mjs": [
-   "a20a6b9b9ad05998",
-   22795
+   "34f7f6a9ae1e9d69",
+   23101
   ],
   "minigames/alpine-runner-weather.mjs": [
    "741898f58bdfa243",
@@ -9165,7 +12801,7 @@
    1173
   ],
   "minigames/alpine-session.mjs": [
-   "4534cdb824627986",
+   "ed5ec2599514e751",
    43218
   ],
   "minigames/alpine-start-lights.css": [
@@ -9181,7 +12817,7 @@
    2540
   ],
   "minigames/alpine-track.mjs": [
-   "1d7f86fdbf7d8de2",
+   "aa70d39a5d46a6f7",
    23327
   ],
   "minigames/alpine-v241.css": [
@@ -9201,8 +12837,8 @@
    16194
   ],
   "minigames/alpine-view.mjs": [
-   "39f31f953d65ffa1",
-   74883
+   "467d41004253c41c",
+   75203
   ],
   "minigames/alpine.css": [
    "3e75567d65a82b67",
@@ -9213,7 +12849,7 @@
    12825
   ],
   "minigames/athlete-body-v2.mjs": [
-   "633017019aae3ac7",
+   "3b95244b3091a6ca",
    9731
   ],
   "minigames/athlete-body-v22.mjs": [
@@ -9221,7 +12857,7 @@
    16929
   ],
   "minigames/athlete-body-v3.mjs": [
-   "f8dd4b2c0a002cd0",
+   "876d6aa26542c0bb",
    9641
   ],
   "minigames/athlete-body.mjs": [
@@ -9235,6 +12871,18 @@
   "minigames/athletes-gait.mjs": [
    "2d67d7817fe5bfed",
    10747
+  ],
+  "minigames/ball-feel-atlas.mjs": [
+   "89b798ec092575bf",
+   1319
+  ],
+  "minigames/ball-feel-nets.mjs": [
+   "8c42856f3f7e8253",
+   5925
+  ],
+  "minigames/ball-feel.mjs": [
+   "6f0bf6e12edcf0ef",
+   6758
   ],
   "minigames/boar-island/aim-v24.mjs": [
    "13bb137c6b23c23d",
@@ -9257,8 +12905,8 @@
    20402
   ],
   "minigames/boar-island/game.js": [
-   "9eb5bda84e92ca21",
-   153554
+   "1e28d6aa0d48a482",
+   153894
   ],
   "minigames/boar-island/guns.js": [
    "14a972a0df710e2b",
@@ -9289,7 +12937,7 @@
    3384
   ],
   "minigames/boar-island/levels.mjs": [
-   "e4829cc484b9015e",
+   "f9e2380ed7a3af8b",
    13399
   ],
   "minigames/boar-island/style.css": [
@@ -9329,11 +12977,27 @@
    23262
   ],
   "minigames/boar-session.mjs": [
-   "698238c1624fe1eb",
-   6770
+   "9fc8ab5aea23a116",
+   7032
+  ],
+  "minigames/camera-director-adapters.mjs": [
+   "00976943b075eb4a",
+   1256
+  ],
+  "minigames/camera-director-geometry.mjs": [
+   "62d2bdfedc77bec1",
+   1751
+  ],
+  "minigames/camera-director-wire.mjs": [
+   "801dd844b39dfe89",
+   6263
+  ],
+  "minigames/camera-director.mjs": [
+   "7b58e4776133a3b1",
+   3526
   ],
   "minigames/canvas-session.mjs": [
-   "a056206c46969f40",
+   "627903f1533d2a41",
    20348
   ],
   "minigames/catch-actors.mjs": [
@@ -9341,7 +13005,7 @@
    11584
   ],
   "minigames/catch-arsenal-hud.mjs": [
-   "f668f0ad357fefe3",
+   "b7dcb75dccb60a48",
    25923
   ],
   "minigames/catch-assist.mjs": [
@@ -9349,7 +13013,7 @@
    8493
   ],
   "minigames/catch-audio.mjs": [
-   "7651701e975a1ac6",
+   "85568439804c9bad",
    35665
   ],
   "minigames/catch-audio8.mjs": [
@@ -9357,11 +13021,11 @@
    29856
   ],
   "minigames/catch-bow-hud.mjs": [
-   "f38882a6d7bf4472",
+   "8762608d6f12461e",
    15131
   ],
   "minigames/catch-bow-view.mjs": [
-   "5b2ee5fcad9e4bc4",
+   "c5f7b4694e865204",
    30878
   ],
   "minigames/catch-burst8.mjs": [
@@ -9377,7 +13041,7 @@
    11777
   ],
   "minigames/catch-chase6.mjs": [
-   "b2e984d71c4f5078",
+   "a1bf8fa18b615e8c",
    28800
   ],
   "minigames/catch-engine.mjs": [
@@ -9401,11 +13065,11 @@
    13370
   ],
   "minigames/catch-session.mjs": [
-   "bac75b9585c15931",
+   "547a7073d265ee22",
    28151
   ],
   "minigames/catch-session6.mjs": [
-   "2a3e455da53f5624",
+   "8eeb39d0cbe8ec2a",
    49198
   ],
   "minigames/catch-track.mjs": [
@@ -9421,15 +13085,15 @@
    5340
   ],
   "minigames/catch-view.mjs": [
-   "03cdaf59d807e42e",
+   "181e4d8ddc6b349a",
    50066
   ],
   "minigames/catch-view6.mjs": [
-   "ca3cee46299d857b",
-   39418
+   "4d268f2d197fbe68",
+   39786
   ],
   "minigames/catch-weapons.mjs": [
-   "4b6d3eaab664f248",
+   "fab8ec96a59f2389",
    22285
   ],
   "minigames/catch.css": [
@@ -9437,7 +13101,7 @@
    13623
   ],
   "minigames/context.mjs": [
-   "52f4917415b85470",
+   "687120aa958973a7",
    1269
   ],
   "minigames/controls.mjs": [
@@ -9445,19 +13109,19 @@
    8095
   ],
   "minigames/fire-assistance.mjs": [
-   "0f301381930403c3",
+   "28a4fa00916a7cb1",
    6897
   ],
   "minigames/fire-bonus-draw.mjs": [
-   "3a407610f83d8421",
+   "b523346acc7a47ad",
    17940
   ],
   "minigames/fire-bonus-session.mjs": [
-   "71b13cd9955c7a5f",
+   "bfd77f4f6337bbea",
    19646
   ],
   "minigames/fire-bonus.mjs": [
-   "cbea3d519e677b20",
+   "4b26baa90f58bb06",
    6734
   ],
   "minigames/fire-campaign.mjs": [
@@ -9465,7 +13129,7 @@
    5113
   ],
   "minigames/fire-canvas.mjs": [
-   "ef370866dfc81ac6",
+   "f80dd9e99b8a5560",
    11928
   ],
   "minigames/fire-crew.mjs": [
@@ -9473,7 +13137,7 @@
    2593
   ],
   "minigames/fire-interior.mjs": [
-   "aa37bacb9603a92d",
+   "6991f4411158069e",
    12063
   ],
   "minigames/fire-ladder.mjs": [
@@ -9505,19 +13169,19 @@
    14279
   ],
   "minigames/fire-session.mjs": [
-   "5250f80bb3abd914",
+   "294fdc1c00915b2c",
    13329
   ],
   "minigames/fire-targets.mjs": [
-   "78112af753e45214",
+   "fc410083430c701b",
    9736
   ],
   "minigames/fire-truck.mjs": [
-   "ad459d7437c6f48d",
+   "3b57ee1acdfc5e7a",
    4825
   ],
   "minigames/fire-ui.mjs": [
-   "2eeca9de05c9b331",
+   "0d1d5789548d6cc9",
    13961
   ],
   "minigames/fire-v23-anchors.mjs": [
@@ -9525,7 +13189,7 @@
    6877
   ],
   "minigames/fire-v23-assets.mjs": [
-   "a932fbe35b654868",
+   "152170a3412db56c",
    7777
   ],
   "minigames/fire-v23.css": [
@@ -9537,19 +13201,19 @@
    1431
   ],
   "minigames/fire-v24-flow.mjs": [
-   "8e4409ca959b232d",
+   "d9f924614498bc5e",
    12798
   ],
   "minigames/fire-v24-interior.mjs": [
-   "87cfcad5b173ff18",
+   "936daa2047470430",
    13533
   ],
   "minigames/fire-v24-scene.mjs": [
-   "03b2bfea3153bdd1",
+   "272978a8da72298e",
    33056
   ],
   "minigames/fire-v24-session.mjs": [
-   "457193a0cf84cb71",
+   "256dc1b33ee5c98b",
    23915
   ],
   "minigames/fire-v24.css": [
@@ -9565,19 +13229,27 @@
    18091
   ],
   "minigames/fire-view.mjs": [
-   "40b41f1ccb068d27",
-   37908
+   "2a036385fcabe072",
+   38221
   ],
   "minigames/fire.css": [
    "e51bf40e55c1298f",
    9806
   ],
   "minigames/fire.mjs": [
-   "783931ed50284ce7",
+   "4ae9090ae6f42af2",
    19555
   ],
+  "minigames/frame-pacing-wire.mjs": [
+   "b617aef7bbf7cd5c",
+   4241
+  ],
+  "minigames/frame-pacing.mjs": [
+   "7a17889621d58d42",
+   10076
+  ],
   "minigames/g2m-audio.mjs": [
-   "e49fc4f1ab64d9b1",
+   "b65f4807620381ce",
    9082
   ],
   "minigames/g2m-effects.mjs": [
@@ -9589,7 +13261,7 @@
    1524
   ],
   "minigames/g2n-audio.mjs": [
-   "3de82a9b1d1914b3",
+   "115a8d61b1d2b497",
    9005
   ],
   "minigames/g2n-fire.css": [
@@ -9605,7 +13277,7 @@
    4306
   ],
   "minigames/g3h-soccer.css": [
-   "101cf8ad196ac0eb",
+   "8cdafd8cdb0cc93a",
    9172
   ],
   "minigames/g3j-soccer.css": [
@@ -9613,7 +13285,7 @@
    1553
   ],
   "minigames/g4e-audio.mjs": [
-   "3ef6c52599ab6481",
+   "98446cf9fa751699",
    10439
   ],
   "minigames/g4f-tennis.css": [
@@ -9621,11 +13293,11 @@
    1329
   ],
   "minigames/g6d-audio.mjs": [
-   "6d2a0beb3019bac6",
+   "a67dda26c0591443",
    5815
   ],
   "minigames/g6d-effects.mjs": [
-   "3875b7ed172f235f",
+   "66d9952d02ea0cfa",
    3958
   ],
   "minigames/g6e-naval.css": [
@@ -9637,27 +13309,31 @@
    28168
   ],
   "minigames/hoops-arena.mjs": [
-   "e284c4729aeedaa0",
+   "8041bec4b150ea3a",
    17019
   ],
   "minigames/hoops-athlete.mjs": [
-   "25b69ddba8b9b02d",
+   "2586546b30bd05a1",
    20906
   ],
   "minigames/hoops-audio.mjs": [
-   "4547fb5fe3cc489d",
+   "aabb6f99d21fb3dc",
    17753
   ],
   "minigames/hoops-baked.mjs": [
    "7f240cc78e7d8cc6",
    3934
   ],
+  "minigames/hoops-ball-feel.mjs": [
+   "438bb42f4a01f085",
+   4845
+  ],
   "minigames/hoops-ball.mjs": [
    "e316045eb6fef8bc",
    6314
   ],
   "minigames/hoops-body-v2.mjs": [
-   "b97685b99abc3c3c",
+   "4776bff422a1e642",
    3889
   ],
   "minigames/hoops-controls-profile.mjs": [
@@ -9665,15 +13341,15 @@
    1778
   ],
   "minigames/hoops-controls.mjs": [
-   "312c63e6882daf23",
-   23469
+   "005e915e070b2fcd",
+   23750
   ],
   "minigames/hoops-court.mjs": [
    "1a10df3683057e7c",
    1689
   ],
   "minigames/hoops-crowd3d.mjs": [
-   "7c0de28ffdf98afe",
+   "b0a8ad98c16faf43",
    18260
   ],
   "minigames/hoops-draco-worker.mjs": [
@@ -9685,8 +13361,8 @@
    1952
   ],
   "minigames/hoops-engine.mjs": [
-   "1ddfbe41b599b3ee",
-   74539
+   "8cfc042382aef275",
+   74950
   ],
   "minigames/hoops-feel.mjs": [
    "7d59f78d5d63028d",
@@ -9701,7 +13377,7 @@
    10060
   ],
   "minigames/hoops-franchise.mjs": [
-   "e23aa7441a6333a5",
+   "b9a437655b191ecb",
    9251
   ],
   "minigames/hoops-gltf.mjs": [
@@ -9769,7 +13445,7 @@
    9541
   ],
   "minigames/hoops-referee.mjs": [
-   "d9b93fbf29818db3",
+   "ea550f6311ae03e0",
    8446
   ],
   "minigames/hoops-reflection.mjs": [
@@ -9781,7 +13457,7 @@
    2645
   ],
   "minigames/hoops-role-labels.mjs": [
-   "5ba10ddbf1132ba7",
+   "4bc8ca1af73c8597",
    4251
   ],
   "minigames/hoops-roles.mjs": [
@@ -9793,8 +13469,8 @@
    5458
   ],
   "minigames/hoops-session.mjs": [
-   "7f4bec7e6493d542",
-   29667
+   "3d760f4b1eaefe4a",
+   30655
   ],
   "minigames/hoops-show.mjs": [
    "caf45c3a7bea9c51",
@@ -9813,8 +13489,8 @@
    10234
   ],
   "minigames/hoops-tall.mjs": [
-   "dbd38e15fa76690b",
-   34086
+   "5dd0a6d52e02feac",
+   35531
   ],
   "minigames/hoops-textures.mjs": [
    "23d51541c5b9befc",
@@ -9869,8 +13545,8 @@
    11390
   ],
   "minigames/hoops-view.mjs": [
-   "95a82f5dc71e0d09",
-   51606
+   "5e167b8559063cc5",
+   55285
   ],
   "minigames/hoops.css": [
    "6279c61f2bc1a0c4",
@@ -9881,15 +13557,23 @@
    3801
   ],
   "minigames/kid-hoops-pass-demo.mjs": [
-   "3b7e6c3433e3b0e4",
+   "8c9bf5f1d12d391d",
    6989
   ],
+  "minigames/kids-controls.css": [
+   "1ce459dc585a2059",
+   675
+  ],
+  "minigames/kids-controls.mjs": [
+   "5c174c4b49e0d9ba",
+   6658
+  ],
   "minigames/kids-level.mjs": [
-   "74e2e56b5012f6ab",
-   4701
+   "eba95921c99969bb",
+   4838
   ],
   "minigames/kits-v1.mjs": [
-   "3c97288a4bac2365",
+   "b645efa0c3980741",
    8044
   ],
   "minigames/leak-fix.mjs": [
@@ -9897,15 +13581,27 @@
    2540
   ],
   "minigames/model-art.mjs": [
-   "fb781ebb0d633a29",
+   "d31619993d2e9c0d",
    5182
   ],
+  "minigames/motion-blend-math.mjs": [
+   "0fa1f3197acf28b0",
+   6162
+  ],
+  "minigames/motion-blend-runtime.mjs": [
+   "41653f7a5fdc54f5",
+   9561
+  ],
+  "minigames/motion-blend.mjs": [
+   "b92cda71a648d1e7",
+   12940
+  ],
   "minigames/naval-aim-flag.mjs": [
-   "dcebd389523950a7",
+   "b28fda4cf41f3fd4",
    5127
   ],
   "minigames/naval-aim-view.mjs": [
-   "1b166c85b2322de6",
+   "812ff70c137d72b7",
    5245
   ],
   "minigames/naval-aim.css": [
@@ -9913,19 +13609,19 @@
    8012
   ],
   "minigames/naval-air-audio.mjs": [
-   "f72ca730f16fa7a6",
+   "f6384c73b8c1c2d7",
    3336
   ],
   "minigames/naval-air-view.mjs": [
-   "9389de67b15e765e",
+   "d31e871024d481d7",
    8424
   ],
   "minigames/naval-air.mjs": [
-   "af421353d28d22b7",
+   "09fa33becd9749ab",
    8883
   ],
   "minigames/naval-assets.mjs": [
-   "67e1b55b53243e1a",
+   "cc7ddfec41c4997a",
    6104
   ],
   "minigames/naval-ballistics.mjs": [
@@ -9933,7 +13629,7 @@
    7741
   ],
   "minigames/naval-base-view.mjs": [
-   "5cee22da00631ef3",
+   "2b5dc25a0c917252",
    8198
   ],
   "minigames/naval-battle.mjs": [
@@ -9945,11 +13641,11 @@
    8289
   ],
   "minigames/naval-campaign.mjs": [
-   "abe1b5912f04e502",
+   "56cc031145ac8b16",
    6649
   ],
   "minigames/naval-controls.mjs": [
-   "6774b835c52b1ac2",
+   "403611c683c5ff4d",
    27523
   ],
   "minigames/naval-dressing.mjs": [
@@ -9957,19 +13653,19 @@
    7453
   ],
   "minigames/naval-environment.mjs": [
-   "af15319f90aafd9b",
+   "e17df62131dae264",
    9354
   ],
   "minigames/naval-forecast.mjs": [
-   "d006dd508e5cdedd",
+   "c286dfffff6ebbd7",
    3690
   ],
   "minigames/naval-harder.mjs": [
-   "02f8cd0ce0e1fd1b",
+   "71bdb37dd5613179",
    8128
   ],
   "minigames/naval-hud.mjs": [
-   "fa31d7e2df605322",
+   "ba2b142c99c604c3",
    37565
   ],
   "minigames/naval-icons.mjs": [
@@ -9985,15 +13681,15 @@
    2610
   ],
   "minigames/naval-lockon-hud.mjs": [
-   "6a0abfa7c0a7c50c",
+   "a0d2cf07a247ed15",
    7915
   ],
   "minigames/naval-lockon.mjs": [
-   "f8399a1678aa5751",
+   "7e1c5b47d49b5344",
    9402
   ],
   "minigames/naval-marks.mjs": [
-   "29553e1a76ee5ca0",
+   "2e0f9d84e9fbff68",
    8498
   ],
   "minigames/naval-patrol.mjs": [
@@ -10001,19 +13697,19 @@
    6360
   ],
   "minigames/naval-projectiles.mjs": [
-   "95b2b007a508b37b",
+   "5477203113d5e23d",
    7707
   ],
   "minigames/naval-scenery.mjs": [
-   "7b5e20c404f615a4",
+   "da80b21747c0fd14",
    11751
   ],
   "minigames/naval-supply-view.mjs": [
-   "a7099e7a202b1bd9",
+   "0c3378a9df3dd7af",
    2550
   ],
   "minigames/naval-supply.mjs": [
-   "e96ef9eaa3363ac2",
+   "86d8558c96bfa500",
    4696
   ],
   "minigames/naval-upgrades.css": [
@@ -10021,15 +13717,15 @@
    4012
   ],
   "minigames/naval-upgrades.mjs": [
-   "988178646ee42e95",
+   "76ba590b3428b901",
    5183
   ],
   "minigames/naval-v24-audio.mjs": [
-   "7dcb637b720a4eb8",
+   "ffb44a0a5ca60d4e",
    3024
   ],
   "minigames/naval-v24-hud.mjs": [
-   "b421a6764eaa247f",
+   "0710a1a032caef59",
    13524
   ],
   "minigames/naval-v24.css": [
@@ -10037,11 +13733,11 @@
    3188
   ],
   "minigames/naval-v24.mjs": [
-   "80ad5d97f79a4666",
+   "250c611955974f8c",
    8768
   ],
   "minigames/naval-v241-hud.mjs": [
-   "689fa673bca23ae7",
+   "32692689b1a214b5",
    8495
   ],
   "minigames/naval-v241.css": [
@@ -10049,23 +13745,23 @@
    909
   ],
   "minigames/naval-v241.mjs": [
-   "cae7e6d78d43c502",
+   "5ada1a5fb07fdae4",
    6802
   ],
   "minigames/naval-v7.mjs": [
-   "42e02692843b624d",
+   "95a97044f0bf646b",
    5488
   ],
   "minigames/naval-view.mjs": [
-   "6c5cd81329bbda01",
-   36944
+   "1599c0ce39c3bb4d",
+   37242
   ],
   "minigames/naval-visual-atlases.mjs": [
    "ccf431beafeb0d17",
    145386
   ],
   "minigames/naval-visual-effects.mjs": [
-   "ffd63438b2dea970",
+   "499e3aca9feb6d48",
    6556
   ],
   "minigames/naval-water.mjs": [
@@ -10077,11 +13773,11 @@
    15966
   ],
   "minigames/naval.mjs": [
-   "e639bb7b863f343d",
+   "227787c9e7f0f549",
    81320
   ],
   "minigames/patrol-boat.mjs": [
-   "8f5f5901a90e9d64",
+   "f86c92c90c1b6051",
    1952
   ],
   "minigames/polish-flag.mjs": [
@@ -10097,19 +13793,19 @@
    8220
   ],
   "minigames/racing-audio.mjs": [
-   "31237b8de5b22ec7",
+   "d72f40d65908618d",
    31053
   ],
   "minigames/racing-broadcast-art.mjs": [
-   "ffb7e806f4b52c67",
+   "49c7b635ddf2a8a2",
    4180
   ],
   "minigames/racing-broadcast.mjs": [
-   "286f42c22f363bf9",
+   "35a2929c55dae80e",
    17044
   ],
   "minigames/racing-car-look.mjs": [
-   "0165b88dd3b3ba56",
+   "554706d05fe0e847",
    8288
   ],
   "minigames/racing-controls.mjs": [
@@ -10133,7 +13829,7 @@
    8451
   ],
   "minigames/racing-formula-all.mjs": [
-   "3025dcdc1ebf3ad6",
+   "2415ca09d2353dcd",
    9892
   ],
   "minigames/racing-league-core.mjs": [
@@ -10141,11 +13837,11 @@
    28765
   ],
   "minigames/racing-league-result.mjs": [
-   "1a9832977bbace0a",
+   "3c9b83ea56bc08ce",
    2714
   ],
   "minigames/racing-league.mjs": [
-   "25bc981b4ac2dcd7",
+   "ac695b6685f48ccc",
    4152
   ],
   "minigames/racing-offtrack.mjs": [
@@ -10153,15 +13849,15 @@
    3140
   ],
   "minigames/racing-physics.mjs": [
-   "8db1b44a5be3e948",
-   61890
+   "dc2d202f8056b764",
+   61970
   ],
   "minigames/racing-pit-crew.mjs": [
-   "252340e88f4645ba",
+   "aef865f8ec5eca63",
    7245
   ],
   "minigames/racing-pit-seq.mjs": [
-   "1ff1ab52d70f8fe4",
+   "f7f9fda674aefd5b",
    21350
   ],
   "minigames/racing-pit-sequence.mjs": [
@@ -10169,23 +13865,23 @@
    23354
   ],
   "minigames/racing-pit-ui.mjs": [
-   "c3f1cea33f876b04",
+   "ae10e5a7d0415ca4",
    9669
   ],
   "minigames/racing-pit-view.mjs": [
-   "043251ee3b5479f0",
+   "d8b81f2af03b8dfa",
    2027
   ],
   "minigames/racing-pit.mjs": [
-   "b564efd012d0a6c3",
+   "30a689ff55e3466e",
    11937
   ],
   "minigames/racing-recover.mjs": [
-   "78f9d9018ea5d8b6",
+   "7367ab0e519fa21a",
    6319
   ],
   "minigames/racing-result.mjs": [
-   "c8d2bf4dacda16c9",
+   "2aeb52cc7e9142bc",
    1636
   ],
   "minigames/racing-roadside.mjs": [
@@ -10197,19 +13893,19 @@
    30241
   ],
   "minigames/racing-scenery.mjs": [
-   "f09f62ee91c07d6d",
+   "eb28a31c26ae447b",
    7256
   ],
   "minigames/racing-session.mjs": [
-   "9219284a0cb091b2",
-   28693
+   "aeb8a12ea2ffe9ac",
+   29318
   ],
   "minigames/racing-speedometer.mjs": [
    "589c478a61dba093",
    5075
   ],
   "minigames/racing-tower.mjs": [
-   "a3253f1c166ff15d",
+   "2af65c1182c2b181",
    6026
   ],
   "minigames/racing-tracks-v3-env.mjs": [
@@ -10217,7 +13913,7 @@
    4348
   ],
   "minigames/racing-tracks.mjs": [
-   "e58df093a669e323",
+   "86e7cc914f3a8e40",
    32816
   ],
   "minigames/racing-unlock.mjs": [
@@ -10265,8 +13961,8 @@
    4718
   ],
   "minigames/racing-view.mjs": [
-   "738baac71158575b",
-   50262
+   "892d66108e49ccf1",
+   50559
   ],
   "minigames/racing.css": [
    "18fa9a640fcec8c8",
@@ -10275,6 +13971,14 @@
   "minigames/readable-players.mjs": [
    "ec174c7045968190",
    8594
+  ],
+  "minigames/render-quality-games-wire.mjs": [
+   "fdb659897602598e",
+   4481
+  ],
+  "minigames/render-quality-wire.mjs": [
+   "1c7333ae97f02a4d",
+   6844
   ],
   "minigames/result.mjs": [
    "d7edbd2af768c048",
@@ -10293,7 +13997,7 @@
    4771
   ],
   "minigames/soccer-assistance.mjs": [
-   "5706fd1ea2402dd8",
+   "5c7f6ed465cb231a",
    19590
   ],
   "minigames/soccer-athlete-body.mjs": [
@@ -10307,6 +14011,10 @@
   "minigames/soccer-athlete.mjs": [
    "2bb4a7cd9e8389da",
    10063
+  ],
+  "minigames/soccer-ball-feel.mjs": [
+   "695687d4cc5354b4",
+   4962
   ],
   "minigames/soccer-boundary.mjs": [
    "7df794793fd91075",
@@ -10337,20 +14045,20 @@
    8380
   ],
   "minigames/soccer-design-audio.mjs": [
-   "6cd2bf3fa2e88de0",
+   "229ceb318cf6de0f",
    16760
   ],
   "minigames/soccer-design-character.mjs": [
-   "61c470dc7a66c8a4",
-   89090
+   "715b5a6ee7822c78",
+   90607
   ],
   "minigames/soccer-design-contracts.mjs": [
    "be71e6a4d29b41b2",
    1472
   ],
   "minigames/soccer-design-controls.mjs": [
-   "a3e4865f03f4ccab",
-   20149
+   "486572472b8e11a2",
+   21118
   ],
   "minigames/soccer-design-loader.mjs": [
    "41137fbc872e9bc1",
@@ -10369,7 +14077,7 @@
    6629
   ],
   "minigames/soccer-design-tactics.mjs": [
-   "cb1decdaa52099cc",
+   "c3b9ea50fb72d4a0",
    31693
   ],
   "minigames/soccer-design-vfx.mjs": [
@@ -10381,7 +14089,7 @@
    6492
   ],
   "minigames/soccer-drill.mjs": [
-   "84ad9963c61cca99",
+   "7ed2a4195e77dba0",
    2666
   ],
   "minigames/soccer-feel.mjs": [
@@ -10397,7 +14105,7 @@
    895
   ],
   "minigames/soccer-full.mjs": [
-   "070da4ff4d087862",
+   "ae256e0779500366",
    22132
   ],
   "minigames/soccer-headers.mjs": [
@@ -10421,11 +14129,11 @@
    3886
   ],
   "minigames/soccer-motion-v9.mjs": [
-   "896f4e3236c25b09",
+   "b57882377e57914e",
    3887
   ],
   "minigames/soccer-penalties.mjs": [
-   "42b910f3aabe3f9f",
+   "34dcbde4b7407356",
    3559
   ],
   "minigames/soccer-physics.mjs": [
@@ -10437,11 +14145,11 @@
    1910
   ],
   "minigames/soccer-presentation.mjs": [
-   "3d36bb592f281f6a",
+   "27773645f490b4a1",
    11034
   ],
   "minigames/soccer-r241.mjs": [
-   "c2f7b536487388cc",
+   "3c8ea98dc589d432",
    29545
   ],
   "minigames/soccer-r249.mjs": [
@@ -10449,11 +14157,11 @@
    9470
   ],
   "minigames/soccer-r250.mjs": [
-   "9d30a5b8dbcbe549",
+   "e73da47aa05f779a",
    28088
   ],
   "minigames/soccer-referee.mjs": [
-   "f1f28a35725bb892",
+   "fbb60f59f5cb4cba",
    3331
   ],
   "minigames/soccer-restart-motion.mjs": [
@@ -10469,7 +14177,7 @@
    12995
   ],
   "minigames/soccer-result.mjs": [
-   "cb99a7ba9e2a9ceb",
+   "4cbf2fe94250f716",
    2755
   ],
   "minigames/soccer-rig.mjs": [
@@ -10477,7 +14185,7 @@
    1455
   ],
   "minigames/soccer-rules.mjs": [
-   "288855e0c51f01b2",
+   "d91f6e7755a3b4e0",
    7800
   ],
   "minigames/soccer-scale.mjs": [
@@ -10485,8 +14193,8 @@
    8049
   ],
   "minigames/soccer-session.mjs": [
-   "270f9476f16017e4",
-   39631
+   "c83c4c7354e8a3a4",
+   41015
   ],
   "minigames/soccer-shot.mjs": [
    "eac60656cb0ab90c",
@@ -10517,7 +14225,7 @@
    21003
   ],
   "minigames/soccer-tactics.mjs": [
-   "2149b15d1b398261",
+   "7da0f7ae2f5e2905",
    6693
   ],
   "minigames/soccer-teamplay.mjs": [
@@ -10537,15 +14245,15 @@
    14537
   ],
   "minigames/soccer-v24-crowd.mjs": [
-   "8de1deeaad40cfb2",
+   "3b132ee13ff94c55",
    9682
   ],
   "minigames/soccer-v24-fx.mjs": [
-   "077cb2bd7abc1682",
-   10715
+   "e4dc9b4929202d82",
+   10949
   ],
   "minigames/soccer-v24-pitch.mjs": [
-   "02aaa165853449b9",
+   "03b73617ad11c2ba",
    8717
   ],
   "minigames/soccer-v24.mjs": [
@@ -10573,12 +14281,12 @@
    2970
   ],
   "minigames/soccer-view.mjs": [
-   "9eea86c2a8074dbd",
-   80386
+   "05c8f75eb8eab615",
+   84077
   ],
   "minigames/soccer.mjs": [
-   "2bad1f1b76db749f",
-   114989
+   "2752c6c91ab0b601",
+   115991
   ],
   "minigames/sound.mjs": [
    "522b4b41e74b348d",
@@ -10588,8 +14296,16 @@
    "342efd544f25bba7",
    2515
   ],
+  "minigames/sports-hud.css": [
+   "0a0ae4b64e4fff91",
+   13173
+  ],
+  "minigames/sports-hud.mjs": [
+   "85873dfd62639b84",
+   12210
+  ],
   "minigames/tennis-callouts.mjs": [
-   "5560694ba9df0adb",
+   "7173c13f78bfec09",
    13063
   ],
   "minigames/tennis-controls.mjs": [
@@ -10609,19 +14325,19 @@
    2926
   ],
   "minigames/tennis-environment.mjs": [
-   "4088863606e2426d",
+   "799f30c860177f67",
    9113
   ],
   "minigames/tennis-grip.mjs": [
-   "901d8acf5522e169",
+   "3ec2bd60b4c82949",
    11600
   ],
   "minigames/tennis-motion-v3.mjs": [
-   "30ffdd7e00139090",
+   "afc473bb5691d24f",
    6230
   ],
   "minigames/tennis-motion.mjs": [
-   "b826cb7a58e8b14a",
+   "1f36a965b849c414",
    5176
   ],
   "minigames/tennis-pose.mjs": [
@@ -10633,15 +14349,15 @@
    1469
   ],
   "minigames/tennis-session.mjs": [
-   "0fd3b67d915ecc2e",
-   23464
+   "eea77ad7e677e7a7",
+   23845
   ],
   "minigames/tennis-ui.mjs": [
-   "bc2c8b06ac8c4be0",
+   "24262933894cda90",
    3736
   ],
   "minigames/tennis-ui2.mjs": [
-   "c854de771ef0a1ef",
+   "d0870d9e2434872d",
    2883
   ],
   "minigames/tennis-v11-stadium.mjs": [
@@ -10649,11 +14365,11 @@
    8545
   ],
   "minigames/tennis-v12-stadium.mjs": [
-   "c8eb6e8f7edc3df3",
+   "08b8ed6a609f17bd",
    12222
   ],
   "minigames/tennis-v7-venue.mjs": [
-   "7019748be9687453",
+   "ffc0c9c9340ea11c",
    18084
   ],
   "minigames/tennis-v7.mjs": [
@@ -10661,8 +14377,8 @@
    6046
   ],
   "minigames/tennis-view.mjs": [
-   "80a4760500e01dd2",
-   44752
+   "58b615536c9323b9",
+   45042
   ],
   "minigames/tennis.css": [
    "7ad6728dcb5fc584",
@@ -10673,7 +14389,7 @@
    50261
   ],
   "minigames/ultra-alien-effects.mjs": [
-   "0f0b602971eb724d",
+   "c433cfcbe23bd990",
    7863
   ],
   "minigames/ultra-alien-environment.mjs": [
@@ -10697,7 +14413,7 @@
    17760
   ],
   "minigames/ultra-fire-scenery.mjs": [
-   "417afc868bbd2be8",
+   "990cbf36a527deff",
    1564
   ],
   "minigames/ultra-naval-effects.mjs": [
@@ -10741,7 +14457,7 @@
    3064
   ],
   "release.mjs": [
-   "e973a6ced3d90104",
+   "dcd59966728d62c6",
    273
   ],
   "styles.css": [
@@ -10749,11 +14465,11 @@
    62159
   ],
   "ui/activity.mjs": [
-   "b5f0128661946e56",
+   "d84a8139f555669c",
    66955
   ],
   "ui/adventure-emblems.mjs": [
-   "af630f62979a781a",
+   "70aa533716d07d82",
    3133
   ],
   "ui/alpine-league.css": [
@@ -10761,11 +14477,11 @@
    7466
   ],
   "ui/alpine-league.mjs": [
-   "fcc6ee54e5a83f2f",
+   "bea286e14c78fb29",
    17185
   ],
   "ui/boot-splash-start.mjs": [
-   "138d8491640ee85f",
+   "b889a038214cce90",
    326
   ],
   "ui/boot-splash.css": [
@@ -10781,7 +14497,7 @@
    5834
   ],
   "ui/city-access.mjs": [
-   "480784fe71854162",
+   "f0ae5620db5159aa",
    12306
   ],
   "ui/city-depth.css": [
@@ -10797,7 +14513,7 @@
    7211
   ],
   "ui/city-management.mjs": [
-   "c5e7f9b25695df70",
+   "34aa97a91f1094f8",
    21800
   ],
   "ui/city-planning.css": [
@@ -10805,7 +14521,7 @@
    8826
   ],
   "ui/city-preview.mjs": [
-   "4fe2ff37d60106bc",
+   "cf2507ce4c260c31",
    7665
   ],
   "ui/clean-hud.css": [
@@ -10817,7 +14533,7 @@
    4813
   ],
   "ui/fire-bonus-ui.mjs": [
-   "72caca49d287ed5f",
+   "f708cb0e009696c5",
    6916
   ],
   "ui/game-shell.css": [
@@ -10825,35 +14541,43 @@
    4511
   ],
   "ui/game-shell.mjs": [
-   "eb6f63e4f0b90aef",
+   "d4b78a84594827be",
    16881
   ],
+  "ui/game-transitions.css": [
+   "dfb43c2ff6b9b0be",
+   941
+  ],
+  "ui/game-transitions.mjs": [
+   "748172d4afc02506",
+   7369
+  ],
   "ui/hangar-preview.mjs": [
-   "0967d581dc5225f6",
+   "19782035dbc977ef",
    6231
   ],
   "ui/hoops-club.mjs": [
-   "1d3b5cfccd48dc8d",
+   "06ebd6eac48462fc",
    11333
   ],
   "ui/how-to.mjs": [
-   "f96f7a76a7fd4a71",
+   "e3293194e04c890f",
    13536
   ],
   "ui/interface.mjs": [
-   "da44aa1e59862965",
+   "3388a528dd6bae56",
    64001
   ],
   "ui/kid-ux-help.mjs": [
-   "cd920bad33d03903",
+   "ac56589b4031eff2",
    14092
   ],
   "ui/kid-ux-library.mjs": [
-   "693226a8a9ba7a12",
+   "41dca2aecf20bcc7",
    1977
   ],
   "ui/kid-ux-result.mjs": [
-   "ecf02b8bc4fe2647",
+   "4c545fddcd3ac4a1",
    5863
   ],
   "ui/load-report.mjs": [
@@ -10877,7 +14601,7 @@
    18920
   ],
   "ui/offline.mjs": [
-   "aef1067deb5fc3e5",
+   "2a76265badf9887c",
    32156
   ],
   "ui/press.mjs": [
@@ -10893,7 +14617,7 @@
    8644
   ],
   "ui/racing-league.mjs": [
-   "5bbe788b82fa8045",
+   "bb7542d49d39657b",
    18877
   ],
   "ui/ready-plots.css": [
@@ -10901,7 +14625,7 @@
    3008
   ],
   "ui/ready-plots.mjs": [
-   "177fb070d93d78dd",
+   "80a6a39df759f73d",
    7113
   ],
   "ui/release-watch.mjs": [
@@ -10909,8 +14633,16 @@
    1155
   ],
   "ui/soccer-card.mjs": [
-   "2b18a318c2fa36f3",
+   "4ca7495ab2607cb3",
    6085
+  ],
+  "ui/sticker-album.css": [
+   "4db72208326a3381",
+   2950
+  ],
+  "ui/sticker-album.mjs": [
+   "93b19922bc06eb18",
+   7958
   ],
   "ui/translate.mjs": [
    "9956cdc9c6ffe175",
@@ -10921,7 +14653,7 @@
    1738
   ],
   "ui/ui-icons.mjs": [
-   "fd9c2686436a125a",
+   "343d642169749b10",
    2451
   ],
   "ui/ui-kit-bridge.css": [
@@ -10937,12 +14669,20 @@
    12119
   ],
   "ui/upgrade-offer-core.mjs": [
-   "2ec0da388172e39d",
+   "d3e20ab2ad31518a",
    6267
   ],
   "ui/upgrade-offer.mjs": [
-   "2cdb36dd312c78e5",
+   "968269739c8a9f1a",
    3617
+  ],
+  "ui/wardrobe.css": [
+   "6ae786380f70b03b",
+   2769
+  ],
+  "ui/wardrobe.mjs": [
+   "40b9e5c25f31f30c",
+   11791
   ],
   "vendor/BufferGeometryUtils.js": [
    "3a6701d824adfe05",
@@ -10977,7 +14717,7 @@
    670681
   ],
   "view/avatar.mjs": [
-   "dddeaccad62aac58",
+   "0a1b1a410551d99e",
    8324
   ],
   "view/batch.mjs": [
@@ -10985,15 +14725,15 @@
    1725
   ],
   "view/buildings.mjs": [
-   "78367cb562076547",
+   "e1466d0f6ddf287b",
    28931
   ],
   "view/city-citizens.mjs": [
-   "36feef6548f736ea",
+   "914d830aadcbae3a",
    5399
   ],
   "view/city-depth.mjs": [
-   "52825cdbdc149aab",
+   "72676fabc3e122bf",
    7090
   ],
   "view/city-growth.mjs": [
@@ -11001,7 +14741,7 @@
    1906
   ],
   "view/city-life.mjs": [
-   "feb146d73476b706",
+   "f729b4b0fd784dcb",
    3376
   ],
   "view/city-lighting.mjs": [
@@ -11029,7 +14769,7 @@
    7002
   ],
   "view/city-preview-props.mjs": [
-   "88e0421d4c912038",
+   "b6ad550bb7f27322",
    3180
   ],
   "view/city-sites.mjs": [
@@ -11037,7 +14777,7 @@
    4843
   ],
   "view/city-streets.mjs": [
-   "42031f864ee7ce08",
+   "a58a5a2087ebcaa3",
    11607
   ],
   "view/city-traffic-model.mjs": [
@@ -11045,7 +14785,7 @@
    5151
   ],
   "view/city-traffic.mjs": [
-   "9823b2bd1650a321",
+   "4474264922210c78",
    2951
   ],
   "view/coastal-surfaces.mjs": [
@@ -11053,23 +14793,23 @@
    1703
   ],
   "view/environment.mjs": [
-   "33726ea6fe4de9c3",
+   "08853531a048e01d",
    4856
   ],
   "view/island-view.mjs": [
-   "2fb5f8187e469969",
+   "327aeec183e0fa7d",
    36991
   ],
   "view/learning-buildings.mjs": [
-   "1e12d9b426be4929",
+   "d2033153884e6b6f",
    1926
   ],
   "view/local-models.mjs": [
-   "43d64e3f88071ae0",
+   "88b0f6f1bbcc615a",
    3624
   ],
   "view/meshy-pilot.mjs": [
-   "3579760b086fb8b7",
+   "5e580dbfad6ecee8",
    5659
   ],
   "view/planning-frame.mjs": [
@@ -11097,7 +14837,7 @@
    2596
   ],
   "view/ultra-island-flora.mjs": [
-   "d4dec9060d1e5a35",
+   "d99649c3b5f0e761",
    3372
   ],
   "view/ultra-island-roads.mjs": [
@@ -11105,7 +14845,7 @@
    2932
   ],
   "view/ultra-island-scenery.mjs": [
-   "c2013ffe318e7ab1",
+   "c76a03830c7e249f",
    7698
   ],
   "view/ultra-island-terrain.mjs": [
@@ -11113,7 +14853,7 @@
    5518
   ],
   "view/ultra-island-water.mjs": [
-   "b59da74e9e886075",
+   "5d8d92f46bbadd9f",
    4692
   ]
  }

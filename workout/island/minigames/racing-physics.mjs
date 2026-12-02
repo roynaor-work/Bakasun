@@ -1,11 +1,11 @@
-import { createTrack, getRacingStage, racingAngle, wrapRacingDistance, RACING_LOOK } from './racing-tracks.mjs?v=island-v2-20261107-35';
-import { OFF_TRACK } from './racing-offtrack.mjs?v=island-v2-20261107-35';
-import { OFF_SLOW } from './racing-v24.mjs?v=island-v2-20261107-35';
-import { TYRE, tyreWear, CARRY, shoulderOf, GEARS as LIFT } from './racing-v24-5.mjs?v=island-v2-20261107-35';
-import { BRAKE_DOWN, TIGHT } from './racing-v24-7.mjs?v=island-v2-20261107-35';
-import { DRIFT, driftGrip, driftReward } from './racing-v24-9.mjs?v=island-v2-20261107-35';
-import { createRecovery } from './racing-recover.mjs?v=island-v2-20261107-35';
-import { createPitCrew } from './racing-pit.mjs?v=island-v2-20261107-35';
+import { createTrack, getRacingStage, racingAngle, wrapRacingDistance, RACING_LOOK } from './racing-tracks.mjs?v=island-v2-20261107-36';
+import { OFF_TRACK } from './racing-offtrack.mjs?v=island-v2-20261107-36';
+import { OFF_SLOW } from './racing-v24.mjs?v=island-v2-20261107-36';
+import { TYRE, tyreWear, CARRY, shoulderOf, GEARS as LIFT } from './racing-v24-5.mjs?v=island-v2-20261107-36';
+import { BRAKE_DOWN, TIGHT } from './racing-v24-7.mjs?v=island-v2-20261107-36';
+import { DRIFT, driftGrip, driftReward } from './racing-v24-9.mjs?v=island-v2-20261107-36';
+import { createRecovery } from './racing-recover.mjs?v=island-v2-20261107-36';
+import { createPitCrew } from './racing-pit.mjs?v=island-v2-20261107-36';
 
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 const moveToward = (v,target,amount) => v < target ? Math.min(target,v+amount) : Math.max(target,v-amount);
@@ -38,6 +38,7 @@ function finite(value,fallback=0) { return Number.isFinite(Number(value)) ? Numb
  */
 export function createRacing({stage: stageValue=1,seed=1,difficulty='easy',config={}}={}) {
   const stage={...getRacingStage(stageValue),...(config.stage||{})};
+  const playerLateralAccel=finite(stage.playerLateralAccel,LAT_CAP);
   const seedUint=Number(seed)>>>0;
   const track=createTrack(stage), random=randomSource(seedUint), sector=track.length/track.checkpoints.length;
   const equipment=config.equipment||{};
@@ -370,7 +371,7 @@ export function createRacing({stage: stageValue=1,seed=1,difficulty='easy',confi
     if(car.offroad)car.speed=Math.max(0,car.speed-dt*8*(offSlowOn?Math.min(1,car.speed/OFF_SLOW.dragFull):1));
     let yaw=car.steer*steeringRate(car.speed,drifting)*(car.isPlayer?grip*steerUp:1)*(1-TYRE.steer*tw);
     // Soft cap on cornering force at speed (about 4 g): full lock stops snapping the car around at 40+ m/s but keeps its authority.
-    if(feel&&car.speed>10&&!drifting){const limit=LAT_CAP*aeroUp*pitCrew.gripOf(car)*(1-TYRE.grip*tw)/car.speed;yaw=limit*Math.tanh(yaw/limit);}
+    if(feel&&car.speed>10&&!drifting){const limit=playerLateralAccel*aeroUp*pitCrew.gripOf(car)*(1-TYRE.grip*tw)/car.speed;yaw=limit*Math.tanh(yaw/limit);}
     // racing-v24.7 tight (Roy: "I want it to be necessary to lower the speed in some of the corners"): above the tyre's grip the front pushes wide: the yaw rate is
     // capped at TIGHT.aLat / speed, so a corner tighter than v^2 / aLat cannot be held at speed v and the car runs out of it. No speed is taken away here.
     car.wide=0;

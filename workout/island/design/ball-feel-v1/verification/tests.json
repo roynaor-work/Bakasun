@@ -1,0 +1,25 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "node": "v24.19.0",
+  "repository": {
+    "command": "NODE_OPTIONS=--test-reporter=tap npm test",
+    "exitCode": 0,
+    "summary": {
+      "tests": 5042,
+      "pass": 4919,
+      "fail": 0,
+      "skipped": 123,
+      "cancelled": 0,
+      "duration_ms": 1101298.623823
+    },
+    "logSha256": "d05f949f3454605add3888ccd97e9faa130ad2fd48690e1ee9877e52a89398a2"
+  },
+  "dedicated": {
+    "command": "node --test --test-reporter=tap workout/island/design/ball-feel-v1/tools/check.mjs",
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "logSha256": "11d6fdb962486f66368a59a8092c13ea5f32b2593eff0053d1a666ff8e4b4456",
+    "duration_ms": 341.712533
+  }
+}

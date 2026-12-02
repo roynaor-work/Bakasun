@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-02T09:50:38.206151+00:00",
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "release": "island-v2-20261107-34",
+  "initialPushCommit": "a28212d8",
+  "node": "v24.19.0",
+  "repositoryTests": {
+    "command": "NODE_OPTIONS=--test-reporter=tap npm test",
+    "exitCode": 0,
+    "tests": 5042,
+    "suites": 0,
+    "pass": 4918,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 124,
+    "todo": 0,
+    "durationMs": 936906.239754,
+    "outputSha256": "3c5590cf5df1dbe96dc12ae221f30de52960ad81c915770b2486294940ba2945",
+    "summary": "# tests 5042\n# suites 0\n# pass 4918\n# fail 0\n# cancelled 0\n# skipped 124\n# todo 0\n# duration_ms 936906.239754"
+  },
+  "isolatedTests": {
+    "command": "node --test workout/island/design/motion-blend-v1/tools/*.test.mjs",
+    "exitCode": 0,
+    "tests": 21,
+    "pass": 21,
+    "fail": 0,
+    "output": "unit-tests.txt",
+    "outputSha256": "0e334dd2949c3ab71cd41f1a9b6ff6440d9a5b046fe87398090193e8b3f22b71"
+  },
+  "testedImplementationSha256": {
+    "blend.mjs": "88e5c93447edcc701ee52ce7e45edccb3dfe904bfa4ebb4d2ed75a3fece9782d",
+    "math.mjs": "c3866b260cec01c831d3c82162a30f718a912ecfe891a6a886c4494990bfe989",
+    "data.mjs": "41306d5077b4d8213bcd876a332da25494ed5f90d448e6b93196a6b08180d96f",
+    "foot-contact-v1.mjs": "186c5193e1057cb9cb70b39824811386623237857af80885aa7a003b71e609b9",
+    "tools/measure.mjs": "39cf5e4171df5d53c651b60ce78188d974b9be7aa218e4a9a9f355887a4b4200"
+  },
+  "browser": {
+    "result": "browser.json",
+    "passed": true,
+    "renderedSamples": 480,
+    "externalRequests": 0
+  },
+  "scope": "New files under workout/island/design/motion-blend-v1 only; no production integration",
+  "notTested": [
+    "live game A/B",
+    "production skin proportions",
+    "phone frame time",
+    "children perception",
+    "physics and ball events",
+    "audio input"
+  ]
+}

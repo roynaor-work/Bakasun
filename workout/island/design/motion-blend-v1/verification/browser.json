@@ -1,0 +1,248 @@
+{
+  "pngPackaging": [
+    {
+      "file": "sheet-hoops-run-stop.png",
+      "beforeBytes": 2280368,
+      "afterBytes": 1155305,
+      "rgbaSha256": "f175fc66dbacfea7fd067360289297bfb41377921a2983e1db54f251805511ba",
+      "pixelPreserving": true
+    },
+    {
+      "file": "sheet-hoops-stop-shot.png",
+      "beforeBytes": 2657988,
+      "afterBytes": 1465390,
+      "rgbaSha256": "8f034bbf573b1ca8b2c48d590a03c4593e217f088e98e20edb1b32e9fbe3f455",
+      "pixelPreserving": true
+    },
+    {
+      "file": "sheet-soccer-kick-run.png",
+      "beforeBytes": 2711711,
+      "afterBytes": 1514596,
+      "rgbaSha256": "94811d02081542d6f4ca6ad706d6a9a828d4ddd86c09ad1ee238b61e19291a4e",
+      "pixelPreserving": true
+    },
+    {
+      "file": "preview-1280x920.png",
+      "beforeBytes": 131122,
+      "afterBytes": 126968,
+      "rgbaSha256": "1bcfb79cb3aaa6a205812e1122a1f5e0ad0d8189681f912684c03a8a408747ef",
+      "pixelPreserving": true
+    },
+    {
+      "file": "preview-844x390.png",
+      "beforeBytes": 97099,
+      "afterBytes": 97374,
+      "rgbaSha256": "76361df37a4a5bc5a35b9126ff98fdaa2617c153cd2acb8235bd5b0aa0390995",
+      "pixelPreserving": true
+    },
+    {
+      "file": "preview-390x844.png",
+      "beforeBytes": 93769,
+      "afterBytes": 93698,
+      "rgbaSha256": "100bf2528de2042eb46cd9e720e1c6b5f357d8a2db88ba2229fbf74b10ee0e9d",
+      "pixelPreserving": true
+    }
+  ],
+  "capturedAt": "2026-12-02T09:46:32.245Z",
+  "dependencyHashes": {
+    "data.mjs": "41306d5077b4d8213bcd876a332da25494ed5f90d448e6b93196a6b08180d96f",
+    "blend.mjs": "88e5c93447edcc701ee52ce7e45edccb3dfe904bfa4ebb4d2ed75a3fece9782d",
+    "math.mjs": "c3866b260cec01c831d3c82162a30f718a912ecfe891a6a886c4494990bfe989",
+    "sources.json": "a875dab36ee83fde72271c350cc6e5c2b896ffff4af861f9ac12112202f81176",
+    "preview.mjs": "4f23466384a1919eeb02480d5505ae9460ea8f7fc992710d20a1cdae6a4a02d5",
+    "preview.html": "060a33e237367ce88fea907e1ca0037e4ec0afc9266f4818c43b192f76a043d5",
+    "preview.css": "4250be98aed48ee110993d94675b10be3dfa82e2b8a6b563ca606d13da57e7ce",
+    "tools/capture.mjs": "aeaaa1e56f5f7d8f884001e751a7786d9f27c93046b931a10b739dbd2c416a72",
+    "foot-contact-v1.mjs": "186c5193e1057cb9cb70b39824811386623237857af80885aa7a003b71e609b9",
+    "verification/metrics.json": "b0356497aee3c8f0570273946c9de9a0a80b64a31738cd2a2243b9ac9399bbf6",
+    "verification/selection.json": "aa66e7794f796b66d0e95f7c28e5e75b923466054d5bf1f2e1cf8e00af3b8a55",
+    "../soccer-clips-v13/runtime/clips/goal_kick.glb": "37ccbc42d2fd8f2f398d61d625db62af6ddaefef0fee3a24a43503124255eda8",
+    "../soccer-motion-v8/runtime/vendor/three.module.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+    "../soccer-motion-v8/runtime/vendor/GLTFLoader.js": "1f9b02acfbf219a6ebb77f09e355500449a3ba9e6a77d87e0de72c0b9315ea4e",
+    "../soccer-motion-v8/runtime/vendor/BufferGeometryUtils.js": "3a6701d824adfe05dc28c09b6c1d64aeab9a183bc3b944d85f15f596e5c6c2b3",
+    "../soccer-motion-v8/runtime/vendor/LICENSE.three": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  },
+  "dependenciesUnchanged": true,
+  "imageHashes": {
+    "sheet-hoops-run-stop.png": "892edda40ce21f9acd9bf43b45269964e3a065a4a90a290e567fed7f3a1cfa71",
+    "sheet-hoops-stop-shot.png": "80687680f3185bcac683f8de109f4f229e5af898bba3ef4cc569a32f54610a98",
+    "sheet-soccer-kick-run.png": "51a2f3254e1d4acb7d3002ff8efc2b06b66eeab5efa0ead3cc5db82182e9aa99",
+    "preview-1280x920.png": "338ba1a24a7895d0f77f4e10a07323e0c340a2aa5c432eba009b62d3d53a82eb",
+    "preview-844x390.png": "ac478433f8645ace6b8dcd5c8d88bf659e990cfff753acdc62cb720c05de4977",
+    "preview-390x844.png": "f54270b6a1dc817d163a94ebf7f91953c9f48f716b07f3cca436f30e6505e3f4"
+  },
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "model": {
+    "id": "hoops-run-stop",
+    "method": "support",
+    "time": 0,
+    "duration": 0.28,
+    "view": "three",
+    "modelLoaded": true,
+    "boneCount": 18,
+    "path": "workout/island/design/soccer-clips-v13/runtime/clips/goal_kick.glb",
+    "sha256": "37ccbc42d2fd8f2f398d61d625db62af6ddaefef0fee3a24a43503124255eda8",
+    "license": "CC0-1.0"
+  },
+  "cameraViews": {
+    "front": [
+      0,
+      0.28,
+      1
+    ],
+    "side": [
+      1,
+      0.3,
+      0
+    ],
+    "back": [
+      0,
+      0.3,
+      -1
+    ],
+    "three": [
+      0.8,
+      0.35,
+      0.85
+    ]
+  },
+  "cameraFraming": "fixed within each transition and shared by all five methods; fitted to all sampled root paths",
+  "captureType": "Chromium WebGL render of canonical poses applied to existing skin; original 30Hz clip samples interpolated by library",
+  "offline": true,
+  "webAssemblyBlocked": true,
+  "externalRequests": [],
+  "networkTransfers": 0,
+  "routeMode": "all HTTP requests fulfilled from repository filesystem while browser context is offline",
+  "localFiles": [
+    "workout/island/design/motion-blend-v1/blend.mjs",
+    "workout/island/design/motion-blend-v1/data.mjs",
+    "workout/island/design/motion-blend-v1/foot-contact-v1.mjs",
+    "workout/island/design/motion-blend-v1/math.mjs",
+    "workout/island/design/motion-blend-v1/preview.css",
+    "workout/island/design/motion-blend-v1/preview.html",
+    "workout/island/design/motion-blend-v1/preview.mjs",
+    "workout/island/design/motion-blend-v1/sources.json",
+    "workout/island/design/motion-blend-v1/verification/metrics.json",
+    "workout/island/design/soccer-clips-v13/runtime/clips/goal_kick.glb",
+    "workout/island/design/soccer-motion-v8/runtime/vendor/BufferGeometryUtils.js",
+    "workout/island/design/soccer-motion-v8/runtime/vendor/GLTFLoader.js",
+    "workout/island/design/soccer-motion-v8/runtime/vendor/three.module.js"
+  ],
+  "errors": [],
+  "captures": [
+    {
+      "id": "hoops-run-stop",
+      "file": "sheet-hoops-run-stop.png",
+      "width": 1728,
+      "height": 5326,
+      "frames": [
+        -0.03333333333333333,
+        0.016190476190476193,
+        0.06571428571428573,
+        0.11523809523809525,
+        0.16476190476190478,
+        0.2142857142857143,
+        0.2638095238095238,
+        0.31333333333333335
+      ],
+      "methods": [
+        "cut",
+        "current",
+        "crossfade",
+        "inertial",
+        "support"
+      ],
+      "views": [
+        "front",
+        "side",
+        "back",
+        "three"
+      ],
+      "renderedSamples": 160
+    },
+    {
+      "id": "hoops-stop-shot",
+      "file": "sheet-hoops-stop-shot.png",
+      "width": 1728,
+      "height": 5326,
+      "frames": [
+        -0.03333333333333333,
+        0.016190476190476193,
+        0.06571428571428573,
+        0.11523809523809525,
+        0.16476190476190478,
+        0.2142857142857143,
+        0.2638095238095238,
+        0.31333333333333335
+      ],
+      "methods": [
+        "cut",
+        "current",
+        "crossfade",
+        "inertial",
+        "support"
+      ],
+      "views": [
+        "front",
+        "side",
+        "back",
+        "three"
+      ],
+      "renderedSamples": 160
+    },
+    {
+      "id": "soccer-kick-run",
+      "file": "sheet-soccer-kick-run.png",
+      "width": 1728,
+      "height": 5326,
+      "frames": [
+        -0.03333333333333333,
+        0.016190476190476193,
+        0.06571428571428573,
+        0.11523809523809525,
+        0.16476190476190478,
+        0.2142857142857143,
+        0.2638095238095238,
+        0.31333333333333335
+      ],
+      "methods": [
+        "cut",
+        "current",
+        "crossfade",
+        "inertial",
+        "support"
+      ],
+      "views": [
+        "front",
+        "side",
+        "back",
+        "three"
+      ],
+      "renderedSamples": 160
+    }
+  ],
+  "renderedSamples": 480,
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 920,
+      "overflow": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "uiChecks": {
+    "methodSelector": true,
+    "playbackAdvances": true,
+    "seek": true
+  },
+  "passed": true
+}

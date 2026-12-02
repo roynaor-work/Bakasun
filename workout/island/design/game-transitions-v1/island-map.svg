@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640">
+  <defs>
+    <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#174354"/><stop offset="1" stop-color="#0d2b3b"/></linearGradient>
+    <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#91c7a0"/><stop offset="1" stop-color="#4b9384"/></linearGradient>
+    <pattern id="water" width="74" height="45" patternUnits="userSpaceOnUse">
+      <path d="M8 17q8-5 16 0m24 19q6-4 13 0" stroke="#83caba" stroke-opacity=".23" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+    </pattern>
+    <g id="pines">
+      <path d="M0 15 9-6l9 21h-7v5H7v-5ZM23 15l7-17 7 17h-5v4h-4v-4Z" fill="#2b766d"/>
+      <path d="M11 18 18 2l7 16h-5v5h-4v-5Z" fill="#3a8a77"/>
+    </g>
+    <g id="house">
+      <path d="M-1 14 18 6l19 8v21l-18 10L-1 33Z" fill="#eed4a1"/>
+      <path d="m19 14 18 1v20l-18 10Z" fill="#ce9b75"/>
+      <path d="M-5 15 14 0l25 14-20 12Z" fill="#e68c72"/>
+      <path d="M19 26 39 14 26 1 14 0Z" fill="#bf645e"/>
+      <path d="m4 25 7 4v8l-7-4Z" fill="#4f716c"/>
+    </g>
+  </defs>
+  <path d="M0 0h960v640H0Z" fill="url(#sea)"/>
+  <path d="M0 0h960v640H0Z" fill="url(#water)"/>
+  <g fill="none" stroke="#7bc7b4" stroke-width="2">
+    <path d="M-30 538C123 552 79 427 194 439s94 135 207 123 120-31 155-10 64 48 177 44 112-117 227-92" opacity=".25"/>
+    <path d="M74 479c48-5 42-77 133-63 72 11 87 119 182 120 92 1 106-45 169-18 46 19 78 78 179 57 71-15 72-100 162-106" opacity=".45"/>
+    <path d="M85 126c83-27 99-103 232-103 103 0 125 57 217 66 102 10 202-61 309-13" opacity=".3"/>
+    <path d="M-36 575c144 28 154-95 227-89 84 6 91 121 216 112 82-5 96-20 146-14 55 7 82 57 210 40" opacity=".16"/>
+  </g>
+  <path d="M124 167c53-38 64-93 141-104 81-11 137 57 215 64 99 9 172-62 258-37 60 17 115 57 132 111 25 80-65 95-62 159 2 47-44 76-90 88-58 15-55 89-130 71-40-9-51-48-111-53-85-7-164 48-230 4-47-32-42-92-97-117-45-20-84-9-104-64-23-62 39-94 78-122Z" fill="#0d2734" opacity=".7" transform="translate(0 12)"/>
+  <path d="M124 167c53-38 64-93 141-104 81-11 137 57 215 64 99 9 172-62 258-37 60 17 115 57 132 111 25 80-65 95-62 159 2 47-44 76-90 88-58 15-55 89-130 71-40-9-51-48-111-53-85-7-164 48-230 4-47-32-42-92-97-117-45-20-84-9-104-64-23-62 39-94 78-122Z" fill="url(#land)" stroke="#eed8a0" stroke-width="9"/>
+  <path d="M140 180c52-40 62-90 130-101 73-12 128 59 211 64 112 8 170-59 258-34 54 15 100 51 116 96 25 68-66 89-65 156 1 39-38 64-78 72-63 13-66 85-120 70-38-10-61-48-117-53-84-8-163 44-220 7-48-31-34-92-99-122-41-19-77-8-93-53-20-55 43-82 77-102Z" fill="none" stroke="#e0e5ad" stroke-opacity=".66" stroke-width="3"/>
+  <path d="M67 273c95-31 161-5 222 56 61 61 108 22 164 42 77 27 106 110 166 129M264 83c46 89 29 141 120 181 106 47 214-25 276 60 26 35 28 64 31 110m-391-66c52-54 45-139 126-146 96-8 180-23 206-96m53 197c50-30 60-84 165-100" fill="none" stroke="#407f77" stroke-opacity=".55" stroke-width="17" stroke-linecap="round"/>
+  <path d="M67 273c95-31 161-5 222 56 61 61 108 22 164 42 77 27 106 110 166 129M264 83c46 89 29 141 120 181 106 47 214-25 276 60 26 35 28 64 31 110m-391-66c52-54 45-139 126-146 96-8 180-23 206-96m53 197c50-30 60-84 165-100" fill="none" stroke="#f0d8a1" stroke-width="9" stroke-dasharray="1 14" stroke-linecap="round"/>
+  <path d="m408 160 32-49 24 32 15-17 33 50Z" fill="#7ab8a7" stroke="#42887d" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m429 130 11-19 15 20-7-2-7 5-5-6Z" fill="#f8efc4"/>
+  <use href="#pines" x="224" y="133"/><use href="#pines" x="154" y="222"/><use href="#pines" x="325" y="170"/>
+  <use href="#pines" x="463" y="342"/><use href="#pines" x="540" y="415"/><use href="#pines" x="246" y="380"/>
+  <use href="#pines" x="722" y="157"/><use href="#pines" x="756" y="362"/><use href="#pines" x="633" y="391"/>
+  <use href="#house" x="205" y="180"/><use href="#house" x="274" y="145"/><use href="#house" x="355" y="300"/>
+  <use href="#house" x="495" y="187"/><use href="#house" x="616" y="177"/><use href="#house" x="687" y="238"/>
+  <use href="#house" x="744" y="280"/><use href="#house" x="542" y="347"/><use href="#house" x="330" y="408"/>
+  <g transform="translate(809 503)" fill="#f1d29a" opacity=".75">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#cae6cd" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <path d="M0-25 5-6 25 0 5 6 0 25-5 6-25 0-5-6Z"/>
+    <circle r="3" fill="#194553"/>
+  </g>
+</svg>

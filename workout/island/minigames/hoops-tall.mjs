@@ -15,6 +15,7 @@ import {splitClip} from './hoops-v7.mjs';
 import {pickStopVariant,slideFastPlan} from './hoops-stop-clips.mjs';
 import {athletesEnabled,unifyTallPack,createHeading,stepHeading} from './athletes-gait.mjs';
 import {createCanonicalFootContact,hoopsLoopClipSpeed} from './hoops-foot-contact-canonical.mjs';
+import {createMotionBlender,canonicalBones,hoopsBlendClass,MOTION_BLEND_CLASSES} from './motion-blend-runtime.mjs';
 
 export const TALL_PROFILES=Object.freeze(['guard','wing','center']);
 export const TALL_BONES=Object.freeze(['Root','Hips','Spine','Chest','Neck','Head','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot']);
@@ -321,6 +322,12 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
  let footContact=null,footPrev=null;
  if(assets.footContact&&(!body||root.userData.characterVersion>=11)){try{footContact=createCanonicalFootContact(root);}catch{footContact=null;}}
  if(footContact)av.footContact=footContact;
+ // motion blend v1 (?motionBlend=1, hoops-view.mjs sets assets.motionBlend; motion-blend-runtime.mjs): the selected full-body clip changes
+ // (ready -> run, layup / pass -> run, dribble -> layup) become an inertial blend over the live target instead of the weight ease. It runs
+ // right after the mixer, before the heading, the lean and the foot contact, which then work on the blended pose as on any other.
+ let blender=null,mbPrev=null,mbBegin=null;
+ if(assets.motionBlend){try{blender=createMotionBlender(canonicalBones(root));}catch{blender=null;}}
+ if(blender)av.motionBlend=blender;
  av.pose=function(p,ctx={},dt){
   if(!(dt>0))return;dt=Math.min(.05,dt);
   guard.observe(p);st.guardLocked=guard.locked;
@@ -346,6 +353,13 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
    if(active)plan={...plan,rate};}
   // weights and times: a layered plan is the upper and lower halves of two clips; everything else is one clip (full-body)
   const layered=plan.kind==='layer';
+  // motion blend: a selected change while live drops the old weights (the target plays alone) and starts the blend once the times are set
+  mbBegin=null;
+  if(blender){
+   if(!ctx.motionLive)blender.reset();
+   const cls=ctx.motionLive?hoopsBlendClass(mbPrev,plan):null;mbPrev=plan;
+   if(cls&&blender.ready&&action(plan.clip)){cur.full={[plan.clip]:1};cur.upper={};cur.lower={};cur.mix=1;mbBegin=cls;}
+  }
   cur.mix+=((layered?0:1)-cur.mix)*(1-Math.exp(-dt/(plan.kind==='loop'?.12:.07)));
   const fullName=layered?null:plan.clip,upName=layered?'U:'+plan.upper:null,loName=layered?'L:'+plan.lower:null,tau=plan.kind==='loop'?(plan.fastSlide?.06:.12):.07;
   const sF=easeWeights(cur.full,fullName,tau,dt),sU=easeWeights(cur.upper,upName,tau,dt),sL=easeWeights(cur.lower,loName,tau,dt);
@@ -364,7 +378,11 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
     else setT(n,plan.t);
    }else if(data?.loop){a.time=data.kind==='gait'&&GAITS.some(g=>g[0]===base)?gaitPhase*d:advance(n,1);}
   }
+  if(mbBegin){const a=action(plan.clip),rate=plan.kind==='loop'?(plan.rate||1):1,C=MOTION_BLEND_CLASSES.hoops[mbBegin];
+   blender.begin({clip:a.getClip(),at:a.time-dt*rate,rate,loop:plan.kind==='loop',cls:mbBegin,method:C.method,duration:C.duration});}
+  blender?.restore();
   mixer.update(0);
+  if(blender){blender.apply(dt);blender.record(dt);}
   // unified athletes: the visible body runs where he is going (the simulation's face is untouched)
   if(assets.unified){if(!headingReady){heading.yaw=p.face||0;headingReady=true;}root.rotation.y=av.visualFace=stepHeading(heading,p,{defending:ctx.defending,hasBall:p.hasBall},dt,assets.feet250?.heading);}
   // the clip owns the jump during shots, blocks and rebounds: the engine's own height (the old 0.85 lift) is replaced by the authored hips
