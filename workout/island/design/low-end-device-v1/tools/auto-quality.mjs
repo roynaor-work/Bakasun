@@ -7,8 +7,11 @@ export const LOW = Object.freeze({
   antialias: false,
 });
 
+export const LATE_FRAME_MS = 34.5;
+
 export function autoQualityEnabled(params) {
-  return params.get('autoQuality') === '1' && !params.has('renderQ');
+  const quality = params.get('quality');
+  return params.get('autoQuality') === '1' && !params.has('renderQ') && quality !== 'high' && quality !== 'low';
 }
 
 export function createAutoQuality() {
@@ -37,12 +40,12 @@ export function createAutoQuality() {
       elapsed += ms;
       windowMs += ms;
       frames++;
-      if (ms > 34.5) lateFrames++;
+      if (ms > LATE_FRAME_MS) lateFrames++;
       if (windowMs < 1000 || frames < 4) return null;
 
       const average = windowMs / frames;
       const lateShare = lateFrames / frames;
-      slowWindows = average >= 32 || lateShare >= 0.25 ? slowWindows + 1 : 0;
+      slowWindows = average > LATE_FRAME_MS || lateShare >= 0.25 ? slowWindows + 1 : 0;
       fastWindows = average <= 23 && lateShare <= 0.05 ? fastWindows + 1 : 0;
       resetWindow();
 
