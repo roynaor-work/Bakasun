@@ -5,9 +5,10 @@
   const visible = el => {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' &&
-      s.display !== 'none' && !el.closest('[hidden]');
+      Number(s.opacity) > 0 && s.display !== 'none' && !el.closest('[hidden]');
   };
-  const nodes = [...document.querySelectorAll('button,[role=button],[role=group],input,a,canvas,[class*=joystick],[class*=stick],[class*=hud],[class*=score],[class*=life],[class*=health],meter,progress')];
+  const scope = document.querySelector('.game-screen') || document.querySelector('.modal') || document;
+  const nodes = [...scope.querySelectorAll('button,[role=button],[role=group],input,a,canvas,[class*=joystick],[class*=stick],[class*=hud],[class*=score],[class*=life],[class*=health],[class*=gauge],[class*=board],[class*=bug],[class*=counter],[class*=readout],[class*=pips],[id*=hp],[id*=coins],[role=meter],meter,progress,#aim-zone,#aim-ring,#aim-rest,.racing-touch-steer,.racing-steering,.catch-steer,.catch-chase-top,.catch-gap')];
   return {
     url: location.pathname,
     viewport: [innerWidth, innerHeight],
@@ -15,7 +16,9 @@
     wasm: typeof WebAssembly,
     nodes: nodes.filter(visible).map(el => {
       const s = getComputedStyle(el), r = el.getBoundingClientRect();
-      const clipped = [Math.max(0,r.x), Math.max(0,r.y), Math.max(0,Math.min(innerWidth,r.right)-Math.max(0,r.x)), Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.y))];
+      let left=Math.max(0,r.x),top=Math.max(0,r.y),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom);
+      for(let p=el.parentElement;p;p=p.parentElement){const ps=getComputedStyle(p),pr=p.getBoundingClientRect();if(/hidden|clip|auto|scroll/.test(ps.overflowX)){left=Math.max(left,pr.left);right=Math.min(right,pr.right);}if(/hidden|clip|auto|scroll/.test(ps.overflowY)){top=Math.max(top,pr.top);bottom=Math.min(bottom,pr.bottom);}}
+      const clipped = [left,top,Math.max(0,right-left),Math.max(0,bottom-top)];
       return {
         tag: el.tagName.toLowerCase(), id: el.id, classes: el.className?.baseVal ?? el.className,
         action: el.dataset.action || el.dataset.gameControl || el.dataset.hoopsControl || el.dataset.catchControl || null,
@@ -23,7 +26,7 @@
         rect: rect(r), clipped: clipped.map(round),
         color: s.color, background: s.backgroundColor, image: s.backgroundImage,
         border: s.border, radius: s.borderRadius, gap: s.gap, padding: s.padding,
-        pointerEvents: s.pointerEvents, disabled: Boolean(el.disabled),
+        inert: Boolean(el.closest('[inert]')), pointerEvents: s.pointerEvents, disabled: Boolean(el.disabled),
         centerHit: (()=>{const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!hit&&(hit===el||el.contains(hit));})()
       };
     })

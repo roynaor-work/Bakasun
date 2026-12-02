@@ -1,0 +1,234 @@
+{
+ "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+ "browser": "151.0.7922.173",
+ "query": "?dev=1",
+ "nativeDecode": false,
+ "readiness": {
+  "ready": false,
+  "failed": "Basketball Draco requires WebAssembly",
+  "keys": [
+   "setPaused",
+   "dispose",
+   "ready",
+   "loadFailed",
+   "snapshot",
+   "debug"
+  ],
+  "debug": [
+   "engine",
+   "controls",
+   "screens",
+   "view",
+   "step",
+   "render",
+   "holdReplay"
+  ]
+ },
+ "playBlocked": "Basketball Draco requires WebAssembly",
+ "warnings": [
+  "Basketball v4 v8 arena unavailable, using the v3 assets: Basketball Draco requires WebAssembly",
+  "Basketball v4 v5 arena unavailable, using the v3 assets: Basketball Draco requires WebAssembly",
+  "Basketball v4 arena unavailable, using the v3 assets: Basketball Draco requires WebAssembly"
+ ],
+ "blocked": [],
+ "missing": [],
+ "errors": [
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly",
+  "Basketball Draco requires WebAssembly"
+ ],
+ "wasm": [
+  "undefined"
+ ],
+ "snapshot": {
+  "tick": 0,
+  "phase": "jumpball",
+  "phaseT": 0,
+  "quarter": 1,
+  "overtime": 0,
+  "clock": 90,
+  "shotClock": 24,
+  "shotClockOn": true,
+  "score": [
+   0,
+   0
+  ],
+  "teamFouls": [
+   0,
+   0
+  ],
+  "timeouts": [
+   7,
+   7
+  ],
+  "possession": 0,
+  "dir": [
+   1,
+   -1
+  ],
+  "userTeam": 0,
+  "controlled": "waves-5",
+  "ball": {
+   "x": 0,
+   "y": 2.2,
+   "z": 0,
+   "state": "toss",
+   "owner": null,
+   "passTo": null,
+   "passKind": null,
+   "shotId": null,
+   "dribbleT": 0
+  },
+  "ft": null,
+  "inbound": null,
+  "call": [
+   null,
+   null
+  ],
+  "lastScore": null,
+  "result": null,
+  "profile": "quick",
+  "mode": "match",
+  "special": {
+   "v": 0,
+   "ready": false,
+   "used": 0
+  },
+  "rebound": null,
+  "paused": false,
+  "disposed": false,
+  "stepsRun": 0,
+  "error": "Basketball Draco requires WebAssembly",
+  "audioMetrics": {
+   "impact": {
+    "ready": [
+     "impact:rim-hit-01",
+     "impact:rim-hit-02",
+     "impact:rim-hit-03",
+     "impact:backboard-thud",
+     "impact:net-swish",
+     "impact:ball-parquet-soft",
+     "impact:ball-parquet-medium",
+     "impact:ball-parquet-hard"
+    ],
+    "mp3": []
+   },
+   "phoneFixA": true,
+   "rim": {
+    "source": "javascript",
+    "seconds": 0.18
+   },
+   "context": "running",
+   "buffers": 25,
+   "active": 0,
+   "events": 0,
+   "loops": 0,
+   "bed": null,
+   "played": {},
+   "muted": true,
+   "paused": false,
+   "disposed": false,
+   "mix": true,
+   "duckGain": 1,
+   "whistle": {
+    "last": null,
+    "blocked": 0,
+    "jumpBalls": 0,
+    "v241": true,
+    "referee": {
+     "steal": 0,
+     "foul": 0,
+     "fallback": 0,
+     "gated": 0,
+     "ready": [
+      "steal",
+      "foul"
+     ],
+     "mp3": []
+    }
+   },
+   "dribbleSqueak": false,
+   "scheduled": []
+  },
+  "input": {
+   "shoot": false,
+   "pass": false,
+   "alt": false,
+   "sprint": false,
+   "stick": false,
+   "queued": 0
+  },
+  "replaying": false,
+  "replayInfo": null,
+  "show": {
+   "enabled": true,
+   "dunks": 0,
+   "alleyoops": 0,
+   "buzzer": 0,
+   "winner": 0,
+   "triggers": 0,
+   "replays": 0,
+   "replaysDone": 0,
+   "replayWall": [],
+   "skipped": 0,
+   "pending": false
+  },
+  "v250": {
+   "flags": {
+    "on": true,
+    "meter": true,
+    "hud": true,
+    "tapPass": true,
+    "rebound": true,
+    "stick": true,
+    "replay": true,
+    "special": true,
+    "feet": true
+   },
+   "hud": {
+    "taps": 0,
+    "tapHits": 0,
+    "meterShown": 0,
+    "results": {
+     "perfect": 0,
+     "good": 0,
+     "early": 0,
+     "late": 0
+    },
+    "rebCues": 0,
+    "rebGrades": {
+     "perfect": 0,
+     "good": 0,
+     "early": 0,
+     "late": 0
+    },
+    "specialReady": 0,
+    "specialUsed": 0,
+    "meterVisible": false,
+    "meterResult": null,
+    "meterPos": {
+     "x": 0,
+     "y": 0
+    },
+    "mates": 0,
+    "cue": false,
+    "candidates": []
+   }
+  }
+ },
+ "method": "Original repository asset bytes. Local-only routing, WebAssembly explicitly disabled. Failure reproduction; full screenshots remain in temporary workspace only."
+}

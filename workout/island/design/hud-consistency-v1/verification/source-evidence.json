@@ -1,0 +1,951 @@
+[
+ {
+  "file": "workout/island/ui/game-shell.css",
+  "sha256": "5ea8558dcc4bb103a76d0c8429322c77a22705a093a8e03c685c4bd6c3b3e6d0",
+  "matches": [
+   {
+    "line": 6,
+    "text": ".game-screen.game-screen .game-header .game-pause,"
+   },
+   {
+    "line": 16,
+    "text": ".game-screen #shoot:not(:has(svg))::before{content:'⊕';font-size:32px;line-height:1}"
+   },
+   {
+    "line": 36,
+    "text": ".game-screen .game-pause-sheet{padding:16px;background:#081725e8}"
+   },
+   {
+    "line": 37,
+    "text": ".game-screen .game-pause-card{box-sizing:border-box;width:min(376px,100%);padding:24px;border:1px solid #ffffff30;border-radius:28px;background:#17354c;box-shadow:0 16px 56px #0009}"
+   },
+   {
+    "line": 38,
+    "text": ".game-pause-card .shell-pause-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
+   },
+   {
+    "line": 39,
+    "text": ".game-screen .game-pause-actions{display:flex;align-items:center;justify-content:center;gap:16px}"
+   },
+   {
+    "line": 40,
+    "text": ".game-screen .game-pause-actions .shell-icon{flex:0 0 80px;width:80px;height:80px;min-width:0;min-height:80px;padding:20px;border:2px solid #ffffff70;border-radius:22px;background:#294c65;color:#fff;box-shadow:0 4px 0 #071b2a80;font-size:0}"
+   },
+   {
+    "line": 41,
+    "text": ".game-screen .game-pause-actions [data-action=game-resume]{flex-basis:112px;width:112px;height:104px;background:#238650;border-color:#90e8ac}"
+   },
+   {
+    "line": 42,
+    "text": ".game-screen .game-pause-sheet .shell-icon svg{width:32px;height:32px;fill:none}"
+   },
+   {
+    "line": 43,
+    "text": ".game-screen .game-pause-sheet [data-action=game-resume] svg{width:48px;height:48px;fill:currentColor}"
+   },
+   {
+    "line": 44,
+    "text": ".game-pause-actions [data-action=game-resume] path{fill:currentColor}"
+   },
+   {
+    "line": 45,
+    "text": ".game-screen .game-pause-actions [data-action=game-exit]{background:#b53e46;border-color:#ffabb0}"
+   },
+   {
+    "line": 46,
+    "text": ".game-screen .game-pause-actions [data-action=game-pause-sound][aria-pressed=true]{background:#243e54;box-shadow:0 4px 0 #071b2a80}"
+   },
+   {
+    "line": 47,
+    "text": ".game-pause-actions .shell-icon:focus-visible{outline:3px solid #fff4bd;outline-offset:4px}"
+   },
+   {
+    "line": 49,
+    "text": " .game-screen .game-pause-card{padding:18px}"
+   },
+   {
+    "line": 50,
+    "text": " .game-screen .game-pause-actions{gap:12px}"
+   },
+   {
+    "line": 51,
+    "text": " .game-screen .game-pause-actions .shell-icon{flex-basis:64px;width:64px;height:72px;min-height:72px;padding:14px}"
+   },
+   {
+    "line": 52,
+    "text": " .game-screen .game-pause-actions [data-action=game-resume]{flex-basis:88px;width:88px;height:96px}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/ui/game-shell.mjs",
+  "sha256": "57826e9dee3f192b17ab9d9f0299eca7faf5e1b8aafd7d89b835ea9455e00193",
+  "matches": [
+   {
+    "line": 6,
+    "text": "  .game-screen.game-screen[data-paused] .game-header .game-pause[data-kid-ux-pause-label] {"
+   },
+   {
+    "line": 13,
+    "text": "  .game-screen.game-screen[data-paused] .game-header .game-pause[data-kid-ux-pause-label]::after {"
+   },
+   {
+    "line": 20,
+    "text": "  .game-screen.game-screen .game-pause-card [data-kid-ux-actions] {"
+   },
+   {
+    "line": 24,
+    "text": "  .game-screen.game-screen .game-pause-card [data-kid-ux-actions] button {"
+   },
+   {
+    "line": 38,
+    "text": "  .game-screen.game-screen .game-pause-card [data-kid-ux-actions] button[data-action=\"game-resume\"] {"
+   },
+   {
+    "line": 41,
+    "text": "  .game-screen.game-screen .game-pause-card [data-kid-ux-actions] button[data-action=\"game-exit\"] {"
+   },
+   {
+    "line": 44,
+    "text": "  .game-screen.game-screen .game-pause-card [data-kid-ux-actions] button svg {"
+   },
+   {
+    "line": 210,
+    "text": "    this.sheet?.remove();const sheet=this.sheet=document.createElement('section');sheet.className='game-pause-sheet';sheet.dataset.pauseKind=kind;"
+   },
+   {
+    "line": 212,
+    "text": "    const card=document.createElement('div');card.className='game-pause-card';"
+   },
+   {
+    "line": 215,
+    "text": "    const actions=document.createElement('div');actions.className='game-pause-actions';"
+   },
+   {
+    "line": 218,
+    "text": "    const exit=iconButton('game-exit',exitText,'exit');exit.onclick=this.onExit;"
+   },
+   {
+    "line": 219,
+    "text": "    const mute=iconButton('game-pause-sound',this.t('sound.mute'),'sound');"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/presentation/adventure.css",
+  "sha256": "d44ae251e6162a1b73903d6d2270848695537e2de8a04f1c1b1f0649a781dfd9",
+  "matches": [
+   {
+    "line": 49,
+    "text": ".game-screen:not([data-game=navalDuel]) .game-pause-sheet{background:#092b4059;backdrop-filter:blur(5px)}"
+   },
+   {
+    "line": 50,
+    "text": ".game-screen:not([data-game=navalDuel]) .game-pause-card{border:1px solid #aedbd380;border-radius:24px;background:linear-gradient(145deg,#1c5369ed,#10374dec);color:#fff1cb;box-shadow:0 18px 60px #06243f66}"
+   },
+   {
+    "line": 51,
+    "text": ".game-screen:not([data-game=navalDuel]) .game-pause-actions button{background:#d9f3e612;border:1px solid #c3e5d866;color:#fff1cb;box-shadow:none;border-radius:16px}"
+   },
+   {
+    "line": 52,
+    "text": ".game-screen:not([data-game=navalDuel]) .game-pause-actions [data-action=game-resume]{background:linear-gradient(135deg,#ff9870,#ff7554);border-color:#ffdc9e;color:#fff5dc}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/hoops.css",
+  "sha256": "6279c61f2bc1a0c4bd2f72c37e7caf5be88a7ae8a2c0fbe9e7341564e223abcd",
+  "matches": [
+   {
+    "line": 16,
+    "text": ".game-screen[data-game=streetSlam] .hoops-bug{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;align-items:stretch;height:46px;"
+   },
+   {
+    "line": 109,
+    "text": " .game-screen[data-game=streetSlam] .hoops-bug{top:max(64px,calc(56px + env(safe-area-inset-top)));height:40px}"
+   },
+   {
+    "line": 163,
+    "text": ".game-screen[data-game=streetSlam] .hoops-bug{top:calc(12px + var(--ih-safe-top,env(safe-area-inset-top,0px)))}"
+   },
+   {
+    "line": 167,
+    "text": " .game-screen[data-game=streetSlam] .hoops-bug{top:calc(64px + var(--ih-safe-top,env(safe-area-inset-top,0px)))}"
+   },
+   {
+    "line": 171,
+    "text": ".game-screen[data-game=streetSlam] .game-header .game-pause{position:fixed;left:calc(12px + var(--ih-safe-left,env(safe-area-inset-left,0px)));right:auto;top:calc(12px + var(--ih-safe-top,env(safe-area-inset-top,0px)));width:48px;height:48px;min-width:48px;min-height:48px;box-sizing:border-box}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/hoops-v250.css",
+  "sha256": "d510667fa1263de85dc54bb18c534f47ad82c9ed7f6798daefc1c1b92bd93c39",
+  "matches": []
+ },
+ {
+  "file": "workout/island/minigames/tennis.css",
+  "sha256": "7ad6728dcb5fc584afcb1954cc67e8c5b0ab8563b680d40de63a9ab7899a4e15",
+  "matches": [
+   {
+    "line": 4,
+    "text": ".game-screen[data-game=tennis] .game-header .game-pause{width:56px;height:56px;min-height:56px;padding:16px;border:1px solid #f5efdc85;border-radius:14px;background:#143b32ed;color:var(--tennis-cream);box-shadow:0 5px 16px #102e2933;backdrop-filter:blur(8px);font-size:0}"
+   },
+   {
+    "line": 5,
+    "text": ".game-screen[data-game=tennis] .game-header .game-pause>span{display:none}"
+   },
+   {
+    "line": 6,
+    "text": ".game-screen[data-game=tennis] .game-header .game-pause::before{content:'';display:block;width:14px;height:20px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}"
+   },
+   {
+    "line": 7,
+    "text": ".game-screen[data-game=tennis] .game-header .game-pause svg{display:none}"
+   },
+   {
+    "line": 11,
+    "text": ".game-screen[data-game=tennis] .soccer-scoreboard.tennis-board{display:grid;grid-template-columns:54px 26px 38px;grid-template-rows:25px 25px;gap:0 4px;align-items:center;width:142px;max-width:calc(100vw - 100px);height:auto;min-width:0;padding:4px 7px 6px;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));border:1px solid #f5efdc70;border-top:3px solid var(--tennis-brass);border-radius:5px;background:#173f36f0;box-shadow:0 5px 18px #102e292d;color:var(--tennis-cream);font-family:inherit;pointer-events:none;backdrop-filter:blur(6px);direction:ltr;box-sizing:border-box}"
+   },
+   {
+    "line": 12,
+    "text": ".game-screen[data-game=tennis] .tennis-board::before{content:none;display:none;grid-column:1/-1;text-align:left;direction:rtl;justify-self:start;font-size:10px;line-height:1;font-weight:650;color:#e4d7ae}"
+   },
+   {
+    "line": 13,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot{position:relative;display:block;width:7px;height:16px;margin:0 0 0 1px;border:0;border-radius:1px;background:var(--shirt);box-shadow:inset 0 0 0 1px #ffffff50}"
+   },
+   {
+    "line": 14,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot::after{content:'שלי';position:absolute;left:14px;top:1px;width:36px;font-size:11px;line-height:15px;font-weight:600;color:var(--tennis-cream);direction:rtl;text-align:left;white-space:nowrap}"
+   },
+   {
+    "line": 15,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot:nth-of-type(2)::after{content:'יריב'}"
+   },
+   {
+    "line": 16,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot[data-serving=true]{box-shadow:inset 0 0 0 1px #ffffff80}"
+   },
+   {
+    "line": 17,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot[data-serving=true]::before{content:'';position:absolute;right:-48px;top:5px;width:5px;height:5px;border-radius:50%;background:#e5e692;box-shadow:0 0 0 2px #e5e69222}"
+   },
+   {
+    "line": 18,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-games{align-self:stretch;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;color:#d9deca;border-left:1px solid #f5efdc20}"
+   },
+   {
+    "line": 19,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-points{align-self:stretch;display:grid;place-items:center;min-height:0;margin-block:1px;border:0;border-radius:2px;background:var(--tennis-cream);color:var(--tennis-deep);font-size:18px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}"
+   },
+   {
+    "line": 25,
+    "text": ".game-screen[data-game=tennis] .soccer-actions #shoot{right:0;bottom:0;width:84px;height:84px;min-width:84px;min-height:84px;border-color:#f5efdcba;border-radius:23px;background:#b76c4cf0;box-shadow:0 5px 16px #482d2235,inset 0 1px 0 #ffe7cb40}"
+   },
+   {
+    "line": 26,
+    "text": ".game-screen[data-game=tennis] .soccer-actions #shoot svg{width:43px;height:43px;stroke-width:1.5}"
+   },
+   {
+    "line": 39,
+    "text": ".game-screen[data-game=tennis] .soccer-joystick{border:1px solid #f5efdc8c;background:#173f362e;box-shadow:inset 0 0 0 8px #173f3615,0 4px 18px #102e2924}"
+   },
+   {
+    "line": 41,
+    "text": ".game-screen[data-game=tennis] .soccer-stick-zone:has(.soccer-joystick:not([hidden])) .tennis-stick-home{visibility:hidden}"
+   },
+   {
+    "line": 55,
+    "text": ".game-screen[data-game=tennis] .soccer-actions #shoot.hit-ready{border-color:#fff4c9;box-shadow:0 0 0 3px #ece7ad60,0 5px 16px #482d2235}"
+   },
+   {
+    "line": 71,
+    "text": ".game-screen[data-game=tennis] .game-pause-sheet{background:#102e29bb;backdrop-filter:blur(6px)}"
+   },
+   {
+    "line": 72,
+    "text": ".game-screen[data-game=tennis] .game-pause-card{padding:26px;border:1px solid #e6d9b3b3;border-top:3px solid var(--tennis-brass);border-radius:12px;background:#193c32;box-shadow:0 20px 60px #091e2470}"
+   },
+   {
+    "line": 73,
+    "text": ".game-screen[data-game=tennis] .game-pause-actions .shell-icon{border:1px solid #f5efdc80;border-radius:14px;background:#2c5042;color:var(--tennis-cream);box-shadow:0 4px 12px #0c251e40}"
+   },
+   {
+    "line": 74,
+    "text": ".game-screen[data-game=tennis] .game-pause-actions [data-action=game-resume]{background:#ecdfb9;border-color:#fff3cd;color:#173f36}"
+   },
+   {
+    "line": 75,
+    "text": ".game-screen[data-game=tennis] .game-pause-actions [data-action=game-exit]{background:#9f5e45;border-color:#e4b99a}"
+   },
+   {
+    "line": 76,
+    "text": ".game-screen[data-game=tennis] .game-pause-actions [data-action=game-pause-sound][aria-pressed=true]{background:#254437;box-shadow:inset 0 0 0 2px #e6d9b333}"
+   },
+   {
+    "line": 87,
+    "text": " .game-screen[data-game=tennis] .soccer-scoreboard.tennis-board{top:max(8px,env(safe-area-inset-top));grid-template-rows:23px 23px;padding-top:3px;padding-bottom:4px}"
+   },
+   {
+    "line": 95,
+    "text": " .game-screen[data-game=tennis] .soccer-scoreboard.tennis-board{top:24px;left:24px;grid-template-columns:64px 30px 42px;grid-template-rows:29px 29px;width:162px;padding:5px 8px 8px}"
+   },
+   {
+    "line": 96,
+    "text": " .game-screen[data-game=tennis] .tennis-board::before{font-size:12px}"
+   },
+   {
+    "line": 97,
+    "text": " .game-screen[data-game=tennis] .tennis-board .tennis-player-dot::after{font-size:12px}"
+   },
+   {
+    "line": 98,
+    "text": " .game-screen[data-game=tennis] .tennis-board .tennis-player-dot[data-serving=true]::before{right:-58px}"
+   },
+   {
+    "line": 99,
+    "text": " .game-screen[data-game=tennis] .tennis-board .tennis-games{font-size:18px}"
+   },
+   {
+    "line": 100,
+    "text": " .game-screen[data-game=tennis] .tennis-board .tennis-points{font-size:21px}"
+   },
+   {
+    "line": 114,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot::after{content:none}"
+   },
+   {
+    "line": 116,
+    "text": ".game-screen[data-game=tennis] .tennis-board .tennis-player-dot[data-name]::after{content:attr(data-name);overflow:hidden;text-overflow:ellipsis}"
+   },
+   {
+    "line": 160,
+    "text": "/* !important: the v24 id rules (#shoot, #drop...) set their own fill, border and shadow. */"
+   },
+   {
+    "line": 166,
+    "text": ".game-screen[data-game=tennis] .soccer-controls .soccer-actions.tennis-ui2 button#shoot.hit-ready{box-shadow:0 0 0 3px #ece7adaa,0 0 14px #ece7ad88!important}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/racing.css",
+  "sha256": "18fa9a640fcec8c8d957c14ec8e3a4177a5d60dde5b152a4f93ddba393ab3f29",
+  "matches": [
+   {
+    "line": 15,
+    "text": ".game-screen[data-game=islandRacing] .game-header .game-pause{"
+   },
+   {
+    "line": 20,
+    "text": ".game-screen[data-game=islandRacing] .game-pause::before{width:11px;height:15px;border-width:3px}"
+   },
+   {
+    "line": 54,
+    "text": ".game-screen[data-game=islandRacing] .racing-readout{"
+   },
+   {
+    "line": 191,
+    "text": ".game-screen[data-game=islandRacing] .game-pause-sheet{padding:18px;background:#07111bce;backdrop-filter:blur(6px)}"
+   },
+   {
+    "line": 192,
+    "text": ".game-screen[data-game=islandRacing] .game-pause-card{"
+   },
+   {
+    "line": 196,
+    "text": ".game-screen[data-game=islandRacing] .game-pause-actions .shell-icon{border:1px solid #b5cadb42;border-radius:8px;background:#192b3f;color:#eff8ff}"
+   },
+   {
+    "line": 197,
+    "text": ".game-screen[data-game=islandRacing] .game-pause-actions [data-action=game-resume]{background:var(--race-yellow);border-color:var(--race-yellow);color:#101b29}"
+   },
+   {
+    "line": 212,
+    "text": " .game-screen[data-game=islandRacing] .racing-readout{bottom:calc(var(--race-bottom) + 17px)}"
+   },
+   {
+    "line": 229,
+    "text": " .game-screen[data-game=islandRacing] .game-header .game-pause{top:12px;width:44px;min-width:44px;height:44px;min-height:44px}"
+   },
+   {
+    "line": 244,
+    "text": " .game-screen[data-game=islandRacing] .racing-readout{right:calc(var(--race-edge) + 174px);bottom:calc(var(--race-bottom) + 13px);width:84px}"
+   },
+   {
+    "line": 252,
+    "text": " .game-screen[data-game=islandRacing] .game-pause-card{padding:18px}"
+   },
+   {
+    "line": 267,
+    "text": ".game-screen[data-game=islandRacing] .racing-readout{"
+   },
+   {
+    "line": 282,
+    "text": ".game-screen[data-game=islandRacing] .racing-readout .racing-speed{"
+   },
+   {
+    "line": 286,
+    "text": ".game-screen[data-game=islandRacing] .racing-readout .racing-speed-unit{position:absolute;left:50%;top:86%;transform:translateX(-50%);font-size:8px;line-height:1;color:#b7c7d8}"
+   },
+   {
+    "line": 290,
+    "text": " .game-screen[data-game=islandRacing] .racing-readout{--race-dial:106px;right:calc(var(--race-edge) + 168px)}"
+   },
+   {
+    "line": 294,
+    "text": " .game-screen[data-game=islandRacing] .racing-readout{--race-dial:144px;right:calc(var(--race-edge) + 185px)}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/naval.css",
+  "sha256": "8e71cb1f3b4a44f865eb4998714fe8293540d578a093908fef122816fa90e130",
+  "matches": [
+   {
+    "line": 8,
+    "text": ".game-screen[data-game=navalDuel] .game-header .game-pause,"
+   },
+   {
+    "line": 11,
+    "text": ".game-screen[data-game=navalDuel] .game-header .game-pause::before{width:12px;height:17px;border-left:3px solid currentColor;border-right:3px solid currentColor}"
+   },
+   {
+    "line": 12,
+    "text": ".game-screen[data-game=navalDuel][data-paused=true] .game-header .game-pause::before{width:0;height:0;border-right:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}"
+   },
+   {
+    "line": 14,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls #shoot{right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:88px;height:88px;min-width:88px;min-height:88px;font-size:0;gap:0;background:radial-gradient(ellipse at 36% 20%,#f4ac86,#df775c 67%,#bb5849);border:2px solid #f1d7a3;border-radius:50%;box-shadow:0 0 0 5px #092a3cdb,0 0 0 6px #d8bd7a70,0 8px 24px #071d3040,inset 0 2px 0 #ffe9c15c;color:#fff2dc;transition:filter .15s,box-shadow .15s}"
+   },
+   {
+    "line": 15,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls #shoot .game-icon{width:39px;height:39px;filter:drop-shadow(0 1px 0 #74332d60)}"
+   },
+   {
+    "line": 16,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls #shoot::after{content:'אש';position:absolute;font-size:10px;font-weight:700;letter-spacing:.5px;color:#fff2dc;background:none;mask:none;inset:auto auto 10px}"
+   },
+   {
+    "line": 17,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls #shoot::before{content:none}"
+   },
+   {
+    "line": 18,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls[data-aiming=true] #shoot{box-shadow:0 0 0 5px #092a3ce6,0 0 0 7px #a4ecd8,0 0 24px #86cfb841,inset 0 2px 0 #ffe9c15c;filter:brightness(1.08)}"
+   },
+   {
+    "line": 24,
+    "text": ".game-screen[data-game=navalDuel] .game-controls.game-controls[data-reloading=true] #shoot{filter:saturate(.7) brightness(.84)}"
+   },
+   {
+    "line": 34,
+    "text": ".game-screen[data-game=navalDuel] .soccer-joystick{background:#092a3c36;border:1px solid #e3d2a588;box-shadow:0 0 0 6px #092a3c15,0 4px 20px #071d3020}"
+   },
+   {
+    "line": 37,
+    "text": ".game-screen[data-game=navalDuel] .game-pause-sheet{background:#061e3080;backdrop-filter:blur(8px)}"
+   },
+   {
+    "line": 38,
+    "text": ".game-screen[data-game=navalDuel] .game-pause-card{border:1px solid #d3e4df36;border-top-color:#d8bd7a88;border-radius:16px;background:linear-gradient(145deg,#123d50f5,#08283cf5);color:#f3f1e6;box-shadow:0 20px 70px #05162780;padding:26px}"
+   },
+   {
+    "line": 39,
+    "text": ".game-screen[data-game=navalDuel] .game-pause-actions button{background:#e3e9dd0b;border:1px solid #c5d4d640;color:#e6eadd;box-shadow:none;border-radius:9px;min-height:48px}"
+   },
+   {
+    "line": 40,
+    "text": ".game-screen[data-game=navalDuel] .game-pause-actions [data-action=game-resume]{background:#d8bd7a;border-color:#ead9ad;color:#0b2c3d;font-weight:700}"
+   },
+   {
+    "line": 85,
+    "text": "@media(max-height:350px){.game-screen[data-game=navalDuel] .game-controls.game-controls #shoot{bottom:15px;width:76px;height:76px;min-width:76px;min-height:76px}.game-screen[data-game=navalDuel] .naval-weapon-picker{right:115px;bottom:24px;height:50px;min-height:50px}.game-screen[data-game=navalDuel] .naval-weapon-hint{right:115px;bottom:80px}.game-screen[data-game=navalDuel] .naval-adventure-controls .ammo-rack{bottom:108px}}"
+   },
+   {
+    "line": 86,
+    "text": "@media(prefers-reduced-motion:reduce){.game-screen[data-game=navalDuel] .naval-adventure-controls .ammo-rack,.game-screen[data-game=navalDuel] #shoot,.naval-picker-arrow{transition:none}}"
+   },
+   {
+    "line": 89,
+    "text": ".game-screen.game-screen[data-game=navalDuel][data-quiet-ui-b] .game-header .game-pause::after{display:none!important}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/naval-v24.css",
+  "sha256": "f73bc63a96e4837bc9d66149dabfd6b3fab528ef25b6600ce294496591219216",
+  "matches": []
+ },
+ {
+  "file": "workout/island/minigames/fire.css",
+  "sha256": "e51bf40e55c1298f7162c12367815fe557524cc951d09d3018ea745ecdd7c8f1",
+  "matches": [
+   {
+    "line": 4,
+    "text": ".game-screen.fire-play .game-header .game-pause{top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:48px;min-width:48px;height:48px;min-height:48px;border:1px solid var(--fire-line);border-radius:14px;background:var(--fire-glass);color:var(--fire-ink);padding:13px;box-shadow:0 6px 22px #050b1538,inset 0 1px #ffffff0b;backdrop-filter:blur(8px)}"
+   },
+   {
+    "line": 6,
+    "text": ".fire-play .game-pause::before,.fire-play .game-pause::after{display:none}"
+   },
+   {
+    "line": 10,
+    "text": ".game-screen.fire-play #shoot{right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;border:1px solid #c2e8e331;padding:25px;background:radial-gradient(circle at 38% 24%,#385264e6,#162837ee 72%);color:#d8eef0;box-shadow:0 8px 24px #020a154d,inset 0 1px #e7ffff1c}"
+   },
+   {
+    "line": 19,
+    "text": ".game-screen.fire-play[data-game=fireRescue] .game-controls>[data-game-control].held,.game-screen.fire-play #shoot.held{background:linear-gradient(150deg,#35515ee8,#1a313ce8);border-color:#bde4e2c4;box-shadow:0 0 0 3px #a6d8e31c,0 5px 18px #050b1540}"
+   },
+   {
+    "line": 20,
+    "text": ".game-screen.fire-play #shoot.empty{color:#bda398;border-color:#c791744d}"
+   },
+   {
+    "line": 34,
+    "text": ".fire-play #shoot .fire-control-label{bottom:14px;font-size:11px!important;letter-spacing:.2px}"
+   },
+   {
+    "line": 44,
+    "text": ".game-screen.fire-play[data-fire-action=driving] #shoot{color:#b0c1c9}"
+   },
+   {
+    "line": 45,
+    "text": ".game-screen.fire-play[data-fire-action=spraying] #shoot{color:#f0ffff;background:radial-gradient(circle at 38% 24%,#426c7ae8,#1c3a48ed 72%);box-shadow:0 0 0 4px #a6d8e30c,0 8px 24px #020a154d,inset 0 1px #e7ffff20}"
+   },
+   {
+    "line": 48,
+    "text": "@media(max-height:380px){.fire-play .fire-hud{top:10px;left:max(12px,env(safe-area-inset-left));padding:3px 5px}.game-screen.fire-play .game-header .game-pause{top:10px;right:max(12px,env(safe-area-inset-right))}.game-screen.fire-play #shoot{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}.game-screen.fire-play #pass{right:calc(max(16px,env(safe-area-inset-right)) + 100px);bottom:max(16px,env(safe-area-inset-bottom))}.game-screen.fire-play #fire-refill{right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 100px)}}"
+   },
+   {
+    "line": 60,
+    "text": ".game-screen.game-screen.fire-play[data-quiet-ui-b] .game-header .game-pause::after{display:none!important}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/fire-v23.css",
+  "sha256": "391d30a3ba3116ee290f8147aaafd41af5d3cf4cdacc7bec48c3b412779091e9",
+  "matches": []
+ },
+ {
+  "file": "workout/island/minigames/alien-v25.css",
+  "sha256": "93191fb0a3fe6d32b6067013d41a4b239d2e64545038bde058d20481dc03254f",
+  "matches": [
+   {
+    "line": 5,
+    "text": ".game-screen[data-game=alienDefense] .alien-controls.alien-controls.alien-controls[data-alien-fire=v23][data-alien-hud=v24][data-alien-low=on] #shoot{bottom:max(14px,env(safe-area-inset-bottom))}"
+   },
+   {
+    "line": 26,
+    "text": ".game-screen[data-game=alienDefense] #joystick[data-ship-under=true]{opacity:.38;transition:opacity .15s}"
+   },
+   {
+    "line": 27,
+    "text": ".game-screen[data-game=alienDefense] #joystick[data-ship-under=false]{transition:opacity .15s}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/alien-session.mjs",
+  "sha256": "44aa76e0a6cfd27a28123109c58bcf78217568fca9272191f668bdbf6b973f51",
+  "matches": [
+   {
+    "line": 26,
+    "text": ".game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] :is(#shoot,#vulcan,#pass,.alien-special-switch){opacity:1!important}"
+   },
+   {
+    "line": 28,
+    "text": ".game-screen[data-game=alienDefense] .alien-controls[data-kid-weapons] :is(#shoot,#vulcan,#pass,.alien-special-switch) :is(.alien-fire-caption,.alien-kid-caption){"
+   },
+   {
+    "line": 105,
+    "text": " const shoot=controls.querySelector('#shoot'),missile=controls.querySelector('#pass');"
+   },
+   {
+    "line": 109,
+    "text": " const pause=dialog.querySelector('[data-action=game-pause]');pause?.replaceChildren(alienIcon('pause'));"
+   },
+   {
+    "line": 110,
+    "text": " const stick=controls.querySelector('#joystick');stick.hidden=false;"
+   },
+   {
+    "line": 175,
+    "text": "  const r=b.render,x=r.hudInset,y=r.hudInset,s=r.hudHeartSize;"
+   },
+   {
+    "line": 177,
+    "text": "  for(let i=0;i<model.maxLives;i++){paint.globalAlpha=i<model.lives?1:.18;const hx=x+i*r.hudHeartGap;paint.beginPath();paint.moveTo(hx,y+s);paint.bezierCurveTo(hx-s*2,y,hx-s,y-s,hx,y-s/3);paint.bezierCurveTo(hx+s,y-s,hx+s*2,y,hx,y+s);paint.fill();}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/alpine-runner.css",
+  "sha256": "1284d42c19526be21e0d56cb8c23b6d262c77d357ebebb510505e567c30eed08",
+  "matches": []
+ },
+ {
+  "file": "workout/island/minigames/boar-island/style.css",
+  "sha256": "084898aedbfb4ed5c69bbd2cf3a91cfeba31e4704cda336f5e72d5673e83ab6b",
+  "matches": [
+   {
+    "line": 2,
+    "text": ":root{font-family:Heebo,Arial,sans-serif;color:#f4f3e9;background:#10232c;font-synthesis:none;--gold:#ffd06b;--orange:#ee9b39;--ink:#102731;--muted:#a6bbc0}*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:4px}button:disabled{cursor:default}button,kbd{-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}#game{position:relative;width:100%;height:100dvh;min-height:440px;overflow:hidden;isolation:isolate}#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}.vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 20px #061a293b;background:linear-gradient(#06233045,transparent 30%,transparent 70%,#051a2bcc);z-index:1}#hud{position:absolute;top:0;inset-inline:0;z-index:3;padding:25px 38px;pointer-events:none}.hud-top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;text-shadow:0 2px 8px #0009}.brand-icon{font-size:36px;color:var(--gold)}.brand strong{font-size:19px;letter-spacing:.3px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#d6e8e9;direction:ltr}.top-controls{display:flex;gap:8px;pointer-events:auto}.icon-btn{width:40px;height:40px;border:1px solid #ffffff38;background:#132c3fa1;border-radius:9px;font-size:24px;backdrop-filter:blur(10px)}.icon-btn:hover{background:#2f5365}.combat-hud{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:23px}.health-block{width:200px;padding:12px 15px;background:#102733b8;border:1px solid #ffffff26;border-radius:10px;backdrop-filter:blur(8px)}.health-block>div:first-child{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.health-block b{direction:ltr;color:#b9efd7}.bar{height:5px;background:#0005;border-radius:4px;overflow:hidden}.bar i{display:block;width:100%;height:100%;border-radius:4px;background:#70d9ab;transition:width .15s}.wave-block{text-align:center;position:absolute;left:50%;transform:translateX(-50%);top:32px;min-width:130px;text-shadow:0 2px 5px #0008}.wave-block small{font-size:10px;letter-spacing:1px;display:block;color:#d3e7ea}.wave-block b{font-size:38px;line-height:1.2;display:block;font-weight:800}.wave-block span{font-size:11px;color:#e2ece5}.coin-block{display:grid;grid-template-columns:auto auto;column-gap:9px;align-items:center;padding:10px"
+   },
+   {
+    "line": 170,
+    "text": "#game.hudv21 .health-block{position:absolute;top:8px;right:72px;width:150px;padding:4px 10px;border-radius:15px;background:#10242db8}"
+   },
+   {
+    "line": 171,
+    "text": "#game.hudv21 .health-block>div:first-child{font-size:10px;margin-bottom:3px}"
+   },
+   {
+    "line": 172,
+    "text": "#game.hudv21 .health-block .bar{height:4px}"
+   },
+   {
+    "line": 203,
+    "text": "  #game.hudv21 .health-block{width:120px}"
+   },
+   {
+    "line": 220,
+    "text": "#game[data-quiet-ui-b][data-mode=battle] :is(.brand,.health-block span,.wave-block small,.coin-block small,#banner,#toast,#boss-name,#weapon-name,.ability strong,.ability kbd,.wslot strong,.wslot kbd,#battle-hint,.enemy-label span,#weapon-btn .wname,#fire-btn span){display:none!important}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/catch.css",
+  "sha256": "aececa99a59d9d0527cd1bfe148a24e4b6ea81012a089efd94ff3fb5e4a1aa2c",
+  "matches": [
+   {
+    "line": 99,
+    "text": ".game-screen.game-screen[data-game=catchCriminal][data-quiet-ui-b] .game-header .game-pause::after{display:none!important}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/g3h-soccer.css",
+  "sha256": "5bb97d2cf852d19acc8a7d09d357660d544c1fea0ead7b4e2fb0417965542d81",
+  "matches": [
+   {
+    "line": 4,
+    "text": ".game-screen[data-game=soccer] .game-header .game-pause{flex-direction:row;width:56px;height:56px;padding:0;gap:0;border:1px solid #d2e7df5c;border-radius:16px;background:#102331e8;color:var(--soccer-ivory);box-shadow:0 4px 18px #03111740,inset 0 1px 0 #ffffff14;backdrop-filter:none}"
+   },
+   {
+    "line": 5,
+    "text": ".game-screen[data-game=soccer] .game-header .game-pause::before { content:''; font-size:0; width:10px; height:16px; box-sizing:content-box; border-width:3px; }"
+   },
+   {
+    "line": 6,
+    "text": ".game-screen[data-game=soccer][data-paused=true] .game-header .game-pause::before{width:0;height:0}"
+   },
+   {
+    "line": 7,
+    "text": ".game-screen[data-game=soccer] .game-header .game-pause > *{display:none}"
+   },
+   {
+    "line": 30,
+    "text": ".game-screen[data-game=soccer] .game-pause-sheet{padding:24px;background:linear-gradient(120deg,#08151de8,#0d2028b8);backdrop-filter:blur(5px)}"
+   },
+   {
+    "line": 31,
+    "text": ".game-screen[data-game=soccer] .game-pause-card{width:min(398px,100%);padding:30px 24px;border:1px solid #bdd4cb4d;border-top:3px solid var(--soccer-teal);border-radius:12px;background:linear-gradient(145deg,#1a303b,#112430);color:var(--soccer-ivory);box-shadow:0 22px 65px #020d1566,inset 0 1px 0 #ffffff0a}"
+   },
+   {
+    "line": 32,
+    "text": ".game-screen[data-game=soccer] .game-pause-actions{gap:12px;align-items:center}"
+   },
+   {
+    "line": 33,
+    "text": ".game-screen[data-game=soccer] .game-pause-actions .shell-icon{flex:0 0 80px;min-height:80px;border:1px solid #d6e6db55;border-radius:12px;background:#243c46;color:#eff1df;box-shadow:0 4px 13px #04151f38,inset 0 1px 0 #ffffff0b}"
+   },
+   {
+    "line": 34,
+    "text": ".game-screen[data-game=soccer] .game-pause-actions [data-action=game-resume]{flex-basis:112px;width:112px;height:104px;border-color:#bfe6d3;background:#bbdecd;color:#132b33}"
+   },
+   {
+    "line": 35,
+    "text": ".game-screen[data-game=soccer] .game-pause-actions [data-action=game-exit]{background:#3c3037;border-color:#d5b4b35c;color:#f2d4cc}"
+   },
+   {
+    "line": 36,
+    "text": ".game-screen[data-game=soccer] .game-pause-actions [data-action=game-pause-sound][aria-pressed=true]{background:#182b35;color:#8eaaa9;box-shadow:none}"
+   },
+   {
+    "line": 38,
+    "text": ".game-screen[data-game=soccer] :is(.game-pause-actions button,.game-header .game-pause):focus-visible{outline:3px solid #dcebd7;outline-offset:4px}"
+   },
+   {
+    "line": 51,
+    "text": " .game-screen[data-game=soccer] .game-pause-sheet{padding:12px}"
+   },
+   {
+    "line": 52,
+    "text": " .game-screen[data-game=soccer] .game-pause-card{padding:22px}"
+   },
+   {
+    "line": 55,
+    "text": " .game-screen[data-game=soccer] .game-pause-card{padding:22px 16px}"
+   },
+   {
+    "line": 56,
+    "text": " .game-screen[data-game=soccer] .game-pause-actions{gap:10px}"
+   },
+   {
+    "line": 57,
+    "text": " .game-screen[data-game=soccer] .game-pause-actions .shell-icon{flex-basis:64px;width:64px;height:72px;min-height:72px;padding:14px}"
+   },
+   {
+    "line": 58,
+    "text": " .game-screen[data-game=soccer] .game-pause-actions [data-action=game-resume]{flex-basis:88px;width:88px;height:96px}"
+   }
+  ]
+ },
+ {
+  "file": "workout/island/minigames/g3j-soccer.css",
+  "sha256": "e254c81717c8795d692b9be4e5c842707062449ece06601fb58facca229d55a7",
+  "matches": []
+ },
+ {
+  "file": "workout/island/data/config.json",
+  "alienRender": {
+   "width": 844,
+   "height": 480,
+   "dpr": 1,
+   "worldScale": 0.065,
+   "camera": [
+    0,
+    30,
+    32
+   ],
+   "lookAt": [
+    0,
+    0,
+    -6
+   ],
+   "fov": 52,
+   "sky": "#071b39",
+   "stars": "#cbeaff",
+   "shot": "#ffe28a",
+   "bolt": "#fa799c",
+   "pickup": "#85e5bd",
+   "modelHeight": 3.2,
+   "bossHeight": 5.6,
+   "maxTriangles": 90000,
+   "maxDrawCalls": 70,
+   "fallbackSampleFrames": 90,
+   "fallbackFrameMs": 32,
+   "starCount": 100,
+   "starDepth": 70,
+   "modelLimit": 12,
+   "starSpeed": 9,
+   "enemyColors": [
+    "#a1e5f5",
+    "#edb865",
+    "#c985ed",
+    "#a5e68a",
+    "#f58da5"
+   ],
+   "shipPixelScale": 1.5,
+   "bankAngle": 0.24,
+   "rocketTrailCount": 12,
+   "rocketTrailSpacing": 0.025,
+   "hudInset": 18,
+   "hudHeartSize": 8,
+   "hudHeartGap": 22,
+   "hudDotRadius": 4,
+   "hudDotGap": 16,
+   "facingCorrectionDegrees": 180
+  }
+ },
+ {
+  "file": "workout/island/styles.css",
+  "sha256": "07e67777b84c95c5fb017d935ec2d1e1779cb208bf02ed5743268e073e71160d",
+  "matches": [
+   {
+    "line": 47,
+    "text": ".game-screen{width:min(1000px,100%);height:100%;max-height:100%;padding:12px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;overflow:hidden}.game-header{display:flex;align-items:center;justify-content:space-between;gap:8px}.game-header h2{margin:0;font-size:18px}.game-header button{flex-shrink:0;padding-inline:12px}.game-status{font-size:13px;text-align:center;min-height:20px}.game-stage{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:16px;background:#173d54}.minigame-canvas{display:block;width:100%;height:100%;touch-action:none}.game-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-width:0}.game-controls>button{flex:1;padding-inline:8px;font-size:13px;background:#e6efdf}.game-controls>button[data-game-control=fire]{background:#288c81;color:#fff}.game-gauge{flex:1;min-width:100px;font-size:13px;display:grid;gap:6px}.game-gauge progress{width:100%;height:16px;accent-color:#288c81}.game-slider{min-width:0;flex:1 1 40%;font-size:13px}.game-slider input{display:block;width:100%;min-width:56px;height:56px;accent-color:#288c81;touch-action:pan-x}.game-turn{width:100%;text-align:center;font-size:12px;min-height:16px}.game-help-sheet{position:absolute;inset:0;background:var(--cream);padding:12px;overflow:auto}.game-help-sheet button{margin:4px}"
+   },
+   {
+    "line": 48,
+    "text": "@media(orientation:landscape) and (max-height:600px){.game-screen{grid-template-columns:minmax(0,1fr) minmax(180px,30%);grid-template-rows:auto auto minmax(0,1fr)}.game-header{grid-column:1/-1}.game-status{grid-column:1}.game-stage{grid-column:1;grid-row:3}.game-controls{grid-column:2;grid-row:2/4;overflow:auto;align-content:center;justify-content:stretch}.game-controls>button{flex-basis:100%}.game-slider{flex-basis:100%}.game-help-lines{gap:8px;margin-block:8px;font-size:13px}}"
+   },
+   {
+    "line": 81,
+    "text": ".sound-toggle .game-icon{width:23px;height:26px}.game-header .sound-toggle{position:static;margin-inline-start:auto}.modal:has(>.sound-toggle)>h2{padding-top:36px}"
+   },
+   {
+    "line": 82,
+    "text": ".game-header h2{font-size:15px}.game-header button{min-height:44px;font-size:12px}"
+   },
+   {
+    "line": 89,
+    "text": ".game-screen[data-game=navalDuel] .game-header,.game-screen[data-game=navalDuel] .game-status{grid-column:1;grid-row:auto}.game-screen[data-game=navalDuel] .game-stage{grid-column:1;grid-row:3;border-radius:12px}.game-screen[data-game=navalDuel] .game-controls{grid-column:1;grid-row:4;overflow:visible;max-height:none;padding:0;gap:6px;flex-wrap:nowrap}.game-screen[data-game=navalDuel] .ammo-rack{position:absolute;inset-inline-end:10px;top:100px;z-index:2;display:flex;flex-direction:column;width:58px;gap:8px;order:0}.ammo-rack button{display:flex;flex-direction:column;gap:1px;justify-content:center;min-height:66px;border:1px solid #afdae5;border-radius:15px;background:#e5f3f0;box-shadow:0 3px 8px #061d32aa;color:#133a54}.ammo-rack button:disabled{filter:grayscale(1);background:#89959b;opacity:.65}.ammo-rack button[aria-pressed=true]{background:#28657b;color:white;box-shadow:0 0 0 3px #ffd783}.ammo-rack canvas{width:44px;height:30px}.ammo-copy{font-size:15px;font-weight:800;line-height:1}.game-screen[data-game=navalDuel] [data-game-control=fire]{flex:1;min-height:62px;font-size:22px;background:linear-gradient(#db6c40,#a93d36);display:flex;align-items:center;justify-content:center;gap:14px;border:2px solid #ffc481;box-shadow:inset 0 2px 0 #ffe1a9}.game-screen[data-game=navalDuel] [data-action=game-help]{order:0;flex:0 0 56px;min-height:56px}.game-screen[data-game=navalDuel] .game-gauge,.game-screen[data-game=navalDuel] .game-turn{display:none}"
+   },
+   {
+    "line": 108,
+    "text": ".game-screen .game-header.game-header{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));z-index:3;min-height:56px;padding-inline-end:108px;gap:6px}"
+   },
+   {
+    "line": 109,
+    "text": ".game-screen .game-header h2{font-size:13px;max-width:44%;text-shadow:0 1px 3px #000}"
+   },
+   {
+    "line": 110,
+    "text": ".game-screen .game-header .sound-toggle{min-width:56px;min-height:56px;margin-inline-start:auto;font-size:11px;padding:5px;background:#e5f3f0;color:#173d54}"
+   },
+   {
+    "line": 111,
+    "text": ".game-screen .game-header .game-pause{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:10;min-width:100px;min-height:56px;padding:8px;font-size:16px;background:#ffe3a3;color:#173d54}"
+   },
+   {
+    "line": 122,
+    "text": ".game-pause-sheet{position:absolute;inset:0;z-index:14;display:flex;align-items:center;justify-content:center;padding:76px 16px 16px;background:#0d2538d9;overflow:auto;color:#173d54}"
+   },
+   {
+    "line": 123,
+    "text": ".game-pause-card{width:min(480px,100%);max-height:100%;overflow:auto;padding:20px;border-radius:20px;background:#fff4dc;text-align:center;box-shadow:0 8px 36px #0006}"
+   },
+   {
+    "line": 124,
+    "text": ".game-pause-card h2{font-size:25px;margin:0 0 18px}"
+   },
+   {
+    "line": 125,
+    "text": ".game-pause-actions{display:flex;gap:12px}"
+   },
+   {
+    "line": 126,
+    "text": ".game-pause-actions button{flex:1;min-width:100px;min-height:64px;font-size:20px}"
+   },
+   {
+    "line": 127,
+    "text": ".game-screen[data-paused=true] .game-header .sound-toggle{visibility:hidden}"
+   },
+   {
+    "line": 135,
+    "text": " .game-pause-sheet{padding-top:72px}.game-pause-card{padding:14px}"
+   },
+   {
+    "line": 137,
+    "text": ".game-screen .game-header .game-pause{display:flex;align-items:center;justify-content:center;gap:8px}"
+   },
+   {
+    "line": 138,
+    "text": ".game-pause::before{content:\"\";display:inline-block;flex:none;width:12px;height:18px;border-left:4px solid currentColor;border-right:4px solid currentColor}"
+   },
+   {
+    "line": 139,
+    "text": ".game-screen[data-paused=true] .game-pause::before{width:0;height:0;border:0;border-left:15px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}"
+   },
+   {
+    "line": 142,
+    "text": ".game-screen[data-paused=true] .game-header.game-header{z-index:9;pointer-events:none}.game-screen[data-paused=true] .game-header .game-pause{pointer-events:auto}"
+   },
+   {
+    "line": 156,
+    "text": ".game-screen[data-game=soccer] .game-header.game-header{padding:0;pointer-events:none}"
+   },
+   {
+    "line": 157,
+    "text": ".game-screen[data-game=soccer] .game-header h2{display:none}"
+   },
+   {
+    "line": 158,
+    "text": ".game-screen[data-game=soccer] .game-header button{pointer-events:auto;background:#12354999;color:#fff;border:1px solid #ffffff80;backdrop-filter:blur(5px)}"
+   },
+   {
+    "line": 159,
+    "text": ".game-screen[data-game=soccer] .game-header .sound-toggle{position:absolute;right:64px;top:0;margin:0;width:56px}"
+   },
+   {
+    "line": 160,
+    "text": ".game-screen[data-game=soccer] .game-header .game-pause{left:auto;right:max(8px,env(safe-area-inset-right));min-width:56px;width:56px;font-size:12px;flex-direction:column;gap:3px}"
+   },
+   {
+    "line": 161,
+    "text": ".game-screen[data-game=soccer] .soccer-scoreboard{position:absolute;z-index:2;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;width:max-content;max-width:calc(100vw - 170px);height:28px;gap:6px;padding:3px 7px;direction:ltr;border:1px solid #c3e9df66;border-radius:4px;background:#102f46c9;color:#fff;pointer-events:none}"
+   },
+   {
+    "line": 172,
+    "text": ".game-screen[data-game=soccer] #shoot{right:0;bottom:0;width:90px;height:90px;background:#ecb95a66;font-size:16px}"
+   },
+   {
+    "line": 175,
+    "text": ".game-screen[data-game=soccer] .soccer-controls[data-mode=defense] #shoot{background:#4d8ccc66}"
+   },
+   {
+    "line": 186,
+    "text": ".game-screen[data-orientation-blocked=true]>.game-header,.game-screen[data-orientation-blocked=true]>.soccer-scoreboard,.game-screen[data-orientation-blocked=true]>.soccer-controls{visibility:hidden}"
+   },
+   {
+    "line": 205,
+    "text": ".game-screen[data-game=navalDuel] .game-header h2{display:none}"
+   },
+   {
+    "line": 209,
+    "text": ".game-screen[data-game=tennis] .game-header.game-header{padding:0;pointer-events:none}"
+   },
+   {
+    "line": 210,
+    "text": ".game-screen[data-game=tennis] .game-header h2{display:none}"
+   },
+   {
+    "line": 211,
+    "text": ".game-screen[data-game=tennis] .game-header button{pointer-events:auto;background:#12354999;color:#fff;border:1px solid #ffffff80;backdrop-filter:blur(5px)}"
+   },
+   {
+    "line": 212,
+    "text": ".game-screen[data-game=tennis] .game-header .sound-toggle{position:absolute;right:64px;top:0;margin:0;width:56px}"
+   },
+   {
+    "line": 213,
+    "text": ".game-screen[data-game=tennis] .game-header .game-pause{left:auto;right:max(8px,env(safe-area-inset-right));min-width:56px;width:56px;font-size:12px;flex-direction:column;gap:3px}"
+   },
+   {
+    "line": 214,
+    "text": ".game-screen[data-game=tennis] .soccer-scoreboard{position:absolute;z-index:2;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;width:max-content;max-width:calc(100vw - 170px);height:28px;gap:6px;padding:3px 7px;direction:ltr;border:1px solid #c3e9df66;border-radius:4px;background:#102f46c9;color:#fff;pointer-events:none}"
+   },
+   {
+    "line": 225,
+    "text": ".game-screen[data-game=tennis] #shoot{right:0;bottom:0;width:90px;height:90px;background:#ecb95a66;font-size:16px}"
+   },
+   {
+    "line": 228,
+    "text": ".game-screen[data-game=tennis] .soccer-controls[data-mode=defense] #shoot{background:#4d8ccc66}"
+   },
+   {
+    "line": 243,
+    "text": ".game-screen .game-header h2,.game-screen .game-header>.sound-toggle{display:none}"
+   },
+   {
+    "line": 244,
+    "text": ".game-screen .game-header.game-header{padding:0;pointer-events:none;min-height:56px}"
+   },
+   {
+    "line": 245,
+    "text": ".game-screen .game-header .game-pause{left:auto;right:max(8px,env(safe-area-inset-right));width:56px;min-width:56px;font-size:11px;padding:3px;flex-direction:column;pointer-events:auto}"
+   },
+   {
+    "line": 247,
+    "text": ".game-pause-card>[data-action=game-pause-sound]{margin-bottom:12px;min-height:48px}"
+   },
+   {
+    "line": 257,
+    "text": ".game-screen[data-game=soccer] #shoot{right:0;bottom:102px;width:90px;height:90px}"
+   },
+   {
+    "line": 296,
+    "text": ".game-screen[data-game=alienDefense] #shoot,.game-screen[data-game=alienDefense] #pass,.game-screen[data-game=alienDefense] #sprint{position:absolute;width:72px;height:72px;border-radius:50%;bottom:15px;pointer-events:auto;min-width:0;padding:3px;font-size:12px}"
+   },
+   {
+    "line": 297,
+    "text": ".game-screen[data-game=alienDefense] #shoot{right:12px}.game-screen[data-game=alienDefense] #pass{right:94px}.game-screen[data-game=alienDefense] #sprint{right:176px}"
+   }
+  ]
+ }
+]

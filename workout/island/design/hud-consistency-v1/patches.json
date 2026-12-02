@@ -1,0 +1,3987 @@
+{
+  "format": "hud-consistency-proposal-v1",
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "enabled": false,
+  "flag": "hudConsistencyV1",
+  "shared": {
+    "coordinateSystem": "CSS pixels, physical left/right, landscape 844x390 reference; safe areas added at runtime",
+    "minimumTouch": 44,
+    "preferredNavigation": 56,
+    "primarySize": 64,
+    "secondarySize": 56,
+    "minimumGap": 8,
+    "preferredGap": 12,
+    "navigation": {
+      "pause": [
+        776,
+        12,
+        56,
+        56
+      ],
+      "returnDuringPlay": "existing pause sheet only",
+      "returnOnStartAndEnd": [
+        12,
+        12,
+        56,
+        56
+      ],
+      "background": "rgba(20,33,46,0.9)",
+      "foreground": "#ecf4fc",
+      "radius": 14,
+      "iconBox": 24
+    },
+    "joystick": {
+      "rest": [
+        12,
+        274,
+        104,
+        104
+      ],
+      "activationZone": [
+        12,
+        208,
+        180,
+        170
+      ],
+      "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+    },
+    "score": {
+      "anchor": "top-center",
+      "top": 12,
+      "maxWidth": 368,
+      "maxHeight": 64,
+      "preserveMetricAndDigits": true
+    },
+    "life": {
+      "anchor": [
+        12,
+        12
+      ],
+      "maxWidth": 196,
+      "maxHeight": 56,
+      "addIfAbsent": false
+    },
+    "palette": "only shared navigation changes colors; courts, jerseys, primary actions and game meters preserve computed colors",
+    "words": "icons and numbers on play surface; accessible Hebrew names outside visual flow; no new visible words",
+    "integration": "proposal only; Claude must wire a disabled-by-default feature flag and test before connecting",
+    "safeAreas": "use max(12px, env(safe-area-inset-*)); inset reference rectangles by measured device safe areas"
+  },
+  "games": {
+    "soccer": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              12,
+              12,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              12,
+              12,
+              776,
+              322
+            ],
+            "nearestButtonGap": 206.0,
+            "foreground": "rgb(243, 242, 223)",
+            "background": "rgba(16, 35, 49, 0.91)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              248,
+              163.25,
+              110.67,
+              65.5
+            ],
+            "edgeGaps": [
+              248,
+              163.25,
+              485.33,
+              161.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "12px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              752,
+              298,
+              80,
+              80
+            ],
+            "edgeGaps": [
+              752,
+              298,
+              12,
+              12
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(240, 242, 227)",
+            "background": "rgba(50, 107, 102, 0.91)",
+            "backgroundImage": "none",
+            "radius": "17px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": "#joystick",
+            "frame": "/workout/island/",
+            "rect": [
+              12,
+              274,
+              104,
+              104
+            ],
+            "edgeGaps": [
+              12,
+              274,
+              728,
+              12
+            ],
+            "nearestButtonGap": 0.0,
+            "foreground": "rgb(243, 242, 223)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle, rgba(220, 233, 218, 0.03) 35%, rgba(17, 43, 52, 0.65) 36%, rgba(17, 43, 52, 0.65) 66%, rgba(220, 233, 218, 0.12) 67%, rgba(220, 233, 218, 0.12) 69%, rgba(20, 46, 54, 0.74) 70%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ],
+        "life": [],
+        "score": [
+          {
+            "selector": ".soccer-scoreboard",
+            "frame": "/workout/island/",
+            "rect": [
+              76,
+              12,
+              260.69,
+              42
+            ],
+            "edgeGaps": [
+              76,
+              12,
+              507.31,
+              336
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(105deg, rgba(19, 39, 51, 0.97), rgba(15, 30, 44, 0.96))",
+            "radius": "5px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] #shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] #pass",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] #sprint",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"soccer\"] #soccer-switch",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 0px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "#pass",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "#sprint",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "#soccer-switch",
+            "frame": "/workout/island/",
+            "rect": [
+              768,
+              246,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "streetSlam": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              12,
+              12,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              12,
+              12,
+              776,
+              322
+            ],
+            "nearestButtonGap": 4.0,
+            "foreground": "rgb(236, 244, 252)",
+            "background": "rgba(20, 33, 46, 0.9)",
+            "backgroundImage": "none",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": ".ih-button.ih-action.ih-primary.hoops-action.hoops-shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              752,
+              298,
+              60,
+              60
+            ],
+            "edgeGaps": [
+              752,
+              298,
+              32,
+              32
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(9, 19, 28)",
+            "background": "rgb(255, 209, 106)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": ".hoops-stick",
+            "frame": "/workout/island/",
+            "rect": [
+              12,
+              189,
+              104,
+              104
+            ],
+            "edgeGaps": [
+              12,
+              189,
+              728,
+              97
+            ],
+            "nearestButtonGap": 121.0,
+            "foreground": "rgb(245, 248, 250)",
+            "background": "rgb(9, 24, 38)",
+            "backgroundImage": "none",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ],
+        "life": [],
+        "score": [
+          {
+            "selector": ".hoops-bug",
+            "frame": "/workout/island/",
+            "rect": [
+              237.5,
+              12,
+              369,
+              46
+            ],
+            "edgeGaps": [
+              237.5,
+              12,
+              237.5,
+              332
+            ],
+            "nearestButtonGap": 109.5,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(12, 17, 28, 0.8)",
+            "backgroundImage": "none",
+            "radius": "10px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.ih-primary.hoops-action.hoops-shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .hoops-kit-trigger",
+          "declarations": {
+            "position": "fixed",
+            "left": "708px",
+            "right": "auto",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "bottom": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "box-sizing": "border-box",
+            "margin": "0",
+            "padding": "0",
+            "transform": "none"
+          },
+          "reason": "reserve pause corner and preserve the utility handler and palette",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.hoops-action.hoops-timeout.hoops-small",
+          "declarations": {
+            "position": "fixed",
+            "left": "640px",
+            "right": "auto",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "bottom": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "box-sizing": "border-box",
+            "margin": "0",
+            "padding": "0",
+            "transform": "none"
+          },
+          "reason": "reserve pause corner and preserve the utility handler and palette",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .kid-hoops-pass-launch",
+          "declarations": {
+            "position": "fixed",
+            "left": "12px",
+            "right": "auto",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "bottom": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "box-sizing": "border-box",
+            "margin": "0",
+            "padding": "0",
+            "transform": "none"
+          },
+          "reason": "reserve pause corner and preserve the utility handler and palette",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.hoops-action.hoops-pass",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.hoops-action.hoops-move",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.hoops-action.hoops-fake",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 0px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"streetSlam\"] .ih-button.ih-action.hoops-action.hoops-sprint",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": ".ih-button.ih-action.hoops-action.hoops-pass",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".ih-button.ih-action.hoops-action.hoops-move",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".ih-button.ih-action.hoops-action.hoops-fake",
+            "frame": "/workout/island/",
+            "rect": [
+              768,
+              246,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".ih-button.ih-action.hoops-action.hoops-sprint",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              246,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": [
+          {
+            "selector": ".hoops-kit-trigger",
+            "rect": [
+              708,
+              12,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".ih-button.ih-action.hoops-action.hoops-timeout.hoops-small",
+            "rect": [
+              640,
+              12,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".kid-hoops-pass-launch",
+            "rect": [
+              12,
+              12,
+              56,
+              56
+            ]
+          }
+        ]
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "alpineRush": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              780,
+              8,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              780,
+              8,
+              8,
+              326
+            ],
+            "nearestButtonGap": 272.0,
+            "foreground": "rgb(236, 244, 252)",
+            "background": "rgba(20, 33, 46, 0.9)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "[data-action=\"alpine-runner-jump\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              740,
+              336,
+              44,
+              44
+            ],
+            "edgeGaps": [
+              740,
+              336,
+              60,
+              10
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(18, 53, 77, 0.875)",
+            "backgroundImage": "none",
+            "radius": "11px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [],
+        "life": [],
+        "score": [
+          {
+            "selector": ".alpine-runner-hud",
+            "frame": "/workout/island/",
+            "rect": [
+              238,
+              12,
+              368,
+              56
+            ],
+            "edgeGaps": [
+              238,
+              12,
+              238,
+              322
+            ],
+            "nearestButtonGap": 174.0,
+            "foreground": "rgb(240, 249, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "0px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] [data-action=\"alpine-runner-jump\"]",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] [data-action=\"alpine-runner-left\"]",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] [data-action=\"alpine-runner-right\"]",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alpineRush\"] [data-action=\"alpine-runner-slide\"]",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 0px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "[data-action=\"alpine-runner-left\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "[data-action=\"alpine-runner-right\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "[data-action=\"alpine-runner-slide\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              768,
+              246,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": null,
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        },
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        },
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        },
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        },
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        },
+        {
+          "state": "start",
+          "frame": "/workout/island/",
+          "selector": "[data-action=\"alpine-runner-theme\"]",
+          "declarations": {
+            "min-width": "44px",
+            "min-height": "44px",
+            "box-sizing": "border-box"
+          },
+          "requires": "reflow the containing menu; minimum dimensions alone do not repair viewport clipping"
+        }
+      ],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed.",
+        "Lane actions are discrete buttons; do not add an analog joystick."
+      ]
+    },
+    "tennis": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              780,
+              8,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              780,
+              8,
+              8,
+              326
+            ],
+            "nearestButtonGap": 102.7,
+            "foreground": "rgb(245, 239, 220)",
+            "background": "rgba(20, 59, 50, 0.93)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              261,
+              163.25,
+              102,
+              65.5
+            ],
+            "edgeGaps": [
+              261,
+              163.25,
+              481,
+              161.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              736,
+              298,
+              64,
+              64
+            ],
+            "edgeGaps": [
+              736,
+              298,
+              44,
+              28
+            ],
+            "nearestButtonGap": 12.0,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "url(\"http://hud-audit.test/workout/island/assets/tennis-ui-v2/button-smash-idle.svg?v=island-v2-20261107-34\")",
+            "radius": "24%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": ".tennis-stick-home",
+            "frame": "/workout/island/",
+            "rect": [
+              58,
+              256,
+              108,
+              108
+            ],
+            "edgeGaps": [
+              58,
+              256,
+              678,
+              26
+            ],
+            "nearestButtonGap": 0.0,
+            "foreground": "rgb(245, 239, 220)",
+            "background": "rgba(23, 63, 54, 0.14)",
+            "backgroundImage": "none",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "rest-marker"
+          }
+        ],
+        "life": [],
+        "score": [
+          {
+            "selector": ".soccer-scoreboard.tennis-board",
+            "frame": "/workout/island/",
+            "rect": [
+              12,
+              10,
+              142,
+              64
+            ],
+            "edgeGaps": [
+              12,
+              10,
+              690,
+              316
+            ],
+            "nearestButtonGap": 20.0,
+            "foreground": "rgb(245, 239, 220)",
+            "background": "rgba(23, 63, 54, 0.94)",
+            "backgroundImage": "none",
+            "radius": "5px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] #shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] #sprint",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"tennis\"] #drop",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "#sprint",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "#drop",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "islandRacing": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              768,
+              12,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              768,
+              12,
+              20,
+              322
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(246, 248, 252)",
+            "background": "rgba(11, 21, 35, 0.85)",
+            "backgroundImage": "none",
+            "radius": "9px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              226,
+              163.25,
+              125.33,
+              65.5
+            ],
+            "edgeGaps": [
+              226,
+              163.25,
+              492.67,
+              161.25
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "8px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": ".racing-action.racing-accelerate",
+            "frame": "/workout/island/",
+            "rect": [
+              681,
+              253,
+              50,
+              50
+            ],
+            "edgeGaps": [
+              681,
+              253,
+              113,
+              87
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(246, 248, 252)",
+            "background": "rgba(16, 31, 49, 0.93)",
+            "backgroundImage": "none",
+            "radius": "9px 9px 14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": ".racing-steering",
+            "frame": "/workout/island/",
+            "rect": [
+              0,
+              0,
+              844,
+              390
+            ],
+            "edgeGaps": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(246, 248, 252)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "0px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "activation-zone"
+          }
+        ],
+        "life": [],
+        "score": [
+          {
+            "selector": ".racing-hud",
+            "frame": "/workout/island/",
+            "rect": [
+              20,
+              12,
+              159.86,
+              54.05
+            ],
+            "edgeGaps": [
+              20,
+              12,
+              664.14,
+              323.95
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(246, 248, 252)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "0px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .racing-action.racing-accelerate",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .racing-action.racing-drift",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .racing-action.racing-nitro",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .racing-action.racing-slide",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 0px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"islandRacing\"] .racing-auto",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 76px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": ".racing-action.racing-drift",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".racing-action.racing-nitro",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".racing-action.racing-slide",
+            "frame": "/workout/island/",
+            "rect": [
+              768,
+              246,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".racing-auto",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              246,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": null,
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed.",
+        "Keep steering pad semantics; do not replace with a movement joystick."
+      ]
+    },
+    "navalDuel": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              772,
+              16,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              772,
+              16,
+              16,
+              318
+            ],
+            "nearestButtonGap": 121.08,
+            "foreground": "rgb(243, 241, 230)",
+            "background": "rgba(9, 42, 60, 0.86)",
+            "backgroundImage": "none",
+            "radius": "12px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              261,
+              162.25,
+              102,
+              65.5
+            ],
+            "edgeGaps": [
+              261,
+              162.25,
+              481,
+              162.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "9px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              734,
+              280,
+              88,
+              88
+            ],
+            "edgeGaps": [
+              734,
+              280,
+              22,
+              22
+            ],
+            "nearestButtonGap": 18.0,
+            "foreground": "rgb(255, 242, 220)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(at 36% 20%, rgb(244, 172, 134), rgb(223, 119, 92) 67%, rgb(187, 88, 73))",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": ".naval-stick-zone.soccer-stick-zone",
+            "frame": "/workout/island/",
+            "rect": [
+              0,
+              90,
+              405.11,
+              300
+            ],
+            "edgeGaps": [
+              0,
+              90,
+              438.89,
+              0
+            ],
+            "nearestButtonGap": 164.89,
+            "foreground": "rgb(239, 252, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "0px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "activation-zone"
+          }
+        ],
+        "life": [
+          {
+            "selector": "canvas: hull panel",
+            "frame": "/workout/island/",
+            "rect": [
+              16,
+              16,
+              196,
+              50
+            ],
+            "edgeGaps": [
+              16,
+              16,
+              632,
+              324
+            ],
+            "nearestButtonGap": 24.0,
+            "foreground": "#8edcc7",
+            "background": "#092a3c",
+            "backgroundImage": "none",
+            "radius": "canvas",
+            "evidence": "source-derived geometry with captured transform: minigames/naval-hud.mjs:187-192; outer panel, filled life bar is [88,34,104,8]",
+            "centerHit": null
+          }
+        ],
+        "score": [
+          {
+            "selector": "canvas: objective counter",
+            "frame": "/workout/island/",
+            "rect": [
+              414.0,
+              16,
+              112,
+              50
+            ],
+            "edgeGaps": [
+              414.0,
+              16,
+              318.0,
+              324
+            ],
+            "nearestButtonGap": 25.59,
+            "foreground": "#f3e2b3",
+            "background": "#092a3c",
+            "backgroundImage": "none",
+            "radius": "canvas",
+            "evidence": "source-derived geometry with captured transform: minigames/naval-hud.mjs:194-198; objective progress, not points",
+            "centerHit": null
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] #shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"navalDuel\"] .naval-weapon-picker",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": ".naval-weapon-picker",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": {
+          "anchor": [
+            12,
+            12
+          ],
+          "maxWidth": 196,
+          "maxHeight": 56,
+          "addIfAbsent": false
+        },
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "fireRescue": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              772,
+              14,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              772,
+              14,
+              16,
+              320
+            ],
+            "nearestButtonGap": 106.0,
+            "foreground": "rgb(238, 241, 233)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(150deg, rgba(32, 44, 53, 0.93), rgba(17, 27, 37, 0.91))",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              728,
+              274,
+              96,
+              96
+            ],
+            "edgeGaps": [
+              728,
+              274,
+              20,
+              20
+            ],
+            "nearestButtonGap": 14.0,
+            "foreground": "rgb(216, 238, 240)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle at 38% 24%, rgba(56, 82, 100, 0.9), rgba(22, 40, 55, 0.933) 72%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": "#joystick",
+            "frame": "/workout/island/",
+            "rect": [
+              20,
+              230,
+              140,
+              140
+            ],
+            "edgeGaps": [
+              20,
+              230,
+              684,
+              20
+            ],
+            "nearestButtonGap": 0.0,
+            "foreground": "rgb(239, 252, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle, rgba(155, 186, 199, 0.09) 0px, rgba(155, 186, 199, 0.09) 26%, rgba(20, 31, 45, 0.61) 27%, rgba(20, 31, 45, 0.61) 65%, rgba(194, 210, 211, 0.18) 66%, rgba(194, 210, 211, 0.18) 67%, rgba(20, 31, 45, 0.61) 68%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ],
+        "life": [],
+        "score": [
+          {
+            "selector": ".fire-hud",
+            "frame": "/workout/island/",
+            "rect": [
+              16,
+              14,
+              196.25,
+              54
+            ],
+            "edgeGaps": [
+              16,
+              14,
+              631.75,
+              322
+            ],
+            "nearestButtonGap": 2.2,
+            "foreground": "rgb(238, 241, 233)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(150deg, rgba(32, 44, 53, 0.93), rgba(17, 27, 37, 0.91))",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] #shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"fireRescue\"] #pass",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "#pass",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "alienDefense": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              780,
+              8,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              780,
+              8,
+              8,
+              326
+            ],
+            "nearestButtonGap": 110.0,
+            "foreground": "rgb(216, 237, 247)",
+            "background": "rgba(9, 20, 34, 0.74)",
+            "backgroundImage": "none",
+            "radius": "12px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": 8.0,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "10px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#shoot",
+            "frame": "/workout/island/",
+            "rect": [
+              766,
+              312,
+              64,
+              64
+            ],
+            "edgeGaps": [
+              766,
+              312,
+              14,
+              14
+            ],
+            "nearestButtonGap": 12.0,
+            "foreground": "rgb(230, 244, 251)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle, rgba(5, 16, 29, 0.28) 0px, rgba(5, 16, 29, 0.28) 58%, rgba(5, 16, 29, 0) 71%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": "#joystick",
+            "frame": "/workout/island/",
+            "rect": [
+              78,
+              266,
+              100,
+              100
+            ],
+            "edgeGaps": [
+              78,
+              266,
+              666,
+              24
+            ],
+            "nearestButtonGap": 0.0,
+            "foreground": "rgb(239, 252, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle, rgba(23, 49, 73, 0.16) 45%, rgba(113, 142, 170, 0.15) 46%, rgba(0, 0, 0, 0) 48%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ],
+        "life": [
+          {
+            "selector": "canvas: life hearts",
+            "frame": "/workout/island/",
+            "rect": [
+              8.76,
+              13.61,
+              172.48,
+              12.39
+            ],
+            "edgeGaps": [
+              8.76,
+              13.61,
+              662.76,
+              364.0
+            ],
+            "nearestButtonGap": 52.0,
+            "foreground": "#c5fff1",
+            "background": "transparent",
+            "backgroundImage": "none",
+            "radius": "canvas",
+            "evidence": "source-derived geometry with captured transform: minigames/alien-session.mjs:174-180; Bezier bounds, no antialiasing fringe",
+            "centerHit": null
+          }
+        ],
+        "score": [
+          {
+            "selector": "canvas: wave dots",
+            "frame": "/workout/island/",
+            "rect": [
+              402.0,
+              14,
+              40,
+              8
+            ],
+            "edgeGaps": [
+              402.0,
+              14,
+              402.0,
+              368
+            ],
+            "nearestButtonGap": 85.35,
+            "foreground": "#9bf8e4 / #38536e",
+            "background": "transparent",
+            "backgroundImage": "none",
+            "radius": "canvas",
+            "evidence": "source-derived geometry with captured transform: minigames/alien-session.mjs:179; wave progress, no displayed point score",
+            "centerHit": null
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] #shoot",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"alienDefense\"] #vulcan",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "#vulcan",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": {
+          "anchor": [
+            12,
+            12
+          ],
+          "maxWidth": 196,
+          "maxHeight": 56,
+          "addIfAbsent": false
+        },
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    },
+    "boarDefense": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              780,
+              8,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              780,
+              8,
+              8,
+              326
+            ],
+            "nearestButtonGap": 14.0,
+            "foreground": "rgb(236, 244, 252)",
+            "background": "rgba(20, 33, 46, 0.9)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": "#fire-btn",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              718,
+              264,
+              108,
+              108
+            ],
+            "edgeGaps": [
+              718,
+              264,
+              18,
+              18
+            ],
+            "nearestButtonGap": 10.0,
+            "foreground": "rgb(255, 247, 224)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle at 38% 28%, rgb(242, 162, 75), rgb(184, 88, 27) 72%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [
+          {
+            "selector": "#aim-rest",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              24,
+              256,
+              110,
+              110
+            ],
+            "edgeGaps": [
+              24,
+              256,
+              710,
+              24
+            ],
+            "nearestButtonGap": 0.0,
+            "foreground": "rgb(244, 243, 233)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "rest-marker"
+          }
+        ],
+        "life": [
+          {
+            "selector": "#hp-fill",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              633,
+              30,
+              128,
+              4
+            ],
+            "edgeGaps": [
+              633,
+              30,
+              83,
+              356
+            ],
+            "nearestButtonGap": 44.0,
+            "foreground": "rgb(244, 243, 233)",
+            "background": "rgb(112, 217, 171)",
+            "backgroundImage": "none",
+            "radius": "4px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ],
+        "score": [
+          {
+            "selector": "#coins",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              23,
+              17.5,
+              25.84,
+              15
+            ],
+            "edgeGaps": [
+              23,
+              17.5,
+              795.16,
+              357.5
+            ],
+            "nearestButtonGap": 53.31,
+            "foreground": "rgb(244, 243, 233)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "radius": "0px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"boarDefense\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": "#game[data-hud-consistency-v1] #fire-btn",
+          "frame": "/workout/island/minigames/boar-island/index.html",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": "#game[data-hud-consistency-v1] #fury",
+          "frame": "/workout/island/minigames/boar-island/index.html",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": "#game[data-hud-consistency-v1] #weapon-btn",
+          "frame": "/workout/island/minigames/boar-island/index.html",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": "#fury",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": "#weapon-btn",
+            "frame": "/workout/island/minigames/boar-island/index.html",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": {
+          "rest": [
+            12,
+            274,
+            104,
+            104
+          ],
+          "activationZone": [
+            12,
+            208,
+            180,
+            170
+          ],
+          "floatingAnchor": "preserve existing floating input behavior and clamp within activation zone"
+        },
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": {
+          "anchor": [
+            12,
+            12
+          ],
+          "maxWidth": 196,
+          "maxHeight": 56,
+          "addIfAbsent": false
+        },
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed.",
+        "Iframe: keep one shell pause; remove the duplicate in-frame pause only when the shared shell is available. Use #island-back for city exit; #exit is base/menu, not city."
+      ]
+    },
+    "catchCriminal": {
+      "scope": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"]",
+      "baseline": {
+        "pause": [
+          {
+            "selector": "[data-action=\"game-pause\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              780,
+              8,
+              56,
+              56
+            ],
+            "edgeGaps": [
+              780,
+              8,
+              8,
+              326
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(236, 244, 252)",
+            "background": "rgba(20, 33, 46, 0.9)",
+            "backgroundImage": "none",
+            "radius": "14px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "return": [
+          {
+            "selector": "[data-action=\"game-exit\"]",
+            "frame": "/workout/island/",
+            "rect": [
+              259,
+              162.25,
+              103.33,
+              65.5
+            ],
+            "edgeGaps": [
+              259,
+              162.25,
+              481.67,
+              162.25
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(255, 248, 232)",
+            "background": "rgb(130, 45, 53)",
+            "backgroundImage": "none",
+            "radius": "16px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "primary": [
+          {
+            "selector": ".catch-fire",
+            "frame": "/workout/island/",
+            "rect": [
+              746,
+              180,
+              84,
+              84
+            ],
+            "edgeGaps": [
+              746,
+              180,
+              14,
+              126
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "radial-gradient(circle at 35% 28%, rgb(255, 157, 122), rgb(216, 64, 31) 72%)",
+            "radius": "50%",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": true,
+            "geometryKind": "element"
+          }
+        ],
+        "joystick": [],
+        "life": [],
+        "score": [
+          {
+            "selector": ".catch-chase-top",
+            "frame": "/workout/island/",
+            "rect": [
+              320.08,
+              8,
+              203.84,
+              40
+            ],
+            "edgeGaps": [
+              320.08,
+              8,
+              320.08,
+              342
+            ],
+            "nearestButtonGap": null,
+            "foreground": "rgb(255, 255, 255)",
+            "background": "rgba(12, 24, 48, 0.72)",
+            "backgroundImage": "none",
+            "radius": "20px",
+            "evidence": "DOM computed style and getBoundingClientRect",
+            "centerHit": false,
+            "geometryKind": "element"
+          }
+        ]
+      },
+      "cssRules": [
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-header .game-pause",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "top": "max(12px, env(safe-area-inset-top))",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc",
+            "z-index": "10"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-header .game-pause::before",
+          "declarations": {
+            "display": "block",
+            "content": "\"\"",
+            "width": "24px",
+            "height": "24px",
+            "border": "0",
+            "background": "currentColor",
+            "mask-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14M16 5v14' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E\")",
+            "mask-size": "contain",
+            "mask-repeat": "no-repeat"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-header .game-pause::after",
+          "declarations": {
+            "display": "none",
+            "content": "none"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-header .game-pause svg, .game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-header .game-pause img",
+          "declarations": {
+            "display": "none",
+            "width": "24px",
+            "height": "24px"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-pause-actions .shell-icon",
+          "declarations": {
+            "flex": "0 0 80px",
+            "width": "80px",
+            "height": "80px",
+            "min-width": "80px",
+            "min-height": "80px",
+            "box-sizing": "border-box"
+          },
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .game-pause-actions [data-action=\"game-exit\"]",
+          "declarations": {
+            "min-width": "56px",
+            "min-height": "56px",
+            "border-radius": "14px",
+            "background": "rgba(20,33,46,0.9)",
+            "color": "#ecf4fc"
+          },
+          "reason": "navigation palette only; retain existing pause confirmation and handler",
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .catch-fire",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "max(12px, env(safe-area-inset-right))",
+            "bottom": "max(12px, env(safe-area-inset-bottom))",
+            "top": "auto",
+            "width": "64px",
+            "height": "64px",
+            "min-width": "64px",
+            "min-height": "64px",
+            "padding": "0",
+            "margin": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "background",
+            "color",
+            "icon",
+            "input handler",
+            "gesture mapping"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .catch-boost",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 68px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        },
+        {
+          "selector": ".game-screen[data-hud-consistency-v1][data-game=\"catchCriminal\"] .catch-brake",
+          "frame": "/workout/island/",
+          "declarations": {
+            "position": "fixed",
+            "left": "auto",
+            "right": "calc(max(12px, env(safe-area-inset-right)) + 136px)",
+            "bottom": "calc(max(12px, env(safe-area-inset-bottom)) + 0px)",
+            "top": "auto",
+            "width": "56px",
+            "height": "56px",
+            "min-width": "56px",
+            "min-height": "56px",
+            "margin": "0",
+            "padding": "0",
+            "box-sizing": "border-box",
+            "transform": "none"
+          },
+          "preserve": [
+            "palette",
+            "icon",
+            "handler"
+          ],
+          "priority": "important"
+        }
+      ],
+      "constants": {
+        "pauseRect": [
+          776,
+          12,
+          56,
+          56
+        ],
+        "returnOnStartAndEnd": [
+          12,
+          12,
+          56,
+          56
+        ],
+        "primaryRect": [
+          768,
+          314,
+          64,
+          64
+        ],
+        "secondaryRects": [
+          {
+            "selector": ".catch-boost",
+            "frame": "/workout/island/",
+            "rect": [
+              700,
+              322,
+              56,
+              56
+            ]
+          },
+          {
+            "selector": ".catch-brake",
+            "frame": "/workout/island/",
+            "rect": [
+              632,
+              322,
+              56,
+              56
+            ]
+          }
+        ],
+        "joystick": null,
+        "score": {
+          "anchor": "top-center",
+          "top": 12,
+          "maxWidth": 368,
+          "maxHeight": 64,
+          "preserveMetricAndDigits": true
+        },
+        "life": null,
+        "utilityRects": []
+      },
+      "smallTargetRepairs": [],
+      "notes": [
+        "All rules are inert JSON, not injected into the application.",
+        "Apply parent game flag only after adapter review; embedded frames require the same flag on their root and selector scope adjusted.",
+        "Absolute reference rectangles require input bounds and HUD keep-out rectangles to use the same constants.",
+        "End/start return affordance uses the existing exit handler; no new navigation behavior is proposed."
+      ]
+    }
+  }
+}
