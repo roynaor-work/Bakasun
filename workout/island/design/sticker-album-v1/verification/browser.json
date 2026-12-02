@@ -1,0 +1,54 @@
+{
+  "engine": "151.0.7922.173",
+  "transport": "in-memory route fulfillment",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "minimumSlotCssPx": 127.75
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "minimumSlotCssPx": 58.34
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "minimumSlotCssPx": 47.38
+    }
+  ],
+  "pageCount": 6,
+  "slotChecks": 130,
+  "placementsByInput": {
+    "mouse": 1,
+    "keyboard": 1,
+    "touch": 1
+  },
+  "animation": {
+    "normal": {
+      "name": "sticker-press",
+      "duration": "0.34s",
+      "iterationCount": "1",
+      "hasAnimation": true,
+      "endTransform": "none"
+    },
+    "reducedMotion": {
+      "name": "none",
+      "activeAnimations": 0
+    }
+  },
+  "raster": {
+    "tested": 60,
+    "rasterSizePx": 120,
+    "minimumTransparentBorderPx": 2
+  },
+  "decodedAssets": 66,
+  "storageKeys": {
+    "local": 0,
+    "session": 0,
+    "indexed": 0
+  },
+  "browserErrors": 0,
+  "remoteRequests": 0
+}

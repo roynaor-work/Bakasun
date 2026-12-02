@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>אלבום האי</title>
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="animation.css">
+  <script defer src="preview-data.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="title">
+        <p>תצוגה מקדימה</p>
+        <h1>אלבום האי</h1>
+      </div>
+      <div class="modes" role="group" aria-label="מצב תצוגה">
+        <button id="demo" type="button" aria-pressed="true">הדבקה לדוגמה</button>
+        <button id="showcase" type="button" aria-pressed="false">כל המדבקות</button>
+      </div>
+    </header>
+
+    <nav id="pages" class="pages" aria-label="עמודי האלבום"></nav>
+    <div id="workbench" class="workbench">
+      <section class="folio" aria-labelledby="page-title">
+        <h2 id="page-title"></h2>
+        <div id="board" class="board"></div>
+      </section>
+      <section id="panel" class="panel" aria-labelledby="tray-title">
+        <h2 id="tray-title">מדבקות להדבקה</h2>
+        <p id="tip">בוחרים מדבקה ונוגעים במקום שלה בעמוד.</p>
+        <div id="tray" class="tray" role="group" aria-label="מגש המדבקות"></div>
+        <button id="reset" class="reset" type="button">איפוס הדוגמה</button>
+      </section>
+    </div>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.sticker-press {
+  animation: sticker-press 340ms cubic-bezier(.2, .68, .33, 1) backwards;
+  transform-origin: 50% 64%;
+}
+
+@keyframes sticker-press {
+  0% { transform: translateY(-16%) rotate(-7deg) scale(1.14); opacity: .78; }
+  62% { transform: translateY(0) rotate(0) scale(1.06, .94); opacity: 1; }
+  82% { transform: scale(.99, 1.015); }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-press { animation: none; }
+}
