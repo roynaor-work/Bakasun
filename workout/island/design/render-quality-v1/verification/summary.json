@@ -1,0 +1,2597 @@
+{
+  "method": {
+    "edge": "RMSE of body-only coverage against box-downsampled 4x reference, on a one-pixel boundary band. Lower is better. All masks resampled by box to 844x390. Contours excluded.",
+    "contrastCore": "WCAG sRGB relative luminance ratio to a matching player-hidden background pass at the same pixel. Mask eroded by one CSS pixel.",
+    "contrastBoundary": "WCAG ratio of max/min relative luminance in a 7x7 CSS-pixel neighborhood centred on each geometric boundary pixel. Includes the new neutral contours and their immediate background. This local visibility diagnostic does not certify the entire game for WCAG.",
+    "time": "Primary measurements.json samples are submission plus gl.finish only. A control proved gl.finish does not synchronize this SwiftShader. They do NOT establish completed drawing cost. Use repeatedFrames and AA results for synchronous 1x1 readPixels completion, including fixed readback latency. Both exclude simulation, input, HUD, startup and compositor pacing.",
+    "supersampling": "Test deviceScaleFactor 1. Before buffer 844x390. Mid uses native-DPR rendering (supersample=1), capped by the profile. Both variants use the same CSS size and device DPR. DRS is held at scale 1 for raster measurements.",
+    "focusBoundary": "Additional diagnostic only: selected bodies are isolated for segmentation, so their mask can include portions hidden by other players in the full image. Not a visible-silhouette contrast guarantee."
+  },
+  "scenes": [
+    {
+      "sport": "hoops",
+      "scene": 1,
+      "tick": 120,
+      "players": 10,
+      "camera": {
+        "position": [
+          6.654999999999999,
+          6.4,
+          -14.620000000000001
+        ],
+        "quaternion": [
+          0,
+          0.9888793847483356,
+          0.14871974455247458,
+          0
+        ],
+        "fov": 28.924268470380035
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 4.3012500000186265,
+            "medianMs": 4.050000000279397,
+            "p95Ms": 7.0600000000093095
+          },
+          "coverage": {
+            "coverageRmse": 0.05732721756814445,
+            "edgePixels": 10612,
+            "meanAbsoluteCoverageError": 0.02571561606172816
+          },
+          "coreContrast": {
+            "pixels": 8396,
+            "min": 1.0006356905981277,
+            "p10": 2.845001440641207,
+            "median": 10.094031939954174,
+            "fractionAtLeast3": 0.8918532634587899
+          },
+          "boundaryContrast": {
+            "pixels": 3626,
+            "min": 2.2829746490328864,
+            "p10": 9.441864386441736,
+            "median": 12.809931821258193,
+            "fractionAtLeast3": 0.9939327082184225
+          },
+          "pose": {
+            "hash": "f015b925",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 62,
+          "triangles": 76032,
+          "sha256": "74770b58695c9f00cb844b3a1fcdb65a9bb19ab10c8d99ffe35d7d41b41aa628"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 2.729999999993015,
+            "medianMs": 1.7999999998137355,
+            "p95Ms": 7.114999999618157
+          },
+          "coverage": {
+            "coverageRmse": 0.05732721756814445,
+            "edgePixels": 10612,
+            "meanAbsoluteCoverageError": 0.02571561606172816
+          },
+          "coreContrast": {
+            "pixels": 8396,
+            "min": 1.0003411753693756,
+            "p10": 2.236467911823633,
+            "median": 9.592927918020383,
+            "fractionAtLeast3": 0.858265840876608
+          },
+          "boundaryContrast": {
+            "pixels": 3626,
+            "min": 2.4546842470266896,
+            "p10": 9.070807325828028,
+            "median": 12.646550563168285,
+            "fractionAtLeast3": 0.9931053502482073
+          },
+          "pose": {
+            "hash": "f015b925",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 64,
+          "triangles": 81541,
+          "sha256": "1a01855092f6c26c5709f5c34d65f10de29b1689d6e715f58997fb518259ac39",
+          "focusBoundaryContrast": {
+            "pixels": 362,
+            "min": 9.773804735825147,
+            "p10": 13.139297196129522,
+            "median": 20.168503755217156,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": -36.530078465999594,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -52.28225847827606,
+        -14.220769816612837
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.6666666665890566,
+          "medianMs": 2.1999999997206032,
+          "p95Ms": 5.920000000018625,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -38.00251864975278
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 3.475000000015522,
+          "medianMs": 3.5,
+          "p95Ms": 5.6549999999813725,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -19.209532112746906
+        }
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 2,
+      "tick": 240,
+      "players": 10,
+      "camera": {
+        "position": [
+          16.329854057809694,
+          2.35,
+          -2.3899336407729765
+        ],
+        "quaternion": [
+          -0.06309163808886904,
+          0.8456440992722871,
+          0.10260634064831395,
+          0.5199783086129531
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.8724999999976717,
+            "medianMs": 3.75,
+            "p95Ms": 5.349999999813733
+          },
+          "coverage": {
+            "coverageRmse": 0.05620818682791896,
+            "edgePixels": 14133,
+            "meanAbsoluteCoverageError": 0.02480762240507886
+          },
+          "coreContrast": {
+            "pixels": 31403,
+            "min": 1.0,
+            "p10": 1.2956602170980058,
+            "median": 4.701273138370296,
+            "fractionAtLeast3": 0.6470719358023119
+          },
+          "boundaryContrast": {
+            "pixels": 4727,
+            "min": 1.0242821586839068,
+            "p10": 1.924991047905469,
+            "median": 8.4533689637055,
+            "fractionAtLeast3": 0.8345673788872435
+          },
+          "pose": {
+            "hash": "81ee2d64",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 71,
+          "triangles": 76118,
+          "sha256": "e582167f2bac9e40d65d7fb1e51f756e43767102b19fb36257864a4c1e8fcdd1"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.8000000000931324,
+            "medianMs": 2.5,
+            "p95Ms": 8.81999999983236
+          },
+          "coverage": {
+            "coverageRmse": 0.05620818682791896,
+            "edgePixels": 14133,
+            "meanAbsoluteCoverageError": 0.02480762240507886
+          },
+          "coreContrast": {
+            "pixels": 31403,
+            "min": 1.0,
+            "p10": 1.2463085459610308,
+            "median": 5.218712195179254,
+            "fractionAtLeast3": 0.6098780371302105
+          },
+          "boundaryContrast": {
+            "pixels": 4727,
+            "min": 1.0604508020209904,
+            "p10": 2.35499141905105,
+            "median": 9.473806792790056,
+            "fractionAtLeast3": 0.805796488258938
+          },
+          "pose": {
+            "hash": "81ee2d64",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 73,
+          "triangles": 81627,
+          "sha256": "7db1f4d2253d79a8af832a9d1a54b5d1969cc2270a699bac6f3e63f8203e77f5",
+          "focusBoundaryContrast": {
+            "pixels": 872,
+            "min": 1.6858123358448962,
+            "p10": 8.829809952636914,
+            "median": 20.168503755216424,
+            "fractionAtLeast3": 0.9518348623853211
+          }
+        }
+      },
+      "frameIncreasePercent": -1.872175594695491,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -19.008830879963334,
+        17.28968119080189
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.0666666668839753,
+          "medianMs": 1.7000000001862645,
+          "p95Ms": 4.480000000167635,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -46.63223584544305
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 2.683333333271245,
+          "medianMs": 2.6999999997206032,
+          "p95Ms": 3.729999999795108,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -30.70798364692425
+        }
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 3,
+      "tick": 360,
+      "players": 10,
+      "camera": {
+        "position": [
+          12.505361708783779,
+          2.35,
+          -5.860793837356647
+        ],
+        "quaternion": [
+          -0.013870175883900259,
+          0.986115579415867,
+          0.11965046660554374,
+          0.11431293931718413
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 4.147500000020955,
+            "medianMs": 3.150000000372529,
+            "p95Ms": 8.689999999618152
+          },
+          "coverage": {
+            "coverageRmse": 0.055272400023524834,
+            "edgePixels": 16718,
+            "meanAbsoluteCoverageError": 0.024772436190650372
+          },
+          "coreContrast": {
+            "pixels": 41717,
+            "min": 1.0,
+            "p10": 1.179168901951418,
+            "median": 3.6976481430025157,
+            "fractionAtLeast3": 0.6169187621353405
+          },
+          "boundaryContrast": {
+            "pixels": 5610,
+            "min": 1.011727068536394,
+            "p10": 2.3966285842333956,
+            "median": 10.432654378926133,
+            "fractionAtLeast3": 0.8732620320855615
+          },
+          "pose": {
+            "hash": "412acb68",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 51,
+          "triangles": 80766,
+          "sha256": "1115bf82711ee57518dc05ce6af3c405b1859e4bd9192de131b0d1fc7b63ac34"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.4899999999441205,
+            "medianMs": 2.599999999627471,
+            "p95Ms": 7.23500000014901
+          },
+          "coverage": {
+            "coverageRmse": 0.055272400023524834,
+            "edgePixels": 16718,
+            "meanAbsoluteCoverageError": 0.024772436190650372
+          },
+          "coreContrast": {
+            "pixels": 41717,
+            "min": 1.0,
+            "p10": 1.1845914676602014,
+            "median": 4.8036856007414315,
+            "fractionAtLeast3": 0.6525157609607594
+          },
+          "boundaryContrast": {
+            "pixels": 5610,
+            "min": 1.0366743550578825,
+            "p10": 3.0134342952837554,
+            "median": 11.361689519947022,
+            "fractionAtLeast3": 0.9003565062388592
+          },
+          "pose": {
+            "hash": "412acb68",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 55,
+          "triangles": 91985,
+          "sha256": "929b975a38c89f8f3be56c97a3294d819c1ee8a53d97cb2bb26dd4d5b6a2e1f5",
+          "focusBoundaryContrast": {
+            "pixels": 2294,
+            "min": 2.798833594923331,
+            "p10": 10.581379053034716,
+            "median": 17.40538981987677,
+            "fractionAtLeast3": 0.9978204010462075
+          }
+        }
+      },
+      "frameIncreasePercent": -15.852923449632605,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -33.64837764961117,
+        5.649011641735718
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.274999999984478,
+          "medianMs": 2.4500000001862645,
+          "p95Ms": 2.7000000001862645,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -45.147679325545894
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 4.208333333488554,
+          "medianMs": 3.75,
+          "p95Ms": 7.2050000004936,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": 1.4667470395971494
+        }
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 4,
+      "tick": 480,
+      "players": 10,
+      "camera": {
+        "position": [
+          0.0946799076761713,
+          2.35,
+          5.7135846841327576
+        ],
+        "quaternion": [
+          -0.12005281042421208,
+          -0.08072540244398901,
+          -0.009794827574943162,
+          0.9894315506705258
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 6.868749999918509,
+            "medianMs": 5.249999999534339,
+            "p95Ms": 17.314999999292187
+          },
+          "coverage": {
+            "coverageRmse": 0.05509382179527837,
+            "edgePixels": 16145,
+            "meanAbsoluteCoverageError": 0.024067898760619093
+          },
+          "coreContrast": {
+            "pixels": 51436,
+            "min": 1.0,
+            "p10": 1.1948625634341143,
+            "median": 5.862148800852017,
+            "fractionAtLeast3": 0.6399020141535111
+          },
+          "boundaryContrast": {
+            "pixels": 5389,
+            "min": 1.074495660225019,
+            "p10": 2.1990565591130418,
+            "median": 10.44487224842748,
+            "fractionAtLeast3": 0.8626832436444609
+          },
+          "pose": {
+            "hash": "565b777",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 43,
+          "triangles": 80734,
+          "sha256": "6587e70329c11758a1f257bbb62521ebcb31a47bd2cedc14b0218609a9b7e341"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 5.692500000027939,
+            "medianMs": 2.3000000002793968,
+            "p95Ms": 16.18000000002793
+          },
+          "coverage": {
+            "coverageRmse": 0.05509382179527837,
+            "edgePixels": 16145,
+            "meanAbsoluteCoverageError": 0.024067898760619093
+          },
+          "coreContrast": {
+            "pixels": 51436,
+            "min": 1.0,
+            "p10": 1.194806004888734,
+            "median": 6.609185545627597,
+            "fractionAtLeast3": 0.6705809160898981
+          },
+          "boundaryContrast": {
+            "pixels": 5389,
+            "min": 1.0831739265023983,
+            "p10": 2.4899770256552873,
+            "median": 11.302003317342423,
+            "fractionAtLeast3": 0.8626832436444609
+          },
+          "pose": {
+            "hash": "565b777",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 47,
+          "triangles": 91953,
+          "sha256": "93d5a6155c83a550f9369d7588027f78eed312312f8f6c7873e2b558bbebd489",
+          "focusBoundaryContrast": {
+            "pixels": 2090,
+            "min": 1.001667464879605,
+            "p10": 1.3771538823160567,
+            "median": 12.515954671597548,
+            "fractionAtLeast3": 0.7832535885167464
+          }
+        }
+      },
+      "frameIncreasePercent": -17.124658779319745,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -42.33491251489086,
+        20.562627194970784
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 5.166666666666667,
+          "medianMs": 3.1499999999068677,
+          "p95Ms": 12.929999999981366,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -24.78010312315976
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 4.733333333240201,
+          "medianMs": 4.449999999720603,
+          "p95Ms": 6.614999999897554,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -31.088868669024826
+        }
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 5,
+      "tick": 600,
+      "players": 10,
+      "camera": {
+        "position": [
+          -4.306255848806961,
+          0.75,
+          3.9263023245714312
+        ],
+        "quaternion": [
+          -0.05049408369960128,
+          0.45917777403071547,
+          0.026153607459307927,
+          0.8865224803491445
+        ],
+        "fov": 34
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 9.017500000016298,
+            "medianMs": 3.75,
+            "p95Ms": 10.434999999450518
+          },
+          "coverage": {
+            "coverageRmse": 0.05539681719728537,
+            "edgePixels": 20092,
+            "meanAbsoluteCoverageError": 0.024554549074257942
+          },
+          "coreContrast": {
+            "pixels": 88093,
+            "min": 1.0,
+            "p10": 1.0392618184354725,
+            "median": 1.4685921110399078,
+            "fractionAtLeast3": 0.23695412802379304
+          },
+          "boundaryContrast": {
+            "pixels": 6783,
+            "min": 1.037346919080539,
+            "p10": 1.4059944317152102,
+            "median": 4.445908990851002,
+            "fractionAtLeast3": 0.6053368715907416
+          },
+          "pose": {
+            "hash": "8018536e",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 46,
+          "triangles": 75232,
+          "sha256": "e5c18dafa57653e6ef76654e66a51e263d162d49cf580e09bac2653b50d58273"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.222500000067521,
+            "medianMs": 2.2999999998137355,
+            "p95Ms": 7.514999999990686
+          },
+          "coverage": {
+            "coverageRmse": 0.05539681719728537,
+            "edgePixels": 20092,
+            "meanAbsoluteCoverageError": 0.024554549074257942
+          },
+          "coreContrast": {
+            "pixels": 88093,
+            "min": 1.0,
+            "p10": 1.0411159295363916,
+            "median": 1.4910553262331263,
+            "fractionAtLeast3": 0.2813957976229666
+          },
+          "boundaryContrast": {
+            "pixels": 6783,
+            "min": 1.0406241335650896,
+            "p10": 1.5486020217168441,
+            "median": 5.211663528686977,
+            "fractionAtLeast3": 0.6548724753059119
+          },
+          "pose": {
+            "hash": "8018536e",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 48,
+          "triangles": 80938,
+          "sha256": "fc8234e49e6c38b925b5f435501bdd81a1b7d642a4b8d884f412acc2b40b7c30",
+          "focusBoundaryContrast": {
+            "pixels": 1125,
+            "min": 1.0024805193794857,
+            "p10": 1.0535079180782114,
+            "median": 8.038889291051676,
+            "fractionAtLeast3": 0.56
+          }
+        }
+      },
+      "frameIncreasePercent": -64.26393124411759,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -84.50742440658243,
+        -9.428738147020397
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 1.4750000000155221,
+          "medianMs": 1.5,
+          "p95Ms": 1.7999999998137355,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -83.64291655100797
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 2.174999999891346,
+          "medianMs": 2.1499999999068677,
+          "p95Ms": 2.569999999646097,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -75.88023288175863
+        }
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 6,
+      "tick": 720,
+      "players": 10,
+      "camera": {
+        "position": [
+          6.46,
+          6.4,
+          -14.620000000000001
+        ],
+        "quaternion": [
+          0,
+          0.9874165172250229,
+          0.15814114427057274,
+          0
+        ],
+        "fov": 30.54646650318373
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 4.372500000009313,
+            "medianMs": 4.0,
+            "p95Ms": 6.425000000325961
+          },
+          "coverage": {
+            "coverageRmse": 0.05643234660738537,
+            "edgePixels": 7805,
+            "meanAbsoluteCoverageError": 0.025976843652259135
+          },
+          "coreContrast": {
+            "pixels": 5155,
+            "min": 1.0000241047205476,
+            "p10": 1.7741632286972122,
+            "median": 9.355649663512873,
+            "fractionAtLeast3": 0.7676042677012609
+          },
+          "boundaryContrast": {
+            "pixels": 2707,
+            "min": 1.2567681411684923,
+            "p10": 4.548152829801592,
+            "median": 12.607273205440137,
+            "fractionAtLeast3": 0.9471739933505726
+          },
+          "pose": {
+            "hash": "938a923d",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 66,
+          "triangles": 87446,
+          "sha256": "1f2c94575e8aba5593c8a618564ddaf51210f6c218e077c3081841658091eb05"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.2837500000256115,
+            "medianMs": 2.4500000001862645,
+            "p95Ms": 7.4350000003352745
+          },
+          "coverage": {
+            "coverageRmse": 0.05643234660738537,
+            "edgePixels": 7805,
+            "meanAbsoluteCoverageError": 0.025976843652259135
+          },
+          "coreContrast": {
+            "pixels": 5155,
+            "min": 1.0016205500737085,
+            "p10": 1.5723825616592348,
+            "median": 8.406282729825445,
+            "fractionAtLeast3": 0.7645004849660524
+          },
+          "boundaryContrast": {
+            "pixels": 2707,
+            "min": 1.183213997167502,
+            "p10": 5.174565363199091,
+            "median": 12.380910237884768,
+            "fractionAtLeast3": 0.9593646102696712
+          },
+          "pose": {
+            "hash": "938a923d",
+            "geometries": 20,
+            "bones": 180
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 64,
+          "triangles": 81935,
+          "sha256": "f61f2b9825ded5ecd2c39fe625eeba8cbd33b5e9d4129f82dc22569f26a1b48c",
+          "focusBoundaryContrast": {
+            "pixels": 375,
+            "min": 5.3152422173428,
+            "p10": 12.340161445763767,
+            "median": 16.32359708348911,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": -24.89994282404534,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -37.09407649062141,
+        -12.19465569402928
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.024999999984478,
+          "medianMs": 2.1000000000931323,
+          "p95Ms": 2.5800000001210717,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -53.687821612803546
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 5.774999999906868,
+          "medianMs": 3.9500000001862645,
+          "p95Ms": 15.495000000018615,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": 32.07547169570195
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 1,
+      "tick": 120,
+      "players": 11,
+      "camera": {
+        "position": [
+          3.7922000000000002,
+          8.099999999999998,
+          14.029611541307906
+        ],
+        "quaternion": [
+          -0.2588190451025207,
+          0,
+          0,
+          0.9659258262890684
+        ],
+        "fov": 40
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 5.655000000051222,
+            "medianMs": 4.2000000001862645,
+            "p95Ms": 17.255000000167634
+          },
+          "coverage": {
+            "coverageRmse": 0.0590445601444407,
+            "edgePixels": 5744,
+            "meanAbsoluteCoverageError": 0.027305176074608146
+          },
+          "coreContrast": {
+            "pixels": 3043,
+            "min": 1.0001887622275822,
+            "p10": 1.1688906499767027,
+            "median": 1.8631208989448498,
+            "fractionAtLeast3": 0.16792638843246796
+          },
+          "boundaryContrast": {
+            "pixels": 1842,
+            "min": 1.447769083370302,
+            "p10": 2.78064537457061,
+            "median": 4.161300804943929,
+            "fractionAtLeast3": 0.8626492942453855
+          },
+          "pose": {
+            "hash": "e8bf5eb3",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 61,
+          "triangles": 60997,
+          "sha256": "3b1309f763e9608ad9f919fce449e3c16e641f3e6671b52674b7600af6c26d21"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.4350000000558794,
+            "medianMs": 2.5,
+            "p95Ms": 7.720000000158324
+          },
+          "coverage": {
+            "coverageRmse": 0.0590445601444407,
+            "edgePixels": 5744,
+            "meanAbsoluteCoverageError": 0.027305176074608146
+          },
+          "coreContrast": {
+            "pixels": 3043,
+            "min": 1.0004357685665872,
+            "p10": 1.1295219074907492,
+            "median": 1.9812911760917598,
+            "fractionAtLeast3": 0.22280644101215905
+          },
+          "boundaryContrast": {
+            "pixels": 1842,
+            "min": 1.441916012704781,
+            "p10": 2.9674803224436097,
+            "median": 4.053133349891139,
+            "fractionAtLeast3": 0.8930510314875135
+          },
+          "pose": {
+            "hash": "e8bf5eb3",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 61,
+          "triangles": 66547,
+          "sha256": "9d90fcba45bb975a500e8977287b61f74821facb92a9c02613b4f52f246c56ce",
+          "focusBoundaryContrast": {
+            "pixels": 193,
+            "min": 3.3420350737691944,
+            "p10": 11.21223339610495,
+            "median": 18.277481807842115,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": -39.25729442927028,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -50.92908244887153,
+        -24.10601608667635
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.150000000062088,
+          "medianMs": 2.1499999999068677,
+          "p95Ms": 2.9050000001676373,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -61.98054818669119
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 5.174999999968956,
+          "medianMs": 4.349999999627471,
+          "p95Ms": 11.554999999981364,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -8.488063661855316
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 2,
+      "tick": 240,
+      "players": 11,
+      "camera": {
+        "position": [
+          4.48372936761558,
+          2.35,
+          -2.102859048466712
+        ],
+        "quaternion": [
+          -0.06655334240372797,
+          0.8274236536390887,
+          0.10039556042408856,
+          0.5485084151228374
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.988749999960419,
+            "medianMs": 3.0,
+            "p95Ms": 8.08000000054014
+          },
+          "coverage": {
+            "coverageRmse": 0.05017354711137821,
+            "edgePixels": 8781,
+            "meanAbsoluteCoverageError": 0.021006696722647357
+          },
+          "coreContrast": {
+            "pixels": 13268,
+            "min": 1.0,
+            "p10": 1.150182258371367,
+            "median": 1.7355243967794496,
+            "fractionAtLeast3": 0.22482665058788062
+          },
+          "boundaryContrast": {
+            "pixels": 2456,
+            "min": 1.2341377572475505,
+            "p10": 2.8061043673581514,
+            "median": 5.576927778675422,
+            "fractionAtLeast3": 0.877442996742671
+          },
+          "pose": {
+            "hash": "d3e7ecf1",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 56,
+          "triangles": 59427,
+          "sha256": "fcff2a1bd70d7cbb534ad8732cda577b88ef160f4cfa7e5a52859b4efd3dc996"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 2.9862499999813736,
+            "medianMs": 1.8999999994412065,
+            "p95Ms": 6.625000000558792
+          },
+          "coverage": {
+            "coverageRmse": 0.050174033612259666,
+            "edgePixels": 8781,
+            "meanAbsoluteCoverageError": 0.0210133398536499
+          },
+          "coreContrast": {
+            "pixels": 13268,
+            "min": 1.0,
+            "p10": 1.1089357514477338,
+            "median": 1.7045365908884555,
+            "fractionAtLeast3": 0.19158878504672897
+          },
+          "boundaryContrast": {
+            "pixels": 2456,
+            "min": 1.3805957631063175,
+            "p10": 2.7084839183889367,
+            "median": 5.7240791728300655,
+            "fractionAtLeast3": 0.875814332247557
+          },
+          "pose": {
+            "hash": "d3e7ecf1",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 58,
+          "triangles": 65049,
+          "sha256": "aaadee796d4c9a3e997752d87e5943280b9470d9a269951be9d5fd7aafab8c68",
+          "focusBoundaryContrast": {
+            "pixels": 1112,
+            "min": 1.127033931811804,
+            "p10": 2.1118901996276933,
+            "median": 15.458114630661582,
+            "fractionAtLeast3": 0.8696043165467626
+          }
+        }
+      },
+      "frameIncreasePercent": -25.13318708841098,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0009696362116340396,
+      "relativeMeanBootstrap95": [
+        -47.65475700152627,
+        6.5485753624555185
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 1.8416666669460635,
+          "medianMs": 1.6000000005587935,
+          "p95Ms": 3.420000000577417,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -53.828475914400784
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 3.8500000000931323,
+          "medianMs": 2.900000000372529,
+          "p95Ms": 10.290000000037242,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -3.4785333718248435
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 3,
+      "tick": 360,
+      "players": 10,
+      "camera": {
+        "position": [
+          -5.463729367615579,
+          2.35,
+          -2.1028590484667156
+        ],
+        "quaternion": [
+          -0.06655334240372793,
+          -0.8274236536390889,
+          -0.10039556042408858,
+          0.5485084151228371
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.1400000000023285,
+            "medianMs": 2.5,
+            "p95Ms": 5.045000000018624
+          },
+          "coverage": {
+            "coverageRmse": 0.047830438892692555,
+            "edgePixels": 5488,
+            "meanAbsoluteCoverageError": 0.019008228291316546
+          },
+          "coreContrast": {
+            "pixels": 7984,
+            "min": 1.0,
+            "p10": 1.161198277220637,
+            "median": 1.9309384878570723,
+            "fractionAtLeast3": 0.16082164328657314
+          },
+          "boundaryContrast": {
+            "pixels": 1343,
+            "min": 1.3236244534271138,
+            "p10": 2.685723236964427,
+            "median": 10.18797061801791,
+            "fractionAtLeast3": 0.8830975428145942
+          },
+          "pose": {
+            "hash": "bd1c5217",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 54,
+          "triangles": 57914,
+          "sha256": "f9089649d0b0714ea426e348b2be9c4a13c6f85ede035b546a4c9ecc69b998b1"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.46875,
+            "medianMs": 2.2000000001862645,
+            "p95Ms": 7.830000000679863
+          },
+          "coverage": {
+            "coverageRmse": 0.04782957472681445,
+            "edgePixels": 5488,
+            "meanAbsoluteCoverageError": 0.019012962327788277
+          },
+          "coreContrast": {
+            "pixels": 7984,
+            "min": 1.0,
+            "p10": 1.1910181354496792,
+            "median": 1.9856631743844968,
+            "fractionAtLeast3": 0.18812625250501003
+          },
+          "boundaryContrast": {
+            "pixels": 1343,
+            "min": 1.45568583338561,
+            "p10": 2.7201843261342704,
+            "median": 12.22127204483007,
+            "fractionAtLeast3": 0.8816083395383469
+          },
+          "pose": {
+            "hash": "bd1c5217",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 56,
+          "triangles": 63534,
+          "sha256": "137f9fcd0287de1a7594a880a5c18d15227e051d6fd6bae803511eb6a5110f76",
+          "focusBoundaryContrast": {
+            "pixels": 1011,
+            "min": 4.547292724667948,
+            "p10": 11.227229538945783,
+            "median": 20.168503755216484,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": 10.469745222848026,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": -0.0018067278873323822,
+      "relativeMeanBootstrap95": [
+        -18.9879399464931,
+        47.27004954463645
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 1.9583333333333333,
+          "medianMs": 1.849999999627471,
+          "p95Ms": 2.6800000001676376,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -37.632696390704425
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 5.091666666635622,
+          "medianMs": 4.850000000093132,
+          "p95Ms": 8.959999999729913,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": 62.154989383179824
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 4,
+      "tick": 480,
+      "players": 10,
+      "camera": {
+        "position": [
+          0.16071495458377894,
+          2.35,
+          -5.360650151602978
+        ],
+        "quaternion": [
+          -0.007270640080907856,
+          0.9909090481916116,
+          0.12023208278487305,
+          0.05992196820882673
+        ],
+        "fov": 36
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 4.788749999983702,
+            "medianMs": 4.399999999906868,
+            "p95Ms": 6.824999999813734
+          },
+          "coverage": {
+            "coverageRmse": 0.053667279209236765,
+            "edgePixels": 6128,
+            "meanAbsoluteCoverageError": 0.02360068537859008
+          },
+          "coreContrast": {
+            "pixels": 8622,
+            "min": 1.000036293805557,
+            "p10": 1.0911312214853384,
+            "median": 1.9784224382576667,
+            "fractionAtLeast3": 0.2592205984690327
+          },
+          "boundaryContrast": {
+            "pixels": 1990,
+            "min": 1.2686043014703252,
+            "p10": 2.6817200786549953,
+            "median": 6.102035694421702,
+            "fractionAtLeast3": 0.8668341708542714
+          },
+          "pose": {
+            "hash": "88143d8b",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 53,
+          "triangles": 57926,
+          "sha256": "44d908d2004bff6fd34938e6bc001499f5b72aa4ba91008615f7ff2f86496eed"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 2.3399999999557624,
+            "medianMs": 2.099999999627471,
+            "p95Ms": 3.549999999441198
+          },
+          "coverage": {
+            "coverageRmse": 0.053667279209236765,
+            "edgePixels": 6128,
+            "meanAbsoluteCoverageError": 0.02360068537859008
+          },
+          "coreContrast": {
+            "pixels": 8622,
+            "min": 1.0001595544615807,
+            "p10": 1.098784326048582,
+            "median": 1.7957454648506546,
+            "fractionAtLeast3": 0.22361401067037812
+          },
+          "boundaryContrast": {
+            "pixels": 1990,
+            "min": 1.274041655986795,
+            "p10": 2.528034363754938,
+            "median": 7.123445417010361,
+            "fractionAtLeast3": 0.8613065326633166
+          },
+          "pose": {
+            "hash": "88143d8b",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 55,
+          "triangles": 63546,
+          "sha256": "d95fff9bbcb64bad0436cf5f04eea1e584f2800e5168530dd933003e0a252354",
+          "focusBoundaryContrast": {
+            "pixels": 694,
+            "min": 5.6705511603358225,
+            "p10": 11.212233396104956,
+            "median": 20.168503755216484,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": -51.13547376739804,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -60.17946587904255,
+        -40.8632032026006
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.141666666526968,
+          "medianMs": 1.7499999995343387,
+          "p95Ms": 4.10999999977648,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -55.277125209412546
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 2.7416666666977108,
+          "medianMs": 2.5,
+          "p95Ms": 4.144999999878928,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -42.747759504943005
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 5,
+      "tick": 600,
+      "players": 10,
+      "camera": {
+        "position": [
+          1.9484734827150796,
+          0.75,
+          -2.510746318148329
+        ],
+        "quaternion": [
+          -0.021377269948629585,
+          0.9251493768297203,
+          0.052694174263777246,
+          0.3753198194603931
+        ],
+        "fov": 34
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 2.9425000000279398,
+            "medianMs": 2.5,
+            "p95Ms": 6.704999999282881
+          },
+          "coverage": {
+            "coverageRmse": 0.049906704320746224,
+            "edgePixels": 10886,
+            "meanAbsoluteCoverageError": 0.021343905465916337
+          },
+          "coreContrast": {
+            "pixels": 33504,
+            "min": 1.0,
+            "p10": 1.1083229044204588,
+            "median": 2.1206086109047955,
+            "fractionAtLeast3": 0.3327363896848137
+          },
+          "boundaryContrast": {
+            "pixels": 3157,
+            "min": 1.0756872460487201,
+            "p10": 3.5105046224293766,
+            "median": 7.557487240161087,
+            "fractionAtLeast3": 0.9166930630345265
+          },
+          "pose": {
+            "hash": "544ed888",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 57,
+          "triangles": 63659,
+          "sha256": "9349caa5d3f510f7cc7552ed57d79d9ad88239d487592c0c95d7b647582dfb0f"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.5987499999813735,
+            "medianMs": 2.300000000745058,
+            "p95Ms": 8.395000000530837
+          },
+          "coverage": {
+            "coverageRmse": 0.04990729522393123,
+            "edgePixels": 10886,
+            "meanAbsoluteCoverageError": 0.02134052821937197
+          },
+          "coreContrast": {
+            "pixels": 33504,
+            "min": 1.0,
+            "p10": 1.1446430406934136,
+            "median": 2.1004751041127347,
+            "fractionAtLeast3": 0.32067812798471823
+          },
+          "boundaryContrast": {
+            "pixels": 3157,
+            "min": 1.0980396865789535,
+            "p10": 3.8414382007521732,
+            "median": 13.498195128553713,
+            "fractionAtLeast3": 0.9483687044662654
+          },
+          "pose": {
+            "hash": "544ed888",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 59,
+          "triangles": 74827,
+          "sha256": "6cf69d29b74cb5e4eeafb8e2e7e5a8fe64a720d0a003d25e0f9ba5910935931d",
+          "focusBoundaryContrast": {
+            "pixels": 2432,
+            "min": 1.0980396865789535,
+            "p10": 9.29633579918721,
+            "median": 20.168503755216424,
+            "fractionAtLeast3": 0.9880756578947368
+          }
+        }
+      },
+      "frameIncreasePercent": 22.30246388945463,
+      "frameBudgetPass": false,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0011840156408871039,
+      "relativeMeanBootstrap95": [
+        -8.664793227499148,
+        61.464228801913514
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 1.5916666666356225,
+          "medianMs": 1.6999999997206032,
+          "p95Ms": 1.7899999998509883,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -45.90767488120614
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 2.183333333193635,
+          "medianMs": 2.2999999998137355,
+          "p95Ms": 2.644999999878928,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -25.80005664663029
+        }
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 6,
+      "tick": 720,
+      "players": 10,
+      "camera": {
+        "position": [
+          3.372439511374636,
+          8.100045204944164,
+          14.029689288276318
+        ],
+        "quaternion": [
+          -0.2588190451025207,
+          0,
+          0,
+          0.9659258262890684
+        ],
+        "fov": 40
+      },
+      "variants": {
+        "before": {
+          "frame": {
+            "n": 80,
+            "meanMs": 3.393750000046566,
+            "medianMs": 2.650000000372529,
+            "p95Ms": 4.225000000186263
+          },
+          "coverage": {
+            "coverageRmse": 0.06101172240979315,
+            "edgePixels": 4789,
+            "meanAbsoluteCoverageError": 0.028750220071323603
+          },
+          "coreContrast": {
+            "pixels": 1474,
+            "min": 1.000261951208029,
+            "p10": 1.1495402780729131,
+            "median": 1.7122752700744193,
+            "fractionAtLeast3": 0.22727272727272727
+          },
+          "boundaryContrast": {
+            "pixels": 1626,
+            "min": 1.6743314399654199,
+            "p10": 3.2018715142842984,
+            "median": 4.765484562512238,
+            "fractionAtLeast3": 0.931119311193112
+          },
+          "pose": {
+            "hash": "a7c87845",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 59,
+          "triangles": 59498,
+          "sha256": "3e32af0354c5ad08df3f75dd192f9fd7da27ef7a26a0947cb9df59a66009cdbd"
+        },
+        "mid": {
+          "frame": {
+            "n": 80,
+            "meanMs": 2.5562500000582076,
+            "medianMs": 2.1000000005587935,
+            "p95Ms": 6.224999999301507
+          },
+          "coverage": {
+            "coverageRmse": 0.06101172240979315,
+            "edgePixels": 4789,
+            "meanAbsoluteCoverageError": 0.028750220071323603
+          },
+          "coreContrast": {
+            "pixels": 1474,
+            "min": 1.001270202875313,
+            "p10": 1.2168662989122343,
+            "median": 2.3189708422207596,
+            "fractionAtLeast3": 0.3005427408412483
+          },
+          "boundaryContrast": {
+            "pixels": 1626,
+            "min": 1.5127179803039041,
+            "p10": 3.4178316153651753,
+            "median": 4.436315993674912,
+            "fractionAtLeast3": 0.9532595325953259
+          },
+          "pose": {
+            "hash": "a7c87845",
+            "geometries": 110,
+            "bones": 396
+          },
+          "buffer": [
+            844,
+            390
+          ],
+          "drawCalls": 59,
+          "triangles": 65046,
+          "sha256": "2028e19bfa0d2275fb4de209a92c62e7a3ec6175a724416dcfab7390ed11584a",
+          "focusBoundaryContrast": {
+            "pixels": 210,
+            "min": 11.21223339610495,
+            "p10": 11.21223339610495,
+            "median": 20.1685037552165,
+            "fractionAtLeast3": 1.0
+          }
+        }
+      },
+      "frameIncreasePercent": -24.677716389741946,
+      "frameBudgetPass": true,
+      "poseUnchanged": true,
+      "coverageErrorChangePercent": 0.0,
+      "relativeMeanBootstrap95": [
+        -42.29599596933709,
+        -4.244718736567941
+      ],
+      "tiers": {
+        "low": {
+          "n": 12,
+          "meanMs": 2.2166666666356227,
+          "medianMs": 2.4500000001862645,
+          "p95Ms": 2.8449999996460975,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -34.68385512765503
+        },
+        "high": {
+          "n": 12,
+          "meanMs": 2.525000000062088,
+          "medianMs": 2.3500000000931323,
+          "p95Ms": 4.005000000353901,
+          "buffer": [
+            844,
+            390
+          ],
+          "increasePercent": -25.59852670269047
+        }
+      }
+    }
+  ],
+  "aa": {
+    "hoops": {
+      "msaa": {
+        "frame": {
+          "n": 20,
+          "meanMs": 941.2449999998323,
+          "medianMs": 766.5499999998137,
+          "p95Ms": 1507.9850000003353
+        },
+        "coverage": {
+          "coverageRmse": 0.05732721756814445,
+          "edgePixels": 10612,
+          "meanAbsoluteCoverageError": 0.02571561606172816
+        },
+        "sha256": "875e3e33462bee2d44db599420f854e581ef4763600e72d773505ca9ec0f8348"
+      },
+      "none": {
+        "frame": {
+          "n": 20,
+          "meanMs": 566.0,
+          "medianMs": 567.0499999998137,
+          "p95Ms": 582.025
+        },
+        "coverage": {
+          "coverageRmse": 0.15411354694502416,
+          "edgePixels": 10612,
+          "meanAbsoluteCoverageError": 0.0709531107957695
+        },
+        "sha256": "b622b6cfa94ef7192cb37cf7bf8bbb3a53c9670c645185c17a675cbca8e8a3ec"
+      },
+      "fxaa": {
+        "frame": {
+          "n": 20,
+          "meanMs": 583.3450000002049,
+          "medianMs": 582.0999999996275,
+          "p95Ms": 602.5050000007265
+        },
+        "coverage": {
+          "coverageRmse": 0.11754964236872802,
+          "edgePixels": 10612,
+          "meanAbsoluteCoverageError": 0.06207591512734596
+        },
+        "sha256": "25520f43c4cc595ac6514264c820c01a6d3e9de8a86c03368148651881bbf588"
+      }
+    },
+    "soccer": {
+      "msaa": {
+        "frame": {
+          "n": 20,
+          "meanMs": 230.96000000014902,
+          "medianMs": 190.1499999994412,
+          "p95Ms": 362.05999999931083
+        },
+        "coverage": {
+          "coverageRmse": 0.0590445601444407,
+          "edgePixels": 5744,
+          "meanAbsoluteCoverageError": 0.027305176074608146
+        },
+        "sha256": "cedbdc7b66eed22ce38ac77ac66d143f1ea99216b51fc4c99e0b2b35e3acbcbe"
+      },
+      "none": {
+        "frame": {
+          "n": 20,
+          "meanMs": 117.385000000149,
+          "medianMs": 114.8500000005588,
+          "p95Ms": 132.9900000004098
+        },
+        "coverage": {
+          "coverageRmse": 0.1580749835686007,
+          "edgePixels": 5744,
+          "meanAbsoluteCoverageError": 0.07421593376208423
+        },
+        "sha256": "384b292bde081d615f53b385afe4cb5b90cb9b404595fe6665e7524c57579c88"
+      },
+      "fxaa": {
+        "frame": {
+          "n": 20,
+          "meanMs": 135.95000000009313,
+          "medianMs": 131.19999999925494,
+          "p95Ms": 147.9150000007823
+        },
+        "coverage": {
+          "coverageRmse": 0.12612442114637348,
+          "edgePixels": 5744,
+          "meanAbsoluteCoverageError": 0.06636425749418606
+        },
+        "sha256": "95ba9ac54898b68eef7dc8b42c43aa593ff292826d2827f66d9f13f3e2a8823d"
+      }
+    }
+  },
+  "sourceHashes": {
+    "hoops-1-before.png": "ba1e921eebecdad94d1bc5763006db24519c5c8ae55a5b2f72642777e09be828",
+    "hoops-1-mid.png": "91f1102a859f33892bb1d44ccc523d5fd8565296fc5122ab771b708b5a5649d3",
+    "hoops-2-before.png": "0b72779ab55ff9a24e322d546ca9f035406894c04870d0a198b029f5645b9543",
+    "hoops-2-mid.png": "a9f5dd59a8f015bb8f5f2b61ffa90d9ba07eefe8b05e01044810452f058d505c",
+    "hoops-3-before.png": "3e7055234330336cab20baa9d8e1ac3601503c39654ab062bc0165d9c05e26ad",
+    "hoops-3-mid.png": "fc1a8347276dcca0b49724fac9b4b1141caf09b414ad3894d72a57e8a0686f25",
+    "hoops-4-before.png": "8940b34f993f8e499a84f0ee25ca89edc9c25a251da29460988a1c4357bd31c2",
+    "hoops-4-mid.png": "926f54f1850192cd522afecc4f96e0af5d5e4eaef4c71df7ef19c52921741ba6",
+    "hoops-5-before.png": "fc5f11cd890adb9f8124fc2abe7bef8fbdc525941530e4543c679019dbdec867",
+    "hoops-5-mid.png": "cbefdacf0da95dab3182420cd4c4dd6115b1676e3713ba6c8fad7f844c1c3d2e",
+    "hoops-6-before.png": "3151e95a4025d1c38468fc44c9eadfbe5aeef8bf73804aba1da8ab70fe1ee0a4",
+    "hoops-6-mid.png": "32076d44018b11255ee6f819438fcfe9b299df42f27eb77c3bf1eea41e004266",
+    "soccer-1-before.png": "128f8d5b2b475e533fe9baa69cbaeb68a5024351fbf9407eb7d86c1084b5c655",
+    "soccer-1-mid.png": "483ec518d8723d264ad92e28d0cfbfa6c198782d44c7dbe0488872b647182b58",
+    "soccer-2-before.png": "7ae89bc8d6e2d9ed12120dc1de751b025d902f6c33450a62143273a2b46291eb",
+    "soccer-2-mid.png": "3c361d97f91f819af8f606ed179a0321db7ea6362997bc1ed0eb89bd8531fdf4",
+    "soccer-3-before.png": "62cbb8b21758c1c6280e9ff568f88a2381890c189151736aab4d3a152e861de0",
+    "soccer-3-mid.png": "05627d2194b64a0955b78367bcea557bfcd26539e924b43109523caca510c10f",
+    "soccer-4-before.png": "68259218b174e3350925544be963d223fcf93e963d2fdb8197859ae1746c377e",
+    "soccer-4-mid.png": "19541ff56a0f24f0c434d70345dd9acb40205bfed2102dc6edb8a49440cc2e0d",
+    "soccer-5-before.png": "8e02c00ba0506cbb8a484bae9c0934a82a7baf36f00e3a51c2a59234dbf97cf9",
+    "soccer-5-mid.png": "be386265e39ed760cdab6c8e863aa613ba122d10e5ed416fa3fb1fc694e21ed6",
+    "soccer-6-before.png": "566cc0db44828a9b31ad4743870495260f2b8267def41211f10560e27eb9980c",
+    "soccer-6-mid.png": "38b404d75cbc0120a2f57f80323620075206b3f701b3f6b752b7c83305643ac0"
+  },
+  "gates": {
+    "poseAndGeometryInvariant": true,
+    "boundaryContrastMin3": false,
+    "coreContrastMin3": false,
+    "coverageImprovesAllScenes": false,
+    "zeroBrowserErrors": true,
+    "zeroForbiddenRequests": true,
+    "focusBoundaryMin3": false,
+    "submissionMeansWithin15": false,
+    "lowHighSubmissionMeansWithin15": false,
+    "repeatRenderBudget": true,
+    "relativeRenderBudget": true,
+    "repeatZeroBrowserErrors": true,
+    "repeatCapturePixelsUnchanged": false,
+    "lowHighCompletedBudget": true,
+    "allTierRenderBudgets": true
+  },
+  "repeatedFrames": [
+    {
+      "sport": "hoops",
+      "scene": 1,
+      "before": {
+        "n": 20,
+        "meanMs": 1022.4349999999628,
+        "medianMs": 823.9499999992549,
+        "p95Ms": 1651.5350000000558
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 941.2449999998323,
+        "medianMs": 766.5499999998137,
+        "p95Ms": 1507.9850000003353
+      },
+      "increasePercent": -7.9408470954274275,
+      "pass": true,
+      "pairedBootstrap95": [
+        -8.651913417930924,
+        -7.215472192189626
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 113,
+      "maxChannelDifferenceBetweenRuns": 26
+    },
+    {
+      "sport": "hoops",
+      "scene": 2,
+      "before": {
+        "n": 20,
+        "meanMs": 1190.725,
+        "medianMs": 959.2000000001863,
+        "p95Ms": 1913.0850000003352
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 1123.620000000205,
+        "medianMs": 905.7000000001863,
+        "p95Ms": 1818.7100000007079
+      },
+      "increasePercent": -5.635642150773268,
+      "pass": true,
+      "pairedBootstrap95": [
+        -6.209110708853515,
+        -5.024333985119948
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 855,
+      "maxChannelDifferenceBetweenRuns": 155
+    },
+    {
+      "sport": "hoops",
+      "scene": 3,
+      "before": {
+        "n": 20,
+        "meanMs": 1285.474999999907,
+        "medianMs": 1039.0999999996275,
+        "p95Ms": 2048.7300000007262
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 1209.1300000000745,
+        "medianMs": 978.1500000003725,
+        "p95Ms": 1953.6400000000374
+      },
+      "increasePercent": -5.939049767583027,
+      "pass": true,
+      "pairedBootstrap95": [
+        -6.97873753382483,
+        -4.977941377578632
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 1308,
+      "maxChannelDifferenceBetweenRuns": 143
+    },
+    {
+      "sport": "hoops",
+      "scene": 4,
+      "before": {
+        "n": 20,
+        "meanMs": 1252.3999999999069,
+        "medianMs": 1002.6999999992549,
+        "p95Ms": 1990.930000001099
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 1157.3300000000745,
+        "medianMs": 932.7000000001863,
+        "p95Ms": 1849.8100000007078
+      },
+      "increasePercent": -7.5910252315425915,
+      "pass": true,
+      "pairedBootstrap95": [
+        -9.57086535561993,
+        -6.0520307425064646
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 892,
+      "maxChannelDifferenceBetweenRuns": 57
+    },
+    {
+      "sport": "hoops",
+      "scene": 5,
+      "before": {
+        "n": 20,
+        "meanMs": 1300.5899999999442,
+        "medianMs": 1052.9999999990687,
+        "p95Ms": 2085.5100000003354
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 1203.8799999999815,
+        "medianMs": 966.0,
+        "p95Ms": 1920.325
+      },
+      "increasePercent": -7.435856034566379,
+      "pass": true,
+      "pairedBootstrap95": [
+        -8.342194037954831,
+        -5.847510106129173
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 2619,
+      "maxChannelDifferenceBetweenRuns": 112
+    },
+    {
+      "sport": "hoops",
+      "scene": 6,
+      "before": {
+        "n": 20,
+        "meanMs": 923.4749999999069,
+        "medianMs": 746.8999999994412,
+        "p95Ms": 1469.7
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 839.3699999999255,
+        "medianMs": 679.5499999988824,
+        "p95Ms": 1337.1649999989197
+      },
+      "increasePercent": -9.107447413301916,
+      "pass": true,
+      "pairedBootstrap95": [
+        -10.311885058107006,
+        -8.095030988347151
+      ],
+      "capturePixelsUnchanged": false,
+      "changedPixelsBetweenIndependentRuns": 343,
+      "maxChannelDifferenceBetweenRuns": 50
+    },
+    {
+      "sport": "soccer",
+      "scene": 1,
+      "before": {
+        "n": 20,
+        "meanMs": 332.09000000022354,
+        "medianMs": 269.59999999962747,
+        "p95Ms": 527.0100000010805
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 230.96000000014902,
+        "medianMs": 190.1499999994412,
+        "p95Ms": 362.05999999931083
+      },
+      "increasePercent": -30.45258815381566,
+      "pass": true,
+      "pairedBootstrap95": [
+        -34.09750812569108,
+        -27.935297945502878
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    },
+    {
+      "sport": "soccer",
+      "scene": 2,
+      "before": {
+        "n": 20,
+        "meanMs": 375.9250000000931,
+        "medianMs": 305.0,
+        "p95Ms": 600.9550000013784
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 260.18499999996277,
+        "medianMs": 210.29999999981374,
+        "p95Ms": 405.5949999996461
+      },
+      "increasePercent": -30.78805612824411,
+      "pass": true,
+      "pairedBootstrap95": [
+        -31.168017489640732,
+        -30.470891899501694
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    },
+    {
+      "sport": "soccer",
+      "scene": 3,
+      "before": {
+        "n": 20,
+        "meanMs": 342.57000000001864,
+        "medianMs": 283.40000000037253,
+        "p95Ms": 550.675
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 233.32500000018626,
+        "medianMs": 193.80000000074506,
+        "p95Ms": 366.5650000000373
+      },
+      "increasePercent": -31.88983273486482,
+      "pass": true,
+      "pairedBootstrap95": [
+        -33.064847417783824,
+        -30.72689783349253
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    },
+    {
+      "sport": "soccer",
+      "scene": 4,
+      "before": {
+        "n": 20,
+        "meanMs": 362.7650000001304,
+        "medianMs": 290.29999999981374,
+        "p95Ms": 580.2150000004099
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 250.28999999994411,
+        "medianMs": 202.15000000037253,
+        "p95Ms": 401.979999999702
+      },
+      "increasePercent": -31.004920540886204,
+      "pass": true,
+      "pairedBootstrap95": [
+        -33.20648022836726,
+        -28.850728411578295
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    },
+    {
+      "sport": "soccer",
+      "scene": 5,
+      "before": {
+        "n": 20,
+        "meanMs": 383.435000000149,
+        "medianMs": 311.29999999981374,
+        "p95Ms": 614.5799999993294
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 280.9050000000745,
+        "medianMs": 225.45000000018626,
+        "p95Ms": 442.9700000010431
+      },
+      "increasePercent": -26.739864644603294,
+      "pass": true,
+      "pairedBootstrap95": [
+        -27.92125235972147,
+        -25.521488643166677
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    },
+    {
+      "sport": "soccer",
+      "scene": 6,
+      "before": {
+        "n": 20,
+        "meanMs": 324.8950000000186,
+        "medianMs": 267.6000000005588,
+        "p95Ms": 527.9199999986216
+      },
+      "mid": {
+        "n": 20,
+        "meanMs": 222.08500000014902,
+        "medianMs": 184.0,
+        "p95Ms": 353.7449999985285
+      },
+      "increasePercent": -31.644069622451475,
+      "pass": true,
+      "pairedBootstrap95": [
+        -33.14801732341009,
+        -30.207850767429
+      ],
+      "capturePixelsUnchanged": true,
+      "changedPixelsBetweenIndependentRuns": 0,
+      "maxChannelDifferenceBetweenRuns": 0
+    }
+  ],
+  "completedTiers": [
+    {
+      "sport": "hoops",
+      "scene": 1,
+      "before": {
+        "n": 8,
+        "meanMs": 819.2249999998603,
+        "medianMs": 806.1999999992549,
+        "p95Ms": 869.739999999851
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 739.6375000004191,
+          "medianMs": 732.4000000013039,
+          "p95Ms": 772.5299999998882
+        },
+        "increasePercent": -9.714974518533348,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 820.6125000000466,
+          "medianMs": 814.5,
+          "p95Ms": 839.0000000007451
+        },
+        "increasePercent": 0.16936738993396094,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 2,
+      "before": {
+        "n": 8,
+        "meanMs": 969.9124999998603,
+        "medianMs": 959.8999999994412,
+        "p95Ms": 1020.2950000004843
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 889.5625,
+          "medianMs": 870.5,
+          "p95Ms": 985.4499999996274
+        },
+        "increasePercent": -8.284252445439344,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 960.3000000000466,
+          "medianMs": 960.2000000001863,
+          "p95Ms": 969.9449999992736
+        },
+        "increasePercent": -0.9910687819586927,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 3,
+      "before": {
+        "n": 8,
+        "meanMs": 1014.6499999999069,
+        "medianMs": 1015.7999999998137,
+        "p95Ms": 1025.6249999999068
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 952.5375000000931,
+          "medianMs": 950.5000000009313,
+          "p95Ms": 966.6849999997764
+        },
+        "increasePercent": -6.121569013927896,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 1045.6625000000931,
+          "medianMs": 1043.1499999994412,
+          "p95Ms": 1070.1950000000186
+        },
+        "increasePercent": 3.0564726753253835,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 4,
+      "before": {
+        "n": 8,
+        "meanMs": 999.0374999998603,
+        "medianMs": 990.0999999996275,
+        "p95Ms": 1026.0649999990128
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 896.4124999998603,
+          "medianMs": 893.4999999990687,
+          "p95Ms": 917.2200000000186
+        },
+        "increasePercent": -10.272387172655117,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 998.9250000000466,
+          "medianMs": 997.5999999996275,
+          "p95Ms": 1011.4650000005961
+        },
+        "increasePercent": -0.011260838538473816,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 5,
+      "before": {
+        "n": 8,
+        "meanMs": 1039.75,
+        "medianMs": 1033.8500000005588,
+        "p95Ms": 1061.4499999995344
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 929.0749999999534,
+          "medianMs": 927.8499999996275,
+          "p95Ms": 946.6900000005029
+        },
+        "increasePercent": -10.644385669636602,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 1041.0750000001863,
+          "medianMs": 1044.1000000005588,
+          "p95Ms": 1055.764999999758
+        },
+        "increasePercent": 0.1274344794600868,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "hoops",
+      "scene": 6,
+      "before": {
+        "n": 8,
+        "meanMs": 740.125,
+        "medianMs": 738.4500000001863,
+        "p95Ms": 756.1199999996461
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 671.5250000001397,
+          "medianMs": 674.5999999996275,
+          "p95Ms": 678.5650000002236
+        },
+        "increasePercent": -9.268704610688772,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 770.7374999998137,
+          "medianMs": 766.0499999998137,
+          "p95Ms": 814.9199999992736
+        },
+        "increasePercent": 4.1361256544250935,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 1,
+      "before": {
+        "n": 8,
+        "meanMs": 297.06249999976717,
+        "medianMs": 268.2999999988824,
+        "p95Ms": 426.92999999998125
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 184.9375,
+          "medianMs": 184.34999999962747,
+          "p95Ms": 194.96500000059604
+        },
+        "increasePercent": -37.74458236898129,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 273.4499999997206,
+          "medianMs": 276.09999999869615,
+          "p95Ms": 288.5299999998882
+        },
+        "increasePercent": -7.948664001705053,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 2,
+      "before": {
+        "n": 8,
+        "meanMs": 323.58749999990687,
+        "medianMs": 307.70000000018626,
+        "p95Ms": 400.1050000003538
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 197.5250000001397,
+          "medianMs": 199.04999999981374,
+          "p95Ms": 209.15500000109895
+        },
+        "increasePercent": -38.95777803524656,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 300.17499999981374,
+          "medianMs": 299.44999999925494,
+          "p95Ms": 310.5249999997206
+        },
+        "increasePercent": -7.235291845358638,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 3,
+      "before": {
+        "n": 8,
+        "meanMs": 276.61249999981374,
+        "medianMs": 278.59999999962747,
+        "p95Ms": 295.20000000037254
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 174.36250000004657,
+          "medianMs": 175.54999999981374,
+          "p95Ms": 191.0200000004843
+        },
+        "increasePercent": -36.96506846213964,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 262.37500000023283,
+          "medianMs": 264.15000000037253,
+          "p95Ms": 276.52500000009314
+        },
+        "increasePercent": -5.1470920510065525,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 4,
+      "before": {
+        "n": 8,
+        "meanMs": 282.57499999995343,
+        "medianMs": 288.04999999981374,
+        "p95Ms": 292.3150000005029
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 195.60000000009313,
+          "medianMs": 195.25,
+          "p95Ms": 199.75999999940396
+        },
+        "increasePercent": -30.7794390869237,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 281.5,
+          "medianMs": 281.25,
+          "p95Ms": 290.82999999988823
+        },
+        "increasePercent": -0.38042997432667924,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 5,
+      "before": {
+        "n": 8,
+        "meanMs": 314.92500000004657,
+        "medianMs": 307.1499999994412,
+        "p95Ms": 347.20500000072644
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 216.63750000018626,
+          "medianMs": 212.6000000005588,
+          "p95Ms": 232.95499999998137
+        },
+        "increasePercent": -31.20981185991768,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 304.82500000018626,
+          "medianMs": 302.34999999962747,
+          "p95Ms": 316.9700000008568
+        },
+        "increasePercent": -3.2071128045911945,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    },
+    {
+      "sport": "soccer",
+      "scene": 6,
+      "before": {
+        "n": 8,
+        "meanMs": 252.88750000018626,
+        "medianMs": 252.0,
+        "p95Ms": 265.5800000006333
+      },
+      "low": {
+        "frame": {
+          "n": 8,
+          "meanMs": 185.03750000009313,
+          "medianMs": 187.34999999962747,
+          "p95Ms": 194.9200000004843
+        },
+        "increasePercent": -26.830112204060363,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 0
+      },
+      "high": {
+        "frame": {
+          "n": 8,
+          "meanMs": 264.125,
+          "medianMs": 263.75,
+          "p95Ms": 275.87500000037255
+        },
+        "increasePercent": 4.443675547350279,
+        "pass": true,
+        "buffer": [
+          844,
+          390
+        ],
+        "shadowSize": 512
+      }
+    }
+  ]
+}
