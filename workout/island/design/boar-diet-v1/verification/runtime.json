@@ -1,0 +1,1639 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "release": "island-v2-20261107-34",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "seed": 4242,
+  "browser": "151.0.7922.173",
+  "rows": [
+    {
+      "scenario": {
+        "id": "stage1",
+        "stage": 1,
+        "seconds": 4
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 4,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": -4,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 100,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 10,
+        "enemies": [
+          {
+            "kind": "scout",
+            "hp": 40,
+            "z": -75
+          },
+          {
+            "kind": "scout",
+            "hp": 40,
+            "z": -87.6
+          },
+          {
+            "kind": "scout",
+            "hp": 40,
+            "z": -90.8
+          }
+        ],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": null,
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 513304,
+          "calls": 304
+        },
+        "main": {
+          "triangles": 359564,
+          "calls": 222
+        },
+        "shadowTriangles": 153740,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 87879,
+          "calls": 804
+        },
+        "main": {
+          "triangles": 65139,
+          "calls": 661
+        },
+        "shadowTriangles": 22740
+      },
+      "rankedSources": [
+        [
+          "original",
+          6808
+        ],
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "34560-0-259d1ac1",
+          4032
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-b1407b80",
+          3888
+        ],
+        [
+          "67200-0-dc657be0",
+          3120
+        ],
+        [
+          "42240-0-48041bdb",
+          2987
+        ],
+        [
+          "8136-0-b324f381",
+          2232
+        ],
+        [
+          "16380-0-e04a6de5",
+          2196
+        ],
+        [
+          "5184-0-2578d4f3",
+          1715
+        ],
+        [
+          "1884-0-c2424d75",
+          1632
+        ],
+        [
+          "82-240-8b99d14b",
+          1540
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "11040-0-6e47deeb",
+          1232
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "110-540-ebc6ffce",
+          1152
+        ],
+        [
+          "40320-0-2d23f358",
+          1104
+        ],
+        [
+          "1764-0-581c55b4",
+          960
+        ],
+        [
+          "5292-0-eff7b660",
+          864
+        ]
+      ],
+      "adapterMs": 736.2999999998137,
+      "matches": {
+        "matched": 265,
+        "missed": 232,
+        "chunks": 567
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 2.728386397699194,
+        "maeNormalized": 0.010699554500781153,
+        "waterMae": 2.321571503798992
+      },
+      "screenshots": {
+        "before": "runtime-stage1-before.png",
+        "after": "runtime-stage1-after.png"
+      },
+      "errors": [],
+      "denied": []
+    },
+    {
+      "scenario": {
+        "id": "boars",
+        "lineup": true
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 0,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": 0,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 999,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 0,
+        "enemies": [],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": null,
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 561148,
+          "calls": 531
+        },
+        "main": {
+          "triangles": 365124,
+          "calls": 292
+        },
+        "shadowTriangles": 196024,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 110811,
+          "calls": 963
+        },
+        "main": {
+          "triangles": 68145,
+          "calls": 663
+        },
+        "shadowTriangles": 42666
+      },
+      "rankedSources": [
+        [
+          "original",
+          15800
+        ],
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-259d1ac1",
+          3456
+        ],
+        [
+          "34560-0-b1407b80",
+          3168
+        ],
+        [
+          "42240-0-48041bdb",
+          2617
+        ],
+        [
+          "67200-0-dc657be0",
+          2400
+        ],
+        [
+          "8136-0-b324f381",
+          2232
+        ],
+        [
+          "1884-0-c2424d75",
+          2176
+        ],
+        [
+          "5184-0-2578d4f3",
+          1661
+        ],
+        [
+          "110-540-ebc6ffce",
+          1536
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "82-240-8b99d14b",
+          1200
+        ],
+        [
+          "40320-0-2d23f358",
+          1040
+        ],
+        [
+          "5280-0-f5e69195",
+          816
+        ],
+        [
+          "8280-0-bb43d29",
+          792
+        ],
+        [
+          "3528-0-39a24070",
+          768
+        ],
+        [
+          "6624-0-7f525710",
+          732
+        ]
+      ],
+      "adapterMs": 703.1000000000931,
+      "matches": {
+        "matched": 291,
+        "missed": 347,
+        "chunks": 543
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            6.2,
+            15
+          ],
+          "quaternion": [
+            -0.11958468443580578,
+            0,
+            0,
+            0.9928240041660903
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            6.2,
+            15
+          ],
+          "quaternion": [
+            -0.11958468443580578,
+            0,
+            0,
+            0.9928240041660903
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 3.296680439097501,
+        "maeNormalized": 0.012928158584696082,
+        "waterMae": 5.4127247423455955
+      },
+      "screenshots": {
+        "before": "runtime-boars-before.png",
+        "after": "runtime-boars-after.png"
+      },
+      "errors": [],
+      "denied": []
+    },
+    {
+      "scenario": {
+        "id": "king",
+        "kind": "king",
+        "z": -16
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 0,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": 0,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 999,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 1,
+        "enemies": [
+          {
+            "kind": "king",
+            "hp": 2900,
+            "z": -16
+          }
+        ],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": "king",
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 472854,
+          "calls": 211
+        },
+        "main": {
+          "triangles": 336112,
+          "calls": 157
+        },
+        "shadowTriangles": 136742,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 77373,
+          "calls": 687
+        },
+        "main": {
+          "triangles": 59119,
+          "calls": 572
+        },
+        "shadowTriangles": 18254
+      },
+      "rankedSources": [
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "original",
+          5874
+        ],
+        [
+          "34560-0-259d1ac1",
+          4032
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-b1407b80",
+          3888
+        ],
+        [
+          "67200-0-dc657be0",
+          3120
+        ],
+        [
+          "42240-0-48041bdb",
+          2987
+        ],
+        [
+          "16380-0-e04a6de5",
+          2196
+        ],
+        [
+          "5184-0-2578d4f3",
+          1715
+        ],
+        [
+          "82-240-8b99d14b",
+          1540
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "11040-0-6e47deeb",
+          1232
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "40320-0-2d23f358",
+          1104
+        ],
+        [
+          "9240-0-e01dca3",
+          888
+        ],
+        [
+          "5280-0-f5e69195",
+          816
+        ],
+        [
+          "5280-0-d50e1348",
+          768
+        ],
+        [
+          "21168-0-10d11071",
+          696
+        ],
+        [
+          "6228-0-d6098c40",
+          672
+        ]
+      ],
+      "adapterMs": 671.6999999997206,
+      "matches": {
+        "matched": 228,
+        "missed": 225,
+        "chunks": 543
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 2.785228055251752,
+        "maeNormalized": 0.010922462961771576,
+        "waterMae": 2.482964718272775
+      },
+      "screenshots": {
+        "before": "runtime-king-before.png",
+        "after": "runtime-king-after.png"
+      },
+      "errors": [],
+      "denied": []
+    },
+    {
+      "scenario": {
+        "id": "hive",
+        "kind": "hive",
+        "z": -38
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 0,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": 0,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 999,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 1,
+        "enemies": [
+          {
+            "kind": "hive",
+            "hp": 2200,
+            "z": -38
+          }
+        ],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": "hive",
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 473842,
+          "calls": 207
+        },
+        "main": {
+          "triangles": 336606,
+          "calls": 155
+        },
+        "shadowTriangles": 137236,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 80105,
+          "calls": 683
+        },
+        "main": {
+          "triangles": 60485,
+          "calls": 570
+        },
+        "shadowTriangles": 19620
+      },
+      "rankedSources": [
+        [
+          "original",
+          8510
+        ],
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "34560-0-259d1ac1",
+          4032
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-b1407b80",
+          3888
+        ],
+        [
+          "67200-0-dc657be0",
+          3120
+        ],
+        [
+          "42240-0-48041bdb",
+          2987
+        ],
+        [
+          "16380-0-e04a6de5",
+          2196
+        ],
+        [
+          "5184-0-2578d4f3",
+          1715
+        ],
+        [
+          "82-240-8b99d14b",
+          1540
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "11040-0-6e47deeb",
+          1232
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "40320-0-2d23f358",
+          1104
+        ],
+        [
+          "19872-0-e90534bf",
+          1074
+        ],
+        [
+          "5280-0-f5e69195",
+          816
+        ],
+        [
+          "5280-0-d50e1348",
+          768
+        ],
+        [
+          "3528-0-dc4bb34",
+          768
+        ],
+        [
+          "21168-0-10d11071",
+          696
+        ]
+      ],
+      "adapterMs": 711.8999999999069,
+      "matches": {
+        "matched": 219,
+        "missed": 232,
+        "chunks": 543
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 2.781393040871714,
+        "maeNormalized": 0.010907423689692997,
+        "waterMae": 2.312751071992778
+      },
+      "screenshots": {
+        "before": "runtime-hive-before.png",
+        "after": "runtime-hive-after.png"
+      },
+      "errors": [],
+      "denied": []
+    },
+    {
+      "scenario": {
+        "id": "turtle",
+        "kind": "turtle",
+        "z": -20
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 0,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": 0,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 999,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 1,
+        "enemies": [
+          {
+            "kind": "turtle",
+            "hp": 2800,
+            "z": -20
+          }
+        ],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": "turtle",
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 474322,
+          "calls": 263
+        },
+        "main": {
+          "triangles": 336846,
+          "calls": 183
+        },
+        "shadowTriangles": 137476,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 79481,
+          "calls": 739
+        },
+        "main": {
+          "triangles": 60173,
+          "calls": 598
+        },
+        "shadowTriangles": 19308
+      },
+      "rankedSources": [
+        [
+          "original",
+          7566
+        ],
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "34560-0-259d1ac1",
+          4032
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-b1407b80",
+          3888
+        ],
+        [
+          "67200-0-dc657be0",
+          3120
+        ],
+        [
+          "42240-0-48041bdb",
+          2987
+        ],
+        [
+          "16380-0-e04a6de5",
+          2196
+        ],
+        [
+          "5184-0-2578d4f3",
+          1715
+        ],
+        [
+          "82-240-8b99d14b",
+          1540
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "11040-0-6e47deeb",
+          1232
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "40320-0-2d23f358",
+          1104
+        ],
+        [
+          "5280-0-f5e69195",
+          816
+        ],
+        [
+          "5280-0-d50e1348",
+          768
+        ],
+        [
+          "21168-0-10d11071",
+          696
+        ],
+        [
+          "6228-0-d6098c40",
+          672
+        ],
+        [
+          "6480-0-7015da4",
+          656
+        ]
+      ],
+      "adapterMs": 627.6999999997206,
+      "matches": {
+        "matched": 233,
+        "missed": 246,
+        "chunks": 543
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 2.817079839591688,
+        "maeNormalized": 0.011047371919967403,
+        "waterMae": 2.5997818400662003
+      },
+      "screenshots": {
+        "before": "runtime-turtle-before.png",
+        "after": "runtime-turtle-after.png"
+      },
+      "errors": [],
+      "denied": []
+    },
+    {
+      "scenario": {
+        "id": "leviathan",
+        "kind": "leviathan",
+        "z": -40
+      },
+      "state": {
+        "shots": 0,
+        "aim": {
+          "x": 0,
+          "y": -0.05
+        },
+        "firing": false,
+        "fireSource": "none",
+        "shotsBy": {
+          "button": 0,
+          "scene": 0,
+          "keyboard": 0,
+          "mouse": 0,
+          "auto": 0,
+          "qa": 0,
+          "unknown": 0
+        },
+        "stickNoButton": 0,
+        "abilityBy": {
+          "rocket": 0,
+          "frost": 0,
+          "fury": 0
+        },
+        "abilityFromLeft": 0,
+        "stick": false,
+        "fireHeld": false,
+        "flags": {
+          "TOUCH": true,
+          "AIMSTICK": true,
+          "FIRE_V21": true,
+          "HUD_V21": true,
+          "STICK_V21": true,
+          "LEGACY": false,
+          "AIM_V24": true,
+          "AIM_V241": true,
+          "FX_V241": true
+        },
+        "aimMode": "v241",
+        "assist": null,
+        "anchor": null,
+        "frames": 0,
+        "elapsed": 0,
+        "aimSens": "mid",
+        "stickR": 80,
+        "stickInfo": null,
+        "overheated": false,
+        "cool": 0,
+        "swapTimer": 0,
+        "paused": false,
+        "mode": "battle",
+        "wave": 1,
+        "hp": 999,
+        "coins": 250,
+        "killed": 0,
+        "campaignEnabled": true,
+        "campaignProgress": {
+          "unlocked": 1,
+          "cleared": [],
+          "upgrades": []
+        },
+        "remaining": 1,
+        "enemies": [
+          {
+            "kind": "leviathan",
+            "hp": 2400,
+            "z": -40
+          }
+        ],
+        "current": "mg",
+        "heat": 0,
+        "ammo": 0,
+        "boss": "leviathan",
+        "shells": 0,
+        "hits": 0,
+        "crits": 0,
+        "fury": 0,
+        "sound": true,
+        "audio": "running",
+        "save": {
+          "version": 2,
+          "coins": 250,
+          "nextWave": 1,
+          "bestWave": 0,
+          "kills": 0,
+          "weapons": {
+            "mg": 1,
+            "shotgun": 0,
+            "cannon": 0,
+            "tesla": 0,
+            "mg2": 0,
+            "shotgun2": 0,
+            "cannon2": 0,
+            "tesla2": 0,
+            "mg3": 0,
+            "shotgun3": 0,
+            "cannon3": 0,
+            "tesla3": 0
+          },
+          "upgrades": {
+            "armor": 0,
+            "cooling": 0,
+            "rocket": 0,
+            "frost": 0,
+            "turret": 0
+          }
+        }
+      },
+      "wasmUnavailable": true,
+      "before": {
+        "all": {
+          "triangles": 475354,
+          "calls": 227
+        },
+        "main": {
+          "triangles": 337362,
+          "calls": 165
+        },
+        "shadowTriangles": 137992,
+        "sourceTextureRgbaBytes": 7045120,
+        "textureCount": 33
+      },
+      "after": {
+        "all": {
+          "triangles": 86185,
+          "calls": 703
+        },
+        "main": {
+          "triangles": 63525,
+          "calls": 580
+        },
+        "shadowTriangles": 22660
+      },
+      "rankedSources": [
+        [
+          "original",
+          11550
+        ],
+        [
+          "40401-240000-68506d56",
+          5916
+        ],
+        [
+          "34560-0-259d1ac1",
+          4032
+        ],
+        [
+          "23520-0-c7a6ee9c",
+          3980
+        ],
+        [
+          "34560-0-b1407b80",
+          3888
+        ],
+        [
+          "67200-0-dc657be0",
+          3120
+        ],
+        [
+          "42240-0-48041bdb",
+          2987
+        ],
+        [
+          "16380-0-e04a6de5",
+          2196
+        ],
+        [
+          "5184-0-2578d4f3",
+          1715
+        ],
+        [
+          "82-240-8b99d14b",
+          1540
+        ],
+        [
+          "81600-0-16908c6d",
+          1362
+        ],
+        [
+          "40572-0-5c12486d",
+          1334
+        ],
+        [
+          "11040-0-6e47deeb",
+          1232
+        ],
+        [
+          "37044-0-faf9efb3",
+          1218
+        ],
+        [
+          "40320-0-2d23f358",
+          1104
+        ],
+        [
+          "5280-0-f5e69195",
+          816
+        ],
+        [
+          "5280-0-d50e1348",
+          768
+        ],
+        [
+          "1764-0-138fdc54",
+          768
+        ],
+        [
+          "21168-0-10d11071",
+          696
+        ],
+        [
+          "6228-0-d6098c40",
+          672
+        ]
+      ],
+      "adapterMs": 697,
+      "matches": {
+        "matched": 227,
+        "missed": 234,
+        "chunks": 543
+      },
+      "camera": {
+        "before": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        },
+        "after": {
+          "position": [
+            0,
+            8.6,
+            24
+          ],
+          "quaternion": [
+            -0.037491211555460265,
+            0,
+            0,
+            0.9992969573935987
+          ],
+          "fov": 44,
+          "aspect": 2.164102564102564
+        }
+      },
+      "metrics": {
+        "mae": 2.7840472718434803,
+        "maeNormalized": 0.010917832438601883,
+        "waterMae": 2.4773640261791923
+      },
+      "screenshots": {
+        "before": "runtime-leviathan-before.png",
+        "after": "runtime-leviathan-after.png"
+      },
+      "errors": [],
+      "denied": []
+    }
+  ],
+  "summary": {
+    "meanBeforeTriangles": 495137.3333333333,
+    "meanAfterTriangles": 86972.33333333333
+  }
+}
