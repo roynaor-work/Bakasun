@@ -1,0 +1,27 @@
+{
+  "node": "v24.19.0",
+  "unit_tests": {
+    "pass": 9,
+    "fail": 0
+  },
+  "npm": {
+    "tests": 5042,
+    "pass": 4918,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 123,
+    "exit_code": 1,
+    "duration_ms": 1653089.862796,
+    "failure": "tests/workout-camera-v1.test.mjs:208 expects /# pass 140/; child ran 140 passing tests but Node emitted the spec reporter summary",
+    "unchanged_test_blob": "9e391f05e7256dc4b23196b423bac15051211671",
+    "targeted_rerun": {
+      "command": "NODE_OPTIONS=--test-reporter=tap node --test tests/workout-camera-v1.test.mjs",
+      "pass": 16,
+      "fail": 0,
+      "exit_code": 0
+    }
+  },
+  "texture_verification": "checks.json",
+  "browser_capture": "captures.json",
+  "visual_review": "VISUAL.md"
+}
