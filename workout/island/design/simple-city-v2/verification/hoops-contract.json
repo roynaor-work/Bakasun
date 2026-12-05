@@ -1,0 +1,133 @@
+{
+  "failed": "Basketball Draco requires WebAssembly",
+  "settlement": {
+    "first": {
+      "ok": true,
+      "result": {
+        "outcome": "win",
+        "score": 16,
+        "money": 32,
+        "parts": 0,
+        "stars": 3,
+        "stage": 1,
+        "hoops": {
+          "gameId": "r1g1",
+          "won": true,
+          "score": [
+            16,
+            0
+          ],
+          "opponent": "stars",
+          "box": [
+            {
+              "id": "qa-0",
+              "pts": 16,
+              "reb": 0,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "sec": 0,
+              "fgm": 0,
+              "fga": 0,
+              "tpm": 0,
+              "tpa": 0,
+              "ftm": 0,
+              "fta": 0,
+              "pf": 0,
+              "tov": 0
+            },
+            {
+              "id": "qa-1",
+              "pts": 0,
+              "reb": 0,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "sec": 0,
+              "fgm": 0,
+              "fga": 0,
+              "tpm": 0,
+              "tpa": 0,
+              "ftm": 0,
+              "fta": 0,
+              "pf": 0,
+              "tov": 0
+            },
+            {
+              "id": "qa-2",
+              "pts": 0,
+              "reb": 0,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "sec": 0,
+              "fgm": 0,
+              "fga": 0,
+              "tpm": 0,
+              "tpa": 0,
+              "ftm": 0,
+              "fta": 0,
+              "pf": 0,
+              "tov": 0
+            },
+            {
+              "id": "qa-3",
+              "pts": 0,
+              "reb": 0,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "sec": 0,
+              "fgm": 0,
+              "fga": 0,
+              "tpm": 0,
+              "tpa": 0,
+              "ftm": 0,
+              "fta": 0,
+              "pf": 0,
+              "tov": 0
+            },
+            {
+              "id": "qa-4",
+              "pts": 0,
+              "reb": 0,
+              "ast": 0,
+              "stl": 0,
+              "blk": 0,
+              "sec": 0,
+              "fgm": 0,
+              "fga": 0,
+              "tpm": 0,
+              "tpa": 0,
+              "ftm": 0,
+              "fta": 0,
+              "pf": 0,
+              "tov": 0
+            }
+          ],
+          "mvp": "qa-0",
+          "profile": "quick"
+        },
+        "hoopsCredit": {
+          "ok": true,
+          "credits": 3
+        }
+      }
+    },
+    "duplicate": {
+      "ok": false,
+      "reason": "reason.duplicate"
+    }
+  },
+  "fields": [
+    "highScores",
+    "hoops",
+    "minigameProgress",
+    "minigameWins",
+    "money"
+  ],
+  "storage": [
+    "island.hoops.lastLoadReport",
+    "island.v1"
+  ]
+}

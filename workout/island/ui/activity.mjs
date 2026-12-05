@@ -470,12 +470,15 @@ export class ActivityInterface {
         const fireCall=progressRun&&eventId&&this.engine.state.events.active?.id===eventId&&this.engine.state.events.active.typeId==='fire';
         const resolved=eventId?this.activity.resolve(eventId,result):null;
         this.showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary,simple);
-        if(progressRun)this.onProgressResult({...progressRun,gameId:id,eventId,result,fireSummary,at:this.now(),resolvedFireEvent:Boolean(fireCall&&resolved?.ok),drillAttempts:this.data.config.minigames.soccer.training.drillAttempts,tennisDifficulty:this.engine.state.tennisDifficulty,equipmentLevel:context.upgradeLevel,hoopsProfile:this.engine.state.hoops?.profile},this.progressTarget(id,result));
+        // ?simpleCityV2=1: the child's v2 result screen has no progress-board ribbon (adult, event and flag-off paths keep it)
+        if(progressRun&&!(simple&&!eventId&&this.simpleCityV2))this.onProgressResult({...progressRun,gameId:id,eventId,result,fireSummary,at:this.now(),resolvedFireEvent:Boolean(fireCall&&resolved?.ok),drillAttempts:this.data.config.minigames.soccer.training.drillAttempts,tennisDifficulty:this.engine.state.tennisDifficulty,equipmentLevel:context.upgradeLevel,hoopsProfile:this.engine.state.hoops?.profile},this.progressTarget(id,result));
       }
     });
     if(!response.ok){this.ui.closeModal();this.ui.result(response);this.lastLaunch=response;return response;}
     this.current=response;if(id==='navalDuel')this.lastNavalFleet=response.session.snapshot.composition;
     this.shell.bind(response.session);
+    // ?simpleCityV2=1: the embedded boar campaign settles its own save, then the same v2 result screen is shown
+    if(simple&&id==='boarDefense'&&this.simpleCityV2){const frame=dialog.querySelector('iframe.boar-game-frame');if(frame)this.simpleCityV2.watchSimpleBoarResult(this,frame);}
     if(RESCUE_GAMES[id]){this.rescueWatch?.stop();this.rescueWatch=watchLoading({session:response.session,dialog,t:this.t,attempts:rescue.attempts,autoLite:!rescue.lite&&rescue.attempts===0,
       onRestart:()=>this.rescueRestart({id,eventId,stageNumber,drill,rescue},'restart'),onLite:()=>this.rescueRestart({id,eventId,stageNumber,drill,rescue},'lite'),onClear:()=>this.rescueRestart({id,eventId,stageNumber,drill,rescue},'clear'),
       onReady:()=>{this.fpsStop?.();this.fpsStop=sampleGameFps();},
@@ -508,6 +511,8 @@ export class ActivityInterface {
     return pending?pending.then(dialog,()=>null):dialog();
   }
   showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary,simple=false) {
+    // ?simpleCityV2=1 (design/simple-city-v2): the child's result, league races included, before every other branch
+    if(simple&&!eventId&&this.simpleCityV2){this.simpleCityV2.showSimpleCityV2Result(this,id,result);return;}
     if(id==='islandRacing'&&result.league){this.racingLeagueResult(result);return;}
     if(id==='fireRescue'&&result.fireBonus){
       const dialog=fireBonusResult(this,result,eventId);

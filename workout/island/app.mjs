@@ -111,6 +111,12 @@ try {
   if (!cityPreview && query.get('simpleCity') === '1') {
     try { simpleCity = await (await import('./ui/simple-city.mjs?v=island-v2-20261107-37')).installSimpleCity({ui, engine, games, data}); }
     catch (error) { console.warn(error); }
+    // ?simpleCityV2=1 (v25.14, design/simple-city-v2, only on top of a working ?simpleCity=1): names on the map, one result screen ("שוב" / "למפה"),
+    // a mute button that never covers the heading, 48 px targets and the next league race from the card. A failed load keeps v1.
+    if (simpleCity && query.get('simpleCityV2') === '1') {
+      try { const v2 = await import('./ui/simple-city-v2/city-v2.mjs?v=island-v2-20261107-37'); await v2.polishSimpleCityMap(document.querySelector('#simple-city')); games.simpleCityV2 = v2; }
+      catch (error) { console.warn(error); }
+    }
   }
   // ?stickerAlbum=1 (v25.12, off by default): the sticker album; its own key island.stickerAlbum.v1, the saves are only read. Without the flag nothing is loaded.
   if (!cityPreview && query.get('stickerAlbum') === '1') import('./ui/sticker-album.mjs?v=island-v2-20261107-37').then(m => m.installStickerAlbum({ui, engine, cityAccess})).catch(error => console.warn(error));

@@ -71,7 +71,9 @@ test('kits v2 and gait v2 and simple city: runtime copies are in the offline she
   for (const file of ['minigames/kits-v2.mjs', 'minigames/kits-v2/colors.mjs', 'minigames/kits-v2/teams.mjs', 'minigames/kits-v2/resolve-kits.mjs', 'minigames/gait-v2.mjs',
     'ui/simple-city.mjs', 'ui/simple-city/city-model.mjs', 'ui/simple-city/city-view.mjs', 'ui/simple-city/art.mjs', 'ui/simple-city/city.css'])
     assert.ok(manifest.shell.includes(file), file);
-  const strip = text => text.replace(/\?v=island-v2-\d+-\d+/g, '');
+  // v25.14 (simple-city-v2): city-view.mjs reads the refusal reason to say "העונה הסתיימה"; those three edits are undone before the comparison.
+  const strip = text => text.replace(/\?v=island-v2-\d+-\d+/g, '').replace('let started = false, reason = null;', 'let started = false;')
+    .replace('\n        reason = response?.reason ?? null;', '').replace(/\n +\/\/ v25\.14: simple-city-v2 refuses[^\n]*\n( +)feedback\.textContent = reason === 'simpleCityV2\.seasonEnded' \? 'העונה הסתיימה' : /, "\n$1feedback.textContent = ");
   for (const [runtime, design] of [['minigames/kits-v2/colors.mjs', 'design/kits-v2-home-away/colors.mjs'], ['minigames/kits-v2/teams.mjs', 'design/kits-v2-home-away/teams.mjs'],
     ['minigames/kits-v2/resolve-kits.mjs', 'design/kits-v2-home-away/resolve-kits.mjs'], ['minigames/gait-v2.mjs', 'design/locomotion-gait-v1/tools/gait-v2.mjs'],
     ['ui/simple-city/city-model.mjs', 'design/simple-city-v1/city-model.mjs'], ['ui/simple-city/city-view.mjs', 'design/simple-city-v1/city-view.mjs'], ['ui/simple-city/art.mjs', 'design/simple-city-v1/art.mjs']])
