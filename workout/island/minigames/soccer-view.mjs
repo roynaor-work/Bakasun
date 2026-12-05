@@ -493,7 +493,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
       if(useModel){if(character.design){
         const contactActor=p.id===s.controlled||p.id===s.ball.owner||p.restartMotion||p.kickTime>0||p.headerTime>0||p.slideTime>0||p.diveTime>0;
         const wantedLod=(p.id===poseFocus||contactActor&&quality<config.view.athlete.lodFromQuality?0:quality>=3?(contactActor?1:2):quality>=config.view.athlete.lodFromQuality?1:nearCount>0&&nearDetail&&!nearDetail.has(p.id)?1:0),actorLod=character.setLod(fullStats?fullLevels[p.id]:v7Full&&wantedLod===0&&!v7Full.has(p.id)?1:wantedLod);
-        const animation=playerAnimation(p,s,config);character.update(p,s,animation,dt*rate);
+        const animation=playerAnimation(p,s,config);character.update(p,s,animation,dt*rate,!show?.replaying&&!replay.active);
         const pose=poses[p.id]||(poses[p.id]={id:p.id});pose.mode=character.mode;pose.clip=character.active;pose.yaw=character.yaw;pose.lod=actorLod;
       }else if(character.athlete){
         if(nearCount>0&&nearDetail&&quality<config.view.athlete.lodFromQuality&&character.lodCount>1)character.setLod(nearDetail.has(p.id)||p.id===s.controlled||p.id===poseFocus?0:1);

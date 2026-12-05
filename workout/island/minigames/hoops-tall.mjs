@@ -1,5 +1,6 @@
 import {createGaitLayer, hoopsPlanPlayer} from './gait-v2.mjs?v=island-v2-20261107-37';
 import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-37';
+import {createGaitV3, gaitV3Enabled, hoopsGaitV3Frame} from './gait-v3.mjs?v=island-v2-20261107-37';
 /** Island Pro Basketball — the tall bodies and the v9 motion library (Codex packages hoops-tall-v1 and hoops-motion-v9, 08/11).
  * Three bodies (guard 1.88, wing 1.98, centre 2.08 m, 18 bones, 6.2K triangles, one draw call each after the merge) and the 83 authored clips of
  * the v9 library, played by a motion state machine of its own: gaits by speed with the authored reference speed of every gait, the dribble with
@@ -339,8 +340,12 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
  const groundFix=gait?createGroundFix(THREE,root,{floor:.008,maxLift:.18,maxDrop:.18,responseRate:35,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.082}):null;
  let groundX,groundZ;
  if(groundFix)av.groundFix=groundFix;
+ // gait v3 (design/gait-polish-v2, only with ?gaitV2=1&gaitV3=1): pose smoothing, planted ankles and arm swing after the v2 layer, before the grounding
+ const gait3=gait&&gaitV3Enabled()?createGaitV3(THREE,root,{sport:'hoops'}):null;
+ if(gait3)av.gaitV3=gait3;
  av.pose=function(p,ctx={},dt){
   if(!(dt>0))return;dt=Math.min(.05,dt);
+  gait3?.restore();
   guard.observe(p);st.guardLocked=guard.locked;
   if(p.stumble)st.stumbleT+=dt;else st.stumbleT=0;
   if(st.celebrate>0){st.celebrate-=dt;if(p.act||p.stumble)st.celebrate=0;}
@@ -407,6 +412,7 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
    const gaitActive=gait?.apply(p,dt,{live:gaitGround,locomotion:plan.kind==='loop'&&(plan.group==='gait'||plan.closeout),upright:gaitGround&&!p.act,floor:.008});
    if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
    av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!gaitActive&&!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset:reset||gaitActive});}
+  if(gait3)gait3.apply(hoopsGaitV3Frame(p,ctx,plan,dt,{catching,ownsJump,visible:root.visible}));
   if(groundFix){const continuous=Math.hypot(p.x-(groundX??p.x),p.z-(groundZ??p.z))<.40;groundX=p.x;groundZ=p.z;
    if(!ctx.gaitLive||!continuous)groundFix.reset();
    if(gaitGround)root.position.y+=groundFix.solve(dt,true);else groundFix.reset();}
