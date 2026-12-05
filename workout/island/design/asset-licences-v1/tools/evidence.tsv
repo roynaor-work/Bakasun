@@ -1,0 +1,63 @@
+# pattern	source	licence	attribution	evidence
+workout/island/(?:assets/racing/sport-coupe(?:-low)?|assets/racing-v7/cars/[^/]+|design/racing-v7/assets/cars/[^/]+)\.glb	Car Concept by Eric Chadwick for Darmstadt Graphics Group GmbH (2024), adapted	CC-BY-4.0	כן	workout/island/assets/racing/credits.html; workout/island/assets/racing-v7/LICENSE.md
+workout/island/assets/athlete/athlete\.glb	MakeHuman/MPFB and CMU Graphics Lab Motion Capture Database	לא ידוע	הכרה מבוקשת	workout/island/assets/athlete/README.md; workout/island/assets/athlete/provenance.json
+workout/island/assets/athlete/textures/.*	Athlete integration texture bakes	לא ידוע	לא ידוע	workout/island/assets/athlete/provenance.json
+workout/island/assets/hoops-v241/referee/referee\.glb	MakeHuman/MPFB derivative with new uniform and IK motion	לא ידוע	לא ידוע	workout/island/assets/hoops-v241/referee/LICENSES.md
+workout/island/assets/(?:hoops-v7/.*|models/hoops-[^/]+)\.glb	Hoops roster; MakeHuman/MPFB and local adaptations	לא ידוע	לא ידוע	workout/island/ASSETS.md
+workout/island/assets/(?:models/city/[^/]+|game-catch/models/[^/]+|ultra-alien/.*|models/boat-patrol-512)\.glb	Meshy	לא ידוע	לא ידוע	workout/island/ASSETS.md; workout/city-lab/REPORT.md (city derivatives)
+workout/island/assets/kid-full\.glb	codex-lab/kid-full	לא ידוע	לא ידוע	workout/island/ASSETS.md; codex-lab/kid-full/source-manifest.json
+workout/island/assets/icons/(?:island\.svg|island-(?:192|512|maskable-512)\.png|apple-touch-icon\.png)	Original island vector and local raster exports	יצירה מקורית	לא	workout/island/ASSETS.md
+workout/island/assets/racing-v7/(?:crowd|props|textures)/.*	Original Racing v7 props, crowd or texture	יצירה מקורית	לא	workout/island/assets/racing-v7/LICENSE.md
+workout/island/minigames/boar-island/fonts/Heebo\.ttf	The Heebo Project Authors	OFL-1.1	הודעת רישיון	workout/island/minigames/boar-island/fonts/OFL.txt; workout/island/minigames/boar-island/source.json
+workout/island/(?:vendor/(?:three\.module|GLTFLoader|BufferGeometryUtils|DRACOLoader|SkeletonUtils)|minigames/boar-island/vendor/(?:three\.module|three\.core|RoundedBoxGeometry|BufferGeometryUtils))\.js	Three.js authors	MIT	הודעת רישיון	workout/island/vendor/LICENSE.three; workout/island/minigames/boar-island/vendor/LICENSE (boar copy)
+workout/island/minigames/naval-water\.mjs	Three.js r160 Water.js, adapted	MIT	הודעת רישיון	workout/island/ASSETS.md; workout/island/vendor/LICENSE.three
+workout/island/assets/textures/naval-waternormals\.jpg	Three.js r160 example waternormals.jpg	לא ידוע	לא ידוע	workout/island/ASSETS.md (identifies source; MIT scope for the image needs evidence)
+workout/island/vendor/(?:draco/draco_decoder\.wasm|draco/draco_wasm_wrapper\.js)	Google Draco via Three.js r160	Apache-2.0	הודעת רישיון	workout/island/vendor/draco/README.md
+workout/island/vendor/meshopt_decoder\.module\.js	meshoptimizer 0.25	MIT	הודעת רישיון	workout/island/vendor/LICENSE.meshoptimizer; workout/island/ASSETS.md
+workout/island/assets/soccer-realism/(?:turf-albedo-1k|turf-normal-1k|turf-roughness-1k)\.jpg	ambientCG Grass005	CC0-1.0	לא	workout/island/assets/soccer-realism/provenance.json
+workout/island/assets/audio/g3h/(?:kick|pass)\.ogg	Kenney Impact Sounds	CC0-1.0	לא	workout/island/assets/audio/g3h/CC0-SOURCES.md
+workout/island/assets/audio/g3h/whistle\.ogg	SubspaceAudio Essential Retro	CC0-1.0	לא	workout/island/assets/audio/g3h/CC0-SOURCES.md
+workout/island/assets/audio/g3h/crowd\.ogg	G3h synthesized crowd	CC0-1.0	לא	workout/island/assets/audio/g3h/CC0-SOURCES.md
+workout/island/assets/audio/g4e/applause\.ogg	Original synthesized applause	CC0-1.0	לא	workout/island/assets/audio/g4e/APPLAUSE-LICENSE.md
+workout/island/assets/audio/g4e/(?:stadium-bed|applause-short|applause-medium|applause-long|boo|gasp|cheer)\.(?:ogg|mp3)	Tennis Crowd Audio v1 synthesis	CC0-1.0	לא	workout/island/assets/audio/g4e/CROWD-CODEX-LICENSE.md
+workout/island/assets/alpine-runner-themes-v2/.+\.(?:webp|glb)	Original procedural Alpine Runner Themes v2	CC0-1.0	לא	workout/island/assets/alpine-runner-themes-v2/LICENSES.md
+workout/island/assets/kits-v1/(?:models|textures)/.+\.(?:glb|png)	Kits v1, generated uniforms and athlete bodies	CC0-1.0	לא	workout/island/ASSETS.md
+workout/island/assets/hoops-v241/body/models/[^/]+\.glb	Derived athlete-body-v2	CC0-1.0	לא	workout/island/assets/hoops-v241/body/LICENSES.md
+workout/island/assets/hoops-v241/crowd/runtime/lod[012]/fan-0[1-6]\.glb	Hoops Crowd 3D v1	CC0-1.0	לא	workout/island/assets/hoops-v241/crowd/LICENSES.md
+workout/island/assets/hoops-v241/referee-audio/.+\.(?:mp3|ogg)	Original referee whistle synthesis	CC0-1.0	לא	workout/island/assets/hoops-v241/referee-audio/LICENSE.txt
+workout/island/assets/soccer-v241/.+\.(?:glb|png|jpg|webp)	Soccer v24.1 character package	CC0-1.0	לא	workout/island/assets/soccer-v241/LICENSES.md
+workout/island/assets/racing-formula-cars-v1/.+\.glb	Original formula racing geometry	CC0-1.0	לא	workout/island/assets/racing-formula-cars-v1/LICENSES.md
+workout/island/assets/racing-league-v1/(?:teams|trophies|medals)/.+\.svg	Original Racing League icons	CC0-1.0	לא	workout/island/assets/racing-league-v1/LICENSES.md
+workout/island/assets/racing-tracks-v3/.+\.(?:glb|webp)	Original track environment and skies	CC0-1.0	לא	workout/island/assets/racing-tracks-v3/LICENSES.md
+workout/island/assets/tennis-callouts-v1/.+\.(?:mp3|ogg|png|svg)	Original synthesized calls and visual assets	CC0-1.0	לא	workout/island/assets/tennis-callouts-v1/LICENSE.txt
+workout/island/assets/tennis-crowd-v22/.+\.glb	Original Tennis Crowd v22	CC0-1.0	לא	workout/island/assets/tennis-crowd-v22/LICENSES.md
+workout/island/assets/tennis-grip-v1/.*racket\.glb	Original tennis racket	CC0-1.0	לא	workout/island/assets/tennis-grip-v1/LICENSES.md
+workout/island/assets/tennis-stadium-v1/.+\.(?:glb|png|webp)	Original Tennis Stadium v1	CC0-1.0	לא	workout/island/assets/tennis-stadium-v1/LICENSES.md
+workout/island/assets/tennis-ui-fx-v1/.+\.png	Original Tennis UI FX v1	CC0-1.0	לא	workout/island/assets/tennis-ui-fx-v1/LICENSES.md
+workout/island/assets/tennis-ui-v2/.+\.svg	Original Tennis UI v2	CC0-1.0	לא	workout/island/assets/tennis-ui-v2/LICENSES.md
+workout/island/assets/ui-icons-v2/.+\.(?:svg|png)	Original UI Icons v2	CC0-1.0	לא	workout/island/assets/ui-icons-v2/LICENSE.txt
+workout/island/design/tennis-crowd-3d-v1/runtime/[^/]+\.glb	Original tennis package	CC0-1.0	לא	workout/island/design/tennis-crowd-3d-v1/LICENSES.md
+workout/island/design/tennis-grip-v1/runtime/[^/]+\.glb	Original tennis package	CC0-1.0	לא	workout/island/design/tennis-grip-v1/LICENSES.md
+workout/island/design/tennis-stadium-v1/runtime/[^/]+\.glb	Original tennis package	CC0-1.0	לא	workout/island/design/tennis-stadium-v1/LICENSES.md
+workout/island/view/skeleton-utils\.mjs	Three.js r160 SkeletonUtils.clone, adapted	MIT	הודעת רישיון	workout/island/view/skeleton-utils.mjs; workout/island/vendor/LICENSE.three
+workout/island/assets/alpine-rush/athlete\.glb	Mixamo Soldier/Vanguard	לא ידוע	לא ידוע	workout/island/ASSETS.md
+workout/island/assets/audio/g4e/(?:applause-large|match-cheer|mistake-aw|near-point-oh|pre-serve-hush)\.ogg	Tennis Crowd Audio v1 synthesis	CC0-1.0	לא	workout/island/assets/audio/g4e/CROWD-CODEX-LICENSE.md
+workout/island/assets/hoops-v241/motion/motion-v13\.json	Hoops Motion v13 (selected unmodified original clip records)	CC0-1.0	לא	workout/island/ASSETS.md; workout/island/assets/hoops-v241/motion/LICENSES.md
+workout/island/assets/game-naval/.*/vulcan-[^/]+\.ogg	Sirens Vulcan Audio v1, original synthesis	CC0-1.0	לא	workout/island/assets/game-naval/LICENSES.md
+workout/island/assets/game-naval/(?:.*/)?(?:plane|helicopter|supply_buoy)\.glb	Original Naval Air Models v1 or Naval Extras v1	CC0-1.0	לא	workout/island/assets/game-naval/LICENSES.md
+workout/island/assets/game-naval/(?:.*/)?(?:water-target|naval_atlas_1024)\.png	Original Refill Enemyfire v1 or Naval Extras v1	CC0-1.0	לא	workout/island/assets/game-naval/LICENSES.md
+workout/island/assets/game-naval/(?:.*/)?(?:enemy-cannon|incoming-shell)\.ogg	Refill Enemyfire v1, original synthesis	CC0-1.0	לא	workout/island/assets/game-naval/LICENSES.md
+workout/island/(?:assets|design)/racing-audio-v2/(?:[^/]+/)*[^/]+\.(?:ogg|mp3|wav)	Original Racing Audio v2	CC0-1.0	לא	workout/island/design/racing-audio-v2/LICENSES.md
+workout/island/assets/racing-audio-v5/.*\.(?:ogg|mp3|wav)	Original Racing Audio v5 synthesis	CC0-1.0	לא	workout/island/assets/racing-audio-v5/LICENSE.txt
+workout/island/assets/racing-pit-v1/(?:audio|icons|models)/.*\.(?:mp3|ogg|svg|glb)	Original Racing Pit v1 audio, icon or geometry	CC0-1.0	לא	workout/island/assets/racing-pit-v1/LICENSES.md
+workout/island/design/ui-kit-v2/(?:intro|icons)/.*\.svg	Original UI Kit v2	CC0-1.0	לא	workout/island/design/ui-kit-v2/LICENSE.txt
+workout/island/assets/alpine-themes-v23/.*\.(?:png|webp|glb)	Original Alpine Themes geometry, textures and previews	CC0-1.0	לא	workout/island/assets/alpine-themes-v23/LICENSES.md
+workout/island/assets/boars-levels-v1/(?:weather|icons)/.*\.(?:png|webp|svg)	Original Boars Levels v1 weather and upgrade artwork	CC0-1.0	לא	workout/island/assets/boars-levels-v1/LICENSES.md
+workout/island/assets/city-buildings-v2/.*\.glb	Original City Buildings v2 geometry	CC0-1.0	לא	workout/island/assets/city-buildings-v2/LICENSE.md
+workout/island/assets/upgrade-offer/icons/.*\.svg	Original Upgrade Offer icons	CC0-1.0	לא	workout/island/assets/upgrade-offer/LICENSES.md
+workout/island/assets/fire-v7/models/crew-nozzle\.glb	Meshy firefighter per fire-v23 notes	לא ידוע	לא ידוע	workout/island/assets/fire-v23/LICENSES.md; reconcile with workout/island/assets/fire-v7/LICENSES.md
+workout/island/assets/fire-v23/(?:.*/)?(?:crew-[^/]+|victory-crew)\.webp	Render of the Meshy firefighter	לא ידוע	לא ידוע	workout/island/assets/fire-v23/LICENSES.md; reconcile asset-specific source with package CC0 claim
+workout/island/assets/fire-v23/fx/(?:flame-[^/]+|smoke-black|steam-white|water-[^/]+|foam-bubbles|sparks)\.png	Original Fire FX v1	CC0-1.0	לא	workout/island/assets/fire-v23/LICENSES.md
+workout/island/assets/alpine-rush/(?:alpine-panorama|snow-fir|granite-v5|alpine-dusk-v5)\.webp	ImageGen, local WebP conversions	יצירה מקורית	לא	workout/island/ASSETS.md
+workout/island/design/fire-v7/assets-data\.js#draco	Google Draco via Three.js r160; embedded distribution	Apache-2.0	הודעת רישיון	workout/island/design/fire-v7/README.md; workout/island/design/fire-v7/LICENSES.md
+workout/island/design/fire-v7/assets-data\.js#packed-media	Fire v7 embedded GLBs, atlases and sky artwork	לא ידוע	לא ידוע	workout/island/design/fire-v7/README.md; workout/island/design/fire-v7/LICENSES.md
