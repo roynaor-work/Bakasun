@@ -40,10 +40,11 @@ export async function installSimpleCity({ui, engine, games, data}) {
   const kidMode = () => mode === 'kid';
   const begin = request => {
     if (!venues.some(venue => venue.id === request.id)) return {ok: false};
+    games.lastLaunch = null;
     const response = games.launch(request.id, undefined, request.stage, undefined,
-      {attempts: 0, lite: false, howToDone: true, simple: true, ...(request.difficulty ? {simpleDifficulty: request.difficulty} : {})});
+      {attempts: 0, lite: false, howToDone: true, simple: true, ...(request.difficulty ? {simpleDifficulty: request.difficulty} : {})}) || games.lastLaunch;
     // A refusal that opened another island screen (today's learning task, for one) closes the card so that screen is seen.
-    if (response?.redirected) return {ok: true};
+    if (response?.redirected && ui.modalRoot.children.length) return {ok: true};
     return response?.ok ? {ok: true} : {ok: false, reason: response?.reason};
   };
   games.simpleAgain = id => { if (kidMode()) begin(planLaunch(id, engine.state)); };

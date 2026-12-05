@@ -410,8 +410,10 @@ export class ActivityInterface {
   howToReplay(id){return howToButton(id,()=>{this.howToShown?.close?.();this.howToShown=showHowTo({root:this.ui.modalRoot,ids:howToAll(id),replay:true,onDone:()=>{this.howToShown=null;}});});}
   launch(id,eventId,stageNumber,drill,rescue={attempts:0,lite:false}) {
     if(id==='navalDuel')ensureNavalTheme();
-    if(this.requireBuilding(id))return {ok:false,reason:'reason.locked',redirected:Boolean(this.ui.modalRoot.children.length)};
-    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return {ok:false,reason:'howTo',redirected:true};
+    // The outcome of the last launch, read by the simple city (v25.13): a refusal that opened another screen counts as redirected.
+    this.lastLaunch={ok:false,reason:'reason.locked',redirected:true};
+    if(this.requireBuilding(id))return;
+    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return;
     // Switching from instructions must retain the event's playing state.
     this.stopHelp?.();
     this.stopHelp=null;
@@ -471,7 +473,7 @@ export class ActivityInterface {
         if(progressRun)this.onProgressResult({...progressRun,gameId:id,eventId,result,fireSummary,at:this.now(),resolvedFireEvent:Boolean(fireCall&&resolved?.ok),drillAttempts:this.data.config.minigames.soccer.training.drillAttempts,tennisDifficulty:this.engine.state.tennisDifficulty,equipmentLevel:context.upgradeLevel,hoopsProfile:this.engine.state.hoops?.profile},this.progressTarget(id,result));
       }
     });
-    if(!response.ok){this.ui.closeModal();this.ui.result(response);return response;}
+    if(!response.ok){this.ui.closeModal();this.ui.result(response);this.lastLaunch=response;return response;}
     this.current=response;if(id==='navalDuel')this.lastNavalFleet=response.session.snapshot.composition;
     this.shell.bind(response.session);
     if(RESCUE_GAMES[id]){this.rescueWatch?.stop();this.rescueWatch=watchLoading({session:response.session,dialog,t:this.t,attempts:rescue.attempts,autoLite:!rescue.lite&&rescue.attempts===0,
@@ -480,6 +482,7 @@ export class ActivityInterface {
       onBack:()=>{this.ui.closeModal();this.menu();}});}
     if(id==='navalDuel')status.textContent=this.t('minigame.aimCircle');
     canvas.focus();
+    this.lastLaunch={ok:true};
     return {ok:true};
   }
   /** "Stuck? Restart the game": a clean cancel of the current session (dispose frees WebGL and workers)
