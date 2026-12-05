@@ -1,0 +1,250 @@
+{
+  "chromium": "158.0.8127.108",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "soccer": {
+    "query": "?dev=1&quality=2&autoIdleMs=86400000",
+    "frames": [
+      {
+        "shot": "soccer-baseline-1.png",
+        "input": null,
+        "phase": "playing",
+        "elapsed": 0.2833333333333333,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": 0,
+        "owner": 0,
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "approximateBall": {
+          "x": 296.1590675341663,
+          "y": 191.83878516991538
+        },
+        "calls": 68,
+        "triangles": 68347
+      },
+      {
+        "shot": "soccer-baseline-2.png",
+        "input": "ArrowRight",
+        "phase": "playing",
+        "elapsed": 2.2666666666666635,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": 0,
+        "owner": 0,
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          717,
+          331
+        ],
+        "approximateBall": {
+          "x": 292.655277874349,
+          "y": 192.08047308469966
+        },
+        "calls": 73,
+        "triangles": 47539
+      },
+      {
+        "shot": "soccer-baseline-3.png",
+        "input": "ArrowUp",
+        "phase": "playing",
+        "elapsed": 5.016666666666654,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": 0,
+        "owner": 0,
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          717,
+          331
+        ],
+        "approximateBall": {
+          "x": 301.98700623383684,
+          "y": 189.28378349329697
+        },
+        "calls": 60,
+        "triangles": 29049
+      }
+    ],
+    "rafMs": [
+      49.900000000001455,
+      66.69999999999709,
+      50,
+      50,
+      66.70000000000437,
+      50,
+      66.69999999999709,
+      50,
+      66.59999999999854,
+      50.099999999998545,
+      66.60000000000582,
+      50,
+      50,
+      66.69999999999709,
+      50,
+      66.69999999999709,
+      49.900000000001455,
+      66.70000000000437,
+      50.099999999998545,
+      66.59999999999854,
+      50,
+      166.59999999999854,
+      16.700000000004366,
+      83.39999999999418
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalBlocked": [],
+    "wasmRequests": [
+      "/workout/island/vendor/draco/draco_decoder.wasm",
+      "/workout/island/vendor/draco/draco_decoder.wasm"
+    ]
+  },
+  "hoops": {
+    "query": "?dev=1&quality=2&autoIdleMs=86400000",
+    "frames": [
+      {
+        "shot": "hoops-baseline-1.png",
+        "input": null,
+        "phase": "live",
+        "elapsed": null,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": "waves-5",
+        "owner": "stars-5",
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "approximateBall": {
+          "x": 410.663613529836,
+          "y": 248.11471819847634
+        },
+        "calls": 64,
+        "triangles": 104718
+      },
+      {
+        "shot": "hoops-baseline-2.png",
+        "input": "ArrowRight",
+        "phase": "live",
+        "elapsed": null,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": "waves-5",
+        "owner": "stars-5",
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "approximateBall": {
+          "x": 409.0886217515571,
+          "y": 247.8838175116176
+        },
+        "calls": 64,
+        "triangles": 104646
+      },
+      {
+        "shot": "hoops-baseline-3.png",
+        "input": "ArrowUp",
+        "phase": "live",
+        "elapsed": null,
+        "score": [
+          0,
+          0
+        ],
+        "controlled": "waves-5",
+        "owner": "stars-5",
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "view": [
+          844,
+          390,
+          1
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "approximateBall": {
+          "x": 412.70422252420246,
+          "y": 252.16847955884853
+        },
+        "calls": 64,
+        "triangles": 104694
+      }
+    ],
+    "rafMs": [
+      300,
+      316.59999999999854,
+      316.6999999999971,
+      316.70000000000437,
+      316.6999999999971,
+      366.59999999999854,
+      300.1000000000058,
+      316.59999999999854,
+      283.29999999999563,
+      300.1000000000058,
+      283.29999999999563,
+      266.70000000000437,
+      283.1999999999971,
+      283.40000000000146,
+      266.6999999999971,
+      283.40000000000146,
+      283.3000000000029,
+      283.29999999999563,
+      283.3000000000029,
+      350,
+      283.29999999999563,
+      300.1000000000058,
+      283.29999999999563,
+      300
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalBlocked": [],
+    "wasmRequests": [
+      "/workout/island/vendor/draco/draco_decoder.wasm"
+    ]
+  }
+}

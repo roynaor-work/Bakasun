@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>איתור הכדור</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>איתור הכדור</h1>
+      <p>אותו פריים מהאי לפני ואחרי הוספת רמז לכדור קטן.</p>
+      <nav aria-label="בחירת משחק">
+        <a href="?sport=soccer" id="soccer">כדורגל</a>
+        <a href="?sport=hoops" id="hoops">כדורסל</a>
+      </nav>
+      <label><input type="checkbox" id="locator"> הצגת הרמז</label>
+    </header>
+    <canvas width="844" height="390" id="frame" aria-label="השוואת צילום משחק באי"></canvas>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
