@@ -848,3 +848,4 @@ GPT ארכב את השיחות. בדקתי בענפים: כולם קבצים ח�
 | readable-hebrew-v1 | codex/readable-hebrew-v1 (4d5a7ffd8) | נמסר | גופן מתחת 14px: 549→47, יעדי מגע קטנים 331→62; אבל ניגודיות מתחת לסף 27→45 (החמיר) ומשפטים ארוכים 111→112 |
 | asset-licences-v1 | codex/asset-licences-v1 (353a48a25) | נמסר | רשימת P0 לחנות: Car Concept (CC BY 4.0, ייחוס), Meshy (צריך הוכחת רכישה מרועי), כבאי Meshy ב-Fire v23, Soldier/Mixamo בסקי, CMU/MakeHuman בכדורגל, ייחוס Three.js/Draco/Heebo |
 | soccer-framing-v2, store-assets-v1 | ענפים ישנים (30/11, 02/12), לא על בסיס 37 | לא נמסרו בגל הזה | לברר עם רועי |
+- כלל חדש (05/12/2026, רועי: "תתחיל לבנות שיחות בהתאם לרמת החשיבה שצריך ב GPT, שלא סתם נשרוף שם טוקנים"): רמת חשיבה לכל משימת GPT לפי טבלה ב-`ops/gpt/GPT_ISLAND_RULES_HE.md` סעיף 19 (light טקסטים, medium מלאי ותיעוד, high ממשק ומדידה, extra high ביצועים וסריקות, ultra תנועה ושלד). בלי ultra/max בלי סיבה.
