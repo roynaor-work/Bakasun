@@ -1,6 +1,6 @@
 /** Browser-test instrumentation only. The served Island source remains unchanged. */
 import { createTransitions, GAME_COLORS, transitionsEnabled } from '../transitions.mjs';
-import { loadState } from '../../../ui/load-rescue.mjs?v=island-v2-20261107-36';
+import { loadState } from '../../../ui/load-rescue.mjs?v=island-v2-20261107-37';
 
 export async function install() {
   const { engine, games } = window.__island;

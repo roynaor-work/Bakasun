@@ -1,3 +1,4 @@
+import {createGaitLayer, createSoccerGaitClock, gaitEnabled} from './gait-v2.mjs?v=island-v2-20261107-37';
 import * as T from '../vendor/three.module.js';
 import {cloneSoccerRig} from './soccer-rig.mjs';
 import {createSoccerDesignLoader} from './soccer-design-loader.mjs';
@@ -16,18 +17,19 @@ import {loadAthleteSource,athleteRetargetMap,createAthleteInstance,athleteKitFor
 import {motionBlendEnabled,createMotionBlender,canonicalBones,soccerBlendClass,MOTION_BLEND_CLASSES} from './motion-blend-runtime.mjs';
 import {createAthleteMaterials,athleteSources} from './soccer-athlete.mjs';
 import {LEAK_FIX} from './leak-fix.mjs';
-import {createLocomotionGate,heldClipRelease,soccerSwitchVersion,soccerGlitchVersion,capYawStep,softenCut} from './soccer-v23.mjs?v=island-v2-20261107-36'; // v23 (13/11): locomotion gate (?soccerGlitch=v22), selected player leaves held clips (?soccerSwitch=v22)
+import {createLocomotionGate,heldClipRelease,soccerSwitchVersion,soccerGlitchVersion,capYawStep,softenCut} from './soccer-v23.mjs?v=island-v2-20261107-37'; // v23 (13/11): locomotion gate (?soccerGlitch=v22), selected player leaves held clips (?soccerSwitch=v22)
 import {applySoccerLook249} from './soccer-look249.mjs';
-import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22Triangles,v22HairFor,v22Height,V22_MAP} from './athlete-body-v22.mjs?v=island-v2-20261107-36';
-import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-36';
+import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22Triangles,v22HairFor,v22Height,V22_MAP} from './athlete-body-v22.mjs?v=island-v2-20261107-37';
+import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-37';
 import {kitsV1Enabled,loadKitsV1Bodies,createKitsV1Wardrobe,kitsV1Outfit} from './kits-v1.mjs';
-import {athleteLodGeometries,loadAthleteLodAssets} from './soccer-full-lod.mjs?v=island-v2-20261107-36';
-import {loadAthleteV2,decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-36';
+import {kitsRoute,athleteKitV2} from './kits-v2.mjs?v=island-v2-20261107-37';
+import {athleteLodGeometries,loadAthleteLodAssets} from './soccer-full-lod.mjs?v=island-v2-20261107-37';
+import {loadAthleteV2,decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-37';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 // v24 (13/11): Codex body v2 (?athleteBodyV2=0), clips v13 (?soccerClipsV13=0)
-import {athleteBodyV2Enabled,soccerClipsV13Enabled,soccerV24ClipsUrl,soccerV24ClipStates,soccerV24RestartClip,SOCCER_V24_SLIDE,soccerV24SlideTime,soccerV24LobClip,soccerV24ChestClip,SOCCER_V24_CHEST,SOCCER_V24_HELD,soccerV24Held} from './soccer-v24.mjs?v=island-v2-20261107-36';
+import {athleteBodyV2Enabled,soccerClipsV13Enabled,soccerV24ClipsUrl,soccerV24ClipStates,soccerV24RestartClip,SOCCER_V24_SLIDE,soccerV24SlideTime,soccerV24LobClip,soccerV24ChestClip,SOCCER_V24_CHEST,SOCCER_V24_HELD,soccerV24Held} from './soccer-v24.mjs?v=island-v2-20261107-37';
 // v24.1 (14/11): Codex tackle-keeper-v2 (?soccerTackleV2=0), volley-scissor-v1 (?soccerAirChoice=0), kicks-v2 (?soccerKicksV2=0); `?soccerV241=0` = all off
-import {soccerLocoV2Enabled,SOCCER_V241_IDLES,SOCCER_V241_WALK,soccerTackleV2Enabled,soccerKicksV2Enabled,soccerAirChoiceEnabled,soccerV241Url,soccerV241ClipStates,SOCCER_V241_CLIP_FILES,SOCCER_V241_EXPECTED,SOCCER_V241_SLIDE,soccerV241SlideTime,SOCCER_V241_FALL,SOCCER_V241_STUMBLE,soccerV241DiveClip,SOCCER_V241_AIR_CLIPS,soccerVolleyFoot,soccerV241KickClip,SOCCER_V241_KICK,soccerV241Held} from './soccer-r241.mjs?v=island-v2-20261107-36';
+import {soccerLocoV2Enabled,SOCCER_V241_IDLES,SOCCER_V241_WALK,soccerTackleV2Enabled,soccerKicksV2Enabled,soccerAirChoiceEnabled,soccerV241Url,soccerV241ClipStates,SOCCER_V241_CLIP_FILES,SOCCER_V241_EXPECTED,SOCCER_V241_SLIDE,soccerV241SlideTime,SOCCER_V241_FALL,SOCCER_V241_STUMBLE,soccerV241DiveClip,SOCCER_V241_AIR_CLIPS,soccerVolleyFoot,soccerV241KickClip,SOCCER_V241_KICK,soccerV241Held} from './soccer-r241.mjs?v=island-v2-20261107-37';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=v=>Math.atan2(Math.sin(v),Math.cos(v));
@@ -338,6 +340,8 @@ export function createSoccerDesignMotion(mixer,clips,data,config) {
     if(blender){if(pendingBlend){blender.begin(pendingBlend);pendingBlend=null;}blender.apply(dt);blender.record(dt);}
     for(const pose of clean){pose.q.copy(pose.bone.quaternion);pose.p.copy(pose.bone.position);}cleanSaved=true;
   };
+  const distanceGait=gaitEnabled()?createSoccerGaitClock():null;
+  const gaitNames=[...new Set([...ladder,'run','dribble_run'])];
   actions[state].play();
   const change=(name,event,force=false,{at=0,rate=1,fadeSeconds}={})=>{
     if(!actions[name]||name===state&&!force)return;
@@ -370,11 +374,13 @@ export function createSoccerDesignMotion(mixer,clips,data,config) {
     get diveGround(){return Boolean(dive?.v2&&state===dive.name&&actions[state].time>=dive.land&&actions[state].time<dive.stand);},
     get dive(){return dive?{name:dive.name,time:actions[dive.name]?.time??0,contact:dive.contact,land:dive.land,stand:dive.stand,rate:dive.rate,v2:Boolean(dive.v2)}:null;},
     update(p,s,animation,dt) {
+      if(dt>0||p.restartMotion)distanceGait?.restore();
       const restart=p.restartMotion;
       // v24: a goal kick, a keeper's throw or a throw-in plays the Codex v13 clip on the simulation's own restart clock (soccerV24RestartClip).
       const v24r=clipsV24&&restart?soccerV24RestartClip(restart,s.restart?.player===p.id?s.restart.type:null,has):null;restartV24=v24r?.name??null;
       const restartName=v24r?v24r.name:restart&&actions[restart.kind]?restart.kind:null;
       if(restartName){
+        distanceGait?.update(actions,state,gaitNames,p,dt,false);
         if(state!==restartName){for(const action of Object.values(actions))action.stopFading().setEffectiveWeight(0);change(restartName,'restart-action',true,{rate:0,fadeSeconds:0});}
         const action=actions[restartName];action.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(0);action.time=clamp(v24r?v24r.time:restart.elapsed,0,data.states[restartName].durationSeconds);
         kickTimer=p.kickTime||0;stealTimer=p.stealTime||0;previousMode=animation.mode;
@@ -535,6 +541,7 @@ export function createSoccerDesignMotion(mixer,clips,data,config) {
       // An armed touch is spent by the arrival (or by any other clip taking over); the next pass arms again.
       if(armed&&((p.receiveTime||0)>touchTimer+1e-6||!state.startsWith('v10_first_touch_')))armed=false;
       if(armedTouch&&s.passTarget!==armedTouch&&!armed)armedTouch=null;
+      distanceGait?.update(actions,state,gaitNames,p,dt,s.phase==='playing'&&moving&&['run','sprint'].includes(mode));
       updateMixer(dt);
       // takeoff / contact / land passed during this step (for tests and the dev overlay; the simulation never waits for them).
       if(soccerHeaderState(state)&&actions[state]){const t=actions[state].time;headerEvents=t>=headerPrevTime?soccerHeaderEvents(data.states[state],headerPrevTime,t):[];headerPrevTime=t;}else headerEvents=[];
@@ -713,7 +720,7 @@ async function prepareAthleteV22(loader){
   const v3Body=()=>athleteV3Enabled()?loadAthleteV3(url=>retrying(()=>loader.loadAsync(url),'athlete-body-v3/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastAthleteV3Error=String(error?.message||error);return previous();}):previous();
   // kits v1 (kits-v1.mjs, `?kitsV1=1` only): the kits pack's body (v3 family, atlas coordinates on the clothes); any failure keeps the chain above exactly
   lastKitsV1Error=null;
-  const body2=kitsV1Enabled()?loadKitsV1Bodies(url=>retrying(()=>loader.loadAsync(url),'kits-v1/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastKitsV1Error=String(error?.message||error);return v3Body();}):v3Body();
+  const body2=kitsV1Enabled()&&kitsRoute()!=='v2'?loadKitsV1Bodies(url=>retrying(()=>loader.loadAsync(url),'kits-v1/'+url.split('/').pop()),{T,bodies:['soccer']}).catch(error=>{lastKitsV1Error=String(error?.message||error);return v3Body();}):v3Body();
   const [source,library,packs]=await Promise.all([body2,retrying(()=>loadSoccerRestartMotion(),'motion library'),loadMotionPacks()]);
   const data={...library,states:{...library.states,...packs.states}},body=source.bodies.soccer;
   const map=athleteRetargetMap(body.rig,data.skeleton.bones,V22_MAP,{tweaks:{}});
@@ -814,7 +821,8 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
       if(set==='athlete'&&athleteV22){
         // the Codex body: the team's colours painted into this player's vertex colours, skin tone and hairstyle per slot, no per-player material
         const team=slot.team===0?config.team:config.opponent,profile=(a.profiles||[{skin:'#c08a68',hair:'#1f1712'}])[id%(a.profiles?.length||1)];
-        const kit=athleteKitFor('soccer',team.colors,{keeper:isKeeper,keeperColor:a.keeperColors?.[slot.team]||'#cf9d2e',selected:slot.team===0&&!isKeeper?selectedKit:null});
+        const kitV2=config.kitsV2?(isKeeper?config.kitsV2.keepers?.[slot.team===0?0:1]:config.kitsV2.kits[slot.team===0?0:1]):null;   // kits v2 (`?kitsV2=1`): the match's home/away (and keeper) outfit
+        const kit=athleteKitFor('soccer',team.colors,{keeper:isKeeper,keeperColor:a.keeperColors?.[slot.team]||'#cf9d2e',selected:kitV2?athleteKitV2(kitV2,'soccer'):slot.team===0&&!isKeeper?selectedKit:null});
         const instanceOptions={bodyId:'soccer',cloneRig:cloneSoccerRig,appearance:{skin:profile.skin,hair:profile.hair,hairStyle:v22HairFor(profile,id)},kit,style:'soccer',track:own,height:v22Height('soccer','field',isKeeper?(a.keeperHeight||height*1.033):height),lods:fullLods};
         const inst=athleteV3?createAthleteV3Instance(T,matchAthlete,{...instanceOptions,number:slot.matchNumber??null,gloves:isKeeper}):createAthleteV22Instance(T,matchAthlete,instanceOptions);
         // v24 body v2: gloves on the keepers, the card's number on every back (set each frame from the player, see update)
@@ -825,6 +833,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
         const pivot=new T.Group();pivot.add(inst.root);scene.add(pivot);
         triangles+=v22Triangles(inst);lowTriangles+=v22Triangles(inst,fullLods?1:0);mobileTriangles+=v22Triangles(inst,fullLods?2:0);
         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
+        const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
         let characterDisposed=false;
         const character={design:true,v7:false,athleteBody:true,athleteV22:true,athleteV2:Boolean(decoration),root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,instance:inst,
           setLod(level){return inst.setLod(level);},
@@ -836,6 +845,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
             if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
+            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
           },
           metrics:()=>({...(dressed?{kitsV1:{texture:dressed.outfit.texture,ready:dressed.ready()}}:{}),kind:athleteV3?'athlete-body-v3':decoration?'athlete-body-v2':'athlete-body-v22',set:'athlete-v22',state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header,number:decoration?.number??null,gloves:decoration?.gloves??false}),
           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);decoration?.dispose();inst.dispose();pivot.removeFromParent();},
@@ -845,11 +855,13 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
       if(set==='athlete'){
         // the shared body: kit shader per team (selected kit for the child's outfield players), face/skin profile per slot, number from the roster
         const team=slot.team===0?config.team:config.opponent,profile=(a.profiles||[{skin:'#c08a68',hair:'#1f1712'}])[id%(a.profiles?.length||1)];
-        const kit=athleteKitFor('soccer',team.colors,{keeper:isKeeper,keeperColor:a.keeperColors?.[slot.team]||'#cf9d2e',selected:slot.team===0&&!isKeeper?selectedKit:null});
+        const kitV2=config.kitsV2?(isKeeper?config.kitsV2.keepers?.[slot.team===0?0:1]:config.kitsV2.kits[slot.team===0?0:1]):null;   // kits v2 (`?kitsV2=1`): the match's home/away (and keeper) outfit
+        const kit=athleteKitFor('soccer',team.colors,{keeper:isKeeper,keeperColor:a.keeperColors?.[slot.team]||'#cf9d2e',selected:kitV2?athleteKitV2(kitV2,'soccer'):slot.team===0&&!isKeeper?selectedKit:null});
         const inst=createAthleteInstance(T,athleteSource,{createMaterials:createAthleteMaterials,cloneRig:cloneSoccerRig,profile,kit,number:id,numbers,track:own,style:'soccer',height:athleteHeight('soccer',isKeeper?'keeper':'field',isKeeper?(a.keeperHeight||height*1.033):height)});
         const pivot=new T.Group();pivot.add(inst.root);scene.add(pivot);
         triangles+=inst.meshes.full.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);const lowCount=inst.meshes.low.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);lowTriangles+=lowCount;mobileTriangles+=lowCount;
         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
+        const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
         let characterDisposed=false;
         const character={design:true,v7:false,athleteBody:true,root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,
           setLod(level){return inst.setLod(level);},
@@ -859,6 +871,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
             if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
+            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
           },
           metrics:()=>({kind:'athlete-body',set,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);inst.dispose();pivot.removeFromParent();},
@@ -895,7 +908,8 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
         mobileTriangles+=(mobile.geometry.index?.count||mobile.geometry.attributes.position.count)/3;
       }
       const mixer=new T.AnimationMixer(root),motion=createSoccerDesignMotion(mixer,clipSets[index],data,config);
-      let characterDisposed=false;
+      const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+        let characterDisposed=false;
       let lod=0;
       const fullTriangleCount=isV7?fullMeshes.reduce((n,o)=>n+(o.geometry.index.count/3),0):0;
       const character={design:true,v7:isV7,root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,
@@ -906,6 +920,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
           if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
           pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
           this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
+            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
         },
         metrics:()=>({kind:'design-glb-v2',set,fullTriangles:isV7?fullTriangleCount:undefined,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod,heightMetres:height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
         dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(root);root.traverse(o=>o.skeleton?.dispose());pivot.removeFromParent();},

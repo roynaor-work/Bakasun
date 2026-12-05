@@ -1,0 +1,1842 @@
+{
+  "hoops": {
+    "after-both": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "avatars": 10,
+        "rigs": [
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ]
+        ],
+        "stage": "uncompressed athlete and stock motion on the QA court",
+        "fallbacks": [],
+        "motionPack": {
+          "clips": [
+            "idle_ready",
+            "idle_ready_ball",
+            "jog",
+            "run",
+            "sprint",
+            "jog_ball",
+            "run_ball",
+            "dribble_stand",
+            "jump_shot",
+            "three_point"
+          ],
+          "aligned": {
+            "jog": {
+              "before": 0.231,
+              "after": 0.346
+            },
+            "run": {
+              "before": 0.909,
+              "after": 0.318
+            },
+            "sprint": {
+              "before": 0,
+              "after": 0.35
+            },
+            "dribble_run": {
+              "before": 0.909,
+              "after": 0.318
+            }
+          },
+          "shared": {
+            "walk": {
+              "before": 0.529,
+              "after": 0.324
+            },
+            "sprint_ball": {
+              "before": 0.091,
+              "after": 0.333
+            }
+          },
+          "refScale": {
+            "guard": 1.0864,
+            "wing": 1.1442,
+            "center": 1.202
+          }
+        },
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&gaitV2=1&hoopsFootContact=1&motionBlend=1"
+      },
+      "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+      "errors": [],
+      "unavailable": [],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 786.3333333333475,
+      "jog": {
+        "speed": 3.554619042078315,
+        "cadence": 3.0769230769230766,
+        "step": 1.1531795139517131,
+        "jerk": 0.007062568234413256,
+        "n": 50,
+        "reverse": 0,
+        "leg_frames": 3846,
+        "same": 0,
+        "peak": 2.193633784712028,
+        "knee": [
+          5.999994400737755,
+          95.1959159683
+        ],
+        "thigh": [
+          0.9999999997112777,
+          1.0000000002637432
+        ],
+        "shank": [
+          0.9999999996955037,
+          1.000000000264452
+        ],
+        "foot": [
+          0.9999999996697895,
+          1.0000000002732397
+        ]
+      },
+      "sprint": {
+        "speed": 6.33378639292892,
+        "cadence": 3.6363636363636362,
+        "step": 1.7103201399123755,
+        "jerk": 0.016127063276331784,
+        "n": 17,
+        "reverse": 0,
+        "leg_frames": 1114,
+        "same": 0,
+        "peak": 2.656980843908376,
+        "knee": [
+          5.999995926411693,
+          119.25918543473621
+        ],
+        "thigh": [
+          0.9999999996727523,
+          1.0000000002660387
+        ],
+        "shank": [
+          0.9999999996938965,
+          1.0000000002729752
+        ],
+        "foot": [
+          0.9999999996553941,
+          1.0000000002753322
+        ]
+      },
+      "dribbler": {
+        "count": 0,
+        "exposure": 632.9333333333436,
+        "per_hour": 0.0,
+        "low_frames": 0
+      },
+      "defender": {
+        "count": 0,
+        "exposure": 3914.8999999998423,
+        "per_hour": 0.0,
+        "low_frames": 0
+      },
+      "receiver": {
+        "count": 0,
+        "exposure": 67.91666666666661,
+        "per_hour": 0.0,
+        "low_frames": 0
+      }
+    },
+    "after": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "avatars": 10,
+        "rigs": [
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ]
+        ],
+        "stage": "uncompressed athlete and stock motion on the QA court",
+        "fallbacks": [],
+        "motionPack": {
+          "clips": [
+            "idle_ready",
+            "idle_ready_ball",
+            "jog",
+            "run",
+            "sprint",
+            "jog_ball",
+            "run_ball",
+            "dribble_stand",
+            "jump_shot",
+            "three_point"
+          ],
+          "aligned": {
+            "jog": {
+              "before": 0.231,
+              "after": 0.346
+            },
+            "run": {
+              "before": 0.909,
+              "after": 0.318
+            },
+            "sprint": {
+              "before": 0,
+              "after": 0.35
+            },
+            "dribble_run": {
+              "before": 0.909,
+              "after": 0.318
+            }
+          },
+          "shared": {
+            "walk": {
+              "before": 0.529,
+              "after": 0.324
+            },
+            "sprint_ball": {
+              "before": 0.091,
+              "after": 0.333
+            }
+          },
+          "refScale": {
+            "guard": 1.0864,
+            "wing": 1.1442,
+            "center": 1.202
+          }
+        },
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&gaitV2=1"
+      },
+      "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+      "errors": [],
+      "unavailable": [],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 786.3333333333475,
+      "fixtures": {
+        "jog": {
+          "speed": 3.2000000000000006,
+          "cadence": 2.823920265780731,
+          "step": 1.1333333333333335,
+          "jerk": 0.00584699828538284,
+          "n": 6,
+          "reverse": 0,
+          "leg_frames": 522,
+          "same": 0,
+          "peak": 2.580700060455758,
+          "knee": [
+            5.999996655817618,
+            93.2787212256862
+          ],
+          "thigh": [
+            0.9999999996951718,
+            1.0000000002735046
+          ],
+          "shank": [
+            0.9999999997006939,
+            1.0000000002796319
+          ],
+          "foot": [
+            0.999999999657911,
+            1.0000000002838747
+          ]
+        },
+        "sprint": {
+          "speed": 7.0,
+          "cadence": 3.935483870967742,
+          "step": 1.7791666666666668,
+          "jerk": 0.01814931567088989,
+          "n": 10,
+          "reverse": 0,
+          "leg_frames": 630,
+          "same": 0,
+          "peak": 2.5754002742256974,
+          "knee": [
+            5.999995525208341,
+            117.0608801326447
+          ],
+          "thigh": [
+            0.9999999996898115,
+            1.0000000002636227
+          ],
+          "shank": [
+            0.999999999665959,
+            1.0000000002707798
+          ],
+          "foot": [
+            0.9999999996637615,
+            1.0000000002713472
+          ]
+        }
+      },
+      "jog": {
+        "speed": 3.624036417112528,
+        "cadence": 3.0384615384615383,
+        "step": 1.1741142163131733,
+        "jerk": 0.007023110118645577,
+        "n": 46,
+        "reverse": 0,
+        "leg_frames": 3578,
+        "same": 0,
+        "peak": 2.2839591710166225,
+        "knee": [
+          5.999993361111552,
+          94.1789359012788
+        ],
+        "thigh": [
+          0.9999999997277319,
+          1.0000000002578904
+        ],
+        "shank": [
+          0.9999999997069577,
+          1.0000000002552885
+        ],
+        "foot": [
+          0.9999999996935044,
+          1.0000000002662428
+        ]
+      },
+      "sprint": {
+        "speed": 6.33378639292892,
+        "cadence": 3.6363636363636362,
+        "step": 1.7205818122521481,
+        "jerk": 0.015712615996293405,
+        "n": 17,
+        "reverse": 0,
+        "leg_frames": 1116,
+        "same": 0,
+        "peak": 2.6366495014143934,
+        "knee": [
+          5.9999950816724095,
+          119.30012657878844
+        ],
+        "thigh": [
+          0.999999999680979,
+          1.0000000002641003
+        ],
+        "shank": [
+          0.9999999996878836,
+          1.0000000002685236
+        ],
+        "foot": [
+          0.999999999654464,
+          1.0000000002739509
+        ]
+      },
+      "dribbler": {
+        "count": 0,
+        "exposure": 632.9333333333436,
+        "per_hour": 0.0,
+        "low_frames": 0
+      },
+      "defender": {
+        "count": 0,
+        "exposure": 3914.8999999998423,
+        "per_hour": 0.0,
+        "low_frames": 0
+      },
+      "receiver": {
+        "count": 0,
+        "exposure": 67.91666666666661,
+        "per_hour": 0.0,
+        "low_frames": 0
+      }
+    },
+    "before-feet": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "avatars": 10,
+        "rigs": [
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ]
+        ],
+        "stage": "uncompressed athlete and stock motion on the QA court",
+        "fallbacks": [],
+        "motionPack": {
+          "clips": [
+            "idle_ready",
+            "idle_ready_ball",
+            "jog",
+            "run",
+            "sprint",
+            "jog_ball",
+            "run_ball",
+            "dribble_stand",
+            "jump_shot",
+            "three_point"
+          ],
+          "aligned": {
+            "jog": {
+              "before": 0.231,
+              "after": 0.346
+            },
+            "run": {
+              "before": 0.909,
+              "after": 0.318
+            },
+            "sprint": {
+              "before": 0,
+              "after": 0.35
+            },
+            "dribble_run": {
+              "before": 0.909,
+              "after": 0.318
+            }
+          },
+          "shared": {
+            "walk": {
+              "before": 0.529,
+              "after": 0.324
+            },
+            "sprint_ball": {
+              "before": 0.091,
+              "after": 0.333
+            }
+          },
+          "refScale": {
+            "guard": 1.0864,
+            "wing": 1.1442,
+            "center": 1.202
+          }
+        },
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&hoopsFootContact=1"
+      },
+      "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+      "errors": [],
+      "unavailable": [],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 786.3333333333475,
+      "jog": {
+        "speed": 3.551233293365489,
+        "cadence": 4.0,
+        "step": 0.9012475435833194,
+        "jerk": 0.012591677657443144,
+        "n": 102,
+        "reverse": 0,
+        "leg_frames": 5966,
+        "same": 963,
+        "peak": 3.9551586619332406,
+        "knee": [
+          0,
+          117.52678026378322
+        ],
+        "thigh": [
+          0.9999999662082983,
+          1.0000000222103282
+        ],
+        "shank": [
+          0.9999999084007445,
+          1.0000000694857178
+        ],
+        "foot": [
+          0.9999998742358818,
+          1.0000000908183226
+        ]
+      },
+      "sprint": {
+        "speed": 7.0305038824330035,
+        "cadence": 5.454545454545455,
+        "step": 1.256049910520776,
+        "jerk": 0.027736284227508005,
+        "n": 36,
+        "reverse": 0,
+        "leg_frames": 1682,
+        "same": 217,
+        "peak": 4.1187062002303145,
+        "knee": [
+          0,
+          118.15929543864434
+        ],
+        "thigh": [
+          0.9999999603517271,
+          1.0000000165316965
+        ],
+        "shank": [
+          0.9999999000232617,
+          1.0000000449849844
+        ],
+        "foot": [
+          0.9999998645541637,
+          1.000000057271364
+        ]
+      },
+      "dribbler": {
+        "count": 49,
+        "exposure": 632.9333333333436,
+        "per_hour": 224.33234421364583,
+        "low_frames": 447
+      },
+      "defender": {
+        "count": 29,
+        "exposure": 3914.8999999998423,
+        "per_hour": 132.7681220856271,
+        "low_frames": 777
+      },
+      "receiver": {
+        "count": 0,
+        "exposure": 67.91666666666661,
+        "per_hour": 0.0,
+        "low_frames": 0
+      }
+    },
+    "before": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "avatars": 10,
+        "rigs": [
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ]
+        ],
+        "stage": "uncompressed athlete and stock motion on the QA court",
+        "fallbacks": [],
+        "motionPack": {
+          "clips": [
+            "idle_ready",
+            "idle_ready_ball",
+            "jog",
+            "run",
+            "sprint",
+            "jog_ball",
+            "run_ball",
+            "dribble_stand",
+            "jump_shot",
+            "three_point"
+          ],
+          "aligned": {
+            "jog": {
+              "before": 0.231,
+              "after": 0.346
+            },
+            "run": {
+              "before": 0.909,
+              "after": 0.318
+            },
+            "sprint": {
+              "before": 0,
+              "after": 0.35
+            },
+            "dribble_run": {
+              "before": 0.909,
+              "after": 0.318
+            }
+          },
+          "shared": {
+            "walk": {
+              "before": 0.529,
+              "after": 0.324
+            },
+            "sprint_ball": {
+              "before": 0.091,
+              "after": 0.333
+            }
+          },
+          "refScale": {
+            "guard": 1.0864,
+            "wing": 1.1442,
+            "center": 1.202
+          }
+        },
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick"
+      },
+      "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+      "errors": [],
+      "unavailable": [],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 786.3333333333475,
+      "fixtures": {
+        "jog": {
+          "speed": 3.2000000000000006,
+          "cadence": 2.7906976744186047,
+          "step": 1.146666666666667,
+          "jerk": 0.007462691949872366,
+          "n": 7,
+          "reverse": 0,
+          "leg_frames": 622,
+          "same": 0,
+          "peak": 4.077572890702671,
+          "knee": [
+            1.1508339224218245,
+            118.34229151777167
+          ],
+          "thigh": [
+            0.9999999663465919,
+            1.0000000173744532
+          ],
+          "shank": [
+            0.9999999051311426,
+            1.000000064045793
+          ],
+          "foot": [
+            0.9999998665668394,
+            1.0000000891848633
+          ]
+        },
+        "sprint": {
+          "speed": 7,
+          "cadence": 5.454545454545455,
+          "step": 1.2833333333333332,
+          "jerk": 0.023058520563950018,
+          "n": 15,
+          "reverse": 0,
+          "leg_frames": 696,
+          "same": 0,
+          "peak": 3.2846511326532455,
+          "knee": [
+            0.713736129382292,
+            118.31844094107468
+          ],
+          "thigh": [
+            0.9999999608629593,
+            1.0000000180607007
+          ],
+          "shank": [
+            0.9999998937583316,
+            1.0000000680575722
+          ],
+          "foot": [
+            0.9999998549420394,
+            1.0000000889952028
+          ]
+        }
+      },
+      "jog": {
+        "speed": 3.57340244025215,
+        "cadence": 3.75,
+        "step": 0.9612433117210483,
+        "jerk": 0.011421257171013183,
+        "n": 73,
+        "reverse": 0,
+        "leg_frames": 4854,
+        "same": 0,
+        "peak": 3.70154353073525,
+        "knee": [
+          1.1009573017025227,
+          118.31510133131994
+        ],
+        "thigh": [
+          0.9999999658466061,
+          1.0000000229587227
+        ],
+        "shank": [
+          0.9999999027942816,
+          1.0000000601286148
+        ],
+        "foot": [
+          0.9999998667550678,
+          1.0000000840760663
+        ]
+      },
+      "sprint": {
+        "speed": 7.038506991219507,
+        "cadence": 5.454545454545455,
+        "step": 1.3012987187112048,
+        "jerk": 0.02348800179904798,
+        "n": 35,
+        "reverse": 0,
+        "leg_frames": 1682,
+        "same": 0,
+        "peak": 3.431751882627297,
+        "knee": [
+          1.0079338674182723,
+          118.21109994848146
+        ],
+        "thigh": [
+          0.9999999615947265,
+          1.0000000175995984
+        ],
+        "shank": [
+          0.9999998944883893,
+          1.000000066259823
+        ],
+        "foot": [
+          0.9999998561351242,
+          1.0000000871150951
+        ]
+      },
+      "dribbler": {
+        "count": 49,
+        "exposure": 632.9333333333436,
+        "per_hour": 224.33234421364583,
+        "low_frames": 447
+      },
+      "defender": {
+        "count": 29,
+        "exposure": 3914.8999999998423,
+        "per_hour": 132.7681220856271,
+        "low_frames": 776
+      },
+      "receiver": {
+        "count": 0,
+        "exposure": 67.91666666666661,
+        "per_hour": 0.0,
+        "low_frames": 0
+      }
+    },
+    "patched-off": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "avatars": 10,
+        "rigs": [
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ],
+          [
+            "athlete",
+            12,
+            true
+          ]
+        ],
+        "stage": "uncompressed athlete and stock motion on the QA court",
+        "fallbacks": [],
+        "motionPack": {
+          "clips": [
+            "idle_ready",
+            "idle_ready_ball",
+            "jog",
+            "run",
+            "sprint",
+            "jog_ball",
+            "run_ball",
+            "dribble_stand",
+            "jump_shot",
+            "three_point"
+          ],
+          "aligned": {
+            "jog": {
+              "before": 0.231,
+              "after": 0.346
+            },
+            "run": {
+              "before": 0.909,
+              "after": 0.318
+            },
+            "sprint": {
+              "before": 0,
+              "after": 0.35
+            },
+            "dribble_run": {
+              "before": 0.909,
+              "after": 0.318
+            }
+          },
+          "shared": {
+            "walk": {
+              "before": 0.529,
+              "after": 0.324
+            },
+            "sprint_ball": {
+              "before": 0.091,
+              "after": 0.333
+            }
+          },
+          "refScale": {
+            "guard": 1.0864,
+            "wing": 1.1442,
+            "center": 1.202
+          }
+        },
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&gaitV2=0"
+      },
+      "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+      "errors": [],
+      "unavailable": [],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 786.3333333333475,
+      "jog": {
+        "speed": 3.57340244025215,
+        "cadence": 3.75,
+        "step": 0.9612433117210483,
+        "jerk": 0.011421257171013183,
+        "n": 73,
+        "reverse": 0,
+        "leg_frames": 4854,
+        "same": 0,
+        "peak": 3.70154353073525,
+        "knee": [
+          1.1009573017025227,
+          118.31510133131994
+        ],
+        "thigh": [
+          0.9999999658466061,
+          1.0000000229587227
+        ],
+        "shank": [
+          0.9999999027942816,
+          1.0000000601286148
+        ],
+        "foot": [
+          0.9999998667550678,
+          1.0000000840760663
+        ]
+      },
+      "sprint": {
+        "speed": 7.038506991219507,
+        "cadence": 5.454545454545455,
+        "step": 1.3012987187112048,
+        "jerk": 0.02348800179904798,
+        "n": 35,
+        "reverse": 0,
+        "leg_frames": 1682,
+        "same": 0,
+        "peak": 3.431751882627297,
+        "knee": [
+          1.0079338674182723,
+          118.21109994848146
+        ],
+        "thigh": [
+          0.9999999615947265,
+          1.0000000175995984
+        ],
+        "shank": [
+          0.9999998944883893,
+          1.000000066259823
+        ],
+        "foot": [
+          0.9999998561351242,
+          1.0000000871150951
+        ]
+      },
+      "dribbler": {
+        "count": 49,
+        "exposure": 632.9333333333436,
+        "per_hour": 224.33234421364583,
+        "low_frames": 447
+      },
+      "defender": {
+        "count": 29,
+        "exposure": 3914.8999999998423,
+        "per_hour": 132.7681220856271,
+        "low_frames": 776
+      },
+      "receiver": {
+        "count": 0,
+        "exposure": 67.91666666666661,
+        "per_hour": 0.0,
+        "low_frames": 0
+      },
+      "same_records_as_before": true
+    }
+  },
+  "soccer": {
+    "after": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "characters": "design-glb-v2",
+        "characterError": null,
+        "athleteError": null,
+        "sceneError": "Assignment to constant variable.",
+        "ms": 5853,
+        "characterSet": "athlete",
+        "v5Fallback": null,
+        "assetStatus": "ready",
+        "scene": "fallback",
+        "sceneFailure": "Assignment to constant variable.",
+        "quality": 0,
+        "warmup": {
+          "programs": 76,
+          "ms": 2582,
+          "draw": 2355
+        },
+        "webgl2": true,
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&gaitV2=1",
+        "rigs": [
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ]
+        ]
+      },
+      "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+      "errors": [],
+      "unavailable": [
+        "/workout/island/vendor/draco/draco_decoder.wasm",
+        "/workout/island/design/athlete-lod-v1/textures/number-23-mask.png"
+      ],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 542.6500000000063,
+      "fixtures": {
+        "jog": {
+          "speed": 3.2000000000000006,
+          "cadence": 2.857142857142857,
+          "step": 1.12,
+          "jerk": 0.004026631477869748,
+          "n": 7,
+          "reverse": 0,
+          "leg_frames": 608,
+          "same": 0,
+          "peak": 1.3498146646555695,
+          "knee": [
+            28.336174097887866,
+            102.9755359639661
+          ],
+          "thigh": [
+            0.9999999741750262,
+            1.0000000168609438
+          ],
+          "shank": [
+            0.9999999490170515,
+            1.0000000467309211
+          ],
+          "foot": [
+            0.9999999411460102,
+            1.0000000353358385
+          ]
+        },
+        "sprint": {
+          "speed": 7,
+          "cadence": 3.6363636363636362,
+          "step": 1.925,
+          "jerk": 0.009631171858011156,
+          "n": 9,
+          "reverse": 0,
+          "leg_frames": 614,
+          "same": 0,
+          "peak": 1.1139969744334444,
+          "knee": [
+            26.102652206586168,
+            122.49363475372678
+          ],
+          "thigh": [
+            0.9999999731897699,
+            1.0000000274945293
+          ],
+          "shank": [
+            0.9999999534979085,
+            1.0000000721718272
+          ],
+          "foot": [
+            0.9999999385560334,
+            1.000000068758547
+          ]
+        }
+      },
+      "jog": {
+        "speed": 3.2945010118840665,
+        "cadence": 2.857142857142857,
+        "step": 1.1536199995419028,
+        "jerk": 0.004041981859563052,
+        "n": 4633,
+        "reverse": 0,
+        "leg_frames": 395908,
+        "same": 0,
+        "peak": 1.3428044370120686,
+        "knee": [
+          28.239647606785745,
+          103.02019328230533
+        ],
+        "thigh": [
+          0.9999999738216344,
+          1.0000000200719519
+        ],
+        "shank": [
+          0.9999999464285548,
+          1.0000000520279335
+        ],
+        "foot": [
+          0.9680541520818954,
+          1.0000000465001437
+        ]
+      },
+      "sprint": {
+        "speed": 7.636218018079597,
+        "cadence": 3.75,
+        "step": 2.0324464560281155,
+        "jerk": 0.011196915529804726,
+        "n": 6173,
+        "reverse": 0,
+        "leg_frames": 394388,
+        "same": 0,
+        "peak": 1.105555795729825,
+        "knee": [
+          26.0151713219107,
+          122.51392696640264
+        ],
+        "thigh": [
+          0.9999999716391106,
+          1.000000028632891
+        ],
+        "shank": [
+          0.9999999521071162,
+          1.0000000795445207
+        ],
+        "foot": [
+          0.999999936933367,
+          1.0000000765975028
+        ]
+      }
+    },
+    "before": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "characters": "design-glb-v2",
+        "characterError": null,
+        "athleteError": null,
+        "sceneError": "Assignment to constant variable.",
+        "ms": 4298,
+        "characterSet": "athlete",
+        "v5Fallback": null,
+        "assetStatus": "ready",
+        "scene": "fallback",
+        "sceneFailure": "Assignment to constant variable.",
+        "quality": 0,
+        "warmup": {
+          "programs": 76,
+          "ms": 1509,
+          "draw": 1341
+        },
+        "webgl2": true,
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick",
+        "rigs": [
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ]
+        ]
+      },
+      "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+      "errors": [],
+      "unavailable": [
+        "/workout/island/vendor/draco/draco_decoder.wasm",
+        "/workout/island/design/athlete-lod-v1/textures/number-23-mask.png"
+      ],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 542.6500000000063,
+      "fixtures": {
+        "jog": {
+          "speed": 3.2000000000000015,
+          "cadence": 3.3333333333333335,
+          "step": 0.9600000000000004,
+          "jerk": 0.005237902709990266,
+          "n": 8,
+          "reverse": 0,
+          "leg_frames": 588,
+          "same": 0,
+          "peak": 1.3827065236655796,
+          "knee": [
+            28.239701353137146,
+            102.98436680633128
+          ],
+          "thigh": [
+            0.9999999738217397,
+            1.0000000175296249
+          ],
+          "shank": [
+            0.9999999464301013,
+            1.0000000484045446
+          ],
+          "foot": [
+            0.999999938594039,
+            1.0000000367931885
+          ]
+        },
+        "sprint": {
+          "speed": 7,
+          "cadence": 3.6363636363636362,
+          "step": 1.925,
+          "jerk": 0.00955325374278681,
+          "n": 9,
+          "reverse": 0,
+          "leg_frames": 610,
+          "same": 0,
+          "peak": 1.1101090895252939,
+          "knee": [
+            26.167012989293056,
+            122.5061392258486
+          ],
+          "thigh": [
+            0.9999999740563346,
+            1.0000000281925616
+          ],
+          "shank": [
+            0.999999954113999,
+            1.000000078465832
+          ],
+          "foot": [
+            0.9999999391767398,
+            1.000000075434545
+          ]
+        }
+      },
+      "jog": {
+        "speed": 3.294401733254776,
+        "cadence": 3.4285714285714284,
+        "step": 0.9579228321164147,
+        "jerk": 0.005499160796017746,
+        "n": 6043,
+        "reverse": 0,
+        "leg_frames": 436442,
+        "same": 0,
+        "peak": 1.4058783468167417,
+        "knee": [
+          28.23978477863365,
+          103.18564932138216
+        ],
+        "thigh": [
+          0.9999999738225814,
+          1.0000000203390869
+        ],
+        "shank": [
+          0.9999999464288569,
+          1.0000000519806824
+        ],
+        "foot": [
+          0.9680541519401505,
+          1.0000000463883574
+        ]
+      },
+      "sprint": {
+        "speed": 7.636219591836729,
+        "cadence": 4,
+        "step": 1.9090548991769807,
+        "jerk": 0.011678135148086093,
+        "n": 7207,
+        "reverse": 0,
+        "leg_frames": 423786,
+        "same": 0,
+        "peak": 1.1082555788794077,
+        "knee": [
+          26.015010077451404,
+          122.51392908824926
+        ],
+        "thigh": [
+          0.9999999716374262,
+          1.0000000286330122
+        ],
+        "shank": [
+          0.9999999520981373,
+          1.0000000795636772
+        ],
+        "foot": [
+          0.9999999369535914,
+          1.0000000765793124
+        ]
+      }
+    },
+    "patched-off": {
+      "match": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "viewport": [
+          844,
+          390
+        ],
+        "buffer": [
+          844,
+          390
+        ],
+        "dpr": 1,
+        "rendererDpr": 1,
+        "chromium": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "exposedWasm": "undefined",
+        "characters": "design-glb-v2",
+        "characterError": null,
+        "athleteError": null,
+        "sceneError": "Assignment to constant variable.",
+        "ms": 4267,
+        "characterSet": "athlete",
+        "v5Fallback": null,
+        "assetStatus": "ready",
+        "scene": "fallback",
+        "sceneFailure": "Assignment to constant variable.",
+        "quality": 0,
+        "warmup": {
+          "programs": 76,
+          "ms": 1975,
+          "draw": 1813
+        },
+        "webgl2": true,
+        "settings": "?dev=1&gaitQA=1&seed=4242&quality=2&seconds=36000&dur=36000&auto=1&hoopsAuto=1&hoopsQuality=2&hoopsProfile=quick&gaitV2=0",
+        "rigs": [
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ],
+          [
+            "athlete-body-v2",
+            true
+          ]
+        ]
+      },
+      "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+      "errors": [],
+      "unavailable": [
+        "/workout/island/vendor/draco/draco_decoder.wasm",
+        "/workout/island/design/athlete-lod-v1/textures/number-23-mask.png"
+      ],
+      "external": [],
+      "seeds": 50,
+      "live_seconds": 542.6500000000063,
+      "fixtures": {
+        "jog": {
+          "speed": 3.2000000000000015,
+          "cadence": 3.3333333333333335,
+          "step": 0.9600000000000004,
+          "jerk": 0.005237902709990266,
+          "n": 8,
+          "reverse": 0,
+          "leg_frames": 588,
+          "same": 0,
+          "peak": 1.3827065236655796,
+          "knee": [
+            28.239701353137146,
+            102.98436680633128
+          ],
+          "thigh": [
+            0.9999999738217397,
+            1.0000000175296249
+          ],
+          "shank": [
+            0.9999999464301013,
+            1.0000000484045446
+          ],
+          "foot": [
+            0.999999938594039,
+            1.0000000367931885
+          ]
+        },
+        "sprint": {
+          "speed": 7,
+          "cadence": 3.6363636363636362,
+          "step": 1.925,
+          "jerk": 0.00955325374278681,
+          "n": 9,
+          "reverse": 0,
+          "leg_frames": 610,
+          "same": 0,
+          "peak": 1.1101090895252939,
+          "knee": [
+            26.167012989293056,
+            122.5061392258486
+          ],
+          "thigh": [
+            0.9999999740563346,
+            1.0000000281925616
+          ],
+          "shank": [
+            0.999999954113999,
+            1.000000078465832
+          ],
+          "foot": [
+            0.9999999391767398,
+            1.000000075434545
+          ]
+        }
+      },
+      "jog": {
+        "speed": 3.2944216955752585,
+        "cadence": 3.4285714285714284,
+        "step": 0.9579154982970195,
+        "jerk": 0.005498598625139434,
+        "n": 6047,
+        "reverse": 0,
+        "leg_frames": 436722,
+        "same": 0,
+        "peak": 1.4057436545142135,
+        "knee": [
+          28.23978477863365,
+          103.18539046647882
+        ],
+        "thigh": [
+          0.9999999738225814,
+          1.0000000203390869
+        ],
+        "shank": [
+          0.9999999464288569,
+          1.0000000519806824
+        ],
+        "foot": [
+          0.9680541519401505,
+          1.0000000463883574
+        ]
+      },
+      "sprint": {
+        "speed": 7.636219591836729,
+        "cadence": 4,
+        "step": 1.9090548991772167,
+        "jerk": 0.011680377220126787,
+        "n": 7211,
+        "reverse": 0,
+        "leg_frames": 423988,
+        "same": 0,
+        "peak": 1.1083025850609962,
+        "knee": [
+          26.015010077451404,
+          122.51392908824926
+        ],
+        "thigh": [
+          0.9999999716374262,
+          1.0000000286330122
+        ],
+        "shank": [
+          0.9999999520981373,
+          1.0000000795636772
+        ],
+        "foot": [
+          0.9999999369535858,
+          1.0000000765793116
+        ]
+      },
+      "same_records_as_before": false
+    }
+  }
+}

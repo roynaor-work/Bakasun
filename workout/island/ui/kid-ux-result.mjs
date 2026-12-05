@@ -1,4 +1,4 @@
-import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-36';
+import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-37';
 
 kidUxStyle('008', `
   .modal.modal[data-kid-ux-result] {

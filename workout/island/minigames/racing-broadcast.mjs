@@ -5,8 +5,8 @@
 // tower lists every car with position, team colour, number, the gap to the car ahead in seconds, a green/red arrow on a position change and a
 // purple mark for the fastest lap; lower-third cards announce the lap, an overtake and a new fastest lap; the results page lists all finishers
 // with their gap to the winner. A good phone racing game keeps the tower short on the left, never over the wheel or the buttons.
-import {gridDriver} from './racing-league-core.mjs?v=island-v2-20261107-36';
-import {broadcastArtEnabled,crestUrl,applyPanelArt,litCount} from './racing-broadcast-art.mjs?v=island-v2-20261107-36';
+import {gridDriver} from './racing-league-core.mjs?v=island-v2-20261107-37';
+import {broadcastArtEnabled,crestUrl,applyPanelArt,litCount} from './racing-broadcast-art.mjs?v=island-v2-20261107-37';
 
 export const broadcastEnabled=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('racingBroadcast')!=='0';
 export const COUNTDOWN=3,LIGHTS=5,LIGHT_STEP=.5,GO_SHOW=1.2,INTRO_SECONDS=4,PODIUM_SECONDS=8,START_QUIET=2,CARD_SECONDS=1.7;
@@ -118,7 +118,7 @@ function chip(row,withName=true,art=false){const c=node('span','rb-chip');c.styl
  * (the session does not step the model then); podium(state, done) replaces the plain podium. */
 // racing-v24.9: showCards=false (the session's default unless ?racingText=old) never shows the card in the middle of the screen; card() gives the current one to the
 // session, which shows it as a small chip in the corner.
-export function createBroadcast({stage,model,league=false,signal=null,art=broadcastArtEnabled(),showCards=true,creditLine=''}){
+export function createBroadcast({stage,model,league=false,signal=null,art=broadcastArtEnabled(),showCards=true,creditLine='',skipIntro=false}){
  const track=model.track,trackLength=track.length,tracker=createGapTracker(),watch=createRankWatch(),cards=createCards();
  let introT=0,introDone=false,fastest=null,lapsSeen=0,disposed=false,prevLights=-1,shown=null;
  const lights=node('div','racing-lights');lights.setAttribute('role','img');lights.setAttribute('aria-label','רמזורי זינוק');
@@ -135,6 +135,8 @@ export function createBroadcast({stage,model,league=false,signal=null,art=broadc
  if(art)applyPanelArt(intro);
  stage.append(lights,card,intro);
  const closeIntro=()=>{if(introDone)return;introDone=true;intro.remove();};
+ // simple city (`?simpleCity=1`): no grid card before the race; the start lights and the countdown stay as they are
+ if(skipIntro)closeIntro();
  intro.addEventListener('pointerdown',e=>{e.stopPropagation();closeIntro();},signal?{signal}:{});
  function renderLights(state){const l=startLights(state);lights.hidden=!l.show;if(!l.show)return;
   lights.dataset.out=String(l.out);lamps.forEach((lamp,i)=>lamp.classList.toggle('on',!l.out&&i<l.lit));lightLabel.textContent=l.go?'זינוק':l.lit>=LIGHTS?'':'מוכנים';

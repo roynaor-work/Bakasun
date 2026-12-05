@@ -1,14 +1,14 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-36';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-36';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-36';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-36';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-36';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-36';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-36';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-36';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-36';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-36';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-36';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-37';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-37';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-37';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-37';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-37';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-37';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-37';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-37';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-37';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-37';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-37';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -69,7 +69,7 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-36';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-37';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
 
 const el = (tag, className = '', text = '') => {
@@ -122,7 +122,8 @@ export class IslandInterface {
       if (completed?.length) this.view.highlightCityBuildings?.(completed);
     });
     this.refresh();
-    if (!engine.state.avatar.created) this.showAvatar();
+    // simple city (`?simpleCity=1`): the child opens on the map; the avatar wizard stays in the adult area (avatar.created is not changed)
+    if (!engine.state.avatar.created && new URLSearchParams(location.search).get('simpleCity') !== '1') this.showAvatar();
   }
   label(record, prefix) { return this.t(record?.title ?? record?.nameId ?? record?.labelId ?? `${prefix}.${record?.id}`); }
   getBuilding(id) { return this.engine.registry?.buildings?.get(id) ?? list(this.data.buildings).find(b => b.id === id); }
@@ -742,14 +743,14 @@ export class IslandInterface {
     this.info.append(el('h3', '', this.t('app.gives')), effects, el('p', 'radius-label', `◯ ${summary?.radius ?? amount(record.radius ?? 0)} ${this.t('app.radius')}`));
     if (record.id !== 'waterTower' || !this.engine.city) this.view.showRadius({ ...record, radius: summary?.radius ?? (record.radius ?? 0) * factor }, instance);
   }
-  setupParentGate(node) {
+  setupParentGate(node, open = () => this.showParent()) {
     let timer;
     const cancel = () => { clearTimeout(timer); timer = null; node.classList.remove('holding'); };
     const start = event => {
       if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
       if (timer) return;
       event.preventDefault(); node.classList.add('holding');
-      timer = setTimeout(() => { cancel(); this.showParent(); }, this.data.config.ui.parentHoldMs);
+      timer = setTimeout(() => { cancel(); open(); }, this.data.config.ui.parentHoldMs);
     };
     node.addEventListener('pointerdown', event => { node.setPointerCapture(event.pointerId); start(event); });
     node.addEventListener('keydown', start);

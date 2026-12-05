@@ -87,14 +87,14 @@ export function createAvatarDressing(profile,{loader=new T.TextureLoader()}={}){
 
 function stylesheet(doc){
   if(doc.head.querySelector('link[data-wardrobe]'))return;
-  const css=doc.createElement('link');css.rel='stylesheet';css.dataset.wardrobe='';css.href=new URL('./wardrobe.css?v=island-v2-20261107-36',import.meta.url).href;doc.head.append(css);
+  const css=doc.createElement('link');css.rel='stylesheet';css.dataset.wardrobe='';css.href=new URL('./wardrobe.css?v=island-v2-20261107-37',import.meta.url).href;doc.head.append(css);
 }
 const img=(doc,src,alt='')=>{const n=doc.createElement('img');n.src=new URL(src,BASE).href;n.alt=alt;n.draggable=false;n.decoding='async';return n;};
 const CATEGORY=Object.freeze({head:'assets/head/top-knot.svg',accessory:'assets/accessory/band-stripe.svg',shoes:'assets/shoes/high-top.svg',ball:'assets/ball/pitch-panels.svg'});
 const CATEGORY_LABEL=Object.freeze({head:'שיער וכובעים',accessory:'צמידים וסרטי ראש',shoes:'נעליים',ball:'כדורים'});
 
 export async function installWardrobe({ui,engine,cityAccess,storage=globalThis.localStorage,doc=globalThis.document,fetchJson=url=>fetch(url).then(r=>{if(!r.ok)throw new Error('wardrobe');return r.json();})}){
-  const [catalogue,anchors]=await Promise.all([fetchJson(new URL('wardrobe.json?v=island-v2-20261107-36',BASE).href),fetchJson(new URL('anchors.json?v=island-v2-20261107-36',BASE).href)]);
+  const [catalogue,anchors]=await Promise.all([fetchJson(new URL('wardrobe.json?v=island-v2-20261107-37',BASE).href),fetchJson(new URL('anchors.json?v=island-v2-20261107-37',BASE).href)]);
   stylesheet(doc);
   const items=catalogue.items,byId=new Map(items.map(i=>[i.id,i]));
   const dressing=createAvatarDressing(anchors.profiles.kid);

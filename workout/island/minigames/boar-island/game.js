@@ -1,6 +1,6 @@
 // אי החזירים — הגנת החווה · v0.4
 // Fixed first-person beach turret vs. robot boars. All models, textures and sounds are generated in code.
-import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-36';
+import {kidUx, kidUxStyle, kidSpeak} from '../../kid-ux.mjs?v=island-v2-20261107-37';
 import * as THREE from './vendor/three.module.js';
 import {wireGameRenderQuality} from '../render-quality-games-wire.mjs';
 import {clamp,rand,damp,TOUCH,QUALITY,HIGH,setQuality,shoreZ,groundY,seaWave,setRenderer,mat,geo,rb,cyl,cylZ,sph,mesh,radial,compact,compactTree,T,worn} from './kit.js';
@@ -8,9 +8,9 @@ import {createWorld} from './world.js';
 import {createGuns} from './guns.js';
 import {makeShark,makeManta,makeCrab,makeTurtle,makeLeviathan} from './creatures.js';
 import {createWeather} from './weather.js';
-import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-36';
-import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-36';
-import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-36';
+import {followAnchor,createAimAssist} from './aim-v24.mjs?v=island-v2-20261107-37';
+import {AIM24,AIM241} from './aim-v24.mjs?v=island-v2-20261107-37';
+import {weaponFx,shellLaunch,shellAt} from './weapon-fx.mjs?v=island-v2-20261107-37';
 import {freshSave,sanitizeSave,stats,weaponStats,WEAPONS,WEAPON_ORDER,WEAPON_MAX,BASE_WEAPONS,fam,weaponMax,weaponLocked,setLegacy,PHONE_FIX_F,UPGRADE_DEFS,PERKS,ENEMIES,buyUpgrade,upgradeCost,buyWeapon,weaponCost,wavePlan,enemyStats,tickHeat,computeDamage,waveBonus,sustainedDps,isBoss,waveWeather,WEATHER} from './chain.mjs';
 
 import {
@@ -1313,6 +1313,8 @@ if(ISLAND){
     setPaused(value){islandPaused=Boolean(value);releaseFire();touchAim=null;keys.clear();lastTime=performance.now();if(islandPaused&&sfx.ctx?.state==='running')void sfx.ctx.suspend().catch(()=>{});else if(!islandPaused&&soundEnabled&&sfx.ctx?.state==='suspended')void sfx.ctx.resume().catch(()=>{});},
     setMuted(value){soundEnabled=!value;if(sfx.master)sfx.master.gain.value=value?0:.75;if(value&&sfx.rainGain)sfx.rainGain.gain.value=0;},
     dispose(){if(islandDisposed)return;islandDisposed=true;rqg?.dispose();islandPaused=true;releaseFire();touchAim=null;keys.clear();cancelAnimationFrame(islandFrame);persist();void sfx.ctx?.close().catch(()=>{});renderer?.dispose();renderer?.forceContextLoss();},
+    // simple city (island `?simpleCity=1`, boar-session.mjs): begin the campaign's next wave from the menu, through the same campaign logic as the stage picker
+    startCampaign(){if(islandDisposed||mode!=='menu')return false;selectedPerk='';beginWave(CAMPAIGN_ENABLED?nextCampaignWave():save.nextWave);return true;},
     onExit:null,onPause:null
   };
   const back=document.createElement('button');back.className='text-btn';back.id='island-back';back.textContent=kidUx('024')?'⌂ חזרה לאי':'חזרה לעיר';back.onclick=()=>window.__boarIsland.onExit?.();document.querySelector('.menu-links').append(back);

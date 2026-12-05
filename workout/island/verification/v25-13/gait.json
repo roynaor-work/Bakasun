@@ -1,0 +1,69 @@
+{
+ "method": "design/locomotion-gait-v1/tools/browser.mjs copy, real files of this tree (no proposed patch), 50 seeds from 4242 step 7919, hoops 18 s, soccer 12 s, SwiftShader",
+ "gpt": {
+  "hoops": {
+   "before": {
+    "dribbler": 49,
+    "defender": 29
+   },
+   "after-both": {
+    "dribbler": 0,
+    "defender": 0
+   },
+   "digest": "9cb942ae9864"
+  },
+  "soccer": {
+   "digest": "d12907b8fe6f"
+  }
+ },
+ "runs": {
+  "hoops-before": {
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "incidents": {
+    "defender": 29,
+    "dribbler": 49
+   },
+   "errors": [],
+   "sceneError": null
+  },
+  "hoops-wired-both": {
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "incidents": {},
+   "errors": [],
+   "sceneError": null
+  },
+  "hoops-wired-feet": {
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "incidents": {
+    "defender": 29,
+    "dribbler": 49
+   },
+   "errors": [],
+   "sceneError": null
+  },
+  "hoops-wired-gait": {
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "incidents": {},
+   "errors": [],
+   "sceneError": null
+  },
+  "soccer-before": {
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "incidents": {},
+   "errors": [],
+   "sceneError": "Assignment to constant variable."
+  },
+  "soccer-wired-gait": {
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "incidents": {},
+   "errors": [],
+   "sceneError": "Assignment to constant variable."
+  },
+  "soccer-wired-off0": {
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "incidents": {},
+   "errors": [],
+   "sceneError": "Assignment to constant variable."
+  }
+ }
+}
