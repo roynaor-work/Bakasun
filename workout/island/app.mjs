@@ -1,24 +1,25 @@
-import {splash} from './ui/boot-splash-start.mjs?v=island-v2-20261107-37';
-import {watchRelease} from './ui/release-watch.mjs?v=island-v2-20261107-37';
-import './view/learning-buildings.mjs?v=island-v2-20261107-37';
-import {LearningInterface} from './learning/interface.mjs?v=island-v2-20261107-37';
-import {DATA_VERSION,dataURL} from './release.mjs?v=island-v2-20261107-37';
-import {createTranslator} from './ui/translate.mjs?v=island-v2-20261107-37';
-import { loadData } from './engine/load-data.mjs?v=island-v2-20261107-37';
-import { createEngine } from './engine/engine.mjs?v=island-v2-20261107-37';
-import { IslandView } from './view/island-view.mjs?v=island-v2-20261107-37';
-import { IslandInterface } from './ui/interface.mjs?v=island-v2-20261107-37';
-import {createActivity} from './activity/runtime.mjs?v=island-v2-20261107-37';
-import {ActivityInterface} from './ui/activity.mjs?v=island-v2-20261107-37';
-import {installPressFeedback} from './ui/press.mjs?v=island-v2-20261107-37';
-import {installGameShell} from './ui/game-shell.mjs?v=island-v2-20261107-37';
-import {installUiIcons} from './ui/ui-icons.mjs?v=island-v2-20261107-37';
-import {CityAccess} from './ui/city-access.mjs?v=island-v2-20261107-37';
-import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-37';
-import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-37';
-import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames,updateGuardOn} from './ui/offline.mjs?v=island-v2-20261107-37';
-import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-37';
-import {updateNowOn,maySwitch,coldSwitch} from './ui/update-now.mjs?v=island-v2-20261107-37';
+import {splash} from './ui/boot-splash-start.mjs?v=island-v2-20261107-38';
+import {watchRelease} from './ui/release-watch.mjs?v=island-v2-20261107-38';
+import './view/learning-buildings.mjs?v=island-v2-20261107-38';
+import {LearningInterface} from './learning/interface.mjs?v=island-v2-20261107-38';
+import {DATA_VERSION,dataURL} from './release.mjs?v=island-v2-20261107-38';
+import {createTranslator} from './ui/translate.mjs?v=island-v2-20261107-38';
+import {installReadable, withHebrewCopy} from './ui/readable/runtime.mjs?v=island-v2-20261107-38';
+import { loadData } from './engine/load-data.mjs?v=island-v2-20261107-38';
+import { createEngine } from './engine/engine.mjs?v=island-v2-20261107-38';
+import { IslandView } from './view/island-view.mjs?v=island-v2-20261107-38';
+import { IslandInterface } from './ui/interface.mjs?v=island-v2-20261107-38';
+import {createActivity} from './activity/runtime.mjs?v=island-v2-20261107-38';
+import {ActivityInterface} from './ui/activity.mjs?v=island-v2-20261107-38';
+import {installPressFeedback} from './ui/press.mjs?v=island-v2-20261107-38';
+import {installGameShell} from './ui/game-shell.mjs?v=island-v2-20261107-38';
+import {installUiIcons} from './ui/ui-icons.mjs?v=island-v2-20261107-38';
+import {CityAccess} from './ui/city-access.mjs?v=island-v2-20261107-38';
+import {navigationActive} from './view/city-navigation.mjs?v=island-v2-20261107-38';
+import {previewMode,readOnlyStorage,installCityPreview} from './ui/city-preview.mjs?v=island-v2-20261107-38';
+import {registerOfflineWorker,startAutoDownload,prefetchRelease,v25On,switchRelease,packsForGames,updateGuardOn} from './ui/offline.mjs?v=island-v2-20261107-38';
+import {startFpsProbe,isLowQuality,resetMeasured} from './ui/device-tier.mjs?v=island-v2-20261107-38';
+import {updateNowOn,maySwitch,coldSwitch} from './ui/update-now.mjs?v=island-v2-20261107-38';
 
 // Full update (`?updateNow=0` restores the earlier behaviour). Cold open: when the live release was already
 // prepared on the device, hand over to it now, before the city is built and before any game can start.
@@ -36,7 +37,11 @@ const strings = await fetch(dataURL('./data/strings.he.json')).then(r => {
 if (new URLSearchParams(location.search).get('strings') === 'v246') {
   try { Object.assign(strings, await fetch(dataURL('./data/strings.he.v246.json')).then(r => r.ok ? r.json() : {})); } catch {}
 }
-let t = createTranslator(strings);
+// ?readable=1 (v25.14, design/readable-hebrew-v1): 16 px text, 48 px targets and visible states in the island's screens; ?hebrewCopy=1: shorter
+// Hebrew wording for 13 catalog keys. Each flag works alone; without them the strings object is passed through untouched and no stylesheet is added.
+const readableFlags = { lang: document.documentElement.lang, search: location.search };
+installReadable({ document, search: readableFlags.search });
+let t = createTranslator(withHebrewCopy(strings, readableFlags));
 document.title = t('app.title');
 const root = document.querySelector('#interface');
 root.textContent = t('app.loading');
@@ -48,32 +53,32 @@ try {
   // ?cityMissions=0 brings back the older missions and events; ?cityProgression=1 turns the staged city on (opt-in: it forks the save into its own copy).
   const optional = (on, load) => on ? load().catch(error => { console.warn(error); return undefined; }) : undefined;
   const missions = optional(!cityPreview && query.get('cityMissions') !== '0',
-    () => import('./assets/city-missions-v1/runtime.mjs?v=island-v2-20261107-37'));
+    () => import('./assets/city-missions-v1/runtime.mjs?v=island-v2-20261107-38'));
   const progression = optional(!cityPreview && (query.get('cityProgression') === '1' || query.get('cityProgress') === '1'),
-    () => import('./assets/city-progression-v1/island-adapter.mjs?v=island-v2-20261107-37'));
+    () => import('./assets/city-progression-v1/island-adapter.mjs?v=island-v2-20261107-38'));
   const [data, missionsModule, cityProgress] = await Promise.all([loadData(), missions, progression]);
   let createCityMissions;
   try { createCityMissions = missionsModule?.loadCityMissions(); } catch (error) { console.warn(error); }
-  if (createCityMissions || cityProgress) t = createTranslator({...strings, ...(createCityMissions ? missionsModule.missionStrings : {}), ...cityProgress?.progressStrings});
+  if (createCityMissions || cityProgress) t = createTranslator(withHebrewCopy({...strings, ...(createCityMissions ? missionsModule.missionStrings : {}), ...cityProgress?.progressStrings}, readableFlags));
   cityProgress?.prepareCityProgressData(data);
   let storage;
   try { storage = window.localStorage; } catch { storage = { getItem() { throw new Error('storage'); }, setItem() { throw new Error('storage'); } }; }
   if (cityPreview) storage = readOnlyStorage(storage);
   const learningV2 = query.get('learningV2') === '0' ? null
-    : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-37').catch(() => null);
+    : await import('./assets/learning-v2/src/integration.mjs?v=island-v2-20261107-38').catch(() => null);
   // ?learningV3=1 (off by default): the audited Codex banks plus science and geo; without the flag nothing below changes.
   // ?logicPuzzles=1 (v25.12, off by default) brings learning v3 with it and adds the picture puzzles as its sixth subject (same exports, same lazy banks).
   const logicPuzzles = query.get('logicPuzzles') === '1';
   const learningV3Base = learningV2 && (logicPuzzles || query.get('learningV3') === '1'
-    ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-37').catch(() => null) : null);
+    ? await import('./assets/learning-v3/src/integration.mjs?v=island-v2-20261107-38').catch(() => null) : null);
   const learningV3 = learningV3Base && logicPuzzles
-    ? await import('./assets/logic-puzzles-v1/src/integration.mjs?v=island-v2-20261107-37').catch(() => learningV3Base) : learningV3Base;
+    ? await import('./assets/logic-puzzles-v1/src/integration.mjs?v=island-v2-20261107-38').catch(() => learningV3Base) : learningV3Base;
   // ?saveGuard=1 (v25.8, off by default): the save-integrity-v1 guard sits on the physical storage, under the staged-city copy.
   // Without the flag nothing is loaded and the saves behave as before; if the guard cannot load, the island opens without it.
   let saveGuard = null;
   if (!cityPreview && query.get('saveGuard') === '1') {
     try {
-      const guardModule = await import('./engine/save-guard.mjs?v=island-v2-20261107-37');
+      const guardModule = await import('./engine/save-guard.mjs?v=island-v2-20261107-38');
       const guard = guardModule.createSaveGuard(storage, { owner: await guardModule.claimOwner() });
       const files = guardModule.createSaveFiles({ guard, storage, data });
       window.__islandSaveGuard = Object.freeze({ status: guard.status, backups: guard.backups, backupText: guard.backupText, flush: guard.flush, ...files });
@@ -103,22 +108,28 @@ try {
   const learning=new Learning({ui,engine});
   const games=new ActivityInterface({ui,engine,activity,data,t});
   // ?gameTransitions=1 (v25.12, off by default): entry, loading, 3-2-1, reward and exit pictures around the games. Without the flag nothing is loaded.
-  if (!cityPreview && query.get('gameTransitions') === '1') import('./ui/game-transitions.mjs?v=island-v2-20261107-37').then(m => m.installGameTransitions({games, ui})).catch(error => console.warn(error));
+  if (!cityPreview && query.get('gameTransitions') === '1') import('./ui/game-transitions.mjs?v=island-v2-20261107-38').then(m => m.installGameTransitions({games, ui})).catch(error => console.warn(error));
   const cityAccess=new CityAccess({ui,engine,games,learning});
   ui.cityAccess=cityAccess;
   // ?simpleCity=1 (v25.13, off by default): the painted map of the ten game places with one "שחק" card each; the regular city stays behind the adult gate.
   // Without the flag nothing is loaded; a failed load leaves the regular city. The save is only read here (ui/simple-city.mjs).
   if (!cityPreview && query.get('simpleCity') === '1') {
-    try { simpleCity = await (await import('./ui/simple-city.mjs?v=island-v2-20261107-37')).installSimpleCity({ui, engine, games, data}); }
+    try { simpleCity = await (await import('./ui/simple-city.mjs?v=island-v2-20261107-38')).installSimpleCity({ui, engine, games, data}); }
     catch (error) { console.warn(error); }
+    // ?simpleCityV2=1 (v25.14, design/simple-city-v2, only on top of a working ?simpleCity=1): names on the map, one result screen ("שוב" / "למפה"),
+    // a mute button that never covers the heading, 48 px targets and the next league race from the card. A failed load keeps v1.
+    if (simpleCity && query.get('simpleCityV2') === '1') {
+      try { const v2 = await import('./ui/simple-city-v2/city-v2.mjs?v=island-v2-20261107-38'); await v2.polishSimpleCityMap(document.querySelector('#simple-city')); games.simpleCityV2 = v2; }
+      catch (error) { console.warn(error); }
+    }
   }
   // ?stickerAlbum=1 (v25.12, off by default): the sticker album; its own key island.stickerAlbum.v1, the saves are only read. Without the flag nothing is loaded.
-  if (!cityPreview && query.get('stickerAlbum') === '1') import('./ui/sticker-album.mjs?v=island-v2-20261107-37').then(m => m.installStickerAlbum({ui, engine, cityAccess})).catch(error => console.warn(error));
+  if (!cityPreview && query.get('stickerAlbum') === '1') import('./ui/sticker-album.mjs?v=island-v2-20261107-38').then(m => m.installStickerAlbum({ui, engine, cityAccess})).catch(error => console.warn(error));
   // ?wardrobe=1 (v25.12, off by default): items for the city avatar bought with island coins; owned/worn in its own key island.wardrobe.v1. Without the flag nothing is loaded.
-  if (!cityPreview && query.get('wardrobe') === '1') import('./ui/wardrobe.mjs?v=island-v2-20261107-37').then(m => m.installWardrobe({ui, engine, cityAccess})).catch(error => console.warn(error));
+  if (!cityPreview && query.get('wardrobe') === '1') import('./ui/wardrobe.mjs?v=island-v2-20261107-38').then(m => m.installWardrobe({ui, engine, cityAccess})).catch(error => console.warn(error));
   const stopCityMissions=engine.cityMissions?.announceRewards(ui);
   if (!cityPreview && query.get('progressBoard') !== '0') {
-    const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-37')
+    const progress = import('./assets/progress-board-v1/src/integration.mjs?v=island-v2-20261107-38')
       .then(({connectIsland}) => connectIsland({ui, cityAccess, games})).catch(() => null);
     games.onProgressResult = (result, target) => {
       void progress.then(board => board?.record(result, target));

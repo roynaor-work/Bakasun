@@ -1,5 +1,5 @@
-import { cityAvailability, planLaunch, venues } from './city-model.mjs?v=island-v2-20261107-37';
-import { mapArt, venueArt } from './art.mjs?v=island-v2-20261107-37';
+import { cityAvailability, planLaunch, venues } from './city-model.mjs?v=island-v2-20261107-38';
+import { mapArt, venueArt } from './art.mjs?v=island-v2-20261107-38';
 
 function node(tag, attributes = {}, ...children) {
   const element = document.createElement(tag);
@@ -89,10 +89,11 @@ export function mountSimpleCity(root, {
       heading.lastChild.disabled = true;
       play.disabled = true;
       feedback.hidden = true;
-      let started = false;
+      let started = false, reason = null;
       try {
         const response = await begin(planLaunch(venue.id, readSave()));
         started = response === true || response?.ok === true;
+        reason = response?.reason ?? null;
       } catch {
         // Render the retry state for either a rejected attempt or a startup error.
       }
@@ -103,7 +104,8 @@ export function mountSimpleCity(root, {
         return;
       }
       play.disabled = false;
-      feedback.textContent = 'אפשר לנסות שוב';
+      // v25.14: simple-city-v2 refuses a league race after the last one of the season (ui/simple-city.mjs begin)
+      feedback.textContent = reason === 'simpleCityV2.seasonEnded' ? 'העונה הסתיימה' : 'אפשר לנסות שוב';
       feedback.hidden = false;
       play.focus();
     }, { 'data-city-play': venue.id });

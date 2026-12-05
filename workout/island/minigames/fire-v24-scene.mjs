@@ -5,14 +5,16 @@
  * shapes in the same palette (listed in the report as a Codex task). Everything here is drawing only: the model decides. */
 import * as T from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
-import {fitModel} from '../view/local-models.mjs?v=island-v2-20261107-37';
-import {createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-37';
-import {ROOMS,V24_TUNING,FLOOR_ASSET_PATH} from './fire-v24.mjs?v=island-v2-20261107-37';
-import {ROOM_HEIGHT,ROOM_WIDTH,ROOM_DEPTH,smokeLine} from './fire-v24-interior.mjs?v=island-v2-20261107-37';
-import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-37';
-import {createRescuePlayback} from './fire-levels-rescue-scene.mjs?v=island-v2-20261107-37';
+import {fitModel} from '../view/local-models.mjs?v=island-v2-20261107-38';
+import {createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-38';
+import {ROOMS,V24_TUNING,FLOOR_ASSET_PATH} from './fire-v24.mjs?v=island-v2-20261107-38';
+import {ROOM_HEIGHT,ROOM_WIDTH,ROOM_DEPTH,smokeLine} from './fire-v24-interior.mjs?v=island-v2-20261107-38';
+import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-38';
+import {createRescuePlayback} from './fire-levels-rescue-scene.mjs?v=island-v2-20261107-38';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-38';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-38';
 
-const VERSION='island-v2-20261107-37';
+const VERSION='island-v2-20261107-38';
 const url=(path)=>new URL(path+'?v='+VERSION,import.meta.url).href;
 export const V24_ASSETS=Object.freeze({
   rooms:'../assets/fire-v24/rooms/',friends:'../assets/fire-v24/friends/',fx:'../assets/fire-v23/fx/',firefighter:'../assets/models/firefighter-rigged-512.glb',
@@ -197,7 +199,9 @@ export function createInteriorScene({model,canvas,lite=false,createRenderer=o=>n
   function mountFriend(data,state){if(friend){scene.remove(friend.root);friend.mixer.stopAllAction();}
     const root=data.root,mixer=new T.AnimationMixer(root);root.position.fromArray(state.pos);root.rotation.y=0;root.visible=true;scene.add(root);
     const play=(name,once=false,speed=1)=>{const clip=data.clips.get(name);if(!clip)return;mixer.stopAllAction();const a=mixer.clipAction(clip);a.reset();a.setLoop(once?T.LoopOnce:T.LoopRepeat,Infinity);a.clampWhenFinished=once;a.timeScale=speed;a.play();};
-    friend={root,mixer,play,mode:null,state};play('scared');friend.mode='waiting';}
+    // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the rescued friend's shoes on the room floor while walking out
+    if(groundV2On()&&!('groundFix' in data))data.groundFix=createGroundFix(T,root,{floor:0,maxDrop:.34,maxLift:.15,responseRate:36,maxSpeed:3.5,preventDeepPenetration:false,pelvisStep:.082});
+    friend={root,mixer,play,mode:null,state,groundFix:data.groundFix||null};friend.groundFix?.reset();play('scared');friend.mode='waiting';}
   // ---- events from the model ---------------------------------------------------------------------------------------------------------
   let lastEvent=0,disposed=false,ready=false,loadFailed=false,time=0,width=1,height=1;
   const pending=[];let mountedRoomIndex=-1,roomRequest=0;
@@ -283,7 +287,7 @@ export function createInteriorScene({model,canvas,lite=false,createRenderer=o=>n
     if(sparkT>0){sparkT-=dt;const s=room?.spots.find(x=>x.spark>0)||room?.spots.find(x=>x.kind==='electric');if(s){sparks.visible=true;sparks.position.fromArray(s.pos);sparks.position.y+=.3;sparks.userData.frame(Math.floor(time*16));}}else sparks.visible=false;
     // friend: scared while waiting, jumps when rescued, walks out through the door, a ring under them when they can be reached
     if(friend&&room){const st=room.friend;friend.mixer.update(dt);
-      if((st.state==='walking'&&!rescuePlaying)||st.state==='team'){if(friend.mode!=='walking'){friend.play('walk',false,1.6);friend.mode='walking';}const t=smooth(st.t);friend.root.position.set(st.pos[0]+(st.exit[0]-st.pos[0])*t,0,st.pos[2]+(st.exit[2]-st.pos[2])*t);friend.root.rotation.y=Math.atan2(st.exit[0]-st.pos[0],st.exit[2]-st.pos[2]);friend.root.visible=st.t<.98;}
+      if((st.state==='walking'&&!rescuePlaying)||st.state==='team'){if(friend.mode!=='walking'){friend.play('walk',false,1.6);friend.mode='walking';friend.groundFix?.reset();}const t=smooth(st.t);friend.root.position.set(st.pos[0]+(st.exit[0]-st.pos[0])*t,0,st.pos[2]+(st.exit[2]-st.pos[2])*t);friend.root.rotation.y=Math.atan2(st.exit[0]-st.pos[0],st.exit[2]-st.pos[2]);friend.root.visible=st.t<.98;if(friend.groundFix)friend.root.position.y+=friend.groundFix.solve(dt,friend.root.visible);}
       else if(st.state==='out')friend.root.visible=false;
       const near=room.spots.find(x=>x.id===st.near);friendRing.visible=!rescuePose&&st.state==='waiting'&&inRoom&&Boolean(!near||near.done);
       if(friendRing.visible){friendRing.position.set(st.pos[0],.03,st.pos[2]);friendRing.scale.setScalar(1.15+.15*Math.sin(time*3));ringMatFriend.opacity=.5+.3*Math.sin(time*3);}}

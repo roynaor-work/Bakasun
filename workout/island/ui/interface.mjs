@@ -1,14 +1,14 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-37';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-37';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-37';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-37';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-37';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-37';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-37';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-37';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-37';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-37';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-37';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-38';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-38';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-38';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-38';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-38';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-38';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-38';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-38';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-38';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-38';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-38';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -69,7 +69,7 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-37';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-38';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
 
 const el = (tag, className = '', text = '') => {

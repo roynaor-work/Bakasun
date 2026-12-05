@@ -8,9 +8,9 @@
  * upgrades, equipment, leagues, stages, help and settings, plus a button back to the map. Closing that returns to the map; reopening goes
  * through the gate again. Nothing is written to the save on entering: no buildings, coins, stars or items are planted (engine.state is only read).
  * Results are recorded by the engine's usual finish (once per run), so the regular city reads the same results. */
-import {simpleCityEnabled, planLaunch, cityAvailability, venues} from './simple-city/city-model.mjs?v=island-v2-20261107-37';
-import {mountSimpleCity} from './simple-city/city-view.mjs?v=island-v2-20261107-37';
-import {setAvailabilityPolicy} from '../activity/availability.mjs?v=island-v2-20261107-37';
+import {simpleCityEnabled, planLaunch, cityAvailability, venues} from './simple-city/city-model.mjs?v=island-v2-20261107-38';
+import {mountSimpleCity} from './simple-city/city-view.mjs?v=island-v2-20261107-38';
+import {setAvailabilityPolicy} from '../activity/availability.mjs?v=island-v2-20261107-38';
 
 export {simpleCityEnabled};
 
@@ -24,7 +24,7 @@ function loadCss(href) {
 }
 
 export async function installSimpleCity({ui, engine, games, data}) {
-  await loadCss(new URL('./simple-city/city.css?v=island-v2-20261107-37', import.meta.url).href);
+  await loadCss(new URL('./simple-city/city.css?v=island-v2-20261107-38', import.meta.url).href);
   const html = document.documentElement;
   const host = document.createElement('div');
   host.id = 'simple-city'; host.setAttribute('dir', 'rtl');
@@ -41,8 +41,15 @@ export async function installSimpleCity({ui, engine, games, data}) {
   const begin = request => {
     if (!venues.some(venue => venue.id === request.id)) return {ok: false};
     games.lastLaunch = null;
-    const response = games.launch(request.id, undefined, request.stage, undefined,
-      {attempts: 0, lite: false, howToDone: true, simple: true, ...(request.difficulty ? {simpleDifficulty: request.difficulty} : {})}) || games.lastLaunch;
+    let stage = request.stage, rescue = {attempts: 0, lite: false, howToDone: true, simple: true, ...(request.difficulty ? {simpleDifficulty: request.difficulty} : {})};
+    // ?simpleCityV2=1 (app.mjs sets games.simpleCityV2): with an active racing league the card starts the league's next race; none left = the season ended
+    const v2 = kidMode() ? games.simpleCityV2 : null;
+    if (v2) {
+      const plan = v2.planSimpleRace(games, request.id, stage, rescue);
+      if (!plan) return {ok: false, reason: 'simpleCityV2.seasonEnded'};
+      ({stage, rescue} = plan);
+    }
+    const response = games.launch(request.id, undefined, stage, undefined, rescue) || games.lastLaunch;
     // A refusal that opened another island screen (today's learning task, for one) closes the card so that screen is seen.
     if (response?.redirected && ui.modalRoot.children.length) return {ok: true};
     return response?.ok ? {ok: true} : {ok: false, reason: response?.reason};

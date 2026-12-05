@@ -1,0 +1,221 @@
+{
+ "note": "ball-sports-grounding-v1/tools/browser.mjs (copied; instrument without its own tennis/catch lifts, which ship now), SwiftShader 844x390, WASM off, 50 seeds 4242+7919n, measured on this tree before the retag (-37). before = ?gaitV2=0, gaitV2 = ?gaitV2=1, gaitV2+gaitV3 = ?gaitV2=1&gaitV3=1. fire = the pack test scene (its own lift), not fire-v24-scene.",
+ "runs": {
+  "catch:gaitV2": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 20800,
+   "seeds": 50,
+   "digest": "c7fe131ec85c3c3aec621583c2705515cba37a13435e304c1503b920b4319749",
+   "errors": [],
+   "blocked": []
+  },
+  "catch:before": {
+   "counts": {
+    "fall": 0,
+    "hover": 150,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 20800,
+   "seeds": 50,
+   "digest": "c7fe131ec85c3c3aec621583c2705515cba37a13435e304c1503b920b4319749",
+   "errors": [],
+   "blocked": []
+  },
+  "hoops:gaitV2": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 466757,
+   "seeds": 50,
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "errors": [],
+   "blocked": []
+  },
+  "hoops:before": {
+   "counts": {
+    "fall": 78,
+    "hover": 248,
+    "penetration": 3930,
+    "pelvisChange": 17
+   },
+   "eligible": 466757,
+   "seeds": 50,
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "errors": [],
+   "blocked": []
+  },
+  "soccer:gaitV2": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 711342,
+   "seeds": 50,
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "errors": [],
+   "blocked": [
+    "/workout/island/vendor/draco/draco_decoder.wasm"
+   ]
+  },
+  "soccer:before": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 16
+   },
+   "eligible": 711342,
+   "seeds": 50,
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "errors": [],
+   "blocked": [
+    "/workout/island/vendor/draco/draco_decoder.wasm"
+   ]
+  },
+  "tennis:gaitV2": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 251994,
+   "seeds": 50,
+   "digest": "fb1fd40c2f9c80139f3061d342fbb01e9537d0b3a51d21cfa3b38cb0483a2ac6",
+   "errors": [
+    "Error: Tennis Draco requires WebAssembly"
+   ],
+   "blocked": []
+  },
+  "tennis:before": {
+   "counts": {
+    "fall": 0,
+    "hover": 1264,
+    "penetration": 2188,
+    "pelvisChange": 0
+   },
+   "eligible": 251994,
+   "seeds": 50,
+   "digest": "fb1fd40c2f9c80139f3061d342fbb01e9537d0b3a51d21cfa3b38cb0483a2ac6",
+   "errors": [
+    "Error: Tennis Draco requires WebAssembly"
+   ],
+   "blocked": []
+  },
+  "catch:gaitV2+gaitV3": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 20800,
+   "seeds": 50,
+   "digest": "c7fe131ec85c3c3aec621583c2705515cba37a13435e304c1503b920b4319749",
+   "errors": [],
+   "blocked": []
+  },
+  "hoops:gaitV2+gaitV3": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 466757,
+   "seeds": 50,
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "errors": [],
+   "blocked": []
+  },
+  "soccer:gaitV2+gaitV3": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 711342,
+   "seeds": 50,
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "errors": [],
+   "blocked": [
+    "/workout/island/vendor/draco/draco_decoder.wasm"
+   ]
+  },
+  "tennis:gaitV2+gaitV3": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 251994,
+   "seeds": 50,
+   "digest": "fb1fd40c2f9c80139f3061d342fbb01e9537d0b3a51d21cfa3b38cb0483a2ac6",
+   "errors": [
+    "Error: Tennis Draco requires WebAssembly"
+   ],
+   "blocked": []
+  },
+  "fire:gaitV2": {
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 10800,
+   "seeds": 50,
+   "digest": "d3cee1df8d9aa2eb696bb57be16310c5bda1ac26829a2bae7636885d84ae3e39",
+   "errors": [],
+   "blocked": []
+  },
+  "fire:before": {
+   "counts": {
+    "fall": 0,
+    "hover": 50,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 10800,
+   "seeds": 50,
+   "digest": "d3cee1df8d9aa2eb696bb57be16310c5bda1ac26829a2bae7636885d84ae3e39",
+   "errors": [],
+   "blocked": []
+  }
+ },
+ "layers": {
+  "hoops-base-on": {
+   "gait3": 10,
+   "gait3Apply": 21600,
+   "ground": 10
+  },
+  "hoops-before": {
+   "gait3": 0,
+   "gait3Apply": 0,
+   "ground": 0
+  },
+  "soccer-base-on": {
+   "gait3": 0,
+   "gait3Apply": 31922,
+   "ground": 31922
+  },
+  "soccer-before": {
+   "gait3": 0,
+   "gait3Apply": 0,
+   "ground": 0
+  }
+ }
+}

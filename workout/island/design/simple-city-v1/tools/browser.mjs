@@ -239,7 +239,7 @@ async function baseline() {
         && document.querySelector('.game-screen[data-game="' + game + '"]');
     }, id, { timeout: 20000 });
     const loadState = await page.evaluateHandle(async () => {
-      const module = await import('/workout/island/ui/load-rescue.mjs?v=island-v2-20261107-37');
+      const module = await import('/workout/island/ui/load-rescue.mjs?v=island-v2-20261107-38');
       return module.loadState;
     });
     try {
@@ -513,7 +513,7 @@ async function nativeFrames() {
       games.launch(game, undefined, 1, undefined, { attempts: 0, howToDone: true });
     }, id);
     const loadState = await page.evaluateHandle(async () => {
-      const module = await import('/workout/island/ui/load-rescue.mjs?v=island-v2-20261107-37');
+      const module = await import('/workout/island/ui/load-rescue.mjs?v=island-v2-20261107-38');
       return module.loadState;
     });
     try {

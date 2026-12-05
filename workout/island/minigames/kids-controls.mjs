@@ -133,7 +133,7 @@ export function mountTouchCue(root, profile) {
   if (doc.head.querySelector('[data-kids-touch-style]')) return;
   const link = doc.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('./kids-controls.css?v=island-v2-20261107-37', import.meta.url).href;
+  link.href = new URL('./kids-controls.css?v=island-v2-20261107-38', import.meta.url).href;
   link.dataset.kidsTouchStyle = '';
   doc.head.append(link);
 }

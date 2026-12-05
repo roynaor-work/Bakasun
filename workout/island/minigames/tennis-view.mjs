@@ -1,17 +1,19 @@
-import {createUltraTennisCourt,createUltraTennisEffects} from './ultra-tennis-court.mjs?v=island-v2-20261107-37';
+import {createUltraTennisCourt,createUltraTennisEffects} from './ultra-tennis-court.mjs?v=island-v2-20261107-38';
 import * as T from '../vendor/three.module.js';
 import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {clone as cloneSkinned} from '../vendor/SkeletonUtils.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {seededRandom} from './tennis.mjs?v=island-v2-20261107-37';
-import {tennisPose} from './tennis-pose.mjs?v=island-v2-20261107-37';
-import {createTennisEnvironment} from './tennis-environment.mjs?v=island-v2-20261107-37';
-import {v7Enabled,surfaceFor} from './tennis-v7.mjs?v=island-v2-20261107-37';
-import {tennisGripEnabled,gripConfig,loadGripRacket,attachGrip,tennisReadyEnabled,readyConfig,readyStance,readyHold,tennisPoseEnabled,pose25Config,pose25Mode,hold25} from './tennis-grip.mjs?v=island-v2-20261107-37';
+import {seededRandom} from './tennis.mjs?v=island-v2-20261107-38';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-38';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-38';
+import {tennisPose} from './tennis-pose.mjs?v=island-v2-20261107-38';
+import {createTennisEnvironment} from './tennis-environment.mjs?v=island-v2-20261107-38';
+import {v7Enabled,surfaceFor} from './tennis-v7.mjs?v=island-v2-20261107-38';
+import {tennisGripEnabled,gripConfig,loadGripRacket,attachGrip,tennisReadyEnabled,readyConfig,readyStance,readyHold,tennisPoseEnabled,pose25Config,pose25Mode,hold25} from './tennis-grip.mjs?v=island-v2-20261107-38';
 
-export async function createTennisView(canvas,config,{onQuality=()=>{},characterUrl=new URL('../assets/kid-full.glb?v=island-v2-20261107-37',import.meta.url)}={}) {
+export async function createTennisView(canvas,config,{onQuality=()=>{},characterUrl=new URL('../assets/kid-full.glb?v=island-v2-20261107-38',import.meta.url)}={}) {
   const r=config.render, colors=r.colors, scene=new T.Scene();
   scene.background=new T.Color('#c4dcdf');scene.fog=new T.Fog('#c4dcdf',r.environment.fogNear,r.environment.fogFar);
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -43,20 +45,20 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
   let motion=null;const motionApi={};
   // v25.0 motion v3 (?tennisMotionV3=0 keeps v24.9): more clips on the same skeleton, pose data only; it loads after v1 and a failure keeps v1 alone.
   let motion3=null;const motion3Api={};
-  const startMotion=()=>import('./tennis-motion.mjs?v=island-v2-20261107-37').then(async api=>{Object.assign(motionApi,api);motion=await api.loadMotion({base:import.meta.url,params});}).catch(()=>{motion=null;})
-    .then(()=>motion&&params.get('tennisMotionV3')!=='0'&&import('./tennis-motion-v3.mjs?v=island-v2-20261107-37').then(async api=>{Object.assign(motion3Api,api);motion3=await api.loadMotionV3({base:import.meta.url,params});})).catch(()=>{motion3=null;});
+  const startMotion=()=>import('./tennis-motion.mjs?v=island-v2-20261107-38').then(async api=>{Object.assign(motionApi,api);motion=await api.loadMotion({base:import.meta.url,params});}).catch(()=>{motion=null;})
+    .then(()=>motion&&params.get('tennisMotionV3')!=='0'&&import('./tennis-motion-v3.mjs?v=island-v2-20261107-38').then(async api=>{Object.assign(motion3Api,api);motion3=await api.loadMotionV3({base:import.meta.url,params});})).catch(()=>{motion3=null;});
   const characterBuffer=lazyLoad?prefetch(new URL(characterUrl).href):null;
   // The motion clips and the 3D crowd fans wait for the player model's bytes, so they do not share the link with it.
   const modelArrived=lazyLoad?characterBuffer.then(()=>{},()=>{}):null;
-  if(lazyLoad){modelArrived.then(startMotion);import('./tennis-v12-stadium.mjs?v=island-v2-20261107-37').then(m=>{for(const n of m.STADIUM_FILES)prefetch(new URL(`../assets/tennis-stadium-v1/${n}.glb?v=island-v2-20261107-37`,import.meta.url).href);}).catch(()=>{});}
+  if(lazyLoad){modelArrived.then(startMotion);import('./tennis-v12-stadium.mjs?v=island-v2-20261107-38').then(m=>{for(const n of m.STADIUM_FILES)prefetch(new URL(`../assets/tennis-stadium-v1/${n}.glb?v=island-v2-20261107-38`,import.meta.url).href);}).catch(()=>{});}
   // v24.4 ready stance (?tennisReady=0 off): between strokes the racket is held up in front with both hands (tennis-grip.mjs readyHold).
   const readyOn=tennisReadyEnabled(),readyCfg=readyConfig(config),readyPose=readyOn?readyHold(T,readyCfg):null;
   // v24.5 (?tennisPose=0 off): the racket rises beside the head in the toss and is held a little to the side for a backhand (tennis-grip.mjs).
   const poseCfg=pose25Config(config),poseHolds=tennisPoseEnabled()?{trophy:hold25(T,poseCfg.trophy),backhand:hold25(T,poseCfg.backhand)}:null;
-  const gripCfg=gripConfig(config),gripTemplate=tennisGripEnabled()?loadGripRacket({GLTFLoader,base:import.meta.url,buffer:lazyLoad?prefetch(new URL('../assets/tennis-grip-v1/racket.glb?v=island-v2-20261107-37',import.meta.url).href):undefined}).catch(()=>{v7Fallbacks.push('tennis grip racket');return null;}):null;
+  const gripCfg=gripConfig(config),gripTemplate=tennisGripEnabled()?loadGripRacket({GLTFLoader,base:import.meta.url,buffer:lazyLoad?prefetch(new URL('../assets/tennis-grip-v1/racket.glb?v=island-v2-20261107-38',import.meta.url).href):undefined}).catch(()=>{v7Fallbacks.push('tennis grip racket');return null;}):null;
   if(v7Enabled(config.environment,0,params)){
     try{
-      const {createTennisV7}=await import('./tennis-v7-venue.mjs?v=island-v2-20261107-37');
+      const {createTennisV7}=await import('./tennis-v7-venue.mjs?v=island-v2-20261107-38');
       v7=await createTennisV7({scene,config,keep,params,surface:surfaceFor(config.environment.v7,config.stage,params),quality:0,camera});
       if(disposed){v7.dispose();v7=null;}
     }catch(error){v7=null;v7Fallbacks.push('tennis v7 venue');}
@@ -67,8 +69,8 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
   }
   // v11: evening sky, skyline, sponsor boards, glow and a billboard crowd between the 3D spectators (?tennisStadium=0 removes it).
   let stadium12=null,stadium11=null;
-  if(v7){try{const {createTennisV12Stadium}=await import('./tennis-v12-stadium.mjs?v=island-v2-20261107-37'),{GLTFLoader:Imported}=await import('../vendor/GLTFLoader.js'),Loader=lazyLoad?PrefetchGLTFLoader:Imported;stadium12=await createTennisV12Stadium({T,scene,renderer,hemi,sun,keep,v7,params,config,lateCrowd:lazyLoad?modelArrived:false,GLTFLoader:Loader,base:import.meta.url,camera});if(disposed&&stadium12){stadium12.dispose();stadium12=null;}}catch(error){stadium12=null;v7Fallbacks.push('tennis v12 stadium');}}
-  if(v7){try{const {createTennisV11Stadium}=await import('./tennis-v11-stadium.mjs?v=island-v2-20261107-37');stadium11=await createTennisV11Stadium({T,scene,renderer,hemi,sun,keep,v7,params,config,surroundOnly:Boolean(stadium12)});if(disposed&&stadium11){stadium11.dispose();stadium11=null;}}catch(error){stadium11=null;v7Fallbacks.push('tennis v11 stadium');}}
+  if(v7){try{const {createTennisV12Stadium}=await import('./tennis-v12-stadium.mjs?v=island-v2-20261107-38'),{GLTFLoader:Imported}=await import('../vendor/GLTFLoader.js'),Loader=lazyLoad?PrefetchGLTFLoader:Imported;stadium12=await createTennisV12Stadium({T,scene,renderer,hemi,sun,keep,v7,params,config,lateCrowd:lazyLoad?modelArrived:false,GLTFLoader:Loader,base:import.meta.url,camera});if(disposed&&stadium12){stadium12.dispose();stadium12=null;}}catch(error){stadium12=null;v7Fallbacks.push('tennis v12 stadium');}}
+  if(v7){try{const {createTennisV11Stadium}=await import('./tennis-v11-stadium.mjs?v=island-v2-20261107-38');stadium11=await createTennisV11Stadium({T,scene,renderer,hemi,sun,keep,v7,params,config,surroundOnly:Boolean(stadium12)});if(disposed&&stadium11){stadium11.dispose();stadium11=null;}}catch(error){stadium11=null;v7Fallbacks.push('tennis v11 stadium');}}
   const courtPresentation=v7?{metrics:v7.courtMetrics}:createUltraTennisCourt(scene,config,keep,renderer),effects=createUltraTennisEffects(scene,keep);
   const environment=v7||await createTennisEnvironment(scene,config,keep,renderer,camera),rand=seededRandom(config.seed);
   const ball=v7?v7.ball:new T.Mesh(keep(new T.SphereGeometry(config.ball.radius,20,12)),material(colors.ball,{roughness:.97,emissive:colors.ball,emissiveIntensity:.16}));scene.add(ball);
@@ -85,7 +87,7 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
   // v25 court decals from the Codex tennis-ui-fx-v1 package (assets/tennis-ui-fx-v1, CC0): the red X on the landing point of an out ball for 1.5 s
   // (marks with an id come from the model's stopDead mode; ?tennisOut=v24 keeps the old mark), and the arrow that shows where the child will stand
   // to receive the serve (state.receive, ?tennisReceive=0 has none). Textures load in the background; until then the drawn mark stands in.
-  const decalUrl=name=>new URL(`../assets/tennis-ui-fx-v1/${name}.png?v=island-v2-20261107-37`,import.meta.url).href,texLoader=new T.TextureLoader();
+  const decalUrl=name=>new URL(`../assets/tennis-ui-fx-v1/${name}.png?v=island-v2-20261107-38`,import.meta.url).href,texLoader=new T.TextureLoader();
   const decal=(size,order)=>{const m=new T.Mesh(keep(new T.PlaneGeometry(size,size)),keep(new T.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,toneMapped:false})));m.rotation.x=-Math.PI/2;m.renderOrder=order;m.visible=false;scene.add(m);return m;};
   const outX=decal(1.9,3),receiveArrow=decal(1.5,3),decalTex={};let outShown=null,outAge=0,lastMarkId=null;
   for(const name of ['out-cross','serve-arrow-left','serve-arrow-center','serve-arrow-right'])texLoader.loadAsync(decalUrl(name)).then(t=>{if(disposed){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;decalTex[name]=keep(t);}).catch(()=>{v7Fallbacks.push('tennis decal '+name);});
@@ -109,6 +111,8 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
       root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const original=o.material;o.material=keep(original.clone());const shirt=new T.Color(index===0?r.shirtColor:config.opponentShirtColor);o.material.onBeforeCompile=shader=>{shader.uniforms.tennisShirt={value:shirt};shader.fragmentShader='uniform vec3 tennisShirt;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(diffuseColor.b>diffuseColor.r*1.4&&diffuseColor.b>diffuseColor.g*1.1) {float fabricLight=clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722))/.22,.45,1.35);diffuseColor.rgb=tennisShirt*fabricLight;}');};original.dispose();}}});
       const bones=Object.fromEntries(['Hips','Chest','UpperArm_R','LowerArm_R','Hand_R','UpperArm_L','LowerArm_L','Hand_L','UpperLeg_L','LowerLeg_L','Foot_L','Toe_L','UpperLeg_R','LowerLeg_R','Foot_R','Toe_R'].map(name=>[name,root.getObjectByName(name)]));
       characters.push({bodyHeight:new T.Box3().setFromObject(root).getSize(new T.Vector3()).y,root,mixer,actions,bones,hand:bones.Hand_R,reachOffset:new T.Vector3(),reachSpeed:0,racketPitch:0,rest:Object.fromEntries(Object.entries(bones).filter(([,b])=>b).map(([name,b])=>[name,b.quaternion.clone()]))});
+      // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the rigid shoe shells kept on the court (0.077 m, 0.09 on the v7 court)
+      if(groundV2On())characters[index].groundFix=createGroundFix(T,root,{actor:holders[index],floor:v7?.root?.09:.077,maxLift:.20,maxDrop:.20,responseRate:34,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.082});
       const rk=config.animation.racket,racket=new T.Group(),frameMat=material(index===0?'#c7a367':'#e6e2cf',{roughness:.38,metalness:.35});
       const frame=new T.Mesh(keep(new T.TorusGeometry(rk.radius,rk.tube,rk.tubeSegments,rk.frameSegments)),frameMat);frame.scale.fromArray(rk.headScale);frame.position.fromArray(rk.headOffset);racket.add(frame);
       const handle=new T.Mesh(keep(new T.CylinderGeometry(.032,.036,rk.handleLength,rk.handleSegments)),dark);handle.position.y=rk.handleOffset;racket.add(handle);
@@ -217,6 +221,7 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
       if(!p.running){ch.bones.UpperLeg_L.rotation.x-=pose.step*1.6;ch.bones.LowerLeg_L.rotation.x+=pose.knee;ch.bones.Foot_L.rotation.x-=pose.knee*.5;ch.bones.LowerLeg_R.rotation.x+=pose.knee*.5;}
       ch.bones.Chest.rotation.y+=pose.chest;ch.root.updateWorldMatrix(true,true);
       applyMotion(ch,i,state,p,dt,pose);ch.root.updateWorldMatrix(true,true);
+      if(ch.groundFix){const grounded=state.phase!=='complete'&&!/point_win|childlike_joy/.test(ch.motionName||'');ch.root.position.y+=ch.groundFix.solve(dt,grounded);ch.root.updateWorldMatrix(true,true);}
       const rk=config.animation.racket,u=1-p.swing/(p.swingDuration||config.player.swingSeconds);
       const base=p.serving||state.phase==='toss'&&state.server===i?rk.serveRotation:p.stroke==='backhand'?rk.backhandRotation:rk.handRotation,rotation=[...base];
       if(p.swing>0){let follow=T.MathUtils.clamp((u-config.animation.contactFraction)/(config.animation.recoveryFraction-config.animation.contactFraction),0,1);follow=follow*follow*(3-2*follow);const end=p.serving?rk.serveFollowAngle:(p.stroke==='backhand'?-1:1)*rk.followAngle;rotation[2]=T.MathUtils.lerp(base[2],end,follow);}
