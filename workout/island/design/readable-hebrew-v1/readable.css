@@ -6,9 +6,9 @@ html[data-island-readable="1"] :is(.modal.modal, .game-screen, .offline-panel) {
 html[data-island-readable="1"] :is(.modal.modal, .game-screen) :is(
   .modal-subtitle, .adventure-game-category, .adventure-new,
   .offline-status, .offline-version, .offline-games, .load-report,
-  p, small, li, label, input, select, summary, button
+  h3, p, small, li, label, input, select, summary, button
 ) {
-  font-size: max(14px, 1em);
+  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -36,14 +36,40 @@ html[data-island-readable="1"] .modal.modal :is(
   padding-inline: 5px;
 }
 
-html[data-island-readable="1"] [data-island-readable-status] {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
+html[data-island-readable="1"] :is(#toast.visible, .modal-toast) {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+html[data-island-readable="1"] [data-island-readable-status]::after {
+  content: attr(data-island-readable-status);
+  display: inline-block;
+  margin-inline-start: .35em;
   background: #112c36;
   color: #fffdf2;
   border: 1px solid currentColor;
   border-radius: 5px;
   padding-inline: .35em;
   font: 700 14px/1.35 system-ui, sans-serif;
+}
+
+html[data-island-readable="1"] .howto-dots i[data-on] {
+  width: 24px;
+  border: 2px solid #fffdf2;
+}
+
+html[data-island-readable="1"] .modal.modal :is(.offline-pack-name, .adventure-back, .al-goals li) {
+  background: #112c36;
+  color: #fffdf2;
+}
+
+html[data-island-readable="1"] .modal.modal :is(
+  [data-action="alpine-league-go"], [data-intro="alpineRush"] [data-action="game-understood"]
+) {
+  background: #13584f;
+  color: #fffdf2;
+}
+
+html[data-island-readable="1"] .modal.modal [data-island-readable-status]:disabled {
+  opacity: 1;
 }

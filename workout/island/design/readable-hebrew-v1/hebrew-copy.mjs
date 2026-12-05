@@ -1,4 +1,10 @@
 export const hebrewCopy = Object.freeze({
+  locked: 'נעול',
+  resultHint: 'אפשר לשחק שוב או לחזור לאי',
+  progressHint: 'ניצחתם? השלב הבא נפתח',
+  gameBusy: 'כבר יש משחק פתוח',
+  welcome: 'שלום, ראש העיר. מתחילים לבנות',
+  worldHelp: 'גררו את המפה. הגדילו בשתי אצבעות. בטיול, געו ברחוב',
   chooseGame: 'בחרו משחק',
   chooseStage: 'בחרו שלב',
   start: 'מתחילים',
