@@ -1,0 +1,186 @@
+/* Layer installed only over the v1 child map. */
+html[data-simple-city="kid"] #simple-city[data-city-v2] .adult-link,
+html[data-simple-city="kid"] #simple-city[data-city-v2] .sheet-close {
+  min-block-size: 48px;
+  min-inline-size: 48px;
+}
+
+#simple-city[data-city-v2] .adult-link {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+
+#simple-city[data-city-v2] .sheet-head {
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+}
+
+#simple-city[data-city-v2] .city-play {
+  color: #fffaf0;
+}
+
+#simple-city[data-city-v2] .lot {
+  align-content: center;
+  grid-template-rows: minmax(0, auto) auto;
+  row-gap: 2px;
+  padding-block: 2px;
+}
+
+#simple-city[data-city-v2] .lot canvas {
+  max-block-size: clamp(62px, calc((100svh - 154px) / 2), 131px);
+}
+
+#simple-city[data-city-v2] .scv2-lot-label {
+  display: block;
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: #fff9ec;
+  color: #143630;
+  text-align: center;
+  font-size: clamp(13px, 2.05vw, 17px);
+  font-weight: 750;
+  line-height: 1.25;
+  max-inline-size: 100%;
+}
+
+@media (orientation: portrait) {
+  #simple-city[data-city-v2] .lot canvas {
+    max-block-size: clamp(52px, calc((100svh - 253px) / 5), 121px);
+  }
+
+  #simple-city[data-city-v2] .scv2-lot-label {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+}
+
+/* The same result is used by the live modal and the standalone demo. */
+.scv2-result.scv2-result {
+  box-sizing: border-box;
+  direction: rtl;
+  inline-size: min(444px, calc(100vw - 32px));
+  max-inline-size: calc(100vw - 32px);
+  max-block-size: calc(100dvh - 24px);
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 4vw, 22px);
+  overflow: auto;
+  background: #fff9ec;
+  color: #143630;
+  border: 2px solid #284f43;
+  border-radius: 25px;
+  box-shadow: 0 5px 0 #244f42, 0 14px 35px #102f3650;
+  font: 650 17px/1.28 system-ui, Arial, sans-serif;
+  text-align: center;
+}
+
+.scv2-result .scv2-header {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 6px;
+}
+
+.scv2-result .scv2-heading {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: clamp(24px, 7vw, 33px);
+  line-height: 1.11;
+}
+
+.scv2-result .scv2-mute {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #567766;
+  border-radius: 14px;
+  background: #fff9ec;
+  color: #143630;
+  box-shadow: none;
+}
+
+.scv2-result .scv2-mute > span {
+  display: none;
+}
+
+.scv2-result .scv2-mute svg {
+  inline-size: 23px;
+  block-size: 23px;
+}
+
+.scv2-result .scv2-mute[aria-pressed="true"] {
+  background: #d9e9dd;
+}
+
+.scv2-result .scv2-stars {
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px;
+}
+
+.scv2-result .scv2-star {
+  inline-size: clamp(34px, 11vw, 48px);
+  block-size: auto;
+  overflow: visible;
+  fill: #eee8d8;
+  stroke: #53695c;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.scv2-result .scv2-star.is-earned {
+  fill: #f9bd42;
+  stroke: #694219;
+}
+
+.scv2-result .scv2-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.scv2-result .scv2-action {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: 48px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 2px solid #285244;
+  border-radius: 15px;
+  background: #fff9ec;
+  color: #143630;
+  font: 750 19px/1.2 system-ui, Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.scv2-result .scv2-again {
+  min-block-size: 62px;
+  background: #155b44;
+  color: #fff9ec;
+  font-size: 27px;
+}
+
+.scv2-result .scv2-action:disabled {
+  opacity: .68;
+  cursor: default;
+}
+
+.scv2-result :is(button, h2):focus-visible {
+  outline: 3px solid #143630;
+  outline-offset: 3px;
+}
+
+.scv2-result .scv2-note {
+  margin: 0;
+}

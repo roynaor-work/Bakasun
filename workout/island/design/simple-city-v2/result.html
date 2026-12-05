@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סיום משחק · העיר שלי</title>
+  <link rel="stylesheet" href="city-v2.css">
+  <style>
+    body { margin: 0; min-block-size: 100svh; display: grid; place-items: center; background: #aedcce; }
+    main { display: grid; place-items: center; }
+    .demo-button { min-height: 56px; padding: 8px 24px; border-radius: 14px; background: #155b44; color: #fff9ec; border: 0; font: 750 22px system-ui; }
+    .demo-map { color: #143630; font: 750 28px system-ui; text-align: center; }
+  </style>
+</head>
+<body>
+  <main id="demo"></main>
+  <script type="module">
+    import { renderSimpleCityResult } from './result.mjs';
+    const demo = document.querySelector('#demo');
+    let muted = false;
+
+    function result() {
+      const panel = document.createElement('section');
+      const mute = document.createElement('button');
+      mute.type = 'button';
+      function paintMute() {
+        mute.setAttribute('aria-pressed', String(muted));
+        mute.setAttribute('aria-label', muted ? 'הפעלת שמע' : 'השתקת שמע');
+        mute.textContent = muted ? '♩̸' : '♩';
+      }
+      mute.addEventListener('click', () => { muted = !muted; paintMute(); });
+      paintMute();
+      demo.replaceChildren(panel);
+      renderSimpleCityResult(panel, { result: { outcome: 'win', stars: 3 }, mute, again: start, map });
+    }
+
+    function action(label, next) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'demo-button';
+      button.textContent = label;
+      button.addEventListener('click', next);
+      return button;
+    }
+
+    function start() {
+      const finish = action('סיום סיבוב', result);
+      demo.replaceChildren(finish);
+      finish.focus();
+    }
+
+    function map() {
+      const heading = document.createElement('h1');
+      heading.className = 'demo-map';
+      heading.textContent = 'העיר שלי';
+      const play = action('שחק', start);
+      demo.replaceChildren(heading, play);
+      play.focus();
+    }
+
+    result();
+  </script>
+</body>
+</html>
