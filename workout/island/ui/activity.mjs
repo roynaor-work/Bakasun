@@ -2,6 +2,9 @@ import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-37';
 import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-37';
 import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-37';
 import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-37';
+import {copyForHebrew} from './readable/runtime.mjs?v=island-v2-20261107-37';
+/** ?hebrewCopy=1 (v25.14, design/readable-hebrew-v1): the shorter wording for a few literal labels; without the flag the fallback itself. */
+const readableCopy=(key,fallback)=>copyForHebrew(key,fallback,{lang:globalThis.document?.documentElement?.lang,search:globalThis.location?.search||''});
 import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-37';
 import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-37';
 import {hangarAction} from '../activity/hangar.mjs?v=island-v2-20261107-37';
@@ -154,7 +157,7 @@ export class ActivityInterface {
   menu() {
     const dialog=this.modal('minigame.title','minigame.subtitle');dialog.dataset.gameLibrary='true';
     const heading=dialog.querySelector?.('h2'),subtitle=dialog.querySelector?.('.modal-subtitle');
-    if(heading)heading.textContent='משחקי העיר';if(subtitle)subtitle.textContent='בחרו משחק כדי להתחיל.';
+    if(heading)heading.textContent='משחקי העיר';if(subtitle)subtitle.textContent=readableCopy('chooseGame','בחרו משחק כדי להתחיל.');
     const cards=el('div','adventure-game-grid');cards.setAttribute('aria-label','משחקי העיר');
     // The newest game leads the list with a badge, so a phone shows it without scrolling.
     const games=this.enabledGames(),ordered=[...games.filter(g=>gameArtwork(g.id).isNew),...games.filter(g=>!gameArtwork(g.id).isNew)];
@@ -177,10 +180,10 @@ export class ActivityInterface {
     if(opening){const card=el('div','island-kit ik-opening ik-enter');card.dataset.scene=id;opening.onerror=()=>{card.replaceWith(gameEmblem(id));};card.append(opening);hero.append(card);}else hero.append(gameEmblem(id));
     hero.append(el('p','adventure-game-category',art.category));dialog.append(hero);
     const actions=el('div','adventure-home-actions');
-    actions.append(kitPrimary(this.playButton(id,'game-play',()=>this.stages(id))),button('איך לשחק','game-help',()=>this.intro(id)),button('שדרוגים','equipment-shop',()=>this.gameUpgrades(id)));
+    actions.append(kitPrimary(this.playButton(id,'game-play',()=>this.stages(id))),button(readableCopy('help','איך לשחק'),'game-help',()=>this.intro(id)),button('שדרוגים','equipment-shop',()=>this.gameUpgrades(id)));
     if(howToOn()&&hasHowTo(id))actions.append(this.howToReplay(id));
     if(id==='fireRescue')fireBonusHome(this,actions); // 13/11/2026 fire v23: water targets and inside the building (`?fireTargets=0`, `?fireInterior=0`)
-    dialog.append(actions,button('כל המשחקים','game-library-back',()=>this.menu(),'adventure-back'));
+    dialog.append(actions,button(readableCopy('library','כל המשחקים'),'game-library-back',()=>this.menu(),'adventure-back'));
   }
   gameUpgrades(id){
     if(id==='islandRacing'&&this.racingLeagueOnly())return this.racingLeagueScreen('shop');
@@ -352,6 +355,8 @@ export class ActivityInterface {
       this.activity.instructions(id);
       this.launch(id,eventId,stage,undefined,rescue);
     });
+    // ?hebrewCopy=1: "מתחילים" on the opening button only when it starts the game (a locked or stage-choosing button keeps its own text)
+    const startCopy=readableCopy('start',null);if(startCopy&&play.textContent===this.t('minigame.play'))play.textContent=startCopy;
     const again=button(this.t('minigame.helpAgain'),'game-help-again',()=>this.narrateHelp(id,rescue));
     // The illustrated guide shows the ski race; the three-lane runner has its own written help.
     const runnerIntro=id==='alpineRush'&&!rescue?.alpineLeague&&alpineRunnerEnabled();

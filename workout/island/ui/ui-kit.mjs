@@ -1,6 +1,7 @@
 /** Island UI Kit v2 (design/ui-kit-v2) as small DOM helpers for the game menu, opening and result screens.
  * Display only: values (stars, score, outcome) come from the game; nothing here computes rewards. Every image is
  * decorative (alt="") and hides itself if its file fails, so a missing asset leaves the earlier look. */
+import {hebrewCopy} from './readable/hebrew-copy.mjs?v=island-v2-20261107-37';
 const KIT = new URL('../design/ui-kit-v2/', import.meta.url);
 export const KIT_GAMES = Object.freeze(['soccer', 'tennis', 'streetSlam', 'alpineRush', 'islandRacing', 'navalDuel', 'fireRescue', 'alienDefense', 'boarDefense']);
 export const hasKit = id => KIT_GAMES.includes(id);
@@ -32,6 +33,8 @@ export function kitRating(stars, {max = 3, label = '', size = 56, animate = fals
 export const kitStarsInline = (stars, max = 3) => { const r = kitRating(stars, {max, size: 16}); r.classList.add('ik-rating-inline'); return r; };
 /** Replaces a button's trailing emoji/star text: `<span>label</span> [lock icon | stars]`. Accessible name stays on the button. */
 export function kitStageLabel(node, text, {locked = false, stars = 0, done = false} = {}) {
+  // ?readable=1 (v25.14): the word "נעול" next to the lock icon (readable.css shows the attribute); the accessible name stays as it was
+  if (locked && new URLSearchParams(globalThis.location?.search || '').get('readable') === '1') node.dataset.islandReadableStatus = hebrewCopy.locked;
   const label = document.createElement('span'); label.className = 'ik-stage-label'; label.textContent = text; node.replaceChildren(label);
   if (locked) node.append(kitIcon('lock', 18, 'ik-icon ik-lock')); else if (done) node.append(kitIcon('check', 18, 'ik-icon ik-check')); else if (stars !== null) node.append(kitStarsInline(stars));
   return node;

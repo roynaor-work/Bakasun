@@ -4,6 +4,7 @@ import './view/learning-buildings.mjs?v=island-v2-20261107-37';
 import {LearningInterface} from './learning/interface.mjs?v=island-v2-20261107-37';
 import {DATA_VERSION,dataURL} from './release.mjs?v=island-v2-20261107-37';
 import {createTranslator} from './ui/translate.mjs?v=island-v2-20261107-37';
+import {installReadable, withHebrewCopy} from './ui/readable/runtime.mjs?v=island-v2-20261107-37';
 import { loadData } from './engine/load-data.mjs?v=island-v2-20261107-37';
 import { createEngine } from './engine/engine.mjs?v=island-v2-20261107-37';
 import { IslandView } from './view/island-view.mjs?v=island-v2-20261107-37';
@@ -36,7 +37,11 @@ const strings = await fetch(dataURL('./data/strings.he.json')).then(r => {
 if (new URLSearchParams(location.search).get('strings') === 'v246') {
   try { Object.assign(strings, await fetch(dataURL('./data/strings.he.v246.json')).then(r => r.ok ? r.json() : {})); } catch {}
 }
-let t = createTranslator(strings);
+// ?readable=1 (v25.14, design/readable-hebrew-v1): 16 px text, 48 px targets and visible states in the island's screens; ?hebrewCopy=1: shorter
+// Hebrew wording for 13 catalog keys. Each flag works alone; without them the strings object is passed through untouched and no stylesheet is added.
+const readableFlags = { lang: document.documentElement.lang, search: location.search };
+installReadable({ document, search: readableFlags.search });
+let t = createTranslator(withHebrewCopy(strings, readableFlags));
 document.title = t('app.title');
 const root = document.querySelector('#interface');
 root.textContent = t('app.loading');
@@ -54,7 +59,7 @@ try {
   const [data, missionsModule, cityProgress] = await Promise.all([loadData(), missions, progression]);
   let createCityMissions;
   try { createCityMissions = missionsModule?.loadCityMissions(); } catch (error) { console.warn(error); }
-  if (createCityMissions || cityProgress) t = createTranslator({...strings, ...(createCityMissions ? missionsModule.missionStrings : {}), ...cityProgress?.progressStrings});
+  if (createCityMissions || cityProgress) t = createTranslator(withHebrewCopy({...strings, ...(createCityMissions ? missionsModule.missionStrings : {}), ...cityProgress?.progressStrings}, readableFlags));
   cityProgress?.prepareCityProgressData(data);
   let storage;
   try { storage = window.localStorage; } catch { storage = { getItem() { throw new Error('storage'); }, setItem() { throw new Error('storage'); } }; }
