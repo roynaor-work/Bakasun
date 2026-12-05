@@ -1,0 +1,875 @@
+{
+  "rootWorker": {
+    "name": "bakasun-v61",
+    "files": 144,
+    "bytes": 1688942
+  },
+  "manifests": {
+    "shell": {
+      "files": 785,
+      "bytes": 12033994
+    },
+    "core": {
+      "files": 141,
+      "bytes": 5919246
+    },
+    "shellAndCore": {
+      "files": 926,
+      "bytes": 17953240
+    },
+    "games": {
+      "files": 2042,
+      "bytes": 105598903
+    },
+    "all": {
+      "files": 2964,
+      "bytes": 121481715
+    },
+    "manifestFileBytes": 380016,
+    "bodyWithWasmExcluded": {
+      "files": 2963,
+      "bytes": 121289295
+    },
+    "unlistedShellPaths": [],
+    "lengths": []
+  },
+  "assets": {
+    "files": 2283,
+    "bytes": 113620236
+  },
+  "listedAssetTypes": {
+    "font": {
+      "files": 0,
+      "bytes": 0
+    },
+    "model": {
+      "files": 634,
+      "bytes": 63103924
+    },
+    "audio": {
+      "files": 259,
+      "bytes": 4745009
+    },
+    "video": {
+      "files": 1,
+      "bytes": 150033
+    },
+    "texture": {
+      "files": 82,
+      "bytes": 5603722
+    },
+    "image": {
+      "files": 1126,
+      "bytes": 10660212
+    }
+  },
+  "groups": {
+    "soccer": {
+      "files": 167,
+      "bytes": 25842673,
+      "inventory": {
+        "files": 132,
+        "bytes": 11744429
+      },
+      "exclusive": {
+        "files": 133,
+        "bytes": 21670246
+      }
+    },
+    "hoops": {
+      "files": 201,
+      "bytes": 28803711,
+      "inventory": {
+        "files": 148,
+        "bytes": 21390497
+      },
+      "exclusive": {
+        "files": 166,
+        "bytes": 26032127
+      }
+    },
+    "alpine": {
+      "files": 88,
+      "bytes": 8365260,
+      "inventory": {
+        "files": 68,
+        "bytes": 5394786
+      },
+      "exclusive": {
+        "files": 76,
+        "bytes": 7857273
+      }
+    },
+    "alpineLeague": {
+      "files": 56,
+      "bytes": 736052,
+      "inventory": {
+        "files": 56,
+        "bytes": 736052
+      },
+      "exclusive": {
+        "files": 56,
+        "bytes": 736052
+      }
+    },
+    "alpineRunner": {
+      "files": 164,
+      "bytes": 5040484,
+      "inventory": {
+        "files": 163,
+        "bytes": 5012855
+      },
+      "exclusive": {
+        "files": 164,
+        "bytes": 5040484
+      }
+    },
+    "tennis": {
+      "files": 121,
+      "bytes": 5759252,
+      "inventory": {
+        "files": 112,
+        "bytes": 4496851
+      },
+      "exclusive": {
+        "files": 117,
+        "bytes": 3735836
+      }
+    },
+    "racing": {
+      "files": 245,
+      "bytes": 11023737,
+      "inventory": {
+        "files": 244,
+        "bytes": 10958899
+      },
+      "exclusive": {
+        "files": 245,
+        "bytes": 11023737
+      }
+    },
+    "naval": {
+      "files": 27,
+      "bytes": 2142693,
+      "inventory": {
+        "files": 27,
+        "bytes": 2142693
+      },
+      "exclusive": {
+        "files": 27,
+        "bytes": 2142693
+      }
+    },
+    "boar": {
+      "files": 24,
+      "bytes": 751665,
+      "inventory": {
+        "files": 24,
+        "bytes": 751665
+      },
+      "exclusive": {
+        "files": 24,
+        "bytes": 751665
+      }
+    },
+    "fire": {
+      "files": 110,
+      "bytes": 8159390,
+      "inventory": {
+        "files": 109,
+        "bytes": 8139205
+      },
+      "exclusive": {
+        "files": 110,
+        "bytes": 8159390
+      }
+    },
+    "alien": {
+      "files": 26,
+      "bytes": 395718,
+      "inventory": {
+        "files": 26,
+        "bytes": 395718
+      },
+      "exclusive": {
+        "files": 26,
+        "bytes": 395718
+      }
+    },
+    "city": {
+      "files": 795,
+      "bytes": 8248301,
+      "inventory": {
+        "files": 791,
+        "bytes": 7942112
+      },
+      "exclusive": {
+        "files": 795,
+        "bytes": 8248301
+      }
+    },
+    "catch": {
+      "files": 66,
+      "bytes": 5261257,
+      "inventory": {
+        "files": 66,
+        "bytes": 5261257
+      },
+      "exclusive": {
+        "files": 64,
+        "bytes": 3490001
+      }
+    }
+  },
+  "indexedScreens": {
+    "hub": {
+      "files": 16,
+      "bytes": 5374935,
+      "missing": []
+    },
+    "alpineRush": {
+      "files": 62,
+      "bytes": 2005394,
+      "missing": []
+    },
+    "tennis": {
+      "files": 44,
+      "bytes": 3422917,
+      "missing": []
+    },
+    "islandRacing": {
+      "files": 119,
+      "bytes": 9816079,
+      "missing": []
+    },
+    "navalDuel": {
+      "files": 21,
+      "bytes": 1898003,
+      "missing": []
+    },
+    "boarDefense": {
+      "files": 3,
+      "bytes": 9889,
+      "missing": []
+    },
+    "fireRescue": {
+      "files": 31,
+      "bytes": 4790511,
+      "missing": []
+    },
+    "alienDefense": {
+      "files": 40,
+      "bytes": 2553879,
+      "missing": []
+    },
+    "catchCriminal": {
+      "files": 53,
+      "bytes": 5146195,
+      "missing": []
+    },
+    "soccer": {
+      "files": 92,
+      "bytes": 4806881,
+      "missing": []
+    },
+    "soccer:partial": {
+      "files": 91,
+      "bytes": 4806523,
+      "missing": []
+    },
+    "streetSlam:partial": {
+      "files": 60,
+      "bytes": 4028840,
+      "missing": []
+    }
+  },
+  "inferredScreens": {
+    "splash": {
+      "files": 1,
+      "bytes": 150033
+    },
+    "city-map": {
+      "files": 168,
+      "bytes": 15299608
+    },
+    "game-instructions": {
+      "files": 43,
+      "bytes": 266555
+    },
+    "game-transitions": {
+      "files": 2,
+      "bytes": 7242
+    },
+    "game-hud": {
+      "files": 10,
+      "bytes": 3362
+    },
+    "learning": {
+      "files": 600,
+      "bytes": 2579342
+    },
+    "progress-board": {
+      "files": 29,
+      "bytes": 45706
+    },
+    "sticker-album": {
+      "files": 66,
+      "bytes": 192861
+    },
+    "wardrobe": {
+      "files": 38,
+      "bytes": 21187
+    },
+    "upgrade-offer": {
+      "files": 22,
+      "bytes": 11701
+    }
+  },
+  "duplicateGroups": 0,
+  "duplicateBytes": 0,
+  "largestDuplicates": [],
+  "embeddedImages": 360,
+  "embeddedBytes": 20570312,
+  "top20": [
+    {
+      "path": "assets/alpine-rush/athlete.glb",
+      "kind": "model",
+      "bytes": 1674140,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/kid-full.glb",
+      "kind": "model",
+      "bytes": 1473368,
+      "listedBytes": 1473368,
+      "core": false,
+      "shell": false,
+      "games": [
+        "soccer",
+        "tennis"
+      ],
+      "screens": [
+        "hub",
+        "tennis"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/racing/sport-coupe.glb",
+      "kind": "model",
+      "bytes": 1301692,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [
+        "islandRacing"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/athlete/athlete.glb",
+      "kind": "model",
+      "bytes": 1280272,
+      "listedBytes": 1280272,
+      "core": false,
+      "shell": false,
+      "games": [
+        "soccer",
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/adult-man-rigged-512.glb",
+      "kind": "model",
+      "bytes": 1218676,
+      "listedBytes": 1218676,
+      "core": true,
+      "shell": false,
+      "games": [
+        "catch"
+      ],
+      "screens": [
+        "catchCriminal",
+        "hub"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/firefighter-rigged-512.glb",
+      "kind": "model",
+      "bytes": 1164892,
+      "listedBytes": 1164892,
+      "core": false,
+      "shell": false,
+      "games": [
+        "fire"
+      ],
+      "screens": [
+        "fireRescue"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "design/hoops-v5/models/crowd.glb",
+      "kind": "model",
+      "bytes": 1029776,
+      "listedBytes": 1029776,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [
+        "streetSlam:partial"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/sf.glb",
+      "kind": "model",
+      "bytes": 997104,
+      "listedBytes": 997104,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/sg.glb",
+      "kind": "model",
+      "bytes": 989664,
+      "listedBytes": 989664,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/pf.glb",
+      "kind": "model",
+      "bytes": 975308,
+      "listedBytes": 975308,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/pg.glb",
+      "kind": "model",
+      "bytes": 972668,
+      "listedBytes": 972668,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/c.glb",
+      "kind": "model",
+      "bytes": 970800,
+      "listedBytes": 970800,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/hoops-forward.glb",
+      "kind": "model",
+      "bytes": 947776,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/hoops-wing.glb",
+      "kind": "model",
+      "bytes": 907864,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/hoops-big.glb",
+      "kind": "model",
+      "bytes": 900632,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/hoops-guard.glb",
+      "kind": "model",
+      "bytes": 864676,
+      "listedBytes": null,
+      "core": false,
+      "shell": false,
+      "games": [],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/racing-pit-seq-v2/pit-actions.glb",
+      "kind": "model",
+      "bytes": 825412,
+      "listedBytes": 825412,
+      "core": false,
+      "shell": false,
+      "games": [
+        "racing"
+      ],
+      "screens": [
+        "islandRacing"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male.glb",
+      "kind": "model",
+      "bytes": 794424,
+      "listedBytes": 794424,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male-lod1.glb",
+      "kind": "model",
+      "bytes": 753016,
+      "listedBytes": 753016,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male-lod2.glb",
+      "kind": "model",
+      "bytes": 722028,
+      "listedBytes": 722028,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    }
+  ],
+  "top20Offline": [
+    {
+      "path": "assets/kid-full.glb",
+      "kind": "model",
+      "bytes": 1473368,
+      "listedBytes": 1473368,
+      "core": false,
+      "shell": false,
+      "games": [
+        "soccer",
+        "tennis"
+      ],
+      "screens": [
+        "hub",
+        "tennis"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/athlete/athlete.glb",
+      "kind": "model",
+      "bytes": 1280272,
+      "listedBytes": 1280272,
+      "core": false,
+      "shell": false,
+      "games": [
+        "soccer",
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/adult-man-rigged-512.glb",
+      "kind": "model",
+      "bytes": 1218676,
+      "listedBytes": 1218676,
+      "core": true,
+      "shell": false,
+      "games": [
+        "catch"
+      ],
+      "screens": [
+        "catchCriminal",
+        "hub"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/models/firefighter-rigged-512.glb",
+      "kind": "model",
+      "bytes": 1164892,
+      "listedBytes": 1164892,
+      "core": false,
+      "shell": false,
+      "games": [
+        "fire"
+      ],
+      "screens": [
+        "fireRescue"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "design/hoops-v5/models/crowd.glb",
+      "kind": "model",
+      "bytes": 1029776,
+      "listedBytes": 1029776,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [
+        "streetSlam:partial"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/sf.glb",
+      "kind": "model",
+      "bytes": 997104,
+      "listedBytes": 997104,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/sg.glb",
+      "kind": "model",
+      "bytes": 989664,
+      "listedBytes": 989664,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/pf.glb",
+      "kind": "model",
+      "bytes": 975308,
+      "listedBytes": 975308,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/pg.glb",
+      "kind": "model",
+      "bytes": 972668,
+      "listedBytes": 972668,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v7/c.glb",
+      "kind": "model",
+      "bytes": 970800,
+      "listedBytes": 970800,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/racing-pit-seq-v2/pit-actions.glb",
+      "kind": "model",
+      "bytes": 825412,
+      "listedBytes": 825412,
+      "core": false,
+      "shell": false,
+      "games": [
+        "racing"
+      ],
+      "screens": [
+        "islandRacing"
+      ],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male.glb",
+      "kind": "model",
+      "bytes": 794424,
+      "listedBytes": 794424,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male-lod1.glb",
+      "kind": "model",
+      "bytes": 753016,
+      "listedBytes": 753016,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/alpine-v7/characters/ski-male-lod2.glb",
+      "kind": "model",
+      "bytes": 722028,
+      "listedBytes": 722028,
+      "core": false,
+      "shell": false,
+      "games": [
+        "alpine"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-tall/guard.glb",
+      "kind": "model",
+      "bytes": 699620,
+      "listedBytes": 699620,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-tall/wing.glb",
+      "kind": "model",
+      "bytes": 699616,
+      "listedBytes": 699616,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-tall/center.glb",
+      "kind": "model",
+      "bytes": 699612,
+      "listedBytes": 699612,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/fire-levels-v1/interiors/building-floors.glb",
+      "kind": "model",
+      "bytes": 687560,
+      "listedBytes": 687560,
+      "core": false,
+      "shell": false,
+      "games": [
+        "fire"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v241/body/models/wing.glb",
+      "kind": "model",
+      "bytes": 612272,
+      "listedBytes": 612272,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    },
+    {
+      "path": "assets/hoops-v241/body/models/center.glb",
+      "kind": "model",
+      "bytes": 612268,
+      "listedBytes": 612268,
+      "core": false,
+      "shell": false,
+      "games": [
+        "hoops"
+      ],
+      "screens": [],
+      "candidates": []
+    }
+  ]
+}
