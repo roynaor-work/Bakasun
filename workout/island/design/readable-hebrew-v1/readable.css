@@ -1,0 +1,49 @@
+html[data-island-readable="1"] :is(.modal.modal, .game-screen, .offline-panel) {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+html[data-island-readable="1"] :is(.modal.modal, .game-screen) :is(
+  .modal-subtitle, .adventure-game-category, .adventure-new,
+  .offline-status, .offline-version, .offline-games, .load-report,
+  p, small, li, label, input, select, summary, button
+) {
+  font-size: max(14px, 1em);
+  line-height: 1.35;
+}
+
+html[data-island-readable="1"] :is(.modal.modal, .game-screen) :is(
+  button, summary, a[href], [role="button"]
+) {
+  box-sizing: border-box;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+}
+
+html[data-island-readable="1"] :is(.modal.modal, .game-screen) :focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+html[data-island-readable="1"] .modal.modal :is(
+  .modal-subtitle, .offline-status, .offline-version, .offline-games, .load-report
+) {
+  background: #112c36;
+  color: #fffdf2;
+  opacity: 1;
+  border-radius: 5px;
+  padding-inline: 5px;
+}
+
+html[data-island-readable="1"] [data-island-readable-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  background: #112c36;
+  color: #fffdf2;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding-inline: .35em;
+  font: 700 14px/1.35 system-ui, sans-serif;
+}
