@@ -1,30 +1,30 @@
-import {installCity} from './city-runtime.mjs?v=island-v2-20261107-36';
-import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-36';
-import {openStagesOn,morningLearningOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-36';
-import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-36';
-import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-36';
-import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-36';
-import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-36';
-import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-36';
-import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-36';
-import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-36';
-import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-36';
-import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-36';
-import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-36';
-import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-36';
-import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-36';
-import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-36';
-import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-36';
-import { createRegistry } from './registry.mjs?v=island-v2-20261107-36';
-import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-36';
-import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-36';
-import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-36';
-import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld, STORAGE_KEY } from './persistence.mjs?v=island-v2-20261107-36';
-import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-36';
-import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-36';
-import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-36';
-import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-36';
-import {adaptiveSlot} from '../minigames/adaptive-ease.mjs?v=island-v2-20261107-36';
+import {installCity} from './city-runtime.mjs?v=island-v2-20261107-37';
+import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-37';
+import {openStagesOn,morningLearningOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-37';
+import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-37';
+import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-37';
+import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-37';
+import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-37';
+import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-37';
+import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-37';
+import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-37';
+import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-37';
+import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-37';
+import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-37';
+import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-37';
+import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-37';
+import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-37';
+import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-37';
+import { createRegistry } from './registry.mjs?v=island-v2-20261107-37';
+import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-37';
+import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-37';
+import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-37';
+import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld, STORAGE_KEY } from './persistence.mjs?v=island-v2-20261107-37';
+import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-37';
+import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-37';
+import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-37';
+import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-37';
+import {adaptiveSlot} from '../minigames/adaptive-ease.mjs?v=island-v2-20261107-37';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
@@ -478,7 +478,7 @@ export function createEngine(data, options = {}) {
     if (activeMinigame) return { ok: false, reason: 'reason.gameBusy' };
     const available=gameAvailability(state,config,id);
     if(available&&!available.ok)return available;
-    const customAvailable=openStagesOn()?null:minigame.availability?.(state);
+    const customAvailable=openStagesOn()||context.simpleCity?null:minigame.availability?.(state);   // simple city: the map's policy above already decided
     if(customAvailable&&!customAvailable.ok)return customAvailable;
     if (!engine.canPlay()) return { ok: false, reason: 'reason.playTime' };
     // A league race picks its own circuit from the season, so it neither needs nor changes the regular stage progress.
@@ -502,11 +502,13 @@ export function createEngine(data, options = {}) {
     const ctx = { ...context, level:stage, state, engine, canPlay: () => engine.canPlay(), spendPlayTime: minutes => engine.spendPlayTime(minutes) };
     if(fireBonus){ctx.fireMode=fireBonus.mode;ctx.fireBonusLevel=fireBonus.level;}else{delete ctx.fireMode;delete ctx.fireBonusLevel;}
     if(id==='tennis')ctx.difficulty=state.tennisDifficulty;
+    // simple city (`?simpleCity=1`): a session-only easy preset; the adult's saved tennis level and the hoops club settings are not changed
+    if(id==='tennis'&&context.simpleCity&&Object.hasOwn(config.minigames.tennis.difficulties,context.simpleDifficulty))ctx.difficulty=context.simpleDifficulty;
     if(leagueRun){ctx.league=leagueRun;ctx.equipment=leagueRun.equipment;}
     else delete ctx.league;
     if(alpineRun){ctx.alpineLeague=alpineRun;ctx.equipment=alpineRun.equipment;ctx.power=1;}
     else delete ctx.alpineLeague;
-    if(id==='streetSlam'){ctx.hoops=clone(state.hoops);const g=hoopsNextGame(state.hoops);ctx.hoopsGame=g?{id:g.id,home:g.home,away:g.away,round:g.round}:null;}
+    if(id==='streetSlam'){ctx.hoops=clone(state.hoops);if(context.simpleCity&&ctx.hoops&&['easy','normal','hard'].includes(context.simpleDifficulty))ctx.hoops.difficulty=context.simpleDifficulty;const g=hoopsNextGame(state.hoops);ctx.hoopsGame=g?{id:g.id,home:g.home,away:g.away,round:g.round}:null;}
     if(id==='soccer'){if(ctx.drill&&!['targets','penalties','cones'].includes(ctx.drill))return {ok:false,reason:'reason.invalid'};ctx.difficulty=state.soccerCard.difficulty;ctx.soccerCard=clone(state.soccerCard);ctx.role=state.soccerRoster.role;
       // League ladder (29/10/2026): the match number decides the difficulty, the child always plays in the field.
       const league=leagueMatch(data.config.minigames.soccer,ctx.level);if(league.leagues&&!ctx.drill){if(ctx.level>league.total)ctx.level=league.total;ctx.difficulty=league.difficulty;ctx.role='field';}}

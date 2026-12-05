@@ -1,5 +1,5 @@
-import {DATA_VERSION} from '../release.mjs?v=island-v2-20261107-36';
-import { pinBoarResults } from '../ui/kid-ux-result.mjs?v=island-v2-20261107-36';
+import {DATA_VERSION} from '../release.mjs?v=island-v2-20261107-37';
+import { pinBoarResults } from '../ui/kid-ux-result.mjs?v=island-v2-20261107-37';
 
 /** A local frame preserves the original game's CSS, Three.js and campaign.
  * The island still owns fullscreen, Back, visibility, pause, mute and exit. */
@@ -65,6 +65,8 @@ export function runBoarSession(ctx) {
     // Adaptive ease (`?adaptiveEase=1` only): each stage attempt in the frame takes one enemy hit-point scale from the island and reports back.
     if(ctx.adaptive)bridge.adaptiveStart=base=>ctx.adaptive.raw(base);
     bridge.setPaused(paused);syncSound();if(!paused)frame.contentWindow.focus();
+    // simple city (`?simpleCity=1`): straight into the next wave of the frame's own campaign save (no home or stage picker); garage and buying stay for adults
+    if(ctx.simpleCity)bridge.startCampaign?.();
   });
   listen(frame,'error',failed);
   const toggle=ctx.dialog.querySelector('.sound-toggle');

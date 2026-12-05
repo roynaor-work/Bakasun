@@ -15,15 +15,16 @@ import {createAthleteMaterials,athleteSources} from './soccer-athlete.mjs';
 import {decodeTallPack,buildTallClips,TALL_PROFILES,TALL_REQUIRED,tallEnabled} from './hoops-tall.mjs';
 import {loadV8Motion,buildV8Clips,v8MotionEnabled} from './hoops-v8-motion.mjs';
 import {athletesEnabled,unifyTallPack} from './athletes-gait.mjs';
-import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22HairFor,v22SkinFor,V22_MAP,V22_LEG_RATIO,V22_BODIES} from './athlete-body-v22.mjs?v=island-v2-20261107-36';
-import {decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-36';
-import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-36';
+import {athleteBodyV22Enabled,loadAthleteV22,createAthleteV22Instance,v22HairFor,v22SkinFor,V22_MAP,V22_LEG_RATIO,V22_BODIES} from './athlete-body-v22.mjs?v=island-v2-20261107-37';
+import {decorateAthleteV2} from './athlete-body-v2.mjs?v=island-v2-20261107-37';
+import {athleteV3Enabled,loadAthleteV3,createAthleteV3Instance} from './athlete-body-v3.mjs?v=island-v2-20261107-37';
 import {kitsV1Enabled,loadKitsV1Bodies,createKitsV1Wardrobe} from './kits-v1.mjs';
-import {loadHoopsBodyV2,HOOPS_V2_BODY_SHAPES} from './hoops-body-v2.mjs?v=island-v2-20261107-36';
-import {hoopsBodyV2Enabled,hoopsMotionV13Enabled} from './hoops-v241.mjs?v=island-v2-20261107-36';
+import {kitsRoute} from './kits-v2.mjs?v=island-v2-20261107-37';
+import {loadHoopsBodyV2,HOOPS_V2_BODY_SHAPES} from './hoops-body-v2.mjs?v=island-v2-20261107-37';
+import {hoopsBodyV2Enabled,hoopsMotionV13Enabled} from './hoops-v241.mjs?v=island-v2-20261107-37';
 import {stopClipsEnabled,stopClipsMode,loadStopClips} from './hoops-stop-clips.mjs';
-import {hoopsLookEnabled,cullBodyGeometry,applyHoopsLook,hoopsLookKit} from './hoops-look-v249.mjs?v=island-v2-20261107-36';
-import {v13Url,prepareV13,alignSharedV12,hoopsV13Gaits,V13_USE} from './hoops-motion-v13.mjs?v=island-v2-20261107-36';
+import {hoopsLookEnabled,cullBodyGeometry,applyHoopsLook,hoopsLookKit} from './hoops-look-v249.mjs?v=island-v2-20261107-37';
+import {v13Url,prepareV13,alignSharedV12,hoopsV13Gaits,V13_USE} from './hoops-motion-v13.mjs?v=island-v2-20261107-37';
 
 /** The athlete body is used when the tall library is on and the flag does not say otherwise. */
 export function hoopsAthleteEnabled(cfg,params,quality=2){return athleteBodyEnabled(params?.toString?.()?'?'+params.toString():'')&&tallEnabled(cfg,params,quality);}
@@ -103,7 +104,7 @@ export async function loadAthleteHoops(cfg,base,onProgress,{params,onFallback}={
   // v24.1: the athlete-body-v2 guard / wing / centre first (hands, number on the back and shorts; same rig as v22), the v22 bodies if they fail
   // v3 (athlete-body-v3.mjs, 28/11, `?athleteV3=0` keeps the previous bodies): the new basketball body (jersey, long shorts, sneakers, face, hands); a failure keeps the v2 / v22 bodies
   // kits v1 (kits-v1.mjs, `?kitsV1=1` only): the kits pack's body (v3 family, atlas coordinates on the clothes); a failure keeps the chain below
-  if(kitsV1Enabled(search)){try{v22=await loadKitsV1Bodies(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('kits-v1',error);}}
+  if(kitsV1Enabled(search)&&kitsRoute(search)!=='v2'){try{v22=await loadKitsV1Bodies(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('kits-v1',error);}}
   if(!v22&&athleteV3Enabled(search)){try{v22=await loadAthleteV3(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}catch(error){v22=null;onFallback?.('athlete-body-v3',error);}}
   if(!v22&&hoopsBodyV2Enabled(search)){try{v22=await loadHoopsBodyV2({T:THREE,GLTFLoader,load:(l,url)=>loadHoopsGLTF(l,url)});}catch(error){v22=null;onFallback?.('athlete-body-v2',error);}}
   if(!v22)try{v22=await loadAthleteV22(url=>loadHoopsGLTF(loader,url),{T:THREE,bodies:TALL_PROFILES});}

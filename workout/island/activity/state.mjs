@@ -1,6 +1,6 @@
-import {initialAlienUpgrades,validAlienUpgrades} from './alien-upgrades.mjs?v=island-v2-20261107-36';
-import {initialEquipment,validEquipment} from './equipment.mjs?v=island-v2-20261107-36';
-import {initialProgress,validProgress,applyStarEquipment} from './progress.mjs?v=island-v2-20261107-36';
+import {initialAlienUpgrades,validAlienUpgrades} from './alien-upgrades.mjs?v=island-v2-20261107-37';
+import {initialEquipment,validEquipment} from './equipment.mjs?v=island-v2-20261107-37';
+import {initialProgress,validProgress,applyStarEquipment} from './progress.mjs?v=island-v2-20261107-37';
 const object = value => value && typeof value==='object' && !Array.isArray(value);
 const count = value => Number.isSafeInteger(value) && value>=0;
 const time = value => Number.isFinite(value) && value>=0;

@@ -1,3 +1,4 @@
+import {createGaitLayer, hoopsPlanPlayer} from './gait-v2.mjs?v=island-v2-20261107-37';
 /** Island Pro Basketball — the tall bodies and the v9 motion library (Codex packages hoops-tall-v1 and hoops-motion-v9, 08/11).
  * Three bodies (guard 1.88, wing 1.98, centre 2.08 m, 18 bones, 6.2K triangles, one draw call each after the merge) and the 83 authored clips of
  * the v9 library, played by a motion state machine of its own: gaits by speed with the authored reference speed of every gait, the dribble with
@@ -328,6 +329,8 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
  let blender=null,mbPrev=null,mbBegin=null;
  if(assets.motionBlend){try{blender=createMotionBlender(canonicalBones(root));}catch{blender=null;}}
  if(blender)av.motionBlend=blender;
+ const gait=assets.gaitV2?createGaitLayer(THREE,root):null;
+ if(gait)av.gaitV2=gait;
  av.pose=function(p,ctx={},dt){
   if(!(dt>0))return;dt=Math.min(.05,dt);
   guard.observe(p);st.guardLocked=guard.locked;
@@ -340,7 +343,7 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
   const feet250=assets.feet250&&assets.unified?{...assets.feet250,yaw:heading.yaw,following:heading.following}:null;
   const SCa=assets.stopClips&&assets.stopClips.scale?{meta:assets.stopClips.meta,mode:assets.stopClips.mode,scale:assets.stopClips.scale[profile]}:null;
   if(SCa&&p.stop&&!p.hasBall){if(!st.stopClip){const v=pickStopVariant(SCa.meta,p.stop.v0,SCa.scale,p.stop.Ts);st.stopClip={id:v.id,duration:dur(v.id)};}}else st.stopClip=null;
-  let plan=chooseTallMotion(pack,p,{...ctx,stopClips:SCa,catching,feet250,v8pack:assets.v8,v8s,dt,gaits13:assets.gaits13?.[profile]||null,fakeV13:assets.fakeV13!==false},st);
+  let plan=chooseTallMotion(pack,gait?hoopsPlanPlayer(p,ctx.gaitLive):p,{...ctx,stopClips:SCa,catching,feet250,v8pack:assets.v8,v8s,dt,gaits13:assets.gaits13?.[profile]||null,fakeV13:assets.fakeV13!==false},st);
   // v25.0 feet: a moving loop is kept for `dwell` seconds before another moving loop may replace it (measured: a clip change every 0.46 s per
   // player, most of them dragging the planted foot); a stop, an act or a change of ball possession switches at once
   if(feet250&&plan.kind==='loop'){const sp=Math.hypot(p.vx||0,p.vz||0);
@@ -392,8 +395,10 @@ export function createAvatarTall(assets,card,teamLook,opts={}){
   av._lean=(av._lean||0)+(clamp(accel*.01+Math.min(.05,sp*.008),-.07,.12)-(av._lean||0))*(1-Math.exp(-dt/.12));root.rotation.x=plan.kind==='full'?0:av._lean;
   // foot contact: lock the planted sole on the floor (y 0.008, the venue floor top) after the clip, the heading, the jump and the lean.
   // A replay, a stoppage, a hidden avatar (hoops-view.mjs) or a jump of more than one frame of fast running clears the history.
-  if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
-   av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset});}
+  const gaitGround=Boolean(ctx.gaitLive&&!ownsJump&&!p.air&&p.y<.03);
+   const gaitActive=gait?.apply(p,dt,{live:gaitGround,locomotion:plan.kind==='loop'&&(plan.group==='gait'||plan.closeout),upright:gaitGround&&!p.act,floor:.008});
+   if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
+   av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!gaitActive&&!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset:reset||gaitActive});}
   // for the view: state name (the dribble code keys on "dribble"), the bounce phase, the ball track
   const mainName=layered?plan.upper:plan.clip,main=clipData(mainName),t=layered?times[upName]:plan.kind==='loop'?(plan.group==='gait'?gaitPhase*(main?.duration||1):times[plan.clip]):plan.t;
   dribbleSrc=null;

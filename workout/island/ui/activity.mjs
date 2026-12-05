@@ -1,46 +1,46 @@
-import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-36';
-import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-36';
-import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-36';
-import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-36';
-import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-36';
-import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-36';
-import {hangarAction} from '../activity/hangar.mjs?v=island-v2-20261107-36';
-import {hangarPreview} from './hangar-preview.mjs?v=island-v2-20261107-36';
-import {createSound} from '../minigames/sound.mjs?v=island-v2-20261107-36';
-import {soccerQuietButton} from '../minigames/soccer-v23.mjs?v=island-v2-20261107-36';
-import {gameIcon,upgradeCard} from '../minigames/icons.mjs?v=island-v2-20261107-36';
-import {availableAlienUpgrades} from '../activity/alien-upgrades.mjs?v=island-v2-20261107-36';
-import {createAmmoVisual} from '../minigames/art.mjs?v=island-v2-20261107-36';
-import {equipmentOffer} from '../activity/equipment.mjs?v=island-v2-20261107-36';
-import {racingStageFeature} from '../minigames/racing-v24-7.mjs?v=island-v2-20261107-36';
-import {gameContext} from '../minigames/context.mjs?v=island-v2-20261107-36';
-import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-36';
-import {GameNavigation,GameShell,gamePresentation} from './game-shell.mjs?v=island-v2-20261107-36';
-import {playerCard,rosterCard} from './soccer-card.mjs?v=island-v2-20261107-36';
-import {offlinePanel} from './offline-panel.mjs?v=island-v2-20261107-36';
-import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-36';
-import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-36';
-import {soccerTeam} from '../activity/soccer-team.mjs?v=island-v2-20261107-36';
-import {hoopsClubPanel,hoopsStartCard,prepareHoopsClubLayout} from './hoops-club.mjs?v=island-v2-20261107-36';
-import {watchLoading,RESCUE_GAMES} from './load-rescue.mjs?v=island-v2-20261107-36';
-import {noteManualRestart} from './load-report.mjs?v=island-v2-20261107-36';
-import {clearGameAssets} from './offline.mjs?v=island-v2-20261107-36';
-import {isLowQuality,sampleGameFps} from './device-tier.mjs?v=island-v2-20261107-36';
-import {fireBonusMap,fireBonusHome,fireBonusHeading,fireBonusResult} from './fire-bonus-ui.mjs?v=island-v2-20261107-36';
-import { kidUx } from '../kid-ux.mjs?v=island-v2-20261107-36';
-import { gameGuide, helpReplay } from './kid-ux-help.mjs?v=island-v2-20261107-36';
-import './kid-ux-library.mjs?v=island-v2-20261107-36';
-import { pinResultActions, wrapResultOffer } from './kid-ux-result.mjs?v=island-v2-20261107-36';
-import {howToOn,howToGate,markHowToSeen,howToAll,hasHowTo,showHowTo,howToButton} from './how-to.mjs?v=island-v2-20261107-36';
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-37';
+import {gameEmblem,gameArtwork} from './adventure-emblems.mjs?v=island-v2-20261107-37';
+import {quietHelpLine} from '../minigames/quiet-ui-a.mjs?v=island-v2-20261107-37';
+import {kitIntro,kitIcon,kitStageLabel,kitResultPanel,kitPrimary,kitRating} from './ui-kit.mjs?v=island-v2-20261107-37';
+import {navalUpgradePanel,ensureNavalTheme} from '../minigames/naval-upgrades.mjs?v=island-v2-20261107-37';
+import {fireCertificateBalanceEnabled} from '../activity/fire-certificates.mjs?v=island-v2-20261107-37';
+import {hangarAction} from '../activity/hangar.mjs?v=island-v2-20261107-37';
+import {hangarPreview} from './hangar-preview.mjs?v=island-v2-20261107-37';
+import {createSound} from '../minigames/sound.mjs?v=island-v2-20261107-37';
+import {soccerQuietButton} from '../minigames/soccer-v23.mjs?v=island-v2-20261107-37';
+import {gameIcon,upgradeCard} from '../minigames/icons.mjs?v=island-v2-20261107-37';
+import {availableAlienUpgrades} from '../activity/alien-upgrades.mjs?v=island-v2-20261107-37';
+import {createAmmoVisual} from '../minigames/art.mjs?v=island-v2-20261107-37';
+import {equipmentOffer} from '../activity/equipment.mjs?v=island-v2-20261107-37';
+import {racingStageFeature} from '../minigames/racing-v24-7.mjs?v=island-v2-20261107-37';
+import {gameContext} from '../minigames/context.mjs?v=island-v2-20261107-37';
+import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-37';
+import {GameNavigation,GameShell,gamePresentation} from './game-shell.mjs?v=island-v2-20261107-37';
+import {playerCard,rosterCard} from './soccer-card.mjs?v=island-v2-20261107-37';
+import {offlinePanel} from './offline-panel.mjs?v=island-v2-20261107-37';
+import {rosterCards} from '../activity/soccer-roster.mjs?v=island-v2-20261107-37';
+import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-37';
+import {soccerTeam} from '../activity/soccer-team.mjs?v=island-v2-20261107-37';
+import {hoopsClubPanel,hoopsStartCard,prepareHoopsClubLayout} from './hoops-club.mjs?v=island-v2-20261107-37';
+import {watchLoading,RESCUE_GAMES} from './load-rescue.mjs?v=island-v2-20261107-37';
+import {noteManualRestart} from './load-report.mjs?v=island-v2-20261107-37';
+import {clearGameAssets} from './offline.mjs?v=island-v2-20261107-37';
+import {isLowQuality,sampleGameFps} from './device-tier.mjs?v=island-v2-20261107-37';
+import {fireBonusMap,fireBonusHome,fireBonusHeading,fireBonusResult} from './fire-bonus-ui.mjs?v=island-v2-20261107-37';
+import { kidUx } from '../kid-ux.mjs?v=island-v2-20261107-37';
+import { gameGuide, helpReplay } from './kid-ux-help.mjs?v=island-v2-20261107-37';
+import './kid-ux-library.mjs?v=island-v2-20261107-37';
+import { pinResultActions, wrapResultOffer } from './kid-ux-result.mjs?v=island-v2-20261107-37';
+import {howToOn,howToGate,markHowToSeen,howToAll,hasHowTo,showHowTo,howToButton} from './how-to.mjs?v=island-v2-20261107-37';
 
-import {pitAutoEnabled,racingV24Flags} from '../minigames/racing-v24.mjs?v=island-v2-20261107-36';
-import {navalRadarV241,navalAirEndV241} from '../minigames/naval-v241.mjs?v=island-v2-20261107-36';
-import {navalAimV24} from '../minigames/naval-v24.mjs?v=island-v2-20261107-36';
-import {navalLockOn} from '../minigames/naval-lockon.mjs?v=island-v2-20261107-36';
-import {navalAirEnabled} from '../minigames/naval-air.mjs?v=island-v2-20261107-36';
-import {polishValue} from '../minigames/polish-flag.mjs?v=island-v2-20261107-36';
+import {pitAutoEnabled,racingV24Flags} from '../minigames/racing-v24.mjs?v=island-v2-20261107-37';
+import {navalRadarV241,navalAirEndV241} from '../minigames/naval-v241.mjs?v=island-v2-20261107-37';
+import {navalAimV24} from '../minigames/naval-v24.mjs?v=island-v2-20261107-37';
+import {navalLockOn} from '../minigames/naval-lockon.mjs?v=island-v2-20261107-37';
+import {navalAirEnabled} from '../minigames/naval-air.mjs?v=island-v2-20261107-37';
+import {polishValue} from '../minigames/polish-flag.mjs?v=island-v2-20261107-37';
 
-import {alpineRunnerEnabled,alpineRunnerGoals} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-36';
+import {alpineRunnerEnabled,alpineRunnerGoals} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-37';
 /** Phone fixes B/D (v24.3) changed the naval lock and the racing pit; `.v241` keys keep the v24.1 text for ?phoneFixB=0 / ?phoneFixD=0 (or ?phoneFixes=0). */
 const phoneFixOn=letter=>polishValue('phoneFixes')!=='0'&&polishValue('phoneFix'+letter)!=='0';
 /** One key selection for written and spoken instructions; ?reviewHelp=0 restores the v24.1 help. */
@@ -410,8 +410,8 @@ export class ActivityInterface {
   howToReplay(id){return howToButton(id,()=>{this.howToShown?.close?.();this.howToShown=showHowTo({root:this.ui.modalRoot,ids:howToAll(id),replay:true,onDone:()=>{this.howToShown=null;}});});}
   launch(id,eventId,stageNumber,drill,rescue={attempts:0,lite:false}) {
     if(id==='navalDuel')ensureNavalTheme();
-    if(this.requireBuilding(id))return;
-    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return;
+    if(this.requireBuilding(id))return {ok:false,reason:'reason.locked',redirected:Boolean(this.ui.modalRoot.children.length)};
+    if(this.howToBefore(id,eventId,stageNumber,drill,rescue))return {ok:false,reason:'howTo',redirected:true};
     // Switching from instructions must retain the event's playing state.
     this.stopHelp?.();
     this.stopHelp=null;
@@ -441,6 +441,8 @@ export class ActivityInterface {
     dialog.replaceChildren(header,status,stage,controls);
     this.ui.view.paused=true;
     const context=gameContext(this.engine,this.data.config.minigames,this.now(),id,stageNumber);
+    // simple city (`?simpleCity=1`, ui/simple-city.mjs): the session skips its own opening stop; a session-only easy preset for tennis and hoops
+    const simple=Boolean(rescue.simple);if(simple){context.simpleCity=true;if(rescue.simpleDifficulty)context.simpleDifficulty=rescue.simpleDifficulty;dialog.dataset.simpleCity='';}
     if(id==='soccer'&&drill){context.drill=drill;dialog.dataset.drill=drill;}
     if(id==='fireRescue'&&drill?.fireMode){context.fireMode=drill.fireMode;context.fireBonusLevel=drill.level;dialog.dataset.fireBonus=drill.fireMode;}
     if(id==='navalDuel')context.previousFleet=this.lastNavalFleet;
@@ -465,11 +467,11 @@ export class ActivityInterface {
         if(result.cancelled){if(!this.closing)this.ui.closeModal();return;}
         const fireCall=progressRun&&eventId&&this.engine.state.events.active?.id===eventId&&this.engine.state.events.active.typeId==='fire';
         const resolved=eventId?this.activity.resolve(eventId,result):null;
-        this.showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary);
+        this.showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary,simple);
         if(progressRun)this.onProgressResult({...progressRun,gameId:id,eventId,result,fireSummary,at:this.now(),resolvedFireEvent:Boolean(fireCall&&resolved?.ok),drillAttempts:this.data.config.minigames.soccer.training.drillAttempts,tennisDifficulty:this.engine.state.tennisDifficulty,equipmentLevel:context.upgradeLevel,hoopsProfile:this.engine.state.hoops?.profile},this.progressTarget(id,result));
       }
     });
-    if(!response.ok){this.ui.closeModal();this.ui.result(response);return;}
+    if(!response.ok){this.ui.closeModal();this.ui.result(response);return response;}
     this.current=response;if(id==='navalDuel')this.lastNavalFleet=response.session.snapshot.composition;
     this.shell.bind(response.session);
     if(RESCUE_GAMES[id]){this.rescueWatch?.stop();this.rescueWatch=watchLoading({session:response.session,dialog,t:this.t,attempts:rescue.attempts,autoLite:!rescue.lite&&rescue.attempts===0,
@@ -478,13 +480,14 @@ export class ActivityInterface {
       onBack:()=>{this.ui.closeModal();this.menu();}});}
     if(id==='navalDuel')status.textContent=this.t('minigame.aimCircle');
     canvas.focus();
+    return {ok:true};
   }
   /** "Stuck? Restart the game": a clean cancel of the current session (dispose frees WebGL and workers)
    * and the same game again with the same stage, drill and event. Attempt 2 offers the light version,
    * attempt 3 clears only this game's asset cache. Saves and localStorage are never touched. */
   async rescueRestart({id,eventId,stageNumber,drill,rescue},kind){
     const key=id==='alpineRush'&&!rescue.alpineLeague&&alpineRunnerEnabled()?'alpineRunner':RESCUE_GAMES[id];
-    const next={attempts:rescue.attempts+1,lite:rescue.lite||kind==='lite',...(rescue.league?{league:true}:{}),...(rescue.alpineLeague?{alpineLeague:rescue.alpineLeague}:{})};
+    const next={...(rescue.simple?{simple:true,howToDone:true,...(rescue.simpleDifficulty?{simpleDifficulty:rescue.simpleDifficulty}:{})}:{}),attempts:rescue.attempts+1,lite:rescue.lite||kind==='lite',...(rescue.league?{league:true}:{}),...(rescue.alpineLeague?{alpineLeague:rescue.alpineLeague}:{})};
     this.closing=true;
     try{this.fpsStop?.();this.rescueWatch?.stop();this.rescueWatch=null;const current=this.current;this.current=null;current?.cancel();this.shell?.dispose();this.shell=null;}finally{this.closing=false;}
     let count=0;
@@ -501,7 +504,7 @@ export class ActivityInterface {
     const dialog=()=>this.ui.modalRoot.querySelector('.modal'),pending=id==='islandRacing'&&result.league?this.leagueLoad:id==='alpineRush'&&result.alpineLeague?this.alpineLeagueLoad:null;
     return pending?pending.then(dialog,()=>null):dialog();
   }
-  showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary) {
+  showResult(id,eventId,result,fireSummary,racingSummary,alpineSummary,simple=false) {
     if(id==='islandRacing'&&result.league){this.racingLeagueResult(result);return;}
     if(id==='fireRescue'&&result.fireBonus){
       const dialog=fireBonusResult(this,result,eventId);
@@ -511,6 +514,7 @@ export class ActivityInterface {
     if(id==='alpineRush'&&result.alpineLeague){this.alpineLeagueResult(result,alpineSummary);return;}
     if(result.drill){this.ui.modalCleanup=null;const dialog=this.modal('soccer.practice.done','soccer.practice.doneHint');dialog.dataset.drillResult=result.drill.kind;dialog.append(el('p','',this.t('soccer.practice.score',{hits:result.drill.hits,total:result.drill.attempts})),el('p','soccer-practice-gain',result.practice.ok?this.t('soccer.practice.progress',{attribute:this.t('soccer.stat.'+result.practice.key),points:result.practice.points,total:result.practice.required}):this.t(result.practice.reason)),playerCard(this.engine.state,this.data.config.minigames.soccer,this.t),button(this.t('soccer.training'),'soccer-training',()=>this.training(),'primary-button'));if(result.practice.gained)dialog.classList.add('soccer-card-improved');this.outdoorPrompt(dialog);pinResultActions(dialog,()=>this.ui.closeModal());return;}
     const game=this.engine.registry.minigames.get(id);
+    if(simple&&!eventId){this.simpleResult(id,result,game);return;}
     this.ui.modalCleanup=null;
     const dialog=this.modal(result.outcome==='win'?'minigame.win':'minigame.lose','minigame.resultHint',eventId);
     dialog.dataset.result=id;this.sound.play(result.outcome==='win'?'win':'lose');
@@ -541,14 +545,29 @@ export class ActivityInterface {
     this.engine.narration.announce(result.outcome==='win'?'minigame.win':'minigame.lose');
     this.engine.narration.announce('minigame.result',result);
   }
+  /** simple city (`?simpleCity=1`): a short result for the child and a way back to the city. Offers, upgrades, stages and details stay in the adult area. */
+  simpleResult(id,result,game){
+    this.ui.modalCleanup=null;
+    const dialog=this.modal(result.outcome==='win'?'minigame.win':'minigame.lose','minigame.resultHint');
+    dialog.dataset.result=id;dialog.dataset.simpleCity='';this.sound.play(result.outcome==='win'?'win':'lose');
+    const summary=el('div','game-result');
+    for(const key of ['money','stars']){const row=el('p','result-row');row.append(el('span','',this.t(`minigame.result.${key}`)),el('bdi','',String(result[key])));summary.append(row);}
+    const stars=Number(result.stars)||0,panel=kitResultPanel({win:result.outcome==='win',stars,ratingLabel:this.t('minigame.stageStars',{stage:result.stage,stars})},summary);
+    dialog.append(el('h3','',this.t(game.title)),panel,
+      kitPrimary(button(this.t('minigame.again'),'game-again',()=>{this.ui.modalCleanup=null;this.ui.closeModal();this.simpleAgain?.(id);},'primary-button')),
+      button('חזרה לעיר','game-exit',()=>this.ui.closeModal()));
+    pinResultActions(dialog,()=>this.ui.closeModal());
+    this.engine.narration.announce(result.outcome==='win'?'minigame.win':'minigame.lose');
+    this.engine.narration.announce('minigame.result',result);
+  }
   /** Upgrade offer after a stage (ui/upgrade-offer.mjs, loaded on first use). Silent on any failure; ?upgradeOffer=0 turns it off. */
   offerUpgrade(id,result,place){
-    import('./upgrade-offer.mjs?v=island-v2-20261107-36').then(m=>m.offerUpgrade({engine:this.engine,activity:this.activity,data:this.data,t:this.t,gameId:id,result,place:host=>place(wrapResultOffer(host)),sound:e=>this.sound.play(e)})).catch(()=>{});
+    import('./upgrade-offer.mjs?v=island-v2-20261107-37').then(m=>m.offerUpgrade({engine:this.engine,activity:this.activity,data:this.data,t:this.t,gameId:id,result,place:host=>place(wrapResultOffer(host)),sound:e=>this.sound.play(e)})).catch(()=>{});
   }
   /** Racing league (ui/racing-league.mjs, loaded on first use). ?racingLeague=0 removes every entry point. */
   racingLeagueOnly(){return this.leagueOn()&&new URLSearchParams(globalThis.location?.search||'').get('racingLevels')!=='1';}
     leagueOn(){return Boolean(this.engine.racingLeague?.enabled())&&this.data.featureFlags.minigames;}
-  leagueModule(){return this.leagueLoad??=import('./racing-league.mjs?v=island-v2-20261107-36').catch(error=>{this.leagueLoad=null;throw error;});}
+  leagueModule(){return this.leagueLoad??=import('./racing-league.mjs?v=island-v2-20261107-37').catch(error=>{this.leagueLoad=null;throw error;});}
   leagueActions(){return {go:()=>this.racingLeagueGo(),season:()=>this.racingLeagueScreen('season'),shop:()=>this.racingLeagueScreen('shop'),refresh:()=>this.stages('islandRacing')};}
   racingLeagueGo(){
     if(this.requireBuilding('islandRacing'))return;
@@ -584,7 +603,7 @@ export class ActivityInterface {
   }
   /** Ski league (ui/alpine-league.mjs, loaded on first use). ?alpineLeague=0 removes every entry point: the ski game is then v22.1. */
   alpineLeagueOn(){return Boolean(this.engine.alpineLeague?.enabled())&&this.data.featureFlags.minigames;}
-  alpineLeagueModule(){return this.alpineLeagueLoad??=import('./alpine-league.mjs?v=island-v2-20261107-36').catch(error=>{this.alpineLeagueLoad=null;throw error;});}
+  alpineLeagueModule(){return this.alpineLeagueLoad??=import('./alpine-league.mjs?v=island-v2-20261107-37').catch(error=>{this.alpineLeagueLoad=null;throw error;});}
   alpineLeagueActions(){return {go:n=>this.alpineLeagueGo(n),season:()=>this.alpineLeagueScreen('season'),shop:()=>this.alpineLeagueScreen('shop'),refresh:()=>this.stages('alpineRush')};}
   alpineLeagueGo(n){
     if(this.requireBuilding('alpineRush'))return;
@@ -622,7 +641,7 @@ export class ActivityInterface {
     }
     // Design result card: rank medal, time, peak speed, trick score, coins and the course record.
     const time=ms=>{const c=Math.round(ms/10);return `${String(Math.floor(c/6000)).padStart(2,'0')}:${String(Math.floor(c/100)%60).padStart(2,'0')}.${String(c%100).padStart(2,'0')}`;};
-    const css=el('link');css.rel='stylesheet';css.href=new URL('../minigames/alpine.css?v=island-v2-20261107-36',import.meta.url).href;dialog.append(css);
+    const css=el('link');css.rel='stylesheet';css.href=new URL('../minigames/alpine.css?v=island-v2-20261107-37',import.meta.url).href;dialog.append(css);
     dialog.classList.add('alpine-result');const medal=el('div','alpine-medal',String(a.rank).padStart(2,'0'));medal.setAttribute('aria-label',this.t('alpine.result.rank')+' '+a.rank);dialog.append(medal);
     const rows=[['rank',`${a.rank} / ${a.totalRiders}`],['time',time(a.elapsedMs)],['peak',String(a.peakKmh)],['trickScore',(a.trickScore||0).toLocaleString('en-US')],['coins',`${a.coins||0} / ${a.coinTotal??'-'}`]];
     if(a.bestMs)rows.push([a.newBest?'newBest':'best',time(a.bestMs)]);

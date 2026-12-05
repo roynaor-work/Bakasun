@@ -10,7 +10,7 @@ import * as T from '../workout/island/vendor/three.module.js';
 import {GLTFLoader} from '../workout/island/vendor/GLTFLoader.js';
 import {clone as cloneSkinned} from '../workout/island/vendor/SkeletonUtils.js';
 import {kitsV1Enabled, kitsV1PairIndex, kitsV1Outfit, kitsV1Colors, KITS_V1, loadKitsV1Bodies, kitsV1TextileMeshes, createKitsV1Wardrobe} from '../workout/island/minigames/kits-v1.mjs';
-import {createAthleteV3Instance, loadAthleteV3} from '../workout/island/minigames/athlete-body-v3.mjs?v=island-v2-20261107-36';
+import {createAthleteV3Instance, loadAthleteV3} from '../workout/island/minigames/athlete-body-v3.mjs?v=island-v2-20261107-37';
 
 const island = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../workout/island');
 const manifest = JSON.parse(await readFile(path.join(island, 'offline-manifest.json'), 'utf8'));

@@ -1,0 +1,207 @@
+/* Runtime copy of design/simple-city-v1/city.css (v25.13), scoped under #simple-city so it cannot touch the island UI. */
+#simple-city {
+  color-scheme: light;
+  font-family: system-ui, Arial, sans-serif;
+  color: #143630;
+  background: #faf6e9;
+  font-synthesis: none;
+}
+#simple-city * { box-sizing: border-box; }
+#simple-city button, #simple-city input { font: inherit; }
+#simple-city button { cursor: pointer; color: inherit; }
+#simple-city button:focus-visible, #simple-city a:focus-visible, #simple-city input:focus-visible {
+  outline: 3px solid #143630;
+  outline-offset: 3px;
+}
+#simple-city { min-height: 100svh; }
+#simple-city .city-shell {
+  min-height: 100svh;
+  max-width: 1450px;
+  margin-inline: auto;
+  padding: max(9px, env(safe-area-inset-top)) max(13px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(13px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+#simple-city .city-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-inline: 4px;
+}
+#simple-city .brand { display: flex; align-items: center; gap: 9px; }
+#simple-city .brand h1 { margin: 0; font-size: clamp(24px, 4vw, 35px); letter-spacing: -.035em; line-height: 1; }
+#simple-city .brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff7e7;
+  background: #164c42;
+  font-size: 26px;
+  font-weight: 800;
+}
+#simple-city .adult-link, #simple-city .plain {
+  border: 1px solid #c7c9b3;
+  border-radius: 25px;
+  min-height: 44px;
+  padding: 6px 15px;
+  background: #fffaf0;
+  font-weight: 700;
+}
+#simple-city .adult-link { touch-action: manipulation; user-select: none; }
+#simple-city .adult-link[data-holding] { background: #d9e2c6; }
+#simple-city .city-map {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #80b5a8;
+  border-radius: 27px;
+  background: #a8dedb;
+  min-height: 292px;
+  display: grid;
+}
+#simple-city .map-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+#simple-city .lots {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px 13px;
+  padding: 13px 28px 21px;
+}
+#simple-city .lot {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 24px;
+  min-width: 0;
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  touch-action: manipulation;
+  transition: transform .16s ease;
+}
+#simple-city .lot:focus-visible, #simple-city .lot:hover { background: #fff9d741; }
+#simple-city .lot:active { transform: scale(.94); }
+#simple-city .lot canvas, #simple-city .game-tile canvas, #simple-city .city-sheet canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+#simple-city .lot canvas { max-width: 173px; }
+#simple-city .cards-panel {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  border: 1px solid #d3d5bd;
+  border-radius: 27px;
+  background: #e3edda;
+  padding-block: 13px;
+}
+#simple-city .ribbon {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(148px, 22%, 230px);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #397364 #cedfc7;
+  padding: 8px 12px 16px;
+}
+#simple-city .game-tile {
+  scroll-snap-align: center;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  border: 2px solid #688a78;
+  border-radius: 23px;
+  background: #fff9ec;
+  box-shadow: 0 4px #bad0bd;
+  min-height: 200px;
+  padding: 9px;
+  font-size: 19px;
+  font-weight: 800;
+}
+#simple-city .game-tile canvas { width: 100%; aspect-ratio: 4/3; }
+#simple-city .ribbon-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+#simple-city .ribbon-nav button { min-width: 52px; font-size: 23px; }
+#simple-city .city-sheet {
+  color: #143630;
+  border: 2px solid #284f43;
+  border-radius: 28px;
+  background: #fffaeb;
+  box-shadow: 0 6px 0 #244f42, 0 18px 70px #0e2a3460;
+  padding: 13px 15px 16px;
+  width: min(332px, calc(100vw - 26px));
+  max-height: calc(100svh - 28px);
+  text-align: center;
+}
+#simple-city .city-sheet::backdrop { background: #15373294; }
+#simple-city .city-sheet h2 { font-size: 27px; margin: 0 0 4px; line-height: 1.18; }
+#simple-city .sheet-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+#simple-city .sheet-head h2 { grid-column: 2; grid-row: 1; }
+#simple-city .sheet-close { grid-column: 3; grid-row: 1; min-width: 44px; padding: 0; font-size: 25px; line-height: 1; }
+#simple-city .city-sheet canvas { margin: 2px auto 9px; width: min(92%, 220px); max-height: 159px; }
+#simple-city .city-play {
+  min-height: 63px;
+  border: 0;
+  border-radius: 19px;
+  margin: 0;
+  width: 100%;
+  background: #14684a;
+  box-shadow: 0 4px #0c3d31;
+  color: #fffaf0;
+  font-size: 29px;
+  font-weight: 800;
+}
+#simple-city .city-play:active { transform: translateY(2px); box-shadow: 0 2px #0c3d31; }
+#simple-city .city-play:disabled { opacity: .75; }
+#simple-city .city-play span { display: inline-block; font-size: .75em; margin-inline-end: .45em; }
+#simple-city .launch-feedback { color: #8c341d; font-weight: 700; margin: 9px 0 0; }
+#simple-city .adult-form, #simple-city .adult-options { display: grid; gap: 8px; margin-top: 8px; }
+#simple-city .adult-form input { width: 100%; text-align: center; height: 48px; border: 1px solid #829b88; border-radius: 12px; }
+#simple-city .adult-form label { font-size: 23px; font-weight: 800; }
+#simple-city .adult-options p { margin-block: 4px; }
+#simple-city .demo { margin: auto; padding: 14px; text-align: center; width: min(100%, 420px); }
+#simple-city .demo canvas { display: block; width: min(100%, 285px); margin: auto; }
+#simple-city .demo h1 { margin: 12px 0 0; }
+#simple-city .demo p { margin-bottom: 14px; }
+#simple-city .flag-off { display: grid; align-content: center; justify-items: center; padding: 16px; min-height: 100svh; }
+#simple-city .flag-off a { display: inline-grid; place-items: center; color: inherit; }
+@media (orientation: portrait) {
+  #simple-city .city-shell { gap: 10px; }
+  #simple-city .lots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 5px 16px;
+    padding: 13px 26px 21px;
+  }
+  #simple-city .lot canvas { max-width: 159px; }
+  #simple-city .ribbon { grid-auto-columns: min(72%, 350px); }
+  #simple-city .game-tile { min-height: min(58svh, 390px); font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #simple-city .lot { transition: none; }
+}
+
+
+/* island adapter (ui/simple-city.mjs): the map covers the old city in the child's view; game screens and adult dialogs (z-index 10) stay above it */
+#simple-city { position: fixed; inset: 0; z-index: 6; overflow: auto; color-scheme: light; font-family: system-ui, Arial, sans-serif; color: #143630; background: #faf6e9; }
+#simple-city[hidden] { display: none; }
+html[data-simple-city="kid"] #interface, html[data-simple-city="kid"] #world { visibility: hidden; }
+.simple-city-back { position: fixed; z-index: 9; inset-block-end: max(12px, env(safe-area-inset-bottom)); inset-inline-start: max(12px, env(safe-area-inset-left)); min-height: 48px; padding: 8px 18px; border-radius: 24px; border: 2px solid #284f43; background: #fffaeb; color: #143630; font: 700 17px system-ui, Arial, sans-serif; box-shadow: 0 3px 0 #244f42; }
+.simple-city-back[hidden] { display: none; }

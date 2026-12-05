@@ -1,10 +1,10 @@
-import {createAlpineRunner} from './alpine-runner-engine.mjs?v=island-v2-20261107-36';
-import {adaptSkiScale} from './adaptive-ease.mjs?v=island-v2-20261107-36';
-import {alpineRunnerGoals, alpineRunnerProgress, alpineRunnerScore, alpineThemesEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-36';
-import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-36';
+import {createAlpineRunner} from './alpine-runner-engine.mjs?v=island-v2-20261107-37';
+import {adaptSkiScale} from './adaptive-ease.mjs?v=island-v2-20261107-37';
+import {alpineRunnerGoals, alpineRunnerProgress, alpineRunnerScore, alpineThemesEnabled} from './alpine-runner-rules.mjs?v=island-v2-20261107-37';
+import {createAlpineAudio} from './alpine-audio.mjs?v=island-v2-20261107-37';
 import {createQualityGovernor} from './alpine-quality.mjs';
-import {quietMark, quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-36';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-36';
+import {quietMark, quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-37';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-37';
 
 const BEST_KEY = 'island.alpine.runner.best.v1';
 const THEME_KEY = 'island.alpine.runner.theme.v1';
@@ -57,6 +57,8 @@ export function runAlpineRunnerSession(ctx) {
   let quality = params.get('quality') === 'low' || ctx.lite ? 'low' : 'high';
   const governor = ctx.balance?.render ? createQualityGovernor(ctx.balance.render, quality) : null;
   const abort = new AbortController();
+  // simple city (`?simpleCity=1`, ui/simple-city.mjs): skip the menu with the theme picker; the saved theme (or the default) is used.
+  const autoStart = Boolean(ctx.simpleCity);
 
   function requestFrame() {
     if (view && !disposed && !paused && !error && phase !== 'finished' && frame === undefined) frame = win.requestAnimationFrame(tick);
@@ -95,6 +97,8 @@ export function runAlpineRunnerSession(ctx) {
         frame = undefined;
       }
       if (!paused) requestFrame();
+      // simple city (`?simpleCity=1`): the run starts by itself once the shell's countdown releases the pause (no theme menu stop)
+      if (!paused && autoStart && phase === 'menu' && session.ready) session.start();
     },
     dispose() {
       if (disposed) return;
@@ -314,7 +318,7 @@ export function runAlpineRunnerSession(ctx) {
 
   const loadStart = performance.now();
   loadingTimer = setTimeout(() => fail('timeout'), 25000);
-  import('./alpine-runner-view.mjs?v=island-v2-20261107-36').then(({createAlpineRunnerView}) =>
+  import('./alpine-runner-view.mjs?v=island-v2-20261107-37').then(({createAlpineRunnerView}) =>
     createAlpineRunnerView(stage, {canvas, quality, theme: THEMES[theme][0], themes: packs, goal: goals[0], isDisposed: () => disposed || Boolean(error)})
   ).then(loaded => {
     clearTimeout(loadingTimer);
@@ -326,7 +330,8 @@ export function runAlpineRunnerSession(ctx) {
     start.disabled = false;
     loading.hidden = true;
     saveGameReport('alpineRunner', {status: 'ready', ms: performance.now() - loadStart, lines: ['runner · ' + loaded.mode + ' · ' + quality + ' · themes ' + (loaded.metrics().themePack ?? 'base')]});
-    if (!paused) start.focus({preventScroll: true});
+    if (!paused && autoStart) session.start();
+    else if (!paused) start.focus({preventScroll: true});
     requestFrame();
   }).catch(cause => {
     clearTimeout(loadingTimer);
