@@ -1,0 +1,120 @@
+{
+  "baseCommit": "0a5f30dfc3375d7570a61f2c550cd281435b8bc2",
+  "release": "island-v2-20261107-37",
+  "browser": "158.0.8127.108",
+  "source": "Running checkout via loopback HTTP in Chromium with SwiftShader, in a fresh emulated touch browser context per game",
+  "stageSetup": "The existing app launches stage 1 via its dev API in synthetic local saves, with introductions completed or skipped before capture.",
+  "capture": "Native page JPEG at device-pixel ratio 2, quality 94. No crop, resize, framing, or overlays were applied.",
+  "remoteRequestsCompleted": 0,
+  "wasmExecution": false,
+  "screenshots": [
+    {
+      "file": "01-soccer-portrait.jpg",
+      "game": "soccer",
+      "scene": "Soccer match in progress",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/soccer-session.mjs",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "f87dd9548c4d318a0d28b91f33d2ff0d25a43002819d14513df8952e6634db77",
+      "phase": "playing",
+      "gameElapsedSeconds": 3.567,
+      "blockedWasmPaths": [
+        "/workout/island/vendor/draco/draco_decoder.wasm"
+      ]
+    },
+    {
+      "file": "02-space-defense-landscape.jpg",
+      "game": "alienDefense",
+      "scene": "Space defense in progress",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/aliens.mjs",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "6e33fe5b7df60e686771f00fb7ff78e352e4f879e8e092abe5469b09bc4e3d1e",
+      "gameElapsedSeconds": 1.997,
+      "runtimeMessages": [
+        "Alpine Draco requires WebAssembly"
+      ]
+    },
+    {
+      "file": "03-snow-portrait.jpg",
+      "game": "alpineRush",
+      "scene": "Endless Snow run",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/alpine-runner-session.mjs",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "02ab05df140719aa3372ffe3cf0d24383487f441d90ff3dc60bd957e306a962c",
+      "phase": "racing"
+    },
+    {
+      "file": "04-tennis-landscape.jpg",
+      "game": "tennis",
+      "scene": "Clay-court match",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/tennis-session.mjs",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "36ddbd65628474d467fdc67d29f732090e7aaebd58684c07f5fe8796d5a805f8",
+      "phase": "serve",
+      "gameElapsedSeconds": 0,
+      "runtimeMessages": [
+        "Tennis Draco requires WebAssembly"
+      ]
+    },
+    {
+      "file": "05-fire-rescue-landscape.jpg",
+      "game": "fireRescue",
+      "scene": "Fire Rescue mission",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/fire-session.mjs",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f4f0f8dd3317c0ecec8f60370839d2e4c833160b39500e19793035b1cee43c7f",
+      "gameElapsedSeconds": 1.25,
+      "runtimeMessages": [
+        "Alpine Draco requires WebAssembly"
+      ]
+    },
+    {
+      "file": "06-naval-landscape.jpg",
+      "game": "navalDuel",
+      "scene": "Naval duel in progress",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/naval.mjs",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "39b44658e18fa530d2ee2d3700ee603eec134936489b010c906337457170eeb0",
+      "phase": "shot",
+      "gameElapsedSeconds": 1.94,
+      "runtimeMessages": [
+        "Basketball Draco requires WebAssembly"
+      ]
+    },
+    {
+      "file": "07-city-chase-landscape.jpg",
+      "game": "catchCriminal",
+      "scene": "City chase in progress",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/catch-session6.mjs",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "03014c5ba0ff53ef6d399e979267462a8b9d90d3cff05497ebb732c264c9c5dd",
+      "phase": "chase"
+    },
+    {
+      "file": "08-island-defense-portrait.jpg",
+      "game": "boarDefense",
+      "scene": "Island Defense, campaign wave 1",
+      "stage": 1,
+      "runtimeEntry": "workout/island/minigames/boar-session.mjs",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "bcdd23484c0a9af78a38b02fb180e22af2c0ab34fef1fda5c91781a32bc4eefa",
+      "wave": 1,
+      "phase": "battle",
+      "gameElapsedSeconds": 1.267
+    }
+  ]
+}
