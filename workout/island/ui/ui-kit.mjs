@@ -1,7 +1,7 @@
 /** Island UI Kit v2 (design/ui-kit-v2) as small DOM helpers for the game menu, opening and result screens.
  * Display only: values (stars, score, outcome) come from the game; nothing here computes rewards. Every image is
  * decorative (alt="") and hides itself if its file fails, so a missing asset leaves the earlier look. */
-import {hebrewCopy} from './readable/hebrew-copy.mjs?v=island-v2-20261107-37';
+import {hebrewCopy} from './readable/hebrew-copy.mjs?v=island-v2-20261107-38';
 const KIT = new URL('../design/ui-kit-v2/', import.meta.url);
 export const KIT_GAMES = Object.freeze(['soccer', 'tennis', 'streetSlam', 'alpineRush', 'islandRacing', 'navalDuel', 'fireRescue', 'alienDefense', 'boarDefense']);
 export const hasKit = id => KIT_GAMES.includes(id);

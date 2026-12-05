@@ -1,11 +1,11 @@
 import { createRunMetrics } from './metrics.mjs';
 import { createProbeView } from './hoops-probe-view.mjs';
-import { createHoopsEngine } from '../../../minigames/hoops-engine.mjs?v=island-v2-20261107-37';
-import { initialHoops, matchTeams } from '../../../minigames/hoops-franchise.mjs?v=island-v2-20261107-37';
-import { readHoopsPolish } from '../../../minigames/hoops-polish-flags.mjs?v=island-v2-20261107-37';
-import { engineV250, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-37';
-import { engineStopClips } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-37';
-import { loadHoopsTactics } from '../../../minigames/hoops-tactics.mjs?v=island-v2-20261107-37';
+import { createHoopsEngine } from '../../../minigames/hoops-engine.mjs?v=island-v2-20261107-38';
+import { initialHoops, matchTeams } from '../../../minigames/hoops-franchise.mjs?v=island-v2-20261107-38';
+import { readHoopsPolish } from '../../../minigames/hoops-polish-flags.mjs?v=island-v2-20261107-38';
+import { engineV250, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-38';
+import { engineStopClips } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-38';
+import { loadHoopsTactics } from '../../../minigames/hoops-tactics.mjs?v=island-v2-20261107-38';
 
 const FPS = 60, DT = 1 / FPS;
 const q = new URLSearchParams(location.search);
@@ -49,7 +49,7 @@ function bodyRow(shape, p, frame, live, lastPose) {
 }
 
 async function hoops() {
-  const configURL = new URL('../../../data/config.json?v=island-v2-20261107-37', import.meta.url);
+  const configURL = new URL('../../../data/config.json?v=island-v2-20261107-38', import.meta.url);
   const config = (await (await fetch(configURL)).json()).minigames.streetSlam;
   const setup = matchTeams(config, initialHoops(config), { stage: 1, equipment: {}, power: 1 });
   const view = await createProbeView(config, setup.teams, q);

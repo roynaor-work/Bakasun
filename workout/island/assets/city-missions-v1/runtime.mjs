@@ -1,13 +1,13 @@
-export { missionStrings } from './board.mjs?v=island-v2-20261107-37';
-import { announceCityMissionRewards, cityMissionEntry, renderCityMissions } from './board.mjs?v=island-v2-20261107-37';
-import { createMissionState, advanceMissions, mergeMissionSaves, validMissionState } from './logic.mjs?v=island-v2-20261107-37';
-import { gameAvailability } from '../../activity/availability.mjs?v=island-v2-20261107-37';
-import { cityConnections } from '../../engine/city-connections.mjs?v=island-v2-20261107-37';
-import { citySites } from '../../engine/city-sites.mjs?v=island-v2-20261107-37';
-import { readyPlots } from '../../engine/ready-plots.mjs?v=island-v2-20261107-37';
-import { cellsFor, placementAvailability, upgradeAvailability } from '../../engine/rules.mjs?v=island-v2-20261107-37';
-import catalog from './catalog.mjs?v=island-v2-20261107-37';
-import { leagueMatch } from '../../minigames/soccer-campaign.mjs?v=island-v2-20261107-37';
+export { missionStrings } from './board.mjs?v=island-v2-20261107-38';
+import { announceCityMissionRewards, cityMissionEntry, renderCityMissions } from './board.mjs?v=island-v2-20261107-38';
+import { createMissionState, advanceMissions, mergeMissionSaves, validMissionState } from './logic.mjs?v=island-v2-20261107-38';
+import { gameAvailability } from '../../activity/availability.mjs?v=island-v2-20261107-38';
+import { cityConnections } from '../../engine/city-connections.mjs?v=island-v2-20261107-38';
+import { citySites } from '../../engine/city-sites.mjs?v=island-v2-20261107-38';
+import { readyPlots } from '../../engine/ready-plots.mjs?v=island-v2-20261107-38';
+import { cellsFor, placementAvailability, upgradeAvailability } from '../../engine/rules.mjs?v=island-v2-20261107-38';
+import catalog from './catalog.mjs?v=island-v2-20261107-38';
+import { leagueMatch } from '../../minigames/soccer-campaign.mjs?v=island-v2-20261107-38';
 
 const resources = ['money', 'food', 'materials', 'energy'];
 const kinds = ['build', 'upgrade', 'collect', 'connect', 'play', 'rescue'];

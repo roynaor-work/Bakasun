@@ -4,8 +4,8 @@
 // stickers the saved game already earns wait in a tray, the child picks one and touches its marked place on the page.
 // Storage: its own key `island.stickerAlbum.v1` = {version:1, earnedIds, placedIds}, sticker ids only (no dates, no counters);
 // island.v1 and every other key are only read. No text on the stickers or pages, no timers, no draws, no purchases.
-import {eligibleIds} from '../assets/sticker-album-v1/eligibility.mjs?v=island-v2-20261107-37';
-import {readOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-37';
+import {eligibleIds} from '../assets/sticker-album-v1/eligibility.mjs?v=island-v2-20261107-38';
+import {readOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-38';
 
 export const ALBUM_KEY='island.stickerAlbum.v1';
 const BASE=new URL('../assets/sticker-album-v1/',import.meta.url);
@@ -38,14 +38,14 @@ const same=(a,b)=>a.earnedIds.length===b.earnedIds.length&&a.placedIds.length===
 
 function stylesheets(doc){
   if(doc.head.querySelector('link[data-sticker-album]'))return;
-  for(const href of [new URL('../assets/sticker-album-v1/animation.css?v=island-v2-20261107-37',import.meta.url).href,new URL('./sticker-album.css?v=island-v2-20261107-37',import.meta.url).href]){
+  for(const href of [new URL('../assets/sticker-album-v1/animation.css?v=island-v2-20261107-38',import.meta.url).href,new URL('./sticker-album.css?v=island-v2-20261107-38',import.meta.url).href]){
     const css=doc.createElement('link');css.rel='stylesheet';css.dataset.stickerAlbum='';css.href=href;doc.head.append(css);
   }
 }
 const img=(doc,src,alt='')=>{const n=doc.createElement('img');n.src=new URL(src,BASE).href;n.alt=alt;n.draggable=false;n.decoding='async';return n;};
 
 export async function installStickerAlbum({ui,engine,cityAccess,storage=globalThis.localStorage,doc=globalThis.document,fetchJson=url=>fetch(url).then(r=>{if(!r.ok)throw new Error('album');return r.json();})}){
-  const manifest=await fetchJson(new URL('achievements.json?v=island-v2-20261107-37',BASE).href);
+  const manifest=await fetchJson(new URL('achievements.json?v=island-v2-20261107-38',BASE).href);
   stylesheets(doc);
   const known=new Set(manifest.stickers.map(s=>s.id));
   const pages=new Map(manifest.pages.map(p=>[p.id,p]));

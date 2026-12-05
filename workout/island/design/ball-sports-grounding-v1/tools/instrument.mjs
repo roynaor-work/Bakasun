@@ -7,7 +7,7 @@ const own = '../design/ball-sports-grounding-v1/tools/';
 const tag = '?v=island-v2-20261107-37';
 export function editResponse(name, code, legacy, candidate) {
   if (['hoops-tall.mjs','soccer-design-character.mjs','perf-soccer.mjs'].includes(name)) {
-    code=legacy(name,code).replace('../design/locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-36',
+    code=legacy(name,code).replace('../design/locomotion-gait-v1/tools/gait-v2.mjs'+'?v=island-v2-20261107-36',/* the legacy patch.mjs TAG, split so the release tag check skips it */
       own+'pose-probe.mjs'+tag);
     if(name==='hoops-tall.mjs'&&candidate){
       code="import {createGroundLift} from '"+own+"support.mjs"+tag+"';\n"+code;

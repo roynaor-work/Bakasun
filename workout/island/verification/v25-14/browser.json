@@ -1,0 +1,4429 @@
+{
+ "cityoff": {
+  "sameStructure:city": true,
+  "sameStructure:menu": true,
+  "sameStructure:game-open": true,
+  "sameStructure:back": true,
+  "sameSave": true,
+  "noSimpleCityRequestsOff": {
+   "ok": true,
+   "detail": []
+  },
+  "kitsV2ModulesLoadedOff": [
+   "minigames/kits-v2.mjs",
+   "minigames/kits-v2/resolve-kits.mjs",
+   "minigames/kits-v2/teams.mjs",
+   "minigames/kits-v2/colors.mjs"
+  ],
+  "errors": {
+   "main": [],
+   "off": []
+  }
+ },
+ "simplenew": {
+  "v2MapNames": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "names": 10
+   }
+  },
+  "mapShownTenOpenNoWizard": {
+   "ok": true,
+   "detail": {
+    "visible": true,
+    "lots": 10,
+    "disabled": [],
+    "modal": 0,
+    "mode": "kid",
+    "interfaceHidden": "hidden",
+    "avatarCreated": false,
+    "paused": true
+   }
+  },
+  "launchedFromPlayCard": {
+   "ok": true,
+   "detail": {
+    "sheetOpen": false,
+    "stage": "1",
+    "ctx": {
+     "simpleCity": true,
+     "difficulty": "easy",
+     "level": 1
+    }
+   }
+  },
+  "exitMidGameBackToMap": {
+   "ok": true,
+   "detail": {
+    "visible": true,
+    "paused": true,
+    "active": false
+   }
+  },
+  "saveUnchangedByMapAndExit": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "money": 1200,
+     "buildings": [
+      {
+       "id": "seed-road-3",
+       "typeId": "road",
+       "x": 3,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-5",
+       "typeId": "road",
+       "x": 5,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-6",
+       "typeId": "road",
+       "x": 6,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-7",
+       "typeId": "road",
+       "x": 7,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-8",
+       "typeId": "road",
+       "x": 8,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-9",
+       "typeId": "road",
+       "x": 9,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-11",
+       "typeId": "road",
+       "x": 11,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "city-hall",
+       "typeId": "cityHall",
+       "x": 7,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-1",
+       "typeId": "road",
+       "x": 8,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-1",
+       "typeId": "road",
+       "x": 9,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-1",
+       "typeId": "road",
+       "x": 10,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-1",
+       "typeId": "road",
+       "x": 11,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-1",
+       "typeId": "road",
+       "x": 12,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-1",
+       "typeId": "road",
+       "x": 13,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-1",
+       "typeId": "road",
+       "x": 14,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-1",
+       "typeId": "road",
+       "x": 15,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-1",
+       "typeId": "road",
+       "x": 16,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-2",
+       "typeId": "road",
+       "x": 8,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-2",
+       "typeId": "road",
+       "x": 16,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-3",
+       "typeId": "road",
+       "x": 8,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-3",
+       "typeId": "road",
+       "x": 16,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-4",
+       "typeId": "road",
+       "x": 3,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-4",
+       "typeId": "road",
+       "x": 5,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-4",
+       "typeId": "road",
+       "x": 6,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-4",
+       "typeId": "road",
+       "x": 7,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-4",
+       "typeId": "road",
+       "x": 8,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-4",
+       "typeId": "road",
+       "x": 9,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-4",
+       "typeId": "road",
+       "x": 10,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-4",
+       "typeId": "road",
+       "x": 11,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-4",
+       "typeId": "road",
+       "x": 12,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-4",
+       "typeId": "road",
+       "x": 13,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-4",
+       "typeId": "road",
+       "x": 16,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-5",
+       "typeId": "road",
+       "x": 3,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-5",
+       "typeId": "road",
+       "x": 16,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-6",
+       "typeId": "road",
+       "x": 3,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-6",
+       "typeId": "road",
+       "x": 16,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-7",
+       "typeId": "road",
+       "x": 16,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-8",
+       "typeId": "road",
+       "x": 3,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-8",
+       "typeId": "road",
+       "x": 16,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-9",
+       "typeId": "road",
+       "x": 16,
+       "z": 9,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-10",
+       "typeId": "road",
+       "x": 8,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-10",
+       "typeId": "road",
+       "x": 9,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-10",
+       "typeId": "road",
+       "x": 11,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-10",
+       "typeId": "road",
+       "x": 12,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-10",
+       "typeId": "road",
+       "x": 13,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-10",
+       "typeId": "road",
+       "x": 14,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-10",
+       "typeId": "road",
+       "x": 15,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-10",
+       "typeId": "road",
+       "x": 16,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-10",
+       "typeId": "road",
+       "x": 17,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-10",
+       "typeId": "road",
+       "x": 18,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-10",
+       "typeId": "road",
+       "x": 19,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-11",
+       "typeId": "road",
+       "x": 8,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-11",
+       "typeId": "road",
+       "x": 19,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-12",
+       "typeId": "road",
+       "x": 8,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-12",
+       "typeId": "road",
+       "x": 19,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-13",
+       "typeId": "road",
+       "x": 8,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-13",
+       "typeId": "road",
+       "x": 18,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-13",
+       "typeId": "road",
+       "x": 19,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-14",
+       "typeId": "road",
+       "x": 2,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-14",
+       "typeId": "road",
+       "x": 3,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-14",
+       "typeId": "road",
+       "x": 4,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-14",
+       "typeId": "road",
+       "x": 8,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-14",
+       "typeId": "road",
+       "x": 18,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-15",
+       "typeId": "road",
+       "x": 2,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-15",
+       "typeId": "road",
+       "x": 8,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-15",
+       "typeId": "road",
+       "x": 9,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-15",
+       "typeId": "road",
+       "x": 10,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-15",
+       "typeId": "road",
+       "x": 18,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-16",
+       "typeId": "road",
+       "x": 2,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-16",
+       "typeId": "road",
+       "x": 18,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-16",
+       "typeId": "road",
+       "x": 19,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-16",
+       "typeId": "road",
+       "x": 20,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-17",
+       "typeId": "road",
+       "x": 2,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-17",
+       "typeId": "road",
+       "x": 20,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-18",
+       "typeId": "road",
+       "x": 2,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-18",
+       "typeId": "road",
+       "x": 20,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-19",
+       "typeId": "road",
+       "x": 2,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-19",
+       "typeId": "road",
+       "x": 15,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-19",
+       "typeId": "road",
+       "x": 16,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-19",
+       "typeId": "road",
+       "x": 17,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-19",
+       "typeId": "road",
+       "x": 18,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-19",
+       "typeId": "road",
+       "x": 19,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-19",
+       "typeId": "road",
+       "x": 20,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-20",
+       "typeId": "road",
+       "x": 2,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-20",
+       "typeId": "road",
+       "x": 15,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-21",
+       "typeId": "road",
+       "x": 2,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-21",
+       "typeId": "road",
+       "x": 3,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-21",
+       "typeId": "road",
+       "x": 4,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-21",
+       "typeId": "road",
+       "x": 5,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-21",
+       "typeId": "road",
+       "x": 6,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-21",
+       "typeId": "road",
+       "x": 7,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-21",
+       "typeId": "road",
+       "x": 8,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-21",
+       "typeId": "road",
+       "x": 9,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-21",
+       "typeId": "road",
+       "x": 10,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-21",
+       "typeId": "road",
+       "x": 11,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-21",
+       "typeId": "road",
+       "x": 12,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-21",
+       "typeId": "road",
+       "x": 13,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-21",
+       "typeId": "road",
+       "x": 14,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-21",
+       "typeId": "road",
+       "x": 15,
+       "z": 21,
+       "level": 1
+      }
+     ],
+     "equipment": {
+      "islandRacing": {
+       "engine": 0,
+       "grip": 0,
+       "nitro": 0
+      },
+      "alienDefense": {
+       "damage": 0,
+       "rate": 0,
+       "shield": 0,
+       "weapon": 0
+      },
+      "fireRescue": {
+       "pressure": 0,
+       "range": 0,
+       "tank": 0,
+       "hose": 0
+      },
+      "navalDuel": {
+       "shield": 0,
+       "hull": 0,
+       "rate": 0,
+       "damage": 0,
+       "ammo": 0
+      },
+      "soccer": {
+       "speed": 0,
+       "kick": 0,
+       "guard": 0
+      },
+      "tennis": {
+       "speed": 0,
+       "hit": 0,
+       "serve": 0
+      },
+      "streetSlam": {
+       "shoes": 0,
+       "touch": 0,
+       "spring": 0
+      },
+      "alpineRush": {
+       "wax": 0,
+       "tank": 0
+      },
+      "catchCriminal": {
+       "net": 0,
+       "scope": 0
+      }
+     },
+     "progress": {
+      "islandRacing": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alienDefense": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "fireRescue": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "navalDuel": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "soccer": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "tennis": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "streetSlam": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alpineRush": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0
+       ]
+      },
+      "catchCriminal": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "wins": {},
+     "highScores": {},
+     "tennisDifficulty": "easy",
+     "hoops": {
+      "difficulty": "normal",
+      "team": "waves"
+     },
+     "avatarCreated": false,
+     "instructionsSeen": [],
+     "parts": {
+      "general": 0
+     }
+    },
+    "after": {
+     "money": 1200,
+     "buildings": [
+      {
+       "id": "seed-road-3",
+       "typeId": "road",
+       "x": 3,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-5",
+       "typeId": "road",
+       "x": 5,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-6",
+       "typeId": "road",
+       "x": 6,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-7",
+       "typeId": "road",
+       "x": 7,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-8",
+       "typeId": "road",
+       "x": 8,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-9",
+       "typeId": "road",
+       "x": 9,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-11",
+       "typeId": "road",
+       "x": 11,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "city-hall",
+       "typeId": "cityHall",
+       "x": 7,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-1",
+       "typeId": "road",
+       "x": 8,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-1",
+       "typeId": "road",
+       "x": 9,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-1",
+       "typeId": "road",
+       "x": 10,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-1",
+       "typeId": "road",
+       "x": 11,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-1",
+       "typeId": "road",
+       "x": 12,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-1",
+       "typeId": "road",
+       "x": 13,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-1",
+       "typeId": "road",
+       "x": 14,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-1",
+       "typeId": "road",
+       "x": 15,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-1",
+       "typeId": "road",
+       "x": 16,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-2",
+       "typeId": "road",
+       "x": 8,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-2",
+       "typeId": "road",
+       "x": 16,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-3",
+       "typeId": "road",
+       "x": 8,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-3",
+       "typeId": "road",
+       "x": 16,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-4",
+       "typeId": "road",
+       "x": 3,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-4",
+       "typeId": "road",
+       "x": 5,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-4",
+       "typeId": "road",
+       "x": 6,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-4",
+       "typeId": "road",
+       "x": 7,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-4",
+       "typeId": "road",
+       "x": 8,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-4",
+       "typeId": "road",
+       "x": 9,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-4",
+       "typeId": "road",
+       "x": 10,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-4",
+       "typeId": "road",
+       "x": 11,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-4",
+       "typeId": "road",
+       "x": 12,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-4",
+       "typeId": "road",
+       "x": 13,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-4",
+       "typeId": "road",
+       "x": 16,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-5",
+       "typeId": "road",
+       "x": 3,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-5",
+       "typeId": "road",
+       "x": 16,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-6",
+       "typeId": "road",
+       "x": 3,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-6",
+       "typeId": "road",
+       "x": 16,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-7",
+       "typeId": "road",
+       "x": 16,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-8",
+       "typeId": "road",
+       "x": 3,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-8",
+       "typeId": "road",
+       "x": 16,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-9",
+       "typeId": "road",
+       "x": 16,
+       "z": 9,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-10",
+       "typeId": "road",
+       "x": 8,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-10",
+       "typeId": "road",
+       "x": 9,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-10",
+       "typeId": "road",
+       "x": 11,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-10",
+       "typeId": "road",
+       "x": 12,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-10",
+       "typeId": "road",
+       "x": 13,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-10",
+       "typeId": "road",
+       "x": 14,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-10",
+       "typeId": "road",
+       "x": 15,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-10",
+       "typeId": "road",
+       "x": 16,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-10",
+       "typeId": "road",
+       "x": 17,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-10",
+       "typeId": "road",
+       "x": 18,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-10",
+       "typeId": "road",
+       "x": 19,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-11",
+       "typeId": "road",
+       "x": 8,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-11",
+       "typeId": "road",
+       "x": 19,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-12",
+       "typeId": "road",
+       "x": 8,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-12",
+       "typeId": "road",
+       "x": 19,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-13",
+       "typeId": "road",
+       "x": 8,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-13",
+       "typeId": "road",
+       "x": 18,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-13",
+       "typeId": "road",
+       "x": 19,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-14",
+       "typeId": "road",
+       "x": 2,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-14",
+       "typeId": "road",
+       "x": 3,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-14",
+       "typeId": "road",
+       "x": 4,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-14",
+       "typeId": "road",
+       "x": 8,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-14",
+       "typeId": "road",
+       "x": 18,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-15",
+       "typeId": "road",
+       "x": 2,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-15",
+       "typeId": "road",
+       "x": 8,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-15",
+       "typeId": "road",
+       "x": 9,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-15",
+       "typeId": "road",
+       "x": 10,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-15",
+       "typeId": "road",
+       "x": 18,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-16",
+       "typeId": "road",
+       "x": 2,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-16",
+       "typeId": "road",
+       "x": 18,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-16",
+       "typeId": "road",
+       "x": 19,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-16",
+       "typeId": "road",
+       "x": 20,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-17",
+       "typeId": "road",
+       "x": 2,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-17",
+       "typeId": "road",
+       "x": 20,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-18",
+       "typeId": "road",
+       "x": 2,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-18",
+       "typeId": "road",
+       "x": 20,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-19",
+       "typeId": "road",
+       "x": 2,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-19",
+       "typeId": "road",
+       "x": 15,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-19",
+       "typeId": "road",
+       "x": 16,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-19",
+       "typeId": "road",
+       "x": 17,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-19",
+       "typeId": "road",
+       "x": 18,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-19",
+       "typeId": "road",
+       "x": 19,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-19",
+       "typeId": "road",
+       "x": 20,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-20",
+       "typeId": "road",
+       "x": 2,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-20",
+       "typeId": "road",
+       "x": 15,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-21",
+       "typeId": "road",
+       "x": 2,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-21",
+       "typeId": "road",
+       "x": 3,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-21",
+       "typeId": "road",
+       "x": 4,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-21",
+       "typeId": "road",
+       "x": 5,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-21",
+       "typeId": "road",
+       "x": 6,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-21",
+       "typeId": "road",
+       "x": 7,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-21",
+       "typeId": "road",
+       "x": 8,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-21",
+       "typeId": "road",
+       "x": 9,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-21",
+       "typeId": "road",
+       "x": 10,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-21",
+       "typeId": "road",
+       "x": 11,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-21",
+       "typeId": "road",
+       "x": 12,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-21",
+       "typeId": "road",
+       "x": 13,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-21",
+       "typeId": "road",
+       "x": 14,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-21",
+       "typeId": "road",
+       "x": 15,
+       "z": 21,
+       "level": 1
+      }
+     ],
+     "equipment": {
+      "islandRacing": {
+       "engine": 0,
+       "grip": 0,
+       "nitro": 0
+      },
+      "alienDefense": {
+       "damage": 0,
+       "rate": 0,
+       "shield": 0,
+       "weapon": 0
+      },
+      "fireRescue": {
+       "pressure": 0,
+       "range": 0,
+       "tank": 0,
+       "hose": 0
+      },
+      "navalDuel": {
+       "shield": 0,
+       "hull": 0,
+       "rate": 0,
+       "damage": 0,
+       "ammo": 0
+      },
+      "soccer": {
+       "speed": 0,
+       "kick": 0,
+       "guard": 0
+      },
+      "tennis": {
+       "speed": 0,
+       "hit": 0,
+       "serve": 0
+      },
+      "streetSlam": {
+       "shoes": 0,
+       "touch": 0,
+       "spring": 0
+      },
+      "alpineRush": {
+       "wax": 0,
+       "tank": 0
+      },
+      "catchCriminal": {
+       "net": 0,
+       "scope": 0
+      }
+     },
+     "progress": {
+      "islandRacing": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alienDefense": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "fireRescue": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "navalDuel": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "soccer": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "tennis": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "streetSlam": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alpineRush": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0
+       ]
+      },
+      "catchCriminal": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "wins": {},
+     "highScores": {},
+     "tennisDifficulty": "easy",
+     "hoops": {
+      "difficulty": "normal",
+      "team": "waves"
+     },
+     "avatarCreated": false,
+     "instructionsSeen": [],
+     "parts": {
+      "general": 0
+     }
+    }
+   }
+  },
+  "errors": [],
+  "flagRemovedRegularCity": {
+   "ok": true,
+   "detail": {
+    "simple": false,
+    "wizard": true,
+    "mode": null
+   }
+  },
+  "flagRemovedSameSave": {
+   "ok": true,
+   "detail": {}
+  },
+  "flagRemovedErrors": [],
+  "storageKeysBefore": [
+   "island.sound",
+   "island.v1"
+  ],
+  "storageKeysAfter": [
+   "island.sound",
+   "island.v1"
+  ],
+  "openStages0:v2MapNames": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "names": 10
+   }
+  },
+  "openStages0:mapShownTenOpenNoWizard": {
+   "ok": true,
+   "detail": {
+    "visible": true,
+    "lots": 10,
+    "disabled": [],
+    "modal": 0,
+    "mode": "kid",
+    "interfaceHidden": "hidden",
+    "avatarCreated": false,
+    "paused": true
+   }
+  },
+  "openStages0:launchedFromPlayCard": {
+   "ok": true,
+   "detail": {
+    "sheetOpen": false,
+    "stage": "1",
+    "ctx": null
+   }
+  },
+  "openStages0:exitMidGameBackToMap": {
+   "ok": true,
+   "detail": {
+    "visible": true,
+    "paused": true,
+    "active": false
+   }
+  },
+  "openStages0:saveUnchangedByMapAndExit": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "money": 1200,
+     "buildings": [
+      {
+       "id": "seed-road-3",
+       "typeId": "road",
+       "x": 3,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-5",
+       "typeId": "road",
+       "x": 5,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-6",
+       "typeId": "road",
+       "x": 6,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-7",
+       "typeId": "road",
+       "x": 7,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-8",
+       "typeId": "road",
+       "x": 8,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-9",
+       "typeId": "road",
+       "x": 9,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-11",
+       "typeId": "road",
+       "x": 11,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "city-hall",
+       "typeId": "cityHall",
+       "x": 7,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-1",
+       "typeId": "road",
+       "x": 8,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-1",
+       "typeId": "road",
+       "x": 9,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-1",
+       "typeId": "road",
+       "x": 10,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-1",
+       "typeId": "road",
+       "x": 11,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-1",
+       "typeId": "road",
+       "x": 12,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-1",
+       "typeId": "road",
+       "x": 13,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-1",
+       "typeId": "road",
+       "x": 14,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-1",
+       "typeId": "road",
+       "x": 15,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-1",
+       "typeId": "road",
+       "x": 16,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-2",
+       "typeId": "road",
+       "x": 8,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-2",
+       "typeId": "road",
+       "x": 16,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-3",
+       "typeId": "road",
+       "x": 8,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-3",
+       "typeId": "road",
+       "x": 16,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-4",
+       "typeId": "road",
+       "x": 3,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-4",
+       "typeId": "road",
+       "x": 5,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-4",
+       "typeId": "road",
+       "x": 6,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-4",
+       "typeId": "road",
+       "x": 7,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-4",
+       "typeId": "road",
+       "x": 8,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-4",
+       "typeId": "road",
+       "x": 9,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-4",
+       "typeId": "road",
+       "x": 10,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-4",
+       "typeId": "road",
+       "x": 11,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-4",
+       "typeId": "road",
+       "x": 12,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-4",
+       "typeId": "road",
+       "x": 13,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-4",
+       "typeId": "road",
+       "x": 16,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-5",
+       "typeId": "road",
+       "x": 3,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-5",
+       "typeId": "road",
+       "x": 16,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-6",
+       "typeId": "road",
+       "x": 3,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-6",
+       "typeId": "road",
+       "x": 16,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-7",
+       "typeId": "road",
+       "x": 16,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-8",
+       "typeId": "road",
+       "x": 3,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-8",
+       "typeId": "road",
+       "x": 16,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-9",
+       "typeId": "road",
+       "x": 16,
+       "z": 9,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-10",
+       "typeId": "road",
+       "x": 8,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-10",
+       "typeId": "road",
+       "x": 9,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-10",
+       "typeId": "road",
+       "x": 11,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-10",
+       "typeId": "road",
+       "x": 12,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-10",
+       "typeId": "road",
+       "x": 13,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-10",
+       "typeId": "road",
+       "x": 14,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-10",
+       "typeId": "road",
+       "x": 15,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-10",
+       "typeId": "road",
+       "x": 16,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-10",
+       "typeId": "road",
+       "x": 17,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-10",
+       "typeId": "road",
+       "x": 18,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-10",
+       "typeId": "road",
+       "x": 19,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-11",
+       "typeId": "road",
+       "x": 8,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-11",
+       "typeId": "road",
+       "x": 19,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-12",
+       "typeId": "road",
+       "x": 8,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-12",
+       "typeId": "road",
+       "x": 19,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-13",
+       "typeId": "road",
+       "x": 8,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-13",
+       "typeId": "road",
+       "x": 18,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-13",
+       "typeId": "road",
+       "x": 19,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-14",
+       "typeId": "road",
+       "x": 2,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-14",
+       "typeId": "road",
+       "x": 3,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-14",
+       "typeId": "road",
+       "x": 4,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-14",
+       "typeId": "road",
+       "x": 8,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-14",
+       "typeId": "road",
+       "x": 18,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-15",
+       "typeId": "road",
+       "x": 2,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-15",
+       "typeId": "road",
+       "x": 8,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-15",
+       "typeId": "road",
+       "x": 9,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-15",
+       "typeId": "road",
+       "x": 10,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-15",
+       "typeId": "road",
+       "x": 18,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-16",
+       "typeId": "road",
+       "x": 2,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-16",
+       "typeId": "road",
+       "x": 18,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-16",
+       "typeId": "road",
+       "x": 19,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-16",
+       "typeId": "road",
+       "x": 20,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-17",
+       "typeId": "road",
+       "x": 2,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-17",
+       "typeId": "road",
+       "x": 20,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-18",
+       "typeId": "road",
+       "x": 2,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-18",
+       "typeId": "road",
+       "x": 20,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-19",
+       "typeId": "road",
+       "x": 2,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-19",
+       "typeId": "road",
+       "x": 15,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-19",
+       "typeId": "road",
+       "x": 16,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-19",
+       "typeId": "road",
+       "x": 17,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-19",
+       "typeId": "road",
+       "x": 18,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-19",
+       "typeId": "road",
+       "x": 19,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-19",
+       "typeId": "road",
+       "x": 20,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-20",
+       "typeId": "road",
+       "x": 2,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-20",
+       "typeId": "road",
+       "x": 15,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-21",
+       "typeId": "road",
+       "x": 2,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-21",
+       "typeId": "road",
+       "x": 3,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-21",
+       "typeId": "road",
+       "x": 4,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-21",
+       "typeId": "road",
+       "x": 5,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-21",
+       "typeId": "road",
+       "x": 6,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-21",
+       "typeId": "road",
+       "x": 7,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-21",
+       "typeId": "road",
+       "x": 8,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-21",
+       "typeId": "road",
+       "x": 9,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-21",
+       "typeId": "road",
+       "x": 10,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-21",
+       "typeId": "road",
+       "x": 11,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-21",
+       "typeId": "road",
+       "x": 12,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-21",
+       "typeId": "road",
+       "x": 13,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-21",
+       "typeId": "road",
+       "x": 14,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-21",
+       "typeId": "road",
+       "x": 15,
+       "z": 21,
+       "level": 1
+      }
+     ],
+     "equipment": {
+      "islandRacing": {
+       "engine": 0,
+       "grip": 0,
+       "nitro": 0
+      },
+      "alienDefense": {
+       "damage": 0,
+       "rate": 0,
+       "shield": 0,
+       "weapon": 0
+      },
+      "fireRescue": {
+       "pressure": 0,
+       "range": 0,
+       "tank": 0,
+       "hose": 0
+      },
+      "navalDuel": {
+       "shield": 0,
+       "hull": 0,
+       "rate": 0,
+       "damage": 0,
+       "ammo": 0
+      },
+      "soccer": {
+       "speed": 0,
+       "kick": 0,
+       "guard": 0
+      },
+      "tennis": {
+       "speed": 0,
+       "hit": 0,
+       "serve": 0
+      },
+      "streetSlam": {
+       "shoes": 0,
+       "touch": 0,
+       "spring": 0
+      },
+      "alpineRush": {
+       "wax": 0,
+       "tank": 0
+      },
+      "catchCriminal": {
+       "net": 0,
+       "scope": 0
+      }
+     },
+     "progress": {
+      "islandRacing": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alienDefense": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "fireRescue": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "navalDuel": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "soccer": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "tennis": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "streetSlam": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alpineRush": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0
+       ]
+      },
+      "catchCriminal": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "wins": {},
+     "highScores": {},
+     "tennisDifficulty": "easy",
+     "hoops": {
+      "difficulty": "normal",
+      "team": "waves"
+     },
+     "avatarCreated": false,
+     "instructionsSeen": [],
+     "parts": {
+      "general": 0
+     }
+    },
+    "after": {
+     "money": 1200,
+     "buildings": [
+      {
+       "id": "seed-road-3",
+       "typeId": "road",
+       "x": 3,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-5",
+       "typeId": "road",
+       "x": 5,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-6",
+       "typeId": "road",
+       "x": 6,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-7",
+       "typeId": "road",
+       "x": 7,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-8",
+       "typeId": "road",
+       "x": 8,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-9",
+       "typeId": "road",
+       "x": 9,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "seed-road-11",
+       "typeId": "road",
+       "x": 11,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "city-hall",
+       "typeId": "cityHall",
+       "x": 7,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-1",
+       "typeId": "road",
+       "x": 8,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-1",
+       "typeId": "road",
+       "x": 9,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-1",
+       "typeId": "road",
+       "x": 10,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-1",
+       "typeId": "road",
+       "x": 11,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-1",
+       "typeId": "road",
+       "x": 12,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-1",
+       "typeId": "road",
+       "x": 13,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-1",
+       "typeId": "road",
+       "x": 14,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-1",
+       "typeId": "road",
+       "x": 15,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-1",
+       "typeId": "road",
+       "x": 16,
+       "z": 1,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-2",
+       "typeId": "road",
+       "x": 8,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-2",
+       "typeId": "road",
+       "x": 16,
+       "z": 2,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-3",
+       "typeId": "road",
+       "x": 8,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-3",
+       "typeId": "road",
+       "x": 16,
+       "z": 3,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-4",
+       "typeId": "road",
+       "x": 3,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-4",
+       "typeId": "road",
+       "x": 4,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-4",
+       "typeId": "road",
+       "x": 5,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-4",
+       "typeId": "road",
+       "x": 6,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-4",
+       "typeId": "road",
+       "x": 7,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-4",
+       "typeId": "road",
+       "x": 8,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-4",
+       "typeId": "road",
+       "x": 9,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-4",
+       "typeId": "road",
+       "x": 10,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-4",
+       "typeId": "road",
+       "x": 11,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-4",
+       "typeId": "road",
+       "x": 12,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-4",
+       "typeId": "road",
+       "x": 13,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-4",
+       "typeId": "road",
+       "x": 16,
+       "z": 4,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-5",
+       "typeId": "road",
+       "x": 3,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-5",
+       "typeId": "road",
+       "x": 16,
+       "z": 5,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-6",
+       "typeId": "road",
+       "x": 3,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-6",
+       "typeId": "road",
+       "x": 16,
+       "z": 6,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-7",
+       "typeId": "road",
+       "x": 16,
+       "z": 7,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-8",
+       "typeId": "road",
+       "x": 3,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-8",
+       "typeId": "road",
+       "x": 16,
+       "z": 8,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-9",
+       "typeId": "road",
+       "x": 16,
+       "z": 9,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-10",
+       "typeId": "road",
+       "x": 8,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-10",
+       "typeId": "road",
+       "x": 9,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-10",
+       "typeId": "road",
+       "x": 10,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-10",
+       "typeId": "road",
+       "x": 11,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-10",
+       "typeId": "road",
+       "x": 12,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-10",
+       "typeId": "road",
+       "x": 13,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-10",
+       "typeId": "road",
+       "x": 14,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-10",
+       "typeId": "road",
+       "x": 15,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-10",
+       "typeId": "road",
+       "x": 16,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-10",
+       "typeId": "road",
+       "x": 17,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-10",
+       "typeId": "road",
+       "x": 18,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-10",
+       "typeId": "road",
+       "x": 19,
+       "z": 10,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-11",
+       "typeId": "road",
+       "x": 8,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-11",
+       "typeId": "road",
+       "x": 19,
+       "z": 11,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-12",
+       "typeId": "road",
+       "x": 8,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-12",
+       "typeId": "road",
+       "x": 19,
+       "z": 12,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-13",
+       "typeId": "road",
+       "x": 8,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-13",
+       "typeId": "road",
+       "x": 18,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-13",
+       "typeId": "road",
+       "x": 19,
+       "z": 13,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-14",
+       "typeId": "road",
+       "x": 2,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-14",
+       "typeId": "road",
+       "x": 3,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-14",
+       "typeId": "road",
+       "x": 4,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-14",
+       "typeId": "road",
+       "x": 8,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-14",
+       "typeId": "road",
+       "x": 18,
+       "z": 14,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-15",
+       "typeId": "road",
+       "x": 2,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-15",
+       "typeId": "road",
+       "x": 8,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-15",
+       "typeId": "road",
+       "x": 9,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-15",
+       "typeId": "road",
+       "x": 10,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-15",
+       "typeId": "road",
+       "x": 18,
+       "z": 15,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-16",
+       "typeId": "road",
+       "x": 2,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-16",
+       "typeId": "road",
+       "x": 18,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-16",
+       "typeId": "road",
+       "x": 19,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-16",
+       "typeId": "road",
+       "x": 20,
+       "z": 16,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-17",
+       "typeId": "road",
+       "x": 2,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-17",
+       "typeId": "road",
+       "x": 20,
+       "z": 17,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-18",
+       "typeId": "road",
+       "x": 2,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-18",
+       "typeId": "road",
+       "x": 20,
+       "z": 18,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-19",
+       "typeId": "road",
+       "x": 2,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-19",
+       "typeId": "road",
+       "x": 15,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-16-19",
+       "typeId": "road",
+       "x": 16,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-17-19",
+       "typeId": "road",
+       "x": 17,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-18-19",
+       "typeId": "road",
+       "x": 18,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-19-19",
+       "typeId": "road",
+       "x": 19,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-20-19",
+       "typeId": "road",
+       "x": 20,
+       "z": 19,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-20",
+       "typeId": "road",
+       "x": 2,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-20",
+       "typeId": "road",
+       "x": 15,
+       "z": 20,
+       "level": 1
+      },
+      {
+       "id": "ready-road-2-21",
+       "typeId": "road",
+       "x": 2,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-3-21",
+       "typeId": "road",
+       "x": 3,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-4-21",
+       "typeId": "road",
+       "x": 4,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-5-21",
+       "typeId": "road",
+       "x": 5,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-6-21",
+       "typeId": "road",
+       "x": 6,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-7-21",
+       "typeId": "road",
+       "x": 7,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-8-21",
+       "typeId": "road",
+       "x": 8,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-9-21",
+       "typeId": "road",
+       "x": 9,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-10-21",
+       "typeId": "road",
+       "x": 10,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-11-21",
+       "typeId": "road",
+       "x": 11,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-12-21",
+       "typeId": "road",
+       "x": 12,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-13-21",
+       "typeId": "road",
+       "x": 13,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-14-21",
+       "typeId": "road",
+       "x": 14,
+       "z": 21,
+       "level": 1
+      },
+      {
+       "id": "ready-road-15-21",
+       "typeId": "road",
+       "x": 15,
+       "z": 21,
+       "level": 1
+      }
+     ],
+     "equipment": {
+      "islandRacing": {
+       "engine": 0,
+       "grip": 0,
+       "nitro": 0
+      },
+      "alienDefense": {
+       "damage": 0,
+       "rate": 0,
+       "shield": 0,
+       "weapon": 0
+      },
+      "fireRescue": {
+       "pressure": 0,
+       "range": 0,
+       "tank": 0,
+       "hose": 0
+      },
+      "navalDuel": {
+       "shield": 0,
+       "hull": 0,
+       "rate": 0,
+       "damage": 0,
+       "ammo": 0
+      },
+      "soccer": {
+       "speed": 0,
+       "kick": 0,
+       "guard": 0
+      },
+      "tennis": {
+       "speed": 0,
+       "hit": 0,
+       "serve": 0
+      },
+      "streetSlam": {
+       "shoes": 0,
+       "touch": 0,
+       "spring": 0
+      },
+      "alpineRush": {
+       "wax": 0,
+       "tank": 0
+      },
+      "catchCriminal": {
+       "net": 0,
+       "scope": 0
+      }
+     },
+     "progress": {
+      "islandRacing": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alienDefense": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "fireRescue": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "navalDuel": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "soccer": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "tennis": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "streetSlam": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "alpineRush": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0
+       ]
+      },
+      "catchCriminal": {
+       "stage": 1,
+       "stars": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "wins": {},
+     "highScores": {},
+     "tennisDifficulty": "easy",
+     "hoops": {
+      "difficulty": "normal",
+      "team": "waves"
+     },
+     "avatarCreated": false,
+     "instructionsSeen": [],
+     "parts": {
+      "general": 0
+     }
+    }
+   }
+  },
+  "openStages0:errors": []
+ },
+ "simpleexisting": {
+  "reloadAddsReadyRoads": {
+   "written": 104,
+   "reloaded": 110,
+   "otherFieldsSame": []
+  },
+  "mapOpenSameFields": {
+   "ok": true,
+   "detail": {}
+  },
+  "tenOpen": {
+   "ok": true,
+   "detail": 10
+  },
+  "shortPressStaysKid": {
+   "ok": true,
+   "detail": "kid"
+  },
+  "longPressOpensRegularCity": {
+   "ok": true,
+   "detail": {
+    "mode": "adult",
+    "simpleHidden": true,
+    "back": true,
+    "interface": "visible",
+    "paused": false
+   }
+  },
+  "backToMap": {
+   "ok": true,
+   "detail": {
+    "mode": "kid",
+    "visible": true
+   }
+  },
+  "gateRoundTripSameFields": {
+   "ok": true,
+   "detail": {}
+  },
+  "runUsesSavedStageAndEasyPreset": {
+   "ok": true,
+   "detail": {
+    "level": 2,
+    "difficulty": "easy",
+    "simple": true,
+    "moneyBefore": 4321,
+    "first": {
+     "ok": true,
+     "money": 43,
+     "stars": 3
+    },
+    "second": {
+     "ok": false,
+     "reason": "reason.duplicate"
+    },
+    "moneyAfter": 4364,
+    "stars": [
+     3,
+     3,
+     0
+    ],
+    "adultDifficulty": "hard"
+   }
+  },
+  "rewardOnce": {
+   "ok": true,
+   "detail": {
+    "level": 2,
+    "difficulty": "easy",
+    "simple": true,
+    "moneyBefore": 4321,
+    "first": {
+     "ok": true,
+     "money": 43,
+     "stars": 3
+    },
+    "second": {
+     "ok": false,
+     "reason": "reason.duplicate"
+    },
+    "moneyAfter": 4364,
+    "stars": [
+     3,
+     3,
+     0
+    ],
+    "adultDifficulty": "hard"
+   }
+  },
+  "v2ResultScreen": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "heading": "הצלחת",
+    "stars": 3,
+    "again": "שוב",
+    "targets": [
+     [
+      "game-sound",
+      48,
+      48
+     ],
+     [
+      "game-again",
+      396,
+      62
+     ],
+     [
+      "game-exit",
+      396,
+      48
+     ]
+    ],
+    "muteOverlapsHeading": false,
+    "ribbon": false
+   }
+  },
+  "shortResultNoOffers": {
+   "ok": true,
+   "detail": {
+    "actions": [
+     "game-sound",
+     "game-again",
+     "game-exit"
+    ],
+    "offer": false
+   }
+  },
+  "errors": [],
+  "flagRemovedSameFields": {
+   "ok": true,
+   "detail": {}
+  },
+  "flagRemovedRewardOnce": {
+   "ok": true,
+   "detail": {
+    "money0": 4321,
+    "money4": 4364,
+    "wins4": 1
+   }
+  },
+  "unrelatedFieldsKept": {
+   "ok": true,
+   "detail": {}
+  },
+  "flagRemovedErrors": []
+ }
+}

@@ -2,8 +2,8 @@
  * A vertical offset in metres for a visual root, solved after the authored pose from the lowest real shoe vertex: the root must rebuild
  * its own position every frame, the engine, the clip clock and the gameplay coordinates are never touched. ground-lift.mjs and
  * ground-probe.mjs are the pack's tools/support.mjs and tools/pose-probe.mjs (only the import paths differ). */
-import {createGroundLift} from './ground-lift.mjs?v=island-v2-20261107-37';
-import {createPoseProbe} from './ground-probe.mjs?v=island-v2-20261107-37';
+import {createGroundLift} from './ground-lift.mjs?v=island-v2-20261107-38';
+import {createPoseProbe} from './ground-probe.mjs?v=island-v2-20261107-38';
 
 /** null when the rig has no supported leg chain or too few shoe vertices: the caller keeps the plain pose. */
 export function createGroundFix(T, root, {actor = root, floor = 0, ...lift} = {}) {

@@ -1,10 +1,10 @@
-import {createTennis} from '../../../minigames/tennis.mjs?v=island-v2-20261107-37';
-import {createTennisView} from '../../../minigames/tennis-view.mjs?v=island-v2-20261107-37';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-37';
+import {createTennis} from '../../../minigames/tennis.mjs?v=island-v2-20261107-38';
+import {createTennisView} from '../../../minigames/tennis-view.mjs?v=island-v2-20261107-38';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-38';
 
 const dt=1/60;
 export function config() {
-  return fetch(new URL('../../../data/config.json?v=island-v2-20261107-37',import.meta.url)).then(r => {
+  return fetch(new URL('../../../data/config.json?v=island-v2-20261107-38',import.meta.url)).then(r => {
     if (!r.ok) throw Error('Cannot read pinned game config');
     return r.json();
   });
@@ -85,8 +85,8 @@ async function tennis() {
 
 export async function startGame(game) {
   if(game==='tennis') return tennis();
-  if(game==='catch') return (await import('./catch.mjs?v=island-v2-20261107-37')).startCatch();
-  if(game==='alpine') return (await import('./alpine.mjs?v=island-v2-20261107-37')).startAlpine();
-  if(game==='fire') return (await import('./fire.mjs?v=island-v2-20261107-37')).startFire();
+  if(game==='catch') return (await import('./catch.mjs?v=island-v2-20261107-38')).startCatch();
+  if(game==='alpine') return (await import('./alpine.mjs?v=island-v2-20261107-38')).startAlpine();
+  if(game==='fire') return (await import('./fire.mjs?v=island-v2-20261107-38')).startFire();
   throw Error('Unknown audit target: '+game);
 }

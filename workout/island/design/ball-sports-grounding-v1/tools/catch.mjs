@@ -1,9 +1,9 @@
 import * as T from '../../../vendor/three.module.js';
-import {createChaseEngine6} from '../../../minigames/catch-chase6.mjs?v=island-v2-20261107-37';
-import {createCatchEngine} from '../../../minigames/catch-engine.mjs?v=island-v2-20261107-37';
-import {createCatchView6} from '../../../minigames/catch-view6.mjs?v=island-v2-20261107-37';
-import {config, graphics, surface} from './games.mjs?v=island-v2-20261107-37';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-37';
+import {createChaseEngine6} from '../../../minigames/catch-chase6.mjs?v=island-v2-20261107-38';
+import {createCatchEngine} from '../../../minigames/catch-engine.mjs?v=island-v2-20261107-38';
+import {createCatchView6} from '../../../minigames/catch-view6.mjs?v=island-v2-20261107-38';
+import {config, graphics, surface} from './games.mjs?v=island-v2-20261107-38';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-38';
 
 const dt=1/60;
 export async function startCatch() {

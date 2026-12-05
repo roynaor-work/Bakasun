@@ -1,5 +1,5 @@
-import {soleSampler} from './support.mjs?v=island-v2-20261107-37';
-import {createPoseProbe as legacyProbe} from '../../locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-37';
+import {soleSampler} from './support.mjs?v=island-v2-20261107-38';
+import {createPoseProbe as legacyProbe} from '../../locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-38';
 
 const aliases = {UpperLeg_L:'LeftUpLeg', LowerLeg_L:'LeftLeg', Foot_L:'LeftFoot', Toe_L:'LeftToeBase',
   UpperLeg_R:'RightUpLeg', LowerLeg_R:'RightLeg', Foot_R:'RightFoot', Toe_R:'RightToeBase',
