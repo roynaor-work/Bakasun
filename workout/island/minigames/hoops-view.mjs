@@ -297,6 +297,7 @@ export async function createHoopsView(canvas,config,{court,teams,game=null,quali
    if(av.footContact&&!av.root.visible)av.footContact.reset();
    if(av.motionBlend&&!av.root.visible)av.motionBlend.reset();
    if(av.gaitV2&&!av.root.visible)av.gaitV2.reset();
+   if(av.groundFix&&!av.root.visible)av.groundFix.reset();
    av.root.visible=true;av.root.position.set(p.x,p.y*0.85,p.z);av.root.rotation.y=p.face;
    const defending=s.possession!==p.team&&s.ball.state==='held';
    const contest=handler&&handler.team!==p.team&&handler.act==='shoot'&&Math.hypot(handler.x-p.x,handler.z-p.z)<1.8?1:0;

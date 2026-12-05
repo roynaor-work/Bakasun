@@ -1,4 +1,5 @@
 import {createGaitLayer, createSoccerGaitClock, gaitEnabled} from './gait-v2.mjs?v=island-v2-20261107-37';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-37';
 import * as T from '../vendor/three.module.js';
 import {cloneSoccerRig} from './soccer-rig.mjs';
 import {createSoccerDesignLoader} from './soccer-design-loader.mjs';
@@ -834,6 +835,9 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
         triangles+=v22Triangles(inst);lowTriangles+=v22Triangles(inst,fullLods?1:0);mobileTriangles+=v22Triangles(inst,fullLods?2:0);
         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
         const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+        // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the lowest boot vertex kept on the turf by a vertical
+        // offset of the pivot after the pose, in standing, running and sprinting only; reset by a stoppage, a jump, a dive, a slide or a jump in position.
+        const groundFix=gait?createGroundFix(T,inst.root,{actor:pivot,floor:0,maxLift:.13,maxDrop:.13,responseRate:32,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.079}):null;let groundX,groundZ;
         let characterDisposed=false;
         const character={design:true,v7:false,athleteBody:true,athleteV22:true,athleteV2:Boolean(decoration),root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,instance:inst,
           setLod(level){return inst.setLod(level);},
@@ -846,6 +850,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
             gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+            if(groundFix){const moved=Math.hypot(p.x-(groundX??p.x),p.z-(groundZ??p.z));groundX=p.x;groundZ=p.z;const grounded=s.phase==='playing'&&!p.restartMotion&&pivot.position.y<.025&&['run','sprint','idle'].includes(this.mode)&&!/dive|slide|header|jump|tackle|restart|aerial|save|fall|get_up/i.test(this.active||'');if(!grounded||moved>=.4)groundFix.reset();if(grounded)pivot.position.y+=groundFix.solve(dt,true);}
           },
           metrics:()=>({...(dressed?{kitsV1:{texture:dressed.outfit.texture,ready:dressed.ready()}}:{}),kind:athleteV3?'athlete-body-v3':decoration?'athlete-body-v2':'athlete-body-v22',set:'athlete-v22',state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header,number:decoration?.number??null,gloves:decoration?.gloves??false}),
           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);decoration?.dispose();inst.dispose();pivot.removeFromParent();},
@@ -862,6 +867,9 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
         triangles+=inst.meshes.full.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);const lowCount=inst.meshes.low.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);lowTriangles+=lowCount;mobileTriangles+=lowCount;
         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
         const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+        // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the lowest boot vertex kept on the turf by a vertical
+        // offset of the pivot after the pose, in standing, running and sprinting only; reset by a stoppage, a jump, a dive, a slide or a jump in position.
+        const groundFix=gait?createGroundFix(T,inst.root,{actor:pivot,floor:0,maxLift:.13,maxDrop:.13,responseRate:32,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.079}):null;let groundX,groundZ;
         let characterDisposed=false;
         const character={design:true,v7:false,athleteBody:true,root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,
           setLod(level){return inst.setLod(level);},
@@ -872,6 +880,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
             gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+            if(groundFix){const moved=Math.hypot(p.x-(groundX??p.x),p.z-(groundZ??p.z));groundX=p.x;groundZ=p.z;const grounded=s.phase==='playing'&&!p.restartMotion&&pivot.position.y<.025&&['run','sprint','idle'].includes(this.mode)&&!/dive|slide|header|jump|tackle|restart|aerial|save|fall|get_up/i.test(this.active||'');if(!grounded||moved>=.4)groundFix.reset();if(grounded)pivot.position.y+=groundFix.solve(dt,true);}
           },
           metrics:()=>({kind:'athlete-body',set,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);inst.dispose();pivot.removeFromParent();},
@@ -909,6 +918,9 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
       }
       const mixer=new T.AnimationMixer(root),motion=createSoccerDesignMotion(mixer,clipSets[index],data,config);
       const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+        // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the lowest boot vertex kept on the turf by a vertical
+        // offset of the pivot after the pose, in standing, running and sprinting only; reset by a stoppage, a jump, a dive, a slide or a jump in position.
+        const groundFix=gait?createGroundFix(T,root,{actor:pivot,floor:0,maxLift:.13,maxDrop:.13,responseRate:32,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.079}):null;let groundX,groundZ;
         let characterDisposed=false;
       let lod=0;
       const fullTriangleCount=isV7?fullMeshes.reduce((n,o)=>n+(o.geometry.index.count/3),0):0;
@@ -921,6 +933,7 @@ export async function loadDesignCharacters({config,roster,scene,track=x=>x,selec
           pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
           this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
             gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+            if(groundFix){const moved=Math.hypot(p.x-(groundX??p.x),p.z-(groundZ??p.z));groundX=p.x;groundZ=p.z;const grounded=s.phase==='playing'&&!p.restartMotion&&pivot.position.y<.025&&['run','sprint','idle'].includes(this.mode)&&!/dive|slide|header|jump|tackle|restart|aerial|save|fall|get_up/i.test(this.active||'');if(!grounded||moved>=.4)groundFix.reset();if(grounded)pivot.position.y+=groundFix.solve(dt,true);}
         },
         metrics:()=>({kind:'design-glb-v2',set,fullTriangles:isV7?fullTriangleCount:undefined,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod,heightMetres:height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
         dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(root);root.traverse(o=>o.skeleton?.dispose());pivot.removeFromParent();},

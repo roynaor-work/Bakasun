@@ -6,6 +6,8 @@ import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {clone as cloneSkinned} from '../vendor/SkeletonUtils.js';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
 import {seededRandom} from './tennis.mjs?v=island-v2-20261107-37';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-37';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-37';
 import {tennisPose} from './tennis-pose.mjs?v=island-v2-20261107-37';
 import {createTennisEnvironment} from './tennis-environment.mjs?v=island-v2-20261107-37';
 import {v7Enabled,surfaceFor} from './tennis-v7.mjs?v=island-v2-20261107-37';
@@ -109,6 +111,8 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
       root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const original=o.material;o.material=keep(original.clone());const shirt=new T.Color(index===0?r.shirtColor:config.opponentShirtColor);o.material.onBeforeCompile=shader=>{shader.uniforms.tennisShirt={value:shirt};shader.fragmentShader='uniform vec3 tennisShirt;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(diffuseColor.b>diffuseColor.r*1.4&&diffuseColor.b>diffuseColor.g*1.1) {float fabricLight=clamp(dot(diffuseColor.rgb,vec3(.2126,.7152,.0722))/.22,.45,1.35);diffuseColor.rgb=tennisShirt*fabricLight;}');};original.dispose();}}});
       const bones=Object.fromEntries(['Hips','Chest','UpperArm_R','LowerArm_R','Hand_R','UpperArm_L','LowerArm_L','Hand_L','UpperLeg_L','LowerLeg_L','Foot_L','Toe_L','UpperLeg_R','LowerLeg_R','Foot_R','Toe_R'].map(name=>[name,root.getObjectByName(name)]));
       characters.push({bodyHeight:new T.Box3().setFromObject(root).getSize(new T.Vector3()).y,root,mixer,actions,bones,hand:bones.Hand_R,reachOffset:new T.Vector3(),reachSpeed:0,racketPitch:0,rest:Object.fromEntries(Object.entries(bones).filter(([,b])=>b).map(([name,b])=>[name,b.quaternion.clone()]))});
+      // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the rigid shoe shells kept on the court (0.077 m, 0.09 on the v7 court)
+      if(groundV2On())characters[index].groundFix=createGroundFix(T,root,{actor:holders[index],floor:v7?.root?.09:.077,maxLift:.20,maxDrop:.20,responseRate:34,maxSpeed:3,preventDeepPenetration:false,pelvisStep:.082});
       const rk=config.animation.racket,racket=new T.Group(),frameMat=material(index===0?'#c7a367':'#e6e2cf',{roughness:.38,metalness:.35});
       const frame=new T.Mesh(keep(new T.TorusGeometry(rk.radius,rk.tube,rk.tubeSegments,rk.frameSegments)),frameMat);frame.scale.fromArray(rk.headScale);frame.position.fromArray(rk.headOffset);racket.add(frame);
       const handle=new T.Mesh(keep(new T.CylinderGeometry(.032,.036,rk.handleLength,rk.handleSegments)),dark);handle.position.y=rk.handleOffset;racket.add(handle);
@@ -217,6 +221,7 @@ export async function createTennisView(canvas,config,{onQuality=()=>{},character
       if(!p.running){ch.bones.UpperLeg_L.rotation.x-=pose.step*1.6;ch.bones.LowerLeg_L.rotation.x+=pose.knee;ch.bones.Foot_L.rotation.x-=pose.knee*.5;ch.bones.LowerLeg_R.rotation.x+=pose.knee*.5;}
       ch.bones.Chest.rotation.y+=pose.chest;ch.root.updateWorldMatrix(true,true);
       applyMotion(ch,i,state,p,dt,pose);ch.root.updateWorldMatrix(true,true);
+      if(ch.groundFix){const grounded=state.phase!=='complete'&&!/point_win|childlike_joy/.test(ch.motionName||'');ch.root.position.y+=ch.groundFix.solve(dt,grounded);ch.root.updateWorldMatrix(true,true);}
       const rk=config.animation.racket,u=1-p.swing/(p.swingDuration||config.player.swingSeconds);
       const base=p.serving||state.phase==='toss'&&state.server===i?rk.serveRotation:p.stroke==='backhand'?rk.backhandRotation:rk.handRotation,rotation=[...base];
       if(p.swing>0){let follow=T.MathUtils.clamp((u-config.animation.contactFraction)/(config.animation.recoveryFraction-config.animation.contactFraction),0,1);follow=follow*follow*(3-2*follow);const end=p.serving?rk.serveFollowAngle:(p.stroke==='backhand'?-1:1)*rk.followAngle;rotation[2]=T.MathUtils.lerp(base[2],end,follow);}

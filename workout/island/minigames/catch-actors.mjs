@@ -1,5 +1,7 @@
 import * as T from '../vendor/three.module.js';
 import {clone as cloneSkinned} from '../vendor/SkeletonUtils.js';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-37';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-37';
 
 /** The officer and the thief come from the island's existing rigged adults
  * (assets/models/adult-woman-rigged-512.glb and adult-man-rigged-512.glb).
@@ -163,6 +165,8 @@ export function createActor(gltf, {height = 1.75, tint, role}) {
     for (const n of ['LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase']) { const b = bones.get(n); if (b) { b.getWorldPosition(p3); low = Math.min(low, p3.y - root.position.y); } }
     body.position.y -= (low - .06) ;
   }
+  // ball-sports grounding (design/ball-sports-grounding-v1, only with ?gaitV2=1): the thief's shoes kept on the road (0.01 m) while he runs or stands
+  const groundFix = groundV2On() && role === 'thief' ? createGroundFix(T, body, {actor: root, floor: .01}) : null;
   const posed = () => state.mode === 'wait' || state.mode === 'aim' || state.mode === 'cheer' || state.mode === 'dismay' || state.mode === 'caught' || state.mode === 'hide' || state.throwT < 1;
 
   return {
@@ -183,6 +187,7 @@ export function createActor(gltf, {height = 1.75, tint, role}) {
       if (state.debug === 'none') return;
       if (role === 'officer') { if (state.mode !== 'run') { applyOfficer(dt); ground(); } }
       else { applyThief(dt); if (posed()) ground(); }
+      if (groundFix) body.position.y += groundFix.solve(dt, root.position.y < .024 && root.visible && (state.mode === 'run' || state.mode === 'idle'), false);
     },
     throwNow() { state.throwT = 0; },
     handWorld(out = new T.Vector3()) { return sides.R.hand.getWorldPosition(out); },
