@@ -849,3 +849,9 @@ GPT ארכב את השיחות. בדקתי בענפים: כולם קבצים ח�
 | asset-licences-v1 | codex/asset-licences-v1 (353a48a25) | נמסר | רשימת P0 לחנות: Car Concept (CC BY 4.0, ייחוס), Meshy (צריך הוכחת רכישה מרועי), כבאי Meshy ב-Fire v23, Soldier/Mixamo בסקי, CMU/MakeHuman בכדורגל, ייחוס Three.js/Draco/Heebo |
 | soccer-framing-v2, store-assets-v1 | ענפים ישנים (30/11, 02/12), לא על בסיס 37 | לא נמסרו בגל הזה | לברר עם רועי |
 - כלל חדש (05/12/2026, רועי: "תתחיל לבנות שיחות בהתאם לרמת החשיבה שצריך ב GPT, שלא סתם נשרוף שם טוקנים"): רמת חשיבה לכל משימת GPT לפי טבלה ב-`ops/gpt/GPT_ISLAND_RULES_HE.md` סעיף 19 (light טקסטים, medium מלאי ותיעוד, high ממשק ומדידה, extra high ביצועים וסריקות, ultra תנועה ושלד). בלי ultra/max בלי סיבה.
+
+## v25.14 חי (05/12/2026)
+- PR 498 מוזג, release island-v2-20261107-38. `test` ו-`alpine-csp` ירוקות.
+- דגלים (כולם כבויים): `?gaitV2=1` כולל עכשיו מגע קרקע (ball-sports-grounding), `?gaitV2=1&gaitV3=1` (ליטוש הליכה), `?simpleCity=1&simpleCityV2=1`, `?readable=1`, `?hebrewCopy=1` (אזהרה: ניגודיות 27→45 במדידת GPT).
+- מדידה (SwiftShader): כדורסל נפילות 78→0, ריחוף 248→0, חדירה 3930→0; טניס ריחוף 1264→0, חדירה 2188→0; פושע ריחוף 150→0. גיבובי סימולציה זהים בלי דגל.
+- לא נבדק: טלפון, מרוץ ליגה מכרטיס v2, אי החזירים ב-v2, readable/hebrewCopy בדפדפן, כיבוי בחיבור עצמו.
