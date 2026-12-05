@@ -1,0 +1,161 @@
+diff --git a/workout/island/minigames/hoops-view.mjs b/workout/island/minigames/hoops-view.mjs
+--- a/workout/island/minigames/hoops-view.mjs
++++ b/workout/island/minigames/hoops-view.mjs
+@@ -1,3 +1,4 @@
++import {gaitEnabled} from '../design/locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-36';
+ /** Island Pro Basketball — 3D presentation. Reads interpolated engine snapshots and events;
+  * it never decides points, possession or time. Broadcast side camera in landscape, a closer
+  * half-court camera in portrait. Instant replay plays back recorded snapshots only. */
+@@ -125,6 +126,7 @@
+  if(params.get('hoopsFootContact')==='1')assets.footContact=true;
+  // motion blend v1 (Codex, design/motion-blend-v1): ?motionBlend=1 turns the inertial clip blends on (hoops-tall.mjs, motion-blend-runtime.mjs). Off by default.
+  if(motionBlendEnabled(search))assets.motionBlend=true;
++ if(gaitEnabled(search))assets.gaitV2=true;
+  // avatars: the ten on the floor are built before the first frame; the bench is built one per
+  // half second during stoppages (or on the spot when a substitute appears), not all 25 at load
+  const avatars=new Map(),cards=new Map(),pending=[],kits=new Map();
+@@ -288,6 +290,7 @@
+    const av=avatars.get(p.id)||ensureAvatar(p.id);if(!av)continue;seen.add(p.id);
+    if(av.footContact&&!av.root.visible)av.footContact.reset();
+    if(av.motionBlend&&!av.root.visible)av.motionBlend.reset();
++   if(av.gaitV2&&!av.root.visible)av.gaitV2.reset();
+    av.root.visible=true;av.root.position.set(p.x,p.y*0.85,p.z);av.root.rotation.y=p.face;
+    const defending=s.possession!==p.team&&s.ball.state==='held';
+    const contest=handler&&handler.team!==p.team&&handler.act==='shoot'&&Math.hypot(handler.x-p.x,handler.z-p.z)<1.8?1:0;
+@@ -298,7 +301,7 @@
+    const attackSide=s.dir?.[p.team]||1,rimDx=attackSide*court.rimX-p.x,rimDz=-p.z,rimDist=Math.hypot(rimDx,rimDz),nearHandler=!!handler&&handler.team!==p.team&&Math.hypot(handler.x-p.x,handler.z-p.z)<3.5;
+    if(p.act==='pass'&&p.passTo){const q=s.players.find(o=>o.id===p.passTo);if(q)passDist=Math.hypot(q.x-p.x,q.z-p.z);}
+    if(catching)eta=Math.hypot(s.ball.x-p.x,s.ball.z-p.z)/passFlightSpeed(s.ball.passKind,config.pass?.speed);
+-   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt,...(av.footContact?{footLive:s.phase==='live'&&!state.replay}:null),...(av.motionBlend?{motionLive:s.phase==='live'&&!state.replay}:null)},poseDt);
++   av.pose(p,{defending,dribbling:s.phase==='live'&&p.dribbling!==false,airU:p.air?clamp((p.y)/(0.7),0,1):0,contest,catching,passKind:p.passKind||s.ball.passKind,screen:p.role==='screen',layupSide:p.z<0?'left':'right',ball:state.ballVis||s.ball,steal:config.steal,dribble:p.hasBall?av.dribbleCtx:null,passDist,eta,passWindup:config.pass?.windup,stealReach:config.steal?.reachAt,...(av.footContact?{footLive:s.phase==='live'&&!state.replay}:null),...(av.motionBlend?{motionLive:s.phase==='live'&&!state.replay}:null),...(av.gaitV2?{gaitLive:s.phase==='live'&&!state.replay}:null)},poseDt);
+   }
+   for(const [id,av] of avatars)if(!seen.has(id))av.root.visible=false;
+   // the athlete body has an economy mesh: the four players nearest the camera (and the ball handler and the child) keep the full one
+diff --git a/workout/island/minigames/hoops-tall.mjs b/workout/island/minigames/hoops-tall.mjs
+--- a/workout/island/minigames/hoops-tall.mjs
++++ b/workout/island/minigames/hoops-tall.mjs
+@@ -1,3 +1,4 @@
++import {createGaitLayer, hoopsPlanPlayer} from '../design/locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-36';
+ /** Island Pro Basketball — the tall bodies and the v9 motion library (Codex packages hoops-tall-v1 and hoops-motion-v9, 08/11).
+  * Three bodies (guard 1.88, wing 1.98, centre 2.08 m, 18 bones, 6.2K triangles, one draw call each after the merge) and the 83 authored clips of
+  * the v9 library, played by a motion state machine of its own: gaits by speed with the authored reference speed of every gait, the dribble with
+@@ -328,6 +329,8 @@
+  let blender=null,mbPrev=null,mbBegin=null;
+  if(assets.motionBlend){try{blender=createMotionBlender(canonicalBones(root));}catch{blender=null;}}
+  if(blender)av.motionBlend=blender;
++ const gait=assets.gaitV2?createGaitLayer(THREE,root):null;
++ if(gait)av.gaitV2=gait;
+  av.pose=function(p,ctx={},dt){
+   if(!(dt>0))return;dt=Math.min(.05,dt);
+   guard.observe(p);st.guardLocked=guard.locked;
+@@ -340,7 +343,7 @@
+   const feet250=assets.feet250&&assets.unified?{...assets.feet250,yaw:heading.yaw,following:heading.following}:null;
+   const SCa=assets.stopClips&&assets.stopClips.scale?{meta:assets.stopClips.meta,mode:assets.stopClips.mode,scale:assets.stopClips.scale[profile]}:null;
+   if(SCa&&p.stop&&!p.hasBall){if(!st.stopClip){const v=pickStopVariant(SCa.meta,p.stop.v0,SCa.scale,p.stop.Ts);st.stopClip={id:v.id,duration:dur(v.id)};}}else st.stopClip=null;
+-  let plan=chooseTallMotion(pack,p,{...ctx,stopClips:SCa,catching,feet250,v8pack:assets.v8,v8s,dt,gaits13:assets.gaits13?.[profile]||null,fakeV13:assets.fakeV13!==false},st);
++  let plan=chooseTallMotion(pack,gait?hoopsPlanPlayer(p,ctx.gaitLive):p,{...ctx,stopClips:SCa,catching,feet250,v8pack:assets.v8,v8s,dt,gaits13:assets.gaits13?.[profile]||null,fakeV13:assets.fakeV13!==false},st);
+   // v25.0 feet: a moving loop is kept for `dwell` seconds before another moving loop may replace it (measured: a clip change every 0.46 s per
+   // player, most of them dragging the planted foot); a stop, an act or a change of ball possession switches at once
+   if(feet250&&plan.kind==='loop'){const sp=Math.hypot(p.vx||0,p.vz||0);
+@@ -392,8 +395,10 @@
+   av._lean=(av._lean||0)+(clamp(accel*.01+Math.min(.05,sp*.008),-.07,.12)-(av._lean||0))*(1-Math.exp(-dt/.12));root.rotation.x=plan.kind==='full'?0:av._lean;
+   // foot contact: lock the planted sole on the floor (y 0.008, the venue floor top) after the clip, the heading, the jump and the lean.
+   // A replay, a stoppage, a hidden avatar (hoops-view.mjs) or a jump of more than one frame of fast running clears the history.
+-  if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
+-   av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset});}
++  const gaitGround=Boolean(ctx.gaitLive&&!ownsJump&&!p.air&&p.y<.03);
++   const gaitActive=gait?.apply(p,dt,{live:gaitGround,locomotion:plan.kind==='loop'&&(plan.group==='gait'||plan.closeout),upright:gaitGround&&!p.act,floor:.008});
++   if(footContact){const reset=!ctx.footLive||!footPrev||Math.hypot(p.x-footPrev.x,p.z-footPrev.z)>=Math.max(.3,12*dt);footPrev={x:p.x,z:p.z};
++   av.footContactResult=footContact.update({dt,groundY:.008,bodySpeed:sp,active:!gaitActive&&!!ctx.footLive&&!ownsJump&&!p.air&&p.y<.02,reset:reset||gaitActive});}
+   // for the view: state name (the dribble code keys on "dribble"), the bounce phase, the ball track
+   const mainName=layered?plan.upper:plan.clip,main=clipData(mainName),t=layered?times[upName]:plan.kind==='loop'?(plan.group==='gait'?gaitPhase*(main?.duration||1):times[plan.clip]):plan.t;
+   dribbleSrc=null;
+diff --git a/workout/island/minigames/soccer-design-character.mjs b/workout/island/minigames/soccer-design-character.mjs
+--- a/workout/island/minigames/soccer-design-character.mjs
++++ b/workout/island/minigames/soccer-design-character.mjs
+@@ -1,3 +1,4 @@
++import {createGaitLayer, createSoccerGaitClock, gaitEnabled} from '../design/locomotion-gait-v1/tools/gait-v2.mjs?v=island-v2-20261107-36';
+ import * as T from '../vendor/three.module.js';
+ import {cloneSoccerRig} from './soccer-rig.mjs';
+ import {createSoccerDesignLoader} from './soccer-design-loader.mjs';
+@@ -338,6 +339,8 @@
+     if(blender){if(pendingBlend){blender.begin(pendingBlend);pendingBlend=null;}blender.apply(dt);blender.record(dt);}
+     for(const pose of clean){pose.q.copy(pose.bone.quaternion);pose.p.copy(pose.bone.position);}cleanSaved=true;
+   };
++  const distanceGait=gaitEnabled()?createSoccerGaitClock():null;
++  const gaitNames=[...new Set([...ladder,'run','dribble_run'])];
+   actions[state].play();
+   const change=(name,event,force=false,{at=0,rate=1,fadeSeconds}={})=>{
+     if(!actions[name]||name===state&&!force)return;
+@@ -370,11 +373,13 @@
+     get diveGround(){return Boolean(dive?.v2&&state===dive.name&&actions[state].time>=dive.land&&actions[state].time<dive.stand);},
+     get dive(){return dive?{name:dive.name,time:actions[dive.name]?.time??0,contact:dive.contact,land:dive.land,stand:dive.stand,rate:dive.rate,v2:Boolean(dive.v2)}:null;},
+     update(p,s,animation,dt) {
++      if(dt>0||p.restartMotion)distanceGait?.restore();
+       const restart=p.restartMotion;
+       // v24: a goal kick, a keeper's throw or a throw-in plays the Codex v13 clip on the simulation's own restart clock (soccerV24RestartClip).
+       const v24r=clipsV24&&restart?soccerV24RestartClip(restart,s.restart?.player===p.id?s.restart.type:null,has):null;restartV24=v24r?.name??null;
+       const restartName=v24r?v24r.name:restart&&actions[restart.kind]?restart.kind:null;
+       if(restartName){
++        distanceGait?.update(actions,state,gaitNames,p,dt,false);
+         if(state!==restartName){for(const action of Object.values(actions))action.stopFading().setEffectiveWeight(0);change(restartName,'restart-action',true,{rate:0,fadeSeconds:0});}
+         const action=actions[restartName];action.stopFading().setEffectiveWeight(1).setEffectiveTimeScale(0);action.time=clamp(v24r?v24r.time:restart.elapsed,0,data.states[restartName].durationSeconds);
+         kickTimer=p.kickTime||0;stealTimer=p.stealTime||0;previousMode=animation.mode;
+@@ -535,6 +540,7 @@
+       // An armed touch is spent by the arrival (or by any other clip taking over); the next pass arms again.
+       if(armed&&((p.receiveTime||0)>touchTimer+1e-6||!state.startsWith('v10_first_touch_')))armed=false;
+       if(armedTouch&&s.passTarget!==armedTouch&&!armed)armedTouch=null;
++      distanceGait?.update(actions,state,gaitNames,p,dt,s.phase==='playing'&&moving&&['run','sprint'].includes(mode));
+       updateMixer(dt);
+       // takeoff / contact / land passed during this step (for tests and the dev overlay; the simulation never waits for them).
+       if(soccerHeaderState(state)&&actions[state]){const t=actions[state].time;headerEvents=t>=headerPrevTime?soccerHeaderEvents(data.states[state],headerPrevTime,t):[];headerPrevTime=t;}else headerEvents=[];
+@@ -825,6 +831,7 @@
+         const pivot=new T.Group();pivot.add(inst.root);scene.add(pivot);
+         triangles+=v22Triangles(inst);lowTriangles+=v22Triangles(inst,fullLods?1:0);mobileTriangles+=v22Triangles(inst,fullLods?2:0);
+         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
++        const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+         let characterDisposed=false;
+         const character={design:true,v7:false,athleteBody:true,athleteV22:true,athleteV2:Boolean(decoration),root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,instance:inst,
+           setLod(level){return inst.setLod(level);},
+@@ -836,6 +843,7 @@
+             if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
+             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
+             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
++            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+           },
+           metrics:()=>({...(dressed?{kitsV1:{texture:dressed.outfit.texture,ready:dressed.ready()}}:{}),kind:athleteV3?'athlete-body-v3':decoration?'athlete-body-v2':'athlete-body-v22',set:'athlete-v22',state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header,number:decoration?.number??null,gloves:decoration?.gloves??false}),
+           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);decoration?.dispose();inst.dispose();pivot.removeFromParent();},
+@@ -850,6 +858,7 @@
+         const pivot=new T.Group();pivot.add(inst.root);scene.add(pivot);
+         triangles+=inst.meshes.full.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);const lowCount=inst.meshes.low.reduce((n,o)=>n+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0);lowTriangles+=lowCount;mobileTriangles+=lowCount;
+         const mixer=new T.AnimationMixer(inst.root),motion=createSoccerDesignMotion(mixer,clipSets[0],data,config);
++        const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
+         let characterDisposed=false;
+         const character={design:true,v7:false,athleteBody:true,root:inst.root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,materials:inst.materials,kit,profile,
+           setLod(level){return inst.setLod(level);},
+@@ -859,6 +868,7 @@
+             if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
+             pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
+             this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
++            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+           },
+           metrics:()=>({kind:'athlete-body',set,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod:inst.lod,heightMetres:inst.height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
+           dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(inst.root);inst.dispose();pivot.removeFromParent();},
+@@ -895,7 +905,8 @@
+         mobileTriangles+=(mobile.geometry.index?.count||mobile.geometry.attributes.position.count)/3;
+       }
+       const mixer=new T.AnimationMixer(root),motion=createSoccerDesignMotion(mixer,clipSets[index],data,config);
+-      let characterDisposed=false;
++      const gait=gaitEnabled()?createGaitLayer(T,mixer.getRoot(),{actor:pivot}):null;
++        let characterDisposed=false;
+       let lod=0;
+       const fullTriangleCount=isV7?fullMeshes.reduce((n,o)=>n+(o.geometry.index.count/3),0):0;
+       const character={design:true,v7:isV7,root,pivot,mixer,motion,team:slot.team,keeper:isKeeper,active:data.initialState,mode:'idle',yaw:null,restartContactMap:map,
+@@ -906,6 +917,7 @@
+           if(this.yaw===null)this.yaw=wanted;else if(dt>0){const turnStep=wrap(wanted-this.yaw)*(1-Math.exp(-dt*(this.slideYaw!=null?40:18)));this.yaw+=yawCapped&&this.slideYaw==null?capYawStep(turnStep,dt):turnStep;}
+           pivot.position.set(stand?stand.x:p.x,motion.ownsHeight?0:Math.max(0,animation.height||0),stand?stand.z:p.z);pivot.rotation.set(0,this.yaw,0);
+           this.active=motion.update(p,s,animation,dt);this.mode=animation.mode;
++            gait?.apply(p,dt,{live:s.phase==='playing'&&!p.restartMotion,locomotion:false,upright:/^(?:(?:v9_|v10_)?(?:jog|run|sprint)(?:_[1-5])?|dribble_run)$/.test(this.active)&&['run','sprint'].includes(animation.mode)});
+         },
+         metrics:()=>({kind:'design-glb-v2',set,fullTriangles:isV7?fullTriangleCount:undefined,state:motion.state,lastTransition:motion.lastTransition,keeper:isKeeper,lod,heightMetres:height,armSwing:motion.armSwing.weight,slide:motion.slide,header:motion.header}),
+         dispose(){if(characterDisposed)return;characterDisposed=true;mixer.stopAllAction();mixer.uncacheRoot(root);root.traverse(o=>o.skeleton?.dispose());pivot.removeFromParent();},
