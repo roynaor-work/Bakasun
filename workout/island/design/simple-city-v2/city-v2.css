@@ -6,7 +6,12 @@ html[data-simple-city="kid"] #simple-city[data-city-v2] .sheet-close {
 }
 
 #simple-city[data-city-v2] .adult-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: max-content;
   max-inline-size: none;
+  padding-inline: 14px;
   white-space: nowrap;
 }
 
@@ -52,8 +57,29 @@ html[data-simple-city="kid"] #simple-city[data-city-v2] .sheet-close {
   }
 }
 
+@media (orientation: landscape) and (max-height: 440px) {
+  #simple-city[data-city-v2] .city-shell {
+    block-size: 100svh;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  #simple-city[data-city-v2] .city-map,
+  #simple-city[data-city-v2] .lots {
+    min-block-size: 0;
+  }
+
+  #simple-city[data-city-v2] .lots {
+    padding-block: 8px 10px;
+  }
+
+  #simple-city[data-city-v2] .lot canvas {
+    max-block-size: clamp(54px, calc((100svh - 188px) / 2), 121px);
+  }
+}
+
 /* The same result is used by the live modal and the standalone demo. */
-.scv2-result.scv2-result {
+.scv2-result,
+.modal.scv2-result[data-simple-city] {
   box-sizing: border-box;
   direction: rtl;
   inline-size: min(444px, calc(100vw - 32px));
@@ -89,7 +115,8 @@ html[data-simple-city="kid"] #simple-city[data-city-v2] .sheet-close {
   line-height: 1.11;
 }
 
-.scv2-result .scv2-mute {
+.scv2-result .scv2-mute,
+.modal.scv2-result[data-simple-city] .scv2-mute {
   position: static;
   grid-column: 1;
   grid-row: 1;
@@ -97,6 +124,8 @@ html[data-simple-city="kid"] #simple-city[data-city-v2] .sheet-close {
   place-items: center;
   inline-size: 48px;
   block-size: 48px;
+  min-inline-size: 48px;
+  max-inline-size: 48px;
   margin: 0;
   padding: 0;
   border: 1px solid #567766;

@@ -38,7 +38,9 @@ export function renderSimpleCityResult(dialog, { result, mute, again, map, again
 
   const rating = make('div', 'scv2-stars');
   rating.setAttribute('role', 'img');
-  rating.setAttribute('aria-label', `${stars} מתוך 3 כוכבים`);
+  const league = result.league;
+  const leagueCoins = league ? league.coins + (league.seasonPrize || 0) : 0;
+  rating.setAttribute('aria-label', league ? 'הליגה מעניקה מטבעות במקום כוכבים' : `${stars} מתוך 3 כוכבים`);
   for (let index = 0; index < 3; index += 1) rating.append(star(index < stars));
 
   const actions = make('div', 'scv2-actions');
@@ -52,14 +54,19 @@ export function renderSimpleCityResult(dialog, { result, mute, again, map, again
   function leave(action) {
     if (actions.inert) return;
     actions.inert = true;
-    Promise.resolve().then(action).finally(() => { actions.inert = false; });
+    try {
+      action();
+    } finally {
+      queueMicrotask(() => { actions.inert = false; });
+    }
   }
 
   againButton.addEventListener('click', () => leave(again));
   mapButton.addEventListener('click', () => leave(map));
   actions.append(againButton, mapButton);
   const content = [header, rating];
+  if (leagueCoins > 0) content.push(make('p', 'scv2-note', `${leagueCoins} מטבעות ליגה`));
   if (!againAvailable) content.push(make('p', 'scv2-note', 'העונה הסתיימה'));
   dialog.replaceChildren(...content, actions);
-  heading.focus({ preventScroll: true });
+  queueMicrotask(() => heading.focus({ preventScroll: true }));
 }

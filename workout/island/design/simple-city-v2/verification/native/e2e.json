@@ -1,0 +1,50 @@
+[
+  {
+    "id": "alpineRush",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [
+      "island.alpineRunner.lastLoadReport"
+    ],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 300,
+          "money": 40,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.alpineRunner.lastLoadReport",
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": []
+  }
+]

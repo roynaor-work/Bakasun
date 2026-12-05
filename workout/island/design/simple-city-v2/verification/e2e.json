@@ -1,0 +1,590 @@
+[
+  {
+    "id": "streetSlam",
+    "pass": false,
+    "error": "Error: Timed out: streetSlam running {\"failed\":\"Basketball Draco requires WebAssembly\",\"latest\":{\"island.hoops.lastLoadReport\":\"כדורסל · island island-v2-20261107-37 · 2026-12-05T19:13:00.206Z\\nstatus failed · 874 ms · assets from device 0 · from network 1\\nscreen 844x390 @1 · saveData false · online true\\nua Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\\nfailed: Basketball Draco requires WebAssembly\\n2026-12-05T19:12:59.311Z · אתחול ידני 1 · גרסה קלה\"}}\n    at launch (file:///C:/Users/roe/Documents/%D7%94%D7%90%D7%99/workout/island/design/simple-city-v2/tools/verify.mjs:72:11)\n    at async e2e (file:///C:/Users/roe/Documents/%D7%94%D7%90%D7%99/workout/island/design/simple-city-v2/tools/verify.mjs:212:23)\n    at async file:///C:/Users/roe/Documents/%D7%94%D7%90%D7%99/workout/island/design/simple-city-v2/tools/verify.mjs:296:22"
+  },
+  {
+    "id": "soccer",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "campaign": {
+        "stage": 1,
+        "region": 1,
+        "round": 1,
+        "nameId": "soccer.campaign.stage.1",
+        "regionId": "soccer.campaign.region.1",
+        "opponentId": "minigame.soccer.opponent.0",
+        "formation": "balanced",
+        "formationId": "soccer.campaign.formation.balanced",
+        "pace": 1,
+        "difficulty": 0,
+        "objective": {
+          "id": "goals",
+          "nameId": "soccer.campaign.objective.goals",
+          "target": 1,
+          "optional": true
+        },
+        "keeperObjective": {
+          "id": "saves",
+          "nameId": "soccer.campaign.objective.saves",
+          "target": 2,
+          "optional": true
+        }
+      },
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [
+      "island.soccer.lastLoadReport"
+    ],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "campaign": {
+        "stage": 1,
+        "region": 1,
+        "round": 1,
+        "nameId": "soccer.campaign.stage.1",
+        "regionId": "soccer.campaign.region.1",
+        "opponentId": "minigame.soccer.opponent.0",
+        "formation": "balanced",
+        "formationId": "soccer.campaign.formation.balanced",
+        "pace": 1,
+        "difficulty": 0,
+        "objective": {
+          "id": "goals",
+          "nameId": "soccer.campaign.objective.goals",
+          "target": 1,
+          "optional": true
+        },
+        "keeperObjective": {
+          "id": "saves",
+          "nameId": "soccer.campaign.objective.saves",
+          "target": 2,
+          "optional": true
+        }
+      },
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 2,
+          "money": 28,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1,
+          "difficulty": "easy",
+          "trainingStars": 3
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money",
+      "soccerCard",
+      "team"
+    ],
+    "awardStorage": [
+      "island.soccer.lastLoadReport",
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": []
+  },
+  {
+    "id": "tennis",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 4,
+          "money": 33,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money",
+      "team"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": [
+      "Error: Tennis Draco requires WebAssembly\n    at TennisDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:30:58)\n    at TennisDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:20:90)\n    at fetchTennisAsset (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:15:22)\n    at async Promise.all (index 1)",
+      "Error: Tennis Draco requires WebAssembly\n    at TennisDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:30:58)\n    at TennisDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:20:90)\n    at fetchTennisAsset (http://127.0.0.1:56401/workout/island/minigames/tennis-draco.mjs?v=island-v2-20261107-37:15:22)\n    at async Promise.all (index 0)"
+    ]
+  },
+  {
+    "id": "islandRacing",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": true,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": true,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 12,
+          "money": 0,
+          "parts": 0,
+          "stars": 0,
+          "stage": 1,
+          "league": {
+            "place": 1,
+            "points": 25,
+            "coins": 120,
+            "seasonDone": false,
+            "seasonPrize": 0,
+            "podium": null,
+            "teamChampion": null,
+            "rank": null,
+            "season": 1,
+            "race": 0,
+            "track": "מפרץ האור",
+            "laps": 3,
+            "order": [
+              "player",
+              "ai-1",
+              "ai-2",
+              "ai-3",
+              "ai-4",
+              "ai-5",
+              "ai-6",
+              "ai-7",
+              "ai-8",
+              "ai-9",
+              "ai-10",
+              "ai-11"
+            ]
+          }
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "islandRacingLeague"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": [
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 0)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 4)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 5)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 3)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 2)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 1)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 7)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 6)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 8)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 9)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 11)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 10)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 12)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 1)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 0)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 2)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 3)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 4)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 5)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 6)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 7)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 8)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 9)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 11)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 10)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.allSettled (index 12)"
+    ]
+  },
+  {
+    "id": "alpineRush",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [
+      "island.alpineRunner.lastLoadReport"
+    ],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 300,
+          "money": 40,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.alpineRunner.lastLoadReport",
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": []
+  },
+  {
+    "id": "fireRescue",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 8,
+          "money": 31,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": [
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310"
+    ]
+  },
+  {
+    "id": "catchCriminal",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 8,
+          "money": 31,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": []
+  },
+  {
+    "id": "alienDefense",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 8,
+          "money": 31,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "hangar",
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": [
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310",
+      "Error: Alpine Draco requires WebAssembly\n    at AlpineDracoLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/alpine-draco.mjs:13:64)\n    at AlpineDracoLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at Object.onLoad (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:239:11)\n    at http://127.0.0.1:56401/workout/island/vendor/three.module.js:6:568310"
+    ]
+  },
+  {
+    "id": "boarDefense",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "campaign": {
+        "mode": "battle",
+        "wave": 1,
+        "time": 0,
+        "hp": 100,
+        "coins": 250,
+        "bestWave": 0,
+        "nextWave": 1,
+        "muted": false,
+        "paused": false
+      },
+      "ready": true
+    },
+    "inputCancel": 5,
+    "cancelFields": [],
+    "cancelStorage": [
+      "boar-island-v1"
+    ],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "campaign": {
+        "mode": "battle",
+        "wave": 1,
+        "time": 0,
+        "hp": 100,
+        "coins": 250,
+        "bestWave": 0,
+        "nextWave": 1,
+        "muted": false,
+        "paused": false
+      },
+      "ready": true
+    },
+    "inputAward": 5,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "reward": 435,
+        "bestWave": 1
+      }
+    },
+    "awardFields": [],
+    "awardStorage": [
+      "boar-island-v1"
+    ],
+    "boarFields": [
+      "bestWave",
+      "campaignLevelsV1",
+      "coins",
+      "kills",
+      "nextWave"
+    ],
+    "focusReturned": true,
+    "pageErrors": []
+  },
+  {
+    "id": "navalDuel",
+    "pass": true,
+    "cancelRun": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputCancel": 1,
+    "cancelFields": [],
+    "cancelStorage": [],
+    "run": {
+      "stage": 1,
+      "league": false,
+      "ready": true
+    },
+    "inputAward": 1,
+    "settlement": {
+      "first": {
+        "ok": true,
+        "result": {
+          "outcome": "win",
+          "score": 8,
+          "money": 36,
+          "parts": 0,
+          "stars": 3,
+          "stage": 1
+        }
+      },
+      "duplicate": {
+        "ok": false,
+        "reason": "reason.duplicate"
+      }
+    },
+    "awardFields": [
+      "highScores",
+      "minigameProgress",
+      "minigameWins",
+      "money"
+    ],
+    "awardStorage": [
+      "island.v1"
+    ],
+    "focusReturned": true,
+    "pageErrors": [
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.all (index 0)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)\n    at async Promise.all (index 0)",
+      "Error: Basketball Draco requires WebAssembly\n    at HoopsDRACOLoader._initDecoder (http://127.0.0.1:56401/workout/island/minigames/hoops-draco.mjs:15:58)\n    at HoopsDRACOLoader.preload (http://127.0.0.1:56401/workout/island/vendor/DRACOLoader.js:262:8)\n    at new GLTFDracoMeshCompressionExtension (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:1886:20)\n    at GLTFLoader.parse (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:404:37)\n    at http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:441:10\n    at new Promise (<anonymous>)\n    at GLTFLoader.parseAsync (http://127.0.0.1:56401/workout/island/vendor/GLTFLoader.js:439:10)\n    at parse (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:23:89)\n    at fetchHoopsAsset (http://127.0.0.1:56401/workout/island/minigames/hoops-gltf.mjs:13:22)"
+    ]
+  }
+]

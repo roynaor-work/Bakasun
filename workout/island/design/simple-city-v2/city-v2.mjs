@@ -33,15 +33,25 @@ export function planSimpleRace(games, id, stage, rescue) {
 export function showSimpleCityV2Result(games, id, result) {
   const { ui, engine } = games;
   const outcomeKey = result.outcome === 'win' ? 'minigame.win' : 'minigame.lose';
+  const host = document.querySelector('#simple-city');
+  const tile = host?.querySelector(`[data-city-venue="${CSS.escape(id)}"]`);
   ui.modalCleanup = null;
   const dialog = games.modal(outcomeKey, 'minigame.resultHint');
   dialog.dataset.result = id;
   dialog.dataset.simpleCity = '';
+  if (host) host.inert = true;
+  const observeClose = new MutationObserver(() => {
+    if (dialog.isConnected) return;
+    observeClose.disconnect();
+    if (host) host.inert = false;
+    if (!ui.modalRoot.children.length) tile?.focus({ preventScroll: true });
+  });
+  observeClose.observe(ui.modalRoot, { childList: true });
   games.sound.play(result.outcome === 'win' ? 'win' : 'lose');
   const map = () => {
+    if (host) host.inert = false;
     ui.closeModal();
-    document.querySelector(`#simple-city [data-city-venue="${CSS.escape(id)}"]`)
-      ?.focus({ preventScroll: true });
+    tile?.focus({ preventScroll: true });
   };
   renderSimpleCityResult(dialog, {
     result,
@@ -56,4 +66,33 @@ export function showSimpleCityV2Result(games, id, result) {
   engine.narration.announce(outcomeKey);
   engine.narration.announce('minigame.result', result);
   return dialog;
+}
+
+/** The embedded campaign settles to its own save before revealing either result. */
+export function watchSimpleBoarResult(games, frame) {
+  frame.addEventListener('load', () => {
+    const root = frame.contentDocument?.querySelector('#game');
+    const winStats = frame.contentDocument?.querySelector('#wave-stats');
+    if (!root || !winStats || !frame.isConnected) return;
+    const observer = new MutationObserver(() => {
+      const mode = root.dataset.mode;
+      const won = mode === 'shop' && !winStats.hidden;
+      if (!won && mode !== 'dead') return;
+      finishWatching();
+      // The island shell owns cancellation. The frame already applied its reward.
+      const active = games.current;
+      if (!frame.isConnected || !active) return;
+      const closed = active.cancel();
+      if (closed?.ok) showSimpleCityV2Result(games, 'boarDefense', { outcome: won ? 'win' : 'lose', stars: 0 });
+    });
+    const removal = new MutationObserver(() => {
+      if (!frame.isConnected) finishWatching();
+    });
+    function finishWatching() {
+      observer.disconnect();
+      removal.disconnect();
+    }
+    observer.observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+    removal.observe(games.ui.modalRoot, { childList: true, subtree: true });
+  }, { once: true });
 }
