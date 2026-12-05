@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>האי · מדי בית וחוץ</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, Arial, sans-serif; color: #e4eee8; background: #142522; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 940px; margin: auto; padding: 32px clamp(16px, 4vw, 48px) 52px; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+  p { margin: 0; color: #b4c9bf; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 0; margin: 24px 0 22px; border: 0; }
+  label { display: grid; gap: 5px; }
+  select { background: #213b33; color: #edf7f1; border: 1px solid #648374; min-height: 44px; border-radius: 6px; padding: 6px 10px; font: inherit; }
+  #fixture { width: min(335px, 82vw); }
+  select:focus-visible, a:focus-visible { outline: 3px solid #ffe18a; outline-offset: 2px; }
+  #comparison { display: grid; gap: 20px; }
+  figure { margin: 0; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-block-end: 6px; font-weight: 650; }
+  a { color: #c7e6d3; font-weight: 450; }
+  img { display: block; max-width: 100%; height: auto; border: 1px solid #466158; border-radius: 7px; background: #29453d; }
+  @media (min-width: 1100px) { main { max-width: 1360px; } #comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  #comparison:has(figure[hidden]) { grid-template-columns: minmax(0, 844px); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>מדי בית וחוץ</h1>
+  <p>בחרו ענף וצמד להשוואה מול צבעי הייחוס של המשחק.</p>
+  <fieldset aria-label="בחירת תצוגה">
+    <label>ענף
+      <select id="sport">
+        <option value="soccer">כדורגל</option>
+        <option value="basketball">כדורסל</option>
+      </select>
+    </label>
+    <label>צמד
+      <select id="fixture">
+        <option value="01">זעפרן מול ברושי הרכס</option>
+        <option value="02">גחלי הערב מול אבני סגול</option>
+        <option value="03">לגונת הטורקיז מול גרגרי רימון</option>
+        <option value="04">רוחות הים מול אבני לילה</option>
+        <option value="05">אבני לילה מול רוחות הים</option>
+        <option value="06">מצוקי גיר מול חורשת הדס</option>
+        <option value="07">שונית אלמוג מול אירוס הגבעה</option>
+        <option value="08">גלי החול מול עלי התאנה</option>
+        <option value="09">ערפל הקרח מול נחושת המדבר</option>
+        <option value="10">ברושי הרכס מול לגונת הטורקיז</option>
+        <option value="11">חורשת הדס מול אבני סגול</option>
+        <option value="12">גרגרי רימון מול זעפרן</option>
+      </select>
+    </label>
+    <label>שלב
+      <select id="stage">
+        <option value="both">לפני ואחרי</option>
+        <option value="before">לפני</option>
+        <option value="after">אחרי</option>
+      </select>
+    </label>
+  </fieldset>
+  <div id="comparison" aria-live="polite">
+    <figure id="before">
+      <figcaption>לפני · גרסת הבסיס <a href="verification/soccer-01-before.png">תמונה בגודל מלא</a></figcaption>
+      <img src="verification/soccer-01-before.png" width="844" height="390" alt="כדורגל במדי הייחוס של גרסת הבסיס">
+    </figure>
+    <figure id="after">
+      <figcaption>אחרי · מדי בית וחוץ <a href="verification/soccer-01-after.png">תמונה בגודל מלא</a></figcaption>
+      <img src="verification/soccer-01-after.png" width="844" height="390" alt="כדורגל במדי זעפרן מול ברושי הרכס">
+    </figure>
+  </div>
+</main>
+<script>
+  const sport = document.getElementById('sport');
+  const fixture = document.getElementById('fixture');
+  const stage = document.getElementById('stage');
+  const search = new URLSearchParams(window.location.search);
+  for (const control of [sport, fixture, stage]) {
+    const requested = search.get(control.id);
+    if (Array.from(control.options).some(option => option.value === requested)) control.value = requested;
+    control.addEventListener('change', update);
+  }
+  function update() {
+    const sportLabel = sport.selectedOptions[0].textContent;
+    const fixtureLabel = fixture.selectedOptions[0].textContent;
+    for (const phase of ['before', 'after']) {
+      const figure = document.getElementById(phase);
+      figure.hidden = stage.value !== 'both' && stage.value !== phase;
+      const path = `verification/${sport.value}-${fixture.value}-${phase}.png`;
+      const image = figure.querySelector('img');
+      image.src = path;
+      image.alt = phase === 'before' ? `${sportLabel} במדי הייחוס של גרסת הבסיס` : `${sportLabel} במדי ${fixtureLabel}`;
+      figure.querySelector('a').href = path;
+    }
+  }
+  update();
+</script>
+</body>
+</html>
