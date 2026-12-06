@@ -1,5 +1,5 @@
-import {createSoccer} from './soccer.mjs?v=island-v2-20261107-39';
-import {drillAttribute} from '../activity/soccer-roster.mjs?v=island-v2-20261107-39';
+import {createSoccer} from './soccer.mjs?v=island-v2-20261107-40';
+import {drillAttribute} from '../activity/soccer-roster.mjs?v=island-v2-20261107-40';
 /** Three short, playable practices use the actual match controls and ball. */
 export function createSoccerDrill(options){
  const {config:c,kind}=options;if(!Object.hasOwn(drillAttribute,kind))throw Error('Invalid practice');

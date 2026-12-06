@@ -1,14 +1,14 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-39';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-39';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-39';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-39';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-39';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-39';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-39';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-39';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-39';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-39';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-39';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-40';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-40';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-40';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-40';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-40';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-40';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-40';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-40';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-40';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-40';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-40';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -69,8 +69,9 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-39';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-40';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
+import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-40';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -912,6 +913,7 @@ export class IslandInterface {
     const reset = button(this.t('parent.reset'), 'reset-game', 'danger-button');
     reset.onclick = () => this.showReset();
     const controls = el('div', 'parent-controls'); controls.append(exportButton, importButton, copy, restart, edit, reset, file);
+    if (creditsEnabled()) addCreditsEntry(modal, controls); // v25.16: ?credits=1 only (ui/credits-entry.mjs)
     modal.append(controls, el('p', '', this.t('parent.importHint')), el('small', '', `${this.t('parent.version')} ${this.engine.state.version}`));
     appendLoadReports(modal);
     if (this.dev && this.data.featureFlags.devParts) {

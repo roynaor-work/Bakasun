@@ -1,6 +1,6 @@
-import {nativeShellAction} from './press.mjs?v=island-v2-20261107-39';
-import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-39';
-import {uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-39';
+import {nativeShellAction} from './press.mjs?v=island-v2-20261107-40';
+import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-40';
+import {uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-40';
 
 kidUxStyle('007', `
   .game-screen.game-screen[data-paused] .game-header .game-pause[data-kid-ux-pause-label] {

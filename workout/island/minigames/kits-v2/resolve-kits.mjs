@@ -1,5 +1,5 @@
-import { MODES, colorMetrics } from './colors.mjs?v=island-v2-20261107-39';
-import { TEAM_BY_ID } from './teams.mjs?v=island-v2-20261107-39';
+import { MODES, colorMetrics } from './colors.mjs?v=island-v2-20261107-40';
+import { TEAM_BY_ID } from './teams.mjs?v=island-v2-20261107-40';
 
 export const REQUIRED_MODES = Object.freeze(['normal', 'protanopia', 'deuteranopia']);
 export const OUTFIELD_THRESHOLDS = Object.freeze({ contrast: 3, deltaE: 35, hue: 30 });
