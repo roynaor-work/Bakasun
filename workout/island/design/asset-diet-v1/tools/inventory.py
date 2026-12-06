@@ -1,4 +1,5 @@
 """Rank unique on-demand game package entries in the pinned Island manifest."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -8,7 +9,10 @@ GAMES = ("hoops", "soccer", "racing")
 
 
 def ranked():
-    manifest = json.loads((ISLAND / "offline-manifest.json").read_bytes())
+    raw = (ISLAND / "offline-manifest.json").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest() != "9b56c29f9ab3f0ed457477102fc2f2e3ea09ee4614b049eaf7bcb7ed63880804":
+        raise ValueError("This package ranks the release 38 manifest at ceaa18c8")
+    manifest = json.loads(raw)
     games = manifest["games"]
     paths = set().union(*(games[key] for key in GAMES))
     rows = [(path, *manifest["files"][path],

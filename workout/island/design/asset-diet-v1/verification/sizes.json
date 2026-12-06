@@ -1,0 +1,782 @@
+[
+  {
+    "rank": 1,
+    "path": "design/motion2/soccer/tackles-reactions.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 3061561,
+    "sha256": "5a9b9143dbd38f438823e30c785c50511a161ced27d707c38cfec0bc5ce54e43",
+    "candidateBytes": 234912,
+    "candidateSha256": "0cbf88bc0f1865a981bdf3c0f39e16d03f809daf70fb724943106446fa080415",
+    "asset": "assets/01-tackles-reactions.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/01-tackles-reactions.bin",
+    "decodedBytes": 3061561,
+    "decodedSha256": "5a9b9143dbd38f438823e30c785c50511a161ced27d707c38cfec0bc5ce54e43",
+    "anchor": null,
+    "gzipBaseline": 284045,
+    "trials": {
+      "gzip": 284054,
+      "context": 234912
+    }
+  },
+  {
+    "rank": 2,
+    "path": "design/motion2/soccer/kicks-locomotion.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 1997908,
+    "sha256": "19f305c46bfdc45fa3650bd84d6bb400fcc157fb3c54f485b85385427295e810",
+    "candidateBytes": 171278,
+    "candidateSha256": "6d8f8d2d6f4892c26c6e559ba156d91f01fdcb3ad5d108f2cda1f25d0f43c8b4",
+    "asset": "assets/02-kicks-locomotion.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/02-kicks-locomotion.bin",
+    "decodedBytes": 1997908,
+    "decodedSha256": "19f305c46bfdc45fa3650bd84d6bb400fcc157fb3c54f485b85385427295e810",
+    "anchor": null,
+    "gzipBaseline": 212020,
+    "trials": {
+      "gzip": 212029,
+      "context": 171278
+    }
+  },
+  {
+    "rank": 3,
+    "path": "assets/soccer-v12/clips.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 1954891,
+    "sha256": "d126c74e99fdaba0f308952abdf55025b62be352fae1d7dec3617f160fc016fa",
+    "candidateBytes": 259287,
+    "candidateSha256": "f5a62a9e0c86480c447f2ec734d5d1083ef44415f8b04bd57a9a9343b8897694",
+    "asset": "assets/03-clips.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/03-clips.bin",
+    "decodedBytes": 1954891,
+    "decodedSha256": "d126c74e99fdaba0f308952abdf55025b62be352fae1d7dec3617f160fc016fa",
+    "anchor": null,
+    "gzipBaseline": 309221,
+    "trials": {
+      "gzip": 309230,
+      "context": 259287
+    }
+  },
+  {
+    "rank": 4,
+    "path": "assets/kid-full.glb",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 1473368,
+    "sha256": "8d4a630b3468ed55027b6b5b0ec3927cc5cded3a502e50aac7895fa2a9ae673a",
+    "candidateBytes": 494508,
+    "candidateSha256": "cc3113a2efef852a852199846596fcfd6e6abb3c040c275f1dca52a5b40516ee",
+    "asset": "assets/04-kid-full.bin",
+    "hold": null,
+    "layout": "lanes-4",
+    "reviewFile": "assets/04-kid-full.bin",
+    "decodedBytes": 1473368,
+    "decodedSha256": "8d4a630b3468ed55027b6b5b0ec3927cc5cded3a502e50aac7895fa2a9ae673a",
+    "anchor": null,
+    "gzipBaseline": 549312,
+    "trials": {
+      "gzip": 549321,
+      "lanes-2": 531390,
+      "lanes-4": 494508,
+      "lanes-8": 588631,
+      "lanes-12": 533728,
+      "lanes-16": 641078
+    }
+  },
+  {
+    "rank": 5,
+    "path": "design/motion2/soccer/throws-receives.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 1312448,
+    "sha256": "c8f055cfe23c059c89c5c8de647df41e1a961f0473a228e870e415bd0d3c4fa2",
+    "candidateBytes": 91318,
+    "candidateSha256": "2aed8bbd56bb586c0a2968b616bd35a890c00f4ca58e682c5f3f920be9e4b309",
+    "asset": "assets/05-throws-receives.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/05-throws-receives.bin",
+    "decodedBytes": 1312448,
+    "decodedSha256": "c8f055cfe23c059c89c5c8de647df41e1a961f0473a228e870e415bd0d3c4fa2",
+    "anchor": null,
+    "gzipBaseline": 95821,
+    "trials": {
+      "gzip": 95830,
+      "context": 91318
+    }
+  },
+  {
+    "rank": 6,
+    "path": "assets/athlete/athlete.glb",
+    "games": [
+      "hoops",
+      "soccer"
+    ],
+    "sourceBytes": 1280272,
+    "sha256": "ca4bed47cba1b8cea7334514936d1723c1fb046d6c97c99ab1776255b020bdd7",
+    "candidateBytes": 625100,
+    "candidateSha256": "a6410f61bf5251041275f5c67932f32c57177396ee6f52800685ab952ffe8d9e",
+    "asset": null,
+    "hold": "cmu",
+    "layout": "lanes-4",
+    "reviewFile": null,
+    "decodedBytes": 1280272,
+    "decodedSha256": "ca4bed47cba1b8cea7334514936d1723c1fb046d6c97c99ab1776255b020bdd7",
+    "anchor": null,
+    "gzipBaseline": 660823,
+    "trials": {
+      "gzip": 660832,
+      "lanes-2": 650910,
+      "lanes-4": 625100,
+      "lanes-8": 682137,
+      "lanes-12": 692042,
+      "lanes-16": 726769
+    }
+  },
+  {
+    "rank": 7,
+    "path": "assets/soccer-v11/clips.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 1089455,
+    "sha256": "3b72f1a57c0a9bf1694e69270043af757cf5a8f45872e1f0bca9e6fc7e57ce36",
+    "candidateBytes": 106428,
+    "candidateSha256": "d14fcc0f56632f97034fdcfc1496351ae51c972ce57024bb87b7bb652a9f7059",
+    "asset": "assets/07-clips.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/07-clips.bin",
+    "decodedBytes": 1089455,
+    "decodedSha256": "3b72f1a57c0a9bf1694e69270043af757cf5a8f45872e1f0bca9e6fc7e57ce36",
+    "anchor": null,
+    "gzipBaseline": 127374,
+    "trials": {
+      "gzip": 127383,
+      "context": 106428
+    }
+  },
+  {
+    "rank": 8,
+    "path": "design/hoops-v5/models/crowd.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 1029776,
+    "sha256": "c42ab8d422f8124a0967fd649a3ef32df5261f5d226126cf9e8db50869853f08",
+    "candidateBytes": 824673,
+    "candidateSha256": "cc35eebcc4f5cf4e13855bbbb8c5a6c8a8e89a3b321d50b9cf34008d8f98e1cb",
+    "asset": "assets/08-crowd.bin",
+    "hold": null,
+    "layout": "lanes-4",
+    "reviewFile": "assets/08-crowd.bin",
+    "decodedBytes": 1383248,
+    "decodedSha256": "4d31e8c4810a746d06244e2d34a24fa73c04ee9f9e935168b082fe829f2e7102",
+    "anchor": null,
+    "gzipBaseline": 822613,
+    "trials": {
+      "gzip": 855113,
+      "lanes-2": 855941,
+      "lanes-4": 824673,
+      "lanes-8": 871627,
+      "lanes-12": 844363,
+      "lanes-16": 920701
+    }
+  },
+  {
+    "rank": 9,
+    "path": "assets/hoops-v7/sf.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 997104,
+    "sha256": "1a92b795029749011682de85b47dc06391ca0757eb4bd6f4f4fbef79e9e608a3",
+    "candidateBytes": 757658,
+    "candidateSha256": "2700d084676c57555d7f33c98cb517faa0023212f70c305c571be319a6d45e1c",
+    "asset": null,
+    "hold": "draco-provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 997104,
+    "decodedSha256": "1a92b795029749011682de85b47dc06391ca0757eb4bd6f4f4fbef79e9e608a3",
+    "anchor": null,
+    "gzipBaseline": 757649,
+    "trials": {
+      "gzip": 757658,
+      "lanes-2": 777590,
+      "lanes-4": 795915,
+      "lanes-8": 811207,
+      "lanes-12": 815494,
+      "lanes-16": 818612
+    }
+  },
+  {
+    "rank": 10,
+    "path": "assets/hoops-v7/sg.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 989664,
+    "sha256": "a6701f9724f0b8dc612a492a54c502c8610a9f40093a4945d9a367008095364b",
+    "candidateBytes": 750909,
+    "candidateSha256": "2efa57a20f889358d3e5ec910a0fb5efcbe8feb23f31484d5f3169bb1d3e8612",
+    "asset": null,
+    "hold": "draco-provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 989664,
+    "decodedSha256": "a6701f9724f0b8dc612a492a54c502c8610a9f40093a4945d9a367008095364b",
+    "anchor": null,
+    "gzipBaseline": 750900,
+    "trials": {
+      "gzip": 750909,
+      "lanes-2": 770310,
+      "lanes-4": 789355,
+      "lanes-8": 802776,
+      "lanes-12": 809371,
+      "lanes-16": 811316
+    }
+  },
+  {
+    "rank": 11,
+    "path": "assets/hoops-tall/motion-v12.json",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 977466,
+    "sha256": "c058e7644d75ff8c443692bf4faa7a5339fedd84253f2365b2c4b94a5429fdd4",
+    "candidateBytes": 404871,
+    "candidateSha256": "eba4fb4112e5234bc760b556e9b42d400626ba8893276e4e16b77bf03ff4e0a2",
+    "asset": "assets/11-motion-v12.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/11-motion-v12.bin",
+    "decodedBytes": 977466,
+    "decodedSha256": "c058e7644d75ff8c443692bf4faa7a5339fedd84253f2365b2c4b94a5429fdd4",
+    "anchor": null,
+    "gzipBaseline": 404862,
+    "trials": {
+      "gzip": 404871,
+      "context": 534064
+    }
+  },
+  {
+    "rank": 12,
+    "path": "assets/hoops-v7/pf.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 975308,
+    "sha256": "929f9976fd9217fdadd568140803c6e4a820b743e0d4f0222e8394a0b2c84517",
+    "candidateBytes": 735558,
+    "candidateSha256": "e9d8bd3735772b1b09c2e410341b1cae76299940341aad4150bc705f356729b4",
+    "asset": null,
+    "hold": "draco-provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 975308,
+    "decodedSha256": "929f9976fd9217fdadd568140803c6e4a820b743e0d4f0222e8394a0b2c84517",
+    "anchor": null,
+    "gzipBaseline": 735549,
+    "trials": {
+      "gzip": 735558,
+      "lanes-2": 754949,
+      "lanes-4": 773308,
+      "lanes-8": 787689,
+      "lanes-12": 792786,
+      "lanes-16": 796437
+    }
+  },
+  {
+    "rank": 13,
+    "path": "assets/hoops-v7/pg.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 972668,
+    "sha256": "4f9ee0fc5b7d08836981483d279dc7025b417501486268797995478b8a9dd651",
+    "candidateBytes": 731878,
+    "candidateSha256": "75b723414d873f5f6a982b02d9208e102e2b15760e097a355c0fb67e7de1666b",
+    "asset": null,
+    "hold": "draco-provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 972668,
+    "decodedSha256": "4f9ee0fc5b7d08836981483d279dc7025b417501486268797995478b8a9dd651",
+    "anchor": null,
+    "gzipBaseline": 731869,
+    "trials": {
+      "gzip": 731878,
+      "lanes-2": 752422,
+      "lanes-4": 770188,
+      "lanes-8": 785434,
+      "lanes-12": 791147,
+      "lanes-16": 794911
+    }
+  },
+  {
+    "rank": 14,
+    "path": "assets/hoops-v7/c.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 970800,
+    "sha256": "e6f43ccd2b5428e72a23f358c47493f9dfdb08703b7d14752bbce759e093f345",
+    "candidateBytes": 730317,
+    "candidateSha256": "5d0e661f5a03a826421b622bb6f2f977754ed657d7837edb021517e59a6a8909",
+    "asset": null,
+    "hold": "draco-provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 970800,
+    "decodedSha256": "e6f43ccd2b5428e72a23f358c47493f9dfdb08703b7d14752bbce759e093f345",
+    "anchor": null,
+    "gzipBaseline": 730308,
+    "trials": {
+      "gzip": 730317,
+      "lanes-2": 750737,
+      "lanes-4": 768892,
+      "lanes-8": 782687,
+      "lanes-12": 788509,
+      "lanes-16": 791397
+    }
+  },
+  {
+    "rank": 15,
+    "path": "design/motion/soccer.json",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 945091,
+    "sha256": "0fefbf459a03ef468801dc0c83c3e77855985dd8ae5830a9d9fde4058e66f83b",
+    "candidateBytes": 110364,
+    "candidateSha256": "99ca43477a93197e8b77bb566d7db89c4550d3c03fb4be88d110bb76c327322e",
+    "asset": "assets/15-soccer.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/15-soccer.bin",
+    "decodedBytes": 945091,
+    "decodedSha256": "0fefbf459a03ef468801dc0c83c3e77855985dd8ae5830a9d9fde4058e66f83b",
+    "anchor": null,
+    "gzipBaseline": 126721,
+    "trials": {
+      "gzip": 126730,
+      "context": 110364
+    }
+  },
+  {
+    "rank": 16,
+    "path": "design/motion/hoops.json",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 928274,
+    "sha256": "194cb62adf3469d044d738d11c064c86c8c5737792b4c83055b3d97906ebe9c5",
+    "candidateBytes": 109640,
+    "candidateSha256": "6d682dc281fd6f9142f278b9a006aeb8e5db3b6ddc477308549f404195a8f1a9",
+    "asset": "assets/16-hoops.bin",
+    "hold": null,
+    "layout": "context",
+    "reviewFile": "assets/16-hoops.bin",
+    "decodedBytes": 928274,
+    "decodedSha256": "194cb62adf3469d044d738d11c064c86c8c5737792b4c83055b3d97906ebe9c5",
+    "anchor": null,
+    "gzipBaseline": 127406,
+    "trials": {
+      "gzip": 127415,
+      "context": 109640
+    }
+  },
+  {
+    "rank": 17,
+    "path": "assets/hoops-tall/motion.json",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 907961,
+    "sha256": "372cc893e78fcc1ca392649c44364345d75332e3fcc375c7d027cdfe9c5bfaac",
+    "candidateBytes": 298687,
+    "candidateSha256": "8654bde2815a41d8371a6d1302e3f4c0bd314c06c144377b4bc06c0588f0d190",
+    "asset": "assets/17-motion.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/17-motion.bin",
+    "decodedBytes": 907961,
+    "decodedSha256": "372cc893e78fcc1ca392649c44364345d75332e3fcc375c7d027cdfe9c5bfaac",
+    "anchor": null,
+    "gzipBaseline": 298678,
+    "trials": {
+      "gzip": 298687,
+      "context": 438520
+    }
+  },
+  {
+    "rank": 18,
+    "path": "assets/racing-pit-seq-v2/pit-actions.glb",
+    "games": [
+      "racing"
+    ],
+    "sourceBytes": 825412,
+    "sha256": "c1e2311c90527ddab8fab2586efb377ebd06b5be28d1424e5c25791a6d2fd247",
+    "candidateBytes": 71918,
+    "candidateSha256": "ac3d68f6d01e28ae1f041ebcb3bf316c51bd4d830beaa365aa93ccbb85c4c019",
+    "asset": "assets/18-pit-actions.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/18-pit-actions.bin",
+    "decodedBytes": 825412,
+    "decodedSha256": "c1e2311c90527ddab8fab2586efb377ebd06b5be28d1424e5c25791a6d2fd247",
+    "anchor": null,
+    "gzipBaseline": 71909,
+    "trials": {
+      "gzip": 71918,
+      "lanes-2": 76202,
+      "lanes-4": 72585,
+      "lanes-8": 84015,
+      "lanes-12": 81116,
+      "lanes-16": 99002
+    }
+  },
+  {
+    "rank": 19,
+    "path": "assets/hoops-tall/guard.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 699620,
+    "sha256": "b86c27fb93d0173f6d0256ab4ae04caa00ac6bb8a6d1fef7c3dd88364379ddf3",
+    "candidateBytes": 533469,
+    "candidateSha256": "b96e2db0c2abce4de7573b8b3ee3fdc1108cc70ec2b5a256a677a4633a8044a1",
+    "asset": "assets/19-guard.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/19-guard.bin",
+    "decodedBytes": 699620,
+    "decodedSha256": "b86c27fb93d0173f6d0256ab4ae04caa00ac6bb8a6d1fef7c3dd88364379ddf3",
+    "anchor": null,
+    "gzipBaseline": 533460,
+    "trials": {
+      "gzip": 533469,
+      "lanes-2": 540145,
+      "lanes-4": 536492,
+      "lanes-8": 544341,
+      "lanes-12": 562145,
+      "lanes-16": 558938
+    }
+  },
+  {
+    "rank": 20,
+    "path": "assets/hoops-tall/wing.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 699616,
+    "sha256": "aef1e45be6284452d637bd636c729b3a8df1bf61dcfeef3ef3a0ee9efbd779e8",
+    "candidateBytes": 69434,
+    "candidateSha256": "742720c07cc9e4441f6bfec09a3b9d4525d7b6713139926457b9ff003b101804",
+    "asset": "assets/20-wing.bin",
+    "hold": null,
+    "layout": "paired",
+    "reviewFile": "assets/20-wing.bin",
+    "decodedBytes": 699616,
+    "decodedSha256": "aef1e45be6284452d637bd636c729b3a8df1bf61dcfeef3ef3a0ee9efbd779e8",
+    "anchor": "assets/hoops-tall/guard.glb",
+    "gzipBaseline": 534102,
+    "trials": {
+      "gzip": 534111,
+      "paired": 69434,
+      "lanes-2": 540461,
+      "lanes-4": 536867,
+      "lanes-8": 544934,
+      "lanes-12": 563031,
+      "lanes-16": 559393
+    }
+  },
+  {
+    "rank": 21,
+    "path": "assets/hoops-tall/center.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 699612,
+    "sha256": "69d217c335b35b4d2aa06af0ebfbe49d9bef59363c17dd65816c4c9d9c87cca1",
+    "candidateBytes": 71423,
+    "candidateSha256": "5345669e22dfa75ec4bae42bfccf9419373c9bce8e6e347b68188311822dc468",
+    "asset": "assets/21-center.bin",
+    "hold": null,
+    "layout": "paired",
+    "reviewFile": "assets/21-center.bin",
+    "decodedBytes": 699612,
+    "decodedSha256": "69d217c335b35b4d2aa06af0ebfbe49d9bef59363c17dd65816c4c9d9c87cca1",
+    "anchor": "assets/hoops-tall/guard.glb",
+    "gzipBaseline": 533990,
+    "trials": {
+      "gzip": 533999,
+      "paired": 71423,
+      "lanes-2": 540461,
+      "lanes-4": 536916,
+      "lanes-8": 544865,
+      "lanes-12": 563121,
+      "lanes-16": 559362
+    }
+  },
+  {
+    "rank": 22,
+    "path": "assets/hoops-v241/body/models/wing.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 612272,
+    "sha256": "f2f4fad89a714de5ce68f507bf8ed640c2ac40e25be1ee435994e6b7f70f0ab8",
+    "candidateBytes": 121726,
+    "candidateSha256": "0e60cd35302fccafc5949c986e95a765e0d3eb274999d31704769b43e8e37401",
+    "asset": "assets/22-wing.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/22-wing.bin",
+    "decodedBytes": 612272,
+    "decodedSha256": "f2f4fad89a714de5ce68f507bf8ed640c2ac40e25be1ee435994e6b7f70f0ab8",
+    "anchor": null,
+    "gzipBaseline": 121717,
+    "trials": {
+      "gzip": 121726,
+      "lanes-2": 127500,
+      "lanes-4": 124373,
+      "lanes-8": 140031,
+      "lanes-12": 135665,
+      "lanes-16": 145810
+    }
+  },
+  {
+    "rank": 23,
+    "path": "assets/hoops-v241/body/models/center.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 612268,
+    "sha256": "9bec85f4464c7a0d546240b831601975b4424a2f545b92d2283452d3ef1d8170",
+    "candidateBytes": 56197,
+    "candidateSha256": "4f5bed3e56572ea8de1f0cc4f1593bb382083d1d5ffa27f0ef69f2f5f30a2b35",
+    "asset": "assets/23-center.bin",
+    "hold": null,
+    "layout": "paired",
+    "reviewFile": "assets/23-center.bin",
+    "decodedBytes": 612268,
+    "decodedSha256": "9bec85f4464c7a0d546240b831601975b4424a2f545b92d2283452d3ef1d8170",
+    "anchor": "assets/hoops-v241/body/models/wing.glb",
+    "gzipBaseline": 121662,
+    "trials": {
+      "gzip": 121671,
+      "paired": 56197,
+      "lanes-2": 127408,
+      "lanes-4": 124363,
+      "lanes-8": 139981,
+      "lanes-12": 135574,
+      "lanes-16": 145765
+    }
+  },
+  {
+    "rank": 24,
+    "path": "assets/soccer-v24/body/models/soccer.glb",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 612268,
+    "sha256": "0e1c1783d1402238f32a711bfcf8c534344e1c0cd294a1e9aa1ad0b4256fe0d2",
+    "candidateBytes": 121635,
+    "candidateSha256": "4bcb65f1ed190f980e86c07fd9187d2b437a0c76356ed849abbc546fbdaa3141",
+    "asset": "assets/24-soccer.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/24-soccer.bin",
+    "decodedBytes": 612268,
+    "decodedSha256": "0e1c1783d1402238f32a711bfcf8c534344e1c0cd294a1e9aa1ad0b4256fe0d2",
+    "anchor": null,
+    "gzipBaseline": 121626,
+    "trials": {
+      "gzip": 121635,
+      "lanes-2": 127285,
+      "lanes-4": 124153,
+      "lanes-8": 139793,
+      "lanes-12": 135261,
+      "lanes-16": 145595
+    }
+  },
+  {
+    "rank": 25,
+    "path": "assets/hoops-v241/body/models/guard.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 612264,
+    "sha256": "e136c3348565359571a55bfa9474846919d4ff576a75a1489bbd2eda46b1930e",
+    "candidateBytes": 56316,
+    "candidateSha256": "35862a0a36b3f12ac7e065e3d627ccbb98a12e1513fee3c47e30d3d99db87001",
+    "asset": "assets/25-guard.bin",
+    "hold": null,
+    "layout": "paired",
+    "reviewFile": "assets/25-guard.bin",
+    "decodedBytes": 612264,
+    "decodedSha256": "e136c3348565359571a55bfa9474846919d4ff576a75a1489bbd2eda46b1930e",
+    "anchor": "assets/hoops-v241/body/models/wing.glb",
+    "gzipBaseline": 121727,
+    "trials": {
+      "gzip": 121736,
+      "paired": 56316,
+      "lanes-2": 127534,
+      "lanes-4": 124374,
+      "lanes-8": 140000,
+      "lanes-12": 135604,
+      "lanes-16": 145796
+    }
+  },
+  {
+    "rank": 26,
+    "path": "design/hoops/lod-v4/hoops-v4-arena-lod.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 601672,
+    "sha256": "864aaed95a61f4563b09d498a032e1c5278c9929fb55247f9c7ed75ee619db94",
+    "candidateBytes": 1169908,
+    "candidateSha256": "dc11ab40b3ced8e550b17f6c564cec12916191be069d3e050f285dd2473b45ac",
+    "asset": null,
+    "hold": "larger",
+    "layout": "gzip",
+    "reviewFile": "assets/26-hoops-v4-arena-lod.bin",
+    "decodedBytes": 10260348,
+    "decodedSha256": "d3c63682c1275036dc1f62de64d867d251a1b0c007d0c3560afcfdad3fe738d3",
+    "anchor": null,
+    "gzipBaseline": 464284,
+    "trials": {
+      "gzip": 1169908,
+      "lanes-2": 1188861,
+      "lanes-4": 1184537,
+      "lanes-8": 2095569,
+      "lanes-12": 1300516,
+      "lanes-16": 2959545
+    }
+  },
+  {
+    "rank": 27,
+    "path": "assets/soccer-v241/referee/referee.glb",
+    "games": [
+      "soccer"
+    ],
+    "sourceBytes": 579788,
+    "sha256": "b0d5aa58ab463e0240218f66027f65760b15d653ee2874e99d1b01cd5298c588",
+    "candidateBytes": 219086,
+    "candidateSha256": "2c246833031372b390f56031636c8211935a51cc913e5d84cc9007589a749a34",
+    "asset": "assets/27-referee.bin",
+    "hold": null,
+    "layout": "lanes-4",
+    "reviewFile": "assets/27-referee.bin",
+    "decodedBytes": 579788,
+    "decodedSha256": "b0d5aa58ab463e0240218f66027f65760b15d653ee2874e99d1b01cd5298c588",
+    "anchor": null,
+    "gzipBaseline": 240300,
+    "trials": {
+      "gzip": 240309,
+      "lanes-2": 221143,
+      "lanes-4": 219086,
+      "lanes-8": 227554,
+      "lanes-12": 250300,
+      "lanes-16": 229977
+    }
+  },
+  {
+    "rank": 28,
+    "path": "assets/hoops-v241/referee/referee.glb",
+    "games": [
+      "hoops"
+    ],
+    "sourceBytes": 562524,
+    "sha256": "1f0ca6130ec76f5fc5e29f25bab6deb71cd1bb528c3b0e1572394270d1f1a8dd",
+    "candidateBytes": 359467,
+    "candidateSha256": "ef8467b31c5cad16e6af6720ded5ec4a95d8a3faa2cb0d849d5ce3e92d69b5a1",
+    "asset": null,
+    "hold": "provenance",
+    "layout": "gzip",
+    "reviewFile": null,
+    "decodedBytes": 562524,
+    "decodedSha256": "1f0ca6130ec76f5fc5e29f25bab6deb71cd1bb528c3b0e1572394270d1f1a8dd",
+    "anchor": null,
+    "gzipBaseline": 359458,
+    "trials": {
+      "gzip": 359467,
+      "lanes-2": 362264,
+      "lanes-4": 360240,
+      "lanes-8": 365699,
+      "lanes-12": 375407,
+      "lanes-16": 371833
+    }
+  },
+  {
+    "rank": 29,
+    "path": "assets/racing-pit-v1/models/wheel_front_left.glb",
+    "games": [
+      "racing"
+    ],
+    "sourceBytes": 535276,
+    "sha256": "e377bdde3cb7a99f1791b8e6b27a3193d07a65dc99b84d7650523cc2b0c54f6c",
+    "candidateBytes": 58162,
+    "candidateSha256": "7f73a1d7fcadac833210a9cfd377f605e64a7f4cfa7baf2716dc7c1182bcce33",
+    "asset": "assets/29-wheel_front_left.bin",
+    "hold": null,
+    "layout": "gzip",
+    "reviewFile": "assets/29-wheel_front_left.bin",
+    "decodedBytes": 535276,
+    "decodedSha256": "e377bdde3cb7a99f1791b8e6b27a3193d07a65dc99b84d7650523cc2b0c54f6c",
+    "anchor": null,
+    "gzipBaseline": 58153,
+    "trials": {
+      "gzip": 58162,
+      "lanes-2": 65457,
+      "lanes-4": 64466,
+      "lanes-8": 84155,
+      "lanes-12": 85574,
+      "lanes-16": 100081
+    }
+  },
+  {
+    "rank": 30,
+    "path": "assets/racing-pit-v1/models/wheel_front_right.glb",
+    "games": [
+      "racing"
+    ],
+    "sourceBytes": 535276,
+    "sha256": "62728e1f1bac7be4c88fb745711861212b2fa17620a30901d53e81cf0bd48e1f",
+    "candidateBytes": 6319,
+    "candidateSha256": "42ab8c23f07893230708e97656fe5471ef9342cab9dbb825a23eb78ef2c7b551",
+    "asset": "assets/30-wheel_front_right.bin",
+    "hold": null,
+    "layout": "paired",
+    "reviewFile": "assets/30-wheel_front_right.bin",
+    "decodedBytes": 535276,
+    "decodedSha256": "62728e1f1bac7be4c88fb745711861212b2fa17620a30901d53e81cf0bd48e1f",
+    "anchor": "assets/racing-pit-v1/models/wheel_front_left.glb",
+    "gzipBaseline": 58148,
+    "trials": {
+      "gzip": 58157,
+      "paired": 6319,
+      "lanes-2": 65451,
+      "lanes-4": 64461,
+      "lanes-8": 84149,
+      "lanes-12": 85570,
+      "lanes-16": 100078
+    }
+  }
+]
