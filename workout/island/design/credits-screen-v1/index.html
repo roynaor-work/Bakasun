@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>תודות ורישיונות · האי</title>
+<style>* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3eb; color: #152f37; font: 18px/1.55 system-ui, sans-serif; }
+main { max-width: 840px; margin: auto; padding: 16px clamp(16px, 5vw, 48px) 32px; }
+nav, header, .actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+button, summary { min-width: 48px; min-height: 48px; font: inherit; font-weight: 650; cursor: pointer; }
+button { padding: 8px 19px; border: 1px solid #55726f; border-radius: 24px; background: white; color: #154d4b; }
+button.holding, button:active { color: white; background: #154d4b; }
+:focus-visible { outline: 3px solid #845114; outline-offset: 2px; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 18px 0 20px; letter-spacing: -.025em; }
+h2 { margin: 0; font-size: 22px; }
+article, .panel { background: white; border: 1px solid #b9c8c2; border-radius: 16px; padding: 16px 20px; margin-block: 10px; }
+article:first-of-type { border-inline-start: 5px solid #287368; }
+.licence { color: #18564e; background: #e3f1e9; border-radius: 6px; padding: 3px 9px; font-size: 15px; font-weight: 650; }
+p { margin: 8px 0 0; overflow-wrap: anywhere; }
+details { border-block-start: 1px solid #ccd8d2; margin-block-start: 12px; }
+summary { color: #18564e; padding-block: 9px; }
+.address { margin: 2px 0 12px; text-align: start; user-select: all; font-size: 16px; }
+.panel { max-width: 540px; margin: 8vh auto; padding: 24px; }
+.panel p { margin-bottom: 20px; }
+.actions { justify-content: start; }
+@media (max-width: 450px) { article { padding: 16px; } }
+</style>
+<main></main>
+<script type="module">
+const copy = {
+  he: {title: 'תודות ורישיונות', back: 'חזרה', language: 'English', details: 'מקור ורישיון', source: 'מקור הדגם', terms: 'רישיון הייחוס'},
+  en: {title: 'Credits and licences', back: 'Back', language: 'עברית', details: 'Source and licence', source: 'Model source', terms: 'Attribution licence'}
+};
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function renderCredits(root, entries, {language = 'he', onBack} = {}) {
+  const labels = copy[language];
+  const english = language === 'en';
+  const screen = element('section', '', 'credits');
+  screen.lang = language;
+  screen.dir = english ? 'ltr' : 'rtl';
+
+  const bar = element('nav');
+  bar.setAttribute('aria-label', labels.title);
+  const back = element('button', labels.back);
+  back.onclick = onBack;
+  const toggle = element('button', labels.language);
+  toggle.lang = english ? 'he' : 'en';
+  toggle.onclick = () => renderCredits(root, entries, {language: toggle.lang, onBack});
+  bar.append(back, toggle);
+
+  const title = element('h1', labels.title);
+  title.tabIndex = -1;
+  screen.append(bar, title);
+  for (const entry of entries) {
+    const card = element('article');
+    const header = element('header');
+    const name = element('h2', entry.name);
+    name.dir = 'ltr';
+    name.lang = 'en';
+    const licence = element('span', entry.licence, 'licence');
+    licence.dir = 'ltr';
+    licence.lang = 'en';
+    header.append(name, licence);
+    card.append(header, element('p', entry[language]));
+    if (entry.source && entry.terms) {
+      const details = element('details');
+      details.append(element('summary', labels.details));
+      for (const [label, url] of [[labels.source, entry.source], [labels.terms, entry.terms]]) {
+        const address = element('p', url, 'address');
+        address.dir = 'ltr';
+        details.append(element('strong', label), address);
+      }
+      card.append(details);
+    }
+    screen.append(card);
+  }
+  root.replaceChildren(screen);
+  window.scrollTo(0, 0);
+  title.focus({preventScroll: true});
+}
+
+const entries = [
+  {
+    "name": "Car Concept",
+    "licence": "CC BY 4.0",
+    "he": "דגמי המכוניות במרוצים מבוססים על עבודתו של Eric Chadwick עבור Darmstadt Graphics Group GmbH, © 2024. חלקים פנימיים וסמלים הוסרו, הגאומטריה והמרקמים פושטו, והצבעים, הגלגלים, המידות או פרטי המרכב הותאמו לפי הגרסה.",
+    "en": "The racing car models are based on work by Eric Chadwick for Darmstadt Graphics Group GmbH, © 2024. Interior parts and logos were removed, geometry and textures were simplified, and colors, wheels, proportions, or body details were adjusted depending on the version.",
+    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "name": "Three.js",
+    "licence": "MIT",
+    "he": "ספריית תלת־ממד מאת יוצרי Three.js.",
+    "en": "3D library by the Three.js authors."
+  },
+  {
+    "name": "meshoptimizer",
+    "licence": "MIT",
+    "he": "רכיב לעיבוד גאומטריה.",
+    "en": "Mesh processing software."
+  },
+  {
+    "name": "Draco",
+    "licence": "Apache 2.0",
+    "he": "מפענח הגאומטריה של Google.",
+    "en": "Geometry decoder by Google."
+  },
+  {
+    "name": "Heebo",
+    "licence": "SIL Open Font License 1.1",
+    "he": "גופן מאת The Heebo Project Authors.",
+    "en": "Typeface by The Heebo Project Authors."
+  }
+]
+;
+
+const root = document.querySelector('main');
+const enabled = new URLSearchParams(location.search).get('credits') === '1';
+function showGate() {
+  root.innerHTML = '<section class="panel"><h1>אזור המבוגרים</h1><p>כדי להיכנס, החזיקו את הכפתור למשך שנייה וחצי.</p><button>כניסה לאזור המבוגרים</button></section>';
+  const button = root.querySelector('button');
+  let timer;
+  function cancel() {
+    clearTimeout(timer);
+    timer = undefined;
+    button.classList.remove('holding');
+  }
+  function start(event) {
+    if (timer || event.repeat) return;
+    event.preventDefault();
+    button.classList.add('holding');
+    timer = setTimeout(() => { cancel(); showParent(); }, 1400);
+  }
+  button.onpointerdown = event => {
+    if (event.button === 0) { button.setPointerCapture(event.pointerId); start(event); }
+  };
+  button.onkeydown = event => {
+    if (['Enter', ' '].includes(event.key)) start(event);
+  };
+  for (const type of ['keyup', 'pointerup', 'pointercancel', 'lostpointercapture', 'blur']) {
+    button.addEventListener(type, cancel);
+  }
+  button.focus();
+}
+
+function showParent(returning = false) {
+  root.innerHTML = '<section class="panel"><h1 tabindex="-1">הגדרות הורים</h1><div class="actions"></div></section>';
+  const actions = root.querySelector('.actions');
+  if (enabled) {
+    const entry = document.createElement('button');
+    entry.textContent = 'תודות ורישיונות';
+    entry.onclick = () => renderCredits(root, entries, {onBack: () => showParent(true)});
+    actions.append(entry);
+  }
+  const exit = document.createElement('button');
+  exit.textContent = 'יציאה מאזור המבוגרים';
+  exit.onclick = showGate;
+  actions.append(exit);
+  (returning ? actions.firstElementChild : root.querySelector('h1')).focus();
+}
+showGate();
+
+</script>
+</html>
