@@ -69,3 +69,21 @@ test('autoQuality: frame times move the renderer ratio one step at a time, withi
   run(25000, 16.7); assert.equal(q.level, 0); assert.equal(ratio, 1);
   q.setBasePixelRatio(1.5); q.dispose(); assert.equal(ratio, 1.5); assert.ok(resized >= 4);
 });
+
+// ---- C: ?soccerFraming=2 (codex/soccer-framing-v2-v37) in minigames/soccer-view.mjs ----------------------------------------------------
+test('soccerFraming=2: the runtime copy is the Codex module, the gate reads only soccerFraming=2, and every new path waits for it', async () => {
+  assert.equal(await read('minigames/soccer-framing-v2.mjs'), await read('design/soccer-framing-v2/framing-v2.mjs'));
+  const {soccerFramingV2Enabled} = await import('../workout/island/minigames/soccer-framing-v2.mjs');
+  for (const [search, on] of [['', false], ['?soccerFraming=1', false], ['?soccerFraming=true', false], ['?soccerFraming=2', true], ['?cameraDirector=1&soccerFraming=2', true]])
+    assert.equal(soccerFramingV2Enabled(search), on, search);
+  const view = await read('minigames/soccer-view.mjs');
+  assert.match(view, /^import \{createFramingPresentation,soccerFramingV2Enabled\} from '\.\/soccer-framing-v2\.mjs\?v=island-v2-\d+-\d+';$/m);
+  assert.ok(view.includes("const framingV2=framingV2On?createFramingPresentation({T,scene,canvas,ballRoot,config,profile:'near'"), 'built only with the flag');
+  assert.ok(view.includes('const director=!framingV2On&&cameraDirectorEnabled('), 'the director stays off the soccer camera with the flag');
+  for (const hook of ['if(framingV2)framed=framingV2.apply(camera,s,dt);', 'const drawnProjection=director||framed,', 'if(framingV2){const rect=canvas.getBoundingClientRect();framingV2.draw(',
+    'dispose(){if(disposed)return;disposed=true;framingV2?.dispose();']) assert.ok(view.includes(hook), hook);
+  // without the flag framed stays null and framingV2 is null: the old expressions are what runs
+  assert.ok(view.includes('liveTarget[0]=director?director.pose.target.x:framed?framed.x:cameraState.x;'));
+  const manifest = JSON.stringify(JSON.parse(await read('offline-manifest.json')));
+  assert.ok(manifest.includes('minigames/soccer-framing-v2.mjs'), 'listed in the offline manifest');
+});

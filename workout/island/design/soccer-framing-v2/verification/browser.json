@@ -1,0 +1,5475 @@
+{
+  "chromium": "158.0.8127.108",
+  "arms": {
+    "before": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 19019,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 721,
+            "draw": 524
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 6,
+            "far": 1,
+            "hidden": 13,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 38524,
+          "drawCalls": 62,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 721,
+            "draw": 524
+          },
+          "geometries": 184,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.2667000000000044,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 9,
+          "fallbackCount": 13,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588110042126788,
+              "lod": 1
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.31530649193298066,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.843713677446217,
+              "lod": 0
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.3936682077435611,
+              "lod": 1
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.0207101855558194,
+              "lod": 1
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7100746889082414,
+              "lod": 2
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.3297301150308383,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.431517964681552,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.811862538558955,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.7479244458462322,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -3.1504102562396303,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2809689693690052,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.297878976143576,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.8535051931747737,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.5535916016244613,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2880874604150194,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -2.588001051965332,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.5246850092186797,
+              "lod": 1
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.7925423311835559,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.29820126176737843,
+              "y": 0.016211358102997824,
+              "depth": 16.145
+            },
+            "controlled": {
+              "x": -0.33558939238338514,
+              "y": 0,
+              "depth": 16.2
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 4247.276628566596,
+            "height": 488.1162493614249
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      },
+      "shots": [
+        {
+          "frame": "opening",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 10.22,
+          "ballVisible": true,
+          "ballX": 296.16,
+          "ballY": 191.84,
+          "activePx": 55.22,
+          "activeVisible": true,
+          "keeperPx": 107.34,
+          "keeperVisible": false,
+          "goalCorners": 0,
+          "goalOpeningPx": 667.41,
+          "grassPct": 23.22,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            3.79,
+            8.1,
+            14.03
+          ],
+          "image": "opening-before.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "attack",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11.52,
+          "ballVisible": true,
+          "ballX": 266.95,
+          "ballY": 191.44,
+          "activePx": 63.16,
+          "activeVisible": true,
+          "keeperPx": 55.5,
+          "keeperVisible": true,
+          "goalCorners": 2,
+          "goalOpeningPx": 179.84,
+          "grassPct": 14.83,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            39.39,
+            7.19,
+            15.95
+          ],
+          "image": "attack-before.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "shot",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 9.94,
+          "ballVisible": true,
+          "ballX": 373.57,
+          "ballY": 190.61,
+          "activePx": 53.2,
+          "activeVisible": true,
+          "keeperPx": 47.16,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 119.49,
+          "grassPct": 17.86,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            46.3,
+            8.86,
+            16.49
+          ],
+          "image": "shot-before.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "defense",
+          "phase": "playing",
+          "team": 1,
+          "attackDir": 1,
+          "ballPx": 11.33,
+          "ballVisible": true,
+          "ballX": 623.49,
+          "ballY": 185.42,
+          "activePx": 66.14,
+          "activeVisible": true,
+          "keeperPx": 53.91,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 127.41,
+          "grassPct": 13.03,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            -44.63,
+            7.17,
+            16.34
+          ],
+          "image": "defense-before.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "goal",
+          "phase": "goal",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 9.05,
+          "ballVisible": true,
+          "ballX": 615.32,
+          "ballY": 172.6,
+          "activePx": 51.16,
+          "activeVisible": true,
+          "keeperPx": 44.93,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 113.29,
+          "grassPct": 18.19,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            46.3,
+            9.1,
+            17.13
+          ],
+          "image": "goal-before.jpg",
+          "score": [
+            1,
+            0
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "seed": 4242,
+          "sha256": "77c891e78e706bed8511610454202dcb93e628abdec44679cd0a0cf9ee9281b0"
+        },
+        {
+          "seed": 12161,
+          "sha256": "e69c42b2dea39608e3ca33486c00a0668a084c05419de791ac533d63b65fb6a2"
+        },
+        {
+          "seed": 20080,
+          "sha256": "715f65b05a1b2a84fc3cdad9dd62113c307d94fe9eabfaed0dea5fa0e2be0da0"
+        },
+        {
+          "seed": 27999,
+          "sha256": "b75326de407262658e3b5b5ff42425d31d8507781b336a45cb77c0eb3c3afe95"
+        },
+        {
+          "seed": 35918,
+          "sha256": "db2adc99eca7b422e66def3c85bd917d9ed95120871f816ba74d5587d6257e51"
+        },
+        {
+          "seed": 43837,
+          "sha256": "4f6e1f69ecdd46330ac956202b8ec4aad02b515e1308e18dccb588ba63336fbc"
+        },
+        {
+          "seed": 51756,
+          "sha256": "6ea8cb99496b1c81a165529d0da1c3ef0e7c72b822cc8016c24b288e600a0513"
+        },
+        {
+          "seed": 59675,
+          "sha256": "2bf6d07a52cde99f09e8dbd6b929a584e2a47663e6b7613d5a27ca7f141f2736"
+        },
+        {
+          "seed": 67594,
+          "sha256": "b0093f9418b869a325f05190d912583d6363322f6f82f69da76834068b4743f9"
+        },
+        {
+          "seed": 75513,
+          "sha256": "fa9f0bb6079a54b7b81b6571345238c2f08654ac9c1fb865e4293b563e44d081"
+        },
+        {
+          "seed": 83432,
+          "sha256": "4f57c9bd2e01c89ee927c61340c803e933c6288a43da96ae42b4c0cd35178a80"
+        },
+        {
+          "seed": 91351,
+          "sha256": "ea24686563db8fd9555acff11facae7542461df3d3696e14f594180d07ab1d82"
+        },
+        {
+          "seed": 99270,
+          "sha256": "652df0baa3b089fde71e37666431f86d11f2b6d3258c6d90cce3c7938ce1c680"
+        },
+        {
+          "seed": 107189,
+          "sha256": "63840e9db80d93fd915e26eaaf3b688eb0521f87b910087fdc34e99e0c01a298"
+        },
+        {
+          "seed": 115108,
+          "sha256": "3c2f7c2d716a317b2aeb44baf52d8857dc5d3e6bc4f53692b03063ebf1a688c7"
+        },
+        {
+          "seed": 123027,
+          "sha256": "1f28d1a3d3435d20851a5686493a03a2957b58a55b437a13d619783f49cc4bed"
+        },
+        {
+          "seed": 130946,
+          "sha256": "d7044da222dea34e97cb8bcd9d7a21eb3da1be8270cc9083c0b66fdbbb640c5c"
+        },
+        {
+          "seed": 138865,
+          "sha256": "9bd0b0f6583f9b78d4abf4a9d2fe025bb8539efc9445e5d14cbdf1b277a1b88e"
+        },
+        {
+          "seed": 146784,
+          "sha256": "6354748f717776064fc266d5c2c3df0ebb1f7977de1ca5b09424d38a9551f78a"
+        },
+        {
+          "seed": 154703,
+          "sha256": "1946b232e623797b1fbf0b9941c0ba432e23c28ad08f82f55dc4adaadf028ef1"
+        },
+        {
+          "seed": 162622,
+          "sha256": "a7a6b05dd9158d4966878b7d0e13c7b4681bd63ea9b44b5a6434ee7f38b972e7"
+        },
+        {
+          "seed": 170541,
+          "sha256": "259f6ab5700728b9690c1887af15b9c3673dcba19be3f689308f3c6bbe969f20"
+        },
+        {
+          "seed": 178460,
+          "sha256": "926b08a18e574fa1a15733a0b5b5e027aa09097ca59d01ba4aec331daedec54e"
+        },
+        {
+          "seed": 186379,
+          "sha256": "d0012a0a8e1ac033f64b795ef60b062f66c739ebcfa75c27431b53a04e89c4f4"
+        },
+        {
+          "seed": 194298,
+          "sha256": "eaa7347c31ac7ef566270302c7615fd77c9ab14ec2c5ccc79ae9f3b7806ae62b"
+        },
+        {
+          "seed": 202217,
+          "sha256": "a04a6ee2b846df319032dc8fb898a0c90827ee7bb262c3d58e1f3498ee1d6f2a"
+        },
+        {
+          "seed": 210136,
+          "sha256": "6002e52b0f1e7d49a06e73a51b13e71586171ec2bc0bc9a5e9f6eca8438c3f42"
+        },
+        {
+          "seed": 218055,
+          "sha256": "af5107f27ecc08c2da33b5bfe7b8ff052c6b689aedb0769343ea6819b91493c7"
+        },
+        {
+          "seed": 225974,
+          "sha256": "8199f6f13a3b00f8064bc752d61e936c8d9b9263d6f6630104ca7deda7bc5ea5"
+        },
+        {
+          "seed": 233893,
+          "sha256": "68048779f7bb3b5fd670169e67018036205657da3c28d17c6187bc21b97e5de9"
+        },
+        {
+          "seed": 241812,
+          "sha256": "97e0aea0af7db1f8e0f51bcacaa6046ec5d44bd343bf6c0668a33fe32412e184"
+        },
+        {
+          "seed": 249731,
+          "sha256": "4ae8d02eb6ac372e53821d0d1c227bffc737ae5525b58ce003555649d576dee0"
+        },
+        {
+          "seed": 257650,
+          "sha256": "68649ab5d3100eb822e2fc59212594df0b62c3a2cb3ccc950db42331b3dfa8d7"
+        },
+        {
+          "seed": 265569,
+          "sha256": "a2504e030f951ad47da50b54c409af27c47c931b9150b3225b40a9a52272a3bf"
+        },
+        {
+          "seed": 273488,
+          "sha256": "39ea9bb4763e40b2355feec9f659261e252d2ad53490158c15ee62f2a5ef405e"
+        },
+        {
+          "seed": 281407,
+          "sha256": "f7ff36d94b38d51723a8465a146909589496408037cef61efca44b6e05c6f94e"
+        },
+        {
+          "seed": 289326,
+          "sha256": "bda496302e8c36322884c53235c8ab1d85eaa81a5208ace82fcd8bd970e86dc6"
+        },
+        {
+          "seed": 297245,
+          "sha256": "47c10c9f30b6ea2feb25ebc651c3ff463ee73856794a94114af8ca29c6a1c59e"
+        },
+        {
+          "seed": 305164,
+          "sha256": "1f4b48b1e8415999e23fe1f6bbbd6c712f39e40ccd068b97d31afbe0652bba53"
+        },
+        {
+          "seed": 313083,
+          "sha256": "65edefddc2c4bef0c587ba8aa63b7b5aeadb391b3922e6dea60bb718836457ed"
+        },
+        {
+          "seed": 321002,
+          "sha256": "6eaf8d780b48a88b8e6084c5b976982c791d6f9ba857cacad23069d6364ae72d"
+        },
+        {
+          "seed": 328921,
+          "sha256": "d7cffff4ca22f83a49fe8a4a773f8deaf14f74ac5499972db8bcf5b102d87f1c"
+        },
+        {
+          "seed": 336840,
+          "sha256": "ee6062843c7afed53d871865173899f1a0f6fe1bf1ffb85895139c423c37de2d"
+        },
+        {
+          "seed": 344759,
+          "sha256": "80e064304116006e8cb4d065a3d1ff895c62ab25ad3faa5b74692618cdf20d79"
+        },
+        {
+          "seed": 352678,
+          "sha256": "61dd1c355ab23d5bc743df79eec434ad9deac5e0ba4a9d4717f541171e445305"
+        },
+        {
+          "seed": 360597,
+          "sha256": "87b5fd8842e4a9c43efb9d2553de6e6be7c1fe08020616f19294667063b33f71"
+        },
+        {
+          "seed": 368516,
+          "sha256": "78d06f19116b260974eaf63fe45b806b8519a86cac58a17c5d17bf0b0ee812fb"
+        },
+        {
+          "seed": 376435,
+          "sha256": "a626a13b222174e2ea9d6ff08cdec3377781c22ad9179494ea299735cfc4e651"
+        },
+        {
+          "seed": 384354,
+          "sha256": "60d9698658d0f74f546c88ef0460835895b67a575eaeff868133235daa61ab4f"
+        },
+        {
+          "seed": 392273,
+          "sha256": "a9854c228c84b784bc2cdfa7a72b893b268d40f5d247bde284d89481ac399720"
+        }
+      ]
+    },
+    "off": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000&soccerFraming=0",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 7543,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 476,
+            "draw": 300
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 6,
+            "far": 1,
+            "hidden": 13,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 38524,
+          "drawCalls": 62,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 476,
+            "draw": 300
+          },
+          "geometries": 184,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.2667000000000007,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 9,
+          "fallbackCount": 13,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588110042126788,
+              "lod": 1
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.31530649193298244,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8437136774462166,
+              "lod": 0
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.3936682077435614,
+              "lod": 1
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.0207101855558203,
+              "lod": 1
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7100746889082412,
+              "lod": 2
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.3297301150308387,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.4315179646815521,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8118625385589546,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.747924445846232,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -3.1504102562396294,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2809689693690056,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.2978789761435765,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.8535051931747732,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.5535916016244626,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2880874604150199,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -2.5880010519653305,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.5246850092186799,
+              "lod": 1
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.7925423311835578,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.29820126176737843,
+              "y": 0.016211358102997824,
+              "depth": 16.145
+            },
+            "controlled": {
+              "x": -0.33558939238338514,
+              "y": 0,
+              "depth": 16.2
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 4247.276628566596,
+            "height": 488.1162493614249
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      },
+      "shots": [],
+      "trace": [
+        {
+          "seed": 4242,
+          "sha256": "77c891e78e706bed8511610454202dcb93e628abdec44679cd0a0cf9ee9281b0"
+        },
+        {
+          "seed": 12161,
+          "sha256": "e69c42b2dea39608e3ca33486c00a0668a084c05419de791ac533d63b65fb6a2"
+        },
+        {
+          "seed": 20080,
+          "sha256": "715f65b05a1b2a84fc3cdad9dd62113c307d94fe9eabfaed0dea5fa0e2be0da0"
+        },
+        {
+          "seed": 27999,
+          "sha256": "b75326de407262658e3b5b5ff42425d31d8507781b336a45cb77c0eb3c3afe95"
+        },
+        {
+          "seed": 35918,
+          "sha256": "db2adc99eca7b422e66def3c85bd917d9ed95120871f816ba74d5587d6257e51"
+        },
+        {
+          "seed": 43837,
+          "sha256": "4f6e1f69ecdd46330ac956202b8ec4aad02b515e1308e18dccb588ba63336fbc"
+        },
+        {
+          "seed": 51756,
+          "sha256": "6ea8cb99496b1c81a165529d0da1c3ef0e7c72b822cc8016c24b288e600a0513"
+        },
+        {
+          "seed": 59675,
+          "sha256": "2bf6d07a52cde99f09e8dbd6b929a584e2a47663e6b7613d5a27ca7f141f2736"
+        },
+        {
+          "seed": 67594,
+          "sha256": "b0093f9418b869a325f05190d912583d6363322f6f82f69da76834068b4743f9"
+        },
+        {
+          "seed": 75513,
+          "sha256": "fa9f0bb6079a54b7b81b6571345238c2f08654ac9c1fb865e4293b563e44d081"
+        },
+        {
+          "seed": 83432,
+          "sha256": "4f57c9bd2e01c89ee927c61340c803e933c6288a43da96ae42b4c0cd35178a80"
+        },
+        {
+          "seed": 91351,
+          "sha256": "ea24686563db8fd9555acff11facae7542461df3d3696e14f594180d07ab1d82"
+        },
+        {
+          "seed": 99270,
+          "sha256": "652df0baa3b089fde71e37666431f86d11f2b6d3258c6d90cce3c7938ce1c680"
+        },
+        {
+          "seed": 107189,
+          "sha256": "63840e9db80d93fd915e26eaaf3b688eb0521f87b910087fdc34e99e0c01a298"
+        },
+        {
+          "seed": 115108,
+          "sha256": "3c2f7c2d716a317b2aeb44baf52d8857dc5d3e6bc4f53692b03063ebf1a688c7"
+        },
+        {
+          "seed": 123027,
+          "sha256": "1f28d1a3d3435d20851a5686493a03a2957b58a55b437a13d619783f49cc4bed"
+        },
+        {
+          "seed": 130946,
+          "sha256": "d7044da222dea34e97cb8bcd9d7a21eb3da1be8270cc9083c0b66fdbbb640c5c"
+        },
+        {
+          "seed": 138865,
+          "sha256": "9bd0b0f6583f9b78d4abf4a9d2fe025bb8539efc9445e5d14cbdf1b277a1b88e"
+        },
+        {
+          "seed": 146784,
+          "sha256": "6354748f717776064fc266d5c2c3df0ebb1f7977de1ca5b09424d38a9551f78a"
+        },
+        {
+          "seed": 154703,
+          "sha256": "1946b232e623797b1fbf0b9941c0ba432e23c28ad08f82f55dc4adaadf028ef1"
+        },
+        {
+          "seed": 162622,
+          "sha256": "a7a6b05dd9158d4966878b7d0e13c7b4681bd63ea9b44b5a6434ee7f38b972e7"
+        },
+        {
+          "seed": 170541,
+          "sha256": "259f6ab5700728b9690c1887af15b9c3673dcba19be3f689308f3c6bbe969f20"
+        },
+        {
+          "seed": 178460,
+          "sha256": "926b08a18e574fa1a15733a0b5b5e027aa09097ca59d01ba4aec331daedec54e"
+        },
+        {
+          "seed": 186379,
+          "sha256": "d0012a0a8e1ac033f64b795ef60b062f66c739ebcfa75c27431b53a04e89c4f4"
+        },
+        {
+          "seed": 194298,
+          "sha256": "eaa7347c31ac7ef566270302c7615fd77c9ab14ec2c5ccc79ae9f3b7806ae62b"
+        },
+        {
+          "seed": 202217,
+          "sha256": "a04a6ee2b846df319032dc8fb898a0c90827ee7bb262c3d58e1f3498ee1d6f2a"
+        },
+        {
+          "seed": 210136,
+          "sha256": "6002e52b0f1e7d49a06e73a51b13e71586171ec2bc0bc9a5e9f6eca8438c3f42"
+        },
+        {
+          "seed": 218055,
+          "sha256": "af5107f27ecc08c2da33b5bfe7b8ff052c6b689aedb0769343ea6819b91493c7"
+        },
+        {
+          "seed": 225974,
+          "sha256": "8199f6f13a3b00f8064bc752d61e936c8d9b9263d6f6630104ca7deda7bc5ea5"
+        },
+        {
+          "seed": 233893,
+          "sha256": "68048779f7bb3b5fd670169e67018036205657da3c28d17c6187bc21b97e5de9"
+        },
+        {
+          "seed": 241812,
+          "sha256": "97e0aea0af7db1f8e0f51bcacaa6046ec5d44bd343bf6c0668a33fe32412e184"
+        },
+        {
+          "seed": 249731,
+          "sha256": "4ae8d02eb6ac372e53821d0d1c227bffc737ae5525b58ce003555649d576dee0"
+        },
+        {
+          "seed": 257650,
+          "sha256": "68649ab5d3100eb822e2fc59212594df0b62c3a2cb3ccc950db42331b3dfa8d7"
+        },
+        {
+          "seed": 265569,
+          "sha256": "a2504e030f951ad47da50b54c409af27c47c931b9150b3225b40a9a52272a3bf"
+        },
+        {
+          "seed": 273488,
+          "sha256": "39ea9bb4763e40b2355feec9f659261e252d2ad53490158c15ee62f2a5ef405e"
+        },
+        {
+          "seed": 281407,
+          "sha256": "f7ff36d94b38d51723a8465a146909589496408037cef61efca44b6e05c6f94e"
+        },
+        {
+          "seed": 289326,
+          "sha256": "bda496302e8c36322884c53235c8ab1d85eaa81a5208ace82fcd8bd970e86dc6"
+        },
+        {
+          "seed": 297245,
+          "sha256": "47c10c9f30b6ea2feb25ebc651c3ff463ee73856794a94114af8ca29c6a1c59e"
+        },
+        {
+          "seed": 305164,
+          "sha256": "1f4b48b1e8415999e23fe1f6bbbd6c712f39e40ccd068b97d31afbe0652bba53"
+        },
+        {
+          "seed": 313083,
+          "sha256": "65edefddc2c4bef0c587ba8aa63b7b5aeadb391b3922e6dea60bb718836457ed"
+        },
+        {
+          "seed": 321002,
+          "sha256": "6eaf8d780b48a88b8e6084c5b976982c791d6f9ba857cacad23069d6364ae72d"
+        },
+        {
+          "seed": 328921,
+          "sha256": "d7cffff4ca22f83a49fe8a4a773f8deaf14f74ac5499972db8bcf5b102d87f1c"
+        },
+        {
+          "seed": 336840,
+          "sha256": "ee6062843c7afed53d871865173899f1a0f6fe1bf1ffb85895139c423c37de2d"
+        },
+        {
+          "seed": 344759,
+          "sha256": "80e064304116006e8cb4d065a3d1ff895c62ab25ad3faa5b74692618cdf20d79"
+        },
+        {
+          "seed": 352678,
+          "sha256": "61dd1c355ab23d5bc743df79eec434ad9deac5e0ba4a9d4717f541171e445305"
+        },
+        {
+          "seed": 360597,
+          "sha256": "87b5fd8842e4a9c43efb9d2553de6e6be7c1fe08020616f19294667063b33f71"
+        },
+        {
+          "seed": 368516,
+          "sha256": "78d06f19116b260974eaf63fe45b806b8519a86cac58a17c5d17bf0b0ee812fb"
+        },
+        {
+          "seed": 376435,
+          "sha256": "a626a13b222174e2ea9d6ff08cdec3377781c22ad9179494ea299735cfc4e651"
+        },
+        {
+          "seed": 384354,
+          "sha256": "60d9698658d0f74f546c88ef0460835895b67a575eaeff868133235daa61ab4f"
+        },
+        {
+          "seed": 392273,
+          "sha256": "a9854c228c84b784bc2cdfa7a72b893b268d40f5d247bde284d89481ac399720"
+        }
+      ]
+    },
+    "stock-v2": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000&soccerFraming=2",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 9846,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 518,
+            "draw": 353
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 6,
+            "far": 1,
+            "hidden": 13,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 38524,
+          "drawCalls": 62,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 518,
+            "draw": 353
+          },
+          "geometries": 184,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.26660000000000583,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 9,
+          "fallbackCount": 13,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588111841935142,
+              "lod": 1
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.31532381064071746,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.8437096086306768,
+              "lod": 0
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.3936708633858226,
+              "lod": 1
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.0207205880540982,
+              "lod": 1
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7100725994579056,
+              "lod": 2
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.3297337120026207,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.4315200541318878,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.8118589415871726,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7479217902039705,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -3.1503894957122425,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.280973288185069,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.2978830449591163,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.8535009795548718,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.5536060347211023,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.2880916740349213,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -2.587986618868691,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.5246860178213357,
+              "lod": 1
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.7925778735981771,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.29820126176737843,
+              "y": 0.016211358102997824,
+              "depth": 16.145
+            },
+            "controlled": {
+              "x": -0.33558939238338514,
+              "y": 0,
+              "depth": 16.2
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 4247.276628566596,
+            "height": 488.1162493614249
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      }
+    },
+    "previous": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000&labProfile=previous",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 7388,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 978,
+            "draw": 791
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 5,
+            "far": 4,
+            "hidden": 11,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 38129,
+          "drawCalls": 63,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 978,
+            "draw": 791
+          },
+          "geometries": 184,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.2666999999999971,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 11,
+          "fallbackCount": 11,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588110042126788,
+              "lod": 1
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.315306491932984,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8437136774462164,
+              "lod": 1
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.3936682077435616,
+              "lod": 2
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.0207101855558212,
+              "lod": 2
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.710074688908241,
+              "lod": 2
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.3297301150308392,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.4315179646815523,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8118625385589544,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.7479244458462317,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -3.1504102562396277,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.280968969369006,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.2978789761435767,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.8535051931747728,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.5535916016244642,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2880874604150203,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -2.5880010519653287,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.5246850092186799,
+              "lod": 1
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.7925423311835594,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.14247885127875354,
+              "y": -0.01720995169973732,
+              "depth": 0.9916312775868402
+            },
+            "controlled": {
+              "x": -0.16937085192349546,
+              "y": -0.029323286392696785,
+              "depth": 0.9916476960801156
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 6703.338723990004,
+            "height": 734.832990323054
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      },
+      "shots": [
+        {
+          "frame": "opening",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 7.22,
+          "ballVisible": true,
+          "ballX": 361.87,
+          "ballY": 198.36,
+          "activePx": 39.87,
+          "activeVisible": true,
+          "keeperPx": 53.74,
+          "keeperVisible": false,
+          "goalCorners": 0,
+          "goalOpeningPx": 358.11,
+          "grassPct": 33.17,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            2.57,
+            9.17,
+            20.99
+          ],
+          "image": "opening-previous.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "attack",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 7.07,
+          "ballVisible": true,
+          "ballX": 359.1,
+          "ballY": 198.29,
+          "activePx": 39.05,
+          "activeVisible": true,
+          "keeperPx": 34.9,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 91.84,
+          "grassPct": 28.83,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            37.99,
+            9.36,
+            24.93
+          ],
+          "image": "attack-previous.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "shot",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 6.91,
+          "ballVisible": true,
+          "ballX": 290.53,
+          "ballY": 195.92,
+          "activePx": 38.78,
+          "activeVisible": true,
+          "keeperPx": 34.41,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 59.99,
+          "grassPct": 19.69,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            50.66,
+            10.05,
+            24.01
+          ],
+          "image": "shot-previous.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "defense",
+          "phase": "playing",
+          "team": 1,
+          "attackDir": 1,
+          "ballPx": 5.02,
+          "ballVisible": true,
+          "ballX": 366.29,
+          "ballY": 139.52,
+          "activePx": 29.94,
+          "activeVisible": true,
+          "keeperPx": 26.77,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 55.16,
+          "grassPct": 39.59,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            -35.73,
+            9.82,
+            35.18
+          ],
+          "image": "defense-previous.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "goal",
+          "phase": "goal",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 6.78,
+          "ballVisible": true,
+          "ballX": 458.15,
+          "ballY": 179.84,
+          "activePx": 40.05,
+          "activeVisible": true,
+          "keeperPx": 35.1,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 58.99,
+          "grassPct": 19.17,
+          "ballScale": 1.4,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            51.24,
+            9.53,
+            23.64
+          ],
+          "image": "goal-previous.jpg",
+          "score": [
+            1,
+            0
+          ]
+        }
+      ],
+      "trace": []
+    },
+    "near": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000&soccerFraming=2",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 7412,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 651,
+            "draw": 439
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 5,
+            "far": 2,
+            "hidden": 13,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 37299,
+          "drawCalls": 61,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 651,
+            "draw": 439
+          },
+          "geometries": 185,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.2666999999999971,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 9,
+          "fallbackCount": 13,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588110042126788,
+              "lod": 0
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.315306491932984,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8437136774462164,
+              "lod": 0
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.3936682077435616,
+              "lod": 1
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.0207101855558212,
+              "lod": 1
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.710074688908241,
+              "lod": 1
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.3297301150308392,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.4315179646815523,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -1.8118625385589544,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.7479244458462317,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -3.1504102562396277,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.280968969369006,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -1.2978789761435767,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": 1.8535051931747728,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.5535916016244642,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": 1.2880874604150203,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "turn_left",
+              "yaw": -2.5880010519653287,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.5246850092186799,
+              "lod": 0
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "turn_right",
+              "yaw": -0.7925423311835594,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.12484987216985896,
+              "y": -0.08167906017440066,
+              "depth": 0.9873860323960214
+            },
+            "controlled": {
+              "x": -0.1646046205778768,
+              "y": -0.09756581850656974,
+              "depth": 0.9874377527786609
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 4418.262373942277,
+            "height": 596.4540824192302
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      },
+      "shots": [
+        {
+          "frame": "opening",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 369.31,
+          "ballY": 210.93,
+          "activePx": 54.23,
+          "activeVisible": true,
+          "keeperPx": 131.81,
+          "keeperVisible": false,
+          "goalCorners": 0,
+          "goalOpeningPx": 738.37,
+          "grassPct": 15.58,
+          "ballScale": 1.44,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            1.51,
+            9.1,
+            12.51
+          ],
+          "image": "opening-near.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "attack",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 348.09,
+          "ballY": 212.31,
+          "activePx": 37.98,
+          "activeVisible": true,
+          "keeperPx": 36.47,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 114.71,
+          "grassPct": 22.89,
+          "ballScale": 2.02,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            38.23,
+            12.78,
+            21.04
+          ],
+          "image": "attack-near.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "shot",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 465.66,
+          "ballY": 210.72,
+          "activePx": 51.04,
+          "activeVisible": true,
+          "keeperPx": 48.15,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 154.75,
+          "grassPct": 13.41,
+          "ballScale": 1.49,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            43.5,
+            9.99,
+            15.01
+          ],
+          "image": "shot-near.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "defense",
+          "phase": "playing",
+          "team": 1,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 554.22,
+          "ballY": 214.23,
+          "activePx": 49.63,
+          "activeVisible": true,
+          "keeperPx": 44.48,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 123.57,
+          "grassPct": 13.95,
+          "ballScale": 1.61,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            -43.42,
+            10.3,
+            17.6
+          ],
+          "image": "defense-near.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "defense",
+          "phase": "playing",
+          "team": 1,
+          "attackDir": -1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 554.22,
+          "ballY": 214.23,
+          "activePx": 49.63,
+          "activeVisible": true,
+          "keeperPx": 44.48,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 123.57,
+          "grassPct": 13.95,
+          "ballScale": 1.61,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            43.42,
+            10.3,
+            -17.6
+          ],
+          "image": "defense-mirrored.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "goal",
+          "phase": "goal",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 720.01,
+          "ballY": 174.64,
+          "activePx": 50.62,
+          "activeVisible": true,
+          "keeperPx": 47.36,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 154.32,
+          "grassPct": 10.8,
+          "ballScale": 1.57,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            43.5,
+            10.09,
+            14.94
+          ],
+          "image": "goal-near.jpg",
+          "score": [
+            1,
+            0
+          ]
+        }
+      ],
+      "trace": []
+    },
+    "wide": {
+      "query": "?dev=1&soccerTier=2&autoIdleMs=86400000&soccerFraming=2&labProfile=wide",
+      "runtime": {
+        "report": {
+          "characters": "design-glb-v2",
+          "characterError": null,
+          "athleteError": null,
+          "sceneError": "Assignment to constant variable.",
+          "ms": 5680,
+          "characterSet": "athlete",
+          "v5Fallback": null,
+          "assetStatus": "ready",
+          "scene": "fallback",
+          "sceneFailure": "Assignment to constant variable.",
+          "quality": 2,
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "warmup": {
+            "programs": 38,
+            "ms": 499,
+            "draw": 349
+          },
+          "webgl2": true
+        },
+        "director": {
+          "enabled": false
+        },
+        "wasm": "undefined",
+        "viewport": [
+          844,
+          390,
+          1
+        ],
+        "metrics": {
+          "referee": {
+            "clip": "jog",
+            "calls": 0,
+            "triangles": 1227,
+            "x": -0.23,
+            "z": -12,
+            "speed": 0.93
+          },
+          "full": {
+            "full": 2,
+            "middle": 7,
+            "far": 2,
+            "hidden": 11,
+            "camera": {
+              "x": 3.79,
+              "z": 0,
+              "distance": 16.2,
+              "zoom": 16.2
+            }
+          },
+          "v24": {
+            "flags": {
+              "pitchAssets": true,
+              "clipsV13": true,
+              "fxV1": true,
+              "crowd3d": "budget",
+              "bodyV2": true
+            },
+            "pitch": {
+              "status": "ready",
+              "failure": null,
+              "lines": "kit",
+              "linesReason": "match",
+              "worstLineMetres": 0,
+              "triangles": 2222,
+              "drawCalls": 4,
+              "source": "assets/soccer-v24/pitch",
+              "v8PartsHidden": null,
+              "gameLinesHidden": true
+            },
+            "fx": {
+              "status": "ready",
+              "failure": null,
+              "active": 1,
+              "counts": {},
+              "ring": true,
+              "trail": false
+            },
+            "crowd": {
+              "mode": "budget",
+              "status": "no-stadium",
+              "error": null,
+              "fans": 0,
+              "seats": 327,
+              "hiddenCards": 0,
+              "side": 1,
+              "limit": null,
+              "measured": null,
+              "frames": 0,
+              "shed": 0,
+              "room": null,
+              "on": false,
+              "triangles": 0,
+              "draws": 0,
+              "submitted": null,
+              "files": 0
+            }
+          },
+          "v8": {
+            "status": "fallback",
+            "error": "Failed to fetch",
+            "ms": null,
+            "lod": null,
+            "roofCutaway": null,
+            "parts": null,
+            "triangles": null
+          },
+          "triangles": 40391,
+          "drawCalls": 65,
+          "programs": 40,
+          "warmup": {
+            "programs": 38,
+            "ms": 499,
+            "draw": 349
+          },
+          "geometries": 185,
+          "textures": 110,
+          "quality": 2,
+          "pixelRatio": 0.85,
+          "crowdCount": 10,
+          "shadows": true,
+          "lighting": {
+            "sunShadows": false,
+            "shadowSize": 0,
+            "quality": 2
+          },
+          "turf": {
+            "turfStatus": "ready",
+            "turfMaps": 2,
+            "turfSet": "v4"
+          },
+          "turfSet": "v4",
+          "stadium": "The Island Ground",
+          "designScene": {
+            "status": "fallback",
+            "failure": "Assignment to constant variable.",
+            "source": "design/models2/soccer-stadium",
+            "goals": "v5",
+            "ballDiameterMetres": 0.22,
+            "seatDetail": "full",
+            "seatLod": null,
+            "models": 0,
+            "textures": 0,
+            "triangles": 0,
+            "drawCalls": 0,
+            "residentTriangles": 0
+          },
+          "effects": {
+            "impactCues": 0,
+            "flightRibbon": false,
+            "scuffs": 0
+          },
+          "designVfx": {
+            "status": "ready",
+            "active": 0,
+            "residentAtlases": 3,
+            "residentBytes": 3145728
+          },
+          "replay": {
+            "active": false,
+            "recordedSamples": 2,
+            "historySeconds": 0.25,
+            "bufferBytes": 277400,
+            "starts": 0,
+            "reason": "resize",
+            "elapsed": 0,
+            "duration": 0,
+            "sourcePath": null,
+            "sourcePathSeconds": 0,
+            "recordingOffset": 0
+          },
+          "show": {
+            "phase": "live",
+            "hold": false,
+            "elapsed": 0.2666000000000004,
+            "starts": 0,
+            "shorts": 0,
+            "reason": "idle",
+            "cast": null,
+            "wall": null,
+            "cuts": null,
+            "owned": false,
+            "mood": {
+              "cheer": 0,
+              "groan": 0,
+              "excitement": 0
+            },
+            "holdSeconds": 0,
+            "recording": {
+              "seconds": 0.25,
+              "samples": 2
+            }
+          },
+          "assetStatus": "ready",
+          "assetStats": {
+            "fullLod": {
+              "source": "codex-athlete-lod-v1",
+              "error": null,
+              "triangles": [
+                5644,
+                1499,
+                374
+              ]
+            },
+            "kind": "athlete-body-v2",
+            "characterSet": "athlete",
+            "bodyVersion": "v2",
+            "bodyV2Fallback": null,
+            "source": "assets/soccer-v24/body",
+            "triangles": 5672.363636363636,
+            "eightCharacterTriangles": 124792,
+            "economyCharacterTriangles": 1501.5454545454545,
+            "mobileCharacterTriangles": 374,
+            "meshes": 1,
+            "lod": 1,
+            "lodCount": 1,
+            "independentSkeletons": true,
+            "clips": [
+              "idle",
+              "run",
+              "decelerate",
+              "turn_left",
+              "turn_right",
+              "kick",
+              "catch",
+              "celebrate",
+              "fall",
+              "recover",
+              "pass_short",
+              "pass_long",
+              "kick_power",
+              "dribble_run",
+              "slide_straight",
+              "slide_straight_recover",
+              "slide_lateral",
+              "slide_lateral_recover",
+              "slide_fast",
+              "slide_fast_recover",
+              "defensive_jockey",
+              "slide_miss",
+              "throwIn",
+              "corner",
+              "goalKick",
+              "keeperThrow",
+              "keeperPunt",
+              "slide-straight",
+              "slide-straight-miss",
+              "slide-lateral",
+              "slide-lateral-miss",
+              "slide-fast",
+              "slide-fast-miss",
+              "run_1",
+              "run_2",
+              "run_3",
+              "run_4",
+              "run_5",
+              "sprint",
+              "celebrate_arms_up",
+              "celebrate_fist_pump",
+              "celebrate_victory_leap",
+              "celebrate_aeroplane",
+              "keeper_dive_left",
+              "keeper_dive_right",
+              "keeper_dive_high",
+              "keeper_catch",
+              "v8_pass_short",
+              "v8_pass_long",
+              "v8_pass_loft",
+              "v8_shot",
+              "v8_keeper_ready",
+              "v8_keeper_dive_low_left",
+              "v8_keeper_dive_low_center",
+              "v8_keeper_dive_low_right",
+              "v8_keeper_dive_middle_left",
+              "v8_keeper_dive_middle_center",
+              "v8_keeper_dive_middle_right",
+              "v8_keeper_dive_high_left",
+              "v8_keeper_dive_high_center",
+              "v8_keeper_dive_high_right",
+              "v8_receive_chest",
+              "v8_first_touch_moving",
+              "v8_slide",
+              "v9_run",
+              "v9_sprint",
+              "v9_idle_relaxed",
+              "v9_idle_scan",
+              "v9_idle_weight_shift",
+              "v9_walk",
+              "v9_jog",
+              "v9_run_brake",
+              "v9_running_pass",
+              "v9_long_shot",
+              "v9_goalkeeper_ready",
+              "v9_goalkeeper_catch_high",
+              "v9_goalkeeper_catch_low",
+              "v9_celebrate_hop",
+              "v9_celebrate_clap",
+              "v9_celebrate_pump",
+              "v9_celebrate_turn",
+              "v9_slide_miss",
+              "v9_quick_getup",
+              "v9_goalkeeper_getup",
+              "v10_cut_180_left",
+              "v10_cut_180_right",
+              "v10_first_touch_chest_standing_quick",
+              "v10_first_touch_chest_running_quick",
+              "v10_first_touch_thigh_standing_quick",
+              "v10_first_touch_thigh_running_quick",
+              "v10_first_touch_inside_standing_quick",
+              "v10_first_touch_inside_running_quick",
+              "v10_first_touch_outside_standing_quick",
+              "v10_first_touch_outside_running_quick",
+              "v10_goalkeeper_hand_roll",
+              "v10_goalkeeper_short_foot_pass",
+              "v10_goalkeeper_long_goal_kick",
+              "v10_ball_spin_left",
+              "v10_shield_pressure_left",
+              "v10_close_jockey_left",
+              "v10_ball_spin_right",
+              "v10_shield_pressure_right",
+              "v10_close_jockey_right",
+              "v10_idle_relaxed",
+              "v10_idle_scan",
+              "v10_idle_weight_shift",
+              "v10_run",
+              "v11_keeper_dive_left",
+              "v11_keeper_dive_right",
+              "v22_header_stand_goal",
+              "v22_header_jump_goal",
+              "v22_header_jump_left",
+              "v22_header_jump_right",
+              "v22_header_clear",
+              "v22_header_dive",
+              "v22_keeper_after_goal",
+              "v22_disappointed",
+              "v24_goal_kick",
+              "v24_keeper_throw",
+              "v24_throw_in",
+              "v24_slide_tackle",
+              "v24_lob_pass",
+              "v24_chest_control",
+              "v241_slide",
+              "v241_stumble",
+              "v241_fall_foul",
+              "v241_keeper_dive_low_left",
+              "v241_keeper_dive_mid_left",
+              "v241_keeper_dive_high_left",
+              "v241_keeper_dive_low_right",
+              "v241_keeper_dive_mid_right",
+              "v241_keeper_dive_high_right",
+              "v241_volley_right",
+              "v241_volley_left",
+              "v241_scissor",
+              "v241_idle_relaxed",
+              "v241_idle_weight_shift",
+              "v241_idle_scan",
+              "v241_walk",
+              "v241_power_landing",
+              "v241_inside_curve",
+              "v241_outside_kick",
+              "v241_placed_kick",
+              "v241_weak_foot",
+              "v241_chip",
+              "v241_running_kick",
+              "v241_short_inside_pass",
+              "v241_long_pass",
+              "v241_through_pass",
+              "v241_lift_pass",
+              "v241_wing_cross"
+            ],
+            "retarget": "calibrated-world-basis",
+            "floor": "baked-at-load",
+            "referenceRootMotion": false,
+            "heightMetres": 1.8
+          },
+          "restartAttachment": null,
+          "restartStrike": null,
+          "ballPosition": {
+            "x": 0,
+            "y": 0.11,
+            "z": 0
+          },
+          "kit": "03",
+          "modelCount": 11,
+          "fallbackCount": 11,
+          "shirtNumbers": [
+            9,
+            8,
+            1,
+            9,
+            8,
+            1,
+            7,
+            7,
+            4,
+            4,
+            5,
+            5,
+            11,
+            11,
+            6,
+            6,
+            3,
+            3,
+            2,
+            2,
+            10,
+            10
+          ],
+          "appearances": {
+            "skin": [
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5",
+              "#a76c4d",
+              "#6c4738",
+              "#efba91",
+              "#c99168",
+              "#875a43",
+              "#dca17b",
+              "#b47c59",
+              "#f4c9a5"
+            ],
+            "hair": [
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a",
+              "#97613b",
+              "#29202a",
+              "#382921",
+              "#bd8349",
+              "#171b23",
+              "#78442c",
+              "#d4ac66",
+              "#51352a"
+            ],
+            "socks": [
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba",
+              "#ebe8d9",
+              "#638b9a",
+              "#fff5db",
+              "#273d63",
+              "#d5e4ee",
+              "#f5d99c",
+              "#b9d7e0",
+              "#efc7ba"
+            ]
+          },
+          "aimVisible": false,
+          "aimColor": "9bffbe",
+          "crowd3D": true,
+          "animations": [
+            "idle",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "idle",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "run",
+            "sprint",
+            "run"
+          ],
+          "poses": [
+            {
+              "id": 0,
+              "mode": "idle",
+              "clip": "v241_idle_relaxed",
+              "yaw": 1.5707963267948966,
+              "lod": 0
+            },
+            {
+              "id": 1,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.5588111841935142,
+              "lod": 1
+            },
+            {
+              "id": 2,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": 1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 3,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.3153238106407177,
+              "lod": 1
+            },
+            {
+              "id": 4,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.8437096086306768,
+              "lod": 1
+            },
+            {
+              "id": 5,
+              "mode": "idle",
+              "clip": "v9_goalkeeper_ready",
+              "yaw": -1.5707963267948966,
+              "lod": 2
+            },
+            {
+              "id": 6,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.3936708633858226,
+              "lod": 1
+            },
+            {
+              "id": 7,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.0207205880540982,
+              "lod": 1
+            },
+            {
+              "id": 8,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7100725994579056,
+              "lod": 2
+            },
+            {
+              "id": 9,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.3297337120026207,
+              "lod": 1
+            },
+            {
+              "id": 10,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.4315200541318878,
+              "lod": 1
+            },
+            {
+              "id": 11,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.8118589415871726,
+              "lod": 1
+            },
+            {
+              "id": 12,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.7479217902039705,
+              "lod": 0
+            },
+            {
+              "id": 13,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -3.1503894957122416,
+              "lod": 0
+            },
+            {
+              "id": 14,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.280973288185069,
+              "lod": 1
+            },
+            {
+              "id": 15,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -1.2978830449591163,
+              "lod": 1
+            },
+            {
+              "id": 16,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.8535009795548718,
+              "lod": 2
+            },
+            {
+              "id": 17,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.5536060347211023,
+              "lod": 2
+            },
+            {
+              "id": 18,
+              "mode": "run",
+              "clip": "v9_sprint",
+              "yaw": 1.2880916740349213,
+              "lod": 1
+            },
+            {
+              "id": 19,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -2.587986618868691,
+              "lod": 1
+            },
+            {
+              "id": 20,
+              "mode": "sprint",
+              "clip": "v9_sprint",
+              "yaw": 1.524686017821336,
+              "lod": 1
+            },
+            {
+              "id": 21,
+              "mode": "run",
+              "clip": "v9_jog",
+              "yaw": -0.7925778735981787,
+              "lod": 0
+            }
+          ],
+          "landingVisible": false,
+          "arcDots": 0,
+          "framing": {
+            "ball": {
+              "x": -0.0876901791828959,
+              "y": -0.05736851225958143,
+              "depth": 0.9912537971405608
+            },
+            "controlled": {
+              "x": -0.11574963902464494,
+              "y": -0.0686080878752519,
+              "depth": 0.9912793419229863
+            },
+            "camera": {
+              "x": 3.7922000000000002,
+              "z": 0,
+              "zoom": 16.2,
+              "direction": 1,
+              "distance": 16.2
+            },
+            "elevationDegrees": 30
+          },
+          "pitchBounds": {
+            "width": 9059.976336886302,
+            "height": 1490.6738436182845
+          },
+          "width": 844,
+          "height": 390
+        }
+      },
+      "audit": {
+        "external": [],
+        "wasmBlocked": [
+          "/workout/island/vendor/draco/draco_decoder.wasm",
+          "/workout/island/vendor/draco/draco_decoder.wasm"
+        ],
+        "httpErrors": [],
+        "pageErrors": []
+      },
+      "shots": [
+        {
+          "frame": "opening",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 384.99,
+          "ballY": 206.19,
+          "activePx": 37.55,
+          "activeVisible": true,
+          "keeperPx": 69.27,
+          "keeperVisible": false,
+          "goalCorners": 0,
+          "goalOpeningPx": 365.41,
+          "grassPct": 29.38,
+          "ballScale": 2.05,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            1.51,
+            12.75,
+            17.91
+          ],
+          "image": "opening-wide.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "attack",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 346.41,
+          "ballY": 212.78,
+          "activePx": 36.58,
+          "activeVisible": true,
+          "keeperPx": 35.09,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 109.2,
+          "grassPct": 24.75,
+          "ballScale": 2.09,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            38.41,
+            13.26,
+            21.66
+          ],
+          "image": "attack-wide.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "shot",
+          "phase": "playing",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 454.87,
+          "ballY": 205.99,
+          "activePx": 38.29,
+          "activeVisible": true,
+          "keeperPx": 36.44,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 109.76,
+          "grassPct": 20.11,
+          "ballScale": 1.98,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            43.5,
+            12.89,
+            19.37
+          ],
+          "image": "shot-wide.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "defense",
+          "phase": "playing",
+          "team": 1,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 524.01,
+          "ballY": 210.23,
+          "activePx": 38.99,
+          "activeVisible": true,
+          "keeperPx": 35.69,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 96.78,
+          "grassPct": 20.11,
+          "ballScale": 2.02,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            -43.28,
+            12.75,
+            21.23
+          ],
+          "image": "defense-wide.jpg",
+          "score": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": "goal",
+          "phase": "goal",
+          "team": 0,
+          "attackDir": 1,
+          "ballPx": 11,
+          "ballVisible": true,
+          "ballX": 651.57,
+          "ballY": 178.56,
+          "activePx": 38.45,
+          "activeVisible": true,
+          "keeperPx": 36.34,
+          "keeperVisible": true,
+          "goalCorners": 4,
+          "goalOpeningPx": 111.18,
+          "grassPct": 16.8,
+          "ballScale": 2.04,
+          "pitch": [
+            105,
+            68
+          ],
+          "viewport": [
+            0,
+            0,
+            844,
+            390
+          ],
+          "camera": [
+            43.5,
+            12.88,
+            19.13
+          ],
+          "image": "goal-wide.jpg",
+          "score": [
+            1,
+            0
+          ]
+        }
+      ],
+      "trace": []
+    }
+  },
+  "previousSha256": "61da1d33051c1672517b2fdf1b9d2695c3cfa83928d14ae5ba984957b7ffd4b0",
+  "hash": "0259b84eb6a17042417245005d1d66173fcb4dfdd6098c620dcc1f1ca9dbd00c"
+}

@@ -2,7 +2,7 @@
 // 127.0.0.1. Copied from tools/v25-14-browser.mjs (same servers and fingerprint): `main` serves every file this tree changed from origin/main,
 // `branch` serves this tree.
 //
-//   node workout/island/tools/v25-15-browser.mjs [--only cityoff,league,boar,readable,fire,autoq] [--out DIR] [--chrome PATH]
+//   node workout/island/tools/v25-15-browser.mjs [--only cityoff,league,boar,readable,fire,autoq,framing] [--out DIR] [--chrome PATH]
 //
 // cityoff   main vs this tree without a flag: modal-root and body structure in the city, the games menu, an open game and back; the save.
 // league    ?simpleCity=1&simpleCityV2=1 with the racing league on: the race card starts the league's next race, a finished league race
@@ -12,6 +12,7 @@
 //           14 px and targets under 48 px counted on each screen; without a flag the structure equals main.
 // fire      the real fire-v24-scene with ?gaitV2=0 and ?gaitV2=1 (tools/fire-ground-v25-15.html): fall, hover and penetration of the friend.
 // autoq     ?autoQuality=1 against no flag in the city: the renderer's pixel ratio and the frame times over time.
+// framing   ?soccerFraming=2 against no flag in a soccer match: player and ball size on screen, goal posts near the goal, the cues.
 import {createServer} from 'node:http';
 import {readFile, stat, mkdir, writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -380,6 +381,43 @@ if (only.includes('autoq')) {
   check(bag, 'onFloor', bag['on-dsf1'].series.every(x => x.dpr >= .75), dprs('on-dsf1'));
   check(bag, 'renderQWins', bag.renderQ.moduleRequests.length === 0 && bag.renderQ.series.every(x => x.level === null), {requests: bag.renderQ.moduleRequests, dprs: dprs('renderQ')});
   check(bag, 'noPageErrors', Object.values(bag).every(v => !v.errors?.length));
+}
+
+// ---- framing: ?soccerFraming=2 (design/soccer-framing-v2, the release-37 delivery) in the soccer view -----------------------------
+if (only.includes('framing')) {
+  const bag = report.framing = {};
+  const MEASURE = `(() => { const g = window.__island.games.current, v = g?.session?.debug?.view, m = g?.session?.debug?.model; if (!v || !m) return null; const s = m.snapshot(), W = innerWidth, H = innerHeight;
+    const cfg = window.__island.data.config.minigames.soccer, r = cfg.physics?.ballRadius ?? .11, b = s.ball, p = s.players[s.controlled], hx = cfg.pitch.length / 2, gw = cfg.pitch.goalWidth / 2;
+    const ball = root => { const a = v.screenPoint(b.x, (b.y || 0) + r, b.z), c = v.screenPoint(b.x, (b.y || 0) - r, b.z); return Math.abs(a.y - c.y); };
+    const ballRoot = v.scene.getObjectByName('soccer-ball-root'), feet = v.screenPoint(p.x, 0, p.z), head = v.screenPoint(p.x, 1.8, p.z), ballAt = v.screenPoint(b.x, b.y || 0, b.z);
+    const team = s.ball.owner != null ? s.players[s.ball.owner].team : s.ball.lastTeam ?? 0, end = s.attackDir * (team === 1 ? -1 : 1);
+    const posts = [-gw, gw].map(z => v.screenPoint(end * hx, cfg.pitch.goalHeight, z)), inside = q => q.front && q.x >= 0 && q.x <= W && q.y >= 0 && q.y <= H;
+    return {t: s.time ?? null, phase: s.phase, ballPx: +(ball() * (ballRoot?.scale.x ?? 1) / (window.__v2515BallScale ??= ballRoot?.scale.x ?? 1)).toFixed(2), ballScale: +(ballRoot?.scale.x ?? 0).toFixed(3),
+      playerPx: +Math.abs(feet.y - head.y).toFixed(1), ballOnScreen: inside(ballAt), playerOnScreen: inside(feet) && inside(head), goalPosts: posts.filter(inside).length, ballGoalGap: +Math.abs(end * hx - b.x).toFixed(1),
+      cues: Boolean(document.querySelector('canvas.soccer-framing-v2-cues')), replaying: g.session.debug.view.replaying}; })()`;
+  for (const [label, server, query] of [['main', 'main', ''], ['off', 'branch', ''], ['framing2', 'branch', '&soccerFraming=2'], ['framing2+director', 'branch', '&soccerFraming=2&cameraDirector=1']]) {
+    const t = await open(servers[server], '&soccerTier=2' + query, {seeded: true});
+    const {page} = t;
+    await page.evaluate(() => { const {engine, games} = window.__island; if (!engine.state.instructionsSeen.includes('soccer')) engine.state.instructionsSeen.push('soccer'); games.launch('soccer', undefined, 1, undefined, {attempts: 0, lite: false, howToDone: true}); });
+    await page.waitForSelector('.game-screen[data-game="soccer"]', {timeout: 60000});
+    await waitActive(page);
+    await page.waitForFunction(() => window.__island.games.current?.session?.ready, null, {timeout: 300000, polling: 1000});
+    await page.waitForTimeout(4000);
+    const rows = [];
+    for (let i = 0; i < 40; i++) { const r = await page.evaluate(MEASURE); if (r) rows.push(r); if (i === 6) await shoot(page, 'framing-' + label); await page.waitForTimeout(1000); }
+    const director = await page.evaluate(() => window.__island.games.current?.session?.debug?.view?.director);
+    const fps = await page.evaluate(() => window.__island.games.current?.session?.debug?.view?.metrics?.()?.fps ?? null);
+    const med = a => { const x = [...a].sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : null; };
+    bag[label] = {samples: rows.length, playerPxMedian: med(rows.map(r => r.playerPx)), ballPxMedian: med(rows.map(r => r.ballPx)), ballScale: [...new Set(rows.map(r => r.ballScale))].slice(0, 8),
+      ballOnScreen: rows.filter(r => r.ballOnScreen).length, playerOnScreen: rows.filter(r => r.playerOnScreen).length, nearGoal: rows.filter(r => r.ballGoalGap <= 23).length,
+      bothPostsNearGoal: rows.filter(r => r.ballGoalGap <= 23 && r.goalPosts === 2).length, cues: rows.some(r => r.cues), director: director?.enabled ?? director, errors: t.run.errors};
+    console.log('framing', label, JSON.stringify(bag[label]));
+    await t.context.close();
+  }
+  check(bag, 'offNoCues', !bag.off.cues && !bag.main.cues);
+  check(bag, 'framingCuesOn', bag.framing2.cues && bag['framing2+director'].cues);
+  check(bag, 'framingPreferredOverDirector', bag['framing2+director'].director === false, bag['framing2+director'].director);
+  check(bag, 'noPageErrors', Object.values(bag).every(v => !v.errors?.length), Object.fromEntries(Object.entries(bag).map(([k, v]) => [k, v.errors])));
 }
 
 await browser.close();
