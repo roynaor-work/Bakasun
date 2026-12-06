@@ -4299,5 +4299,26 @@
     "framing2+director": []
    }
   }
+ },
+ "cityoff": {
+  "sameStructure:city": true,
+  "sameStructure:menu": true,
+  "sameStructure:game-open": true,
+  "sameStructure:back": true,
+  "sameSave": true,
+  "noSimpleCityRequestsOff": {
+   "ok": true,
+   "detail": []
+  },
+  "kitsV2ModulesLoadedOff": [
+   "minigames/kits-v2.mjs",
+   "minigames/kits-v2/resolve-kits.mjs",
+   "minigames/kits-v2/teams.mjs",
+   "minigames/kits-v2/colors.mjs"
+  ],
+  "errors": {
+   "main": [],
+   "off": []
+  }
  }
 }

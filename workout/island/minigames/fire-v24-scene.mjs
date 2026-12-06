@@ -5,16 +5,16 @@
  * shapes in the same palette (listed in the report as a Codex task). Everything here is drawing only: the model decides. */
 import * as T from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
-import {fitModel} from '../view/local-models.mjs?v=island-v2-20261107-38';
-import {createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-38';
-import {ROOMS,V24_TUNING,FLOOR_ASSET_PATH} from './fire-v24.mjs?v=island-v2-20261107-38';
-import {ROOM_HEIGHT,ROOM_WIDTH,ROOM_DEPTH,smokeLine} from './fire-v24-interior.mjs?v=island-v2-20261107-38';
-import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-38';
-import {createRescuePlayback} from './fire-levels-rescue-scene.mjs?v=island-v2-20261107-38';
-import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-38';
-import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-38';
+import {fitModel} from '../view/local-models.mjs?v=island-v2-20261107-39';
+import {createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-39';
+import {ROOMS,V24_TUNING,FLOOR_ASSET_PATH} from './fire-v24.mjs?v=island-v2-20261107-39';
+import {ROOM_HEIGHT,ROOM_WIDTH,ROOM_DEPTH,smokeLine} from './fire-v24-interior.mjs?v=island-v2-20261107-39';
+import {rescueAssetRoot} from './fire-levels-rescue.mjs?v=island-v2-20261107-39';
+import {createRescuePlayback} from './fire-levels-rescue-scene.mjs?v=island-v2-20261107-39';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-39';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-39';
 
-const VERSION='island-v2-20261107-38';
+const VERSION='island-v2-20261107-39';
 const url=(path)=>new URL(path+'?v='+VERSION,import.meta.url).href;
 export const V24_ASSETS=Object.freeze({
   rooms:'../assets/fire-v24/rooms/',friends:'../assets/fire-v24/friends/',fx:'../assets/fire-v23/fx/',firefighter:'../assets/models/firefighter-rigged-512.glb',

@@ -1,6 +1,6 @@
 import { polishSimpleCityMap, planSimpleRace, showSimpleCityV2Result, watchSimpleBoarResult } from '../city-v2.mjs';
 import { outcome } from './fixtures.mjs';
-import { loadState } from '../../../ui/load-rescue.mjs?v=island-v2-20261107-38';
+import { loadState } from '../../../ui/load-rescue.mjs?v=island-v2-20261107-39';
 
 export async function prepare(withLayer) {
   const { games, engine } = window.__island;

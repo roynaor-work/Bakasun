@@ -49,9 +49,10 @@ test('the views create the director only behind the flag, skip the camera kick a
   assert.match(hoops, /else if\(director&&!state\.replay\)\{if\(state\.snap\)\{director\.reset\(\);state\.snap=false;\}director\.apply\(camera,s,dt,ball\.position\);directed=true;\}/);
   assert.match(hoops, /if\(!state\.override&&!directed\)\{if\(!state\.replay\)camera\.fov\+=feedback\.fov;/);
   assert.match(hoops, /if\(!director&&!vfx\.reducedMotion&&state\.landscape&&\(V\.mode\|\|'broadcast'\)==='broadcast'&&!state\.replay\)\{/);
-  assert.match(soccer, /const director=cameraDirectorEnabled\(globalThis\.location\?\.search\|\|''\)\?createDirectorCamera\(\{sport:'soccer',/);
-  assert.match(soccer, /camera\.updateMatrixWorld\(\);if\(director\)director\.apply\(camera,s,dt,null\);if\(poseFocus!==null\)/);
-  assert.match(soccer, /const ballProjection=director\?projectDrawn\(s\.ball\):projectSoccerPoint\(/);
+  // v25.15: with ?soccerFraming=2 the framing camera is preferred in soccer (soccer-framing-v2 INTEGRATION.md), so the director line may carry its gate
+  assert.match(soccer, /const director=(?:!framingV2On&&)?cameraDirectorEnabled\(globalThis\.location\?\.search\|\|''\)\?createDirectorCamera\(\{sport:'soccer',/);
+  assert.match(soccer, /camera\.updateMatrixWorld\(\);if\(director\)director\.apply\(camera,s,dt,null\);(?:if\(framingV2\)framed=framingV2\.apply\(camera,s,dt\);)?if\(poseFocus!==null\)/);
+  assert.match(soccer, /const (?:drawnProjection=director\|\|framed,)?ballProjection=(?:director|drawnProjection)\?projectDrawn\(s\.ball\):projectSoccerPoint\(/);
   for (const text of [hoops, soccer]) assert.doesNotMatch(text, /(?:from|import\()\s*['"][^'"]*design\//);
   const manifest = JSON.parse(await read('offline-manifest.json'));
   for (const file of ['minigames/camera-director.mjs', 'minigames/camera-director-geometry.mjs', 'minigames/camera-director-adapters.mjs', 'minigames/camera-director-wire.mjs']) {

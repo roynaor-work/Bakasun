@@ -1,6 +1,6 @@
-import {CITY_DEPARTMENTS,CITY_ZONES} from '../engine/city-management.mjs?v=island-v2-20261107-38';
-import {cityBlueprint,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-38';
-import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-38';
+import {CITY_DEPARTMENTS,CITY_ZONES} from '../engine/city-management.mjs?v=island-v2-20261107-39';
+import {cityBlueprint,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-39';
+import { kidUx, kidUxStyle } from '../kid-ux.mjs?v=island-v2-20261107-39';
 
 kidUxStyle('014', `
   .city-planning-overlay .city-mode button,.city-planning-overlay .city-tab{min-height:48px;font-size:14px}

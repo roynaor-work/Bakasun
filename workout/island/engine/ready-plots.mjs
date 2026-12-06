@@ -1,5 +1,5 @@
-import {cellsFor,validatePlacement} from './rules.mjs?v=island-v2-20261107-38';
-import {siteColor} from './city-sites.mjs?v=island-v2-20261107-38';
+import {cellsFor,validatePlacement} from './rules.mjs?v=island-v2-20261107-39';
+import {siteColor} from './city-sites.mjs?v=island-v2-20261107-39';
 
 const neighbors=[[1,0],[0,1],[-1,0],[0,-1]];
 const object=value=>value&&typeof value==='object'&&!Array.isArray(value);

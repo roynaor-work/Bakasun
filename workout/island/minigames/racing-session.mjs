@@ -1,24 +1,24 @@
-import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-38';
-import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-38';
-import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-38';
-import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-38';
-import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-38';
-import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-38';
-import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-38';
-import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-38';
-import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-38';
-import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-38';
-import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-38';
-import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-38';
-import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-38';
-import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-38';
+import {kidUx, kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-39';
+import {createRacing} from './racing-physics.mjs?v=island-v2-20261107-39';
+import {createRacingView} from './racing-view.mjs?v=island-v2-20261107-39';
+import {createRacingControls} from './racing-controls.mjs?v=island-v2-20261107-39';
+import {createRacingAudio} from './racing-audio.mjs?v=island-v2-20261107-39';
+import {bindAudioUnlock} from './racing-unlock.mjs?v=island-v2-20261107-39';
+import {racingV24Flags,v24PhysicsConfig,playerInput,pitAutoEnabled} from './racing-v24.mjs?v=island-v2-20261107-39';
+import {createPitUi} from './racing-pit-ui.mjs?v=island-v2-20261107-39';
+import {racingV244Flags,surfaceAt} from './racing-v24-4.mjs?v=island-v2-20261107-39';
+import {racingV245Flags,v245PhysicsConfig} from './racing-v24-5.mjs?v=island-v2-20261107-39';
+import {racingV246Flags} from './racing-v24-6.mjs?v=island-v2-20261107-39';
+import {racingV247Flags,v247PhysicsConfig} from './racing-v24-7.mjs?v=island-v2-20261107-39';
+import {racingV249Flags,v249PhysicsConfig,driftOn,driftInput,chipFor,chipForCard,chipForPit,CHIP} from './racing-v24-9.mjs?v=island-v2-20261107-39';
+import {racingV252Flags,v252PhysicsConfig,driftTipStep,DRAFT_CHIP,draftChipOn,CREDIT_LINE} from './racing-v25-2.mjs?v=island-v2-20261107-39';
 import {createRacingTower, towerEnabled} from './racing-tower.mjs';
-import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-38';
-import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-38';
-import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-38';
-import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-38';
-import {getRacingStage} from './racing-tracks.mjs?v=island-v2-20261107-38';
-import {adaptRacingStage} from './adaptive-ease.mjs?v=island-v2-20261107-38';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-39';
+import {createRacingSpeedometer} from './racing-speedometer.mjs?v=island-v2-20261107-39';
+import {createBroadcast, broadcastEnabled} from './racing-broadcast.mjs?v=island-v2-20261107-39';
+import {racingWallsOn, racingOffTrackOn, offTrackConfig} from './racing-offtrack.mjs?v=island-v2-20261107-39';
+import {getRacingStage} from './racing-tracks.mjs?v=island-v2-20261107-39';
+import {adaptRacingStage} from './adaptive-ease.mjs?v=island-v2-20261107-39';
 
 /** Finishing order of the whole grid and the car with the fastest lap, for the league result path only. */
 export function leagueOrder(cars){
@@ -46,8 +46,8 @@ export function runRacingSession(ctx){
  const abort=new AbortController();let audio;try{audio=createRacingAudio({samples:engineOn&&samplesOn,blowoff:v24.turbo==='v23',hiss:v24.hiss,v4:v24.audioV4,pit:!!model.pit?.on,v5:v244.audioV5,idle:v244.idle&&engineOn,pass:v244.pass,air:v245.air,rec:v245.rec,v246:v246.audio,v6:v247.audioV6});}catch{audio=createRacingAudio({storage:null});}
  const session={get ready(){return Boolean(view)&&renderError!=='webgl-context-lost';},get loadFailed(){return renderError&&renderError!=='webgl-context-lost'?String(renderError):null;},setPaused(value){paused=!!value;last=0;input?.setEnabled(!paused);audio.setPaused(paused);if(paused)model.pause();else model.resume();},dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);abort.abort();input?.dispose();audio.dispose();view?.dispose();model.dispose();},get snapshot(){return {stage:model.state.stage,phase:model.state.phase,time:model.state.time,paused,disposed,player:{...model.state.player},cars:model.state.cars.map(c=>({...c})),result:model.state.result,renderMetrics:view?.metrics(),audioMetrics:audio.metrics(),error:renderError};}};
  if(!canvas)return session;
- const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-38',import.meta.url).href;screen.append(css);
- const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-38',import.meta.url).href;screen.append(css24);
+ const screen=canvas.closest('.game-screen'),stage=canvas.parentElement,css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./racing.css?v=island-v2-20261107-39',import.meta.url).href;screen.append(css);
+ const css24=document.createElement('link');css24.rel='stylesheet';css24.href=new URL('./racing-v24.css?v=island-v2-20261107-39',import.meta.url).href;screen.append(css24);
  const node=(tag,cls,text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
  // Quiet screen (?quietUi=0 restores the words): a chip is its icon and its number, the labels of the HUD are icons.
  const quiet=quietUiOn(),chipLine=c=>quiet?(c.icon+' '+String(c.text).replace(/[^\d:.+\/-]+/g,' ').trim()).trim():c.icon+' '+c.text;abort.signal.addEventListener('abort',quietMark(screen,'islandRacing',quiet),{once:true});
