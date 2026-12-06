@@ -4,13 +4,13 @@
  * the result. The view, the replay and the sound only read snapshots and ordered events. */
 import {stepStop,snapshotStop} from './hoops-stop-clips.mjs';
 import {specialGain,stickAssist,reboundTiming,reboundWeight,reboundCue,shotCue} from './hoops-v250.mjs';
-import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-38';
-import {hoopsColliders,stepBall,launch,passVelocity} from './hoops-ball.mjs?v=island-v2-20261107-38';
-import {teamThink} from './hoops-ai.mjs?v=island-v2-20261107-38';
+import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-39';
+import {hoopsColliders,stepBall,launch,passVelocity} from './hoops-ball.mjs?v=island-v2-20261107-39';
+import {teamThink} from './hoops-ai.mjs?v=island-v2-20261107-39';
 import {runtimeRatings,playerAbilities,positionName} from './hoops-roles.mjs';
 import {createHoopsTacticsController} from './hoops-tactics.mjs';
 // ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
-import {hoopDrive} from './kids-controls.mjs?v=island-v2-20261107-38';
+import {hoopDrive} from './kids-controls.mjs?v=island-v2-20261107-39';
 
 export const HOOPS_DT=1/60;
 export const HOOPS_SPRINT_MIN_ENERGY=0.08;

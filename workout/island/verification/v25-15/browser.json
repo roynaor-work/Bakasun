@@ -1,0 +1,4324 @@
+{
+ "league": {
+  "leagueAtStart": {
+   "enabled": true,
+   "only": true,
+   "v2": true,
+   "race": 0,
+   "season": 1,
+   "total": 12
+  },
+  "leagueActive": {
+   "ok": true,
+   "detail": {
+    "enabled": true,
+    "only": true,
+    "v2": true,
+    "race": 0,
+    "season": 1,
+    "total": 12
+   }
+  },
+  "round0:launchedLeagueRace": {
+   "ok": true,
+   "detail": {
+    "league": "true",
+    "heading": "ליגה · מרוץ 1 מתוך 12 · מפרץ האור · יום",
+    "ctxLeague": {
+     "stage": 1,
+     "race": 0
+    },
+    "simple": true
+   }
+  },
+  "round0:finishAccepted": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "league": {
+     "place": 1,
+     "points": 26,
+     "coins": 145,
+     "seasonDone": false,
+     "seasonPrize": 0,
+     "podium": null,
+     "teamChampion": null,
+     "rank": null,
+     "season": 1,
+     "race": 0,
+     "track": "מפרץ האור",
+     "laps": 3,
+     "order": [
+      "player",
+      "ai-1",
+      "ai-2",
+      "ai-3",
+      "ai-4",
+      "ai-5",
+      "ai-6",
+      "ai-7",
+      "ai-8",
+      "ai-9",
+      "ai-10",
+      "ai-11"
+     ]
+    },
+    "raceBefore": 0,
+    "raceAfter": 1,
+    "moneySame": true
+   }
+  },
+  "round0:v2Result": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "heading": "הצלחת",
+    "notes": [
+     "145 מטבעות ליגה"
+    ],
+    "againDisabled": false,
+    "stars": 0,
+    "ribbon": false,
+    "targets": [
+     [
+      "game-sound",
+      48,
+      48
+     ],
+     [
+      "game-again",
+      396,
+      62
+     ],
+     [
+      "game-exit",
+      396,
+      48
+     ]
+    ]
+   }
+  },
+  "round1:launchedLeagueRace": {
+   "ok": true,
+   "detail": {
+    "league": "true",
+    "heading": "ליגה · מרוץ 2 מתוך 12 · סיבוב הארזים · יום · מרוץ ארוך",
+    "ctxLeague": {
+     "stage": 8,
+     "race": 1
+    },
+    "simple": true
+   }
+  },
+  "round1:finishAccepted": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "league": {
+     "place": 1,
+     "points": 26,
+     "coins": 145,
+     "seasonDone": false,
+     "seasonPrize": 0,
+     "podium": null,
+     "teamChampion": null,
+     "rank": null,
+     "season": 1,
+     "race": 1,
+     "track": "סיבוב הארזים",
+     "laps": 3,
+     "order": [
+      "player",
+      "ai-1",
+      "ai-2",
+      "ai-3",
+      "ai-4",
+      "ai-5",
+      "ai-6",
+      "ai-7",
+      "ai-8",
+      "ai-9",
+      "ai-10",
+      "ai-11"
+     ]
+    },
+    "raceBefore": 1,
+    "raceAfter": 2,
+    "moneySame": true
+   }
+  },
+  "round1:v2Result": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "heading": "הצלחת",
+    "notes": [
+     "145 מטבעות ליגה"
+    ],
+    "againDisabled": false,
+    "stars": 0,
+    "ribbon": false,
+    "targets": [
+     [
+      "game-sound",
+      48,
+      48
+     ],
+     [
+      "game-again",
+      396,
+      62
+     ],
+     [
+      "game-exit",
+      396,
+      48
+     ]
+    ]
+   }
+  },
+  "lastRace:seasonEndedOnResult": {
+   "ok": true,
+   "detail": {
+    "last": {
+     "ok": true,
+     "league": {
+      "place": 1,
+      "points": 26,
+      "coins": 145,
+      "seasonDone": true,
+      "seasonPrize": 650,
+      "podium": [
+       "player",
+       "almog",
+       "turkiz"
+      ],
+      "teamChampion": "flame",
+      "rank": 1,
+      "season": 1,
+      "race": 11,
+      "track": "שערי האבן",
+      "laps": 3,
+      "order": [
+       "player",
+       "ai-1",
+       "ai-2",
+       "ai-3",
+       "ai-4",
+       "ai-5",
+       "ai-6",
+       "ai-7",
+       "ai-8",
+       "ai-9",
+       "ai-10",
+       "ai-11"
+      ]
+     },
+     "raceBefore": 11,
+     "raceAfter": 12,
+     "moneySame": true
+    },
+    "lastRes": {
+     "v2": true,
+     "heading": "הצלחת",
+     "notes": [
+      "795 מטבעות ליגה",
+      "העונה הסתיימה"
+     ],
+     "againDisabled": true,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    }
+   }
+  },
+  "lastRace:cardSaysSeasonEnded": {
+   "ok": true,
+   "detail": {
+    "feedback": "מרוצים×▶שחקהעונה הסתיימה",
+    "active": false,
+    "modal": 0
+   }
+  },
+  "islandFieldsUntouched": {
+   "ok": true,
+   "detail": {}
+  },
+  "errors": [],
+  "noPageErrors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "boar": {
+  "dead:v2ResultAfterCampaignEnd": {
+   "ok": true,
+   "detail": {
+    "res": {
+     "v2": true,
+     "heading": "סיימת",
+     "notes": [],
+     "againDisabled": false,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    },
+    "after": {
+     "active": false,
+     "frame": false
+    },
+    "modes": [
+     {
+      "frames": 1,
+      "ready": true,
+      "mode": "battle"
+     }
+    ]
+   }
+  },
+  "dead:backToMap": {
+   "ok": true,
+   "detail": {
+    "map": true,
+    "modal": 0,
+    "inert": false
+   }
+  },
+  "dead:errors": [],
+  "dead:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "win:v2ResultAfterCampaignEnd": {
+   "ok": true,
+   "detail": {
+    "res": {
+     "v2": true,
+     "heading": "הצלחת",
+     "notes": [],
+     "againDisabled": false,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    },
+    "after": {
+     "active": false,
+     "frame": false
+    },
+    "modes": [
+     {
+      "frames": 1,
+      "ready": true,
+      "mode": "battle"
+     }
+    ]
+   }
+  },
+  "win:backToMap": {
+   "ok": true,
+   "detail": {
+    "map": true,
+    "modal": 0,
+    "inert": false
+   }
+  },
+  "win:errors": [],
+  "win:noPageErrors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "readable": {
+  "offEqualsMain:menu": {
+   "ok": true,
+   "detail": {
+    "at": 12646,
+    "main": "ion=>\"גרסה: TAG\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "ion=>\"גרסה: TAG\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:home": {
+   "ok": true,
+   "detail": {
+    "at": 1996,
+    "main": "button>\"כל המשחקים\"</></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "button>\"כל המשחקים\"</></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:howto": {
+   "ok": true,
+   "detail": {
+    "at": 3693,
+    "main": "rentColor></></></></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "rentColor></></></></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:result": {
+   "ok": true,
+   "detail": {
+    "at": 4228,
+    "main": "tton>\"לחזור לאי\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "tton>\"לחזור לאי\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "main:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "off:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "readable:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "hebrewCopy:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "both:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "readable:cssOn": {
+   "ok": true,
+   "detail": "1"
+  },
+  "both:cssOn": {
+   "ok": true,
+   "detail": "1"
+  },
+  "hebrewCopy:wordsChanged": {
+   "ok": true,
+   "detail": {
+    "off": [
+     [
+      "×",
+      "מושתק",
+      "לשחק",
+      "איך לשחק",
+      "שדרוגים",
+      "כל המשחקים"
+     ],
+     [
+      "×",
+      "מושתק",
+      "→",
+      "←",
+      "לשחק",
+      "🔊 לשמוע הוראות"
+     ]
+    ],
+    "hebrewCopy": [
+     [
+      "×",
+      "מושתק",
+      "לשחק",
+      "איך משחקים",
+      "שדרוגים",
+      "לכל המשחקים"
+     ],
+     [
+      "×",
+      "מושתק",
+      "→",
+      "←",
+      "מתחילים",
+      "🔊 לשמוע הוראות"
+     ]
+    ]
+   }
+  },
+  "counts": {
+   "main": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 86x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 69x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 112x44",
+      "game-again 126x44",
+      "game-stages 158x44",
+      "game-exit 134x44"
+     ]
+    }
+   },
+   "off": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 86x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 69x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 112x44",
+      "game-again 126x44",
+      "game-stages 158x44",
+      "game-exit 134x44"
+     ]
+    }
+   },
+   "readable": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 0,
+     "under48List": []
+    },
+    "home": {
+     "texts": 9,
+     "under14": 0,
+     "targets": 7,
+     "under48": 0,
+     "under48List": []
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 0,
+     "targets": 8,
+     "under48": 0,
+     "under48List": []
+    },
+    "result": {
+     "texts": 31,
+     "under14": 0,
+     "targets": 9,
+     "under48": 2,
+     "under48List": [
+      "uo-button uo-primary 155x47",
+      "uo-button uo-later 155x47"
+     ]
+    }
+   },
+   "hebrewCopy": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 92x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 88x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 133x44",
+      "game-again 133x44",
+      "game-stages 138x44",
+      "game-exit 126x44"
+     ]
+    }
+   },
+   "both": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 0,
+     "under48List": []
+    },
+    "home": {
+     "texts": 9,
+     "under14": 0,
+     "targets": 7,
+     "under48": 0,
+     "under48List": []
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 0,
+     "targets": 8,
+     "under48": 0,
+     "under48List": []
+    },
+    "result": {
+     "texts": 31,
+     "under14": 0,
+     "targets": 9,
+     "under48": 2,
+     "under48List": [
+      "uo-button uo-primary 155x47",
+      "uo-button uo-later 155x47"
+     ]
+    }
+   }
+  },
+  "buttons": {
+   "main": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "off": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "readable": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "hebrewCopy": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך משחקים",
+     "שדרוגים",
+     "לכל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "מתחילים",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "לשלב הבא",
+     "לשחק שוב",
+     "בחירת שלב",
+     "לחזור לאי"
+    ]
+   },
+   "both": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך משחקים",
+     "שדרוגים",
+     "לכל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "מתחילים",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "לשלב הבא",
+     "לשחק שוב",
+     "בחירת שלב",
+     "לחזור לאי"
+    ]
+   }
+  }
+ },
+ "fire": {
+  "before:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "living:team",
+     "role": "friend",
+     "first": 509,
+     "last": 517,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 830,
+     "last": 838,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 938,
+     "last": 946,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 938,
+     "last": 946,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "mainGaitV2:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "mainGaitV2:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "gaitV2:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "total": {
+   "before": {
+    "fall": 0,
+    "hover": 8,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 64,
+    "framesBelow25mm": 0,
+    "soleMax": 0.469,
+    "soleMin": 0,
+    "pelvisMin": 0.6
+   },
+   "mainGaitV2": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 32,
+    "framesBelow25mm": 28,
+    "soleMax": 0.415,
+    "soleMin": -0.044,
+    "pelvisMin": 0.339
+   },
+   "gaitV2": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 0,
+    "framesBelow25mm": 0,
+    "soleMax": 0.015,
+    "soleMin": 0.005,
+    "pelvisMin": 0.604
+   }
+  },
+  "gaitV2NoWorse": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "fall": 0,
+     "hover": 8,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 64,
+     "framesBelow25mm": 0,
+     "soleMax": 0.469,
+     "soleMin": 0,
+     "pelvisMin": 0.6
+    },
+    "mainGaitV2": {
+     "fall": 0,
+     "hover": 0,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 32,
+     "framesBelow25mm": 28,
+     "soleMax": 0.415,
+     "soleMin": -0.044,
+     "pelvisMin": 0.339
+    },
+    "gaitV2": {
+     "fall": 0,
+     "hover": 0,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 0,
+     "framesBelow25mm": 0,
+     "soleMax": 0.015,
+     "soleMin": 0.005,
+     "pelvisMin": 0.604
+    }
+   }
+  },
+  "groundFixOnlyWithFlag": true
+ },
+ "autoq": {
+  "main": {
+   "dsf": 2,
+   "series": [
+    {
+     "t": 4009,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 5145,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 783.3,
+     "p90": 783.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 6379,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.6,
+     "p90": 316.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 8347,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 283.3,
+     "p90": 566.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 9833,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 11275,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 12296,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 13532,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 600,
+     "p90": 600,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 14625,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 550,
+     "p90": 550,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 16079,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.4,
+     "p90": 516.5,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 17532,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 18978,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 20420,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 483.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 21803,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 450.1,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 23120,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 24554,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 25958,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 27412,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 483.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 28740,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.2,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 30183,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 516.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 31547,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 32896,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 34307,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450.1,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 35732,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 499.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 37110,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 38551,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 39913,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 41292,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 42619,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 433.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 44054,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.2,
+     "p90": 533.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   ],
+   "paused": {
+    "at": {
+     "t": 45362,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    "after": {
+     "t": 51367,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   },
+   "moduleRequests": [],
+   "errors": []
+  },
+  "off": {
+   "dsf": 2,
+   "series": [
+    {
+     "t": 3599,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 4705,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 783.4,
+     "p90": 783.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 5913,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 4,
+     "median": 283.4,
+     "p90": 300,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 7666,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 8981,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.4,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 10297,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 11669,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 13092,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 14474,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 15523,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450.1,
+     "p90": 549.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 16870,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 18329,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 19722,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 21104,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450.1,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 22190,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 23514,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 449.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 25004,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 500.1,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 26497,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 27863,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 29201,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 30603,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 32004,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.2,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 33420,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 34835,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 36357,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 37770,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450.1,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 39107,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 450,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 40533,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 41559,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 42630,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 550,
+     "p90": 550,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   ],
+   "paused": {
+    "at": {
+     "t": 44112,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 499.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    "after": {
+     "t": 50121,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 499.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   },
+   "moduleRequests": [],
+   "errors": []
+  },
+  "on": {
+   "dsf": 2,
+   "series": [
+    {
+     "t": 4464,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 5697,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 2,
+     "median": 866.7,
+     "p90": 866.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 6960,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.6,
+     "p90": 350,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 8284,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 3,
+     "median": 283.4,
+     "p90": 633.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 9795,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 11192,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 12575,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 14009,
+     "dpr": 1.5,
+     "level": 0,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 15236,
+     "dpr": 1.275,
+     "level": 1,
+     "quality": "high",
+     "fps": 3,
+     "median": 366.6,
+     "p90": 450,
+     "buffer": [
+      1076,
+      497
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 16387,
+     "dpr": 1.275,
+     "level": 1,
+     "quality": "high",
+     "fps": 3,
+     "median": 383.3,
+     "p90": 383.4,
+     "buffer": [
+      1076,
+      497
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 17481,
+     "dpr": 1.275,
+     "level": 1,
+     "quality": "high",
+     "fps": 3,
+     "median": 366.6,
+     "p90": 366.7,
+     "buffer": [
+      1076,
+      497
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 18571,
+     "dpr": 1.275,
+     "level": 1,
+     "quality": "high",
+     "fps": 3,
+     "median": 350,
+     "p90": 366.6,
+     "buffer": [
+      1076,
+      497
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 19792,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 333.3,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 21073,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.6,
+     "p90": 333.4,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 22303,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 333.4,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 23565,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.6,
+     "p90": 316.7,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 24813,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 333.3,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 26086,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300.1,
+     "p90": 349.9,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 27354,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 366.7,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 28368,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.7,
+     "p90": 350,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 29594,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 316.7,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 30854,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.7,
+     "p90": 350,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 32195,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300.1,
+     "p90": 316.6,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 33473,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 333.3,
+     "p90": 333.3,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 34741,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.7,
+     "p90": 349.9,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 35816,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 350,
+     "p90": 350.1,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 37046,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300.1,
+     "p90": 316.6,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 38267,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 316.7,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 39535,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 316.7,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 40540,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 333.3,
+     "p90": 350,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   ],
+   "paused": {
+    "at": {
+     "t": 41799,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.7,
+     "p90": 350,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    "after": {
+     "t": 47803,
+     "dpr": 1.08,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 316.7,
+     "p90": 350,
+     "buffer": [
+      911,
+      421
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   },
+   "moduleRequests": [
+    "/workout/island/view/auto-quality.mjs"
+   ],
+   "errors": []
+  },
+  "on-dsf1": {
+   "dsf": 1,
+   "series": [
+    {
+     "t": 3298,
+     "dpr": 1,
+     "level": 0,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      844,
+      390
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 4470,
+     "dpr": 1,
+     "level": 0,
+     "quality": "high",
+     "fps": 3,
+     "median": 216.7,
+     "p90": 233.3,
+     "buffer": [
+      844,
+      390
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 5584,
+     "dpr": 1,
+     "level": 0,
+     "quality": "high",
+     "fps": 5,
+     "median": 150,
+     "p90": 383.3,
+     "buffer": [
+      844,
+      390
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 6720,
+     "dpr": 1,
+     "level": 0,
+     "quality": "high",
+     "fps": 2,
+     "median": 883.3,
+     "p90": 883.3,
+     "buffer": [
+      844,
+      390
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 7905,
+     "dpr": 0.85,
+     "level": 1,
+     "quality": "high",
+     "fps": 4,
+     "median": 300,
+     "p90": 316.6,
+     "buffer": [
+      717,
+      331
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 9137,
+     "dpr": 0.85,
+     "level": 1,
+     "quality": "high",
+     "fps": 5,
+     "median": 250,
+     "p90": 266.6,
+     "buffer": [
+      717,
+      331
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 10146,
+     "dpr": 0.85,
+     "level": 1,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250.1,
+     "buffer": [
+      717,
+      331
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 11373,
+     "dpr": 0.85,
+     "level": 1,
+     "quality": "high",
+     "fps": 5,
+     "median": 249.9,
+     "p90": 250.1,
+     "buffer": [
+      717,
+      331
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 12565,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.4,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 13727,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.7,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 14891,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.7,
+     "p90": 266.6,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 15985,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 216.7,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 17170,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.7,
+     "p90": 283.3,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 18267,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.7,
+     "p90": 233.3,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 19439,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 20594,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 283.3,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 21816,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 233.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 22931,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 233.3,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 24106,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 283.3,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 25154,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 299.9,
+     "p90": 300,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 26389,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 233.4,
+     "p90": 333.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 27524,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.2,
+     "p90": 233.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 28703,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 29836,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.7,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 30947,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 233.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 32167,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 33288,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 4,
+     "median": 299.9,
+     "p90": 333.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 34447,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.4,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 35615,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 36796,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 216.6,
+     "p90": 233.4,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   ],
+   "paused": {
+    "at": {
+     "t": 38042,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    "after": {
+     "t": 44055,
+     "dpr": 0.75,
+     "level": 2,
+     "quality": "high",
+     "fps": 5,
+     "median": 233.3,
+     "p90": 250,
+     "buffer": [
+      633,
+      292
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   },
+   "moduleRequests": [
+    "/workout/island/view/auto-quality.mjs"
+   ],
+   "errors": []
+  },
+  "renderQ": {
+   "dsf": 2,
+   "series": [
+    {
+     "t": 4073,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 1,
+     "median": null,
+     "p90": null,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 5179,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 783.3,
+     "p90": 783.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 6301,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 4,
+     "median": 283.3,
+     "p90": 283.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 7360,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 266.8,
+     "p90": 499.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 8698,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 916.6,
+     "p90": 916.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 10150,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 11554,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 12693,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 499.9,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 13737,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 600,
+     "p90": 600,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 15155,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 16203,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 533.3,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 17511,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 433.3,
+     "p90": 433.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 18933,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 20338,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 483.4,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 21759,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 23177,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 24207,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 2,
+     "median": 533.3,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 25639,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 27080,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 28492,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 466.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 29883,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 30890,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.7,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 32329,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 449.9,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 33426,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 516.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 34898,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 36296,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 466.7,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 37927,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 500,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 39358,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 533.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 40795,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 483.3,
+     "p90": 516.6,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    {
+     "t": 42225,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 466.6,
+     "p90": 483.2,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   ],
+   "paused": {
+    "at": {
+     "t": 43586,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    },
+    "after": {
+     "t": 49594,
+     "dpr": 1.5,
+     "level": null,
+     "quality": "high",
+     "fps": 3,
+     "median": 450,
+     "p90": 483.3,
+     "buffer": [
+      1266,
+      585
+     ],
+     "css": [
+      844,
+      390
+     ]
+    }
+   },
+   "moduleRequests": [],
+   "errors": []
+  },
+  "offNeverLoadsModule": {
+   "ok": true,
+   "detail": {
+    "off": [],
+    "main": []
+   }
+  },
+  "offDprConstantSameAsMain": {
+   "ok": true,
+   "detail": {
+    "main": [
+     1.5
+    ],
+    "off": [
+     1.5
+    ]
+   }
+  },
+  "onStepsDownUnderSlowFrames": {
+   "ok": true,
+   "detail": [
+    1.5,
+    1.275,
+    1.08
+   ]
+  },
+  "onFloor": {
+   "ok": true,
+   "detail": [
+    1,
+    0.85,
+    0.75
+   ]
+  },
+  "renderQWins": {
+   "ok": true,
+   "detail": {
+    "requests": [],
+    "dprs": [
+     1.5
+    ]
+   }
+  },
+  "noPageErrors": true
+ },
+ "framing": {
+  "main": {
+   "samples": 40,
+   "playerPxMedian": 52.2,
+   "ballPxMedian": 5.87,
+   "ballScale": [
+    1.4
+   ],
+   "ballOnScreen": 35,
+   "playerOnScreen": 30,
+   "nearGoal": 14,
+   "bothPostsNearGoal": 3,
+   "cues": false,
+   "director": false,
+   "errors": []
+  },
+  "off": {
+   "samples": 40,
+   "playerPxMedian": 48.9,
+   "ballPxMedian": 5.73,
+   "ballScale": [
+    1.4
+   ],
+   "ballOnScreen": 38,
+   "playerOnScreen": 39,
+   "nearGoal": 17,
+   "bothPostsNearGoal": 3,
+   "cues": false,
+   "director": false,
+   "errors": []
+  },
+  "framing2": {
+   "samples": 40,
+   "playerPxMedian": 53.5,
+   "ballPxMedian": 5.91,
+   "ballScale": [
+    1.516,
+    1.4,
+    1.519,
+    1.461,
+    1.431,
+    1.49,
+    1.432,
+    1.514
+   ],
+   "ballOnScreen": 38,
+   "playerOnScreen": 40,
+   "nearGoal": 26,
+   "bothPostsNearGoal": 11,
+   "cues": true,
+   "director": false,
+   "errors": []
+  },
+  "framing2+director": {
+   "samples": 40,
+   "playerPxMedian": 49.5,
+   "ballPxMedian": 6.19,
+   "ballScale": [
+    1.444,
+    1.463,
+    1.4,
+    2.38,
+    1.764,
+    1.568,
+    1.496,
+    1.469
+   ],
+   "ballOnScreen": 38,
+   "playerOnScreen": 33,
+   "nearGoal": 14,
+   "bothPostsNearGoal": 8,
+   "cues": true,
+   "director": false,
+   "errors": []
+  },
+  "offNoCues": true,
+  "framingCuesOn": true,
+  "framingPreferredOverDirector": {
+   "ok": true,
+   "detail": false
+  },
+  "noPageErrors": {
+   "ok": true,
+   "detail": {
+    "main": [],
+    "off": [],
+    "framing2": [],
+    "framing2+director": []
+   }
+  }
+ },
+ "cityoff": {
+  "sameStructure:city": true,
+  "sameStructure:menu": true,
+  "sameStructure:game-open": true,
+  "sameStructure:back": true,
+  "sameSave": true,
+  "noSimpleCityRequestsOff": {
+   "ok": true,
+   "detail": []
+  },
+  "kitsV2ModulesLoadedOff": [
+   "minigames/kits-v2.mjs",
+   "minigames/kits-v2/resolve-kits.mjs",
+   "minigames/kits-v2/teams.mjs",
+   "minigames/kits-v2/colors.mjs"
+  ],
+  "errors": {
+   "main": [],
+   "off": []
+  }
+ }
+}

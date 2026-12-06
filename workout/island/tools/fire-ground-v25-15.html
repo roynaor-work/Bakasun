@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>fire-v24-scene grounding (v25.15)</title>
+<style>html,body{margin:0;background:#111}canvas{display:block;width:844px;height:390px}</style></head>
+<body><canvas id="c" width="844" height="390"></canvas>
+<script type="module">
+// v25.15 measurement of the ?gaitV2=1 ground contact in the real fire-v24-scene (the wiring itself, not the pack's test scene):
+// the real interior model and scene, fixed steps of 1/60 s, the room clock run out (model steps without drawing) so the crew's handover walks the friend out.
+// The friend object is exposed by tools/v25-15-browser.mjs, which adds `globalThis.__v2515Friend=friend` to the served scene (test only).
+import * as T from '../vendor/three.module.js';
+import {entryPlan} from '../minigames/fire-v24.mjs?v=island-v2-20261107-39';
+import {createInteriorModel} from '../minigames/fire-v24-interior.mjs?v=island-v2-20261107-39';
+import {createInteriorScene} from '../minigames/fire-v24-scene.mjs?v=island-v2-20261107-39';
+import {createPoseProbe} from '../minigames/ground-probe.mjs?v=island-v2-20261107-39';
+import {groundingMetrics} from '../design/ball-sports-grounding-v1/tools/metrics.mjs?v=island-v2-20261107-39';
+const dt = 1 / 60;
+globalThis.__v2515Run = async ({level = 3, fireLevels = false, maxFrames = 12000} = {}) => {
+  const plan = entryPlan(level, {fireLevels});
+  const model = createInteriorModel({plan});
+  document.querySelector('#c')?.remove(); const canvas = document.createElement('canvas'); canvas.id = 'c'; canvas.width = 844; canvas.height = 390; document.body.append(canvas);
+  const scene = createInteriorScene({model, canvas});
+  scene.resize?.(844, 390);
+  const tracks = new Map(), rooms = [], states = [];
+  let probe = null, probeRoot = null, frame = 0;
+  for (; frame < maxFrames && !model.result; frame++) {
+    // wait for the room (the loading barrier) without advancing the model
+    if (!scene.ready) { scene.update(dt); await new Promise(r => setTimeout(r, 20)); frame--; if (performance.now() > 600000) break; continue; }
+    const snap = model.snapshot(), room = snap.room;
+        // the room clock runs out in fixed model steps without drawing (the friend waits, nothing is measured), then the handover is drawn
+    if (room && snap.phase === 'play' && !room.handover) { rooms.push(room.id); for (let i = 0; i < 20000 && model.snapshot().phase === 'play' && !model.snapshot().room.handover; i++) model.update(dt, {}); }
+    model.update(dt, {});
+    scene.update(dt);
+    const f = globalThis.__v2515Friend;
+    if (f && f.root !== probeRoot) { probeRoot = f.root; probe = createPoseProbe(T, f.root); }
+    if (f && probe?.soles) {
+      f.root.updateMatrixWorld(true);
+      const s = probe.sample(), st = model.snapshot().room?.friend?.state;
+      const row = {...s, id: (room?.id || '?') + ':' + (st || ''), role: 'friend', state: st, frame, x: f.root.position.x, z: f.root.position.z,
+        eligible: f.mode === 'walking' && f.root.visible};
+      if (!tracks.has(row.id)) tracks.set(row.id, []);
+      tracks.get(row.id).push(row);
+      if (frame % 20 === 0) states.push([frame, model.snapshot().phase, model.snapshot().room?.handover, model.snapshot().room?.remaining, st, f.mode, +f.root.position.y.toFixed(4), s.soleY ? +Math.min(...s.soleY).toFixed(4) : null]);
+    }
+    if (frame % 6 === 0) scene.render();
+    if (frame % 30 === 0) await new Promise(r => setTimeout(r, 0));
+  }
+  const metrics = groundingMetrics(tracks);
+  const walkingRows = [...tracks.values()].flat().filter(r => r.eligible);
+  const series = walkingRows.map(r => [r.id, r.frame, +Math.min(...r.soleY).toFixed(3), +(r.worldPelvis ?? 0).toFixed(3)]);
+  const soles = walkingRows.map(r => Math.min(...r.soleY)).filter(Number.isFinite);
+  const out = {level, fireLevels, frames: frame, finished: Boolean(model.result), rooms, probe: Boolean(probe?.soles), counts: metrics.counts, eligible: metrics.eligible,
+    soleFrames: metrics.soleFrames, first: metrics.first, soleMin: soles.length ? +Math.min(...soles).toFixed(4) : null, soleMax: soles.length ? +Math.max(...soles).toFixed(4) : null,
+    groundFix: Boolean(globalThis.__v2515Friend?.groundFix), states: states.slice(0, 80), series};
+  scene.dispose();
+  return out;
+};
+globalThis.__v2515Ready = true;
+</script></body></html>

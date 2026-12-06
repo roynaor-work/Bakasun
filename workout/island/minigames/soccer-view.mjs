@@ -1,8 +1,8 @@
-import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-38';
-import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-38';
-import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-38';
-import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-38';
-import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-38';
+import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-39';
+import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-39';
+import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-39';
+import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-39';
+import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-39';
 import {createSoccerSurround} from './soccer-surround.mjs';
 import {soccerV8Enabled} from './soccer-v8.mjs';
 import {loadStadium as loadV8Stadium} from './soccer-v8-stadium.mjs';
@@ -18,37 +18,39 @@ import {soccerShowEnabled,soccerShowConfig} from './soccer-show.mjs';
 import {createSoccerShowView} from './soccer-show-view.mjs';
 import {selectedSoccerKit} from './soccer-design-screens.mjs';
 import {kitsV1Enabled,kitsV1Colors} from './kits-v1.mjs';
-import {kitsV2Enabled,kitsRoute as kitsRouteFor,matchKits,kitColorsV2} from './kits-v2.mjs?v=island-v2-20261107-38';
+import {kitsV2Enabled,kitsRoute as kitsRouteFor,matchKits,kitColorsV2} from './kits-v2.mjs?v=island-v2-20261107-39';
 import {smoothFramesEnabled,createCameraPacer,pacingCutKey} from './frame-pacing-wire.mjs';
 import {cameraDirectorEnabled,createDirectorCamera} from './camera-director-wire.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-38';
+import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-39';
 import {soccerV7FullDetail,SOCCER_V7_FULL_DETAIL,withSoccerV7Kits} from './soccer-v7.mjs';
-import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-38';
-import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-38';
-import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-38';
-import {passDestination} from './soccer.mjs?v=island-v2-20261107-38';
-import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-38';
-import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-38';
+import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-39';
+import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-39';
+import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-39';
+import {passDestination} from './soccer.mjs?v=island-v2-20261107-39';
+import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-39';
+import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-39';
 import {soccerRestartBallAttachment,alignSoccerRestartStrike,SOCCER_RESTART_SEQUENCES} from './soccer-restart-motion.mjs';
 import {restartAimPreview} from './soccer-restarts.mjs';
 // v25.0 (soccer-r250.mjs): the dotted flight and the target of the child's aimed free kick and corner; screen <-> grass for taps on the pitch.
 import {soccerAimGuide} from './soccer-r250.mjs';
-import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-38';
-import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-38';
+import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-39';
+import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-39';
 // v24 (13/11): Codex pitch kit, effects, 3D fans (each behind its own switch, see soccer-v24.mjs)
-import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-38';
-import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-38';
-import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-38';
+import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-39';
+import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-39';
+import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-39';
 // v24.1 (14/11): the referee on the pitch (`?soccerReferee=0` = none), full match only
-import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-38';
-import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-38';
-import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-38';
+import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-39';
+import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-39';
+import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-39';
 import {crowdPlacements,LEVELS as V8_LEVELS,TIERS as V8_TIERS} from './soccer-v8-layout.mjs';
 // Soccer full (14/11): the 11 against 11 broadcast camera and the distance LOD / off-camera culling of the 22 bodies (`?soccerFull=0` = none of it).
-import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-38';
+import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-39';
 import {readablePlayersEnabled,readableOutlinePlan,createPlayerOutlines} from './readable-players.mjs';
 import {renderQualityFlag,sportsAntialias,wireSportsRenderQuality,soccerSurfaces} from './render-quality-wire.mjs';
+// v25.15 `?soccerFraming=2` (Codex design/soccer-framing-v2, the release-37 delivery; off by default): the near framing camera with ball and goal cues
+import {createFramingPresentation,soccerFramingV2Enabled} from './soccer-framing-v2.mjs?v=island-v2-20261107-39';
 const FX_REPLACED=new Set(['confetti','landing-dust']);
 const hypot2=(x,z)=>Math.sqrt(x*x+z*z); // Math.hypot is a non-inlined builtin that boxes its result on every call
 
@@ -79,7 +81,9 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   // frame pacing v1 (`?smoothFrames=1`, frame-pacing-wire.mjs): null when off, so nothing below changes
   const pacer=smoothFramesEnabled(globalThis.location?.search||'')?createCameraPacer({foh:false,dir:new T.Vector3()}):null;
   // camera director v1 (`?cameraDirector=1`, camera-director-wire.mjs): owns the live camera; null when off, so nothing below changes
-  const director=cameraDirectorEnabled(globalThis.location?.search||'')?createDirectorCamera({sport:'soccer',reducedMotion:globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true,pitch:config.pitch}):null,directorProbe=director?new T.Vector3():null;
+  // `?soccerFraming=2` owns the soccer camera, so it is preferred over `?cameraDirector=1` here (the director keeps the other games)
+  const framingV2On=soccerFramingV2Enabled(globalThis.location?.search||'');
+  const director=!framingV2On&&cameraDirectorEnabled(globalThis.location?.search||'')?createDirectorCamera({sport:'soccer',reducedMotion:globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true,pitch:config.pitch}):null,directorProbe=director||framingV2On?new T.Vector3():null;
   const projectDrawn=p=>{directorProbe.set(p.x,p.y||0,p.z).project(camera);return {x:directorProbe.x,y:directorProbe.y,depth:directorProbe.z};};
   const resources=new Set(),track=o=>(resources.add(o),o);
   const mat=(c,extra={})=>track(new T.MeshLambertMaterial({color:c,...extra}));
@@ -156,6 +160,8 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
   const turfPositions=new Float32Array(roster.length*config.view.animation.turfPerPlayer*3),turfG=track(new T.BufferGeometry());turfG.setAttribute('position',new T.BufferAttribute(turfPositions,3));const turf=new T.Points(turfG,track(new T.PointsMaterial({color:config.view.animation.turfColor,size:.12,transparent:true,opacity:.65})));scene.add(turf);
   const releaseBlend={x:0,y:0,z:0,ox:0,oy:0,oz:0,held:false,age:-1}; // v24: the shown ball after a Codex v13 throw clip lets go
   const ballRoot=new T.Group(),ballDrift={x:0,z:0,vx:0,vz:0},ballShown={x:0,y:0,z:0,valid:false},glitchV23=soccerGlitchVersion()==='v23';ballRoot.name='soccer-ball-root';if(config.v249View)ballRoot.scale.setScalar(config.v249View.ballScale);const fallbackBall=new T.Mesh(track(new T.IcosahedronGeometry(config.physics.ballRadius,1)),mat('#fff3da'));fallbackBall.castShadow=true;ballRoot.add(fallbackBall);scene.add(ballRoot);
+  // soccerFraming=2: one presentation per view (camera, ball scale and cues); null without the flag
+  const framingV2=framingV2On?createFramingPresentation({T,scene,canvas,ballRoot,config,profile:'near',reducedMotion:globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true}):null;let framed=null;
   const trailConfig=config.view.trail,trail=new T.InstancedMesh(track(new T.SphereGeometry(trailConfig.radius,trailConfig.radialSegments,trailConfig.heightSegments)),track(new T.MeshBasicMaterial({color:'#fff8d6',transparent:true,opacity:trailConfig.opacity,depthWrite:false})),trailConfig.count);trail.frustumCulled=false;scene.add(trail);
   // Soccer full: per-player LOD plan and frustum test (allocated once), and the camera's footprint on the grass for the radar.
   const fullLodCfg=config.full?.lod||null,fullFrustum=new T.Frustum(),fullProj=new T.Matrix4(),fullSphere=new T.Sphere(new T.Vector3(),1.25),fullRay=new T.Vector3(),fullLevels=[],fullVisible=[],fullDistance=[],fullOrder=[],groundFrame=[{x:0,z:0},{x:0,z:0},{x:0,z:0},{x:0,z:0}];let fullStats=null;
@@ -419,11 +425,11 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     const c=config.view.camera,elevation=soccerElevationDegrees(camera.aspect,config),angle=elevation*Math.PI/180;
     cameraState=config.full?soccerFullCamera(s,camera.aspect,config,cameraState,dt):soccerCamera(s,camera.aspect,config,cameraState,dt,show?showCfg.camera.boxZoom:0);
     referee?.update(s,dt);
-    camera.position.set(cameraState.x,cameraState.distance*Math.sin(angle),cameraState.z+s.attackDir*cameraState.distance*Math.cos(angle));camera.lookAt(cameraState.x,0,cameraState.z);camera.updateMatrixWorld();if(director)director.apply(camera,s,dt,null);if(poseFocus!==null){const p=s.players[poseFocus];camera.position.set(p.x,1.9,p.z+5.5);camera.lookAt(p.x,.8,p.z);camera.updateMatrixWorld();}
+    camera.position.set(cameraState.x,cameraState.distance*Math.sin(angle),cameraState.z+s.attackDir*cameraState.distance*Math.cos(angle));camera.lookAt(cameraState.x,0,cameraState.z);camera.updateMatrixWorld();if(director)director.apply(camera,s,dt,null);if(framingV2)framed=framingV2.apply(camera,s,dt);if(poseFocus!==null){const p=s.players[poseFocus];camera.position.set(p.x,1.9,p.z+5.5);camera.lookAt(p.x,.8,p.z);camera.updateMatrixWorld();}
     // frame pacing: the live camera (the framing and edge arrow keep reading the controller's own camera state)
     if(pacer){if(poseFocus!==null)pacer.reset();else pacer.apply(camera,frameMs>0?frameMs/1000:0,pacingCutKey(s));}
     // with the director the framing and the edge arrow project through the camera actually drawn
-    const ballProjection=director?projectDrawn(s.ball):projectSoccerPoint(s.ball,cameraState,camera.aspect,config),playerProjection=director?projectDrawn(s.players[s.controlled]):projectSoccerPoint(s.players[s.controlled],cameraState,camera.aspect,config);
+    const drawnProjection=director||framed,ballProjection=drawnProjection?projectDrawn(s.ball):projectSoccerPoint(s.ball,cameraState,camera.aspect,config),playerProjection=drawnProjection?projectDrawn(s.players[s.controlled]):projectSoccerPoint(s.players[s.controlled],cameraState,camera.aspect,config);
     framing=framingShown;framing.ball=ballProjection;framing.controlled=playerProjection;Object.assign(framing.camera,cameraState);framing.elevationDegrees=elevation;
     if(Math.abs(playerProjection.x)>1||Math.abs(playerProjection.y)>1){
       const x=playerProjection.x,y=-playerProjection.y,r=Math.max(Math.abs(x),Math.abs(y));
@@ -436,7 +442,7 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     if(show){
       // The show renders the same scene with the same live avatars (recorded frames read back into one reused state copy), so it costs the
       // same at every tier: a tier-2 phone gets the replay too. `rate` slows the design clips inside the half-speed cut.
-      liveTarget[0]=director?director.pose.target.x:cameraState.x;liveTarget[1]=0;liveTarget[2]=director?director.pose.target.z:cameraState.z;
+      liveTarget[0]=director?director.pose.target.x:framed?framed.x:cameraState.x;liveTarget[1]=0;liveTarget[2]=director?director.pose.target.z:framed?framed.z:cameraState.z;
       const shown=show.update(live,dt,camera,liveTarget,quality);s=shown.state;rate=shown.rate;markers=shown.markers;if(shown.owned||shown.hold)onEdge(null);
       if(shown.owned)pacer?.reset(); // the show's camera owns the frame: no live filtering across it
     }
@@ -599,6 +605,8 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     if(ballFeel)ballFeel.update(dt,{live,shown:s,held:Boolean(holder?.hands||restartAttachment),camera,kitReady,replay:Boolean(show?.replaying||replay.active)});
     dummy.position.set(s.ball.x,.032,s.ball.z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.setScalar(ballFeel?0:config.view.ballShadowScale+Math.min(s.ball.y,config.pitch.goalHeight)*config.view.ballShadowHeightScale);dummy.updateMatrix();shadows.setMatrixAt(roster.length,dummy.matrix);shadows.instanceMatrix.needsUpdate=true;
     if(!designSceneReady)for(const net of nets){const array=net.geometry.attributes.position.array;for(let i=0;i<array.length;i+=3){const attachment=Math.max(0,(Math.abs(net.base[i])-hx)/gd),edge=Math.max(0,1-Math.abs(net.base[i+2])/(gw/2)),wave=Math.sin(time*25+net.base[i+2]*2+net.base[i+1]*2);array[i]=net.base[i]+(net.direction*s.attackDir===(goalTeam===0?1:-1)?net.direction*wave*goalPulse*.34*attachment*edge:0);}net.geometry.attributes.position.needsUpdate=true;}
+    // soccerFraming=2: ball scale, goal accent and the 2D cues on the frame actually drawn (no cues in a replay or the pose check)
+    if(framingV2){const rect=canvas.getBoundingClientRect();framingV2.draw(camera,s,playArea?.()||{x:0,y:0,width:rect.width,height:rect.height},{replaying:Boolean(show?.replaying||replay.active),markers:markers&&poseFocus===null});}
     if(poseMode==='split'&&poseFocus!==null){const p=s.players[poseFocus];camera.aspect=lastWidth/2/lastHeight;camera.updateProjectionMatrix();renderer.setScissorTest(true);renderer.setViewport(0,0,lastWidth/2,lastHeight);renderer.setScissor(0,0,lastWidth/2,lastHeight);renderer.render(scene,camera);camera.position.set(p.x,6,p.z+.1);camera.lookAt(p.x,0,p.z);camera.updateMatrixWorld();renderer.setViewport(lastWidth/2,0,lastWidth/2,lastHeight);renderer.setScissor(lastWidth/2,0,lastWidth/2,lastHeight);renderer.render(scene,camera);renderer.setScissorTest(false);renderer.setViewport(0,0,lastWidth,lastHeight);camera.aspect=lastWidth/lastHeight;camera.updateProjectionMatrix();}else if(!rqw?.draw(scene,camera,rqFocus(s)))renderer.render(scene,camera);
     // v7 near meshes are the biggest single line in the budget: shed one before the tier machinery steps down.
     if(v7Full&&!pinQuality&&quality<2&&v7Cap>0&&renderer.info.render.triangles>config.view.maxTriangles&&renderer.info.render.calls<=config.view.maxDrawCalls)v7Cap--;
@@ -627,6 +635,6 @@ export function createSoccerView({canvas,config,lite=false,playArea,layoutNodes=
     /** Soccer full: the camera's footprint on the grass (radar), null in the small match. */
     groundFrame:()=>fullStats?groundFrame:null,
     metrics:()=>({...(ballFeelState.status!=='off'?{ballFeel:{...ballFeelState,...(ballFeel?ballFeel.metrics():null)}}:null),referee:referee?.metrics()||refereeStatus,full:fullStats?{...fullStats,camera:cameraState?{x:+cameraState.x.toFixed(2),z:+cameraState.z.toFixed(2),distance:+cameraState.distance.toFixed(2),zoom:+(cameraState.zoom??cameraState.distance).toFixed(2)}:null}:null,v24:v24Metrics(),v8:{...v8Report,lod:v8?.lod??null,roofCutaway:v8?.roofCutawayActive??null,parts:v8?.metrics().parts??null,triangles:v8?.metrics().total??null},triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,programs:renderer.info.programs?.length||0,warmup:warmed,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,quality,pixelRatio:renderer.getPixelRatio(),crowdCount:crowd.count,shadows:shadows.visible,lighting:lighting.metrics(),turf:designSceneReady?{turfStatus:'ready',turfMaps:1,source:'design/environment'}:stadium.metrics(),turfSet:stadium.metrics().turfSet,stadium:v8?'Soccer v8 evening stadium':designSceneReady?'Island Design Stadium':stadium.identity,designScene:designScene?.metrics()||{status:'disabled'},effects:effects.metrics(),designVfx:designVfx.metrics(),replay:replay.metrics(),show:show?.metrics()||null,assetStatus,assetStats,restartAttachment,restartStrike,ballPosition:{x:ballRoot.position.x,y:ballRoot.position.y,z:ballRoot.position.z},kit:selectedKit?.id||null,modelCount:characters.filter(c=>c.pivot.visible).length,fallbackCount:roster.length-characters.filter(c=>c.pivot.visible).length,shirtNumbers:numberSignature.split(',').map(Number),appearances:config.view.appearance,aimVisible:aimArrow.visible,aimColor:aimMaterial.color.getHexString(),crowd3D:true,animations:characters.map(c=>c.mode),poses,landingVisible:landing.visible,arcDots:arcDots.count,framing,pitchBounds:pitchBounds(),width:lastWidth,height:lastHeight}),
-    dispose(){if(disposed)return;disposed=true;ballFeel?.dispose();ballFeel=null;rqw?.dispose();outlines?.dispose();kit?.dispose();fx?.dispose();referee?.dispose();referee=null;crowd3d?.dispose();v8?.dispose();show?.dispose();replay.dispose();designVfx.dispose();designScene?.dispose();designSceneLoader?.dispose();stadium.dispose();lighting.dispose();observer.disconnect();canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',skipReplay);for(const c of characters){if(c.design)c.dispose();else{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);c.root.traverse(o=>o.skeleton?.dispose());}}characters.length=0;for(const resource of resources)resource.dispose();resources.clear();scene.clear();renderer.dispose();renderer.forceContextLoss();}
+    dispose(){if(disposed)return;disposed=true;framingV2?.dispose();ballFeel?.dispose();ballFeel=null;rqw?.dispose();outlines?.dispose();kit?.dispose();fx?.dispose();referee?.dispose();referee=null;crowd3d?.dispose();v8?.dispose();show?.dispose();replay.dispose();designVfx.dispose();designScene?.dispose();designSceneLoader?.dispose();stadium.dispose();lighting.dispose();observer.disconnect();canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',skipReplay);for(const c of characters){if(c.design)c.dispose();else{c.mixer.stopAllAction();c.mixer.uncacheRoot(c.root);c.root.traverse(o=>o.skeleton?.dispose());}}characters.length=0;for(const resource of resources)resource.dispose();resources.clear();scene.clear();renderer.dispose();renderer.forceContextLoss();}
   };
 }

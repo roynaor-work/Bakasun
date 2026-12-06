@@ -1,5 +1,5 @@
-import {soleSampler} from './ground-lift.mjs?v=island-v2-20261107-38';
-import {createPoseProbe as legacyProbe} from './gait-v2.mjs?v=island-v2-20261107-38';
+import {soleSampler} from './ground-lift.mjs?v=island-v2-20261107-39';
+import {createPoseProbe as legacyProbe} from './gait-v2.mjs?v=island-v2-20261107-39';
 
 const aliases = {UpperLeg_L:'LeftUpLeg', LowerLeg_L:'LeftLeg', Foot_L:'LeftFoot', Toe_L:'LeftToeBase',
   UpperLeg_R:'RightUpLeg', LowerLeg_R:'RightLeg', Foot_R:'RightFoot', Toe_R:'RightToeBase',

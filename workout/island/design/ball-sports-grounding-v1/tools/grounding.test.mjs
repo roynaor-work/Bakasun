@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-38';
-import {createGroundLift} from './support.mjs?v=island-v2-20261107-38';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-39';
+import {createGroundLift} from './support.mjs?v=island-v2-20261107-39';
 
 const track = (count, map) => new Map([['athlete',Array.from({length:count},(_,i)=>({
   id:'athlete',role:'player',state:'idle',frame:i+1,restPelvis:1,pelvis:1,worldPelvis:1,

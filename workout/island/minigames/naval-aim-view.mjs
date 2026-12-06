@@ -1,8 +1,8 @@
 import * as T from '../vendor/three.module.js';
-import {navalWorldPoint} from './naval-camera.mjs?v=island-v2-20261107-38';
-import {navalBallisticPoint} from './naval-ballistics.mjs?v=island-v2-20261107-38';
-import {navalMarkKind,navalArcColor} from './naval-marks.mjs?v=island-v2-20261107-38';
-import {navalChanceColor} from './naval-v24.mjs?v=island-v2-20261107-38';
+import {navalWorldPoint} from './naval-camera.mjs?v=island-v2-20261107-39';
+import {navalBallisticPoint} from './naval-ballistics.mjs?v=island-v2-20261107-39';
+import {navalMarkKind,navalArcColor} from './naval-marks.mjs?v=island-v2-20261107-39';
+import {navalChanceColor} from './naval-v24.mjs?v=island-v2-20261107-39';
 
 /** The archery-style arc, drawn from the model's own prediction: a continuous
  * camera-facing ribbon with a dark outline, stopping at the first predicted
