@@ -1,0 +1,19 @@
+/* v25.16: "תודות ורישיונות" inside the parent window, ?credits=1 only. Codex credits-screen-v1 credits.css, scoped to
+   .island-credits (the page-level body/main/.panel/.actions rules of the prototype are not needed in the modal). */
+.island-credits { box-sizing: border-box; color: #152f37; background: #f5f3eb; font: 18px/1.55 system-ui, sans-serif; border-radius: 16px; padding: 12px clamp(12px, 3vw, 24px) 20px; max-height: min(70vh, 640px); overflow: auto; text-align: start; }
+.island-credits * { box-sizing: border-box; }
+.island-credits nav, .island-credits header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.island-credits button, .island-credits summary { min-width: 48px; min-height: 48px; font: inherit; font-weight: 650; cursor: pointer; }
+.island-credits button { padding: 8px 19px; border: 1px solid #55726f; border-radius: 24px; background: white; color: #154d4b; }
+.island-credits button:active { color: white; background: #154d4b; }
+.island-credits :focus-visible { outline: 3px solid #845114; outline-offset: 2px; }
+.island-credits h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 14px 0 16px; letter-spacing: -.02em; }
+.island-credits h2 { margin: 0; font-size: 20px; }
+.island-credits article { background: white; border: 1px solid #b9c8c2; border-radius: 16px; padding: 14px 18px; margin-block: 10px; }
+.island-credits article:first-of-type { border-inline-start: 5px solid #287368; }
+.island-credits .licence { color: #18564e; background: #e3f1e9; border-radius: 6px; padding: 3px 9px; font-size: 15px; font-weight: 650; }
+.island-credits p { margin: 8px 0 0; overflow-wrap: anywhere; }
+.island-credits details { border-block-start: 1px solid #ccd8d2; margin-block-start: 12px; }
+.island-credits summary { color: #18564e; padding-block: 9px; }
+.island-credits .address { margin: 2px 0 12px; text-align: start; user-select: all; font-size: 16px; }
+@media (max-width: 450px) { .island-credits article { padding: 14px; } }

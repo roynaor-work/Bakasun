@@ -1,0 +1,563 @@
+{
+ "credits": {
+  "landscape:off": {
+   "entry": 0,
+   "requests": [],
+   "errors": [],
+   "viaGate": true,
+   "afterClose": "toggle-city"
+  },
+  "landscape": {
+   "gate": "parent",
+   "viaGate": true,
+   "gateInfo": {
+    "tries": [
+     "button"
+    ],
+    "previousFocus": "parent"
+   },
+   "entry": 1,
+   "he": {
+    "box": true,
+    "lang": "he",
+    "dir": "rtl",
+    "title": "תודות ורישיונות",
+    "cards": 5,
+    "minTarget": [
+     81.2,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:תודות ורישיונות",
+    "boxRect": [
+     214,
+     59,
+     472,
+     273
+    ]
+   },
+   "en": {
+    "box": true,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Credits and licences",
+    "cards": 5,
+    "minTarget": [
+     83.4,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:Credits and licences",
+    "boxRect": [
+     214,
+     59,
+     472,
+     273
+    ]
+   },
+   "enOpen": {
+    "box": true,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Credits and licences",
+    "cards": 5,
+    "minTarget": [
+     83.4,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:Credits and licences",
+    "boxRect": [
+     214,
+     59,
+     472,
+     273
+    ]
+   },
+   "afterBack": {
+    "focus": "credits",
+    "box": false,
+    "controlsVisible": true
+   },
+   "afterClose": {
+    "focus": "toggle-city",
+    "modal": 0
+   },
+   "errors": [],
+   "offNoEntry": {
+    "ok": true,
+    "detail": {
+     "entry": 0,
+     "requests": [],
+     "errors": [],
+     "viaGate": true,
+     "afterClose": "toggle-city"
+    }
+   },
+   "entryWithFlag": true,
+   "hebrewThenEnglish": true,
+   "targets48": {
+    "ok": true,
+    "detail": [
+     [
+      81.2,
+      48
+     ],
+     [
+      83.4,
+      48
+     ]
+    ]
+   },
+   "noOverflowX": {
+    "ok": true,
+    "detail": [
+     0,
+     0
+    ]
+   },
+   "backFocusesEntry": {
+    "ok": true,
+    "detail": {
+     "focus": "credits",
+     "box": false,
+     "controlsVisible": true
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  },
+  "portrait:off": {
+   "entry": 0,
+   "requests": [],
+   "errors": [],
+   "viaGate": true,
+   "afterClose": "toggle-city"
+  },
+  "portrait": {
+   "gate": "parent",
+   "viaGate": true,
+   "gateInfo": {
+    "tries": [
+     "button"
+    ],
+    "previousFocus": "parent"
+   },
+   "entry": 1,
+   "he": {
+    "box": true,
+    "lang": "he",
+    "dir": "rtl",
+    "title": "תודות ורישיונות",
+    "cards": 5,
+    "minTarget": [
+     81.2,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:תודות ורישיונות",
+    "boxRect": [
+     90,
+     127,
+     266,
+     591
+    ]
+   },
+   "en": {
+    "box": true,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Credits and licences",
+    "cards": 5,
+    "minTarget": [
+     83.4,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:Credits and licences",
+    "boxRect": [
+     90,
+     127,
+     266,
+     591
+    ]
+   },
+   "enOpen": {
+    "box": true,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Credits and licences",
+    "cards": 5,
+    "minTarget": [
+     83.4,
+     48
+    ],
+    "overflowX": 0,
+    "focus": "H1:Credits and licences",
+    "boxRect": [
+     90,
+     127,
+     266,
+     591
+    ]
+   },
+   "afterBack": {
+    "focus": "credits",
+    "box": false,
+    "controlsVisible": true
+   },
+   "afterClose": {
+    "focus": "toggle-city",
+    "modal": 0
+   },
+   "errors": [],
+   "offNoEntry": {
+    "ok": true,
+    "detail": {
+     "entry": 0,
+     "requests": [],
+     "errors": [],
+     "viaGate": true,
+     "afterClose": "toggle-city"
+    }
+   },
+   "entryWithFlag": true,
+   "hebrewThenEnglish": true,
+   "targets48": {
+    "ok": true,
+    "detail": [
+     [
+      81.2,
+      48
+     ],
+     [
+      83.4,
+      48
+     ]
+    ]
+   },
+   "noOverflowX": {
+    "ok": true,
+    "detail": [
+     0,
+     0
+    ]
+   },
+   "backFocusesEntry": {
+    "ok": true,
+    "detail": {
+     "focus": "credits",
+     "box": false,
+     "controlsVisible": true
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  }
+ },
+ "diet": {
+  "wasm": "enabled",
+  "soccer": {
+   "main": {
+    "errors": [],
+    "readyMs": 4713,
+    "totalBytes": 36197833,
+    "requests": 669,
+    "listedOriginals": [
+     "design/motion2/soccer/tackles-reactions.json",
+     "design/motion2/soccer/kicks-locomotion.json",
+     "assets/soccer-v12/clips.json",
+     "assets/kid-full.glb",
+     "design/motion2/soccer/throws-receives.json",
+     "design/motion/soccer.json",
+     "assets/soccer-v24/body/models/soccer.glb",
+     "assets/soccer-v241/referee/referee.glb"
+    ],
+    "listedOriginalBytes": 11937440,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "off": {
+    "errors": [],
+    "readyMs": 4905,
+    "totalBytes": 36201446,
+    "requests": 670,
+    "listedOriginals": [
+     "design/motion2/soccer/tackles-reactions.json",
+     "design/motion2/soccer/kicks-locomotion.json",
+     "assets/soccer-v12/clips.json",
+     "assets/kid-full.glb",
+     "design/motion2/soccer/throws-receives.json",
+     "design/motion/soccer.json",
+     "assets/soccer-v24/body/models/soccer.glb",
+     "assets/soccer-v241/referee/referee.glb"
+    ],
+    "listedOriginalBytes": 11937440,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "diet": {
+    "errors": [],
+    "readyMs": 4650,
+    "totalBytes": 25978739,
+    "requests": 673,
+    "listedOriginals": [],
+    "listedOriginalBytes": 0,
+    "packed": [
+     "assets/asset-diet-v1/index.json",
+     "assets/asset-diet-v1/04-kid-full.bin",
+     "assets/asset-diet-v1/27-referee.bin",
+     "assets/asset-diet-v1/24-soccer.bin",
+     "assets/asset-diet-v1/15-soccer.bin",
+     "assets/asset-diet-v1/02-kicks-locomotion.bin",
+     "assets/asset-diet-v1/05-throws-receives.bin",
+     "assets/asset-diet-v1/01-tackles-reactions.bin",
+     "assets/asset-diet-v1/03-clips.bin"
+    ],
+    "packedBytes": 1707256,
+    "decoder": true,
+    "stats": {
+     "hits": 8,
+     "fallbacks": 0,
+     "packedBytes": 1702388,
+     "originalBytes": 11937323,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "bytesSaved": 10222707,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "diet": []
+    }
+   },
+   "offRequestsNoPackedFile": {
+    "ok": true,
+    "detail": []
+   },
+   "offSameCityAsMain": true,
+   "offSameGameAsMain": true,
+   "dietUsedPackedFiles": {
+    "ok": true,
+    "detail": {
+     "hits": 8,
+     "fallbacks": 0,
+     "packedBytes": 1702388,
+     "originalBytes": 11937323,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "dietNoListedOriginal": {
+    "ok": true,
+    "detail": []
+   },
+   "dietSameGameStructure": true
+  },
+  "hoops": {
+   "main": {
+    "errors": [],
+    "readyMs": 5162,
+    "totalBytes": 23794560,
+    "requests": 682,
+    "listedOriginals": [
+     "assets/kid-full.glb",
+     "assets/hoops-tall/motion-v12.json",
+     "assets/hoops-v241/body/models/wing.glb",
+     "assets/hoops-v241/body/models/center.glb",
+     "assets/hoops-v241/body/models/guard.glb"
+    ],
+    "listedOriginalBytes": 4287709,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "off": {
+    "errors": [],
+    "readyMs": 4767,
+    "totalBytes": 23798173,
+    "requests": 683,
+    "listedOriginals": [
+     "assets/kid-full.glb",
+     "assets/hoops-tall/motion-v12.json",
+     "assets/hoops-v241/body/models/wing.glb",
+     "assets/hoops-v241/body/models/center.glb",
+     "assets/hoops-v241/body/models/guard.glb"
+    ],
+    "listedOriginalBytes": 4287709,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "diet": {
+    "errors": [],
+    "readyMs": 4776,
+    "totalBytes": 20656383,
+    "requests": 686,
+    "listedOriginals": [],
+    "listedOriginalBytes": 0,
+    "packed": [
+     "assets/asset-diet-v1/index.json",
+     "assets/asset-diet-v1/04-kid-full.bin",
+     "assets/asset-diet-v1/11-motion-v12.bin",
+     "assets/asset-diet-v1/25-guard.bin",
+     "assets/asset-diet-v1/22-wing.bin",
+     "assets/asset-diet-v1/23-center.bin"
+    ],
+    "packedBytes": 1138442,
+    "decoder": true,
+    "stats": {
+     "hits": 5,
+     "fallbacks": 0,
+     "packedBytes": 1133618,
+     "originalBytes": 4287638,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "bytesSaved": 3141790,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "diet": []
+    }
+   },
+   "offRequestsNoPackedFile": {
+    "ok": true,
+    "detail": []
+   },
+   "offSameCityAsMain": true,
+   "offSameGameAsMain": true,
+   "dietUsedPackedFiles": {
+    "ok": true,
+    "detail": {
+     "hits": 5,
+     "fallbacks": 0,
+     "packedBytes": 1133618,
+     "originalBytes": 4287638,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "dietNoListedOriginal": {
+    "ok": true,
+    "detail": []
+   },
+   "dietSameGameStructure": {
+    "ok": false,
+    "detail": {
+     "at": 661,
+     "a": "IV#.hoops-meter,SPAN#.hoops-meter-yellow,SPAN#.hoops-meter-win,SPAN#.hoops-meter-fill,DIV#.hoops-grade,DIV#.hoops-toast,svg#.,circle#.,path#.,path#.,DIV#.hoops-steps,I#.,I#.,I#.,BUTTON#.hoops-replay,svg#.,path#.,path#.,path#.,DIV#.hoops-rep",
+     "b": "IV#.hoops-meter,SPAN#.hoops-meter-yellow,SPAN#.hoops-meter-win,SPAN#.hoops-meter-fill,DIV#.hoops-grade,DIV#.hoops-toast,DIV#.hoops-steps,I#.,I#.,I#.,BUTTON#.hoops-replay,svg#.,path#.,path#.,path#.,DIV#.hoops-replay-tag,svg#.,path#.,path#.,p"
+    }
+   }
+  },
+  "racing": {
+   "main": {
+    "errors": [],
+    "readyMs": 6392,
+    "totalBytes": 20259020,
+    "requests": 676,
+    "listedOriginals": [
+     "assets/kid-full.glb",
+     "assets/racing-pit-seq-v2/pit-actions.glb",
+     "assets/racing-pit-v1/models/wheel_front_left.glb",
+     "assets/racing-pit-v1/models/wheel_front_right.glb"
+    ],
+    "listedOriginalBytes": 3369389,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "off": {
+    "errors": [],
+    "readyMs": 5976,
+    "totalBytes": 20262633,
+    "requests": 677,
+    "listedOriginals": [
+     "assets/kid-full.glb",
+     "assets/racing-pit-seq-v2/pit-actions.glb",
+     "assets/racing-pit-v1/models/wheel_front_left.glb",
+     "assets/racing-pit-v1/models/wheel_front_right.glb"
+    ],
+    "listedOriginalBytes": 3369389,
+    "packed": [],
+    "packedBytes": 0,
+    "decoder": false,
+    "stats": null
+   },
+   "diet": {
+    "errors": [],
+    "readyMs": 6237,
+    "totalBytes": 17536438,
+    "requests": 680,
+    "listedOriginals": [],
+    "listedOriginalBytes": 0,
+    "packed": [
+     "assets/asset-diet-v1/index.json",
+     "assets/asset-diet-v1/04-kid-full.bin",
+     "assets/asset-diet-v1/18-pit-actions.bin",
+     "assets/asset-diet-v1/29-wheel_front_left.bin",
+     "assets/asset-diet-v1/30-wheel_front_right.bin"
+    ],
+    "packedBytes": 635717,
+    "decoder": true,
+    "stats": {
+     "hits": 4,
+     "fallbacks": 0,
+     "packedBytes": 630907,
+     "originalBytes": 3369332,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "bytesSaved": 2726195,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "diet": []
+    }
+   },
+   "offRequestsNoPackedFile": {
+    "ok": true,
+    "detail": []
+   },
+   "offSameCityAsMain": true,
+   "offSameGameAsMain": true,
+   "dietUsedPackedFiles": {
+    "ok": true,
+    "detail": {
+     "hits": 4,
+     "fallbacks": 0,
+     "packedBytes": 630907,
+     "originalBytes": 3369332,
+     "errors": [],
+     "entries": 22
+    }
+   },
+   "dietNoListedOriginal": {
+    "ok": true,
+    "detail": []
+   },
+   "dietSameGameStructure": true
+  }
+ }
+}
