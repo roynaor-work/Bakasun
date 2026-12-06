@@ -857,3 +857,4 @@ GPT ארכב את השיחות. בדקתי בענפים: כולם קבצים ח�
 - לא נבדק: טלפון, מרוץ ליגה מכרטיס v2, אי החזירים ב-v2, readable/hebrewCopy בדפדפן, כיבוי בחיבור עצמו.
 - תיקון (06/12/2026): soccer-framing-v2 ו-store-assets-v1 כבר נמסרו קודם (ענפים מ-02/12 ו-30/11, על בסיסים ישנים), לא "לא נמסרו". soccer-framing-v2 נבנה מול claude/wire-frame-camera-v25-12; store-assets-v1 מכיל נכסי חנות וטיוטות. בבדיקה בסוכן v25.15 (aa912b69a1a4bda63).
 - 06/12/2026 (רועי: "אתקין בערב. יש לך משימות בנתיים, רוץ עליהן, ואם יש ל-GPT זה הזמן"): הופעל סוכן v25.15 (אימות v2/readable/כיבוי, autoQuality, soccerFraming) ונשלחו 4 משימות GPT לגל 18 (store-packaging-v1 high, asset-diet-v1 extra high, credits-screen-v1 medium, families-compliance-v1 medium).
+- הבהרה (06/12/2026, רועי): מותר כל רמת חשיבה, כולל ultra ו-max, כל עוד נבדק שזו הרמה שהמשימה מצריכה. בראש כל משימה GPT שורת "למה הרמה". עודכן בסעיף 19 בנהלים.
