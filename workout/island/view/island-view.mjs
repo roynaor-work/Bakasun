@@ -26,6 +26,8 @@ import {streetFacing} from '../engine/city-sites.mjs?v=island-v2-20261107-38';
 import {cityRoadNetwork,citySidewalkPoint} from './city-traffic-model.mjs?v=island-v2-20261107-38';
 import {walkingRoute,cityCenter} from './city-navigation.mjs?v=island-v2-20261107-38';
 import {isLowQuality,qualityOverride} from '../ui/device-tier.mjs?v=island-v2-20261107-38';
+/** ?autoQuality=1 without a fixed ?renderQ= tier (the same rule as design/phone-perf-v1/auto-quality.mjs, read before its import). */
+const autoQualityRequested=(search=globalThis.location?.search||'')=>{const q=new URLSearchParams(search);return q.get('autoQuality')==='1'&&!['1','low','mid','high'].includes(q.get('renderQ')?.trim().toLowerCase());};
 
 // View contains geometry and pointer interpretation only. Placement rules,
 // resources, saves and all strings are owned by the engine and the UI.
@@ -67,6 +69,9 @@ export class IslandView {
     this.pilotReady=this.pilot.load().then(()=>{if(!this.disposed&&this.state){this.pathSignature=null;this.refreshWalkers(this.state.buildings);this.syncCity(this.state.buildings,true);}});
     this.avatar.load({}).then(()=>{if(!this.disposed){if(!this.avatarPositioned)this.avatar.holder.position.set(0,GROUND,0);this.onReady(this);}}).catch(()=>this.onError('error.avatar'));
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas);this.handlers={};this.bindEvents();this.resize();this.last=performance.now();this.samples=[];this.animate=this.animate.bind(this);this.frame=requestAnimationFrame(this.animate);
+    // v25.15 ?autoQuality=1 (Codex design/phone-perf-v1, off by default; ?renderQ=1|low|mid|high wins): the drawing resolution follows the
+    // frame times (1 / 0.85 / 0.72 of the view's own ratio, floor 0.75). Loaded only with the flag; a failed load keeps the regular path.
+    if(autoQualityRequested())import('./auto-quality.mjs?v=island-v2-20261107-38').then(m=>{if(this.disposed||!this.renderer)return;this.autoQuality=m.attachRendererQuality({renderer:this.renderer,afterResize:()=>{if(this.paused)this.renderWorld();}});}).catch(()=>{});
   }
   definition(id) {const registered=this.data.registry?.buildings?.get(id);if(registered)return registered;const b=this.data.buildings;return b instanceof Map?b.get(id):Array.isArray(b)?b.find(r=>r.id===id):b?.[id];}
   createContactShadows(){
@@ -208,7 +213,7 @@ export class IslandView {
   resize() {
     if(!this.renderer)return;const rect=this.canvas.getBoundingClientRect(),width=Math.max(1,rect.width),height=Math.max(1,rect.height),aspect=width/height;
     const pixelRatio=Math.min(this.quality==='low'?1:1.5,window.devicePixelRatio||1);
-    if(this.appliedPixelRatio!==pixelRatio){this.appliedPixelRatio=pixelRatio;this.renderer.setPixelRatio(pixelRatio);}
+    if(this.appliedPixelRatio!==pixelRatio){this.appliedPixelRatio=pixelRatio;this.renderer.setPixelRatio(pixelRatio);this.autoQuality?.setBasePixelRatio(pixelRatio);}
     if(this.renderWidth!==width||this.renderHeight!==height){this.renderWidth=width;this.renderHeight=height;this.renderer.setSize(width,height,false);this.citySites?.resize(width,height);this.readyPlots?.resize(width,height);}
     const compact=width>height&&height<=500;
     const c=this.data.config.cityView.camera;
@@ -285,10 +290,11 @@ export class IslandView {
     });
     listen('pointercancel',e=>{this.pointers.delete(e.pointerId);this.dragged=true;this.pinch=0;this.gestureMidpoint=null;});
     listen('wheel',e=>{e.preventDefault();this.zoomAt(Math.exp(-e.deltaY*.001),e.clientX,e.clientY);},{passive:false});
-    listen('webglcontextlost',e=>{e.preventDefault();this.onError('error.webgl');});
+    listen('webglcontextlost',e=>{e.preventDefault();this.autoQuality?.reset();this.onError('error.webgl');});
   }
   animate(now) {
     if(this.disposed)return;const delta=Math.min((now-this.last)/1000,.05),time=now/1000;this.last=now;
+    this.autoQuality?.sample(now,!document.hidden&&!this.paused&&!this.preview);
     if(!document.hidden&&!this.paused){
       this.environment.tick(time);this.citizens.tick(delta,time);this.pilot.tick(delta);this.cityTraffic?.update(delta);this.cityGrowth?.update(delta);
       if(!this.touring&&!this.route.length&&this.walkPoints?.length>1&&now>(this.nextWalk||0)){const here=this.avatar.holder.position;let nearest=0;for(let i=0;i<this.walkPoints.length;i++)if(here.distanceTo(this.walkPoints[i])<here.distanceTo(this.walkPoints[nearest]))nearest=i;const p=this.walkPoints[nearest],next=this.walkPoints[p.neighbors?.[Math.floor(time)%p.neighbors.length]??nearest];this.route.push({x:p.x,y:p.y,z:p.z},{x:next.x,y:next.y,z:next.z});this.nextWalk=now+1500;}
@@ -309,6 +315,6 @@ export class IslandView {
     }
     this.frame=requestAnimationFrame(this.animate);
   }
-  metrics() {return {triangles:this.renderer?.info.render.triangles||0,calls:this.renderer?.info.render.calls||0,fps:this.samples?.length||0,citizens:this.citizens?.people.length||0,pedestrians:this.citizens?.metrics(),paths:this.paths?.routes.map(r=>({id:r.id,connected:r.connected})),roads:this.roadBatch?.metrics(),streets:this.cityStreets?.metrics(),readyPlots:this.readyPlots?.metrics(),traffic:this.cityTraffic?.metrics(),pixelRatio:this.renderer?.getPixelRatio()||0,quality:this.quality,occlusion:this.occlusion?.metrics(),avatarLoaded:!!this.avatar?.root,models:this.models?.metrics(),pilot:this.pilot?.metrics(),renderer:this.renderer?.getContext().getParameter(this.renderer.getContext().VERSION)};}
-  dispose() {if(this.disposed)return;this.disposed=true;this.clearTourPath();this.clearTourMarker();cancelAnimationFrame(this.frame);this.detachAvatarPreview();this.clearGhost();this.cityDepth?.dispose();disposePath(this.pathsMesh);this.cityGrowth?.dispose();this.citySites?.dispose();this.readyPlots?.dispose();this.cityOverlay?.dispose();this.roadBatch?.dispose();this.cityStreets?.dispose();this.cityTraffic?.dispose();this.contactShadows?.dispose();this.contactShadows?.geometry.dispose();this.contactShadows?.material.map.dispose();this.contactShadows?.material.dispose();this.radius?.geometry.dispose();this.radius?.material.dispose();for(const item of this.groups.values())disposeBuilding(item.group);this.citizens?.dispose();this.pilot?.dispose();this.models?.dispose();this.resizeObserver?.disconnect();for(const [type,handler]of Object.entries(this.handlers||{}))this.canvas.removeEventListener(type,handler);this.avatar?.dispose();this.environment?.dispose();this.sun?.shadow.dispose();this.lighting?.dispose();this.occlusion?.dispose();this.renderer?.dispose();}
+  metrics() {return {triangles:this.renderer?.info.render.triangles||0,calls:this.renderer?.info.render.calls||0,fps:this.samples?.length||0,citizens:this.citizens?.people.length||0,pedestrians:this.citizens?.metrics(),paths:this.paths?.routes.map(r=>({id:r.id,connected:r.connected})),roads:this.roadBatch?.metrics(),streets:this.cityStreets?.metrics(),readyPlots:this.readyPlots?.metrics(),traffic:this.cityTraffic?.metrics(),pixelRatio:this.renderer?.getPixelRatio()||0,...(this.autoQuality?{autoQuality:this.autoQuality.level}:{}),quality:this.quality,occlusion:this.occlusion?.metrics(),avatarLoaded:!!this.avatar?.root,models:this.models?.metrics(),pilot:this.pilot?.metrics(),renderer:this.renderer?.getContext().getParameter(this.renderer.getContext().VERSION)};}
+  dispose() {if(this.disposed)return;this.disposed=true;this.autoQuality?.dispose();this.autoQuality=null;this.clearTourPath();this.clearTourMarker();cancelAnimationFrame(this.frame);this.detachAvatarPreview();this.clearGhost();this.cityDepth?.dispose();disposePath(this.pathsMesh);this.cityGrowth?.dispose();this.citySites?.dispose();this.readyPlots?.dispose();this.cityOverlay?.dispose();this.roadBatch?.dispose();this.cityStreets?.dispose();this.cityTraffic?.dispose();this.contactShadows?.dispose();this.contactShadows?.geometry.dispose();this.contactShadows?.material.map.dispose();this.contactShadows?.material.dispose();this.radius?.geometry.dispose();this.radius?.material.dispose();for(const item of this.groups.values())disposeBuilding(item.group);this.citizens?.dispose();this.pilot?.dispose();this.models?.dispose();this.resizeObserver?.disconnect();for(const [type,handler]of Object.entries(this.handlers||{}))this.canvas.removeEventListener(type,handler);this.avatar?.dispose();this.environment?.dispose();this.sun?.shadow.dispose();this.lighting?.dispose();this.occlusion?.dispose();this.renderer?.dispose();}
 }

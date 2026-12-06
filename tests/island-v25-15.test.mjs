@@ -33,3 +33,39 @@ test('fire: the friend walk keeps the v25.14 clip without ?gaitV2=1 and starts a
   const plain = walkFromSetDown(new T.AnimationClip('walk_out', 1.5, [new T.VectorKeyframeTrack('Root.position', [0, 1.5], [0, 0, 0, 0, 0, 1]), bone]));
   assert.equal(plain.duration, 1.5);
 });
+
+// ---- B: ?autoQuality=1 (design/phone-perf-v1) in view/island-view.mjs ---------------------------------------------------------------
+test('autoQuality: the runtime copy is the Codex module, in the offline shell, and loaded only behind its flag', async () => {
+  assert.equal(await read('view/auto-quality.mjs'), await read('design/phone-perf-v1/auto-quality.mjs'));
+  const manifest = JSON.parse(await read('offline-manifest.json'));
+  assert.ok(JSON.stringify(manifest).includes('view/auto-quality.mjs'), 'listed in the offline manifest');
+  const view = await read('view/island-view.mjs');
+  assert.ok(!/^import[^\n]*auto-quality/m.test(view), 'no static import');
+  assert.match(view, /if\(autoQualityRequested\(\)\)import\('\.\/auto-quality\.mjs\?v=island-v2-\d+-\d+'\)/);
+  for (const hook of ['this.autoQuality?.setBasePixelRatio(pixelRatio);', 'this.autoQuality?.sample(now,!document.hidden&&!this.paused&&!this.preview);',
+    'this.autoQuality?.dispose();this.autoQuality=null;', 'this.autoQuality?.reset();']) assert.ok(view.includes(hook), hook);
+  // the view's own gate reads the URL the same way as the module
+  const gate = view.match(/const autoQualityRequested=\(search=[^;]*;return [^;]*;\};/)?.[0];
+  assert.ok(gate);
+  const requested = new Function(gate.replace('const autoQualityRequested=', 'return ').replace(/;$/, ''))();
+  const {autoQualityEnabled} = await import('../workout/island/view/auto-quality.mjs');
+  for (const search of ['', '?autoQuality=1', '?autoQuality=0', '?autoQuality=true', '?autoQuality=1&renderQ=1', '?autoQuality=1&renderQ=Low', '?autoQuality=1&renderQ=0',
+    '?autoQuality=1&renderQ=mid', '?autoQuality=1&renderQ=high', '?autoQuality=1&renderQ=%20high'])
+    assert.equal(requested(search), autoQualityEnabled(search), search);
+});
+
+test('autoQuality: frame times move the renderer ratio one step at a time, within the base and the 0.75 floor', async () => {
+  const {attachRendererQuality} = await import('../workout/island/view/auto-quality.mjs');
+  assert.equal(attachRendererQuality({renderer: {getPixelRatio: () => 1.5}, search: ''}), null);
+  let ratio = 1.5, resized = 0;
+  const renderer = {getPixelRatio: () => ratio, setPixelRatio: r => { ratio = r; }};
+  const q = attachRendererQuality({renderer, search: '?autoQuality=1', afterResize: () => resized++});
+  let now = 0;
+  const run = (ms, step, active = true) => { for (const end = now + ms; now < end; now += step) q.sample(now, active); };
+  run(4200, 33.4); assert.equal(q.level, 1); assert.equal(ratio, 1.5 * .85);
+  run(4500, 33.4); assert.equal(q.level, 2); assert.equal(ratio, 1.5 * .72);
+  run(20000, 33.4, false); assert.equal(q.level, 2, 'no step while hidden or paused');
+  q.setBasePixelRatio(1); assert.equal(ratio, .75, 'the view lowers its own ratio: the floor holds');
+  run(25000, 16.7); assert.equal(q.level, 0); assert.equal(ratio, 1);
+  q.setBasePixelRatio(1.5); q.dispose(); assert.equal(ratio, 1.5); assert.ok(resized >= 4);
+});

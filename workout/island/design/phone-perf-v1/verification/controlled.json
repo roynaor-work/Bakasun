@@ -1,0 +1,112 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1.5,
+  "samples": [
+    {
+      "scene": "hub",
+      "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "passes": [
+        {
+          "enabled": false,
+          "level": 0,
+          "changes": [],
+          "buffer": [
+            844,
+            390
+          ],
+          "n": 10,
+          "p50": 450,
+          "p90": 883.3,
+          "fps": 1.94,
+          "calls": 29,
+          "triangles": 240563
+        },
+        {
+          "enabled": true,
+          "level": 2,
+          "changes": [
+            [
+              3717,
+              1,
+              [
+                717,
+                331
+              ]
+            ],
+            [
+              8000,
+              2,
+              [
+                633,
+                292
+              ]
+            ]
+          ],
+          "buffer": [
+            633,
+            292
+          ],
+          "n": 19,
+          "p50": 233.3,
+          "p90": 466.7,
+          "fps": 4.32,
+          "calls": 29,
+          "triangles": 240563
+        },
+        {
+          "enabled": false,
+          "level": 0,
+          "changes": [],
+          "buffer": [
+            844,
+            390
+          ],
+          "n": 15,
+          "p50": 283.4,
+          "p90": 299.9,
+          "fps": 3.52,
+          "calls": 29,
+          "triangles": 240563
+        }
+      ],
+      "network": {
+        "requests": 565,
+        "transferBytes": 12240531,
+        "encodedBodyBytes": 12080752,
+        "decodedBodyBytes": 12080752,
+        "assetPaths": [
+          "workout/island/assets/icons/island.svg",
+          "workout/island/assets/kid-full.glb",
+          "workout/island/assets/models/adult-man-rigged-512.glb",
+          "workout/island/assets/models/adult-woman-rigged-512.glb",
+          "workout/island/assets/models/city/34-town-hall.glb",
+          "workout/island/assets/models/city/47-sedan-car.glb",
+          "workout/island/assets/models/city/50-police-car.glb",
+          "workout/island/assets/models/city/51-ambulance.glb",
+          "workout/island/assets/models/city/52-taxi.glb",
+          "workout/island/assets/models/palm-tree-512.glb",
+          "workout/island/assets/textures/city-asphalt.jpg",
+          "workout/island/assets/textures/city-pavers.jpg",
+          "workout/island/assets/textures/coastal-grass.jpg",
+          "workout/island/assets/textures/coastal-sand.jpg",
+          "workout/island/assets/textures/naval-waternormals.jpg",
+          "workout/island/assets/ui-icons-v2/normal/coin.svg"
+        ],
+        "errors": [],
+        "httpFailures": [],
+        "externalAttempts": [],
+        "wasmAttempts": []
+      }
+    }
+  ],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  }
+}
