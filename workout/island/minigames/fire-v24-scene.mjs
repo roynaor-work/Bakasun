@@ -189,9 +189,18 @@ export function createInteriorScene({model,canvas,lite=false,createRenderer=o=>n
     }
     try{const g=await loadGLB(V24_ASSETS.firefighter);if(disposed)return;const visual=fitModel(g.scene,{path:'firefighter',rotationY:0,scale:1},{height:1.78});visual.position.set(-1.9,0,3.1);visual.rotation.y=Math.PI;scene.add(visual);crew=visual;crewRig=createFireCrewRig(g.scene,g.animations,GRIP);}catch{crew=null;}
   }
+  // v25.15, only with ?gaitV2=1: walk_out first sets the friend down (Root.position y rises from -0.48 m for the girl, -0.13 m for the pets,
+  // over 0.33 s) and then walks forward. The scene moves the friend itself, so the whole Root track is dropped; that also dropped the set-down
+  // height, and the waiting friend's walk started (and looped back) with the feet 0.47 m above the floor (tools/fire-ground-v25-15.html).
+  // Here the walk loop starts where the set-down ends (the first key with Root y back at 0), so every loop is plain walking.
+  const walkFromSetDown=c=>{const w=c.clone(),root=w.tracks.find(t=>/^Root\.position$/.test(t.name)&&t.getValueSize()===3);let t0=0;
+    if(root)for(let i=0;i<root.times.length;i++)if(Math.abs(root.values[i*3+1])<.005){t0=root.times[i];break;}
+    w.tracks=w.tracks.filter(t=>!/^Root\.position/.test(t.name)).map(t=>{if(!(t0>0)||t.times.length<2)return t;const k=t.clone(),n=k.getValueSize();let i=0;
+      while(i<k.times.length-1&&k.times[i]<t0-1e-4)i++;k.times=k.times.slice(i).map(x=>Math.max(0,x-t0));k.values=k.values.slice(i*n);return k;});
+    w.resetDuration();return w;};
   async function friendObject(id){
     if(!friends.has(id)){
-      const pending=loadGLB(V24_ASSETS.friends+id+'.glb').then(g=>{const clips=new Map();for(const c of g.animations){if(c.name==='walk_out'){const w=c.clone();w.tracks=w.tracks.filter(t=>!/^Root\.position/.test(t.name));clips.set('walk',w);}clips.set(c.name,c);}return {root:g.scene,clips};});friends.set(id,pending);
+      const pending=loadGLB(V24_ASSETS.friends+id+'.glb').then(g=>{const clips=new Map();for(const c of g.animations){if(c.name==='walk_out'){const w=c.clone();w.tracks=w.tracks.filter(t=>!/^Root\.position/.test(t.name));clips.set('walk',groundV2On()?walkFromSetDown(c):w);}clips.set(c.name,c);}return {root:g.scene,clips};});friends.set(id,pending);
       if(roomBarrier)void pending.catch(()=>{if(friends.get(id)===pending)friends.delete(id);});
     }
     return friends.get(id);

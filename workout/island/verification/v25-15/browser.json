@@ -1,0 +1,1397 @@
+{
+ "league": {
+  "leagueAtStart": {
+   "enabled": true,
+   "only": true,
+   "v2": true,
+   "race": 0,
+   "season": 1,
+   "total": 12
+  },
+  "leagueActive": {
+   "ok": true,
+   "detail": {
+    "enabled": true,
+    "only": true,
+    "v2": true,
+    "race": 0,
+    "season": 1,
+    "total": 12
+   }
+  },
+  "round0:launchedLeagueRace": {
+   "ok": true,
+   "detail": {
+    "league": "true",
+    "heading": "ליגה · מרוץ 1 מתוך 12 · מפרץ האור · יום",
+    "ctxLeague": {
+     "stage": 1,
+     "race": 0
+    },
+    "simple": true
+   }
+  },
+  "round0:finishAccepted": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "league": {
+     "place": 1,
+     "points": 26,
+     "coins": 145,
+     "seasonDone": false,
+     "seasonPrize": 0,
+     "podium": null,
+     "teamChampion": null,
+     "rank": null,
+     "season": 1,
+     "race": 0,
+     "track": "מפרץ האור",
+     "laps": 3,
+     "order": [
+      "player",
+      "ai-1",
+      "ai-2",
+      "ai-3",
+      "ai-4",
+      "ai-5",
+      "ai-6",
+      "ai-7",
+      "ai-8",
+      "ai-9",
+      "ai-10",
+      "ai-11"
+     ]
+    },
+    "raceBefore": 0,
+    "raceAfter": 1,
+    "moneySame": true
+   }
+  },
+  "round0:v2Result": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "heading": "הצלחת",
+    "notes": [
+     "145 מטבעות ליגה"
+    ],
+    "againDisabled": false,
+    "stars": 0,
+    "ribbon": false,
+    "targets": [
+     [
+      "game-sound",
+      48,
+      48
+     ],
+     [
+      "game-again",
+      396,
+      62
+     ],
+     [
+      "game-exit",
+      396,
+      48
+     ]
+    ]
+   }
+  },
+  "round1:launchedLeagueRace": {
+   "ok": true,
+   "detail": {
+    "league": "true",
+    "heading": "ליגה · מרוץ 2 מתוך 12 · סיבוב הארזים · יום · מרוץ ארוך",
+    "ctxLeague": {
+     "stage": 8,
+     "race": 1
+    },
+    "simple": true
+   }
+  },
+  "round1:finishAccepted": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "league": {
+     "place": 1,
+     "points": 26,
+     "coins": 145,
+     "seasonDone": false,
+     "seasonPrize": 0,
+     "podium": null,
+     "teamChampion": null,
+     "rank": null,
+     "season": 1,
+     "race": 1,
+     "track": "סיבוב הארזים",
+     "laps": 3,
+     "order": [
+      "player",
+      "ai-1",
+      "ai-2",
+      "ai-3",
+      "ai-4",
+      "ai-5",
+      "ai-6",
+      "ai-7",
+      "ai-8",
+      "ai-9",
+      "ai-10",
+      "ai-11"
+     ]
+    },
+    "raceBefore": 1,
+    "raceAfter": 2,
+    "moneySame": true
+   }
+  },
+  "round1:v2Result": {
+   "ok": true,
+   "detail": {
+    "v2": true,
+    "heading": "הצלחת",
+    "notes": [
+     "145 מטבעות ליגה"
+    ],
+    "againDisabled": false,
+    "stars": 0,
+    "ribbon": false,
+    "targets": [
+     [
+      "game-sound",
+      48,
+      48
+     ],
+     [
+      "game-again",
+      396,
+      62
+     ],
+     [
+      "game-exit",
+      396,
+      48
+     ]
+    ]
+   }
+  },
+  "lastRace:seasonEndedOnResult": {
+   "ok": true,
+   "detail": {
+    "last": {
+     "ok": true,
+     "league": {
+      "place": 1,
+      "points": 26,
+      "coins": 145,
+      "seasonDone": true,
+      "seasonPrize": 650,
+      "podium": [
+       "player",
+       "almog",
+       "turkiz"
+      ],
+      "teamChampion": "flame",
+      "rank": 1,
+      "season": 1,
+      "race": 11,
+      "track": "שערי האבן",
+      "laps": 3,
+      "order": [
+       "player",
+       "ai-1",
+       "ai-2",
+       "ai-3",
+       "ai-4",
+       "ai-5",
+       "ai-6",
+       "ai-7",
+       "ai-8",
+       "ai-9",
+       "ai-10",
+       "ai-11"
+      ]
+     },
+     "raceBefore": 11,
+     "raceAfter": 12,
+     "moneySame": true
+    },
+    "lastRes": {
+     "v2": true,
+     "heading": "הצלחת",
+     "notes": [
+      "795 מטבעות ליגה",
+      "העונה הסתיימה"
+     ],
+     "againDisabled": true,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    }
+   }
+  },
+  "lastRace:cardSaysSeasonEnded": {
+   "ok": true,
+   "detail": {
+    "feedback": "מרוצים×▶שחקהעונה הסתיימה",
+    "active": false,
+    "modal": 0
+   }
+  },
+  "islandFieldsUntouched": {
+   "ok": true,
+   "detail": {}
+  },
+  "errors": [],
+  "noPageErrors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "boar": {
+  "dead:v2ResultAfterCampaignEnd": {
+   "ok": true,
+   "detail": {
+    "res": {
+     "v2": true,
+     "heading": "סיימת",
+     "notes": [],
+     "againDisabled": false,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    },
+    "after": {
+     "active": false,
+     "frame": false
+    },
+    "modes": [
+     {
+      "frames": 1,
+      "ready": true,
+      "mode": "battle"
+     }
+    ]
+   }
+  },
+  "dead:backToMap": {
+   "ok": true,
+   "detail": {
+    "map": true,
+    "modal": 0,
+    "inert": false
+   }
+  },
+  "dead:errors": [],
+  "dead:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "win:v2ResultAfterCampaignEnd": {
+   "ok": true,
+   "detail": {
+    "res": {
+     "v2": true,
+     "heading": "הצלחת",
+     "notes": [],
+     "againDisabled": false,
+     "stars": 0,
+     "ribbon": false,
+     "targets": [
+      [
+       "game-sound",
+       48,
+       48
+      ],
+      [
+       "game-again",
+       396,
+       62
+      ],
+      [
+       "game-exit",
+       396,
+       48
+      ]
+     ]
+    },
+    "after": {
+     "active": false,
+     "frame": false
+    },
+    "modes": [
+     {
+      "frames": 1,
+      "ready": true,
+      "mode": "battle"
+     }
+    ]
+   }
+  },
+  "win:backToMap": {
+   "ok": true,
+   "detail": {
+    "map": true,
+    "modal": 0,
+    "inert": false
+   }
+  },
+  "win:errors": [],
+  "win:noPageErrors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "readable": {
+  "offEqualsMain:menu": {
+   "ok": true,
+   "detail": {
+    "at": 12646,
+    "main": "ion=>\"גרסה: TAG\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "ion=>\"גרסה: TAG\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:home": {
+   "ok": true,
+   "detail": {
+    "at": 1996,
+    "main": "button>\"כל המשחקים\"</></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "button>\"כל המשחקים\"</></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:howto": {
+   "ok": true,
+   "detail": {
+    "at": 3693,
+    "main": "rentColor></></></></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "rentColor></></></></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "offEqualsMain:result": {
+   "ok": true,
+   "detail": {
+    "at": 4228,
+    "main": "tton>\"לחזור לאי\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}",
+    "off": "tton>\"לחזור לאי\"</></></></></>|body:CANVAS#world.,MAIN#interface.island-ui clean-hud,DIV#modal-root.,SCRIPT#.,SCRIPT#.,SCRIPT#.|html:{\"ready\":\"true\"}"
+   }
+  },
+  "main:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "off:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "readable:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "hebrewCopy:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "both:noPageErrors": {
+   "ok": true,
+   "detail": []
+  },
+  "readable:cssOn": {
+   "ok": true,
+   "detail": "1"
+  },
+  "both:cssOn": {
+   "ok": true,
+   "detail": "1"
+  },
+  "hebrewCopy:wordsChanged": {
+   "ok": true,
+   "detail": {
+    "off": [
+     [
+      "×",
+      "מושתק",
+      "לשחק",
+      "איך לשחק",
+      "שדרוגים",
+      "כל המשחקים"
+     ],
+     [
+      "×",
+      "מושתק",
+      "→",
+      "←",
+      "לשחק",
+      "🔊 לשמוע הוראות"
+     ]
+    ],
+    "hebrewCopy": [
+     [
+      "×",
+      "מושתק",
+      "לשחק",
+      "איך משחקים",
+      "שדרוגים",
+      "לכל המשחקים"
+     ],
+     [
+      "×",
+      "מושתק",
+      "→",
+      "←",
+      "מתחילים",
+      "🔊 לשמוע הוראות"
+     ]
+    ]
+   }
+  },
+  "counts": {
+   "main": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 86x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 69x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 112x44",
+      "game-again 126x44",
+      "game-stages 158x44",
+      "game-exit 134x44"
+     ]
+    }
+   },
+   "off": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 86x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 69x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 112x44",
+      "game-again 126x44",
+      "game-stages 158x44",
+      "game-exit 134x44"
+     ]
+    }
+   },
+   "readable": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 0,
+     "under48List": []
+    },
+    "home": {
+     "texts": 9,
+     "under14": 0,
+     "targets": 7,
+     "under48": 0,
+     "under48List": []
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 0,
+     "targets": 8,
+     "under48": 0,
+     "under48List": []
+    },
+    "result": {
+     "texts": 31,
+     "under14": 0,
+     "targets": 9,
+     "under48": 2,
+     "under48List": [
+      "uo-button uo-primary 155x47",
+      "uo-button uo-later 155x47"
+     ]
+    }
+   },
+   "hebrewCopy": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 13,
+     "under48List": [
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40",
+      "offline-pack-download 65x40"
+     ]
+    },
+    "home": {
+     "texts": 9,
+     "under14": 5,
+     "targets": 7,
+     "under48": 1,
+     "under48List": [
+      "game-library-back 92x44"
+     ]
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 1,
+     "targets": 8,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "BUTTON 44x44",
+      "BUTTON 44x44",
+      "game-understood 88x44",
+      "game-help-again 146x44"
+     ]
+    },
+    "result": {
+     "texts": 31,
+     "under14": 2,
+     "targets": 9,
+     "under48": 5,
+     "under48List": [
+      "game-sound 77x44",
+      "game-next-stage 133x44",
+      "game-again 133x44",
+      "game-stages 138x44",
+      "game-exit 126x44"
+     ]
+    }
+   },
+   "both": {
+    "menu": {
+     "texts": 85,
+     "under14": 0,
+     "targets": 29,
+     "under48": 0,
+     "under48List": []
+    },
+    "home": {
+     "texts": 9,
+     "under14": 0,
+     "targets": 7,
+     "under48": 0,
+     "under48List": []
+    },
+    "howto": {
+     "texts": 20,
+     "under14": 0,
+     "targets": 8,
+     "under48": 0,
+     "under48List": []
+    },
+    "result": {
+     "texts": 31,
+     "under14": 0,
+     "targets": 9,
+     "under48": 2,
+     "under48List": [
+      "uo-button uo-primary 155x47",
+      "uo-button uo-later 155x47"
+     ]
+    }
+   }
+  },
+  "buttons": {
+   "main": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "off": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "readable": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך לשחק",
+     "שדרוגים",
+     "כל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "לשחק",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "המשך",
+     "עוד פעם",
+     "מפת השלבים",
+     "לחזור לאי"
+    ]
+   },
+   "hebrewCopy": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך משחקים",
+     "שדרוגים",
+     "לכל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "מתחילים",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "לשלב הבא",
+     "לשחק שוב",
+     "בחירת שלב",
+     "לחזור לאי"
+    ]
+   },
+   "both": {
+    "home": [
+     "×",
+     "מושתק",
+     "לשחק",
+     "איך משחקים",
+     "שדרוגים",
+     "לכל המשחקים"
+    ],
+    "howto": [
+     "×",
+     "מושתק",
+     "→",
+     "←",
+     "מתחילים",
+     "🔊 לשמוע הוראות"
+    ],
+    "result": [
+     "×",
+     "מושתק",
+     "שדרג",
+     "אחר כך",
+     "סדנת ציוד",
+     "לשלב הבא",
+     "לשחק שוב",
+     "בחירת שלב",
+     "לחזור לאי"
+    ]
+   }
+  }
+ },
+ "fire": {
+  "before:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "living:team",
+     "role": "friend",
+     "first": 509,
+     "last": 517,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 830,
+     "last": 838,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 938,
+     "last": 946,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "before:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 2,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {
+    "hover": {
+     "id": "bedroom:team",
+     "role": "friend",
+     "first": 938,
+     "last": 946,
+     "state": "team",
+     "value": 0.4653
+    }
+   },
+   "soleMin": 0,
+   "soleMax": 0.469,
+   "pelvisRange": [
+    0.6,
+    0.6
+   ],
+   "framesAbove10cm": 16,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "mainGaitV2:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "mainGaitV2:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "mainGaitV2:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": -0.044,
+   "soleMax": 0.415,
+   "pelvisRange": [
+    0.339,
+    0.611
+   ],
+   "framesAbove10cm": 8,
+   "framesBelow25mm": 7,
+   "errors": []
+  },
+  "gaitV2:entry:3": {
+   "frames": 441,
+   "finished": true,
+   "rooms": [
+    "living"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 0,
+   "first": {},
+   "soleMin": null,
+   "soleMax": null,
+   "pelvisRange": null,
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:entry:9": {
+   "frames": 762,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "living"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:entry:21": {
+   "frames": 1083,
+   "finished": true,
+   "rooms": [
+    "hallway",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:floors:3": {
+   "frames": 1191,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom"
+   ],
+   "probe": true,
+   "groundFix": true,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "gaitV2:floors:9": {
+   "frames": 1941,
+   "finished": true,
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "living",
+    "bedroom"
+   ],
+   "probe": false,
+   "groundFix": false,
+   "counts": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0
+   },
+   "eligible": 65,
+   "first": {},
+   "soleMin": 0.005,
+   "soleMax": 0.015,
+   "pelvisRange": [
+    0.604,
+    0.611
+   ],
+   "framesAbove10cm": 0,
+   "framesBelow25mm": 0,
+   "errors": []
+  },
+  "total": {
+   "before": {
+    "fall": 0,
+    "hover": 8,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 64,
+    "framesBelow25mm": 0,
+    "soleMax": 0.469,
+    "soleMin": 0,
+    "pelvisMin": 0.6
+   },
+   "mainGaitV2": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 32,
+    "framesBelow25mm": 28,
+    "soleMax": 0.415,
+    "soleMin": -0.044,
+    "pelvisMin": 0.339
+   },
+   "gaitV2": {
+    "fall": 0,
+    "hover": 0,
+    "penetration": 0,
+    "pelvisChange": 0,
+    "eligible": 260,
+    "framesAbove10cm": 0,
+    "framesBelow25mm": 0,
+    "soleMax": 0.015,
+    "soleMin": 0.005,
+    "pelvisMin": 0.604
+   }
+  },
+  "gaitV2NoWorse": {
+   "ok": true,
+   "detail": {
+    "before": {
+     "fall": 0,
+     "hover": 8,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 64,
+     "framesBelow25mm": 0,
+     "soleMax": 0.469,
+     "soleMin": 0,
+     "pelvisMin": 0.6
+    },
+    "mainGaitV2": {
+     "fall": 0,
+     "hover": 0,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 32,
+     "framesBelow25mm": 28,
+     "soleMax": 0.415,
+     "soleMin": -0.044,
+     "pelvisMin": 0.339
+    },
+    "gaitV2": {
+     "fall": 0,
+     "hover": 0,
+     "penetration": 0,
+     "pelvisChange": 0,
+     "eligible": 260,
+     "framesAbove10cm": 0,
+     "framesBelow25mm": 0,
+     "soleMax": 0.015,
+     "soleMin": 0.005,
+     "pelvisMin": 0.604
+    }
+   }
+  },
+  "groundFixOnlyWithFlag": true
+ }
+}
