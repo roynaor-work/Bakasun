@@ -53,7 +53,7 @@ test('every session reads the slot only through ctx.adaptive, and the engine kee
     'racing-session.mjs':/\.\.\.\(ctx\.adaptive\?\{stage:adaptRacingStage/,'naval.mjs':/\.\.\.\(ctx\.adaptive\?\{balance:adaptNaval/,'fire.mjs':/if\(ctx\.adaptive\)\{session\.balance=adaptFire/,
     'hoops-session.mjs':/matchTeams\(adaptHoops\(balance,ctx\.adaptive\)/,'soccer-session.mjs':/config:context\.drill\?balance:adaptSoccer/,'catch-session6.mjs':/adaptCatch\(\{\.\.\.balance/,
     'alpine-runner-session.mjs':/if \(ctx\.adaptive\) engine = createAlpineRunner/,'boar-session.mjs':/if\(ctx\.adaptive\)bridge\.adaptiveStart=/};
-  for(const [file,pattern] of Object.entries(wired)){const text=read('minigames/'+file);assert.match(text,pattern,file);assert.match(text,/adaptive-ease\.mjs\?v=island-v2-20261107-39'|ctx\.adaptive\.raw/,file+' imports with the release tag');}
+  for(const [file,pattern] of Object.entries(wired)){const text=read('minigames/'+file);assert.match(text,pattern,file);assert.match(text,/adaptive-ease\.mjs\?v=island-v2-20261107-40'|ctx\.adaptive\.raw/,file+' imports with the release tag');}
   const game=read('minigames/boar-island/game.js');
   assert.match(game,/s=adaptiveHpScale===1\?s0:/,'boar spawn keeps the stats object when the scale is 1');
   assert.match(game,/function completeWave\(\)\{\n  adaptiveEnd\(\{won:true,margin:hp\/stats\(save\)\.hp\}\);/);

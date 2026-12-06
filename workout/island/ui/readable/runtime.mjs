@@ -1,4 +1,4 @@
-import { copyForHebrew, hebrewCopy } from './hebrew-copy.mjs?v=island-v2-20261107-39';
+import { copyForHebrew, hebrewCopy } from './hebrew-copy.mjs?v=island-v2-20261107-40';
 export { copyForHebrew, hebrewCopy };
 
 const translationKeys = Object.freeze({
@@ -32,7 +32,7 @@ export function installReadable({ document: doc, search }) {
   if (root.dataset.islandReadable === '1') return;
   const stylesheet = doc.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./readable.css?v=island-v2-20261107-39', import.meta.url).href;
+  stylesheet.href = new URL('./readable.css?v=island-v2-20261107-40', import.meta.url).href;
   root.dataset.islandReadable = '1';
   doc.head.append(stylesheet);
 }
