@@ -1,0 +1,502 @@
+{
+  "node": "v24.19.0",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "results": [
+    {
+      "sport": "soccer",
+      "cue": "kick",
+      "seconds": 0.41,
+      "before": {
+        "lufs": -27.8,
+        "peak": -16.1,
+        "bytes": 6811,
+        "file": "assets/soccer-v24/fx/audio/kick-strong.ogg"
+      },
+      "after": {
+        "lufs": -28,
+        "peak": -11.9,
+        "pcmBytes": 39360,
+        "coldMs": 10.64,
+        "medianMs": 2.85
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "pass",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -30.6,
+        "peak": -17.5,
+        "bytes": 6181,
+        "file": "assets/soccer-v24/fx/audio/kick-soft.ogg"
+      },
+      "after": {
+        "lufs": -32.1,
+        "peak": -14,
+        "pcmBytes": 38400,
+        "coldMs": 4.37,
+        "medianMs": 2.21
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "ball",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -32.7,
+        "peak": -21.3,
+        "bytes": 6552,
+        "file": "assets/soccer-v24/fx/audio/ball-land.ogg"
+      },
+      "after": {
+        "lufs": -33.8,
+        "peak": -18,
+        "pcmBytes": 38400,
+        "coldMs": 1.83,
+        "medianMs": 1.5
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "post",
+      "seconds": 0.46,
+      "before": {
+        "lufs": -27.3,
+        "peak": -16.7,
+        "bytes": 7190,
+        "file": "assets/soccer-v24/fx/audio/post-hit.ogg"
+      },
+      "after": {
+        "lufs": -28.9,
+        "peak": -10.9,
+        "pcmBytes": 44160,
+        "coldMs": 3.76,
+        "medianMs": 2.7
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "bar",
+      "seconds": 0.48,
+      "before": {
+        "lufs": -27.2,
+        "peak": -15.8,
+        "bytes": 7637,
+        "file": "assets/soccer-v24/fx/audio/crossbar-hit.ogg"
+      },
+      "after": {
+        "lufs": -28.6,
+        "peak": -12,
+        "pcmBytes": 46080,
+        "coldMs": 4,
+        "medianMs": 3.79
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "net",
+      "seconds": 0.55,
+      "before": {
+        "lufs": -28.1,
+        "peak": -16.7,
+        "bytes": 7762,
+        "file": "assets/soccer-v24/fx/audio/net-rustle.ogg"
+      },
+      "after": {
+        "lufs": -28.1,
+        "peak": -16.2,
+        "pcmBytes": 52800,
+        "coldMs": 7.98,
+        "medianMs": 2.5
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "save",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -29.6,
+        "peak": -18,
+        "bytes": 7228,
+        "file": "assets/soccer-v24/fx/audio/keeper-catch.ogg"
+      },
+      "after": {
+        "lufs": -30.6,
+        "peak": -14,
+        "pcmBytes": 38400,
+        "coldMs": 2.55,
+        "medianMs": 2.23
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "step",
+      "seconds": 0.4,
+      "before": null,
+      "after": {
+        "lufs": -42.6,
+        "peak": -24.9,
+        "pcmBytes": 38400,
+        "coldMs": 2.15,
+        "medianMs": 1.98
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "whistle-short",
+      "seconds": 0.46,
+      "before": {
+        "lufs": -35.9,
+        "peak": -32.9,
+        "bytes": 7556,
+        "file": "assets/soccer-v241/audio/whistle-kickoff.ogg"
+      },
+      "after": {
+        "lufs": -31.8,
+        "peak": -27.1,
+        "pcmBytes": 44160,
+        "coldMs": 8.61,
+        "medianMs": 2.78
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "whistle-double",
+      "seconds": 0.74,
+      "before": {
+        "lufs": -35.9,
+        "peak": -32.7,
+        "bytes": 12033,
+        "file": "assets/soccer-v241/audio/whistle-halftime.ogg"
+      },
+      "after": {
+        "lufs": -32.2,
+        "peak": -27.1,
+        "pcmBytes": 71040,
+        "coldMs": 2.17,
+        "medianMs": 1.93
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "whistle-triple",
+      "seconds": 1.15,
+      "before": {
+        "lufs": -35.9,
+        "peak": -32.7,
+        "bytes": 15690,
+        "file": "assets/soccer-v241/audio/whistle-fulltime.ogg"
+      },
+      "after": {
+        "lufs": -32.1,
+        "peak": -28.1,
+        "pcmBytes": 110400,
+        "coldMs": 3.11,
+        "medianMs": 7.11
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "crowd-bed",
+      "seconds": 8,
+      "before": {
+        "disabled": true,
+        "bytes": 146117,
+        "file": "design/audio/soccer/ambience-loop.ogg"
+      },
+      "after": {
+        "lufs": -46.8,
+        "peak": -36.6,
+        "pcmBytes": 512000,
+        "coldMs": 28.52,
+        "medianMs": 29.12,
+        "band": 4.85
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "crowd-build",
+      "seconds": 1.2,
+      "before": {
+        "band": 5.35,
+        "lufs": -36.8,
+        "peak": -25.9,
+        "bytes": 16463,
+        "file": "design/audio/soccer/crowd-excited.ogg"
+      },
+      "after": {
+        "lufs": -37.1,
+        "peak": -26.3,
+        "pcmBytes": 76800,
+        "coldMs": 4.67,
+        "medianMs": 2.81,
+        "band": 4.87
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "crowd-cheer",
+      "seconds": 2.15,
+      "before": {
+        "band": 4.35,
+        "lufs": -30.2,
+        "peak": -19.2,
+        "bytes": 22903,
+        "file": "design/audio/soccer/crowd-goal.ogg"
+      },
+      "after": {
+        "lufs": -32.2,
+        "peak": -20.4,
+        "pcmBytes": 137600,
+        "coldMs": 12.98,
+        "medianMs": 5.46,
+        "band": 6.58
+      }
+    },
+    {
+      "sport": "soccer",
+      "cue": "crowd-groan",
+      "seconds": 1.55,
+      "before": null,
+      "after": {
+        "lufs": -36.4,
+        "peak": -23.4,
+        "pcmBytes": 99200,
+        "coldMs": 21.88,
+        "medianMs": 5.63,
+        "band": 4.12
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "release",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -49,
+        "peak": -34.1,
+        "bytes": 5506,
+        "file": "assets/audio/g3h/pass.ogg"
+      },
+      "after": {
+        "lufs": -39.8,
+        "peak": -25,
+        "pcmBytes": 38400,
+        "coldMs": 12.52,
+        "medianMs": 3.22
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "pass",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -44,
+        "peak": -29.1,
+        "bytes": 5506,
+        "file": "assets/audio/g3h/pass.ogg"
+      },
+      "after": {
+        "lufs": -38.7,
+        "peak": -22,
+        "pcmBytes": 38400,
+        "coldMs": 6.85,
+        "medianMs": 2.22
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "floor",
+      "seconds": 0.4,
+      "before": {
+        "lufs": -37.5,
+        "peak": -21.6,
+        "bytes": 5441,
+        "file": "assets/hoops-polish-v1/audio/ball-parquet-medium.ogg"
+      },
+      "after": {
+        "lufs": -35.1,
+        "peak": -20,
+        "pcmBytes": 38400,
+        "coldMs": 2.46,
+        "medianMs": 2.07
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "rim",
+      "seconds": 0.47,
+      "before": {
+        "lufs": -36.4,
+        "peak": -20.4,
+        "bytes": 4253,
+        "file": "assets/hoops-polish-v1/audio/rim-hit-02.ogg"
+      },
+      "after": {
+        "lufs": -34.3,
+        "peak": -18,
+        "pcmBytes": 45120,
+        "coldMs": 3,
+        "medianMs": 2.94
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "board",
+      "seconds": 0.45,
+      "before": {
+        "lufs": -37.3,
+        "peak": -20.9,
+        "bytes": 4115,
+        "file": "assets/hoops-polish-v1/audio/backboard-thud.ogg"
+      },
+      "after": {
+        "lufs": -35.8,
+        "peak": -18.6,
+        "pcmBytes": 43200,
+        "coldMs": 2.91,
+        "medianMs": 2.78
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "net",
+      "seconds": 0.53,
+      "before": {
+        "lufs": -35.7,
+        "peak": -21.4,
+        "bytes": 6614,
+        "file": "assets/hoops-polish-v1/audio/net-swish.ogg"
+      },
+      "after": {
+        "lufs": -32.8,
+        "peak": -21.2,
+        "pcmBytes": 50880,
+        "coldMs": 1.76,
+        "medianMs": 1.64
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "step",
+      "seconds": 0.4,
+      "before": null,
+      "after": {
+        "lufs": -40.9,
+        "peak": -24.7,
+        "pcmBytes": 38400,
+        "coldMs": 1.76,
+        "medianMs": 1.54
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "whistle-short",
+      "seconds": 0.46,
+      "before": {
+        "lufs": -38.1,
+        "peak": -34.7,
+        "bytes": 9032,
+        "file": "assets/hoops-v241/referee-audio/whistle-foul-long.ogg"
+      },
+      "after": {
+        "lufs": -35.6,
+        "peak": -31.1,
+        "pcmBytes": 44160,
+        "coldMs": 2.65,
+        "medianMs": 0.96
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "whistle-double",
+      "seconds": 0.74,
+      "before": null,
+      "after": {
+        "lufs": -35.9,
+        "peak": -31,
+        "pcmBytes": 71040,
+        "coldMs": 1.7,
+        "medianMs": 1.7
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "whistle-triple",
+      "seconds": 1.15,
+      "before": null,
+      "after": {
+        "lufs": -35.2,
+        "peak": -31.1,
+        "pcmBytes": 110400,
+        "coldMs": 3.15,
+        "medianMs": 2.81
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "crowd-bed",
+      "seconds": 8,
+      "before": {
+        "disabled": true,
+        "bytes": 146117,
+        "file": "design/audio/basketball/ambience-loop.ogg"
+      },
+      "after": {
+        "lufs": -49.6,
+        "peak": -39.3,
+        "pcmBytes": 512000,
+        "coldMs": 35.84,
+        "medianMs": 30.81,
+        "band": 4.39
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "crowd-build",
+      "seconds": 1.2,
+      "before": null,
+      "after": {
+        "lufs": -40.5,
+        "peak": -27.3,
+        "pcmBytes": 76800,
+        "coldMs": 1.84,
+        "medianMs": 5.57,
+        "band": 4.16
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "crowd-cheer",
+      "seconds": 2.15,
+      "before": {
+        "band": 25.49,
+        "lufs": -39.7,
+        "peak": -30.3,
+        "bytes": 17268,
+        "file": "design/audio/basketball/crowd-excited.ogg"
+      },
+      "after": {
+        "lufs": -37,
+        "peak": -26.2,
+        "pcmBytes": 137600,
+        "coldMs": 19.18,
+        "medianMs": 7.94,
+        "band": 5.49
+      }
+    },
+    {
+      "sport": "hoops",
+      "cue": "crowd-groan",
+      "seconds": 1.55,
+      "before": null,
+      "after": {
+        "lufs": -39.7,
+        "peak": -26.4,
+        "pcmBytes": 99200,
+        "coldMs": 2.51,
+        "medianMs": 2.27,
+        "band": 3.69
+      }
+    }
+  ]
+}

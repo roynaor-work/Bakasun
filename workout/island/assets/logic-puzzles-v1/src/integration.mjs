@@ -6,17 +6,17 @@
 // The four options are drawn inside the SVG (a..d, left to right), so they are never reordered; the answer buttons are
 // laid over the drawn option cards and carry spoken labels. The adaptive state keeps its v3 key; a 'logic' subject is
 // simply ignored again if the flag is later removed.
-import { installLearningV2 } from '../../learning-v2/src/integration.mjs?v=island-v2-20261107-40';
-import { buildingDomains } from '../../learning-v2/src/integration-runtime.mjs?v=island-v2-20261107-40';
-import { LearningV3Interface as BaseV3, domainsFor } from '../../learning-v3/src/integration.mjs?v=island-v2-20261107-40';
-import { V3_DOMAINS, loadBankV3, createArranger, selectionAge, MIN_AGE, MAX_AGE } from '../../learning-v3/src/bank.mjs?v=island-v2-20261107-40';
+import { installLearningV2 } from '../../learning-v2/src/integration.mjs?v=island-v2-20261107-41';
+import { buildingDomains } from '../../learning-v2/src/integration-runtime.mjs?v=island-v2-20261107-41';
+import { LearningV3Interface as BaseV3, domainsFor } from '../../learning-v3/src/integration.mjs?v=island-v2-20261107-41';
+import { V3_DOMAINS, loadBankV3, createArranger, selectionAge, MIN_AGE, MAX_AGE } from '../../learning-v3/src/bank.mjs?v=island-v2-20261107-41';
 
 export const LOGIC = 'logic';
 export const LOGIC_INFO = Object.freeze({ icon: '🧩', title: 'חידות היגיון' });
 export const logicPuzzlesOn = (search = globalThis.location?.search) => {
   try { return typeof search === 'string' && new URLSearchParams(search).get('logicPuzzles') === '1'; } catch { return false; }
 };
-const DATA = new URL('../puzzles.json?v=island-v2-20261107-40', import.meta.url);
+const DATA = new URL('../puzzles.json?v=island-v2-20261107-41', import.meta.url);
 export const svgURL = file => new URL(`../svg/${file}`, import.meta.url).href;
 // Option cards in every SVG: x = 10 + 157 i, y = 276, 149 x 114, viewBox 640 x 400 (measured on all 600 files in the test).
 export const OPTION_BOXES = Object.freeze([0, 1, 2, 3].map(i => Object.freeze({ x: (10 + 157 * i) / 640, y: 276 / 400, w: 149 / 640, h: 114 / 400 })));
@@ -84,7 +84,7 @@ function stylesheet(doc) {
   const css = doc.createElement('link');
   css.rel = 'stylesheet';
   css.dataset.logicPuzzles = '';
-  css.href = new URL('./integration.css?v=island-v2-20261107-40', import.meta.url).href;
+  css.href = new URL('./integration.css?v=island-v2-20261107-41', import.meta.url).href;
   doc.head.append(css);
 }
 

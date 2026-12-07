@@ -1,0 +1,5928 @@
+{
+ "note": "design/offline-resilience-v1/tools (run.py, scenarios.py with VERSION -41; candidate overlay off because the patch is integrated in the tree; update allowed in candidate mode). Chromium 1243, SwiftShader, 844x390, loopback only. base = no flag, on = ?offlineResilience=1, zero = ?offlineResilience=0. Pass/fail by the REPORT.md criteria (tools: scratch evaluate.py, summarised here).",
+ "summary": {
+  "base": {
+   "airtime": {
+    "pass": false,
+    "detail": "blank screen after the failsafe, no button"
+   },
+   "pack": {
+    "pass": false,
+    "detail": "during: מוריד 968 מתוך 970 · 100%; retry asked 1 file; complete=true"
+   },
+   "quota": {
+    "pass": false,
+    "detail": "after reopen fieldQuota=None; badge: השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי."
+   },
+   "local-empty": {
+    "pass": true,
+    "detail": "avatar screen, progress kept on reopen"
+   },
+   "local-corrupt": {
+    "pass": false,
+    "detail": "first dialog: ['מי ראש העיר שלנו?']; original+copy kept: [True, True]"
+   },
+   "idb": {
+    "pass": true,
+    "detail": "after UnknownError: {'general': 0, 'fieldPrior': 3, 'fieldIDB': 7}"
+   },
+   "close": {
+    "pass": true,
+    "detail": "before: {'general': 0, 'fieldPrior': 3, 'closebefore': 7}; after: {'general': 0, 'fieldPrior': 3, 'closebefore': 7, 'closeafter': 7}"
+   },
+   "tabs": {
+    "pass": false,
+    "detail": "after B: {'general': 0, 'fieldPrior': 3, 'fieldTabB': 11}; notice in B: False"
+   },
+   "clock": {
+    "pass": false,
+    "detail": "stamp change -172799815 ms"
+   },
+   "update": {
+    "pass": true,
+    "detail": "next release during play: False; caches after: ['island-assets-island-v2-20261107-41-resilience-test']"
+   },
+   "quota-recover": {
+    "pass": true,
+    "detail": "badge: השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.; after reopen fieldQuota=7"
+   }
+  },
+  "on": {
+   "airtime": {
+    "pass": true,
+    "detail": "recovery card while offline"
+   },
+   "pack": {
+    "pass": true,
+    "detail": "during: מוריד 968 מתוך 970 · 99%; retry asked 1 file; complete=true"
+   },
+   "quota": {
+    "pass": true,
+    "detail": "after reopen fieldQuota=7; badge: העיר נשמרת במכשיר"
+   },
+   "local-empty": {
+    "pass": true,
+    "detail": "avatar screen, progress kept on reopen"
+   },
+   "local-corrupt": {
+    "pass": true,
+    "detail": "first dialog: ['פתיחת השמירה']; original+copy kept: [True, True]"
+   },
+   "idb": {
+    "pass": true,
+    "detail": "after UnknownError: {'general': 0, 'fieldPrior': 3, 'fieldIDB': 7}"
+   },
+   "close": {
+    "pass": true,
+    "detail": "before: {'general': 0, 'fieldPrior': 3, 'closebefore': 7}; after: {'general': 0, 'fieldPrior': 3, 'closebefore': 7, 'closeafter': 7}"
+   },
+   "tabs": {
+    "pass": true,
+    "detail": "after B: {'general': 0, 'fieldPrior': 3, 'fieldTabA': 7}; notice in B: True"
+   },
+   "clock": {
+    "pass": true,
+    "detail": "stamp change 0 ms"
+   },
+   "update": {
+    "pass": true,
+    "detail": "next release during play: False; caches after: ['island-assets-island-v2-20261107-41-resilience-test']"
+   },
+   "quota-recover": {
+    "pass": true,
+    "detail": "badge: אין מקום לשמור עכשיו. כדאי להשאיר את האי פתוח ולבקש עזרה ממבוגר.; after reopen fieldQuota=7"
+   }
+  },
+  "zero": {
+   "airtime": {
+    "pass": false,
+    "detail": "blank screen after the failsafe, no button"
+   },
+   "pack": {
+    "pass": false,
+    "detail": "during: מוריד 973 מתוך 974 · 100%; retry asked 1 file; complete=true"
+   },
+   "quota": {
+    "pass": false,
+    "detail": "after reopen fieldQuota=None; badge: השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי."
+   },
+   "local-empty": {
+    "pass": true,
+    "detail": "avatar screen, progress kept on reopen"
+   },
+   "local-corrupt": {
+    "pass": false,
+    "detail": "first dialog: ['מי ראש העיר שלנו?']; original+copy kept: [True, True]"
+   },
+   "idb": {
+    "pass": true,
+    "detail": "after UnknownError: {'general': 0, 'fieldPrior': 3, 'fieldIDB': 7}"
+   },
+   "close": {
+    "pass": true,
+    "detail": "before: {'general': 0, 'fieldPrior': 3, 'closebefore': 7}; after: {'general': 0, 'fieldPrior': 3, 'closebefore': 7, 'closeafter': 7}"
+   },
+   "tabs": {
+    "pass": false,
+    "detail": "after B: {'general': 0, 'fieldPrior': 3, 'fieldTabB': 11}; notice in B: False"
+   },
+   "clock": {
+    "pass": false,
+    "detail": "stamp change -172799880 ms"
+   },
+   "update": {
+    "pass": true,
+    "detail": "next release during play: False; caches after: ['island-assets-island-v2-20261107-41-resilience-test']"
+   },
+   "quota-recover": {
+    "pass": true,
+    "detail": "badge: השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.; after reopen fieldQuota=7"
+   }
+  }
+ },
+ "observations": {
+  "base": {
+   "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+   "release": "island-v2-20261107-41",
+   "viewport": [
+    844,
+    390
+   ],
+   "mode": "baseline",
+   "cases": {
+    "airtime": {
+     "pageErrors": [
+      "Failed to fetch"
+     ],
+     "blockedExternal": [],
+     "screenshots": [
+      "airtime-offline.jpg",
+      "airtime-failsafe.jpg"
+     ],
+     "before": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796647966000,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "bytesBeforeCut": 16384,
+     "offline": {
+      "booted": false,
+      "online": false,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796647966000,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterFailsafe": {
+      "booted": false,
+      "online": false,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796647966000,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "restoredWithoutReload": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796647966000,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "manualReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796647998933,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "failedBootRequests": [
+      {
+       "path": "/workout/island/data/strings.he.json",
+       "error": "net::ERR_CONTENT_LENGTH_MISMATCH"
+      }
+     ],
+     "seconds": 38.55
+    },
+    "pack": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "pack-interrupted.jpg",
+      "pack-completed.jpg"
+     ],
+     "shellPreparation": {
+      "fresh": 941,
+      "total": 944,
+      "failed": []
+     },
+     "target": "assets/alien-look-v1/copper-eclipse-background.svg",
+     "bytesBeforeCut": 4810,
+     "during": {
+      "cacheEntries": 969,
+      "status": "מוריד 968 מתוך 970 · 100%",
+      "row": "בהורדה · 100%",
+      "button": "הורדה",
+      "complete": "false",
+      "busy": "true",
+      "report": []
+     },
+     "interrupted": {
+      "cacheEntries": 970,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "onlineBeforeRetry": {
+      "cacheEntries": 970,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "completed": {
+      "cacheEntries": 971,
+      "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB 0 MB הורדו עכשיו.",
+      "row": "מוכן",
+      "button": "מחיקה מהמכשיר",
+      "complete": "true",
+      "busy": "false",
+      "report": []
+     },
+     "packageFiles": 26,
+     "requestedOnRetry": [
+      "assets/alien-look-v1/copper-eclipse-background.svg"
+     ],
+     "progressAfter": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648019723,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "משחקי העיר"
+      ]
+     },
+     "offlineReopen": {
+      "booted": true,
+      "online": false,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648024670,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 25.52
+    },
+    "quota": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-full.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648030133,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5198827,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648030133,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648030133,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.58
+    },
+    "quota-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648039940,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5131794,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648040377,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648040377,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648045965,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.78
+    },
+    "quota-recover": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648050386,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5198827,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648050386,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 1,
+       "retried": 0,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": true,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648050806,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 1,
+       "retried": 1,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648056018,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.61
+    },
+    "local-empty": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-empty.jpg"
+     ],
+     "first": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648059422,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648065621,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.59
+    },
+    "local-corrupt": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-corrupt.jpg"
+     ],
+     "afterDamage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": false,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "לא הצלחנו לפתוח את השמירה הקודמת. שמרנו עותק שלה. אפשר לבקש מההורים לפתוח גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 16
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "value": 7
+     },
+     "afterAward": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldCorrupt": 7
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "לא הצלחנו לפתוח את השמירה הקודמת. שמרנו עותק שלה. אפשר לבקש מההורים לפתוח גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "originalAndBackup": [
+      true,
+      true
+     ],
+     "seconds": 8.91
+    },
+    "idb": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "idb-damaged.jpg"
+     ],
+     "empty": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648078347,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "appCallsEmpty": [],
+     "emptyDatabases": [],
+     "damaged": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648084936,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "appCallsDamaged": [],
+     "injection": "UnknownError",
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "diskTimestamp": 1796648089099,
+      "rawLength": 44057,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 15.82
+    },
+    "close": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "close-reopened.jpg"
+     ],
+     "attempts": [
+      {
+       "phase": "before",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "diskTimestamp": 1796648094661,
+        "rawLength": 44026,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648100246,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      },
+      {
+       "phase": "after",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648105149,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "diskTimestamp": 1796648110621,
+        "rawLength": 44081,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      }
+     ],
+     "seconds": 19.67
+    },
+    "tabs": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-overwrite.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648120484,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648120499,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "diskTimestamp": 1796648120520,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648124530,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 15.3
+    },
+    "tabs-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648134432,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 1,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648135825,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648135825,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 3,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648139431,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 2,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 15.09
+    },
+    "clock": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "clock-rollback.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648144966,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "clockBefore": 1796648145004,
+     "clockAfter": 1796475345146,
+     "after": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796475345151,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796648150474,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.0
+    },
+    "update": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "update-during-round.jpg",
+      "update-back-in-city.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648154073,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "shellPreparation": {
+      "fresh": 939,
+      "total": 944,
+      "failed": [
+       [
+        "/workout/island/minigames/hoops-session.mjs",
+        "hash mismatch"
+       ],
+       [
+        "/workout/island/minigames/soccer-session.mjs",
+        "hash mismatch"
+       ]
+      ]
+     },
+     "unchangedNextCacheEntries": 943,
+     "roundBeforePublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "nextReleaseFileDuringPlay": false,
+     "duringRound": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648162730,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "תפוס את הפושע · שלב 1"
+      ]
+     },
+     "roundAfterPublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "cachesDuringRound": [
+      "island-assets-island-v2-20261107-41",
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "backInCity": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41-resilience-test",
+      "release": "island-v2-20261107-41-resilience-test",
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648171229,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "cachesAfter": [
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "prefetch": null,
+     "seconds": 24.71
+    },
+    "progress": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [],
+     "sequence": {
+      "ticks": [
+       {
+        "done": 902,
+        "total": 904,
+        "percent": 100
+       },
+       {
+        "done": 903,
+        "total": 904,
+        "percent": 100
+       },
+       {
+        "done": 904,
+        "total": 904,
+        "percent": 100
+       }
+      ],
+      "fresh": 1,
+      "failed": 1
+     },
+     "seconds": 0.13
+    }
+   },
+   "chromium": "158.0.8127.36"
+  },
+  "on": {
+   "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+   "release": "island-v2-20261107-41",
+   "viewport": [
+    844,
+    390
+   ],
+   "mode": "candidate",
+   "cases": {
+    "airtime": {
+     "pageErrors": [
+      "Failed to fetch"
+     ],
+     "blockedExternal": [],
+     "screenshots": [
+      "airtime-offline.jpg"
+     ],
+     "before": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648211671,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "bytesBeforeCut": 16384,
+     "offline": {
+      "booted": false,
+      "online": false,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648211671,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": false,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": "אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.נסו שוב",
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": "אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.\n\nנסו שוב",
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterTapWhileOffline": {
+      "booted": false,
+      "online": false,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648211671,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": false,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": "אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.נסו שוב",
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": "אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.\n\nנסו שוב",
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "restoredWithoutReload": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648211671,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": false,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": "אפשר לנסות לפתוח את האי שוב.נסו שוב",
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": "אפשר לנסות לפתוח את האי שוב.\n\nנסו שוב",
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "manualReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648220221,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "failedBootRequests": [
+      {
+       "path": "/workout/island/data/strings.he.json",
+       "error": "net::ERR_CONTENT_LENGTH_MISMATCH"
+      }
+     ],
+     "seconds": 12.7
+    },
+    "pack": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "pack-interrupted.jpg",
+      "pack-completed.jpg"
+     ],
+     "shellPreparation": {
+      "fresh": 938,
+      "total": 944,
+      "failed": [
+       [
+        "/workout/island/minigames/hoops-session.mjs",
+        "hash mismatch"
+       ],
+       [
+        "/workout/island/minigames/soccer-session.mjs",
+        "hash mismatch"
+       ],
+       [
+        "/workout/island/ui/readable/readable.css",
+        "hash mismatch"
+       ]
+      ]
+     },
+     "target": "assets/alien-look-v1/copper-eclipse-background.svg",
+     "bytesBeforeCut": 4810,
+     "during": {
+      "cacheEntries": 969,
+      "status": "מוריד 968 מתוך 970 · 99%",
+      "row": "בהורדה · 99%",
+      "button": "הורדה",
+      "complete": "false",
+      "busy": "true",
+      "report": [
+       {
+        "path": "/workout/island/minigames/hoops-session.mjs",
+        "reason": "hash mismatch"
+       },
+       {
+        "path": "/workout/island/minigames/soccer-session.mjs",
+        "reason": "hash mismatch"
+       },
+       {
+        "path": "/workout/island/ui/readable/readable.css",
+        "reason": "hash mismatch"
+       }
+      ]
+     },
+     "interrupted": {
+      "cacheEntries": 970,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "onlineBeforeRetry": {
+      "cacheEntries": 970,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "completed": {
+      "cacheEntries": 971,
+      "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.6 מתוך 115.9 MB 0 MB הורדו עכשיו.",
+      "row": "מוכן",
+      "button": "מחיקה מהמכשיר",
+      "complete": "true",
+      "busy": "false",
+      "report": []
+     },
+     "packageFiles": 26,
+     "requestedOnRetry": [
+      "assets/alien-look-v1/copper-eclipse-background.svg"
+     ],
+     "progressAfter": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648239964,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "משחקי העיר"
+      ]
+     },
+     "offlineReopen": {
+      "booted": true,
+      "online": false,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648245532,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 24.36
+    },
+    "quota": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-full.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648250037,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5131794,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648250457,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648255781,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 0,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.74
+    },
+    "quota-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648259930,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5131794,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648260330,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648260330,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648265643,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.85
+    },
+    "quota-recover": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648270190,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5198827,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648270190,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 1,
+       "retried": 0,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": true,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "אין מקום לשמור עכשיו. כדאי להשאיר את האי פתוח ולבקש עזרה ממבוגר.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648270801,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 2,
+       "retried": 1,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "אין מקום לשמור עכשיו. כדאי להשאיר את האי פתוח ולבקש עזרה ממבוגר.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648274765,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.97
+    },
+    "local-empty": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-empty.jpg"
+     ],
+     "first": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648279373,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648283633,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 8.5
+    },
+    "local-corrupt": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-corrupt.jpg"
+     ],
+     "afterDamage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": false,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid",
+       "backupKey": "island.v1.corrupt.1796648291559"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 0,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר הקודמת לא נפתחה. אפשר לבקש עזרה ממבוגר.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "פתיחת השמירה"
+      ]
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 16
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.invalid",
+       "backupKey": "island.v1.corrupt.1796648291559"
+      },
+      "value": 7
+     },
+     "afterAward": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldCorrupt": 7
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid",
+       "backupKey": "island.v1.corrupt.1796648291559"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 0,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר הקודמת לא נפתחה. אפשר לבקש עזרה ממבוגר.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "פתיחת השמירה"
+      ]
+     },
+     "originalAndBackup": [
+      true,
+      true
+     ],
+     "seconds": 9.71
+    },
+    "idb": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "idb-damaged.jpg"
+     ],
+     "empty": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648298703,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "appCallsEmpty": [],
+     "emptyDatabases": [],
+     "damaged": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648305220,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "appCallsDamaged": [],
+     "injection": "UnknownError",
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "diskTimestamp": 1796648309887,
+      "rawLength": 44057,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 14.75
+    },
+    "close": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "close-reopened.jpg"
+     ],
+     "attempts": [
+      {
+       "phase": "before",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "diskTimestamp": 1796648313979,
+        "rawLength": 44026,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": {
+         "owner": true,
+         "refused": 0,
+         "retried": 0,
+         "backups": 1,
+         "lastError": null,
+         "readOnly": null,
+         "pending": false,
+         "failedReads": []
+        },
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648319669,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": {
+         "owner": true,
+         "refused": 0,
+         "retried": 0,
+         "backups": 1,
+         "lastError": null,
+         "readOnly": null,
+         "pending": false,
+         "failedReads": []
+        },
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      },
+      {
+       "phase": "after",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648324887,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": {
+         "owner": true,
+         "refused": 0,
+         "retried": 0,
+         "backups": 1,
+         "lastError": null,
+         "readOnly": null,
+         "pending": false,
+         "failedReads": []
+        },
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "diskTimestamp": 1796648330515,
+        "rawLength": 44081,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": {
+         "owner": true,
+         "refused": 0,
+         "retried": 0,
+         "backups": 1,
+         "lastError": null,
+         "readOnly": null,
+         "pending": false,
+         "failedReads": []
+        },
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      }
+     ],
+     "seconds": 20.36
+    },
+    "tabs": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-overwrite.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648338534,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 1,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648339962,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648339962,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 3,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648343534,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 1,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "seconds": 14.24
+    },
+    "tabs-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648353415,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 1,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648354742,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648354742,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 3,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648358415,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 2,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": "האי פתוח בלשונית נוספת\n\nאפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.\n\nלפתוח שוב",
+      "dialog": []
+     },
+     "seconds": 14.44
+    },
+    "clock": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "clock-rollback.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648364621,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "clockBefore": 1796648364689,
+     "clockAfter": 1796475564699,
+     "after": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796648364621,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796648369864,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.51
+    },
+    "update": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "update-during-round.jpg",
+      "update-back-in-city.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648374782,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "shellPreparation": {
+      "fresh": 945,
+      "total": 948,
+      "failed": []
+     },
+     "unchangedNextCacheEntries": 947,
+     "roundBeforePublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "nextReleaseFileDuringPlay": false,
+     "duringRound": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648383608,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "תפוס את הפושע · שלב 1"
+      ]
+     },
+     "roundAfterPublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "cachesDuringRound": [
+      "island-assets-island-v2-20261107-41",
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "backInCity": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41-resilience-test",
+      "release": "island-v2-20261107-41-resilience-test",
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648392588,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "cachesAfter": [
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "prefetch": null,
+     "seconds": 26.27
+    },
+    "progress": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [],
+     "sequence": {
+      "ticks": [
+       {
+        "done": 902,
+        "total": 904,
+        "percent": 99
+       },
+       {
+        "done": 903,
+        "total": 904,
+        "percent": 99
+       },
+       {
+        "done": 904,
+        "total": 904,
+        "percent": 99
+       }
+      ],
+      "fresh": 1,
+      "failed": 1
+     },
+     "seconds": 0.11
+    }
+   },
+   "chromium": "158.0.8127.36"
+  },
+  "zero": {
+   "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+   "release": "island-v2-20261107-41",
+   "viewport": [
+    844,
+    390
+   ],
+   "mode": "rollback",
+   "cases": {
+    "airtime": {
+     "pageErrors": [
+      "Failed to fetch"
+     ],
+     "blockedExternal": [],
+     "screenshots": [
+      "airtime-offline.jpg"
+     ],
+     "before": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648402290,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "bytesBeforeCut": 16384,
+     "offline": {
+      "booted": false,
+      "online": false,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648402290,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "restoredWithoutReload": {
+      "booted": false,
+      "online": true,
+      "controller": null,
+      "release": null,
+      "memory": null,
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648402290,
+      "rawLength": 44026,
+      "created": null,
+      "storage": null,
+      "guard": null,
+      "splash": true,
+      "splashText": "האי מתעורר…",
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": null,
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "manualReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648412318,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "failedBootRequests": [
+      {
+       "path": "/workout/island/data/strings.he.json",
+       "error": "net::ERR_CONTENT_LENGTH_MISMATCH"
+      }
+     ],
+     "seconds": 13.98
+    },
+    "pack": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "pack-interrupted.jpg",
+      "pack-completed.jpg"
+     ],
+     "shellPreparation": {
+      "fresh": 945,
+      "total": 948,
+      "failed": []
+     },
+     "target": "assets/alien-look-v1/copper-eclipse-background.svg",
+     "bytesBeforeCut": 4810,
+     "during": {
+      "cacheEntries": 974,
+      "status": "מוריד 973 מתוך 974 · 100%",
+      "row": "בהורדה · 100%",
+      "button": "הורדה",
+      "complete": "false",
+      "busy": "true",
+      "report": []
+     },
+     "interrupted": {
+      "cacheEntries": 974,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 116 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "onlineBeforeRetry": {
+      "cacheEntries": 974,
+      "status": "האפליקציה שמורה · 0 מתוך 13 משחקים מוכנים · 17.6 מתוך 116 MB ההורדה לא הושלמה. אפשר לנסות שוב.",
+      "row": "חלקי · 25 מתוך 26",
+      "button": "השלמה",
+      "complete": "false",
+      "busy": "false",
+      "report": [
+       {
+        "path": "/workout/island/assets/alien-look-v1/copper-eclipse-background.svg",
+        "reason": "Failed to fetch"
+       }
+      ]
+     },
+     "completed": {
+      "cacheEntries": 975,
+      "status": "האפליקציה שמורה · 1 מתוך 13 משחקים מוכנים · 17.6 מתוך 116 MB 0 MB הורדו עכשיו.",
+      "row": "מוכן",
+      "button": "מחיקה מהמכשיר",
+      "complete": "true",
+      "busy": "false",
+      "report": []
+     },
+     "packageFiles": 26,
+     "requestedOnRetry": [
+      "assets/alien-look-v1/copper-eclipse-background.svg"
+     ],
+     "progressAfter": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648432373,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "משחקי העיר"
+      ]
+     },
+     "offlineReopen": {
+      "booted": true,
+      "online": false,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648437796,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 26.35
+    },
+    "quota": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-full.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648443571,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5198827,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648443571,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648443571,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 10.14
+    },
+    "quota-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648454243,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5131794,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648454705,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648454705,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648459739,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.5
+    },
+    "quota-recover": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "quota-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648463834,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "quota": {
+      "characters": 5198827,
+      "error": "QuotaExceededError",
+      "directCheck": "QuotaExceededError"
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 7
+     },
+     "during": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648463834,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 1,
+       "retried": 0,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": true,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "saveExceptions": [
+      "QuotaExceededError"
+     ],
+     "flushResult": true,
+     "afterFlush": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648464465,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": true,
+       "refused": 2,
+       "retried": 1,
+       "backups": 1,
+       "lastError": "quota",
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldQuota": 7
+      },
+      "diskTimestamp": 1796648469596,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.79
+    },
+    "local-empty": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-empty.jpg"
+     ],
+     "first": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648472694,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648477190,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 9.24
+    },
+    "local-corrupt": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "local-corrupt.jpg"
+     ],
+     "afterDamage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": false,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "לא הצלחנו לפתוח את השמירה הקודמת. שמרנו עותק שלה. אפשר לבקש מההורים לפתוח גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 16
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "value": 7
+     },
+     "afterAward": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldCorrupt": 7
+      },
+      "disk": null,
+      "diskTimestamp": null,
+      "rawLength": 22013,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.invalid"
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "לא הצלחנו לפתוח את השמירה הקודמת. שמרנו עותק שלה. אפשר לבקש מההורים לפתוח גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "originalAndBackup": [
+      true,
+      true
+     ],
+     "seconds": 8.9
+    },
+    "idb": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "idb-damaged.jpg"
+     ],
+     "empty": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0
+      },
+      "disk": {
+       "general": 0
+      },
+      "diskTimestamp": 1796648491718,
+      "rawLength": 43523,
+      "created": false,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "מי ראש העיר שלנו?"
+      ]
+     },
+     "appCallsEmpty": [],
+     "emptyDatabases": [],
+     "damaged": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648495793,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "appCallsDamaged": [],
+     "injection": "UnknownError",
+     "award": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "reopened": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldIDB": 7
+      },
+      "diskTimestamp": 1796648501380,
+      "rawLength": 44057,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 14.85
+    },
+    "close": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "close-reopened.jpg"
+     ],
+     "attempts": [
+      {
+       "phase": "before",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3
+        },
+        "diskTimestamp": 1796648507515,
+        "rawLength": 44026,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648513727,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      },
+      {
+       "phase": "after",
+       "before": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7
+        },
+        "diskTimestamp": 1796648519370,
+        "rawLength": 44060,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       },
+       "paused": [
+        "other"
+       ],
+       "reopened": {
+        "booted": true,
+        "online": true,
+        "controller": "island-v2-20261107-41",
+        "release": null,
+        "memory": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "disk": {
+         "general": 0,
+         "fieldPrior": 3,
+         "closebefore": 7,
+         "closeafter": 7
+        },
+        "diskTimestamp": 1796648525087,
+        "rawLength": 44081,
+        "created": true,
+        "storage": {
+         "ok": true
+        },
+        "guard": null,
+        "splash": false,
+        "splashText": null,
+        "bootButtons": [],
+        "errorText": null,
+        "saveText": "העיר נשמרת במכשיר",
+        "saveVisible": false,
+        "recoveryText": null,
+        "ownerNotice": null,
+        "dialog": []
+       }
+      }
+     ],
+     "seconds": 21.92
+    },
+    "tabs": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-overwrite.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648532825,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648534326,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "diskTimestamp": 1796648534355,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648539856,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 14.82
+    },
+    "tabs-guard": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "tabs-guard.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648549138,
+      "rawLength": 44038,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 2,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardA": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": true
+      },
+      "value": 7
+     },
+     "afterA": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648550780,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": {
+       "owner": true,
+       "refused": 0,
+       "retried": 0,
+       "backups": 1,
+       "lastError": null,
+       "readOnly": null,
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "awardB": {
+      "action": {
+       "ok": true,
+       "reason": "reason.parts",
+       "expanded": false,
+       "size": 32
+      },
+      "status": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "value": 11
+     },
+     "afterB": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabB": 11
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648550780,
+      "rawLength": 44058,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 3,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "thirdPage": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldTabA": 7
+      },
+      "diskTimestamp": 1796648554138,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": false,
+       "reason": "reason.storage"
+      },
+      "guard": {
+       "owner": false,
+       "refused": 1,
+       "retried": 0,
+       "backups": 0,
+       "lastError": "writer-busy",
+       "readOnly": "writer-busy",
+       "pending": false,
+       "failedReads": []
+      },
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "השמירה לא הצליחה. אפשר לבקש מההורים לשמור גיבוי.",
+      "saveVisible": true,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 15.8
+    },
+    "clock": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "clock-rollback.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648560685,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "clockBefore": 1796648560697,
+     "clockAfter": 1796475760793,
+     "after": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796475760805,
+      "rawLength": 44047,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "afterReload": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3,
+       "fieldClock": 7
+      },
+      "diskTimestamp": 1796648566939,
+      "rawLength": 44059,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "seconds": 10.49
+    },
+    "update": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [
+      "update-during-round.jpg",
+      "update-back-in-city.jpg"
+     ],
+     "before": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648572144,
+      "rawLength": 44026,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "shellPreparation": {
+      "fresh": 945,
+      "total": 948,
+      "failed": []
+     },
+     "unchangedNextCacheEntries": 947,
+     "roundBeforePublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "nextReleaseFileDuringPlay": false,
+     "duringRound": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41",
+      "release": null,
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648580323,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": [
+       "תפוס את הפושע · שלב 1"
+      ]
+     },
+     "roundAfterPublish": {
+      "active": true,
+      "game": "catchCriminal",
+      "heading": "תפוס את הפושע · שלב 1",
+      "liveText": "",
+      "canvas": [
+       844,
+       390
+      ],
+      "ready": true,
+      "phase": "run",
+      "mode": "chase",
+      "level": null
+     },
+     "cachesDuringRound": [
+      "island-assets-island-v2-20261107-41",
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "backInCity": {
+      "booted": true,
+      "online": true,
+      "controller": "island-v2-20261107-41-resilience-test",
+      "release": "island-v2-20261107-41-resilience-test",
+      "memory": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "disk": {
+       "general": 0,
+       "fieldPrior": 3
+      },
+      "diskTimestamp": 1796648589416,
+      "rawLength": 44039,
+      "created": true,
+      "storage": {
+       "ok": true
+      },
+      "guard": null,
+      "splash": false,
+      "splashText": null,
+      "bootButtons": [],
+      "errorText": null,
+      "saveText": "העיר נשמרת במכשיר",
+      "saveVisible": false,
+      "recoveryText": null,
+      "ownerNotice": null,
+      "dialog": []
+     },
+     "cachesAfter": [
+      "island-assets-island-v2-20261107-41-resilience-test"
+     ],
+     "prefetch": null,
+     "seconds": 25.84
+    },
+    "progress": {
+     "pageErrors": [],
+     "blockedExternal": [],
+     "screenshots": [],
+     "sequence": {
+      "ticks": [
+       {
+        "done": 902,
+        "total": 904,
+        "percent": 100
+       },
+       {
+        "done": 903,
+        "total": 904,
+        "percent": 100
+       },
+       {
+        "done": 904,
+        "total": 904,
+        "percent": 100
+       }
+      ],
+      "fresh": 1,
+      "failed": 1
+     },
+     "seconds": 0.12
+    }
+   },
+   "chromium": "158.0.8127.36"
+  }
+ }
+}

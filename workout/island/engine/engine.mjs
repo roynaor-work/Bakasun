@@ -1,30 +1,30 @@
-import {installCity} from './city-runtime.mjs?v=island-v2-20261107-40';
-import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-40';
-import {openStagesOn,morningLearningOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-40';
-import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-40';
-import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-40';
-import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-40';
-import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-40';
-import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-40';
-import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-40';
-import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-40';
-import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-40';
-import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-40';
-import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-40';
-import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-40';
-import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-40';
-import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-40';
-import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-40';
-import { createRegistry } from './registry.mjs?v=island-v2-20261107-40';
-import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-40';
-import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-40';
-import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-40';
-import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld, STORAGE_KEY } from './persistence.mjs?v=island-v2-20261107-40';
-import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-40';
-import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-40';
-import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-40';
-import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-40';
-import {adaptiveSlot} from '../minigames/adaptive-ease.mjs?v=island-v2-20261107-40';
+import {installCity} from './city-runtime.mjs?v=island-v2-20261107-41';
+import {installLearning} from '../learning/runtime.mjs?v=island-v2-20261107-41';
+import {openStagesOn,morningLearningOn,readOpenStars,recordOpenStars} from '../kids-tonight.mjs?v=island-v2-20261107-41';
+import {cityReport,zoneAvailability,advanceCity} from './city-management.mjs?v=island-v2-20261107-41';
+import {validCertificate,recordFireCertificate} from '../activity/fire-certificates.mjs?v=island-v2-20261107-41';
+import {recordStageWin} from '../activity/progress.mjs?v=island-v2-20261107-41';
+import {gameAvailability} from '../activity/availability.mjs?v=island-v2-20261107-41';
+import {recordTeamWin} from '../activity/soccer-team.mjs?v=island-v2-20261107-41';
+import {leagueMatch} from '../minigames/soccer-campaign.mjs?v=island-v2-20261107-41';
+import {trainingOffer} from '../activity/soccer-card.mjs?v=island-v2-20261107-41';
+import {repairHarbors} from './placement-help.mjs?v=island-v2-20261107-41';
+import {prepareReadyPlan,readyPlots as listReadyPlots,readyPlotForType as findReadyType,readyPlotAt as findReadyCell} from './ready-plots.mjs?v=island-v2-20261107-41';
+import {editSoccerPlayer,awardSoccerPractice} from '../activity/soccer-roster.mjs?v=island-v2-20261107-41';
+import {raceSetup as leagueRaceSetup} from '../minigames/racing-league.mjs?v=island-v2-20261107-41';
+import {leagueSummary,leagueEnabled,buyUpgrade as leagueBuy,nextSeason as leagueNext,applyRace as leagueApply,restartSeason as leagueRestart,setShortRaces as leagueShort} from '../minigames/racing-league-core.mjs?v=island-v2-20261107-41';
+import {racingLeagueResult} from '../minigames/racing-league-result.mjs?v=island-v2-20261107-41';
+import {fireBonusMission,fireBonusResult,fireBonusNumber} from '../minigames/fire-bonus.mjs?v=island-v2-20261107-41';
+import { createRegistry } from './registry.mjs?v=island-v2-20261107-41';
+import { validatePlacement, canRemove, upgradeAvailability,cellsFor } from './rules.mjs?v=island-v2-20261107-41';
+import { calculateMetrics, population, coverageForBuilding } from './metrics.mjs?v=island-v2-20261107-41';
+import { calculateIncome, accrueIncome } from './economy.mjs?v=island-v2-20261107-41';
+import { createInitialState, loadWorld, saveWorld, exportWorld, importWorld, resetWorld, STORAGE_KEY } from './persistence.mjs?v=island-v2-20261107-41';
+import { loadEpisode, episodeAvailable } from './episodes.mjs?v=island-v2-20261107-41';
+import { canPlay, spendPlayTime, createNarrationHook } from './hooks.mjs?v=island-v2-20261107-41';
+import {nextGame as hoopsNextGame,applyResult as hoopsApply,setLineup as hoopsSetLineup,train as hoopsTrain,trainingOffer as hoopsOffer,newSeason as hoopsNewSeason,hoopsSummary} from '../minigames/hoops-franchise.mjs?v=island-v2-20261107-41';
+import {installAlpineLeague} from '../minigames/alpine-league-island.mjs?v=island-v2-20261107-41';
+import {adaptiveSlot} from '../minigames/adaptive-ease.mjs?v=island-v2-20261107-41';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
@@ -36,6 +36,12 @@ export function createEngine(data, options = {}) {
   const config = data.config;
   const flags = data.featureFlags || {};
   const now = options.now || Date.now;
+  const stampSave = state => {
+    const at = now();
+    state.updatedAt = options.offlineResilience
+      ? Math.max(at, Number(state.createdAt) || 0, Number(state.updatedAt) || 0)
+      : at;
+  };
   let storage = options.storage;
   if (storage === undefined) { try { storage = globalThis.localStorage; } catch { storage = null; } }
   // ?saveGuard=1 (off by default): app.mjs hands in the guard; without it every line below behaves as before.
@@ -68,9 +74,11 @@ export function createEngine(data, options = {}) {
     return event;
   }
   function save() {
-    state.updatedAt = now();
+    stampSave(state);
     if (readBlocked) retryRead();
-    const result = saveBlocked ? { ok: false, reason: engine.storageStatus.reason } : saveWorld(storage, state);
+    const result = saveBlocked
+      ? (options.offlineResilience ? engine.storageStatus : { ok: false, reason: engine.storageStatus.reason })
+      : saveWorld(storage, state);
     engine.storageStatus = result;
     return result;
   }
@@ -331,7 +339,7 @@ export function createEngine(data, options = {}) {
   engine.tick = seconds => {
     if (!Number.isFinite(seconds) || seconds <= 0) return { ok: false, reason: 'reason.invalid' };
     const duration = Math.min(seconds, config.maxTickSeconds);
-    state.updatedAt = now();
+    stampSave(state);
     const gained = {};
     const developed = [], progressEvents = [];
     let remaining = duration;

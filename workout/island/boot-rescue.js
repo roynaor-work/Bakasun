@@ -47,6 +47,33 @@
     }).catch(function(){busy=false;return false;});
   }
   window.__islandRescue=rescue;
+  if(new URLSearchParams(location.search).get('offlineResilience')==='1'){
+    var card=null,caption=null,retry=null;
+    function showRecovery(){
+      if(window.__islandBooted===true||navigator.onLine!==false)return;
+      var ui=document.getElementById('interface');
+      if(!ui)return;
+      if(!card||!card.isConnected){
+        card=document.createElement('section');card.className='load-error resilience-recovery';
+        card.setAttribute('aria-label','פתיחת האי');
+        caption=document.createElement('p');caption.setAttribute('role','status');
+        retry=document.createElement('button');retry.type='button';retry.className='primary-button';
+        retry.textContent='נסו שוב';retry.addEventListener('click',function(){if(navigator.onLine!==false)location.reload();});
+        card.append(caption,retry);ui.replaceChildren(card);
+      }
+      caption.textContent='אין חיבור כרגע. אפשר לחזור כשהחיבור חוזר.';
+      ui.removeAttribute('aria-hidden');
+      var splash=document.querySelector('[data-boot-splash]');
+      if(splash){splash.hidden=true;splash.style.display='none';}
+    }
+    window.addEventListener('offline',showRecovery);
+    window.addEventListener('online',function(){
+      if(card&&card.isConnected&&window.__islandBooted!==true)
+        caption.textContent='אפשר לנסות לפתוח את האי שוב.';
+    });
+    window.addEventListener('load',function(){if(navigator.onLine===false)showRecovery();},{once:true});
+    window.__islandShowBootRecovery=showRecovery;
+  }
   /* A module script whose graph could not be fetched fires an error event on its element: rescue at once.
    * A file that arrived but cannot run (a syntax error, a failed start) is an uncaught error on the window
    * from the island's own code: if the city is still not up 20 seconds later, rescue. */

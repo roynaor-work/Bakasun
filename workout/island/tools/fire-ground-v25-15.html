@@ -7,11 +7,11 @@
 // the real interior model and scene, fixed steps of 1/60 s, the room clock run out (model steps without drawing) so the crew's handover walks the friend out.
 // The friend object is exposed by tools/v25-15-browser.mjs, which adds `globalThis.__v2515Friend=friend` to the served scene (test only).
 import * as T from '../vendor/three.module.js';
-import {entryPlan} from '../minigames/fire-v24.mjs?v=island-v2-20261107-40';
-import {createInteriorModel} from '../minigames/fire-v24-interior.mjs?v=island-v2-20261107-40';
-import {createInteriorScene} from '../minigames/fire-v24-scene.mjs?v=island-v2-20261107-40';
-import {createPoseProbe} from '../minigames/ground-probe.mjs?v=island-v2-20261107-40';
-import {groundingMetrics} from '../design/ball-sports-grounding-v1/tools/metrics.mjs?v=island-v2-20261107-40';
+import {entryPlan} from '../minigames/fire-v24.mjs?v=island-v2-20261107-41';
+import {createInteriorModel} from '../minigames/fire-v24-interior.mjs?v=island-v2-20261107-41';
+import {createInteriorScene} from '../minigames/fire-v24-scene.mjs?v=island-v2-20261107-41';
+import {createPoseProbe} from '../minigames/ground-probe.mjs?v=island-v2-20261107-41';
+import {groundingMetrics} from '../design/ball-sports-grounding-v1/tools/metrics.mjs?v=island-v2-20261107-41';
 const dt = 1 / 60;
 globalThis.__v2515Run = async ({level = 3, fireLevels = false, maxFrames = 12000} = {}) => {
   const plan = entryPlan(level, {fireLevels});

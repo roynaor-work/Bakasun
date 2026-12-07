@@ -1,0 +1,683 @@
+{
+  "base": "589b632ee2de36de772a72ce31e38a1010d3abf5",
+  "references": {
+    "render-quality-v1": "2359d3fe8f0b749950a6f23994e7d060f6b5f864",
+    "render-quality-games-v1": "f6b66b20904dd28bc753f13f165c2af476f1014d",
+    "kits-v1": "685e0a09d0f907bba16a24da3377171b2c593ee6",
+    "character-readability-v1": "59ba3e33335a6fe2c4e372f89f20d2fdaa1bd96f"
+  },
+  "textures": [
+    {
+      "file": "textures/high/fascia-hoops.webp",
+      "size": [
+        1024,
+        96
+      ],
+      "bytes": 302,
+      "sha256": "3250d34e0728b8b46ace2e32dcaa8e18fad5ee07756abe513c9dda73ddf20b27"
+    },
+    {
+      "file": "textures/high/fascia-soccer.webp",
+      "size": [
+        1024,
+        96
+      ],
+      "bytes": 296,
+      "sha256": "fe5b195c0c98834d6f60f341efa233bc6471f4d8874f1c4ac521ac08e97650d1"
+    },
+    {
+      "file": "textures/high/grass-fibers.webp",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 96670,
+      "sha256": "4d8c9431c460eda5094edacfb2d7bfc31996d0668ea2b67463feef77a7e485dc"
+    },
+    {
+      "file": "textures/high/lamp.webp",
+      "size": [
+        256,
+        128
+      ],
+      "bytes": 324,
+      "sha256": "a113902b005ea49a80d6364d26fc4dc3f045ed82486f29ee81760d112a841a6a"
+    },
+    {
+      "file": "textures/high/maple-rough.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 14038,
+      "sha256": "50d89cc598ffdf197973cc2856834607de7f86832734372cd843b899464f9948"
+    },
+    {
+      "file": "textures/high/maple.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 19986,
+      "sha256": "8f764eaf6c8d3b3f19261479887922ced63aa00ba775ee0628c9a0c3a7a98c21"
+    },
+    {
+      "file": "textures/high/terrace-hoops.webp",
+      "size": [
+        1024,
+        320
+      ],
+      "bytes": 63574,
+      "sha256": "e6aa35a40abc1a8336e55bac1b6b91e3ed0d1faecbdfb15661ba5a9d33dfb0b7"
+    },
+    {
+      "file": "textures/high/terrace-soccer.webp",
+      "size": [
+        1024,
+        320
+      ],
+      "bytes": 65716,
+      "sha256": "451bfcc90cfed5c8aab4179664123f90d37470f6be4456b885ccf6aaf70a196e"
+    },
+    {
+      "file": "textures/high/turf.webp",
+      "size": [
+        1024,
+        672
+      ],
+      "bytes": 8490,
+      "sha256": "01bceca07ed06f37a2cb1bf908facc6dc4317e211e9f2a131a6135432ffb9997"
+    },
+    {
+      "file": "textures/mid/fascia-hoops.webp",
+      "size": [
+        512,
+        48
+      ],
+      "bytes": 1142,
+      "sha256": "273868c97307bf3e12454539c6747dfb007b96ffebf15106805876d2237a042c"
+    },
+    {
+      "file": "textures/mid/fascia-soccer.webp",
+      "size": [
+        512,
+        48
+      ],
+      "bytes": 986,
+      "sha256": "83e729d2c7c2ac56d3d9bc17cc1a963ae53c636c08013a52d6cc67d8e46b92a5"
+    },
+    {
+      "file": "textures/mid/grass-fibers.webp",
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 18732,
+      "sha256": "e4db876557adeaa98eef7b2ec2772fedc9f53c40909f744d3d91f2fb47dc25e2"
+    },
+    {
+      "file": "textures/mid/lamp.webp",
+      "size": [
+        128,
+        64
+      ],
+      "bytes": 1034,
+      "sha256": "6a678d7d42ac0ed7e92b912887195f2ea1d278d633156e3730b96433d130ad99"
+    },
+    {
+      "file": "textures/mid/maple-rough.webp",
+      "size": [
+        512,
+        256
+      ],
+      "bytes": 4332,
+      "sha256": "703300c125a93b03c7d20ab18e7257cd25dddb579afdca9321ad194c08dd082d"
+    },
+    {
+      "file": "textures/mid/maple.webp",
+      "size": [
+        512,
+        256
+      ],
+      "bytes": 6420,
+      "sha256": "da81b590323afbe4fb7d31050578ea8d73c26e0533fc44551e1da7f1c006bf68"
+    },
+    {
+      "file": "textures/mid/terrace-hoops.webp",
+      "size": [
+        512,
+        160
+      ],
+      "bytes": 25902,
+      "sha256": "d02ea2d8baf42559b06e0e0c4f932e66a17386be990b43b91bb6cd2d7822edd0"
+    },
+    {
+      "file": "textures/mid/terrace-soccer.webp",
+      "size": [
+        512,
+        160
+      ],
+      "bytes": 26930,
+      "sha256": "b76cbf30c8ac093330ae13164cb54838e5a24637b8bfa1987f8b2f8626aa9c57"
+    },
+    {
+      "file": "textures/mid/turf.webp",
+      "size": [
+        512,
+        336
+      ],
+      "bytes": 2656,
+      "sha256": "7c2caf142b679d5b5fd73a4d6370e1f20efa3e4b125438b82a7cc4154b6287ae"
+    }
+  ],
+  "scenes": {
+    "soccer": [
+      {
+        "name": "broadcast",
+        "tick": 120,
+        "pose": "3ce87cd8",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-01-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 53256,
+            "sha256": "26e2eedc284a74dee430e1b8a8685c14ae1a441796f6bcd4b178a1ad8a1b4087",
+            "sourcePngSha256": "93c5bb5a9fe5e1e4f16c217bcea07815cc495f062f0c7dfb2c87b05dece8544d"
+          },
+          "mid": {
+            "file": "verification/soccer-01-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 22762,
+            "sha256": "38f852dd539a39327aeaf3545e3fbb32979570802829d4d5b7eb64003a286ab0",
+            "sourcePngSha256": "7d43b3ce83dab756acba2453676d8c98706fcffae75cd964c08ac8cafb729c1d"
+          },
+          "high": {
+            "file": "verification/soccer-01-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 23238,
+            "sha256": "5a8c400b0357894325aff93c77627f3bc47276aae9109b50f348ca3574f3b671",
+            "sourcePngSha256": "b274c9cf2d719f2172761c80befaaa060ec11b27eeeb417bff6d2d3f5fd02720"
+          }
+        },
+        "meanMs": {
+          "before": 216.8833,
+          "mid": 158.8417,
+          "high": 172.7083
+        }
+      },
+      {
+        "name": "sideline",
+        "tick": 240,
+        "pose": "d3d32ce3",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-02-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 41168,
+            "sha256": "355e45470e967c30c8ccabc036f7ee48634dbaa5bf11e7e0de7a304157a27c88",
+            "sourcePngSha256": "eaf717bf32e8e3b37ecaf89c1e0e8d179a6b37bb405b1a4e447e09140c749563"
+          },
+          "mid": {
+            "file": "verification/soccer-02-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 38114,
+            "sha256": "168180c4c17edf6f2d361c5c189ba2dce3dfa15c4290b251639381326e73bc68",
+            "sourcePngSha256": "6b5d46577e617654bf96e60e1080f51bd05da3d43f047c9f544aacb3cb3e0e86"
+          },
+          "high": {
+            "file": "verification/soccer-02-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 39354,
+            "sha256": "faa61b19fdd97fd628fad1c7500a13b73ef508eec76ca94a1b2846e78aab152b",
+            "sourcePngSha256": "b3aece54efb1788dfac064069b257cc58efa4adaec27449e85a919a21b0a6bb3"
+          }
+        },
+        "meanMs": {
+          "before": 182.3083,
+          "mid": 136.0083,
+          "high": 142.8667
+        }
+      },
+      {
+        "name": "near-end",
+        "tick": 360,
+        "pose": "91bdba8d",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-03-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 74310,
+            "sha256": "72bcd4ddc110d2e0bb78b24a07eafbd817320f148be75024740707500ad8d934",
+            "sourcePngSha256": "6c9cbed14a1ab8b3e0ee3a07d824078eeeaf55907170bafb4de9857a74b8de01"
+          },
+          "mid": {
+            "file": "verification/soccer-03-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 64252,
+            "sha256": "f16877f555c8603b6a5fabd0228541492769939f084be7c52858b8dd07062c42",
+            "sourcePngSha256": "27bdb93bfde1c3a322661d1757489943b7f27d3df2d2f956f3140d0f44511342"
+          },
+          "high": {
+            "file": "verification/soccer-03-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 67672,
+            "sha256": "0085496cc4ec8253014c2aee2314f1495e3f5adf69bd8a24bd574b3701eed307",
+            "sourcePngSha256": "d91de54e1e040c628692db58a0194c7b89486613559cf48f029709cc373bd6f1"
+          }
+        },
+        "meanMs": {
+          "before": 119.7167,
+          "mid": 96.225,
+          "high": 97.8417
+        }
+      },
+      {
+        "name": "wide",
+        "tick": 480,
+        "pose": "56f40f24",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-04-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 40454,
+            "sha256": "8c30c64a84696644246973383a0e107c81835c173aa1b7cc8f3f3a79c6399b00",
+            "sourcePngSha256": "dbada7675462211ab2571382350d0c1ccc44b9d182447aed04836c913b4dc907"
+          },
+          "mid": {
+            "file": "verification/soccer-04-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 41694,
+            "sha256": "190e476b2715e06960ae39b1ed156176cc4dc26c37f80d4721c943048aa7d886",
+            "sourcePngSha256": "c16a572f56cc9bc3cedd2926414176c5f44f5e9f2c63af5fc136349a7d2a5f09"
+          },
+          "high": {
+            "file": "verification/soccer-04-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 42972,
+            "sha256": "aa08a1d5eeab32b75e9fdb4527c1844a4fbe314255fac35b188e6b5f96d6ec97",
+            "sourcePngSha256": "f8ee17776efbee2a72abf4d9a2eadbbbaa185ceaa7082443f295f07e2ed74756"
+          }
+        },
+        "meanMs": {
+          "before": 195.9417,
+          "mid": 145.45,
+          "high": 176.1667
+        }
+      },
+      {
+        "name": "net-impulse",
+        "tick": 600,
+        "pose": "146c33fa",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-05-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 101980,
+            "sha256": "8ab8c595c969cb89ae6ffa8727fd770f441d12027d513c130b433cc5fca0b4de",
+            "sourcePngSha256": "b96c97fb7e064bd439a6abadd9afdd806bae13280a71942218c3773203d82af7"
+          },
+          "mid": {
+            "file": "verification/soccer-05-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 76556,
+            "sha256": "133c5d96fbb8661c7b3004d00e7836419f7ed9eed062aec9db487263fd824409",
+            "sourcePngSha256": "a259883b4f5f3c3f73abca8788b051e23ebb3274ae360e06dfb11359dbba4453"
+          },
+          "high": {
+            "file": "verification/soccer-05-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 84744,
+            "sha256": "1aef1e0f18490e088f07bff27b8f89722dc7e9c893de636772496e57f0bd6073",
+            "sourcePngSha256": "1e8c41f096ab74b6e8c23e51a84c92a59a3e136d7a5cf0cbfcb24e6bef54b00f"
+          }
+        },
+        "meanMs": {
+          "before": 131.175,
+          "mid": 94.15,
+          "high": 96.975
+        }
+      },
+      {
+        "name": "reverse",
+        "tick": 720,
+        "pose": "7a9e3531",
+        "captures": {
+          "before": {
+            "file": "verification/soccer-06-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 37990,
+            "sha256": "64f695eb8c37b89848f5ab347c259ede070c77fd52865a761dbb3bb50738cfff",
+            "sourcePngSha256": "0e52514dd376ba497e413e311d939a561bbcf3f2ba6bca0f3a30e1e0e3bffe97"
+          },
+          "mid": {
+            "file": "verification/soccer-06-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 36534,
+            "sha256": "009ecf013c9fda938987fda0378ae3fd4482c412f3f8a6aec56eea76787d9bcf",
+            "sourcePngSha256": "371b80648b2597ecb233459fb2ce72ec3a6345661f6cf49161b9e2bb75fa5bc2"
+          },
+          "high": {
+            "file": "verification/soccer-06-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 37720,
+            "sha256": "fcc42c2b7fedd6994cb90377f0fd8f3228c2dfff38aa1941bb1e14634d5bf424",
+            "sourcePngSha256": "de7972c7d6384685c3bf2111dc42cebb5d03b9c795fe0e64a2d47c51e1ba0a35"
+          }
+        },
+        "meanMs": {
+          "before": 170.375,
+          "mid": 127.9083,
+          "high": 130.6167
+        }
+      }
+    ],
+    "hoops": [
+      {
+        "name": "broadcast",
+        "tick": 120,
+        "pose": "95a39def",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-01-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 78036,
+            "sha256": "941de0a7eba7c9341477a4c640d0631fec121730925c627036f1f072b2d10ac1",
+            "sourcePngSha256": "c24a53a8d042a9c169742172c1ac84b21d3bfbf9f35181f88610710592e7f1b5"
+          },
+          "mid": {
+            "file": "verification/hoops-01-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 71156,
+            "sha256": "d7b8ac27326d3f95082da79d8adfb280e384cd0445e7fd230244cb4a4d05ebd8",
+            "sourcePngSha256": "8c00173a00f33af5c229bbbc3c55d70ebcf568777742ec3716d1d321848c75ef"
+          },
+          "high": {
+            "file": "verification/hoops-01-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 71750,
+            "sha256": "b3f9ccb0ca4bd70be4642a248750c7cf0d3cc91ca0c0baee26caa42805a704cd",
+            "sourcePngSha256": "9d8e0512ed188e3931b8102b3157eb76b96b45db03014aae586b942fe1a8e4e6"
+          }
+        },
+        "meanMs": {
+          "before": 694.975,
+          "mid": 409.45,
+          "high": 396.025
+        }
+      },
+      {
+        "name": "sideline",
+        "tick": 240,
+        "pose": "2558623c",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-02-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 84202,
+            "sha256": "624a404a28d3287d4c3c5a9720ea09b71f3c254911c618153ff12622fe47ba35",
+            "sourcePngSha256": "8f9fb738ac7cca74d03ccdbb1e9fdde17011b4466b3b785db9204b0cd6c210f7"
+          },
+          "mid": {
+            "file": "verification/hoops-02-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 81316,
+            "sha256": "b00681e797cdf2444e98feeef4863c2cd28a65df1f9a3e70dd644db6e2423148",
+            "sourcePngSha256": "e3730707270f9a356ad63d1ca310d5ca0255c0b9093de3353a0c26bc375bfc00"
+          },
+          "high": {
+            "file": "verification/hoops-02-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 81372,
+            "sha256": "a0388b29e1f1cf002d352d5e9d22f5bc98075c4020a2baf0a3b6be710aa15c0e",
+            "sourcePngSha256": "763b407ada80888ac8d4c09e1e65e23a9d6d59a44b79c35e24e3f4dcdb6a6dad"
+          }
+        },
+        "meanMs": {
+          "before": 554.825,
+          "mid": 227.5333,
+          "high": 233.3167
+        }
+      },
+      {
+        "name": "near-end",
+        "tick": 360,
+        "pose": "222a25a8",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-03-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 66662,
+            "sha256": "f64aabe4ab93c411c24783eb787cc913e4fcd3da150cc4dec4e34e70748dbe2f",
+            "sourcePngSha256": "88274a667cb105516877bbe4c29bb51842d6de0ab0048c11c7543ff0ae87ea95"
+          },
+          "mid": {
+            "file": "verification/hoops-03-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 72218,
+            "sha256": "1cac96cb1e9e72ca3bf0ae8f71147debd3a054dc3cd143067b3e2fae3ba1ca2a",
+            "sourcePngSha256": "aea2779eaee1773bd605db34fdd26dea6638a59b72b5574d04ddb5fbfed0e4f3"
+          },
+          "high": {
+            "file": "verification/hoops-03-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 73452,
+            "sha256": "3d19593574b80aa739802efcdd9033782c5ae96a5f5204cd015060db4cb4a0f5",
+            "sourcePngSha256": "a4c5975c6ed18911f1c6ffa4471a9b87f5cade581b88db42ee3ec982b776d4ac"
+          }
+        },
+        "meanMs": {
+          "before": 561.8333,
+          "mid": 195.8417,
+          "high": 205.9667
+        }
+      },
+      {
+        "name": "wide",
+        "tick": 480,
+        "pose": "e08f3718",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-04-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 92140,
+            "sha256": "a5b864e9c41cfd4ebfa3190e46a352bf46a5c390c6f3b1bac4207cf2dcef9924",
+            "sourcePngSha256": "23cd8e3936bf1042f80a288353fec4d322b10b3be83320eda6073444c2672af8"
+          },
+          "mid": {
+            "file": "verification/hoops-04-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 83926,
+            "sha256": "77071dc0c40fe40b00cc4ca0bbc55e857eeb3d9a3ba3b90123868818d496caa7",
+            "sourcePngSha256": "51352284cbb1a858ff575376e056dc7c5755d7f53cce7c265301c95853f58355"
+          },
+          "high": {
+            "file": "verification/hoops-04-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 83654,
+            "sha256": "c0ba9532c9f57d3a879a388043781c1a639adc106fc46f31e693416a410fc26a",
+            "sourcePngSha256": "68edc5be5d394d8f1eb66ce6311ab770bd2f31883e3decd95940b30c131b828f"
+          }
+        },
+        "meanMs": {
+          "before": 627.0083,
+          "mid": 305.6083,
+          "high": 315.6167
+        }
+      },
+      {
+        "name": "net-impulse",
+        "tick": 600,
+        "pose": "9d6bcca1",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-05-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 46684,
+            "sha256": "c1aa75f04d2fb7d9a3b4d745ff7b2c1c0f77ef35dcb2195f5b6b11e0ec719d2b",
+            "sourcePngSha256": "a995b1c214c06c7ec4b1c16ed780934ab3da5bb259a061766835c6b05749eddd"
+          },
+          "mid": {
+            "file": "verification/hoops-05-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 50368,
+            "sha256": "ec14d9e6abb231adaa1ae2c1953f478a99e08fefb6dd3817d71fb1d8efe503e7",
+            "sourcePngSha256": "908b06937b258e356017ea3c073009147771e2f062427d0b4250badcca781750"
+          },
+          "high": {
+            "file": "verification/hoops-05-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 50388,
+            "sha256": "98710a574003fd4505ebcd952ea50fa2fb6e54352b9cc8378485cfe37bdc1dae",
+            "sourcePngSha256": "032bc7100bb11175bed1c18bfba93287954c462491d3c9eedb55129018903386"
+          }
+        },
+        "meanMs": {
+          "before": 538.8917,
+          "mid": 165.5833,
+          "high": 162.125
+        }
+      },
+      {
+        "name": "reverse",
+        "tick": 720,
+        "pose": "94d3712",
+        "captures": {
+          "before": {
+            "file": "verification/hoops-06-before.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 85694,
+            "sha256": "be1b57cf98a75f5e2f3133679e67d5def01efd68002cd48f78e5014979eb3819",
+            "sourcePngSha256": "e49ab80a63eb2f82e8fefd9d0c0e4b6b41326abea3a9c1d288c6117f68147852"
+          },
+          "mid": {
+            "file": "verification/hoops-06-mid.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 85830,
+            "sha256": "b5329e1357a49ba50c31ccca45ef526b9337db1ffd924e1c8e70e89d610bf644",
+            "sourcePngSha256": "6b9f38bb727d678d371ce3a7a852c74905504a8f2748567de1303673011608c0"
+          },
+          "high": {
+            "file": "verification/hoops-06-high.webp",
+            "size": [
+              844,
+              390
+            ],
+            "bytes": 86644,
+            "sha256": "d44143ba01e9288d61528811fbe65f879c25d1775ac04dcefeb0424e1db83506",
+            "sourcePngSha256": "1a28ed8839109cab5b9431eee09714596540097f0f9bc2bd9fb83e1288948e35"
+          }
+        },
+        "meanMs": {
+          "before": 683.6917,
+          "mid": 363.1917,
+          "high": 370.95
+        }
+      }
+    ]
+  }
+}

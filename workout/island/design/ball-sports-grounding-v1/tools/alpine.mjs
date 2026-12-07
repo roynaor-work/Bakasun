@@ -1,7 +1,7 @@
-import {createAlpineRunner} from '../../../minigames/alpine-runner-engine.mjs?v=island-v2-20261107-40';
-import {createAlpineRunnerView} from '../../../minigames/alpine-runner-view.mjs?v=island-v2-20261107-40';
-import {graphics, surface} from './games.mjs?v=island-v2-20261107-40';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-40';
+import {createAlpineRunner} from '../../../minigames/alpine-runner-engine.mjs?v=island-v2-20261107-41';
+import {createAlpineRunnerView} from '../../../minigames/alpine-runner-view.mjs?v=island-v2-20261107-41';
+import {graphics, surface} from './games.mjs?v=island-v2-20261107-41';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-41';
 
 const dt=1/60;
 export async function startAlpine() {

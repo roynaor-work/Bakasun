@@ -3,12 +3,12 @@ import {alienV13Enabled,V13_SHIP_URL,fitScale} from './alien-v13.mjs';
 import * as T from '../vendor/three.module.js';
 import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {ownSpriteQuad,loseContext} from './leak-fix.mjs';
-import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-40';
+import {LocalModels} from '../view/local-models.mjs?v=island-v2-20261107-41';
 import {alienModelSpecs,alienAppearance} from './alien-assets.mjs';
 import {alienEnvironment} from './ultra-alien-environment.mjs';
 import {modelTriangles,fleetModel,liveFleetIds,bakeFleet} from './ultra-alien-fleet.mjs';
 import {defenseV7Enabled,v7Specs,createV7Loader} from './alien-v7.mjs';
-import {alienLook} from './alien-look.mjs?v=island-v2-20261107-40';
+import {alienLook} from './alien-look.mjs?v=island-v2-20261107-41';
 
 /** Every transform projects the unchanged collision plane. Source GLBs retain
  * their geometry, texture resolution, proportions and authored material maps. */

@@ -1,6 +1,6 @@
-import { createSoccer } from '../../../minigames/soccer.mjs?v=island-v2-20261107-40';
-import { soccerFrame } from '../../../minigames/camera-director-adapters.mjs?v=island-v2-20261107-40';
-import { createFramingPresentation, soccerFramingV2Enabled, playDirection } from '../framing-v2.mjs?v=island-v2-20261107-40';
+import { createSoccer } from '../../../minigames/soccer.mjs?v=island-v2-20261107-41';
+import { soccerFrame } from '../../../minigames/camera-director-adapters.mjs?v=island-v2-20261107-41';
+import { createFramingPresentation, soccerFramingV2Enabled, playDirection } from '../framing-v2.mjs?v=island-v2-20261107-41';
 
 const search = new URLSearchParams(location.search);
 const round = n => Math.round(n * 100) / 100;

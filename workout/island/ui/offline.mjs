@@ -11,7 +11,7 @@
 // old cache dropped when the new worker takes over, persistent storage, and a worker that
 // answers the app shell from the device first.
 import {DATA_VERSION} from '../release.mjs';
-import {alpineRunnerEnabled} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-40';
+import {alpineRunnerEnabled} from '../minigames/alpine-runner-rules.mjs?v=island-v2-20261107-41';
 import {markPrepared} from './update-now.mjs';
 
 export const OFFLINE_GAMES=Object.freeze({soccer:'כדורגל',hoops:'כדורסל',alpine:'סקי',alpineLeague:'ליגת הסקי',alpineRunner:'גלישת סקי אינסופית',tennis:'טניס',racing:'מרוצים',naval:'ספינות',boar:'אי החזירים',fire:'כיבוי אש',alien:'הגנה מחייזרים',city:'העיר',catch:'תפוס את הפושע'});
@@ -101,7 +101,13 @@ export async function digestBlob(blob,chars=16){
 export const freshHref=href=>href+(href.includes('?')?'&':'?')+'v25fresh=1';
 export async function downloadSet({urls,cache,fetcher=globalThis.fetch,onProgress=()=>{},concurrency=3,attempts=3,timeoutMs=60000,wait=ms=>new Promise(r=>setTimeout(r,ms)),signal,gate,pauseMs=0,expect=null,verify=false,digest=digestBlob,direct=false}){
   const failed=[];let done=0,bytes=0,fresh=0,bad=0;const queue=[...urls],total=urls.length;
-  const tick=()=>onProgress({done,total,bytes,percent:total?Math.round(done/total*100):100});
+  const resilientProgress=new URLSearchParams(globalThis.location?.search||'').get('offlineResilience')==='1';
+  const tick=()=>{
+    const percent=total?(resilientProgress
+      ? Math.min(failed.length?99:100,Math.floor(done/total*100))
+      : Math.round(done/total*100)):100;
+    onProgress({done,total,bytes,percent});
+  };
   async function one(href){
     const want=expect?.[href]||null,hit=await cache.match(href,{ignoreSearch:true});
     if(hit){

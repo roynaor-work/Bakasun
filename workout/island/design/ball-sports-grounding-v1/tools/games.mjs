@@ -1,6 +1,6 @@
-import {createTennis} from '../../../minigames/tennis.mjs?v=island-v2-20261107-40';
-import {createTennisView} from '../../../minigames/tennis-view.mjs?v=island-v2-20261107-40';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-40';
+import {createTennis} from '../../../minigames/tennis.mjs?v=island-v2-20261107-41';
+import {createTennisView} from '../../../minigames/tennis-view.mjs?v=island-v2-20261107-41';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-41';
 
 const dt=1/60;
 export function config() {
@@ -85,8 +85,8 @@ async function tennis() {
 
 export async function startGame(game) {
   if(game==='tennis') return tennis();
-  if(game==='catch') return (await import('./catch.mjs?v=island-v2-20261107-40')).startCatch();
-  if(game==='alpine') return (await import('./alpine.mjs?v=island-v2-20261107-40')).startAlpine();
-  if(game==='fire') return (await import('./fire.mjs?v=island-v2-20261107-40')).startFire();
+  if(game==='catch') return (await import('./catch.mjs?v=island-v2-20261107-41')).startCatch();
+  if(game==='alpine') return (await import('./alpine.mjs?v=island-v2-20261107-41')).startAlpine();
+  if(game==='fire') return (await import('./fire.mjs?v=island-v2-20261107-41')).startFire();
   throw Error('Unknown audit target: '+game);
 }

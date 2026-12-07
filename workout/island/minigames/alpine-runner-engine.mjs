@@ -1,6 +1,6 @@
-import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-40';
-import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-40';
-import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-40';
+import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-41';
+import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-41';
+import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-41';
 
 const STEP = 1 / 120;
 const LEAD_IN = 32;
