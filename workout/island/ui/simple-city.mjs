@@ -8,9 +8,9 @@
  * upgrades, equipment, leagues, stages, help and settings, plus a button back to the map. Closing that returns to the map; reopening goes
  * through the gate again. Nothing is written to the save on entering: no buildings, coins, stars or items are planted (engine.state is only read).
  * Results are recorded by the engine's usual finish (once per run), so the regular city reads the same results. */
-import {simpleCityEnabled, planLaunch, cityAvailability, venues} from './simple-city/city-model.mjs?v=island-v2-20261107-40';
-import {mountSimpleCity} from './simple-city/city-view.mjs?v=island-v2-20261107-40';
-import {setAvailabilityPolicy} from '../activity/availability.mjs?v=island-v2-20261107-40';
+import {simpleCityEnabled, planLaunch, cityAvailability, venues} from './simple-city/city-model.mjs?v=island-v2-20261107-41';
+import {mountSimpleCity} from './simple-city/city-view.mjs?v=island-v2-20261107-41';
+import {setAvailabilityPolicy} from '../activity/availability.mjs?v=island-v2-20261107-41';
 
 export {simpleCityEnabled};
 
@@ -24,7 +24,7 @@ function loadCss(href) {
 }
 
 export async function installSimpleCity({ui, engine, games, data}) {
-  await loadCss(new URL('./simple-city/city.css?v=island-v2-20261107-40', import.meta.url).href);
+  await loadCss(new URL('./simple-city/city.css?v=island-v2-20261107-41', import.meta.url).href);
   const html = document.documentElement;
   const host = document.createElement('div');
   host.id = 'simple-city'; host.setAttribute('dir', 'rtl');

@@ -1,0 +1,470 @@
+{
+ "structure": {
+  "soccer": {
+   "off:sameCity": true,
+   "off:sameGame": true,
+   "off:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "resilience0:sameCity": true,
+   "resilience0:sameGame": true,
+   "resilience0:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "audio0:sameCity": true,
+   "audio0:sameGame": true,
+   "audio0:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "resilience0": [],
+     "audio0": []
+    }
+   }
+  },
+  "hoops": {
+   "off:sameCity": true,
+   "off:sameGame": true,
+   "off:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "resilience0:sameCity": true,
+   "resilience0:sameGame": true,
+   "resilience0:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "audio0:sameCity": true,
+   "audio0:sameGame": true,
+   "audio0:noKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "resilience0": [],
+     "audio0": []
+    }
+   }
+  },
+  "note": "hoops rerun with the skeleton ignoring the hv250-mate teammate markers: in the first run they appeared in some loads of main and of the branch alike (off, resilience0 and audio0 all differed from main only there)"
+ },
+ "resilience": {
+  "off": {
+   "badgeRole": null,
+   "guard": false,
+   "recovery": false,
+   "save": {
+    "ok": true
+   },
+   "errors": []
+  },
+  "on": {
+   "badgeRole": "status",
+   "guard": true,
+   "recovery": true,
+   "save": {
+    "ok": true
+   },
+   "errors": []
+  },
+  "zero": {
+   "badgeRole": null,
+   "guard": false,
+   "recovery": false,
+   "save": {
+    "ok": true
+   },
+   "errors": []
+  },
+  "onNoGuard": {
+   "badgeRole": "status",
+   "guard": false,
+   "recovery": true,
+   "save": {
+    "ok": true
+   },
+   "errors": []
+  },
+  "offUnchanged": {
+   "ok": true,
+   "detail": {
+    "badgeRole": null,
+    "guard": false,
+    "recovery": false,
+    "save": {
+     "ok": true
+    },
+    "errors": []
+   }
+  },
+  "zeroUnchanged": {
+   "ok": true,
+   "detail": {
+    "badgeRole": null,
+    "guard": false,
+    "recovery": false,
+    "save": {
+     "ok": true
+    },
+    "errors": []
+   }
+  },
+  "onGuardAndBadge": {
+   "ok": true,
+   "detail": {
+    "badgeRole": "status",
+    "guard": true,
+    "recovery": true,
+    "save": {
+     "ok": true
+    },
+    "errors": []
+   }
+  },
+  "onSaveGuardZero": {
+   "ok": true,
+   "detail": {
+    "badgeRole": "status",
+    "guard": false,
+    "recovery": true,
+    "save": {
+     "ok": true
+    },
+    "errors": []
+   }
+  },
+  "noPageErrors": true
+ },
+ "audio": {
+  "soccer": {
+   "off": {
+    "errors": [],
+    "kit": [],
+    "status": null,
+    "afterExit": []
+   },
+   "on": {
+    "errors": [],
+    "kit": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ],
+    "status": {
+     "context": "running",
+     "paused": false,
+     "muted": false,
+     "disposed": false,
+     "live": true,
+     "bed": true,
+     "active": 0,
+     "activity": 1,
+     "counts": {
+      "whistle": 1,
+      "pass": 3
+     }
+    },
+    "afterExit": []
+   },
+   "muted": {
+    "errors": [],
+    "kit": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ],
+    "status": {
+     "context": "running",
+     "paused": false,
+     "muted": true,
+     "disposed": false,
+     "live": true,
+     "bed": false,
+     "active": 0,
+     "activity": 1,
+     "counts": {
+      "whistle": 1,
+      "pass": 4
+     }
+    },
+    "afterExit": []
+   },
+   "offNoKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "onKitLoaded": {
+    "ok": true,
+    "detail": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ]
+   },
+   "onUnlockedAndPlaying": {
+    "ok": true,
+    "detail": {
+     "context": "running",
+     "paused": false,
+     "muted": false,
+     "disposed": false,
+     "live": true,
+     "bed": true,
+     "active": 0,
+     "activity": 1,
+     "counts": {
+      "whistle": 1,
+      "pass": 3
+     }
+    }
+   },
+   "mutedFollowsShell": {
+    "ok": true,
+    "detail": {
+     "context": "running",
+     "paused": false,
+     "muted": true,
+     "disposed": false,
+     "live": true,
+     "bed": false,
+     "active": 0,
+     "activity": 1,
+     "counts": {
+      "whistle": 1,
+      "pass": 4
+     }
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "off": [
+      [],
+      null
+     ],
+     "on": [
+      [],
+      null
+     ],
+     "muted": [
+      [],
+      null
+     ]
+    }
+   }
+  },
+  "hoops": {
+   "off": {
+    "errors": [],
+    "kit": [],
+    "status": null,
+    "afterExit": []
+   },
+   "on": {
+    "errors": [],
+    "kit": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ],
+    "status": {
+     "context": "running",
+     "paused": false,
+     "muted": false,
+     "disposed": false,
+     "live": false,
+     "bed": false,
+     "active": 0,
+     "activity": 0,
+     "counts": {
+      "floor": 15,
+      "whistle-short": 1
+     }
+    },
+    "afterExit": []
+   },
+   "muted": {
+    "errors": [],
+    "kit": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ],
+    "status": {
+     "context": "running",
+     "paused": false,
+     "muted": true,
+     "disposed": false,
+     "live": false,
+     "bed": false,
+     "active": 0,
+     "activity": 0,
+     "counts": {
+      "floor": 16,
+      "whistle-short": 1
+     }
+    },
+    "afterExit": []
+   },
+   "offNoKitRequest": {
+    "ok": true,
+    "detail": []
+   },
+   "onKitLoaded": {
+    "ok": true,
+    "detail": [
+     "minigames/sports-audio-v1/catalog.mjs",
+     "minigames/sports-audio-v1/sports-audio.mjs",
+     "minigames/sports-audio-v1/synthesis.mjs",
+     "minigames/sports-audio-wire.mjs"
+    ]
+   },
+   "onUnlockedAndPlaying": {
+    "ok": true,
+    "detail": {
+     "context": "running",
+     "paused": false,
+     "muted": false,
+     "disposed": false,
+     "live": false,
+     "bed": false,
+     "active": 0,
+     "activity": 0,
+     "counts": {
+      "floor": 15,
+      "whistle-short": 1
+     }
+    }
+   },
+   "mutedFollowsShell": {
+    "ok": true,
+    "detail": {
+     "context": "running",
+     "paused": false,
+     "muted": true,
+     "disposed": false,
+     "live": false,
+     "bed": false,
+     "active": 0,
+     "activity": 0,
+     "counts": {
+      "floor": 16,
+      "whistle-short": 1
+     }
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "off": [
+      [],
+      null
+     ],
+     "on": [
+      [],
+      null
+     ],
+     "muted": [
+      [],
+      null
+     ]
+    }
+   }
+  }
+ },
+ "readable": {
+  "main": {
+   "finish": {
+    "ok": true
+   },
+   "smallList": [
+    "game-sound 77x44",
+    "game-next-stage 112x44",
+    "game-again 126x44",
+    "game-stages 158x44",
+    "game-exit 134x44"
+   ],
+   "uo": [
+    51,
+    51
+   ],
+   "readable": null,
+   "errors": []
+  },
+  "off": {
+   "finish": {
+    "ok": true
+   },
+   "smallList": [
+    "game-sound 77x44",
+    "game-next-stage 112x44",
+    "game-again 126x44",
+    "game-stages 158x44",
+    "game-exit 134x44"
+   ],
+   "uo": [
+    51,
+    51
+   ],
+   "readable": null,
+   "errors": []
+  },
+  "readable": {
+   "finish": {
+    "ok": true
+   },
+   "smallList": [],
+   "uo": [
+    51,
+    51
+   ],
+   "readable": "1",
+   "errors": []
+  },
+  "both": {
+   "finish": {
+    "ok": true
+   },
+   "smallList": [],
+   "uo": [
+    51,
+    51
+   ],
+   "readable": "1",
+   "errors": []
+  },
+  "offSameAsMain": true,
+  "readable:uoButtons48": {
+   "ok": true,
+   "detail": [
+    51,
+    51
+   ]
+  },
+  "both:uoButtons48": {
+   "ok": true,
+   "detail": [
+    51,
+    51
+   ]
+  },
+  "noPageErrors": true
+ }
+}

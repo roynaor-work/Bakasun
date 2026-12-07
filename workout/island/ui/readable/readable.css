@@ -73,3 +73,8 @@ html[data-island-readable="1"] .modal.modal :is(
 html[data-island-readable="1"] .modal.modal [data-island-readable-status]:disabled {
   opacity: 1;
 }
+
+/* v25.17: the two result-screen buttons of the upgrade offer keep their own 52px floor (the 48px rule above replaced it and they measured 47px). */
+html[data-island-readable="1"] :is(.modal.modal, .game-screen) .uo-controls .uo-button {
+  min-block-size: 52px;
+}

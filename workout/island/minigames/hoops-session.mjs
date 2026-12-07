@@ -1,33 +1,33 @@
 /** Island Pro Basketball session: connects the 5 on 5 engine, the arena view, input, sound
  * and the icon HUD to the island game shell. One RAF, fixed 1/60 s steps with interpolation;
  * pause and hidden tabs freeze the simulation and the input. No words on the game screen. */
-import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-40';
-import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-40';
+import {kidUx,kidUxStyle} from '../kid-ux.mjs?v=island-v2-20261107-41';
+import {installHoopsPassDemo} from './kid-hoops-pass-demo.mjs?v=island-v2-20261107-41';
 import {readHoopsPolish} from './hoops-polish-flags.mjs';
-import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-40';
+import {quietMark,quietUiOn} from './quiet-ui-a.mjs?v=island-v2-20261107-41';
 import {createHoopsScreens} from './hoops-screens.mjs';
-import {gameContext} from './context.mjs?v=island-v2-20261107-40';
-import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-40';
-import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-40';
+import {gameContext} from './context.mjs?v=island-v2-20261107-41';
+import {createHoopsEngine,HOOPS_DT} from './hoops-engine.mjs?v=island-v2-20261107-41';
+import {createHoopsControls,loadHoopsControlsProfile} from './hoops-controls.mjs?v=island-v2-20261107-41';
 import {loadHoopsTactics} from './hoops-tactics.mjs';
 import {createHoopsRoleLabels} from './hoops-role-labels.mjs';
-import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-40';
-import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-40';
-import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-40';
-import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-40';
-import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-40';
-import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-40';
-import {adaptHoops} from './adaptive-ease.mjs?v=island-v2-20261107-40';
-import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-40';
+import {createHoopsAudio} from './hoops-audio.mjs?v=island-v2-20261107-41';
+import {hoopsIcon} from './hoops-icons.mjs?v=island-v2-20261107-41';
+import {saveGameReport} from '../ui/load-report.mjs?v=island-v2-20261107-41';
+import {createFixedLoop} from './hoops-loop.mjs?v=island-v2-20261107-41';
+import {createCourt} from './hoops-court.mjs?v=island-v2-20261107-41';
+import {matchTeams} from './hoops-franchise.mjs?v=island-v2-20261107-41';
+import {adaptHoops} from './adaptive-ease.mjs?v=island-v2-20261107-41';
+import {setText,setAttr,setData,setHidden,markFirst} from './hoops-perf.mjs?v=island-v2-20261107-41';
 import {showEnabled,SHOW,replayTriggers} from './hoops-show.mjs';
 import {engineStopClips} from './hoops-stop-clips.mjs';
 import {hoopsV250Flags,engineV250,basketReplayTrigger} from './hoops-v250.mjs';
 import {createHoopsV250Hud} from './hoops-v250-hud.mjs';
 import {hoopsV252Flags} from './hoops-v252.mjs';
 import {LEAK_FIX} from './leak-fix.mjs'; // v25.11: the 45 s load watchdog is cleared on exit (it kept every match closed while loading for 45 s)
-import {sportsHudOn,mountSportsHud,sportsHudCss,hoopsHudModel} from './sports-hud.mjs?v=island-v2-20261107-40';
+import {sportsHudOn,mountSportsHud,sportsHudCss,hoopsHudModel} from './sports-hud.mjs?v=island-v2-20261107-41';
 // ?kidsControls=1 (Codex kids-controls-v1): touch assistance by age, off by default.
-import {kidsControls, hoopBalance, hoopControlContract, mountTouchCue} from './kids-controls.mjs?v=island-v2-20261107-40';
+import {kidsControls, hoopBalance, hoopControlContract, mountTouchCue} from './kids-controls.mjs?v=island-v2-20261107-41';
 const searchFor = ctx => ctx.kidsSearch ?? globalThis.location?.search;
 
 const PASS_HE={chest:'מסירת חזה',bounce:'מסירת קרקע',lob:'מסירה מעל הראש',jump:'מסירה בקפיצה',oop:'אלי-הופ'};
@@ -66,6 +66,8 @@ export function startHoops(ctx){
  const loop=createFixedLoop({dt:HOOPS_DT,maxFrame:balance.simulation.maxFrameSeconds,maxSteps:balance.simulation.maxStepsPerFrame});
  const abort=new AbortController(),on={signal:abort.signal};let audio;
  try{audio=createHoopsAudio({config:balance.audio,storage,impactPolish:polish.audio});}catch{audio=createHoopsAudio({config:balance.audio,storage:null,impactPolish:polish.audio});}
+ // ?sportsAudio=1 (v25.17, off by default): the synthesized kit (sports-audio-wire.mjs) takes the contacts, whistles and crowd reactions; final, horn and opening stay here.
+ if(new URLSearchParams(globalThis.location?.search||'').get('sportsAudio')==='1')import('./sports-audio-wire.mjs').then(async wire=>{const create=await wire.loadSportsKit();if(disposed)return;audio=wire.wrapHoopsAudio(audio,create,{storage});if(paused)audio.setPaused(true);}).catch(error=>console.warn(error));
  const session={
   setPaused(value){paused=!!value;last=0;loop.reset();const hidden=!!ctx.canvas?.ownerDocument?.hidden;controls?.setEnabled(!paused&&!hidden&&!view?.replaying);audio.setPaused(paused||hidden);view?.setPaused?.(paused||hidden);},
   dispose(){if(disposed)return;disposed=true;if(frame!==undefined)cancelAnimationFrame(frame);if(LEAK_FIX)clearTimeout(loadTimer);abort.abort();screens?.dispose();roleLabels?.dispose();v250Hud?.dispose();controls?.dispose();audio.dispose();view?.dispose();view=null;engine.dispose();
@@ -76,7 +78,7 @@ export function startHoops(ctx){
  const canvas=ctx.canvas;if(!canvas)return session;
  const doc=canvas.ownerDocument,screenEl=canvas.closest('.game-screen'),stageEl=canvas.parentElement,root=ctx.controls;
  try{void screen.orientation?.unlock?.();}catch{}
- const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-40',import.meta.url).href;screenEl.append(css);
+ const css=doc.createElement('link');css.rel='stylesheet';css.href=new URL('./hoops.css?v=island-v2-20261107-41',import.meta.url).href;screenEl.append(css);
  screenEl.dataset.hoopsShow=show?'v1':'0';
  // Quiet screen (?quietUi=0 restores the words): icons and numbers only while the game is played.
  const quiet=quietUiOn();abort.signal.addEventListener('abort',quietMark(screenEl,'streetSlam',quiet),{once:true});
@@ -167,7 +169,7 @@ export function startHoops(ctx){
   const court=createCourt(balance.court);
   const assetBase=new URL('../',import.meta.url);
   const quality=ctx.lite?0:Number(params.get('hoopsQuality')||setup.quality||2);
-  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-40');
+  const viewModule=forceFail?Promise.reject(new Error('forced')):import('./hoops-view.mjs?v=island-v2-20261107-41');
   Promise.all([viewModule,loadHoopsControlsProfile({signal:abort.signal}),loadHoopsTactics()]).then(([m,profile,tactics])=>{if(disposed)return null;controls.setProfile(hoopControlContract(profile,kids));engine.setTacticsData(tactics);cur=engine.snapshot();prev=cur;const characterVersion=Number(params.get('hoopsCharacters')||balance.assets.characterVersion||1);return m.createHoopsView(canvas,{...balance,assets:{...balance.assets,characterVersion},view:{...balance.view,preserve:dev}},{court,teams:setup.teams,game:setup.game||null,quality,assetBase,polish,isAborted:()=>disposed,onFeelAudio:(name,options)=>audio.play(name,options),onProgress:p=>ringEl.style.setProperty('--p',String(p))});}).then(loaded=>{
    if(!loaded)return;
    if(disposed){loaded.dispose();return;}
@@ -280,6 +282,7 @@ export function startHoops(ctx){
   }
   let holder=null;for(const p of cur.players)if(p.hasBall){holder=p;break;}
   if(holder&&holder.dribbling!==false&&cur.phase==='live'&&!paused&&!doc.hidden&&!view.replaying){dribbleClock+=dt;const per=balance.view.dribblePeriod;if(dribbleClock>per){dribbleClock=0;audio.dribble(Math.hypot(holder.vx,holder.vz));}}
+  audio.live?.(!paused&&!doc.hidden&&!view.replaying&&(cur.phase==='live'||cur.phase==='freethrow'));
   const alpha=paused?1:loop.alpha;
   view.render(prev,cur,alpha,paused||doc.hidden?0:dt);hud(cur,now);
   if(cur.phase==='final'&&!finished){

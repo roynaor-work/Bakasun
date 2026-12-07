@@ -5,7 +5,7 @@
  * They are shown after the campaign (stage numbers 31+ on screen only), live in no save field and pay coins only: the engine runs
  * them on stage 1 data and never records stars, stage progress, certificates, wins or a high score for them.
  * `?fireTargets=0` and `?fireInterior=0` take each mode out entirely (the previous game). Pure: no DOM. */
-import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-40';
+import {openStagesOn} from '../kids-tonight.mjs?v=island-v2-20261107-41';
 import {polishValue} from './polish-flag.mjs';
 
 export const FIRE_BONUS_MODES=Object.freeze(['targets','interior']);

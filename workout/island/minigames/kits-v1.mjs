@@ -6,7 +6,7 @@
  *
  * Off unless `?kitsV1=1`. Off = no import side effect, no request, nothing changed. `?kitsV1Pair=1..8` picks the pair (default 1).
  * Home / team 0 wears the light outfit, the opponent the dark one; keepers keep their own vertex-colour kit. */
-import {loadAthleteV3} from './athlete-body-v3.mjs?v=island-v2-20261107-40';
+import {loadAthleteV3} from './athlete-body-v3.mjs?v=island-v2-20261107-41';
 
 export const KITS_V1_BASE = '../assets/kits-v1/';
 /** The pairs of design/kits-v1/catalog.json: [name, [base, pattern, cut, number] light, [base, pattern, cut, number] dark]. */

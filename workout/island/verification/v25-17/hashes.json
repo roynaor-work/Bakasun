@@ -1,0 +1,37 @@
+{
+ "note": "ball-sports-grounding-v1/tools/browser.mjs (copied to a scratch folder, build tag set to -41), variant before = no flags (gaitV2=0), SwiftShader 844x390, WASM off, 50 seeds 4242+7919n, measured on this tree (v25.17). Tennis: the pack court (v7 needs WASM), as in v25.14.",
+ "runs": {
+  "hoops": {
+   "digest": "9cb942ae9864ee2de269d5f4bf79fb8146c8e80b3a27b5efea1ba3bb99f8fe48",
+   "seeds": 50,
+   "errors": [],
+   "missing": [],
+   "blocked": []
+  },
+  "soccer": {
+   "digest": "d12907b8fe6f437f5b8c97240591693894e304aaa6534941ea257658cee2608b",
+   "seeds": 50,
+   "errors": [],
+   "missing": [],
+   "blocked": [
+    "/workout/island/vendor/draco/draco_decoder.wasm"
+   ]
+  },
+  "tennis": {
+   "digest": "fb1fd40c2f9c80139f3061d342fbb01e9537d0b3a51d21cfa3b38cb0483a2ac6",
+   "seeds": 50,
+   "errors": [
+    "Error: Tennis Draco requires WebAssembly"
+   ],
+   "missing": [],
+   "blocked": []
+  },
+  "catch": {
+   "digest": "c7fe131ec85c3c3aec621583c2705515cba37a13435e304c1503b920b4319749",
+   "seeds": 50,
+   "errors": [],
+   "missing": [],
+   "blocked": []
+  }
+ }
+}

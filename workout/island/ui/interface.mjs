@@ -1,14 +1,14 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-40';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-40';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-40';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-40';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-40';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-40';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-40';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-40';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-40';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-40';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-40';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-41';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-41';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-41';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-41';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-41';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-41';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-41';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-41';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-41';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-41';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-41';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -69,9 +69,9 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-40';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-41';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
-import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-40';
+import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-41';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -96,8 +96,8 @@ const coinFace = () => { const face = el('span', 'coin', uiIconsEnabled() ? '' :
 const list = value => Array.isArray(value) ? value : Object.values(value ?? {});
 
 export class IslandInterface {
-  constructor({ root, engine, view, data, t }) {
-    Object.assign(this, { root, engine, view, data, t });
+  constructor({ root, engine, view, data, t, offlineResilience = false, saveGuard = null }) {
+    Object.assign(this, { root, engine, view, data, t, offlineResilience, saveGuard });
     if(data.featureFlags?.readyPlots!==false)engine.enableReadyBuilding?.();
     this.category = 'basic';
     this.selected = null;
@@ -124,7 +124,7 @@ export class IslandInterface {
     });
     this.refresh();
     // simple city (`?simpleCity=1`): the child opens on the map; the avatar wizard stays in the adult area (avatar.created is not changed)
-    if (!engine.state.avatar.created && new URLSearchParams(location.search).get('simpleCity') !== '1') this.showAvatar();
+    if (!engine.state.avatar.created && new URLSearchParams(location.search).get('simpleCity') !== '1' && !(offlineResilience && engine.storageStatus.reason === 'reason.invalid')) this.showAvatar();
   }
   label(record, prefix) { return this.t(record?.title ?? record?.nameId ?? record?.labelId ?? `${prefix}.${record?.id}`); }
   getBuilding(id) { return this.engine.registry?.buildings?.get(id) ?? list(this.data.buildings).find(b => b.id === id); }
@@ -262,6 +262,7 @@ export class IslandInterface {
     this.catalogHint.append(el('strong', '', this.t('app.choose')), el('span', '', this.t('app.cameraHint')));
     dock.append(dockTop, this.catalogHint, this.catalog, this.placement);
     this.saveBadge = el('div', 'save-badge', `✓ ${this.t('app.saved')}`);
+    if(this.offlineResilience)this.saveBadge.setAttribute('role','status');
     hud.append(summary, this.mission, document.querySelector('#toast'), this.saveBadge);
     this.root.append(hud, camera, this.info, dock);
     // A world tap opens a card on pointerup. Chromium can then retarget its
@@ -387,7 +388,18 @@ export class IslandInterface {
     }
     const saveFailed = !this.engine.storageStatus.ok;
     const saveReason = this.engine.storageStatus.reason === 'reason.invalid' ? 'error.saveInvalid' : this.engine.storageStatus.reason ?? 'reason.storage';
-    this.saveBadge.textContent = this.t(saveFailed ? saveReason : 'app.saved');
+    let message = this.t(saveFailed ? saveReason : 'app.saved');
+    if(this.offlineResilience){
+      const guard=this.saveGuard?.status();
+      if(saveFailed&&guard?.lastError==='quota')message='אין מקום לשמור עכשיו. כדאי להשאיר את האי פתוח ולבקש עזרה ממבוגר.';
+      if(saveFailed&&saveReason==='error.saveInvalid')message=this.t('resilience.damagedHint');
+      if(!this.engine.isMinigameActive()){
+        if(guard?.readOnly&&!this.saveOwnerNotice)this.showSaveOwnerNotice(guard.readOnly);
+        if(saveReason==='error.saveInvalid'&&!this.modalRoot.children.length)this.showDamagedSave();
+      }
+    }
+    if(this.offlineResilience){this.saveBadge.hidden=this.engine.isMinigameActive();if(!this.saveBadge.hidden&&this.saveBadge.textContent!==message)this.saveBadge.textContent=message;}
+    else this.saveBadge.textContent = message;
     this.saveBadge.classList.toggle('save-error', saveFailed);
     this.root.dataset.saveStatus = saveFailed ? 'error' : 'saved';
     this.drawMission();
@@ -802,6 +814,28 @@ export class IslandInterface {
     // Landscape info cards hide the HUD, so its city toggle cannot receive focus.
     if(document.activeElement!==this.previousFocus)(this.info.hidden?this.cityToggle:this.info.querySelector('button:not(:disabled)'))?.focus();
     this.view.setAvatar(this.engine.state.avatar);
+  }
+  showSaveOwnerNotice(reason) {
+    const modal=el('dialog','panel resilience-owner');
+    const title=el('h2','','האי פתוח בלשונית נוספת');
+    title.id='island-save-owner-title';
+    modal.setAttribute('aria-labelledby',title.id);
+    const body=el('p','',reason==='writer-busy'
+      ? 'אפשר להמשיך שם. אם סגרתם אותה, פתחו את האי שוב כאן.'
+      : 'יש שמירה חדשה יותר. פתחו את האי שוב כדי להמשיך ממנה.');
+    const reload=button('לפתוח שוב','resilience-reload','primary-button');
+    reload.onclick=()=>location.reload();
+    modal.addEventListener('cancel',event=>event.preventDefault());
+    modal.append(title,body,reload);document.body.append(modal);
+    modal.showModal();this.saveOwnerNotice=modal;
+  }
+  showDamagedSave() {
+    const modal=this.openModal('resilience.damagedTitle','resilience.damagedHint');
+    modal.querySelector('[data-action=close-modal]').hidden=true;
+    if(this.data.featureFlags.parentTransfer){
+      const help=button('לחיצה ארוכה לעזרה ממבוגר','resilience-parent','primary-button');
+      this.setupParentGate(help);modal.append(help);
+    }
   }
   showAvatar() {
     const modal = this.openModal('avatar.title', 'avatar.subtitle');

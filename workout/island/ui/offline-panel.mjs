@@ -149,6 +149,7 @@ function offlinePanel25({onChange=()=>{},save=()=>({ok:true}),inGame=()=>false,u
   actions.append(download,check,install);
   panel.append(heading,status,bar,storageRow,persistBtn,games,actions,installHint,versionRow);
   }
+  const resilientProgress=new URLSearchParams(globalThis.location?.search||'').get('offlineResilience')==='1';
   const packProgress={};let pending=null,busyNow=false,note='';/* note: the last action's result, kept through refreshes until the next action */
   const busy=value=>{busyNow=value;panel.dataset.busy=String(Boolean(value));update.disabled=value;download.disabled=value;check.disabled=value;bar.hidden=!value;for(const b of games.querySelectorAll('button'))b.disabled=value;};
   function renderInstall(){
@@ -158,7 +159,7 @@ function offlinePanel25({onChange=()=>{},save=()=>({ok:true}),inGame=()=>false,u
   }
   function row(id,name,g,update){
     const li=node('li','offline-pack');li.dataset.game=id;li.dataset.complete=String(Boolean(g?.complete));
-    const downloading=packProgress[id]||null;li.dataset.state=downloading?'downloading':g?.complete?(update?.changed?'update':'ready'):g?.have?'partial':'missing';
+    const downloading=resilientProgress&&g?.complete?null:packProgress[id]||null;li.dataset.state=downloading?'downloading':g?.complete?(update?.changed?'update':'ready'):g?.have?'partial':'missing';
     li.append(node('span','offline-pack-name',name),node('span','offline-pack-size',g?`${megabytes(g.bytes)} MB`:''),node('span','offline-pack-state',describePack(g,{downloading,update})));
     if(g){
       const action=g.complete&&!update?.changed?btn('מחיקה מהמכשיר','offline-pack-delete'):btn(g.complete?'עדכון':g.have?'השלמה':'הורדה','offline-pack-download');

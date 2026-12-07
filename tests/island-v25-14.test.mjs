@@ -30,8 +30,10 @@ test('runtime copies are in the offline shell and match the Codex modules (only 
     ['ui/readable/readable.css', 'design/readable-hebrew-v1/readable.css'],
   ];
   const paths = text => strip(text).replace("'./ground-lift.mjs'", "'./support.mjs'").replace("'./gait-v2.mjs'", "'../../locomotion-gait-v1/tools/gait-v2.mjs'");
+  // v25.17 appended one block to the runtime readable.css (the upgrade-offer buttons keep 52px); it is compared without it.
+  const v2517 = (runtime, text) => runtime === 'ui/readable/readable.css' ? text.replace(/\n\n\/\* v25\.17:[\s\S]*$/, '\n') : text;
   for (const [runtime, design] of pairs) {
-    assert.equal(paths(await read(runtime)), paths(await read(design)), runtime);
+    assert.equal(paths(v2517(runtime, await read(runtime))), paths(await read(design)), runtime);
     if (runtime.endsWith('.mjs') && !runtime.startsWith('ui/simple-city-v2/')) assert.ok(manifest.shell.includes(runtime), runtime + ' in the shell');
   }
   for (const file of ['minigames/ground-v2.mjs', 'ui/readable/runtime.mjs', 'ui/readable/hebrew-copy.mjs', 'ui/readable/readable.css',
