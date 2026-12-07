@@ -1,0 +1,76 @@
+base 589b632ee2de36de772a72ce31e38a1010d3abf5
+node v24.19.0
+npm 11.9.0
+files 501
+
+Focused child process, same replay and tracking tests
+
+spec exit=0
+ℹ tests 140
+ℹ suites 0
+ℹ pass 140
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1669.546878
+
+tap exit=0
+# tests 140
+# suites 0
+# pass 140
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1579.512091
+
+Focused parent test, before diff, exit=1
+✖ the pack replay: its own 140 checks pass against the wired modules (3959.455125ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /# pass 140/. Input:
+
+Focused parent test, after diff, exit=0
+✔ the pack replay: its own 140 checks pass against the wired modules (2084.740129ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+
+URL selector expressions
+http://localhost/?node24TestFix=0 -> before
+http://localhost/?node24TestFix=1 -> after
+http://localhost/ -> after
+
+Full npm test before the diff, on the exact base commit
+exit=1
+ℹ tests 5054
+ℹ suites 0
+ℹ pass 4929
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 123
+ℹ todo 0
+ℹ duration_ms 811647.029972
+test at tests/island-naval-forecast.test.mjs:93:1
+  AssertionError [ERR_ASSERTION]: average 2.207 ms per forecast
+test at tests/workout-camera-v1.test.mjs:204:1
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /# pass 140/. Input:
+IPv4 and IPv6 socket destinations observed: loopback only, 2 calls
+
+Timing test alone: 3/3 with syscall tracing, 3/3 without
+
+Full npm test after the diff, on a separate copy of the exact base
+exit=0
+ℹ tests 5054
+ℹ suites 0
+ℹ pass 4931
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 123
+ℹ todo 0
+ℹ duration_ms 677595.560278
+✔ The forecast is pure and cheap enough for every aiming frame (52.289811ms)
+✔ the pack replay: its own 140 checks pass against the wired modules (1959.335021ms)
+IPv4 and IPv6 socket destinations observed: loopback only, 2 calls

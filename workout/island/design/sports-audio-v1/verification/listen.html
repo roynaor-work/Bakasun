@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת צלילי ספורט</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; max-width: 58rem; margin: 2rem auto; padding: 0 1rem; color: #152431; background: #f4f7f8 }
+  button, select { font: inherit; color: inherit; background: white; margin: .25rem; padding: .55rem .8rem; border: 1px solid #87949d; border-radius: .5rem; cursor: pointer }
+  fieldset { margin: 1rem 0; padding: .75rem; border: 1px solid #87949d; border-radius: .5rem }
+</style>
+<h1>בדיקת צלילי ספורט</h1>
+<label>ענף <select id="sport"><option value="soccer">כדורגל</option><option value="hoops">כדורסל</option></select></label>
+<button id="unlock" type="button">הפעלת שמע</button>
+<button id="mute" type="button" aria-pressed="false">השתקת שמע</button>
+<p id="status" role="status"></p>
+<fieldset><legend>יציע</legend>
+  <button id="bed" type="button" aria-pressed="false">לולאת רקע</button>
+  <label>מתח <input id="activity" type="range" min="0" max="1" step=".01" value="0"></label>
+</fieldset>
+<fieldset id="cues"><legend>צלילים</legend></fieldset>
+<script type="module" src="./listen.mjs"></script>
+</html>
