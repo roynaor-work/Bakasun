@@ -122,8 +122,10 @@ test('full reset: removes every island key and nothing else; island writes stop 
 });
 
 test('full reset: boot-rescue.js and the update paths stay as on main (no key removed there)', async () => {
-  const main = execFileSync('git', ['show', 'origin/main:workout/island/boot-rescue.js'], {cwd: repo, encoding: 'utf8'});
-  assert.equal(await read('boot-rescue.js'), main);
+  // no git history needed (CI checks out one commit): the boot script knows nothing of the flag or the reset;
+  // island-update-now.test.mjs already holds it to removing no key but its own marker
+  const boot = await read('boot-rescue.js');
+  assert.doesNotMatch(boot, /kidsPrivacy|fullReset|startLevel/);
 });
 
 test('full reset: behind the parent window (hold gate) and a confirm dialog; the old reset stays', async () => {
