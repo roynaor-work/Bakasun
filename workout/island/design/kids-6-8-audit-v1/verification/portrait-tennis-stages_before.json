@@ -1,0 +1,770 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "טניס בעיר",
+      "count": 2,
+      "cut": 0,
+      "font": 23,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "כל השלבים פתוחים. בוחרים שלב ומשחקים.",
+      "count": 6,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "כוכבים שנאספו: 0",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "רמת קושי",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "קל",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "רגיל",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "קשה",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "כוכבים לפתיחת הציוד: 6 · ציוד ברמה 2 ללא תשלום",
+      "count": 7,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "כוכבים לפתיחת הציוד: 18 · ציוד ברמה 3 ללא תשלום",
+      "count": 7,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "שלב 1",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "כדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 2",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "פינות החוף · זזים לרוחב ומכוונים לצד הפנוי",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 3",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "קשת ראשונה · קוראים כדור גבוה וחוזרים לעומק",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 4",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "נגיעה ליד הרשת · מתקרבים למכה קצרה וחוזרים לעמדה",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 5",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "קצב המועדון · שומרים עמדה ומחליפים קצב מול לחץ",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 6",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "רצף יציב · בונים רצף ומחזירים עמוק בסבלנות",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 7",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "פותחים זווית · זזים לרוחב ומכוונים לצד הפנוי",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 8",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "מעל הדקלים · קוראים כדור גבוה וחוזרים לעומק",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 9",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "מגע רך · מתקרבים למכה קצרה וחוזרים לעמדה",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 10",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "גמר החוף · שומרים עמדה ומחליפים קצב מול לחץ",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        41,
+        33,
+        56,
+        56
+      ],
+      "visible": [
+        41,
+        33,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        97,
+        33,
+        58,
+        58
+      ],
+      "visible": [
+        97,
+        33,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        312.8,
+        15,
+        60.2,
+        44
+      ],
+      "visible": [
+        312.8,
+        15,
+        60.2,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "קל",
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        253.7,
+        202.9,
+        101.3,
+        56
+      ],
+      "visible": [
+        253.7,
+        202.9,
+        101.3,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "רגיל",
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        144.3,
+        202.9,
+        101.3,
+        56
+      ],
+      "visible": [
+        144.3,
+        202.9,
+        101.3,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "קשה",
+      "id": "",
+      "action": "tennis-difficulty",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        35,
+        202.9,
+        101.3,
+        56
+      ],
+      "visible": [
+        35,
+        202.9,
+        101.3,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 1 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        345.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        345.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 2 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        345.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        345.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 3 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        440.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        440.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 4 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        440.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        440.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 5 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        535.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        535.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 6 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        535.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        535.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 7 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        630.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        630.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 8 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        630.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        630.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 9 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        725.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        725.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 10 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        725.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        725.1,
+        157,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 11 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        820.1,
+        157,
+        85
+      ],
+      "visible": [
+        200,
+        820.1,
+        157,
+        15.9
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 12 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        33,
+        820.1,
+        157,
+        85
+      ],
+      "visible": [
+        33,
+        820.1,
+        157,
+        15.9
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "stageMap": "tennis"
+  }
+}

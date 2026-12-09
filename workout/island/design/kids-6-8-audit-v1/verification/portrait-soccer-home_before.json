@@ -1,0 +1,335 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "ליגת העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 25,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "הקבוצה שלך, המגרש והדרך לאליפות.",
+      "count": 5,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "ספורט",
+      "count": 1,
+      "cut": 0,
+      "font": 10,
+      "id": "",
+      "action": null,
+      "className": "adventure-game-category",
+      "tag": "p"
+    },
+    {
+      "text": "לשחק",
+      "count": 1,
+      "cut": 0,
+      "font": 17,
+      "id": "",
+      "action": "game-play",
+      "className": "ik-button ik-primary",
+      "tag": "button"
+    },
+    {
+      "text": "איך לשחק",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "game-help",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "שדרוגים",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "equipment-shop",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "תלבושת הקבוצה",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "soccer-design-kits-summary",
+      "tag": "summary"
+    },
+    {
+      "text": "כל המשחקים",
+      "count": 2,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": "game-library-back",
+      "className": "adventure-back",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        25,
+        83.4,
+        48,
+        48
+      ],
+      "visible": [
+        25,
+        83.4,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        81,
+        83.4,
+        65.1,
+        48
+      ],
+      "visible": [
+        81,
+        83.4,
+        65.1,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "לשחק",
+      "id": "",
+      "action": "game-play",
+      "className": "ik-button ik-primary",
+      "tag": "button",
+      "rect": [
+        27,
+        442.2,
+        336,
+        64
+      ],
+      "visible": [
+        27,
+        442.2,
+        336,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך לשחק",
+      "id": "",
+      "action": "game-help",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        516.2,
+        163,
+        52
+      ],
+      "visible": [
+        200,
+        516.2,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שדרוגים",
+      "id": "",
+      "action": "equipment-shop",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        27,
+        516.2,
+        163,
+        52
+      ],
+      "visible": [
+        27,
+        516.2,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך משחקים",
+      "id": "",
+      "action": "howto-replay",
+      "className": "secondary-button howto-replay",
+      "tag": "button",
+      "rect": [
+        200,
+        578.2,
+        163,
+        52
+      ],
+      "visible": [
+        200,
+        578.2,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "תלבושת הקבוצה",
+      "id": "",
+      "action": null,
+      "className": "soccer-design-kits-summary",
+      "tag": "summary",
+      "rect": [
+        28,
+        643.2,
+        334,
+        48.4
+      ],
+      "visible": [
+        28,
+        643.2,
+        334,
+        48.4
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כל המשחקים",
+      "id": "",
+      "action": "game-library-back",
+      "className": "adventure-back",
+      "tag": "button",
+      "rect": [
+        279.9,
+        714.6,
+        83.1,
+        44
+      ],
+      "visible": [
+        279.9,
+        714.6,
+        83.1,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "gameHome": "soccer"
+  }
+}

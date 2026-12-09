@@ -1,0 +1,448 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel game-screen",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "גלישה אינסופית",
+      "count": 2,
+      "cut": 0,
+      "font": 26.4,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h1"
+    },
+    {
+      "text": "יעד שלב 1 · 150 מטר לכוכב הראשון",
+      "count": 5,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "alpine-runner-goal",
+      "tag": "p"
+    },
+    {
+      "text": "השיא האישי יישמר בסיום הגלישה",
+      "count": 5,
+      "cut": 0,
+      "font": 14.4,
+      "id": "",
+      "action": null,
+      "className": "alpine-runner-best",
+      "tag": "p"
+    },
+    {
+      "text": "החליקו ימינה או שמאלה למעבר נתיב, למעלה לקפיצה ולמטה להתכופפות.",
+      "count": 10,
+      "cut": 0,
+      "font": 14.4,
+      "id": "",
+      "action": null,
+      "className": "alpine-runner-help",
+      "tag": "p"
+    },
+    {
+      "text": "סביבת גלישה",
+      "count": 2,
+      "cut": 0,
+      "font": 13.6,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "יער המחטים",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "בקיע הקרח",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "רכס הבזלת",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "עמק הזוהר",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "כפר הגגות",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "קו הפסגה",
+      "count": 2,
+      "cut": 0,
+      "font": 12.48,
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button"
+    },
+    {
+      "text": "גלישה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "alpine-start",
+      "className": "primary-button alpine-runner-start",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "השהיה",
+      "id": "",
+      "action": "game-pause",
+      "className": "secondary-button game-pause",
+      "tag": "button",
+      "rect": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "visible": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מסלול סקי אינסופי בשלושה נתיבים",
+      "id": "",
+      "action": null,
+      "className": "minigame-canvas",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "",
+      "id": "",
+      "action": null,
+      "className": "alpine-runner-weather",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": false,
+      "disabled": false,
+      "pointerEvents": "none"
+    },
+    {
+      "label": "יער המחטים",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        482,
+        226.8,
+        108,
+        31
+      ],
+      "visible": [
+        482,
+        226.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "בקיע הקרח",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        368,
+        226.8,
+        108,
+        31
+      ],
+      "visible": [
+        368,
+        226.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "רכס הבזלת",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        254,
+        226.8,
+        108,
+        31
+      ],
+      "visible": [
+        254,
+        226.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עמק הזוהר",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        482,
+        263.8,
+        108,
+        31
+      ],
+      "visible": [
+        482,
+        263.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כפר הגגות",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        368,
+        263.8,
+        108,
+        31
+      ],
+      "visible": [
+        368,
+        263.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "קו הפסגה",
+      "id": "",
+      "action": "alpine-runner-theme",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        254,
+        263.8,
+        108,
+        31
+      ],
+      "visible": [
+        254,
+        263.8,
+        108,
+        31
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "גלישה",
+      "id": "",
+      "action": "alpine-start",
+      "className": "primary-button alpine-runner-start",
+      "tag": "button",
+      "rect": [
+        254,
+        301.2,
+        336,
+        44
+      ],
+      "visible": [
+        254,
+        301.2,
+        336,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "מערת קרח\nכוכבים: 0/15",
+        "className": "al-theme",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nקל · יעד 150 מ׳",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "בזמן הגלישה יש רק ציורים ומספרים: סרגל הוא המרחק במטרים, מטבע הוא המטבעות, כוכב הוא הניקוד. מגן, מגנט ומטבע כפול מופיעים עם השניות שנשארו להם.",
+        "className": "quiet-help-line",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "alpineRush",
+    "stage": "1",
+    "paused": "false",
+    "starting": "false",
+    "alpineMode": "runner",
+    "quietA": "alpineRunner",
+    "alpinePhase": "menu"
+  }
+}

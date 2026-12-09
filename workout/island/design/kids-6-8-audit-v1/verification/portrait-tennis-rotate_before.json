@@ -1,0 +1,123 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "soccer-rotate",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "סובבו את המכשיר כדי לשחק",
+      "count": 5,
+      "cut": 0,
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "soccer-rotate",
+      "tag": "section",
+      "pseudo": "::after"
+    }
+  ],
+  "targets": [
+    {
+      "label": "השהיה",
+      "id": "",
+      "action": "game-rotate-pause",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        166,
+        470,
+        58,
+        58
+      ],
+      "visible": [
+        166,
+        470,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nכדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "tennis",
+    "stage": "1",
+    "paused": "false",
+    "orientationBlocked": "true",
+    "starting": "true",
+    "quietA": "tennis"
+  },
+  "repeatMeasurement": "CSS-generated rotation caption measured again on the same screen via the demo skip."
+}

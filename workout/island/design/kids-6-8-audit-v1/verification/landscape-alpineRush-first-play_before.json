@@ -1,0 +1,266 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel game-screen",
+    "tag": "section"
+  },
+  "words": [],
+  "targets": [
+    {
+      "label": "השהיה",
+      "id": "",
+      "action": "game-pause",
+      "className": "secondary-button game-pause",
+      "tag": "button",
+      "rect": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "visible": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מסלול סקי אינסופי בשלושה נתיבים",
+      "id": "",
+      "action": null,
+      "className": "minigame-canvas",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "",
+      "id": "",
+      "action": null,
+      "className": "alpine-runner-weather",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": false,
+      "disabled": false,
+      "pointerEvents": "none"
+    },
+    {
+      "label": "נתיב שמאלי",
+      "id": "",
+      "action": "alpine-runner-left",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        636,
+        336,
+        44,
+        44
+      ],
+      "visible": [
+        636,
+        336,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "נתיב ימני",
+      "id": "",
+      "action": "alpine-runner-right",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        688,
+        336,
+        44,
+        44
+      ],
+      "visible": [
+        688,
+        336,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "קפיצה",
+      "id": "",
+      "action": "alpine-runner-jump",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        740,
+        336,
+        44,
+        44
+      ],
+      "visible": [
+        740,
+        336,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "החלקה מתחת למכשול",
+      "id": "",
+      "action": "alpine-runner-slide",
+      "className": "",
+      "tag": "button",
+      "rect": [
+        792,
+        336,
+        44,
+        44
+      ],
+      "visible": [
+        792,
+        336,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "מערת קרח\nכוכבים: 0/15",
+        "className": "al-theme",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nקל · יעד 150 מ׳",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "בזמן הגלישה יש רק ציורים ומספרים: סרגל הוא המרחק במטרים, מטבע הוא המטבעות, כוכב הוא הניקוד. מגן, מגנט ומטבע כפול מופיעים עם השניות שנשארו להם.",
+        "className": "quiet-help-line",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      },
+      {
+        "id": "",
+        "text": "גלישה",
+        "className": "primary-button alpine-runner-start"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "alpineRush",
+    "stage": "1",
+    "paused": "false",
+    "starting": "false",
+    "alpineMode": "runner",
+    "quietA": "alpineRunner",
+    "alpinePhase": "racing"
+  }
+}

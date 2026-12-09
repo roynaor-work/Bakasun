@@ -1,0 +1,338 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "טניס בעיר",
+      "count": 2,
+      "cut": 0,
+      "font": 20,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "גִּרְרוּ אֶת הָעִגּוּל כְּדֵי לְהִתְקָרֵב לַכַּדּוּר.",
+      "count": 6,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "kid-ux-demo-caption",
+      "tag": "p"
+    },
+    {
+      "text": "הוראות נוספות",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "summary"
+    },
+    {
+      "text": "לשחק",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": "game-understood",
+      "className": "primary-button",
+      "tag": "button"
+    },
+    {
+      "text": "🔊 לשמוע הוראות",
+      "count": 2,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": "game-help-again",
+      "className": "secondary-button",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        31,
+        218.5,
+        56,
+        56
+      ],
+      "visible": [
+        31,
+        218.5,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        87,
+        211.5,
+        58,
+        58
+      ],
+      "visible": [
+        87,
+        211.5,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        312.8,
+        210.5,
+        60.2,
+        44
+      ],
+      "visible": [
+        312.8,
+        210.5,
+        60.2,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הצעד הקודם",
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "button",
+      "rect": [
+        217.6,
+        458.5,
+        44,
+        44
+      ],
+      "visible": [
+        217.6,
+        458.5,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": true,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הצעד הבא",
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "button",
+      "rect": [
+        128.4,
+        458.5,
+        44,
+        44
+      ],
+      "visible": [
+        128.4,
+        458.5,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הוראות נוספות",
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "summary",
+      "rect": [
+        25,
+        515.5,
+        340,
+        44
+      ],
+      "visible": [
+        25,
+        515.5,
+        340,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "לשחק",
+      "id": "",
+      "action": "game-understood",
+      "className": "primary-button",
+      "tag": "button",
+      "rect": [
+        272.3,
+        572.5,
+        62.6,
+        44
+      ],
+      "visible": [
+        272.3,
+        572.5,
+        62.6,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "🔊 לשמוע הוראות",
+      "id": "",
+      "action": "game-help-again",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        129.2,
+        572.5,
+        135.1,
+        44
+      ],
+      "visible": [
+        129.2,
+        572.5,
+        135.1,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך משחקים",
+      "id": "",
+      "action": "howto-replay",
+      "className": "secondary-button howto-replay",
+      "tag": "button",
+      "rect": [
+        55.2,
+        569.5,
+        66,
+        50
+      ],
+      "visible": [
+        55.2,
+        569.5,
+        66,
+        50
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nכדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+        "className": "secondary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "intro": "tennis",
+    "kidUxHelp": ""
+  }
+}
