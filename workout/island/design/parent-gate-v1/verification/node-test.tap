@@ -1,0 +1,23 @@
+✔ closed by default; unknown action rejected (7.297162ms)
+✔ one pointer cannot fill two pads; clicks never grant (0.338332ms)
+✔ duration starts at second contact and includes exact 3000 ms boundary (0.271733ms)
+✔ release interrupts hold; a new hold must last the entire duration (0.261509ms)
+✔ all four opposite directions required before a single action-bound grant (0.458766ms)
+✔ a grant cannot be used for another action and mismatched consumption revokes it (0.239993ms)
+✔ wrong answer locks for 10 seconds across close and reopen (0.268095ms)
+✔ invalid answer is never interpreted as a direction (0.751943ms)
+✔ attempt timeout and grant expiry fail closed on exact boundaries (0.31786ms)
+✔ cancel and re-open always require a fresh sequence (0.43115ms)
+✔ clock rollback or nonfinite clocks revoke access (0.435421ms)
+✔ bad entropy provider closes gate (0.52027ms)
+✔ throwing entropy provider cannot leave a solvable challenge (0.539219ms)
+✔ all supported action types get their own fresh gate (0.393933ms)
+✔ summary has only bounded aggregates, unique valid games and whole minutes (1.381751ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.036853

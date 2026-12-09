@@ -1,0 +1,177 @@
+✖ the pack replay: its own 140 checks pass against the wired modules (1159.298581ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1325.928694
+
+✖ failing tests:
+
+test at tests/workout-camera-v1.test.mjs:204:1
+✖ the pack replay: its own 140 checks pass against the wired modules (1159.298581ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /# pass 140/. Input:
+
+  '✔ every catalog ID has its own movement policy and annotated synthetic clip (5.950532ms)\n' +
+    '✔ jog at the expected projected view (33.681232ms)\n' +
+    '✔ jog grants no progress for its distractor (7.612057ms)\n' +
+    '✔ arm-circles at the expected projected view (15.686823ms)\n' +
+    '✔ arm-circles grants no progress for its distractor (9.196003ms)\n' +
+    '✔ ankle-hops at the expected projected view (8.397981ms)\n' +
+    '✔ ankle-hops grants no progress for its distractor (4.985096ms)\n' +
+    '✔ jumping-jacks at the expected projected view (5.187262ms)\n' +
+    '✔ jumping-jacks grants no progress for its distractor (4.691635ms)\n' +
+    '✔ squat-jumps at the expected projected view (7.442359ms)\n' +
+    '✔ squat-jumps grants no progress for its distractor (7.684558ms)\n' +
+    '✔ high-knees at the expected projected view (9.336897ms)\n' +
+    '✔ high-knees grants no progress for its distractor (6.373367ms)\n' +
+    '✔ tuck-jumps at the expected projected view (16.371142ms)\n' +
+    '✔ tuck-jumps grants no progress for its distractor (15.430192ms)\n' +
+    '✔ side-hops at the expected projected view (5.672148ms)\n' +
+    '✔ side-hops grants no progress for its distractor (5.406766ms)\n' +
+    '✔ jump-rope at the expected projected view (5.011713ms)\n' +
+    '✔ jump-rope grants no progress for its distractor (4.132021ms)\n' +
+    '✔ burpees at the expected projected view (6.507758ms)\n' +
+    '✔ burpees grants no progress for its distractor (5.049801ms)\n' +
+    '✔ star-jumps at the expected projected view (4.151277ms)\n' +
+    '✔ star-jumps grants no progress for its distractor (3.453181ms)\n' +
+    '✔ broad-jump at the expected projected view (6.381819ms)\n' +
+    '✔ broad-jump grants no progress for its distractor (6.532071ms)\n' +
+    '✔ single-leg-hops at the expected projected view (4.731633ms)\n' +
+    '✔ single-leg-hops grants no progress for its distractor (5.03903ms)\n' +
+    '✔ step-jumps at the expected projected view (7.416911ms)\n' +
+    '✔ step-jumps grants no progress for its distractor (5.567016ms)\n' +
+    '✔ hall-sprint at the expected projected view (7.565874ms)\n' +
+    '✔ hall-sprint grants no progress for its distractor (6.373091ms)\n' +
+    '✔ run-jump at the expected projected view (8.001091ms)\n' +
+    '✔ run-jump grants no progress for its distractor (8.603985ms)\n' +
+    '✔ run-vertical at the expected projected view (8.358985ms)\n' +
+    '✔ run-vertical grants no progress for its distractor (7.126333ms)\n' +
+    '✔ bounding at the expected projected view (3.900145ms)\n' +
+    '✔ bounding grants no progress for its distractor (4.138537ms)\n' +
+    '✔ shuttle-run at the expected projected view (5.512766ms)\n' +
+    '✔ shuttle-run grants no progress for its distractor (5.096766ms)\n' +
+    '✔ reaction-sprint at the expected projected view (3.48762ms)\n' +
+    '✔ reaction-sprint grants no progress for its distractor (4.622747ms)\n' +
+    '✔ side-shuffle at the expected projected view (6.648536ms)\n' +
+    '✔ side-shuffle grants no progress for its distractor (5.946162ms)\n' +
+    '✔ carioca at the expected projected view (6.452464ms)\n' +
+    '✔ carioca grants no progress for its distractor (6.46543ms)\n' +
+    '✔ skipping at the expected projected view (4.72237ms)\n' +
+    '✔ skipping grants no progress for its distractor (4.060371ms)\n' +
+    '✔ floor-wall-run at the expected projected view (8.005306ms)\n' +
+    '✔ floor-wall-run grants no progress for its distractor (8.090217ms)\n' +
+    '✔ back-run at the expected projected view (3.975582ms)\n' +
+    '✔ back-run grants no progress for its distractor (3.90721ms)\n' +
+    '✔ squats at the expected projected view (3.923858ms)\n' +
+    '✔ squats grants no progress for its distractor (3.644691ms)\n' +
+    '✔ lunges at the expected projected view (4.637134ms)\n' +
+    '✔ lunges grants no progress for its distractor (4.349081ms)\n' +
+    '✔ calf-raises at the expected projected view (3.72811ms)\n' +
+    '✔ calf-raises grants no progress for its distractor (3.254783ms)\n' +
+    '✔ glute-bridge at the expected projected view (4.686121ms)\n' +
+    '✔ glute-bridge grants no progress for its distractor (3.875049ms)\n' +
+    '✔ wall-sit at the expected projected view (5.518511ms)\n' +
+    '✔ wall-sit grants no progress for its distractor (7.484452ms)\n' +
+    '✔ push-ups at the expected projected view (10.853851ms)\n' +
+    '✔ push-ups grants no progress for its distractor (24.66123ms)\n' +
+    '✔ knee-push-ups at the expected projected view (10.096481ms)\n' +
+    '✔ knee-push-ups grants no progress for its distractor (29.457989ms)\n' +
+    '✔ chair-dips at the expected projected view (3.69327ms)\n' +
+    '✔ chair-dips grants no progress for its distractor (4.278781ms)\n' +
+    '✔ pike-push-ups at the expected projected view (3.704575ms)\n' +
+    '✔ pike-push-ups grants no progress for its distractor (3.898186ms)\n' +
+    '✔ crunches at the expected projected view (7.153078ms)\n' +
+    '✔ crunches grants no progress for its distractor (3.836824ms)\n' +
+    '✔ bicycle at the expected projected view (4.325301ms)\n' +
+    '✔ bicycle grants no progress for its distractor (3.819736ms)\n' +
+    '✔ leg-raises at the expected projected view (4.380514ms)\n' +
+    '✔ leg-raises grants no progress for its distractor (4.324364ms)\n' +
+    '✔ v-ups at the expected projected view (3.904524ms)\n' +
+    '✔ v-ups grants no progress for its distractor (3.484766ms)\n' +
+    '✔ plank at the expected projected view (4.744356ms)\n' +
+    '✔ plank grants no progress for its distractor (4.132776ms)\n' +
+    '✔ side-plank at the expected projected view (4.724672ms)\n' +
+    '✔ side-plank grants no progress for its distractor (4.520511ms)\n' +
+    '✔ hollow-hold at the expected projected view (5.792559ms)\n' +
+    '✔ hollow-hold grants no progress for its distractor (3.99592ms)\n' +
+    '✔ flutter-kicks at the expected projected view (4.1317ms)\n' +
+    '✔ flutter-kicks grants no progress for its distractor (3.458051ms)\n' +
+    '✔ russian-twists at the expected projected view (3.689116ms)\n' +
+    '✔ russian-twists grants no progress for its distractor (2.730989ms)\n' +
+    '✔ superman at the expected projected view (3.349202ms)\n' +
+    '✔ superman grants no progress for its distractor (3.72647ms)\n' +
+    '✔ plank-jacks at the expected projected view (3.421185ms)\n' +
+    '✔ plank-jacks grants no progress for its distractor (3.880806ms)\n' +
+    '✔ crab-kicks at the expected projected view (2.982892ms)\n' +
+    '✔ crab-kicks grants no progress for its distractor (3.241191ms)\n' +
+    '✔ mountain-climbers at the expected projected view (4.366446ms)\n' +
+    '✔ mountain-climbers grants no progress for its distractor (4.633075ms)\n' +
+    '✔ quad-stretch at the expected projected view (4.531366ms)\n' +
+    '✔ quad-stretch grants no progress for its distractor (5.795575ms)\n' +
+    '✔ hamstring-stretch at the expected projected view (4.376594ms)\n' +
+    '✔ hamstring-stretch grants no progress for its distractor (4.668228ms)\n' +
+    '✔ calf-stretch at the expected projected view (6.324921ms)\n' +
+    '✔ calf-stretch grants no progress for its distractor (3.989029ms)\n' +
+    '✔ jog rejects arms-only (4.33255ms)\n' +
+    '✔ high-knees rejects same-side-repeated (4.002871ms)\n' +
+    '✔ jumping-jacks rejects arms-only (4.240612ms)\n' +
+    '✔ squat-jumps rejects no-airborne-phase (3.236908ms)\n' +
+    '✔ tuck-jumps rejects straight-knees-in-air (3.910409ms)\n' +
+    '✔ burpees rejects missing-plank (4.801686ms)\n' +
+    '✔ broad-jump rejects no-horizontal-travel (3.77493ms)\n' +
+    '✔ single-leg-hops rejects two-foot-hops (3.235668ms)\n' +
+    '✔ step-jumps rejects walk-up-without-jump (4.969937ms)\n' +
+    '✔ jumping-jacks waits through dark even when the movement would qualify (5.028507ms)\n' +
+    '✔ jumping-jacks waits through backlit even when the movement would qualify (2.049508ms)\n' +
+    '✔ jumping-jacks waits through multiple even when the movement would qualify (3.969405ms)\n' +
+    '✔ jumping-jacks waits through multipleSwap even when the movement would qualify (3.677177ms)\n' +
+    '✔ jumping-jacks waits through absent even when the movement would qualify (2.02984ms)\n' +
+    '✔ push-ups waits through dark even when the movement would qualify (1.866843ms)\n' +
+    '✔ push-ups waits through backlit even when the movement would qualify (1.859509ms)\n' +
+    '✔ push-ups waits through multiple even when the movement would qualify (3.296969ms)\n' +
+    '✔ push-ups waits through multipleSwap even when the movement would qualify (2.798911ms)\n' +
+    '✔ push-ups waits through absent even when the movement would qualify (1.807888ms)\n' +
+    '✔ plank waits through dark even when the movement would qualify (2.619188ms)\n' +
+    '✔ plank waits through backlit even when the movement would qualify (2.094237ms)\n' +
+    '✔ plank waits through multiple even when the movement would qualify (4.705903ms)\n' +
+    '✔ plank waits through multipleSwap even when the movement would qualify (4.234005ms)\n' +
+    '✔ plank waits through absent even when the movement would qualify (2.195454ms)\n' +
+    '✔ scale, crop aspect and low-amplitude noise preserve selected rep and time readings (56.756368ms)\n' +
+    '✔ the running movement cannot satisfy a reaction sprint before the cue (4.640531ms)\n' +
+    '✔ tracking loss during the first squat cannot bridge its descent and return (4.715682ms)\n' +
+    '✔ calibration offers a demonstration and asks to reframe a close or cropped subject (10.319019ms)\n' +
+    '✔ push-up feedback points to the hips and gives a body-position adjustment (4.994048ms)\n' +
+    '✔ only half the target can be earned on either side of a two-sided hold (30.83452ms)\n' +
+    '✔ stable pose alone opens camera sensing and offers a demonstration (15.44398ms)\n' +
+    '✔ a smaller second person or an entrant with only head and shoulders interrupts immediately (1.959562ms)\n' +
+    '✔ light quality & interruption never bridge pose windows (5.106296ms)\n' +
+    '✔ luminance samples ignore transparent pixels and distinguish shaded torso (1.805399ms)\n' +
+    '✔ a dark shirt in normal ambient light or a lit face does not alone interrupt (2.444483ms)\n' +
+    '✔ framing advice identifies near, far, view, and persistent cutoff at the top (1.487955ms)\n' +
+    '✔ a sudden subject center or scale jump resets track continuity (2.908843ms)\n' +
+    '✔ a projected change isolated to the torso does not reset exercise motion (2.958401ms)\n' +
+    '✔ OR groups admit the visible side and smoothing retains fresh scores (3.584456ms)\n' +
+    'ℹ tests 140\n' +
+    'ℹ suites 0\n' +
+    'ℹ pass 140\n' +
+    'ℹ fail 0\n' +
+    'ℹ cancelled 0\n' +
+    'ℹ skipped 0\n' +
+    'ℹ todo 0\n' +
+    'ℹ duration_ms 1062.021706\n'
+
+      at TestContext.<anonymous> (file:///workspace/Bakasun-parent-gate/tests/workout-camera-v1.test.mjs:208:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '✔ every catalog ID has its own movement policy and annotated synthetic clip (5.950532ms)\n✔ jog at the expected projected view (33.681232ms)\n✔ jog grants no progress for its distractor (7.612057ms)\n✔ arm-circles at the expected projected view (15.686823ms)\n✔ arm-circles grants no progress for its distractor (9.196003ms)\n✔ ankle-hops at the expected projected view (8.397981ms)\n✔ ankle-hops grants no progress for its distractor (4.985096ms)\n✔ jumping-jacks at the expected projected view (5.187262ms)\n✔ jumping-jacks grants no progress for its distractor (4.691635ms)\n✔ squat-jumps at the expected projected view (7.442359ms)\n✔ squat-jumps grants no progress for its distractor (7.684558ms)\n✔ high-knees at the expected projected view (9.336897ms)\n✔ high-knees grants no progress for its distractor (6.373367ms)\n✔ tuck-jumps at the expected projected view (16.371142ms)\n✔ tuck-jumps grants no progress for its distractor (15.430192ms)\n✔ side-hops at the expected projected view (5.672148ms)\n✔ side-hops grants no progress for its distractor (5.406766ms)\n✔ jump-rope at the expected projected view (5.011713ms)\n✔ jump-rope grants no progress for its distractor (4.132021ms)\n✔ burpees at the expected projected view (6.507758ms)\n✔ burpees grants no progress for its distractor (5.049801ms)\n✔ star-jumps at the expected projected view (4.151277ms)\n✔ star-jumps grants no progress for its distractor (3.453181ms)\n✔ broad-jump at the expected projected view (6.381819ms)\n✔ broad-jump grants no progress for its distractor (6.532071ms)\n✔ single-leg-hops at the expected projected view (4.731633ms)\n✔ single-leg-hops grants no progress for its distractor (5.03903ms)\n✔ step-jumps at the expected projected view (7.416911ms)\n✔ step-jumps grants no progress for its distractor (5.567016ms)\n✔ hall-sprint at the expected projected view (7.565874ms)\n✔ hall-sprint grants no progress for its distractor (6.373091ms)\n✔ run-jump at the expected projected view (8.001091ms)\n✔ run-jump grants no progress for its distractor (8.603985ms)\n✔ run-vertical at the expected projected view (8.358985ms)\n✔ run-vertical grants no progress for its distractor (7.126333ms)\n✔ bounding at the expected projected view (3.900145ms)\n✔ bounding grants no progress for its distractor (4.138537ms)\n✔ shuttle-run at the expected projected view (5.512766ms)\n✔ shuttle-run grants no progress for its distractor (5.096766ms)\n✔ reaction-sprint at the expected projected view (3.48762ms)\n✔ reaction-sprint grants no progress for its distractor (4.622747ms)\n✔ side-shuffle at the expected projected view (6.648536ms)\n✔ side-shuffle grants no progress for its distractor (5.946162ms)\n✔ carioca at the expected projected view (6.452464ms)\n✔ carioca grants no progress for its distractor (6.46543ms)\n✔ skipping at the expected projected view (4.72237ms)\n✔ skipping grants no progress for its distractor (4.060371ms)\n✔ floor-wall-run at the expected projected view (8.005306ms)\n✔ floor-wall-run grants no progress for its distractor (8.090217ms)\n✔ back-run at the expected projected view (3.975582ms)\n✔ back-run grants no progress for its distractor (3.90721ms)\n✔ squats at the expected projected view (3.923858ms)\n✔ squats grants no progress for its distractor (3.644691ms)\n✔ lunges at the expected projected view (4.637134ms)\n✔ lunges grants no progress for its distractor (4.349081ms)\n✔ calf-raises at the expected projected view (3.72811ms)\n✔ calf-raises grants no progress for its distractor (3.254783ms)\n✔ glute-bridge at the expected projected view (4.686121ms)\n✔ glute-bridge grants no progress for its distractor (3.875049ms)\n✔ wall-sit at the expected projected view (5.518511ms)\n✔ wall-sit grants no progress for its distractor (7.484452ms)\n✔ push-ups at the expected projected view (10.853851ms)\n✔ push-ups grants no progress for its distractor (24.66123ms)\n✔ knee-push-ups at the expected projected view (10.096481ms)\n✔ knee-push-ups grants no progress for its distractor (29.457989ms)\n✔ chair-dips at the expected projected view (3.69327ms)\n✔ chair-dips grants no progress for its distractor (4.278781ms)\n✔ pike-push-ups at the expected projected view (3.704575ms)\n✔ pike-push-ups grants no progress for its distractor (3.898186ms)\n✔ crunches at the expected projected view (7.153078ms)\n✔ crunches grants no progress for its distractor (3.836824ms)\n✔ bicycle at the expected projected view (4.325301ms)\n✔ bicycle grants no progress for its distractor (3.819736ms)\n✔ leg-raises at the expected projected view (4.380514ms)\n✔ leg-raises grants no progress for its distractor (4.324364ms)\n✔ v-ups at the expected projected view (3.904524ms)\n✔ v-ups grants no progress for its distractor (3.484766ms)\n✔ plank at the expected projected view (4.744356ms)\n✔ plank grants no progress for its distractor (4.132776ms)\n✔ side-plank at the expected projected view (4.724672ms)\n✔ side-plank grants no progress for its distractor (4.520511ms)\n✔ hollow-hold at the expected projected view (5.792559ms)\n✔ hollow-hold grants no progress for its distractor (3.99592ms)\n✔ flutter-kicks at the expected projected view (4.1317ms)\n✔ flutter-kicks grants no progress for its distractor (3.458051ms)\n✔ russian-twists at the expected projected view (3.689116ms)\n✔ russian-twists grants no progress for its distractor (2.730989ms)\n✔ superman at the expected projected view (3.349202ms)\n✔ superman grants no progress for its distractor (3.72647ms)\n✔ plank-jacks at the expected projected view (3.421185ms)\n✔ plank-jacks grants no progress for its distractor (3.880806ms)\n✔ crab-kicks at the expected projected view (2.982892ms)\n✔ crab-kicks grants no progress for its distractor (3.241191ms)\n✔ mountain-climbers at the expected projected view (4.366446ms)\n✔ mountain-climbers grants no progress for its distractor (4.633075ms)\n✔ quad-stretch at the expected projected view (4.531366ms)\n✔ quad-stretch grants no progress for its distractor (5.795575ms)\n✔ hamstring-stretch at the expected projected view (4.376594ms)\n✔ hamstring-stretch grants no progress for its distractor (4.668228ms)\n✔ calf-stretch at the expected projected view (6.324921ms)\n✔ calf-stretch grants no progress for its distractor (3.989029ms)\n✔ jog rejects arms-only (4.33255ms)\n✔ high-knees rejects same-side-repeated (4.002871ms)\n✔ jumping-jacks rejects arms-only (4.240612ms)\n✔ squat-jumps rejects no-airborne-phase (3.236908ms)\n✔ tuck-jumps rejects straight-knees-in-air (3.910409ms)\n✔ burpees rejects missing-plank (4.801686ms)\n✔ broad-jump rejects no-horizontal-travel (3.77493ms)\n✔ single-leg-hops rejects two-foot-hops (3.235668ms)\n✔ step-jumps rejects walk-up-without-jump (4.969937ms)\n✔ jumping-jacks waits through dark even when the movement would qualify (5.028507ms)\n✔ jumping-jacks waits through backlit even when the movement would qualify (2.049508ms)\n✔ jumping-jacks waits through multiple even when the movement would qualify (3.969405ms)\n✔ jumping-jacks waits through multipleSwap even when the movement would qualify (3.677177ms)\n✔ jumping-jacks waits through absent even when the movement would qualify (2.02984ms)\n✔ push-ups waits through dark even when the movement would qualify (1.866843ms)\n✔ push-ups waits through backlit even when the movement would qualify (1.859509ms)\n✔ push-ups waits through multiple even when the movement would qualify (3.296969ms)\n✔ push-ups waits through multipleSwap even when the movement would qualify (2.798911ms)\n✔ push-ups waits through absent even when the movement would qualify (1.807888ms)\n✔ plank waits through dark even when the movement would qualify (2.619188ms)\n✔ plank waits through backlit even when the movement would qualify (2.094237ms)\n✔ plank waits through multiple even when the movement would qualify (4.705903ms)\n✔ plank waits through multipleSwap even when the movement would qualify (4.234005ms)\n✔ plank waits through absent even when the movement would qualify (2.195454ms)\n✔ scale, crop aspect and low-amplitude noise preserve selected rep and time readings (56.756368ms)\n✔ the running movement cannot satisfy a reaction sprint before the cue (4.640531ms)\n✔ tracking loss during the first squat cannot bridge its descent and return (4.715682ms)\n✔ calibration offers a demonstration and asks to reframe a close or cropped subject (10.319019ms)\n✔ push-up feedback points to the hips and gives a body-position adjustment (4.994048ms)\n✔ only half the target can be earned on either side of a two-sided hold (30.83452ms)\n✔ stable pose alone opens camera sensing and offers a demonstration (15.44398ms)\n✔ a smaller second person or an entrant with only head and shoulders interrupts immediately (1.959562ms)\n✔ light quality & interruption never bridge pose windows (5.106296ms)\n✔ luminance samples ignore transparent pixels and distinguish shaded torso (1.805399ms)\n✔ a dark shirt in normal ambient light or a lit face does not alone interrupt (2.444483ms)\n✔ framing advice identifies near, far, view, and persistent cutoff at the top (1.487955ms)\n✔ a sudden subject center or scale jump resets track continuity (2.908843ms)\n✔ a projected change isolated to the torso does not reset exercise motion (2.958401ms)\n✔ OR groups admit the visible side and smoothing retains fresh scores (3.584456ms)\nℹ tests 140\nℹ suites 0\nℹ pass 140\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1062.021706\n',
+    expected: /# pass 140/,
+    operator: 'match',
+    diff: 'simple'
+  }
