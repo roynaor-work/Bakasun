@@ -1,10 +1,10 @@
-import { analyze } from './series.mjs?v=island-v2-20261107-42';
-import { createHoopsEngine } from '../../../minigames/hoops-engine.mjs?v=island-v2-20261107-42';
-import { initialHoops, matchTeams } from '../../../minigames/hoops-franchise.mjs?v=island-v2-20261107-42';
-import { readHoopsPolish } from '../../../minigames/hoops-polish-flags.mjs?v=island-v2-20261107-42';
-import { engineV250, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-42';
-import { engineStopClips } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-42';
-import { loadHoopsTactics } from '../../../minigames/hoops-tactics.mjs?v=island-v2-20261107-42';
+import { analyze } from './series.mjs?v=island-v2-20261107-43';
+import { createHoopsEngine } from '../../../minigames/hoops-engine.mjs?v=island-v2-20261107-43';
+import { initialHoops, matchTeams } from '../../../minigames/hoops-franchise.mjs?v=island-v2-20261107-43';
+import { readHoopsPolish } from '../../../minigames/hoops-polish-flags.mjs?v=island-v2-20261107-43';
+import { engineV250, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-43';
+import { engineStopClips } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-43';
+import { loadHoopsTactics } from '../../../minigames/hoops-tactics.mjs?v=island-v2-20261107-43';
 
 const DT = 1 / 60;
 const q = new URLSearchParams(location.search);
@@ -25,7 +25,7 @@ async function hoops() {
   const configURL = new URL('../../../data/config.json?v=island-v2-20261107-36', import.meta.url);
   const config = (await (await fetch(configURL)).json()).minigames.streetSlam;
   const setup = matchTeams(config, initialHoops(config), { stage: 1, equipment: {}, power: 1 });
-  const { createProbeView } = await import('./hoops-probe-view.mjs?v=island-v2-20261107-42');
+  const { createProbeView } = await import('./hoops-probe-view.mjs?v=island-v2-20261107-43');
   const view = await createProbeView(config, setup.teams, q);
   const polish = readHoopsPolish(q), tactics = await loadHoopsTactics();
   const draw = view.renderer.render;

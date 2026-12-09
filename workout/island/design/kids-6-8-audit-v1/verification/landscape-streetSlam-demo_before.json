@@ -1,0 +1,135 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "howto-overlay",
+    "tag": "div"
+  },
+  "words": [],
+  "targets": [
+    {
+      "label": "שחרור בירוק וקליעה לסל",
+      "id": "",
+      "action": "howto-next",
+      "className": "howto-frame",
+      "tag": "button",
+      "rect": [
+        180.2,
+        22,
+        483.5,
+        272
+      ],
+      "visible": [
+        180.2,
+        22,
+        483.5,
+        272
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "דילוג",
+      "id": "",
+      "action": "howto-skip",
+      "className": "howto-skip",
+      "tag": "button",
+      "rect": [
+        383.4,
+        303.5,
+        77.2,
+        65
+      ],
+      "visible": [
+        383.4,
+        303.5,
+        77.2,
+        65
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "למשחק הבא",
+        "className": "primary-button hoops-start-play"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": "hoops-shoot",
+  "screenData": {
+    "howto": "gate",
+    "howtoCount": "1",
+    "demo": "hoops-shoot"
+  }
+}

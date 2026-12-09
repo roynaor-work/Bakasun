@@ -1,0 +1,400 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "משחקי העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 20,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "בחרו משחק כדי להתחיל.",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "חדש",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "adventure-new",
+      "tag": "span"
+    },
+    {
+      "text": "אי החזירים — הגנת החווה",
+      "count": 4,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "הגנה מפני חייזרים",
+      "count": 3,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "כיבוי שריפה",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "קרב ספינות",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "ליגת העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "טניס בעיר",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        29,
+        25,
+        48,
+        48
+      ],
+      "visible": [
+        29,
+        25,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        85,
+        25,
+        65.1,
+        48
+      ],
+      "visible": [
+        85,
+        25,
+        65.1,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · אי החזירים — הגנת החווה",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        209,
+        272,
+        145,
+        48
+      ],
+      "visible": [
+        209,
+        272,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · הגנה מפני חייזרים",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        36,
+        270.4,
+        145,
+        48
+      ],
+      "visible": [
+        36,
+        270.4,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · כיבוי שריפה",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        209,
+        503.5,
+        145,
+        48
+      ],
+      "visible": [
+        209,
+        503.5,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · קרב ספינות",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        36,
+        503.5,
+        145,
+        48
+      ],
+      "visible": [
+        36,
+        503.5,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · ליגת העיר",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        209,
+        734.9,
+        145,
+        48
+      ],
+      "visible": [
+        209,
+        734.9,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · טניס בעיר",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        36,
+        734.9,
+        145,
+        48
+      ],
+      "visible": [
+        36,
+        734.9,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "gameLibrary": "true"
+  }
+}

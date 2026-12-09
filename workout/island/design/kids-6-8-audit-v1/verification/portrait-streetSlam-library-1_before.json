@@ -1,0 +1,406 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "מרוצי העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "ליגת העיר בכדורסל",
+      "count": 3,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "מרוץ סנובורד",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "תפוס את הפושע",
+      "count": 3,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "כניסה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button"
+    },
+    {
+      "text": "הורדת המשחקים למכשיר",
+      "count": 3,
+      "cut": 0,
+      "font": 16.8,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "h3"
+    },
+    {
+      "text": "הגרסה שרצה: island-v2-20261107-41 · הגרסה העדכנית: island-v2-20261107-41 · מעודכן",
+      "count": 5,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "offline-version",
+      "tag": "p"
+    },
+    {
+      "text": "האפליקציה: 8 מתוך 948 קבצים · 0 מתוך 13 משחקים מוכנים · 0.1 מתוך 116 MB",
+      "count": 7,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "offline-status",
+      "tag": "p"
+    },
+    {
+      "text": "עדכון מלא לגרסה העדכנית",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "offline-update-now",
+      "className": "primary-button",
+      "tag": "button"
+    },
+    {
+      "text": "הורדת המשחקים",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "offline-download-all",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "בדיקת עדכון והורדה",
+      "count": 3,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "offline-check-update",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "איך מתקינים את האפליקציה?",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "offline-install",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "באחסון המכשיר: 1 MB · פנוי לאפליקציה: 10.2 GB · שמירה קבועה: לא (הדפדפן עלול לפנות את הקבצים כשאין מקום)",
+      "count": 4,
+      "cut": 4,
+      "font": 14.4,
+      "id": "",
+      "action": null,
+      "className": "offline-storage",
+      "tag": "p"
+    }
+  ],
+  "targets": [
+    {
+      "label": "כניסה · מרוצי העיר",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        209,
+        177.3,
+        145,
+        48
+      ],
+      "visible": [
+        209,
+        177.3,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · ליגת העיר בכדורסל",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        36,
+        177.3,
+        145,
+        48
+      ],
+      "visible": [
+        36,
+        177.3,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · מרוץ סנובורד",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        209,
+        408.7,
+        145,
+        48
+      ],
+      "visible": [
+        209,
+        408.7,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כניסה · תפוס את הפושע",
+      "id": "",
+      "action": "game-enter",
+      "className": "adventure-enter",
+      "tag": "button",
+      "rect": [
+        36,
+        408.7,
+        145,
+        48
+      ],
+      "visible": [
+        36,
+        408.7,
+        145,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עדכון מלא לגרסה העדכנית",
+      "id": "",
+      "action": "offline-update-now",
+      "className": "primary-button",
+      "tag": "button",
+      "rect": [
+        41,
+        609.7,
+        308,
+        48
+      ],
+      "visible": [
+        41,
+        609.7,
+        308,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הורדת המשחקים",
+      "id": "",
+      "action": "offline-download-all",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        41,
+        665.7,
+        308,
+        48
+      ],
+      "visible": [
+        41,
+        665.7,
+        308,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "בדיקת עדכון והורדה",
+      "id": "",
+      "action": "offline-check-update",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        41,
+        721.7,
+        308,
+        48
+      ],
+      "visible": [
+        41,
+        721.7,
+        308,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך מתקינים את האפליקציה?",
+      "id": "",
+      "action": "offline-install",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        41,
+        777.7,
+        308,
+        48
+      ],
+      "visible": [
+        41,
+        777.7,
+        308,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "",
+        "className": null,
+        "gesture": "swipe"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "gameLibrary": "true"
+  }
+}

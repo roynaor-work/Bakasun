@@ -1,0 +1,8371 @@
+{
+ "structure": {
+  "off:same:avatar": true,
+  "off:same:cityHud": true,
+  "off:same:html": true,
+  "off:same:library": true,
+  "off:same:home-soccer": true,
+  "off:same:stages-soccer": true,
+  "off:same:help-soccer": true,
+  "off:same:home-streetSlam": true,
+  "off:same:stages-streetSlam": true,
+  "off:same:help-streetSlam": true,
+  "off:same:home-tennis": true,
+  "off:same:stages-tennis": true,
+  "off:same:help-tennis": true,
+  "off:same:home-alpineRush": true,
+  "off:same:stages-alpineRush": true,
+  "off:same:help-alpineRush": true,
+  "off:same:training": true,
+  "zero:same:avatar": true,
+  "zero:same:cityHud": true,
+  "zero:same:html": true,
+  "zero:same:library": true,
+  "zero:same:home-soccer": true,
+  "zero:same:stages-soccer": true,
+  "zero:same:help-soccer": true,
+  "zero:same:home-streetSlam": true,
+  "zero:same:stages-streetSlam": true,
+  "zero:same:help-streetSlam": true,
+  "zero:same:home-tennis": true,
+  "zero:same:stages-tennis": true,
+  "zero:same:help-tennis": true,
+  "zero:same:home-alpineRush": true,
+  "zero:same:stages-alpineRush": true,
+  "zero:same:help-alpineRush": true,
+  "zero:same:training": true,
+  "firstRunShown": true,
+  "kids68NeverLoaded": true,
+  "noPageErrors": {
+   "ok": true,
+   "detail": {
+    "main": [],
+    "off": [],
+    "zero": []
+   }
+  },
+  "soccer": {
+   "off:sameGame": true,
+   "zero:sameGame": true,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "zero": []
+    }
+   }
+  },
+  "hoops": {
+   "off:sameGame": true,
+   "zero:sameGame": true,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "zero": []
+    }
+   }
+  }
+ },
+ "targets": {
+  "landscape": {
+   "before": {
+    "avatar": {
+     "rows": [
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "אני",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "שמש",
+       "w": 60.6,
+       "h": 48,
+       "vw": 60.6,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "כוכב",
+       "w": 56.7,
+       "h": 48,
+       "vw": 56.7,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "גל",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בן",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בת",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון חול",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון ורוד",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קרמל",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קקאו",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-start",
+       "cls": "primary-button",
+       "label": "זה אני. אל העיר",
+       "w": 470.6,
+       "h": 48,
+       "vw": 470.6,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון חול",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון ורוד",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קרמל",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קקאו",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 36.6
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "avatarStart": {
+     "text": "זה אני. אל העיר",
+     "before": "none",
+     "after": "none"
+    },
+    "city": {
+     "rows": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 44,
+       "vw": 86.6,
+       "vh": 44
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 44,
+       "vw": 90.5,
+       "vh": 44
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 74,
+       "h": 44,
+       "vw": 74,
+       "vh": 44
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 74,
+       "h": 44,
+       "vw": 74,
+       "vh": 44
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 46,
+       "h": 44.4,
+       "vw": 46,
+       "vh": 44.4
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 46,
+       "h": 44.4,
+       "vw": 46,
+       "vh": 44.4
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 44,
+       "vw": 76,
+       "vh": 44
+      },
+      {
+       "action": "quick-games",
+       "cls": "city-quick-button",
+       "label": "משחקים",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      },
+      {
+       "action": "quick-scores",
+       "cls": "city-quick-button",
+       "label": "הדירוג שלי",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      },
+      {
+       "action": "quick-training",
+       "cls": "city-quick-button",
+       "label": "אימון",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      }
+     ],
+     "small": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 44,
+       "vw": 86.6,
+       "vh": 44
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 44,
+       "vw": 90.5,
+       "vh": 44
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 74,
+       "h": 44,
+       "vw": 74,
+       "vh": 44
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 74,
+       "h": 44,
+       "vw": 74,
+       "vh": 44
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 46,
+       "h": 44.4,
+       "vw": 46,
+       "vh": 44.4
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 46,
+       "h": 44.4,
+       "vw": 46,
+       "vh": 44.4
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 44,
+       "vw": 76,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "library": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · אי החזירים — הגנת החווה",
+       "w": 169,
+       "h": 48,
+       "vw": 169,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · הגנה מפני חייזרים",
+       "w": 169,
+       "h": 48,
+       "vw": 169,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · כיבוי שריפה",
+       "w": 169,
+       "h": 48,
+       "vw": 169,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · קרב ספינות",
+       "w": 169,
+       "h": 48,
+       "vw": 169,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "cards": {
+      "soccer": {
+       "w": 187,
+       "h": 179.4,
+       "vw": 187,
+       "vh": 114.7,
+       "whole": false,
+       "top": 267.3
+      },
+      "streetSlam": {
+       "w": 187,
+       "h": 179.4,
+       "vw": 187,
+       "vh": 114.7,
+       "whole": false,
+       "top": 267.3
+      },
+      "tennis": {
+       "w": 187,
+       "h": 179.4,
+       "vw": 187,
+       "vh": 114.7,
+       "whole": false,
+       "top": 267.3
+      },
+      "alpineRush": {
+       "w": 187,
+       "h": 179.4,
+       "vw": 187,
+       "vh": 0,
+       "whole": false,
+       "top": 456.7
+      }
+     }
+    },
+    "home-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 239.2,
+       "h": 64,
+       "vw": 239.2,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 584,
+       "h": 48.4,
+       "vw": 584,
+       "vh": 30.8
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 87.7,
+       "h": 44,
+       "vw": 87.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 87.7,
+       "h": 44,
+       "vw": 87.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 584,
+       "h": 48.4,
+       "vw": 584,
+       "vh": 30.8
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "stages-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 66,
+       "h": 58,
+       "vw": 66,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 110,
+      "h": 85,
+      "vw": 110,
+      "vh": 0,
+      "whole": false,
+      "top": 481.3
+     }
+    },
+    "help-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 64,
+       "vw": 297,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 80,
+       "h": 48,
+       "vw": 80,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "ניהול הקבוצה",
+       "w": 544,
+       "h": 48,
+       "vw": 544,
+       "vh": 48
+      },
+      {
+       "action": "hoops-play-next",
+       "cls": "primary-button",
+       "label": "למשחק הבא",
+       "w": 118.6,
+       "h": 48,
+       "vw": 118.6,
+       "vh": 48
+      },
+      {
+       "action": "game-home-back",
+       "cls": "adventure-back",
+       "label": "חזרה למשחק",
+       "w": 140.3,
+       "h": 48,
+       "vw": 140.3,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false,
+     "first": {
+      "w": 118.6,
+      "h": 48,
+      "vw": 118.6,
+      "vh": 48,
+      "whole": true,
+      "top": 303.2
+     }
+    },
+    "help-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 64,
+       "vw": 297,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "קל",
+       "w": 170,
+       "h": 56,
+       "vw": 170,
+       "vh": 56
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "רגיל",
+       "w": 170,
+       "h": 56,
+       "vw": 170,
+       "vh": 56
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "קשה",
+       "w": 170,
+       "h": 56,
+       "vw": 170,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 85,
+       "vw": 260,
+       "vh": 33.9
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 85,
+       "vw": 260,
+       "vh": 33.9
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 85,
+       "vw": 260,
+       "vh": 33.9
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 85,
+       "vw": 260,
+       "vh": 33.9
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 260,
+      "h": 85,
+      "vw": 260,
+      "vh": 33.9,
+      "whole": false,
+      "top": 348.1
+     }
+    },
+    "help-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 44,
+       "vw": 626,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 64,
+       "vw": 297,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "alpine-league-go",
+       "cls": "primary-button",
+       "label": "לשלב 4",
+       "w": 208,
+       "h": 48,
+       "vw": 208,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-season",
+       "cls": "secondary-button",
+       "label": "טבלה ועונה",
+       "w": 144,
+       "h": 48,
+       "vw": 144,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-shop",
+       "cls": "secondary-button",
+       "label": "ציוד",
+       "w": 144,
+       "h": 48,
+       "vw": 144,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 56,
+       "vw": 124.7,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "כפר אלפיניכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 25.3,
+       "vh": 42.1
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 56,
+       "vw": 124.7,
+       "vh": 42.1
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "כפר אלפיניכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 25.3,
+       "vh": 42.1
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 260,
+      "h": 85,
+      "vw": 260,
+      "vh": 0,
+      "whole": false,
+      "top": 615.2
+     }
+    },
+    "help-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "snowboard-menu": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 336,
+       "h": 44,
+       "vw": 336,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 108,
+       "h": 31,
+       "vw": 108,
+       "vh": 31
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 336,
+       "h": 44,
+       "vw": 336,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-play": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "errors": []
+   },
+   "after": {
+    "avatar": {
+     "rows": [
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "אני",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "שמש",
+       "w": 60.6,
+       "h": 48,
+       "vw": 60.6,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "כוכב",
+       "w": 56.7,
+       "h": 48,
+       "vw": 56.7,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "גל",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בן",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בת",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון חול",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון ורוד",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קרמל",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קקאו",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-start",
+       "cls": "primary-button",
+       "label": "זה אני. אל העיר",
+       "w": 470.6,
+       "h": 48,
+       "vw": 470.6,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "avatarStart": {
+     "text": "זה אני. אל העיר",
+     "before": "\"🏙️\"",
+     "after": "\"←\""
+    },
+    "city": {
+     "rows": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 48,
+       "vw": 90.5,
+       "vh": 48
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 74,
+       "h": 48,
+       "vw": 74,
+       "vh": 48
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 74,
+       "h": 48,
+       "vw": 74,
+       "vh": 48
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 48,
+       "vw": 76,
+       "vh": 48
+      },
+      {
+       "action": "quick-games",
+       "cls": "city-quick-button",
+       "label": "משחקים",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      },
+      {
+       "action": "quick-scores",
+       "cls": "city-quick-button",
+       "label": "הדירוג שלי",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      },
+      {
+       "action": "quick-training",
+       "cls": "city-quick-button",
+       "label": "אימון",
+       "w": 116.7,
+       "h": 53.1,
+       "vw": 116.7,
+       "vh": 53.1
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "library": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · אי החזירים — הגנת החווה",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · הגנה מפני חייזרים",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · כיבוי שריפה",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · קרב ספינות",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · ליגת העיר",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · טניס בעיר",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · מרוצי העיר",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · ליגת העיר בכדורסל",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · מרוץ סנובורד",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · תפוס את הפושע",
+       "w": 137.6,
+       "h": 48,
+       "vw": 137.6,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "cards": {
+      "soccer": {
+       "w": 151.6,
+       "h": 132.4,
+       "vw": 151.6,
+       "vh": 132.4,
+       "whole": true,
+       "top": 70.3
+      },
+      "streetSlam": {
+       "w": 151.6,
+       "h": 132.4,
+       "vw": 151.6,
+       "vh": 132.4,
+       "whole": true,
+       "top": 208.7
+      },
+      "tennis": {
+       "w": 151.6,
+       "h": 132.4,
+       "vw": 151.6,
+       "vh": 132.4,
+       "whole": true,
+       "top": 208.7
+      },
+      "alpineRush": {
+       "w": 151.6,
+       "h": 132.4,
+       "vw": 151.6,
+       "vh": 132.4,
+       "whole": true,
+       "top": 208.7
+      }
+     }
+    },
+    "home-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 239.2,
+       "h": 51.8,
+       "vw": 239.2,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 114.6,
+       "h": 48,
+       "vw": 114.6,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 584,
+       "h": 48.4,
+       "vw": 584,
+       "vh": 34.5
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 107.7,
+       "h": 48,
+       "vw": 107.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 584,
+       "h": 48.4,
+       "vw": 584,
+       "vh": 34.5
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "stages-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 66,
+       "h": 58,
+       "vw": 66,
+       "vh": 58
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ג׳",
+       "w": 190,
+       "h": 48,
+       "vw": 190,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ב׳",
+       "w": 190,
+       "h": 48,
+       "vw": 190,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה א׳",
+       "w": 190,
+       "h": 48,
+       "vw": 190,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 110,
+       "h": 60,
+       "vw": 110,
+       "vh": 60
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 110,
+       "h": 60,
+       "vw": 110,
+       "vh": 60
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 110,
+       "h": 60,
+       "vw": 110,
+       "vh": 60
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 110,
+       "h": 60,
+       "vw": 110,
+       "vh": 60
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 110,
+       "h": 60,
+       "vw": 110,
+       "vh": 60
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 110,
+      "h": 60,
+      "vw": 110,
+      "vh": 60,
+      "whole": true,
+      "top": 209.4
+     }
+    },
+    "help-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 48,
+       "vw": 626,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 51.8,
+       "vw": 297,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 80,
+       "h": 48,
+       "vw": 80,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "ניהול הקבוצה",
+       "w": 544,
+       "h": 48,
+       "vw": 544,
+       "vh": 48
+      },
+      {
+       "action": "hoops-play-next",
+       "cls": "primary-button",
+       "label": "למשחק הבא",
+       "w": 118.6,
+       "h": 48,
+       "vw": 118.6,
+       "vh": 48
+      },
+      {
+       "action": "game-home-back",
+       "cls": "adventure-back",
+       "label": "חזרה למשחק",
+       "w": 134.3,
+       "h": 48,
+       "vw": 134.3,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false,
+     "first": {
+      "w": 118.6,
+      "h": 48,
+      "vw": 118.6,
+      "vh": 48,
+      "whole": true,
+      "top": 303.2
+     }
+    },
+    "help-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 48,
+       "vw": 626,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 51.8,
+       "vw": 297,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 6 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 7 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 38.6
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 8 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 38.6
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 7 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 38.6
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 8 · 0 מתוך 3 כוכבים",
+       "w": 260,
+       "h": 56,
+       "vw": 260,
+       "vh": 38.6
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 260,
+      "h": 56,
+      "vw": 260,
+      "vh": 56,
+      "whole": true,
+      "top": 145.4
+     }
+    },
+    "help-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 626,
+       "h": 48,
+       "vw": 626,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "home-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 297,
+       "h": 51.8,
+       "vw": 297,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 143.5,
+       "h": 48,
+       "vw": 143.5,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "alpine-league-go",
+       "cls": "primary-button",
+       "label": "לשלב 4",
+       "w": 208,
+       "h": 48,
+       "vw": 208,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-season",
+       "cls": "secondary-button",
+       "label": "טבלה ועונה",
+       "w": 144,
+       "h": 48,
+       "vw": 144,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-shop",
+       "cls": "secondary-button",
+       "label": "ציוד",
+       "w": 144,
+       "h": 48,
+       "vw": 144,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 92,
+       "h": 49,
+       "vw": 92,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 92.2,
+       "h": 49,
+       "vw": 92.2,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 88.8,
+       "h": 49,
+       "vw": 88.8,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 49,
+       "vw": 124.7,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "כפר אלפיניכוכבים: 0/15",
+       "w": 94.8,
+       "h": 49,
+       "vw": 88.3,
+       "vh": 40.5
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 92,
+       "h": 49,
+       "vw": 92,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 92.2,
+       "h": 49,
+       "vw": 92.2,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 88.8,
+       "h": 49,
+       "vw": 88.8,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 49,
+       "vw": 124.7,
+       "vh": 40.5
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "כפר אלפיניכוכבים: 0/15",
+       "w": 94.8,
+       "h": 49,
+       "vw": 88.3,
+       "vh": 40.5
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 260,
+      "h": 48,
+      "vw": 260,
+      "vh": 0,
+      "whole": false,
+      "top": 513.5
+     }
+    },
+    "help-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true
+    },
+    "snowboard-menu": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 51,
+       "h": 48,
+       "vw": 51,
+       "vh": 48
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 336,
+       "h": 48,
+       "vw": 336,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-play": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "errors": []
+   },
+   "avatar:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "city:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "library:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "snowboard-menu:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "snowboard-play:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "avatar:noClippedColour": {
+    "ok": true,
+    "detail": []
+   },
+   "noPageScrollX": {
+    "ok": true,
+    "detail": []
+   },
+   "avatarStartIcon": {
+    "ok": true,
+    "detail": {
+     "text": "זה אני. אל העיר",
+     "before": "\"🏙️\"",
+     "after": "\"←\""
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "before": [],
+     "after": []
+    }
+   }
+  },
+  "portrait": {
+   "before": {
+    "avatar": {
+     "rows": [
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "אני",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "שמש",
+       "w": 60.6,
+       "h": 48,
+       "vw": 60.6,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "כוכב",
+       "w": 56.7,
+       "h": 48,
+       "vw": 56.7,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "גל",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בן",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בת",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון חול",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון ורוד",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קרמל",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קקאו",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "קצר",
+       "w": 56,
+       "h": 48,
+       "vw": 56,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "ארוך",
+       "w": 57.9,
+       "h": 48,
+       "vw": 57.9,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "מתולתל",
+       "w": 77.9,
+       "h": 48,
+       "vw": 77.9,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "חום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "שחור",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "זהוב",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "אדום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-start",
+       "cls": "primary-button",
+       "label": "זה אני. אל העיר",
+       "w": 338,
+       "h": 48,
+       "vw": 338,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "חום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "שחור",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "זהוב",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "אדום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 40.6
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "avatarStart": {
+     "text": "זה אני. אל העיר",
+     "before": "none",
+     "after": "none"
+    },
+    "city": {
+     "rows": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 44,
+       "vw": 86.6,
+       "vh": 44
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 44,
+       "vw": 90.5,
+       "vh": 44
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 94,
+       "h": 44,
+       "vw": 94,
+       "vh": 44
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 94,
+       "h": 44,
+       "vw": 94,
+       "vh": 44
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 43,
+       "h": 44.4,
+       "vw": 43,
+       "vh": 44.4
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 43,
+       "h": 44.4,
+       "vw": 43,
+       "vh": 44.4
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 44,
+       "vw": 76,
+       "vh": 44
+      },
+      {
+       "action": "quick-games",
+       "cls": "city-quick-button",
+       "label": "משחקים",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      },
+      {
+       "action": "quick-scores",
+       "cls": "city-quick-button",
+       "label": "הדירוג שלי",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      },
+      {
+       "action": "quick-training",
+       "cls": "city-quick-button",
+       "label": "אימון",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      }
+     ],
+     "small": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 44,
+       "vw": 86.6,
+       "vh": 44
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 44,
+       "vw": 90.5,
+       "vh": 44
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 94,
+       "h": 44,
+       "vw": 94,
+       "vh": 44
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 94,
+       "h": 44,
+       "vw": 94,
+       "vh": 44
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 43,
+       "h": 44.4,
+       "vw": 43,
+       "vh": 44.4
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 43,
+       "h": 44.4,
+       "vw": 43,
+       "vh": 44.4
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 44,
+       "vw": 76,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "library": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · אי החזירים — הגנת החווה",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · הגנה מפני חייזרים",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · כיבוי שריפה",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · קרב ספינות",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · ליגת העיר",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · טניס בעיר",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "cards": {
+      "soccer": {
+       "w": 163,
+       "h": 221.4,
+       "vw": 163,
+       "vh": 221.4,
+       "whole": true,
+       "top": 570.5
+      },
+      "streetSlam": {
+       "w": 163,
+       "h": 221.4,
+       "vw": 163,
+       "vh": 34.1,
+       "whole": false,
+       "top": 801.9
+      },
+      "tennis": {
+       "w": 163,
+       "h": 221.4,
+       "vw": 163,
+       "vh": 221.4,
+       "whole": true,
+       "top": 570.5
+      },
+      "alpineRush": {
+       "w": 163,
+       "h": 221.4,
+       "vw": 163,
+       "vh": 0,
+       "whole": false,
+       "top": 1033.3
+      }
+     }
+    },
+    "home-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 64,
+       "vw": 336,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 334,
+       "h": 48.4,
+       "vw": 334,
+       "vh": 48.4
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 87.7,
+       "h": 44,
+       "vw": 87.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 87.7,
+       "h": 44,
+       "vw": 87.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 66,
+       "h": 58,
+       "vw": 66,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ג׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ב׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה א׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 85,
+       "vw": 163.5,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 85,
+       "vw": 163.5,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 85,
+       "vw": 163.5,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 85,
+       "vw": 163.5,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 85,
+       "vw": 163.5,
+       "vh": 85
+      },
+      {
+       "action": "soccer-training",
+       "cls": "secondary-button",
+       "label": "אימון שחקן",
+       "w": 98.9,
+       "h": 56,
+       "vw": 98.9,
+       "vh": 56
+      },
+      {
+       "action": "soccer-rosters",
+       "cls": "secondary-button",
+       "label": "כַּרְטִיסֵי הַקְּבוּצוֹת",
+       "w": 128.1,
+       "h": 56,
+       "vw": 128.1,
+       "vh": 56
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 163.5,
+      "h": 85,
+      "vw": 163.5,
+      "vh": 85,
+      "whole": true,
+      "top": 462.7
+     }
+    },
+    "help-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 64,
+       "vw": 336,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 80,
+       "h": 48,
+       "vw": 80,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "ניהול הקבוצה",
+       "w": 338,
+       "h": 48,
+       "vw": 338,
+       "vh": 48
+      },
+      {
+       "action": "hoops-play-next",
+       "cls": "primary-button",
+       "label": "למשחק הבא",
+       "w": 118.6,
+       "h": 48,
+       "vw": 118.6,
+       "vh": 48
+      },
+      {
+       "action": "game-home-back",
+       "cls": "adventure-back",
+       "label": "חזרה למשחק",
+       "w": 140.3,
+       "h": 48,
+       "vw": 140.3,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false,
+     "first": {
+      "w": 118.6,
+      "h": 48,
+      "vw": 118.6,
+      "vh": 48,
+      "whole": true,
+      "top": 554.2
+     }
+    },
+    "help-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 64,
+       "vw": 336,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "קל",
+       "w": 101.3,
+       "h": 56,
+       "vw": 101.3,
+       "vh": 56
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "רגיל",
+       "w": 101.3,
+       "h": 56,
+       "vw": 101.3,
+       "vh": 56
+      },
+      {
+       "action": "tennis-difficulty",
+       "cls": "secondary-button",
+       "label": "קשה",
+       "w": 101.3,
+       "h": 56,
+       "vw": 101.3,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 6 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 7 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 8 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 9 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 10 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 85
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 11 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 12.9
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 12 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 12.9
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 11 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 12.9
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 12 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 12.9
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 157,
+      "h": 85,
+      "vw": 157,
+      "vh": 85,
+      "whole": true,
+      "top": 348.1
+     }
+    },
+    "help-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 44,
+       "vw": 340,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 44,
+       "vw": 68.8,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 64,
+       "vw": 336,
+       "vh": 64
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 52,
+       "vw": 163,
+       "vh": 52
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 85.7,
+       "h": 44,
+       "vw": 85.7,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "alpine-league-go",
+       "cls": "primary-button",
+       "label": "לשלב 4",
+       "w": 298,
+       "h": 56,
+       "vw": 298,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-season",
+       "cls": "secondary-button",
+       "label": "טבלה ועונה",
+       "w": 145,
+       "h": 56,
+       "vw": 145,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-shop",
+       "cls": "secondary-button",
+       "label": "ציוד",
+       "w": 145,
+       "h": 56,
+       "vw": 145,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 112,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 112,
+       "h": 56,
+       "vw": 60,
+       "vh": 56
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 4, כוכבים: 0",
+       "w": 56,
+       "h": 76,
+       "vw": 56,
+       "vh": 76
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 5, כוכבים: 0",
+       "w": 56,
+       "h": 76,
+       "vw": 56,
+       "vh": 76
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 6, כוכבים: 0",
+       "w": 56,
+       "h": 76,
+       "vw": 56,
+       "vh": 76
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 7, כוכבים: 0",
+       "w": 56,
+       "h": 76,
+       "vw": 56,
+       "vh": 76
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 8, שלב בוס, כוכבים: 0",
+       "w": 56,
+       "h": 76,
+       "vw": 56,
+       "vh": 76
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 13.4
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 13.4
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      }
+     ],
+     "clipped": [
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 13.4
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 85,
+       "vw": 157,
+       "vh": 13.4
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 157,
+      "h": 85,
+      "vw": 157,
+      "vh": 13.4,
+      "whole": false,
+      "top": 822.6
+     }
+    },
+    "help-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 74.1,
+       "h": 56,
+       "vw": 74.1,
+       "vh": 56
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 64,
+       "h": 56,
+       "vw": 64,
+       "vh": 56
+      }
+     ],
+     "small": [
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 77,
+       "h": 44,
+       "vw": 77,
+       "vh": 44
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 44,
+       "vw": 145.9,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-menu": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 330.4,
+       "h": 44,
+       "vw": 330.4,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 106.1,
+       "h": 38,
+       "vw": 106.1,
+       "vh": 38
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 330.4,
+       "h": 44,
+       "vw": 330.4,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-play": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      }
+     ],
+     "small": [
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 44,
+       "h": 44,
+       "vw": 44,
+       "vh": 44
+      }
+     ],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "errors": []
+   },
+   "after": {
+    "avatar": {
+     "rows": [
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "אני",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "שמש",
+       "w": 60.6,
+       "h": 48,
+       "vw": 60.6,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "כוכב",
+       "w": 56.7,
+       "h": 48,
+       "vw": 56.7,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "גל",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בן",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "בת",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון חול",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון ורוד",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קרמל",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "עור בגוון קקאו",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "קצר",
+       "w": 53.8,
+       "h": 48,
+       "vw": 53.8,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "ארוך",
+       "w": 57.9,
+       "h": 48,
+       "vw": 57.9,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "choice",
+       "label": "מתולתל",
+       "w": 77.9,
+       "h": 48,
+       "vw": 77.9,
+       "vh": 48
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "חום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "שחור",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "זהוב",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-option",
+       "cls": "swatch",
+       "label": "אדום",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "avatar-start",
+       "cls": "primary-button",
+       "label": "זה אני. אל העיר",
+       "w": 338,
+       "h": 48,
+       "vw": 338,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "avatarStart": {
+     "text": "זה אני. אל העיר",
+     "before": "\"🏙️\"",
+     "after": "\"←\""
+    },
+    "city": {
+     "rows": [
+      {
+       "action": "toggle-city",
+       "cls": "status-strip",
+       "label": "העיר שלנו · 1,200 מטבעות",
+       "w": 86.6,
+       "h": 48,
+       "vw": 86.6,
+       "vh": 48
+      },
+      {
+       "action": "toggle-tasks",
+       "cls": "hud-tasks-toggle",
+       "label": "🏛️ משימות",
+       "w": 90.5,
+       "h": 48,
+       "vw": 90.5,
+       "vh": 48
+      },
+      {
+       "action": "home",
+       "cls": "home-button",
+       "label": "מרכז העיר",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "toggle-more",
+       "cls": "hud-icon-button",
+       "label": "עוד פעולות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "city-map",
+       "cls": "city-map-button",
+       "label": "מפה",
+       "w": 104,
+       "h": 48,
+       "vw": 104,
+       "vh": 48
+      },
+      {
+       "action": "city-tour",
+       "cls": "city-map-button",
+       "label": "לטיול",
+       "w": 104,
+       "h": 48,
+       "vw": 104,
+       "vh": 48
+      },
+      {
+       "action": "city-zoom-in",
+       "cls": "city-map-button",
+       "label": "התקרבות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "city-zoom-out",
+       "cls": "city-map-button",
+       "label": "התרחקות",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "toggle-build",
+       "cls": "dock-handle",
+       "label": "בנייה",
+       "w": 76,
+       "h": 48,
+       "vw": 76,
+       "vh": 48
+      },
+      {
+       "action": "quick-games",
+       "cls": "city-quick-button",
+       "label": "משחקים",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      },
+      {
+       "action": "quick-scores",
+       "cls": "city-quick-button",
+       "label": "הדירוג שלי",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      },
+      {
+       "action": "quick-training",
+       "cls": "city-quick-button",
+       "label": "אימון",
+       "w": 112,
+       "h": 57,
+       "vw": 112,
+       "vh": 57
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "library": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · אי החזירים — הגנת החווה",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · הגנה מפני חייזרים",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · כיבוי שריפה",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · קרב ספינות",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · ליגת העיר",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · טניס בעיר",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · מרוצי העיר",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · ליגת העיר בכדורסל",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · מרוץ סנובורד",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      },
+      {
+       "action": "game-enter",
+       "cls": "adventure-enter",
+       "label": "כניסה · תפוס את הפושע",
+       "w": 98.7,
+       "h": 48,
+       "vw": 98.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "cards": {
+      "soccer": {
+       "w": 110.7,
+       "h": 160.5,
+       "vw": 110.7,
+       "vh": 160.5,
+       "whole": true,
+       "top": 247.5
+      },
+      "streetSlam": {
+       "w": 110.7,
+       "h": 160.5,
+       "vw": 110.7,
+       "vh": 160.5,
+       "whole": true,
+       "top": 414
+      },
+      "tennis": {
+       "w": 110.7,
+       "h": 160.5,
+       "vw": 110.7,
+       "vh": 160.5,
+       "whole": true,
+       "top": 247.5
+      },
+      "alpineRush": {
+       "w": 110.7,
+       "h": 160.5,
+       "vw": 110.7,
+       "vh": 160.5,
+       "whole": true,
+       "top": 414
+      }
+     }
+    },
+    "home-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 51.8,
+       "vw": 336,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 334,
+       "h": 48.4,
+       "vw": 334,
+       "vh": 48.4
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 107.7,
+       "h": 48,
+       "vw": 107.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 66,
+       "h": 58,
+       "vw": 66,
+       "vh": 58
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ג׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה ב׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "soccer-league-chip",
+       "cls": "secondary-button",
+       "label": "ליגה א׳",
+       "w": 106.7,
+       "h": 48,
+       "vw": 106.7,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 48,
+       "vw": 163.5,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 48,
+       "vw": 163.5,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 48,
+       "vw": 163.5,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 48,
+       "vw": 163.5,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 163.5,
+       "h": 48,
+       "vw": 163.5,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "soccer-training",
+       "cls": "secondary-button",
+       "label": "אימון שחקן",
+       "w": 98.9,
+       "h": 48,
+       "vw": 98.9,
+       "vh": 48
+      },
+      {
+       "action": "soccer-rosters",
+       "cls": "secondary-button",
+       "label": "כַּרְטִיסֵי הַקְּבוּצוֹת",
+       "w": 128.1,
+       "h": 48,
+       "vw": 128.1,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "soccer-design-kits-summary",
+       "label": "תלבושת הקבוצה",
+       "w": 334,
+       "h": 48.4,
+       "vw": 334,
+       "vh": 48.4
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 163.5,
+      "h": 48,
+      "vw": 163.5,
+      "vh": 48,
+      "whole": true,
+      "top": 201.4
+     }
+    },
+    "help-soccer": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 48,
+       "vw": 340,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 51.8,
+       "vw": 336,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 80,
+       "h": 48,
+       "vw": 80,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "ניהול הקבוצה",
+       "w": 338,
+       "h": 48,
+       "vw": 338,
+       "vh": 48
+      },
+      {
+       "action": "hoops-play-next",
+       "cls": "primary-button",
+       "label": "למשחק הבא",
+       "w": 118.6,
+       "h": 48,
+       "vw": 118.6,
+       "vh": 48
+      },
+      {
+       "action": "game-home-back",
+       "cls": "adventure-back",
+       "label": "חזרה למשחק",
+       "w": 134.3,
+       "h": 48,
+       "vw": 134.3,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false,
+     "first": {
+      "w": 118.6,
+      "h": 48,
+      "vw": 118.6,
+      "vh": 48,
+      "whole": true,
+      "top": 554.2
+     }
+    },
+    "help-streetSlam": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 48,
+       "vw": 340,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 51.8,
+       "vw": 336,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 4 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 5 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 6 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 7 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 8 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 9 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 10 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 11 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 12 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 13 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 14 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 15 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 16 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 71
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 17 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 18 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 56,
+       "vw": 157,
+       "vh": 56
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 19 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 36.6
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 20 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 36.6
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 19 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 36.6
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 20 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 71,
+       "vw": 157,
+       "vh": 36.6
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 157,
+      "h": 56,
+      "vw": 157,
+      "vh": 56,
+      "whole": true,
+      "top": 145.4
+     }
+    },
+    "help-tennis": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הקודם",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "button",
+       "cls": "",
+       "label": "הצעד הבא",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "summary",
+       "cls": "",
+       "label": "הוראות נוספות",
+       "w": 340,
+       "h": 48,
+       "vw": 340,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 68.8,
+       "h": 48,
+       "vw": 68.8,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 66,
+       "h": 50,
+       "vw": 66,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "home-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-play",
+       "cls": "ik-button",
+       "label": "לשחק",
+       "w": 336,
+       "h": 51.8,
+       "vw": 336,
+       "vh": 51.8
+      },
+      {
+       "action": "game-help",
+       "cls": "secondary-button",
+       "label": "איך לשחק",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "equipment-shop",
+       "cls": "secondary-button",
+       "label": "שדרוגים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 163,
+       "h": 48,
+       "vw": 163,
+       "vh": 48
+      },
+      {
+       "action": "game-library-back",
+       "cls": "adventure-back",
+       "label": "כל המשחקים",
+       "w": 105.7,
+       "h": 48,
+       "vw": 105.7,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "stages-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "alpine-league-go",
+       "cls": "primary-button",
+       "label": "לשלב 4",
+       "w": 298,
+       "h": 48,
+       "vw": 298,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-season",
+       "cls": "secondary-button",
+       "label": "טבלה ועונה",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-shop",
+       "cls": "secondary-button",
+       "label": "ציוד",
+       "w": 145,
+       "h": 48,
+       "vw": 145,
+       "vh": 48
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "יער אורניםכוכבים: 0/15",
+       "w": 92,
+       "h": 49,
+       "vw": 92,
+       "vh": 49
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "מערת קרחכוכבים: 0/15",
+       "w": 92.2,
+       "h": 49,
+       "vw": 92.2,
+       "vh": 49
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "הר געשכוכבים: 0/15",
+       "w": 88.8,
+       "h": 49,
+       "vw": 88.8,
+       "vh": 49
+      },
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 49,
+       "vw": 5,
+       "vh": 49
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 4, כוכבים: 0",
+       "w": 54.8,
+       "h": 68.2,
+       "vw": 54.8,
+       "vh": 68.2
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 5, כוכבים: 0",
+       "w": 54.8,
+       "h": 68.2,
+       "vw": 54.8,
+       "vh": 68.2
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 6, כוכבים: 0",
+       "w": 54.8,
+       "h": 68.2,
+       "vw": 54.8,
+       "vh": 68.2
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 7, כוכבים: 0",
+       "w": 54.8,
+       "h": 68.2,
+       "vw": 54.8,
+       "vh": 68.2
+      },
+      {
+       "action": "alpine-league-stage",
+       "cls": "al-stage-button",
+       "label": "שלב 8, שלב בוס, כוכבים: 0",
+       "w": 54.8,
+       "h": 72.2,
+       "vw": 54.8,
+       "vh": 72.2
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 1 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 48,
+       "vw": 157,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 2 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 48,
+       "vw": 157,
+       "vh": 48
+      },
+      {
+       "action": "stage-play",
+       "cls": "secondary-button",
+       "label": "שלב 3 · 0 מתוך 3 כוכבים",
+       "w": 157,
+       "h": 48,
+       "vw": 157,
+       "vh": 48
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [
+      {
+       "action": "alpine-league-theme",
+       "cls": "al-theme",
+       "label": "לילה עם אורורהכוכבים: 0/15",
+       "w": 124.7,
+       "h": 49,
+       "vw": 5,
+       "vh": 49
+      }
+     ],
+     "pageScrollX": false,
+     "modalScrolls": true,
+     "first": {
+      "w": 157,
+      "h": 48,
+      "vw": 157,
+      "vh": 48,
+      "whole": true,
+      "top": 701.1
+     }
+    },
+    "help-alpineRush": {
+     "rows": [
+      {
+       "action": "close-modal",
+       "cls": "round-button",
+       "label": "סגירה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "shell-install",
+       "cls": "secondary-button",
+       "label": "להוסיף למסך הבית",
+       "w": 58,
+       "h": 58,
+       "vw": 58,
+       "vh": 58
+      },
+      {
+       "action": "game-sound",
+       "cls": "secondary-button",
+       "label": "הפעלת צליל",
+       "w": 83.4,
+       "h": 48,
+       "vw": 83.4,
+       "vh": 48
+      },
+      {
+       "action": "game-understood",
+       "cls": "primary-button",
+       "label": "לשחק",
+       "w": 74.1,
+       "h": 48,
+       "vw": 74.1,
+       "vh": 48
+      },
+      {
+       "action": "game-help-again",
+       "cls": "secondary-button",
+       "label": "🔊 לשמוע הוראות",
+       "w": 145.9,
+       "h": 48,
+       "vw": 145.9,
+       "vh": 48
+      },
+      {
+       "action": "howto-replay",
+       "cls": "secondary-button",
+       "label": "איך משחקים",
+       "w": 62,
+       "h": 50,
+       "vw": 62,
+       "vh": 50
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-menu": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "יער המחטים",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "בקיע הקרח",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "רכס הבזלת",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "עמק הזוהר",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "כפר הגגות",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-theme",
+       "cls": "",
+       "label": "קו הפסגה",
+       "w": 106.1,
+       "h": 48,
+       "vw": 106.1,
+       "vh": 48
+      },
+      {
+       "action": "alpine-start",
+       "cls": "primary-button",
+       "label": "גלישה",
+       "w": 330.4,
+       "h": 48,
+       "vw": 330.4,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "snowboard-play": {
+     "rows": [
+      {
+       "action": "game-pause",
+       "cls": "secondary-button",
+       "label": "השהיה",
+       "w": 56,
+       "h": 56,
+       "vw": 56,
+       "vh": 56
+      },
+      {
+       "action": "alpine-runner-left",
+       "cls": "",
+       "label": "נתיב שמאלי",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-right",
+       "cls": "",
+       "label": "נתיב ימני",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-jump",
+       "cls": "",
+       "label": "קפיצה",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      },
+      {
+       "action": "alpine-runner-slide",
+       "cls": "",
+       "label": "החלקה מתחת למכשול",
+       "w": 48,
+       "h": 48,
+       "vw": 48,
+       "vh": 48
+      }
+     ],
+     "small": [],
+     "clipped": [],
+     "pageScrollX": false,
+     "modalScrolls": false
+    },
+    "errors": []
+   },
+   "avatar:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "city:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "library:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-soccer:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-streetSlam:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-tennis:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "home-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "stages-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "help-alpineRush:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "snowboard-menu:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "snowboard-play:noSmallTarget": {
+    "ok": true,
+    "detail": []
+   },
+   "avatar:noClippedColour": {
+    "ok": true,
+    "detail": []
+   },
+   "noPageScrollX": {
+    "ok": true,
+    "detail": []
+   },
+   "avatarStartIcon": {
+    "ok": true,
+    "detail": {
+     "text": "זה אני. אל העיר",
+     "before": "\"🏙️\"",
+     "after": "\"←\""
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "before": [],
+     "after": []
+    }
+   }
+  }
+ },
+ "first": {
+  "landscape": {
+   "before": {
+    "soccer": {
+     "w": 110,
+     "h": 85,
+     "vw": 110,
+     "vh": 0,
+     "whole": false,
+     "top": 481.3
+    },
+    "streetSlam": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 303.2
+    },
+    "tennis": {
+     "w": 260,
+     "h": 85,
+     "vw": 260,
+     "vh": 33.9,
+     "whole": false,
+     "top": 348.1
+    },
+    "alpineRush": {
+     "w": 260,
+     "h": 85,
+     "vw": 260,
+     "vh": 0,
+     "whole": false,
+     "top": 615.2
+    },
+    "alpineLeague": {
+     "w": 208,
+     "h": 48,
+     "vw": 208,
+     "vh": 48,
+     "whole": true,
+     "top": 283.9
+    },
+    "library": {
+     "soccer": {
+      "w": 187,
+      "h": 179.4,
+      "vw": 187,
+      "vh": 114.7,
+      "whole": false,
+      "top": 267.3
+     },
+     "streetSlam": {
+      "w": 187,
+      "h": 179.4,
+      "vw": 187,
+      "vh": 114.7,
+      "whole": false,
+      "top": 267.3
+     },
+     "tennis": {
+      "w": 187,
+      "h": 179.4,
+      "vw": 187,
+      "vh": 114.7,
+      "whole": false,
+      "top": 267.3
+     },
+     "alpineRush": {
+      "w": 187,
+      "h": 179.4,
+      "vw": 187,
+      "vh": 0,
+      "whole": false,
+      "top": 456.7
+     }
+    },
+    "errors": []
+   },
+   "after": {
+    "soccer": {
+     "w": 110,
+     "h": 60,
+     "vw": 110,
+     "vh": 60,
+     "whole": true,
+     "top": 209.4
+    },
+    "streetSlam": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 303.2
+    },
+    "tennis": {
+     "w": 260,
+     "h": 56,
+     "vw": 260,
+     "vh": 56,
+     "whole": true,
+     "top": 145.4
+    },
+    "alpineRush": {
+     "w": 260,
+     "h": 48,
+     "vw": 260,
+     "vh": 0,
+     "whole": false,
+     "top": 513.5
+    },
+    "alpineLeague": {
+     "w": 208,
+     "h": 48,
+     "vw": 208,
+     "vh": 48,
+     "whole": true,
+     "top": 285.5
+    },
+    "library": {
+     "soccer": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 70.3
+     },
+     "streetSlam": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     },
+     "tennis": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     },
+     "alpineRush": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     }
+    },
+    "cardTap": "tennis",
+    "buttonTap": "soccer",
+    "soccerOrder": [
+     "round-button modal-close",
+     "secondary-button shell-icon",
+     "H2",
+     "modal-subtitle",
+     "soccer-league",
+     "secondary-button sound-toggle"
+    ],
+    "errors": []
+   },
+   "soccer:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 110,
+     "h": 60,
+     "vw": 110,
+     "vh": 60,
+     "whole": true,
+     "top": 209.4
+    }
+   },
+   "tennis:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 260,
+     "h": 56,
+     "vw": 260,
+     "vh": 56,
+     "whole": true,
+     "top": 145.4
+    }
+   },
+   "streetSlam:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 303.2
+    }
+   },
+   "alpineRush:firstWhole": {
+    "ok": true,
+    "detail": {
+     "stage1": {
+      "w": 260,
+      "h": 48,
+      "vw": 260,
+      "vh": 0,
+      "whole": false,
+      "top": 513.5
+     },
+     "league": {
+      "w": 208,
+      "h": 48,
+      "vw": 208,
+      "vh": 48,
+      "whole": true,
+      "top": 285.5
+     }
+    }
+   },
+   "library:fourWhole": {
+    "ok": true,
+    "detail": {
+     "soccer": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 70.3
+     },
+     "streetSlam": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     },
+     "tennis": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     },
+     "alpineRush": {
+      "w": 151.6,
+      "h": 132.4,
+      "vw": 151.6,
+      "vh": 132.4,
+      "whole": true,
+      "top": 208.7
+     }
+    }
+   },
+   "cardTapEnters": {
+    "ok": true,
+    "detail": {
+     "cardTap": "tennis",
+     "buttonTap": "soccer"
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "before": [],
+     "after": []
+    }
+   }
+  },
+  "portrait": {
+   "before": {
+    "soccer": {
+     "w": 163.5,
+     "h": 85,
+     "vw": 163.5,
+     "vh": 85,
+     "whole": true,
+     "top": 462.7
+    },
+    "streetSlam": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 554.2
+    },
+    "tennis": {
+     "w": 157,
+     "h": 85,
+     "vw": 157,
+     "vh": 85,
+     "whole": true,
+     "top": 348.1
+    },
+    "alpineRush": {
+     "w": 157,
+     "h": 85,
+     "vw": 157,
+     "vh": 13.4,
+     "whole": false,
+     "top": 822.6
+    },
+    "alpineLeague": {
+     "w": 298,
+     "h": 56,
+     "vw": 298,
+     "vh": 56,
+     "whole": true,
+     "top": 381.3
+    },
+    "library": {
+     "soccer": {
+      "w": 163,
+      "h": 221.4,
+      "vw": 163,
+      "vh": 221.4,
+      "whole": true,
+      "top": 570.5
+     },
+     "streetSlam": {
+      "w": 163,
+      "h": 221.4,
+      "vw": 163,
+      "vh": 34.1,
+      "whole": false,
+      "top": 801.9
+     },
+     "tennis": {
+      "w": 163,
+      "h": 221.4,
+      "vw": 163,
+      "vh": 221.4,
+      "whole": true,
+      "top": 570.5
+     },
+     "alpineRush": {
+      "w": 163,
+      "h": 221.4,
+      "vw": 163,
+      "vh": 0,
+      "whole": false,
+      "top": 1033.3
+     }
+    },
+    "errors": []
+   },
+   "after": {
+    "soccer": {
+     "w": 163.5,
+     "h": 48,
+     "vw": 163.5,
+     "vh": 48,
+     "whole": true,
+     "top": 201.4
+    },
+    "streetSlam": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 554.2
+    },
+    "tennis": {
+     "w": 157,
+     "h": 56,
+     "vw": 157,
+     "vh": 56,
+     "whole": true,
+     "top": 145.4
+    },
+    "alpineRush": {
+     "w": 157,
+     "h": 48,
+     "vw": 157,
+     "vh": 48,
+     "whole": true,
+     "top": 701.1
+    },
+    "alpineLeague": {
+     "w": 298,
+     "h": 48,
+     "vw": 298,
+     "vh": 48,
+     "whole": true,
+     "top": 382.9
+    },
+    "library": {
+     "soccer": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 247.5
+     },
+     "streetSlam": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 414
+     },
+     "tennis": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 247.5
+     },
+     "alpineRush": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 414
+     }
+    },
+    "cardTap": "tennis",
+    "buttonTap": "soccer",
+    "soccerOrder": [
+     "round-button modal-close",
+     "secondary-button shell-icon",
+     "H2",
+     "modal-subtitle",
+     "soccer-league",
+     "secondary-button sound-toggle"
+    ],
+    "errors": []
+   },
+   "soccer:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 163.5,
+     "h": 48,
+     "vw": 163.5,
+     "vh": 48,
+     "whole": true,
+     "top": 201.4
+    }
+   },
+   "tennis:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 157,
+     "h": 56,
+     "vw": 157,
+     "vh": 56,
+     "whole": true,
+     "top": 145.4
+    }
+   },
+   "streetSlam:firstWhole": {
+    "ok": true,
+    "detail": {
+     "w": 118.6,
+     "h": 48,
+     "vw": 118.6,
+     "vh": 48,
+     "whole": true,
+     "top": 554.2
+    }
+   },
+   "alpineRush:firstWhole": {
+    "ok": true,
+    "detail": {
+     "stage1": {
+      "w": 157,
+      "h": 48,
+      "vw": 157,
+      "vh": 48,
+      "whole": true,
+      "top": 701.1
+     },
+     "league": {
+      "w": 298,
+      "h": 48,
+      "vw": 298,
+      "vh": 48,
+      "whole": true,
+      "top": 382.9
+     }
+    }
+   },
+   "library:fourWhole": {
+    "ok": true,
+    "detail": {
+     "soccer": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 247.5
+     },
+     "streetSlam": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 414
+     },
+     "tennis": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 247.5
+     },
+     "alpineRush": {
+      "w": 110.7,
+      "h": 160.5,
+      "vw": 110.7,
+      "vh": 160.5,
+      "whole": true,
+      "top": 414
+     }
+    }
+   },
+   "cardTapEnters": {
+    "ok": true,
+    "detail": {
+     "cardTap": "tennis",
+     "buttonTap": "soccer"
+    }
+   },
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "before": [],
+     "after": []
+    }
+   }
+  }
+ }
+}

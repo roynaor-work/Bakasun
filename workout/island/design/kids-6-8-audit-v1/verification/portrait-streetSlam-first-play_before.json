@@ -1,0 +1,297 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel game-screen",
+    "tag": "section"
+  },
+  "words": [],
+  "targets": [
+    {
+      "label": "השהיה",
+      "id": "",
+      "action": "game-pause",
+      "className": "secondary-button game-pause",
+      "tag": "button",
+      "rect": [
+        12,
+        12,
+        56,
+        56
+      ],
+      "visible": [
+        12,
+        12,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ליגת העיר בכדורסל",
+      "id": "",
+      "action": null,
+      "className": "minigame-canvas",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "visible": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "תלבושות",
+      "id": "",
+      "action": null,
+      "className": "hoops-kit-trigger",
+      "tag": "button",
+      "rect": [
+        330,
+        116,
+        48,
+        48
+      ],
+      "visible": [
+        330,
+        116,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "אליי",
+      "id": "",
+      "action": "pass",
+      "className": "ih-button ih-action hoops-action hoops-pass",
+      "tag": "button",
+      "rect": [
+        250,
+        696,
+        60,
+        60
+      ],
+      "visible": [
+        250,
+        696,
+        60,
+        60
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מהלך",
+      "id": "",
+      "action": "cross",
+      "className": "ih-button ih-action hoops-action hoops-move",
+      "tag": "button",
+      "rect": [
+        250,
+        768,
+        60,
+        60
+      ],
+      "visible": [
+        250,
+        768,
+        60,
+        60
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "חסימה",
+      "id": "",
+      "action": "fake",
+      "className": "ih-button ih-action hoops-action hoops-fake",
+      "tag": "button",
+      "rect": [
+        186,
+        768,
+        56,
+        64
+      ],
+      "visible": [
+        186,
+        768,
+        56,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "סיבולת",
+      "id": "",
+      "action": "sprint",
+      "className": "ih-button ih-action hoops-action hoops-sprint",
+      "tag": "button",
+      "rect": [
+        314,
+        768,
+        64,
+        64
+      ],
+      "visible": [
+        314,
+        768,
+        64,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "פסק זמן",
+      "id": "",
+      "action": "timeout",
+      "className": "ih-button ih-action hoops-action hoops-timeout hoops-small",
+      "tag": "button",
+      "rect": [
+        72,
+        12,
+        48,
+        48
+      ],
+      "visible": [
+        72,
+        12,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "🏀 מסירות",
+      "id": "",
+      "action": null,
+      "className": "kid-hoops-pass-launch",
+      "tag": "button",
+      "rect": [
+        262,
+        72,
+        48,
+        48
+      ],
+      "visible": [
+        262,
+        72,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "",
+        "className": null,
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "למשחק הבא",
+        "className": "primary-button hoops-start-play"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "streetSlam",
+    "stage": "1",
+    "paused": "false",
+    "starting": "false",
+    "hoopsShow": "v1",
+    "quietA": "streetSlam",
+    "hoopsBtnPos": "top",
+    "hoopsV250": "meter hud tap reb special",
+    "hoopsMeterPos": "side",
+    "hoopsReplaying": "false",
+    "hoopsPhase": "jumpball"
+  }
+}

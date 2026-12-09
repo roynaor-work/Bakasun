@@ -1,7 +1,7 @@
-import {DATA_VERSION,dataURL} from '../release.mjs?v=island-v2-20261107-42';
-import { configureBuilding } from './registry.mjs?v=island-v2-20261107-42';
-import { polishValue } from '../minigames/polish-flag.mjs?v=island-v2-20261107-42';
-import { applyKidsLevel } from '../minigames/kids-level.mjs?v=island-v2-20261107-42';
+import {DATA_VERSION,dataURL} from '../release.mjs?v=island-v2-20261107-43';
+import { configureBuilding } from './registry.mjs?v=island-v2-20261107-43';
+import { polishValue } from '../minigames/polish-flag.mjs?v=island-v2-20261107-43';
+import { applyKidsLevel } from '../minigames/kids-level.mjs?v=island-v2-20261107-43';
 
 const FILES = ['config', 'city', 'buildings', 'categories', 'metrics', 'avatar', 'team', 'players', 'world', 'tutorial', 'featureFlags', 'sports', 'missions'];
 

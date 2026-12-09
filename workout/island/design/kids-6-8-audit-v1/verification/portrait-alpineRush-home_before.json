@@ -1,0 +1,309 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "מרוץ סנובורד",
+      "count": 2,
+      "cut": 0,
+      "font": 20,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "גלישה אינסופית בשלושה נתיבים עם מכשולים, מטבעות ובונוסים.",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "ספורט חורף",
+      "count": 2,
+      "cut": 0,
+      "font": 10,
+      "id": "",
+      "action": null,
+      "className": "adventure-game-category",
+      "tag": "p"
+    },
+    {
+      "text": "לשחק",
+      "count": 1,
+      "cut": 0,
+      "font": 17,
+      "id": "",
+      "action": "game-play",
+      "className": "ik-button ik-primary",
+      "tag": "button"
+    },
+    {
+      "text": "איך לשחק",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "game-help",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "שדרוגים",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "equipment-shop",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "כל המשחקים",
+      "count": 2,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": "game-library-back",
+      "className": "adventure-back",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        29,
+        132.6,
+        48,
+        48
+      ],
+      "visible": [
+        29,
+        132.6,
+        48,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        85,
+        132.6,
+        65.1,
+        48
+      ],
+      "visible": [
+        85,
+        132.6,
+        65.1,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "לשחק",
+      "id": "",
+      "action": "game-play",
+      "className": "ik-button ik-primary",
+      "tag": "button",
+      "rect": [
+        27,
+        465.4,
+        336,
+        64
+      ],
+      "visible": [
+        27,
+        465.4,
+        336,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך לשחק",
+      "id": "",
+      "action": "game-help",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        200,
+        539.4,
+        163,
+        52
+      ],
+      "visible": [
+        200,
+        539.4,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שדרוגים",
+      "id": "",
+      "action": "equipment-shop",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        27,
+        539.4,
+        163,
+        52
+      ],
+      "visible": [
+        27,
+        539.4,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך משחקים",
+      "id": "",
+      "action": "howto-replay",
+      "className": "secondary-button howto-replay",
+      "tag": "button",
+      "rect": [
+        200,
+        601.4,
+        163,
+        52
+      ],
+      "visible": [
+        200,
+        601.4,
+        163,
+        52
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כל המשחקים",
+      "id": "",
+      "action": "game-library-back",
+      "className": "adventure-back",
+      "tag": "button",
+      "rect": [
+        281.9,
+        663.4,
+        81.1,
+        44
+      ],
+      "visible": [
+        281.9,
+        663.4,
+        81.1,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "",
+        "className": null,
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "gameHome": "alpineRush"
+  }
+}

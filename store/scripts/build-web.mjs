@@ -7,13 +7,14 @@
 // The live site and the source files are never changed.
 //
 // Usage: node store/scripts/build-web.mjs [--slim]   (run from anywhere)
-//   --slim keeps only the files listed in offline-manifest.json (111 MB instead of about 194 MB). Default: everything stage-pages.py publishes.
+//   --slim keeps only the files listed in offline-manifest.json and store/slim-include.json (111 MB instead of about 194 MB). Default: everything stage-pages.py publishes.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { scanFlags, classify, defaultOf, walk, SKIP_DIRS, DESIGN_PAGES } from './flags.mjs';
+import { slimKeep, readSlimInclude, missingIncludes } from './lib/slim.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STORE = path.resolve(HERE, '..');
@@ -82,12 +83,15 @@ function plainExternalLinks(root) {
   return n;
 }
 
-// --slim: keep only what offline-manifest.json lists (the island's own list of what it needs), plus licence notices and credits.
+// --slim: keep only what offline-manifest.json lists (the island's own list of what it needs), plus store/slim-include.json, licence notices and credits.
 const NOTICE_NAME = /^(licen[cs]es?|licen[cs]e\..*|licen[cs]es\..*|notice.*|ofl.*|copying.*|dedication.*)$/i;
 function slim(root) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'offline-manifest.json'), 'utf8'));
-  const keep = new Set([...manifest.core, ...manifest.shell, ...Object.values(manifest.games).flat()].filter(Boolean));
-  for (const extra of ['index.html', 'manifest.webmanifest', 'release.json', 'release.mjs', 'offline-manifest.json', 'credits.html']) keep.add(extra);
+  // plus store/slim-include.json: files the island requests by default that the offline manifest does not name (lib/slim.mjs)
+  const include = readSlimInclude();
+  const missing = missingIncludes(root, include);
+  if (missing.length) throw new Error(`slim-include.json names files the Pages output does not have:\n${missing.join('\n')}`);
+  const keep = slimKeep(manifest, include);
   const dirs = new Set();
   for (const rel of keep) { let d = path.posix.dirname(rel); while (d && d !== '.') { dirs.add(d); d = path.posix.dirname(d); } }
   let removed = 0;

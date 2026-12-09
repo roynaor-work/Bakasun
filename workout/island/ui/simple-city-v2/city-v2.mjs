@@ -1,11 +1,11 @@
-import { renderSimpleCityResult } from './result.mjs?v=island-v2-20261107-42';
+import { renderSimpleCityResult } from './result.mjs?v=island-v2-20261107-43';
 
 /** Adds names to the v1 illustrations without changing its controls or their accessible names. */
 export async function polishSimpleCityMap(host) {
   if (!host || host.hasAttribute('data-city-v2')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('./city-v2.css?v=island-v2-20261107-42', import.meta.url).href;
+  link.href = new URL('./city-v2.css?v=island-v2-20261107-43', import.meta.url).href;
   await new Promise((resolve, reject) => {
     link.addEventListener('load', resolve, { once: true });
     link.addEventListener('error', reject, { once: true });

@@ -6,7 +6,7 @@
  * from the original folder) and receive the same bytes as before (the crowd GLB comes back without Draco, as the pack
  * documents). No entry, a packed file that is missing or truncated, or a hash mismatch: the original request is made
  * unchanged. The query string is ignored for the lookup only. Counters in globalThis.__assetDiet. */
-const VERSION_TAG='island-v2-20261107-42';
+const VERSION_TAG='island-v2-20261107-43';
 const ROOT=new URL('../',import.meta.url);
 const PACK=new URL('../assets/asset-diet-v1/',import.meta.url);
 
@@ -70,7 +70,7 @@ export async function installAssetDiet(g=globalThis){
     const indexUrl=new URL('index.json',PACK);indexUrl.searchParams.set('v',VERSION_TAG);
     const response=await baseFetch(indexUrl.href);if(!response.ok)return null;
     const index=await response.json();
-    const {decodeAsset}=await import('./asset-diet-decode.mjs?v=island-v2-20261107-42');
+    const {decodeAsset}=await import('./asset-diet-decode.mjs?v=island-v2-20261107-43');
     const fetch=createAssetDietFetch({fetch:baseFetch,index,decode:decodeAsset});
     g.fetch=fetch;
     installed=Object.assign(fetch.stats,{entries:Object.keys(index).length});

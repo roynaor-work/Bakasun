@@ -1,0 +1,26 @@
+{
+ "note": "Island files (relative to workout/island) that `node store/scripts/build-web.mjs --slim` keeps although offline-manifest.json does not list them: the island requests them on its default path (no flag). Source: workout/island/design/licence-replacements-v1/SLIM-WEBVIEW-V41.md (21 paths, 404 in a slim WebView). Tooling only: the live site and its offline cache do not read this file. tests/store-slim.test.mjs checks every path exists and is published by stage-pages.py.",
+ "files": [
+  "assets/alien-v13/player-ship.glb",
+  "assets/audio/g6d/metal.ogg",
+  "assets/icons/shell-share.svg",
+  "design/screens/intro/soccer.svg",
+  "design/screens/kits/soccer/01-shirt.svg",
+  "design/screens/kits/soccer/01-shorts.svg",
+  "design/screens/kits/soccer/02-shirt.svg",
+  "design/screens/kits/soccer/02-shorts.svg",
+  "design/screens/kits/soccer/03-shirt.svg",
+  "design/screens/kits/soccer/03-shorts.svg",
+  "design/screens/kits/soccer/04-shirt.svg",
+  "design/screens/kits/soccer/04-shorts.svg",
+  "design/screens/kits/soccer/05-shirt.svg",
+  "design/screens/kits/soccer/05-shorts.svg",
+  "design/screens/kits/soccer/06-shirt.svg",
+  "design/screens/kits/soccer/06-shorts.svg",
+  "design/screens/kits/soccer/07-shirt.svg",
+  "design/screens/kits/soccer/07-shorts.svg",
+  "design/screens/kits/soccer/08-shirt.svg",
+  "design/screens/kits/soccer/08-shorts.svg",
+  "minigames/boar-island/fonts/Heebo.ttf"
+ ]
+}

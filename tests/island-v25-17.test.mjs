@@ -143,7 +143,7 @@ test('release: offline shell, public paths and the review packs kept out of Page
   assert.ok(!manifest.shell.some(f => PACKS.some(p => f.startsWith('design/' + p + '/')) || f.startsWith('assets/arena-art')), 'no review pack in the shell');
   const stage = await readFile(path.join(repo, '.github/scripts/stage-pages.py'), 'utf8');
   for (const pack of PACKS) assert.match(stage, new RegExp('\\b' + pack + '\\b'), pack);
-  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-42');
+  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-43');
   let listed;
   try { listed = execFileSync('python3', [path.join(repo, '.github/scripts/stage-pages.py'), '--list'], {cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}); }
   catch { return; } // no python3 or git index: covered by the Pages workflow

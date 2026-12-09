@@ -1,0 +1,229 @@
+{
+  "build": {
+    "base": "cb683eec661805ed8643d3d4ced5e3e685a27166",
+    "release": "island-v2-20261107-41",
+    "stage_files": 5774,
+    "slim_files": 3061,
+    "slim_bytes": 122880415,
+    "build_exit": 1,
+    "build_verification": "ui/offline.mjs: reads the query through location.href"
+  },
+  "webview": "Edge WebView2 158.0.4370.61",
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "runs": [
+    {
+      "mode": "slim",
+      "case": "soccer",
+      "top_level_search": "",
+      "observed_target_requests": 18,
+      "other_http_failures": [],
+      "games": [],
+      "visible_game_canvas": [],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": true,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "slim",
+      "case": "boar",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [],
+      "games": [
+        "boarDefense"
+      ],
+      "visible_game_canvas": [],
+      "boar_frame": {
+        "path": "/minigames/boar-island/index.html",
+        "internalQuery": "?v=island-v2-20261107-41&island=1&openStages=1",
+        "ready": true,
+        "fonts": [
+          {
+            "family": "Heebo",
+            "status": "error"
+          }
+        ],
+        "family": "Heebo, Arial, sans-serif"
+      },
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "slim",
+      "case": "alien",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [
+        "assets/audio/alien-v13/vulcan-fire-loop.ogg",
+        "assets/audio/alien-v13/vulcan-flash.ogg",
+        "assets/audio/alien-v13/vulcan-spin-down.ogg",
+        "assets/audio/alien-v13/vulcan-spin-up.ogg",
+        "assets/audio/g2m/bonus.ogg",
+        "assets/audio/g2m/explosion.ogg",
+        "assets/audio/g2m/hit.ogg",
+        "assets/audio/g2m/missileExplosion.ogg",
+        "assets/audio/g2m/missileLaunch.ogg",
+        "assets/audio/g2m/shot.ogg",
+        "assets/audio/g2m/stageEnd.ogg",
+        "assets/models/alien-a.glb",
+        "assets/models/alien-b.glb",
+        "assets/models/alien-c.glb",
+        "assets/models/alien-d-512.glb",
+        "assets/models/boss.glb",
+        "assets/models/ship-player.glb"
+      ],
+      "games": [
+        "alienDefense"
+      ],
+      "visible_game_canvas": [
+        {
+          "width": 844,
+          "height": 390
+        }
+      ],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "control",
+      "case": "soccer",
+      "top_level_search": "",
+      "observed_target_requests": 18,
+      "other_http_failures": [],
+      "games": [],
+      "visible_game_canvas": [],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": true,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "control",
+      "case": "boar",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [],
+      "games": [
+        "boarDefense"
+      ],
+      "visible_game_canvas": [],
+      "boar_frame": {
+        "path": "/minigames/boar-island/index.html",
+        "internalQuery": "?v=island-v2-20261107-41&island=1&openStages=1",
+        "ready": true,
+        "fonts": [
+          {
+            "family": "Heebo",
+            "status": "loaded"
+          }
+        ],
+        "family": "Heebo, Arial, sans-serif"
+      },
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "control",
+      "case": "alien",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [
+        "assets/audio/alien-v13/vulcan-fire-loop.ogg",
+        "assets/audio/alien-v13/vulcan-flash.ogg",
+        "assets/audio/alien-v13/vulcan-spin-down.ogg",
+        "assets/audio/alien-v13/vulcan-spin-up.ogg",
+        "assets/audio/g2m/bonus.ogg",
+        "assets/audio/g2m/explosion.ogg",
+        "assets/audio/g2m/hit.ogg",
+        "assets/audio/g2m/missileExplosion.ogg",
+        "assets/audio/g2m/missileLaunch.ogg",
+        "assets/audio/g2m/shot.ogg",
+        "assets/audio/g2m/stageEnd.ogg",
+        "assets/models/alien-a.glb",
+        "assets/models/alien-b.glb",
+        "assets/models/alien-c.glb",
+        "assets/models/alien-d-512.glb",
+        "assets/models/boss.glb",
+        "assets/models/ship-player.glb"
+      ],
+      "games": [
+        "alienDefense"
+      ],
+      "visible_game_canvas": [
+        {
+          "width": 844,
+          "height": 390
+        }
+      ],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": null,
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "slim",
+      "case": "naval",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [
+        "assets/audio/g6d/cannon.ogg",
+        "assets/audio/g6d/engine.ogg",
+        "assets/audio/g6d/explosion.ogg",
+        "assets/audio/g6d/splash.ogg",
+        "assets/audio/g6d/torpedo.ogg",
+        "assets/audio/g6d/waves.ogg",
+        "assets/audio/g6d/whistle.ogg"
+      ],
+      "games": [
+        "navalDuel"
+      ],
+      "visible_game_canvas": [
+        {
+          "width": 844,
+          "height": 390
+        }
+      ],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": "Space after the level appeared",
+      "uncaught_exceptions": 0
+    },
+    {
+      "mode": "control",
+      "case": "naval",
+      "top_level_search": "",
+      "observed_target_requests": 1,
+      "other_http_failures": [
+        "assets/audio/g6d/cannon.ogg",
+        "assets/audio/g6d/engine.ogg",
+        "assets/audio/g6d/explosion.ogg",
+        "assets/audio/g6d/splash.ogg",
+        "assets/audio/g6d/torpedo.ogg",
+        "assets/audio/g6d/waves.ogg",
+        "assets/audio/g6d/whistle.ogg"
+      ],
+      "games": [
+        "navalDuel"
+      ],
+      "visible_game_canvas": [
+        {
+          "width": 844,
+          "height": 390
+        }
+      ],
+      "boar_frame": {},
+      "soccer_kit_02_chosen": null,
+      "naval_audio_trigger": "Space after the level appeared",
+      "uncaught_exceptions": 0
+    }
+  ]
+}

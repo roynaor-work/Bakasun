@@ -1,0 +1,323 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel game-screen",
+    "tag": "section"
+  },
+  "words": [],
+  "otherText": [
+    {
+      "text": "0",
+      "font": 25,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "bdi"
+    },
+    {
+      "text": "0",
+      "font": 25,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "bdi"
+    },
+    {
+      "text": "00:00",
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "soccer-clock",
+      "tag": "bdi"
+    },
+    {
+      "text": "1/2",
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "soccer-half",
+      "tag": "bdi"
+    },
+    {
+      "text": "0/1",
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "soccer-objective",
+      "tag": "span"
+    }
+  ],
+  "targets": [
+    {
+      "label": "השהיית המשחק",
+      "id": "",
+      "action": "game-pause",
+      "className": "secondary-button game-pause",
+      "tag": "button",
+      "rect": [
+        12,
+        12,
+        56,
+        56
+      ],
+      "visible": [
+        12,
+        12,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ליגת העיר",
+      "id": "",
+      "action": null,
+      "className": "minigame-canvas soccer-canvas",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "תנועה",
+      "id": "",
+      "action": null,
+      "className": "soccer-stick-zone",
+      "tag": "div",
+      "rect": [
+        12,
+        274,
+        104,
+        104
+      ],
+      "visible": [
+        12,
+        274,
+        104,
+        104
+      ],
+      "hit": false,
+      "disabled": false,
+      "pointerEvents": "none"
+    },
+    {
+      "label": "תנועה, מקשי החצים",
+      "id": "joystick",
+      "action": null,
+      "className": "soccer-joystick",
+      "tag": "div",
+      "rect": [
+        12,
+        274,
+        104,
+        104
+      ],
+      "visible": [
+        12,
+        274,
+        104,
+        104
+      ],
+      "hit": false,
+      "disabled": false,
+      "pointerEvents": "none"
+    },
+    {
+      "label": "בעיטה",
+      "id": "shoot",
+      "action": null,
+      "className": "primary-button",
+      "tag": "button",
+      "rect": [
+        752,
+        298,
+        80,
+        80
+      ],
+      "visible": [
+        752,
+        298,
+        80,
+        80
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מסירה",
+      "id": "pass",
+      "action": null,
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        680,
+        314,
+        64,
+        64
+      ],
+      "visible": [
+        680,
+        314,
+        64,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "סיבולת",
+      "id": "sprint",
+      "action": null,
+      "className": "secondary-button soccer-sprint",
+      "tag": "button",
+      "rect": [
+        752,
+        226,
+        80,
+        64
+      ],
+      "visible": [
+        752,
+        226,
+        80,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מסירה גבוהה",
+      "id": "soccer-switch",
+      "action": null,
+      "className": "secondary-button soccer-swap",
+      "tag": "button",
+      "rect": [
+        608,
+        314,
+        64,
+        64
+      ],
+      "visible": [
+        608,
+        314,
+        64,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "★ כוכבים לאימון: 0",
+        "className": "soccer-wallet",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "משחק 1",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "🔊 לשמוע הוראות",
+        "className": "secondary-button",
+        "purpose": "audio"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "soccer",
+    "stage": "1",
+    "paused": "false",
+    "starting": "false",
+    "quietA": "soccer"
+  }
+}

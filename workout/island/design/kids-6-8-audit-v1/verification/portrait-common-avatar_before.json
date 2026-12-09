@@ -1,0 +1,649 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel avatar-modal",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "מי ראש העיר שלנו?",
+      "count": 4,
+      "cut": 0,
+      "font": 23,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "בוחרים מראה, ויוצאים לעיר",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "איך קוראים לכם בעיר?",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "אני",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "שמש",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "כוכב",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "גל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "ראש העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "בן",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "בת",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "צבע עור",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "תסרוקת",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "קצר",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "ארוך",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "מתולתל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button"
+    },
+    {
+      "text": "צבע שיער",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "legend"
+    },
+    {
+      "text": "↓ עוד אפשרויות למטה",
+      "count": 3,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "kid-avatar-scroll-hint",
+      "tag": "p"
+    },
+    {
+      "text": "זה אני. אל העיר",
+      "count": 4,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "avatar-start",
+      "className": "primary-button avatar-start",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "הדמות שלכם בתלת־ממד",
+      "id": "",
+      "action": null,
+      "className": "avatar-preview-canvas",
+      "tag": "canvas",
+      "rect": [
+        26,
+        109.4,
+        338,
+        160
+      ],
+      "visible": [
+        26,
+        109.4,
+        338,
+        160
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "אני",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        304,
+        313.4,
+        56,
+        48
+      ],
+      "visible": [
+        304,
+        313.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שמש",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        240,
+        313.4,
+        56,
+        48
+      ],
+      "visible": [
+        240,
+        313.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כוכב",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        176,
+        313.4,
+        56,
+        48
+      ],
+      "visible": [
+        176,
+        313.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "גל",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        112,
+        313.4,
+        56,
+        48
+      ],
+      "visible": [
+        112,
+        313.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "בן",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        304,
+        407.4,
+        56,
+        48
+      ],
+      "visible": [
+        304,
+        407.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "בת",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        240,
+        407.4,
+        56,
+        48
+      ],
+      "visible": [
+        240,
+        407.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עור בגוון חול",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        304,
+        501.4,
+        56,
+        56
+      ],
+      "visible": [
+        304,
+        501.4,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עור בגוון ורוד",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        240,
+        501.4,
+        56,
+        56
+      ],
+      "visible": [
+        240,
+        501.4,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עור בגוון קרמל",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        176,
+        501.4,
+        56,
+        56
+      ],
+      "visible": [
+        176,
+        501.4,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עור בגוון קקאו",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        112,
+        501.4,
+        56,
+        56
+      ],
+      "visible": [
+        112,
+        501.4,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "קצר",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        304,
+        603.4,
+        56,
+        48
+      ],
+      "visible": [
+        304,
+        603.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ארוך",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        240,
+        603.4,
+        56,
+        48
+      ],
+      "visible": [
+        240,
+        603.4,
+        56,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מתולתל",
+      "id": "",
+      "action": "avatar-option",
+      "className": "choice",
+      "tag": "button",
+      "rect": [
+        161.2,
+        603.4,
+        70.8,
+        48
+      ],
+      "visible": [
+        161.2,
+        603.4,
+        70.8,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "חום",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        304,
+        697.4,
+        56,
+        56
+      ],
+      "visible": [
+        304,
+        697.4,
+        56,
+        47.6
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שחור",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        240,
+        697.4,
+        56,
+        56
+      ],
+      "visible": [
+        240,
+        697.4,
+        56,
+        47.6
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "זהוב",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        176,
+        697.4,
+        56,
+        56
+      ],
+      "visible": [
+        176,
+        697.4,
+        56,
+        47.6
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "אדום",
+      "id": "",
+      "action": "avatar-option",
+      "className": "swatch",
+      "tag": "button",
+      "rect": [
+        112,
+        697.4,
+        56,
+        56
+      ],
+      "visible": [
+        112,
+        697.4,
+        56,
+        47.6
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "זה אני. אל העיר",
+      "id": "",
+      "action": "avatar-start",
+      "className": "primary-button avatar-start",
+      "tag": "button",
+      "rect": [
+        26,
+        774,
+        338,
+        48
+      ],
+      "visible": [
+        26,
+        774,
+        338,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": []
+  },
+  "activeDemo": null,
+  "screenData": {}
+}

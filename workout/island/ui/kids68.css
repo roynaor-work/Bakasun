@@ -1,0 +1,75 @@
+/* ?kids68=1 (v25.19): ages 6-8, design/kids-6-8-audit-v1. Loaded only with the flag (ui/kids68.mjs); every rule is scoped to
+   html[data-kids68="1"]. Targets 48 px or more, the smallest labels 13-14 px. */
+
+/* 1. Windows: every button, summary and link in a window is at least 48 x 48 (as ?readable=1 does, without its colours). */
+html[data-kids68="1"] .modal.modal :is(button, summary, a[href], [role="button"]) {
+  box-sizing: border-box;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+}
+html[data-kids68="1"] .modal.modal .adventure-back { min-block-size: 48px; padding-inline: 10px; }
+
+/* City HUD: home, more, zoom, map, tour, build, tasks, coins (44 px in the audit). */
+html[data-kids68="1"] .island-ui.clean-hud .hud-icon-button { width: 48px; min-width: 48px; flex-basis: 48px; }
+html[data-kids68="1"] .island-ui.clean-hud :is(.hud-summary .status-strip, .hud-tasks-toggle, .hud-icon-button),
+html[data-kids68="1"] .island-ui.clean-hud .build-dock[data-open=false]:not([data-placing=true]) .dock-handle { min-height: 48px; height: 48px; }
+html[data-kids68="1"] .island-ui :is(.hud-icon-button, .home-button, .status-strip, .hud-tasks-toggle, .city-map-button, .dock-handle) {
+  min-block-size: 48px;
+}
+html[data-kids68="1"] .island-ui .city-map-button { min-inline-size: 48px; }
+html[data-kids68="1"] .island-ui.clean-hud .build-dock[data-open=false]:not([data-placing=true]) { max-height: 48px; }
+/* the two zoom buttons side by side at 48 each: portrait column 94 -> 104, landscape zoom row 100 -> 104 (map and tour keep 74) */
+html[data-kids68="1"] .island-ui .city-map-controls { width: 104px; }
+html[data-kids68="1"] .island-ui .city-zoom { max-width: 104px; }
+@media (orientation: landscape) and (max-height: 600px) {
+  html[data-kids68="1"] .island-ui .city-map-controls { width: 156px; }
+}
+
+/* Character window: tighter rows, so the colour rows the audit found cut by the footer (40.6 px) sit whole above it. */
+html[data-kids68="1"] .avatar-field { margin-block-end: 10px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-kids68="1"] .avatar-scroll { padding-block: 8px 8px; }
+  html[data-kids68="1"] .avatar-modal .modal-subtitle { margin-block: 0 6px; }
+  html[data-kids68="1"] .avatar-field { margin-block-end: 4px; padding-block: 2px; }
+  html[data-kids68="1"] .avatar-field legend { margin-block-end: 3px; }
+}
+/* The start button: an arrow and the city, so a child who does not read it yet still knows where it goes. */
+html[data-kids68="1"] .avatar-start::before { content: "🏙️"; margin-inline-end: .45em; }
+html[data-kids68="1"] .avatar-start::after { content: "←"; margin-inline-start: .45em; font-size: 1.2em; line-height: 1; }
+
+/* Library: the whole card is a target (ui/kids68.mjs); in landscape the ten cards fit one screen. */
+html[data-kids68="1"] .modal[data-game-library] .adventure-game-card { cursor: pointer; }
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-kids68="1"] .modal.modal[data-game-library] { padding: 10px 14px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] > .modal-subtitle { margin: 0 0 6px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-emblem { aspect-ratio: 2.9; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-category { display: none; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-card h3 { font-size: 14px; line-height: 1.2; min-height: 0; margin: 4px 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-card .adventure-enter { min-height: 48px; margin: 4px 6px 6px; }
+}
+
+@media (orientation: portrait) and (max-width: 640px) {
+  html[data-kids68="1"] .modal.modal[data-game-library] { padding: 14px 10px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] > .modal-subtitle { margin: 2px 0 8px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-emblem { aspect-ratio: 1.7; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-category { display: none; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-card h3 { font-size: 14px; line-height: 1.2; min-height: 2.4em; margin: 4px 6px 0; }
+  html[data-kids68="1"] .modal.modal[data-game-library] .adventure-game-card .adventure-enter { min-height: 48px; margin: 4px 5px 5px; padding: 0 8px; }
+}
+
+/* Snowboard: environments, start and the four arrows. */
+html[data-kids68="1"] .alpine-runner-themes button { min-height: 48px; }
+/* landscape: the six environments in one row, so "גלישה" stays whole on the screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-kids68="1"] .alpine-runner-themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+html[data-kids68="1"] .alpine-runner-start.primary-button { min-height: 52px; }
+html[data-kids68="1"] .alpine-runner-input button { min-width: 56px; min-height: 56px; }
+html[data-kids68="1"] .al-theme { min-height: 56px; }
+
+/* 3. The smallest labels the audit found (9-11 px). */
+html[data-kids68="1"] .modal.modal .adventure-game-category { font-size: 13px; }
+html[data-kids68="1"] .modal.modal > .modal-subtitle { font-size: 14px; }
+html[data-kids68="1"] .sound-toggle span { font-size: 13px; }

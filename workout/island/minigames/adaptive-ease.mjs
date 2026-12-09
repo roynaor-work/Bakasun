@@ -9,9 +9,9 @@
  * The older `adaptiveEase(step, results)` in kids-level.mjs (three wins, floor 0) was never wired and stays unused: this is the one wiring.
  * `?kidsLevel` is independent: kids-level changes the config once at load, and this module scales the value that results from it,
  * per attempt, on a copy. Rewards, results, stars and records always use the original balance. */
-import {createAdaptiveDifficulty} from '../design/adaptive-difficulty-v1/storage.mjs?v=island-v2-20261107-42';
+import {createAdaptiveDifficulty} from '../design/adaptive-difficulty-v1/storage.mjs?v=island-v2-20261107-43';
 // v25.18: with ?kidsPrivacy=1 the start level turns adaptiveEase on unless the address names it (kids-privacy.mjs levelSearch).
-import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-42';
+import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-43';
 
 export const ADAPTIVE_FLAG='adaptiveEase';
 /** On only with `?adaptiveEase=1` (the last value wins); off without an address (Node tests, headless tools). */

@@ -1,0 +1,322 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel kid-hoops-club-layout",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "ליגת העיר בכדורסל",
+      "count": 3,
+      "cut": 0,
+      "font": 23,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "כל השלבים פתוחים. בוחרים שלב ומשחקים.",
+      "count": 6,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "גלי העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "strong"
+    },
+    {
+      "text": "מול",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "hoops-start-vs",
+      "tag": "span"
+    },
+    {
+      "text": "כוכבי הלילה",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "strong"
+    },
+    {
+      "text": "מחזור 1: בבית מול כוכבי הלילה",
+      "count": 5,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "hoops-start-line",
+      "tag": "p"
+    },
+    {
+      "text": "מקום 1 מתוך 8 בטבלה",
+      "count": 3,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "hoops-start-place",
+      "tag": "p"
+    },
+    {
+      "text": "ניהול הקבוצה",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "summary"
+    },
+    {
+      "text": "למשחק הבא",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": "hoops-play-next",
+      "className": "primary-button hoops-start-play",
+      "tag": "button"
+    },
+    {
+      "text": "חזרה למשחק",
+      "count": 2,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": "game-home-back",
+      "className": "adventure-back",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        139,
+        31.3,
+        56,
+        56
+      ],
+      "visible": [
+        139,
+        31.3,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        201,
+        31.3,
+        58,
+        58
+      ],
+      "visible": [
+        201,
+        31.3,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        255,
+        31.3,
+        65.1,
+        48
+      ],
+      "visible": [
+        255,
+        31.3,
+        65.1,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ניהול הקבוצה",
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "summary",
+      "rect": [
+        150,
+        232.7,
+        544,
+        48
+      ],
+      "visible": [
+        150,
+        232.7,
+        544,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "למשחק הבא",
+      "id": "",
+      "action": "hoops-play-next",
+      "className": "primary-button hoops-start-play",
+      "tag": "button",
+      "rect": [
+        441.1,
+        300.7,
+        106.3,
+        48
+      ],
+      "visible": [
+        441.1,
+        300.7,
+        106.3,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "חזרה למשחק",
+      "id": "",
+      "action": "game-home-back",
+      "className": "adventure-back",
+      "tag": "button",
+      "rect": [
+        296.7,
+        300.7,
+        136.4,
+        48
+      ],
+      "visible": [
+        296.7,
+        300.7,
+        136.4,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "stageMap": "streetSlam"
+  }
+}
