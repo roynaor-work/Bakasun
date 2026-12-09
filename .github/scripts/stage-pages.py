@@ -37,7 +37,7 @@ UNWIRED_DESIGN = set("""
     soccer-fx-v1 soccer-pitch-v1 torpedo-sub-v1 tennis-callouts-v1 racing-audio-v6 racing-tracks-v3
     workout-camera-exercises-v1 alpine-runner-themes-v2 ui-icons-v2 tennis-motion-v2 tennis-motion-v3
     hoops-stop-clips-v1 asset-diet-v1 credits-screen-v1 node24-test-fix-v1 offline-resilience-v1
-    sports-audio-v1 sports-arena-art-v1
+    sports-audio-v1 sports-arena-art-v1 kids-6-8-audit-v1 licence-replacements-v1
 """.split())
 REVIEW_DESIGN = ("-audit-v1", "-patches-v1")
 # Licence and attribution notes travel with the files they cover.

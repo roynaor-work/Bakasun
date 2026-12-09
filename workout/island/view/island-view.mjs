@@ -1,31 +1,31 @@
 import * as T from '../vendor/three.module.js';
-import {CityDepthView} from './city-depth.mjs?v=island-v2-20261107-42';
-import { Environment, GROUND, primitive, material } from './environment.mjs?v=island-v2-20261107-42';
-import { Avatar } from './avatar.mjs?v=island-v2-20261107-42';
-import { Citizens } from './city-citizens.mjs?v=island-v2-20261107-42';
-import {cityLighting} from './city-lighting.mjs?v=island-v2-20261107-42';
-import {CityOcclusion} from './city-occlusion.mjs?v=island-v2-20261107-42';
-import { createBuilding, disposeBuilding } from './buildings.mjs?v=island-v2-20261107-42';
-import {CityModels,cityModelsEnabled,carSpec,CITY_CARS} from './city-models.mjs?v=island-v2-20261107-42';
-import { levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-42';
-import { LocalModels } from './local-models.mjs?v=island-v2-20261107-42';
-import {MeshyPilot} from './meshy-pilot.mjs?v=island-v2-20261107-42';
-import {cityPaths} from '../engine/paths.mjs?v=island-v2-20261107-42';
-import {shoreDirection} from '../engine/placement-help.mjs?v=island-v2-20261107-42';
-import {pathMesh,beachDetails,disposePath} from './city-life.mjs?v=island-v2-20261107-42';
-import {batchMeshes} from './batch.mjs?v=island-v2-20261107-42';
-import {IslandRoadBatch} from './ultra-island-roads.mjs?v=island-v2-20261107-42';
-import {CityStreets} from './city-streets.mjs?v=island-v2-20261107-42';
-import {CityTraffic} from './city-traffic.mjs?v=island-v2-20261107-42';
-import {CityOverlay} from './city-overlay.mjs?v=island-v2-20261107-42';
-import {CityGrowth} from './city-growth.mjs?v=island-v2-20261107-42';
-import {planningFrame} from './planning-frame.mjs?v=island-v2-20261107-42';
-import {CitySites} from './city-sites.mjs?v=island-v2-20261107-42';
-import {ReadyPlotsView} from './ready-plots.mjs?v=island-v2-20261107-42';
-import {streetFacing} from '../engine/city-sites.mjs?v=island-v2-20261107-42';
-import {cityRoadNetwork,citySidewalkPoint} from './city-traffic-model.mjs?v=island-v2-20261107-42';
-import {walkingRoute,cityCenter} from './city-navigation.mjs?v=island-v2-20261107-42';
-import {isLowQuality,qualityOverride} from '../ui/device-tier.mjs?v=island-v2-20261107-42';
+import {CityDepthView} from './city-depth.mjs?v=island-v2-20261107-43';
+import { Environment, GROUND, primitive, material } from './environment.mjs?v=island-v2-20261107-43';
+import { Avatar } from './avatar.mjs?v=island-v2-20261107-43';
+import { Citizens } from './city-citizens.mjs?v=island-v2-20261107-43';
+import {cityLighting} from './city-lighting.mjs?v=island-v2-20261107-43';
+import {CityOcclusion} from './city-occlusion.mjs?v=island-v2-20261107-43';
+import { createBuilding, disposeBuilding } from './buildings.mjs?v=island-v2-20261107-43';
+import {CityModels,cityModelsEnabled,carSpec,CITY_CARS} from './city-models.mjs?v=island-v2-20261107-43';
+import { levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-43';
+import { LocalModels } from './local-models.mjs?v=island-v2-20261107-43';
+import {MeshyPilot} from './meshy-pilot.mjs?v=island-v2-20261107-43';
+import {cityPaths} from '../engine/paths.mjs?v=island-v2-20261107-43';
+import {shoreDirection} from '../engine/placement-help.mjs?v=island-v2-20261107-43';
+import {pathMesh,beachDetails,disposePath} from './city-life.mjs?v=island-v2-20261107-43';
+import {batchMeshes} from './batch.mjs?v=island-v2-20261107-43';
+import {IslandRoadBatch} from './ultra-island-roads.mjs?v=island-v2-20261107-43';
+import {CityStreets} from './city-streets.mjs?v=island-v2-20261107-43';
+import {CityTraffic} from './city-traffic.mjs?v=island-v2-20261107-43';
+import {CityOverlay} from './city-overlay.mjs?v=island-v2-20261107-43';
+import {CityGrowth} from './city-growth.mjs?v=island-v2-20261107-43';
+import {planningFrame} from './planning-frame.mjs?v=island-v2-20261107-43';
+import {CitySites} from './city-sites.mjs?v=island-v2-20261107-43';
+import {ReadyPlotsView} from './ready-plots.mjs?v=island-v2-20261107-43';
+import {streetFacing} from '../engine/city-sites.mjs?v=island-v2-20261107-43';
+import {cityRoadNetwork,citySidewalkPoint} from './city-traffic-model.mjs?v=island-v2-20261107-43';
+import {walkingRoute,cityCenter} from './city-navigation.mjs?v=island-v2-20261107-43';
+import {isLowQuality,qualityOverride} from '../ui/device-tier.mjs?v=island-v2-20261107-43';
 /** ?autoQuality=1 without a fixed ?renderQ= tier (the same rule as design/phone-perf-v1/auto-quality.mjs, read before its import). */
 const autoQualityRequested=(search=globalThis.location?.search||'')=>{const q=new URLSearchParams(search);return q.get('autoQuality')==='1'&&!['1','low','mid','high'].includes(q.get('renderQ')?.trim().toLowerCase());};
 
@@ -71,7 +71,7 @@ export class IslandView {
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas);this.handlers={};this.bindEvents();this.resize();this.last=performance.now();this.samples=[];this.animate=this.animate.bind(this);this.frame=requestAnimationFrame(this.animate);
     // v25.15 ?autoQuality=1 (Codex design/phone-perf-v1, off by default; ?renderQ=1|low|mid|high wins): the drawing resolution follows the
     // frame times (1 / 0.85 / 0.72 of the view's own ratio, floor 0.75). Loaded only with the flag; a failed load keeps the regular path.
-    if(autoQualityRequested())import('./auto-quality.mjs?v=island-v2-20261107-42').then(m=>{if(this.disposed||!this.renderer)return;this.autoQuality=m.attachRendererQuality({renderer:this.renderer,afterResize:()=>{if(this.paused)this.renderWorld();}});}).catch(()=>{});
+    if(autoQualityRequested())import('./auto-quality.mjs?v=island-v2-20261107-43').then(m=>{if(this.disposed||!this.renderer)return;this.autoQuality=m.attachRendererQuality({renderer:this.renderer,afterResize:()=>{if(this.paused)this.renderWorld();}});}).catch(()=>{});
   }
   definition(id) {const registered=this.data.registry?.buildings?.get(id);if(registered)return registered;const b=this.data.buildings;return b instanceof Map?b.get(id):Array.isArray(b)?b.find(r=>r.id===id):b?.[id];}
   createContactShadows(){

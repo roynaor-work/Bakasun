@@ -1,8 +1,8 @@
-import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-42';
-import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-42';
-import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-42';
-import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-42';
-import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-42';
+import {adventureRenderer} from '../presentation/surfaces.mjs?v=island-v2-20261107-43';
+import {createUltraSoccerStadium} from './ultra-soccer-stadium.mjs?v=island-v2-20261107-43';
+import {createUltraSoccerEffects} from './ultra-soccer-effects.mjs?v=island-v2-20261107-43';
+import {createSoccerLighting} from './soccer-lighting.mjs?v=island-v2-20261107-43';
+import {soccerCrowd} from './soccer-crowd.mjs?v=island-v2-20261107-43';
 import {createSoccerSurround} from './soccer-surround.mjs';
 import {soccerV8Enabled} from './soccer-v8.mjs';
 import {loadStadium as loadV8Stadium} from './soccer-v8-stadium.mjs';
@@ -18,39 +18,39 @@ import {soccerShowEnabled,soccerShowConfig} from './soccer-show.mjs';
 import {createSoccerShowView} from './soccer-show-view.mjs';
 import {selectedSoccerKit} from './soccer-design-screens.mjs';
 import {kitsV1Enabled,kitsV1Colors} from './kits-v1.mjs';
-import {kitsV2Enabled,kitsRoute as kitsRouteFor,matchKits,kitColorsV2} from './kits-v2.mjs?v=island-v2-20261107-42';
+import {kitsV2Enabled,kitsRoute as kitsRouteFor,matchKits,kitColorsV2} from './kits-v2.mjs?v=island-v2-20261107-43';
 import {smoothFramesEnabled,createCameraPacer,pacingCutKey} from './frame-pacing-wire.mjs';
 import {cameraDirectorEnabled,createDirectorCamera} from './camera-director-wire.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-42';
+import {cloneSoccerRig,playerSoccerClip} from './soccer-rig.mjs?v=island-v2-20261107-43';
 import {soccerV7FullDetail,SOCCER_V7_FULL_DETAIL,withSoccerV7Kits} from './soccer-v7.mjs';
-import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-42';
-import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-42';
-import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-42';
-import {passDestination} from './soccer.mjs?v=island-v2-20261107-42';
-import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-42';
-import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-42';
+import {nearDetailPlayers,playerAnimation,passReceiver,passLanding,soccerCamera,projectSoccerPoint,slideWeight,crossArc,createQualityMonitor,soccerElevationDegrees} from './soccer-presentation.mjs?v=island-v2-20261107-43';
+import {shotHeight,safeShotAim} from './soccer-shot.mjs?v=island-v2-20261107-43';
+import {holdSoccerBall} from './soccer-poses.mjs?v=island-v2-20261107-43';
+import {passDestination} from './soccer.mjs?v=island-v2-20261107-43';
+import {setupAthletes} from './soccer-athlete.mjs?v=island-v2-20261107-43';
+import {createAthleteMotion,athleteLook,ATHLETE_BONES,loadSoccerRestartMotion,compileAthleteRestartClips} from './soccer-athlete-motion.mjs?v=island-v2-20261107-43';
 import {soccerRestartBallAttachment,alignSoccerRestartStrike,SOCCER_RESTART_SEQUENCES} from './soccer-restart-motion.mjs';
 import {restartAimPreview} from './soccer-restarts.mjs';
 // v25.0 (soccer-r250.mjs): the dotted flight and the target of the child's aimed free kick and corner; screen <-> grass for taps on the pitch.
 import {soccerAimGuide} from './soccer-r250.mjs';
-import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-42';
-import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-42';
+import {createAthleteBody} from './soccer-athlete-body.mjs?v=island-v2-20261107-43';
+import {soccerMarkingRects,penaltyArcAngles,soccerGlitchVersion} from './soccer-v23.mjs?v=island-v2-20261107-43';
 // v24 (13/11): Codex pitch kit, effects, 3D fans (each behind its own switch, see soccer-v24.mjs)
-import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-42';
-import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-42';
-import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-42';
+import {soccerV24Flags,soccerCrowdSeats,soccerCrowdCardRank,soccerCrowdHiddenCards,SOCCER_CROWD_BUDGET,SOCCER_CROWD_FULL} from './soccer-v24.mjs?v=island-v2-20261107-43';
+import {createSoccerPitchKit,hideV8KitParts} from './soccer-v24-pitch.mjs?v=island-v2-20261107-43';
+import {createSoccerFxV1} from './soccer-v24-fx.mjs?v=island-v2-20261107-43';
 // v24.1 (14/11): the referee on the pitch (`?soccerReferee=0` = none), full match only
-import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-42';
-import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-42';
-import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-42';
+import {createSoccerReferee} from './soccer-referee.mjs?v=island-v2-20261107-43';
+import {soccerRefereeEnabled} from './soccer-r241.mjs?v=island-v2-20261107-43';
+import {createSoccerCrowd3d,soccerCrowdLimit} from './soccer-v24-crowd.mjs?v=island-v2-20261107-43';
 import {crowdPlacements,LEVELS as V8_LEVELS,TIERS as V8_TIERS} from './soccer-v8-layout.mjs';
 // Soccer full (14/11): the 11 against 11 broadcast camera and the distance LOD / off-camera culling of the 22 bodies (`?soccerFull=0` = none of it).
-import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-42';
+import {soccerFullCamera,soccerFullLodLevel} from './soccer-full.mjs?v=island-v2-20261107-43';
 import {readablePlayersEnabled,readableOutlinePlan,createPlayerOutlines} from './readable-players.mjs';
 import {renderQualityFlag,sportsAntialias,wireSportsRenderQuality,soccerSurfaces} from './render-quality-wire.mjs';
 // v25.15 `?soccerFraming=2` (Codex design/soccer-framing-v2, the release-37 delivery; off by default): the near framing camera with ball and goal cues
-import {createFramingPresentation,soccerFramingV2Enabled} from './soccer-framing-v2.mjs?v=island-v2-20261107-42';
+import {createFramingPresentation,soccerFramingV2Enabled} from './soccer-framing-v2.mjs?v=island-v2-20261107-43';
 const FX_REPLACED=new Set(['confetti','landing-dust']);
 const hypot2=(x,z)=>Math.sqrt(x*x+z*z); // Math.hypot is a non-inlined builtin that boxes its result on every call
 

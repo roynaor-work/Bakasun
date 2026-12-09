@@ -1,0 +1,307 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "מרוץ סנובורד",
+      "count": 2,
+      "cut": 0,
+      "font": 23,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "בוחרים משחק, משחקים וחוזרים לעיר.",
+      "count": 5,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "החליקו ימינה או שמאלה כדי לעבור לנתיב הסמוך.",
+      "count": 8,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "החליקו למעלה כדי לקפוץ מעל גדר נמוכה ולמטה כדי לעבור מתחת לקורה. במחשב השתמשו בחצים.",
+      "count": 15,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "אספו מטבעות ובונוסים בדרך. הגלישה נמשכת עד פגיעה ללא מגן. הגיעו ליעד המרחק כדי לפתוח את השלב הבא.",
+      "count": 18,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "בזמן הגלישה יש רק ציורים ומספרים: סרגל הוא המרחק במטרים, מטבע הוא המטבעות, כוכב הוא הניקוד. מגן, מגנט ומטבע כפול מופיעים עם השניות שנשארו להם.",
+      "count": 25,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "quiet-help-line",
+      "tag": "p"
+    },
+    {
+      "text": "לשחק",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "game-understood",
+      "className": "primary-button",
+      "tag": "button"
+    },
+    {
+      "text": "🔊 לשמוע הוראות",
+      "count": 2,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": "game-help-again",
+      "className": "secondary-button",
+      "tag": "button"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        41,
+        100.8,
+        56,
+        56
+      ],
+      "visible": [
+        41,
+        100.8,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        97,
+        100.8,
+        58,
+        58
+      ],
+      "visible": [
+        97,
+        100.8,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        312.8,
+        82.8,
+        60.2,
+        44
+      ],
+      "visible": [
+        312.8,
+        82.8,
+        60.2,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "לשחק",
+      "id": "",
+      "action": "game-understood",
+      "className": "primary-button",
+      "tag": "button",
+      "rect": [
+        288.7,
+        687.2,
+        68.3,
+        56
+      ],
+      "visible": [
+        288.7,
+        687.2,
+        68.3,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "🔊 לשמוע הוראות",
+      "id": "",
+      "action": "game-help-again",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        153.6,
+        692.2,
+        135.1,
+        44
+      ],
+      "visible": [
+        153.6,
+        692.2,
+        135.1,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "איך משחקים",
+      "id": "",
+      "action": "howto-replay",
+      "className": "secondary-button howto-replay",
+      "tag": "button",
+      "rect": [
+        89.6,
+        672.2,
+        64,
+        56
+      ],
+      "visible": [
+        89.6,
+        672.2,
+        64,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "",
+        "className": null,
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nקל · יעד 150 מ׳",
+        "className": "secondary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "intro": "alpineRush"
+  }
+}

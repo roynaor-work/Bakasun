@@ -4,7 +4,7 @@
  * the age lives only in the address. Age 7: larger action buttons (x1.18), drag threshold 24 -> 16 px, smaller stick dead
  * zone, wider basketball green release window and pass buffer, longer soccer kick/pass buffer, a bounded lean of a close
  * drive toward the rim (8 deg) and of a near-miss manual shot toward the inside of the same post (13 deg). */
-import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-42';
+import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-43';
 const ageStrength = age => (12 - age) / 5;
 const radians = degrees => degrees * Math.PI / 180;
 
@@ -134,7 +134,7 @@ export function mountTouchCue(root, profile) {
   if (doc.head.querySelector('[data-kids-touch-style]')) return;
   const link = doc.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('./kids-controls.css?v=island-v2-20261107-42', import.meta.url).href;
+  link.href = new URL('./kids-controls.css?v=island-v2-20261107-43', import.meta.url).href;
   link.dataset.kidsTouchStyle = '';
   doc.head.append(link);
 }

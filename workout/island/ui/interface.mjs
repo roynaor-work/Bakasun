@@ -1,15 +1,15 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-42';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-42';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-42';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-42';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-42';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-42';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-42';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-42';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-42';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-42';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-42';
-import {kidsPrivacyOn,START_LEVELS,LEARNING_AGE,readStartLevel,saveStartLevel,fullReset} from '../kids-privacy.mjs?v=island-v2-20261107-42';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-43';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-43';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-43';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-43';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-43';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-43';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-43';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-43';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-43';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-43';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-43';
+import {kidsPrivacyOn,START_LEVELS,LEARNING_AGE,readStartLevel,saveStartLevel,fullReset} from '../kids-privacy.mjs?v=island-v2-20261107-43';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -70,9 +70,9 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-42';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-43';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
-import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-42';
+import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-43';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);

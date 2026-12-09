@@ -9,14 +9,14 @@ export function creditsEnabled(search=globalThis.location?.search||''){
 }
 const language=()=>(globalThis.document?.documentElement?.lang||'he').toLowerCase().startsWith('en')?'en':'he';
 let entriesPromise=null;
-const loadEntries=()=>entriesPromise||=fetch(new URL('../data/credits.json?v=island-v2-20261107-42',import.meta.url).href)
+const loadEntries=()=>entriesPromise||=fetch(new URL('../data/credits.json?v=island-v2-20261107-43',import.meta.url).href)
   .then(r=>{if(!r.ok)throw new Error('credits');return r.json();}).catch(error=>{entriesPromise=null;throw error;});
 // The style is awaited (load or error) so the first open does not show the screen unstyled.
 let stylePromise=null;
 function ensureStyle(doc){
   if(stylePromise)return stylePromise;
   const css=doc.createElement('link');css.rel='stylesheet';css.dataset.islandCredits='';
-  css.href=new URL('./credits/credits.css?v=island-v2-20261107-42',import.meta.url).href;
+  css.href=new URL('./credits/credits.css?v=island-v2-20261107-43',import.meta.url).href;
   stylePromise=new Promise(resolve=>{css.onload=css.onerror=()=>resolve();setTimeout(resolve,3000);});
   doc.head.append(css);
   return stylePromise;
@@ -28,7 +28,7 @@ export function addCreditsEntry(modal,controls,{search,label='תודות ורי�
   entry.onclick=async()=>{
     let entries;
     try{entries=await loadEntries();}catch{return;}
-    const {renderCredits}=await import('./credits/credits.mjs?v=island-v2-20261107-42');
+    const {renderCredits}=await import('./credits/credits.mjs?v=island-v2-20261107-43');
     await ensureStyle(doc);
     if(modal.querySelector('.island-credits')||!modal.isConnected)return; // a second tap while loading, or the window was closed
     const hidden=[...modal.children].filter(node=>!node.hidden&&!node.classList.contains('modal-close'));

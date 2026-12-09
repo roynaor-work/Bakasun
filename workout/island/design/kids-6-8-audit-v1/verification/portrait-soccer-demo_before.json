@@ -1,0 +1,135 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "howto-overlay",
+    "tag": "div"
+  },
+  "words": [],
+  "targets": [
+    {
+      "label": "ריצה אל הכדור",
+      "id": "",
+      "action": "howto-next",
+      "className": "howto-frame",
+      "tag": "button",
+      "rect": [
+        15.6,
+        284.1,
+        358.8,
+        201.8
+      ],
+      "visible": [
+        15.6,
+        284.1,
+        358.8,
+        201.8
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "דילוג",
+      "id": "",
+      "action": "howto-skip",
+      "className": "howto-skip",
+      "tag": "button",
+      "rect": [
+        181,
+        495,
+        78.1,
+        65.8
+      ],
+      "visible": [
+        181,
+        495,
+        78.1,
+        65.8
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "משחק 1",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "🔊 לשמוע הוראות",
+        "className": "secondary-button",
+        "purpose": "audio"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": "soccer-move",
+  "screenData": {
+    "howto": "gate",
+    "howtoCount": "2",
+    "demo": "soccer-move"
+  }
+}

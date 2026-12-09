@@ -1,4 +1,4 @@
-import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-42';
+import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-43';
 /** Replace this adapter with licensed recordings without changing station UI. */
 // privacy-fixes-patches-v1: only voices installed on the device read aloud; ?privacy=v246 restores network voices for one visit.
 const legacyFlag=()=>{try{const search=globalThis.location?.search||'';return new URLSearchParams(search).get('privacy')==='v246'&&!kidsPrivacyOn(search);/* v25.18: ?kidsPrivacy=1 keeps device voices only */}catch{return false;}};

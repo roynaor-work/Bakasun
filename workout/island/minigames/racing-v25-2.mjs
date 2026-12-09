@@ -10,7 +10,7 @@
 //                       chip says "💨 רוח גבית" and only shows in the race at speed; the hint is not drawn while the start lights count
 //  ?racingContact=old   the contact of two cars is one 2.55 m circle, so a rival right behind the player's car at the start stood with its nose inside it. Default:
 //                       the player's car and a car in its lane keep a car's length nose to tail (createRacing config noseTail; racing-physics.mjs)
-import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-42';
+import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-43';
 const read=search=>{try{return new URLSearchParams(search??globalThis.location?.search??'');}catch{return new URLSearchParams('');}};
 export function racingV252Flags(search){
  const q=read(search),old=k=>q.get(k)==='old';

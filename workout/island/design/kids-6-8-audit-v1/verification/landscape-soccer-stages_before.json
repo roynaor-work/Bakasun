@@ -1,0 +1,314 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "ליגת העיר",
+      "count": 2,
+      "cut": 0,
+      "font": 25,
+      "id": "modal-title",
+      "action": null,
+      "className": "",
+      "tag": "h2"
+    },
+    {
+      "text": "כל השלבים פתוחים. בוחרים שלב ומשחקים.",
+      "count": 6,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "modal-subtitle",
+      "tag": "p"
+    },
+    {
+      "text": "צליל",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "span"
+    },
+    {
+      "text": "כוכבים שנאספו: 0",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "אני",
+      "count": 1,
+      "cut": 0,
+      "font": 18,
+      "id": "",
+      "action": null,
+      "className": "soccer-card-name",
+      "tag": "h3"
+    },
+    {
+      "text": "כוח",
+      "count": 1,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dt"
+    },
+    {
+      "text": "מהירות",
+      "count": 1,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dt"
+    },
+    {
+      "text": "דיוק",
+      "count": 1,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dt"
+    },
+    {
+      "text": "סיבולת",
+      "count": 1,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dt"
+    },
+    {
+      "text": "הגנה",
+      "count": 1,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dt"
+    },
+    {
+      "text": "★ כוכבים לאימון: 0",
+      "count": 2,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "soccer-wallet",
+      "tag": "p"
+    }
+  ],
+  "otherText": [
+    {
+      "text": "50",
+      "font": 42,
+      "id": "",
+      "action": null,
+      "className": "soccer-overall",
+      "tag": "strong"
+    },
+    {
+      "text": "#9",
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "soccer-shirt-number",
+      "tag": "span"
+    },
+    {
+      "text": "61",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    },
+    {
+      "text": "52",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    },
+    {
+      "text": "47",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    },
+    {
+      "text": "50",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    },
+    {
+      "text": "40",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        137,
+        39,
+        56,
+        56
+      ],
+      "visible": [
+        137,
+        39,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        185,
+        39,
+        66,
+        58
+      ],
+      "visible": [
+        185,
+        39,
+        66,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כיבוי צליל",
+      "id": "",
+      "action": "game-sound",
+      "className": "secondary-button sound-toggle",
+      "tag": "button",
+      "rect": [
+        672.8,
+        19,
+        60.2,
+        44
+      ],
+      "visible": [
+        672.8,
+        19,
+        60.2,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "stageMap": "soccer"
+  }
+}

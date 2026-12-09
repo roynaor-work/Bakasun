@@ -15,7 +15,7 @@ export const HOWTO_LOOPS=2;
 export const HOWTO_LOOP_SECONDS=4.5;
 const param=(name,search)=>{try{return new URLSearchParams(search).get(name);}catch{return null;}};
 export function howToOn(search=globalThis.location?.search||''){const v=param('howTo',search);if(v==='0')return false;if(v==='1')return true;return HOWTO_DEFAULT_ON;}
-export const howToUrl=(id,base=import.meta.url)=>new URL(`../assets/how-to-v1/${id}.svg?v=island-v2-20261107-42`,base).href;
+export const howToUrl=(id,base=import.meta.url)=>new URL(`../assets/how-to-v1/${id}.svg?v=island-v2-20261107-43`,base).href;
 const entry=(gameId,league)=>{const g=HOWTO_GAMES[gameId];if(!g)return null;return league?g.variants?.league||null:g;};
 export const howToKey=(gameId,stage,{league=false}={})=>`${gameId}${league?':league':''}:${Number(stage)||1}`;
 /** Demo ids for this stage (empty when the stage brings nothing new). */

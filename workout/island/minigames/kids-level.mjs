@@ -3,7 +3,7 @@
  * (the games' own balance records), applied once to the decoded config before the sessions and the result validators share it.
  * `?kidsLevel=0` leaves every value exactly as it was.
  * Pure: no DOM, no storage. */
-import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-42'; // v25.18: ?kidsPrivacy=1 easy start = kidsLevelV2=1; without it the same string
+import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-43'; // v25.18: ?kidsPrivacy=1 easy start = kidsLevelV2=1; without it the same string
 export const KIDS_FLAG='kidsLevel';
 export function kidsLevelEnabled(search=globalThis.location?.search||''){try{return new URLSearchParams(search).get(KIDS_FLAG)!=='0';}catch{return true;}}
 const round=(v,d=3)=>+Number(v).toFixed(d);

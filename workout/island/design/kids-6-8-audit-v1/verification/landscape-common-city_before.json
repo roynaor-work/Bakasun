@@ -1,0 +1,423 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "",
+    "tag": "body"
+  },
+  "words": [
+    {
+      "text": "משימות",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "toggle-tasks",
+      "className": "hud-tasks-toggle",
+      "tag": "button"
+    },
+    {
+      "text": "שלום, ראש העיר. נבנה חמישה דברים והעיר תהיה שלכם",
+      "count": 9,
+      "cut": 0,
+      "font": 12,
+      "id": "toast",
+      "action": null,
+      "className": "visible",
+      "tag": "div"
+    },
+    {
+      "text": "מפה",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "city-map",
+      "className": "city-map-button",
+      "tag": "button"
+    },
+    {
+      "text": "לטיול",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": "city-tour",
+      "className": "city-map-button",
+      "tag": "button"
+    },
+    {
+      "text": "בנייה",
+      "count": 1,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "toggle-build",
+      "className": "dock-handle",
+      "tag": "button"
+    },
+    {
+      "text": "משחקים",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "strong"
+    },
+    {
+      "text": "ההתקדמות שלי",
+      "count": 2,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "strong"
+    },
+    {
+      "text": "אימון",
+      "count": 1,
+      "cut": 0,
+      "font": 14,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "strong"
+    }
+  ],
+  "targets": [
+    {
+      "label": "מפת העיר. גרירה או חצים לתנועה, פלוס ומינוס לזום.",
+      "id": "world",
+      "action": null,
+      "className": "",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "העיר שלנו · 1,201 מטבעות",
+      "id": "",
+      "action": "toggle-city",
+      "className": "status-strip",
+      "tag": "button",
+      "rect": [
+        599.6,
+        8,
+        82,
+        44
+      ],
+      "visible": [
+        599.6,
+        8,
+        82,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "🏛️ משימות",
+      "id": "",
+      "action": "toggle-tasks",
+      "className": "hud-tasks-toggle",
+      "tag": "button",
+      "rect": [
+        506,
+        8,
+        85.6,
+        44
+      ],
+      "visible": [
+        506,
+        8,
+        85.6,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מרכז העיר",
+      "id": "",
+      "action": "home",
+      "className": "home-button hud-icon-button",
+      "tag": "button",
+      "rect": [
+        120,
+        8,
+        44,
+        44
+      ],
+      "visible": [
+        120,
+        8,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "עוד פעולות",
+      "id": "",
+      "action": "toggle-more",
+      "className": "hud-icon-button",
+      "tag": "button",
+      "rect": [
+        68,
+        8,
+        44,
+        44
+      ],
+      "visible": [
+        68,
+        8,
+        44,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מפה",
+      "id": "",
+      "action": "city-map",
+      "className": "city-map-button",
+      "tag": "button",
+      "rect": [
+        90,
+        59,
+        74,
+        44
+      ],
+      "visible": [
+        90,
+        59,
+        74,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "לטיול",
+      "id": "",
+      "action": "city-tour",
+      "className": "city-map-button",
+      "tag": "button",
+      "rect": [
+        8,
+        59,
+        74,
+        44
+      ],
+      "visible": [
+        8,
+        59,
+        74,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "התקרבות",
+      "id": "",
+      "action": "city-zoom-in",
+      "className": "city-map-button",
+      "tag": "button",
+      "rect": [
+        118,
+        111,
+        46,
+        44.4
+      ],
+      "visible": [
+        118,
+        111,
+        46,
+        44.4
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "התרחקות",
+      "id": "",
+      "action": "city-zoom-out",
+      "className": "city-map-button",
+      "tag": "button",
+      "rect": [
+        64,
+        111,
+        46,
+        44.4
+      ],
+      "visible": [
+        64,
+        111,
+        46,
+        44.4
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "בנייה",
+      "id": "",
+      "action": "toggle-build",
+      "className": "dock-handle",
+      "tag": "button",
+      "rect": [
+        760,
+        258,
+        76,
+        44
+      ],
+      "visible": [
+        760,
+        258,
+        76,
+        44
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "משחקים",
+      "id": "",
+      "action": "quick-games",
+      "className": "city-quick-button",
+      "tag": "button",
+      "rect": [
+        488.3,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "visible": [
+        488.3,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ההתקדמות שלי",
+      "id": "",
+      "action": "quick-scores",
+      "className": "city-quick-button",
+      "tag": "button",
+      "rect": [
+        363.7,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "visible": [
+        363.7,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "אימון",
+      "id": "",
+      "action": "quick-training",
+      "className": "city-quick-button",
+      "tag": "button",
+      "rect": [
+        239,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "visible": [
+        239,
+        321.9,
+        116.7,
+        53.1
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {}
+}

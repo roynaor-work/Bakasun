@@ -1,6 +1,6 @@
-import { soccerHalfSeconds } from '../../../minigames/soccer-full.mjs?v=island-v2-20261107-42';
-import { getRacingStage } from '../../../minigames/racing-tracks.mjs?v=island-v2-20261107-42';
-import { leagueIds } from '../../../minigames/racing-league-result.mjs?v=island-v2-20261107-42';
+import { soccerHalfSeconds } from '../../../minigames/soccer-full.mjs?v=island-v2-20261107-43';
+import { getRacingStage } from '../../../minigames/racing-tracks.mjs?v=island-v2-20261107-43';
+import { leagueIds } from '../../../minigames/racing-league-result.mjs?v=island-v2-20261107-43';
 
 /** Valid outcomes delivered to the real engine's finish callback after the session is running. */
 export function outcome(id, ctx) {

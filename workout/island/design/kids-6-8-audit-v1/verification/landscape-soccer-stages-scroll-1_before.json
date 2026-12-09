@@ -1,0 +1,490 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "★ כוכבים לאימון: 0",
+      "count": 2,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "soccer-wallet",
+      "tag": "p"
+    },
+    {
+      "text": "ליגה ג׳",
+      "count": 2,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "ליגה ב׳",
+      "count": 2,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "ליגה א׳",
+      "count": 2,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "משחק 1",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "משחק 2",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "משחק 3",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "משחק 4",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "משחק 5",
+      "count": 1,
+      "cut": 0,
+      "font": 15,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "אימון שחקן",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "soccer-training",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "כַּרְטִיסֵי הַקְּבוּצוֹת",
+      "count": 2,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": "soccer-rosters",
+      "className": "secondary-button",
+      "tag": "button"
+    },
+    {
+      "text": "כוכבים לפתיחת הציוד: 6 · ציוד ברמה 2 ללא תשלום",
+      "count": 7,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    },
+    {
+      "text": "כוכבים לפתיחת הציוד: 18 · ציוד ברמה 3 ללא תשלום",
+      "count": 7,
+      "cut": 0,
+      "font": 13,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "p"
+    }
+  ],
+  "otherText": [
+    {
+      "text": "40",
+      "font": 17,
+      "id": "",
+      "action": null,
+      "className": "",
+      "tag": "dd"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        137,
+        35,
+        56,
+        56
+      ],
+      "visible": [
+        137,
+        35,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        185,
+        35,
+        66,
+        58
+      ],
+      "visible": [
+        185,
+        35,
+        66,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ליגה ג׳",
+      "id": "",
+      "action": "soccer-league-chip",
+      "className": "secondary-button soccer-league-chip",
+      "tag": "button",
+      "rect": [
+        525,
+        85.9,
+        190,
+        48
+      ],
+      "visible": [
+        525,
+        85.9,
+        190,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ליגה ב׳",
+      "id": "",
+      "action": "soccer-league-chip",
+      "className": "secondary-button soccer-league-chip",
+      "tag": "button",
+      "rect": [
+        327,
+        85.9,
+        190,
+        48
+      ],
+      "visible": [
+        327,
+        85.9,
+        190,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "ליגה א׳",
+      "id": "",
+      "action": "soccer-league-chip",
+      "className": "secondary-button soccer-league-chip",
+      "tag": "button",
+      "rect": [
+        129,
+        85.9,
+        190,
+        48
+      ],
+      "visible": [
+        129,
+        85.9,
+        190,
+        48
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 1 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        605,
+        145.9,
+        110,
+        85
+      ],
+      "visible": [
+        605,
+        145.9,
+        110,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 2 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        486,
+        145.9,
+        110,
+        85
+      ],
+      "visible": [
+        486,
+        145.9,
+        110,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 3 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        367,
+        145.9,
+        110,
+        85
+      ],
+      "visible": [
+        367,
+        145.9,
+        110,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 4 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        248,
+        145.9,
+        110,
+        85
+      ],
+      "visible": [
+        248,
+        145.9,
+        110,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 5 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        129,
+        145.9,
+        110,
+        85
+      ],
+      "visible": [
+        129,
+        145.9,
+        110,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "אימון שחקן",
+      "id": "",
+      "action": "soccer-training",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        625.5,
+        246.9,
+        89.5,
+        56
+      ],
+      "visible": [
+        625.5,
+        246.9,
+        89.5,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "כַּרְטִיסֵי הַקְּבוּצוֹת",
+      "id": "",
+      "action": "soccer-rosters",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        510.2,
+        246.9,
+        115.3,
+        56
+      ],
+      "visible": [
+        510.2,
+        246.9,
+        115.3,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "★ כוכבים לאימון: 0",
+        "className": "soccer-wallet",
+        "gesture": "swipe"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "stageMap": "soccer"
+  }
+}

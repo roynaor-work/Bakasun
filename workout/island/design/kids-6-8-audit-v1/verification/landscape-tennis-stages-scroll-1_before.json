@@ -1,0 +1,466 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "שלב 1",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "כדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 2",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "פינות החוף · זזים לרוחב ומכוונים לצד הפנוי",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 3",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "קשת ראשונה · קוראים כדור גבוה וחוזרים לעומק",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 4",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "נגיעה ליד הרשת · מתקרבים למכה קצרה וחוזרים לעמדה",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 5",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "קצב המועדון · שומרים עמדה ומחליפים קצב מול לחץ",
+      "count": 8,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 6",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "רצף יציב · בונים רצף ומחזירים עמוק בסבלנות",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 7",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "פותחים זווית · זזים לרוחב ומכוונים לצד הפנוי",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    },
+    {
+      "text": "שלב 8",
+      "count": 1,
+      "cut": 0,
+      "font": 16,
+      "id": "",
+      "action": null,
+      "className": "ik-stage-label",
+      "tag": "span"
+    },
+    {
+      "text": "מעל הדקלים · קוראים כדור גבוה וחוזרים לעומק",
+      "count": 7,
+      "cut": 0,
+      "font": 12,
+      "id": "",
+      "action": null,
+      "className": "stage-feature",
+      "tag": "small"
+    }
+  ],
+  "targets": [
+    {
+      "label": "סגירה",
+      "id": "",
+      "action": "close-modal",
+      "className": "round-button modal-close",
+      "tag": "button",
+      "rect": [
+        165,
+        33,
+        56,
+        56
+      ],
+      "visible": [
+        165,
+        33,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "להוסיף למסך הבית",
+      "id": "",
+      "action": "shell-install",
+      "className": "secondary-button shell-icon",
+      "tag": "button",
+      "rect": [
+        221,
+        33,
+        58,
+        58
+      ],
+      "visible": [
+        221,
+        33,
+        58,
+        58
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 1 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        427,
+        10.1,
+        260,
+        85
+      ],
+      "visible": [
+        427,
+        10.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 2 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        157,
+        10.1,
+        260,
+        85
+      ],
+      "visible": [
+        157,
+        10.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 3 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        427,
+        105.1,
+        260,
+        85
+      ],
+      "visible": [
+        427,
+        105.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 4 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        157,
+        105.1,
+        260,
+        85
+      ],
+      "visible": [
+        157,
+        105.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 5 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        427,
+        200.1,
+        260,
+        85
+      ],
+      "visible": [
+        427,
+        200.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 6 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        157,
+        200.1,
+        260,
+        85
+      ],
+      "visible": [
+        157,
+        200.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 7 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        427,
+        295.1,
+        260,
+        85
+      ],
+      "visible": [
+        427,
+        295.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "שלב 8 · 0 מתוך 3 כוכבים",
+      "id": "",
+      "action": "stage-play",
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        157,
+        295.1,
+        260,
+        85
+      ],
+      "visible": [
+        157,
+        295.1,
+        260,
+        85
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nכדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+        "className": "secondary-button",
+        "gesture": "swipe"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "stageMap": "tennis"
+  }
+}

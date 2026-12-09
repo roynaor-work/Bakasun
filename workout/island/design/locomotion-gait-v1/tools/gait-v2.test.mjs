@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import * as T from '../../../vendor/three.module.js?v=island-v2-20261107-36';
-import { createDistanceClock, createGaitLayer, createSoccerGaitClock, gaitEnabled, gaitFoot, hoopsPlanPlayer, stepLength } from './gait-v2.mjs?v=island-v2-20261107-42';
+import { createDistanceClock, createGaitLayer, createSoccerGaitClock, gaitEnabled, gaitFoot, hoopsPlanPlayer, stepLength } from './gait-v2.mjs?v=island-v2-20261107-43';
 import { instrument, propose, patchedFiles } from './patch.mjs';
 
 test('same travelled distance gives the same phase for both sampling frequencies', () => {

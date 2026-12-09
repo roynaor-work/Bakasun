@@ -175,7 +175,7 @@ test('copy: Hebrew strings for the new screens, no exclamation marks, no Arabic'
 test('release: offline shell, public paths, version', async () => {
   const manifest = JSON.parse(await read('offline-manifest.json'));
   assert.ok(manifest.shell.includes('kids-privacy.mjs'));
-  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-42');
+  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-43');
   let listed;
   try { listed = execFileSync('python3', [path.join(repo, '.github/scripts/stage-pages.py'), '--list'], {cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}); }
   catch { return; }

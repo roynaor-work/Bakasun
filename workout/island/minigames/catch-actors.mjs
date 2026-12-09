@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.module.js';
 import {clone as cloneSkinned} from '../vendor/SkeletonUtils.js';
-import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-42';
-import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-42';
+import {gaitEnabled as groundV2On} from './gait-v2.mjs?v=island-v2-20261107-43';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-43';
 
 /** The officer and the thief come from the island's existing rigged adults
  * (assets/models/adult-woman-rigged-512.glb and adult-man-rigged-512.glb).

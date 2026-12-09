@@ -1,0 +1,135 @@
+pattern	state	family	evidence	condition
+assets/models/city/(?:01-|04-|05-|07-|09-|19-|20-|21-|22-|25-|28-|29-|30-|31-|32-|33-|34-|35-|39-|40-|47-|50-|51-|52-).*	default	Meshy בעיר	view/city-models.mjs:10-27,56-57; view/island-view.mjs:53-63,104-105; view/city-traffic.mjs:12-14	בניין לפי מבנה ושלב, או כלי רכב ברשת הרחובות
+assets/models/city/(?:lod/)?49-fire-truck\.glb	inactive	Meshy בעיר	view/city-models.mjs:15-23; minigames/fire-truck.mjs:36-39; data/config.json:4953	רשום ב־CITY_FILES; נקודת הטעינה בכיבוי אש מפנה ל־fire-truck-512.glb
+assets/models/city/lod/(?:01-|04-|05-|07-|09-|13-|14-|15-|16-|19-|20-|21-|22-|25-|28-|29-|30-|31-|32-|33-|34-|35-|38-|39-|40-|41-|42-|44-|45-|53-|55-|palm-tree-lod).*	flag	Meshy בעיר	ui/city-preview.mjs:7-11,82-92; view/city-preview-props.mjs:6-16	תצוגת cityPreview ומעבר ל־LOD בה; אין בחבילת slim
+assets/models/city/(?:13-|14-|15-|16-|38-|41-|42-|44-|45-|53-|55-).*	flag	Meshy בעיר	ui/city-preview.mjs:7-11,92; view/city-preview-props.mjs:6-16	cityPreview=full או half; אין בחבילת slim
+assets/models/city/.*	inactive	Meshy בעיר	view/city-models.mjs:10-27; view/city-preview-props.mjs:6-16	קובץ קטלוג או LOD ללא קריאה מזוהה מהמיפויים הפעילים
+assets/game-catch/models/.*	default	Meshy במרדף	data/config.json:13670; minigames/catch-view6.mjs:72,83-94	נטענים יחד עם פתיחת המבט התלת־ממדי, גם אם פריט אינו מוצג באותו שלב
+assets/fire-v7/models/crew-nozzle\.glb	default	Meshy בכיבוי אש	minigames/fire-v7.mjs:26-29,189-190; minigames/fire-view.mjs:198-202,246-266	הכבאי של מסלול החוץ; אם הכוח הגרפי זמין
+assets/fire-v23/(?:crew-[0-4]|victory-crew)\.webp	default	Meshy בכיבוי אש	minigames/fire-bonus.mjs:14; minigames/fire-v23-assets.mjs:36-48; minigames/fire-bonus-session.mjs:20,42; ui/fire-bonus-ui.mjs:39-46	מסלול מטרות הבונוס, כאשר הוא זמין בהתקדמות הילד
+assets/models/firefighter-rigged-512\.glb	fallback	Meshy בכיבוי אש	minigames/fire-v24-scene.mjs:158-190; minigames/fire-view.mjs:180-202	גיבוי לאנימציות החילוץ בפנים ולצוות v7 בחוץ
+assets/models/fire-truck-512\.glb	default	Meshy בכיבוי אש	data/config.json:4953; minigames/fire-view.mjs:224,235,245-262; minigames/fire-truck.mjs:36-39	דגם הרכב שנבחר כברירת מחדל למסלול החוץ
+assets/racing-v7/cars/.*	default	Car Concept במרוצים	data/config.json:10249-10252; minigames/racing-v7.mjs:13-29; minigames/racing-v7-assets.mjs:14-25	כל רמות הפירוט שבשימוש מתבקשות מראש, לפני בחירת הרכב הנראה
+assets/racing/sport-coupe(?:-low)?\.glb	fallback	Car Concept במרוצים	minigames/racing-view.mjs:158-172,219-225	גיבוי אוטומטי לכשל חבילת v7, או racingV7=0 באתר; בקשת גיבוי תחמיץ ב־slim
+assets/models/car-a-512\.glb	fallback	כלי רכב עירוניים קודמים	view/island-view.mjs:59-63; view/local-models.mjs:20-21; minigames/racing-view.mjs:221	גיבוי אוטומטי אם דגם העיר או קופה הגיבוי נכשלו; cityModels=0 באתר
+assets/models/boat-patrol-512\.glb	fallback	Meshy בספינות	data/config.json:7576; minigames/naval-view.mjs:146-161,191-194	גיבוי Naval v7 או navalV7=0 באתר; slim משמיט את הקובץ
+assets/models/(?:enemy-gunboat-512|enemy-ship-b-512|boss-ship-512|boss)\.glb	fallback	ספינות קודמות	minigames/naval-view.mjs:146-194,241; data/config.json:7207,7588	גיבויי ספינות בתצורה קודמת; לא כל הגופים נחוצים לכל משחק או שלב
+design/characters/skier\.glb	fallback	דגמי סקי קודמים	minigames/alpine-character.mjs:303-341	אחרי כשל alpine-v7 ואז skier3; קובץ Mixamo המזוהה בוודאות הוא נתיב P1 נפרד
+design/skier3/skier\.glb	fallback	דגמי סקי קודמים	minigames/alpine-character.mjs:248,303-341; minigames/alpine-v7.mjs:25-31	אחרי כשל alpine-v7 או alpineV7=0 באתר
+assets/athlete/athlete\.glb	fallback	CMU וגוף MakeHuman קודם	minigames/soccer-design-character.mjs:700-725,768-777; minigames/hoops-athlete.mjs:103-116	אחרי כשל בגוף המשותף או athleteBodyV22=0 באתר; כולל 13 קליפים מוטמעים
+assets/athlete/textures/.*	fallback	CMU וגוף MakeHuman קודם	assets/athlete/athlete.glb images[].uri; assets/athlete/provenance.json:11-52; minigames/soccer-design-character.mjs:700-705; minigames/hoops-athlete.mjs:116	עשר תמונות חיצוניות שמוצהרות ב־GLB ונדרשות לגוף הגיבוי. כולן חסרות ב־slim
+assets/hoops-v241/referee/referee\.glb	default	שופט MakeHuman בכדורסל	minigames/hoops-view.mjs:118-125; minigames/hoops-referee.mjs:15,67-75	נטען לצד המשחק התלת־ממדי; hoopsReferee=0 מכבה באתר
+assets/models/hoops-.*	fallback	דגמי MakeHuman קודמים בכדורסל	minigames/hoops-players.mjs:21-44,59-67; minigames/hoops-players-v1.mjs:69-93; data/config.json:12719-12730	מסלול v4 או v3 לאחר כשל בדגמים העדכניים; 4 גופי v3 מחוץ ל־slim
+assets/hoops-v7/.*	fallback	דגמי MakeHuman קודמים בכדורסל	minigames/hoops-players.mjs:21-44; data/config.json:12791-12797	גיבוי לשרשרת הדמויות של כדורסל
+assets/athlete-body-v3/.*	flag	גוף ושיער הכדורגל והכדורסל	minigames/athlete-body-v3.mjs:28-30,51-65; minigames/kits-v1.mjs:58	athleteV3=1; חלקי שיער משמשים גם בנתיב kitsV1=1
+assets/athlete-body-v22/models/.*	fallback	גוף ושיער הכדורגל והכדורסל	minigames/soccer-design-character.mjs:715-726; minigames/hoops-athlete.mjs:103-116	מסלול v22 אחרי כשל גוף v2 או כיבוי v2 באתר
+assets/athlete-body-v22/(?:hair/.*|textures/athlete-atlas\.png)	default	גוף ושיער הכדורגל והכדורסל	minigames/athlete-body-v2.mjs:10,17-54; minigames/hoops-body-v2.mjs:7-14,30-45; minigames/athlete-body-v22.mjs:24	גופי v2 מפנים למרקם ולשיער המשותף
+assets/soccer-v24/body/.*	default	גוף ושיער הכדורגל והכדורסל	minigames/soccer-design-character.mjs:715-729; minigames/athlete-body-v2.mjs:17-54	גוף כדורגל v2
+assets/soccer-v11/.*	flag	תנועה בכדורגל ובכדורסל	minigames/soccer-codex-motion.mjs:94-95; minigames/soccer-design-character.mjs:675-678	soccerKeeperV11=1
+assets/soccer-v(?:7|8|9|10|12)/clips\.json	default	תנועה בכדורגל ובכדורסל	minigames/soccer-design-character.mjs:667-678; minigames/soccer-codex-motion.mjs:7-10,54-55,114-115	ספריות תנועה נטענות בנתיב הגוף הפעיל, ללא תלות בשאלה אם כל קליפ ינוגן
+assets/soccer-v24/clips/.*	default	תנועה בכדורגל ובכדורסל	minigames/soccer-design-character.mjs:686-692	קליפי v13 מופעלים כברירת מחדל
+assets/soccer-v241/clips/.*	default	תנועה בכדורגל ובכדורסל	minigames/soccer-design-character.mjs:689-692; minigames/soccer-r241.mjs	ארבע שכבות תנועה תלויות בדגלי כיבוי
+assets/soccer-v(?:5|7)/.*\.glb	fallback	דגמי כדורגל קודמים	minigames/soccer-design-character.mjs:659-664,740-782	דגמים קודמים אחרי כשל או בחירה דרך soccerChars
+design/characters2/(?:goalkeeper|soccer-player)\.glb	fallback	דגמי כדורגל קודמים	minigames/soccer-design-character.mjs:650-656,764-786	v4 כשגוף ברירת המחדל וניסיון v7 אינם זמינים
+design/characters2/.*\.glb	inactive	דגמי כדורגל קודמים	minigames/hoops-players.mjs:71-78; data/config.json:12714-12717; minigames/alpine-character.mjs:303-341	הנתיבים הפעילים פונים ל־hoops-player-v2-lod ולרוכבי סקי אחרים. אין הפניה מדויקת במסלולי הריצה
+assets/hoops-tall/motion-v12\.json	default	תנועה בכדורגל ובכדורסל	minigames/hoops-athlete.mjs:90-99	ספריית v12 של גוף הכדורסל
+assets/hoops-tall/.*	fallback	דגמי MakeHuman קודמים בכדורסל	minigames/hoops-athlete.mjs:94-97; minigames/hoops-players.mjs:24-36	motion.json וגופי tall במסלולי גיבוי
+assets/hoops-v8/motion\.json	default	תנועה בכדורגל ובכדורסל	data/config.json:12771-12776; minigames/hoops-v8-motion.mjs:16-19,64; minigames/hoops-athlete.mjs:134	קובץ האנימציה של v8 מתבקש גם במסלול גוף משותף
+design/motion2/hoops/.*	flag	תנועה בכדורגל ובכדורסל	minigames/hoops-players.mjs:20-22,71-78	מסלול הגופים הישן hoopsCharacters=2 או characterVersion=2 בתצורה
+design/(?:motion/soccer\.json|motion2/soccer/.*)	default	תנועה בכדורגל ובכדורסל	minigames/soccer-restart-motion.mjs:7-19; minigames/soccer-design-character.mjs:726	ספריות חידוש משחק ותנועה
+design/motion2/soccer\.json	inactive	תנועה בכדורגל ובכדורסל	minigames/soccer-restart-motion.mjs:7-19	הטעינה פונה לתת־התיקייה soccer
+design/(?:motion/alpine\.json|motion2/alpine/.*)	fallback	דגמי סקי קודמים	minigames/alpine-character.mjs:303-341	גיבוי מסלול סקי ישן
+design/motion/hoops\.json	fallback	תנועה בכדורגל ובכדורסל	minigames/hoops-view.mjs:129-136; minigames/hoops-players.mjs:21-44	מסלול שחקני כדורסל קודם
+design/soccer-v7/.*	inactive	תנועה בכדורגל ובכדורסל	minigames/soccer-v7.mjs:8-18; .github/scripts/stage-pages.py:28	קובץ מקור; המשחק פונה לעותק תחת assets
+assets/alpine-v7/.*	default	רוכבי סקי	minigames/alpine-character.mjs:307-315,467-495; data/config.json:12853-12866	רוכב v7 לפי רמת איכות ומרחק
+assets/alpine-runner/runner/characters/.*	default	רוכבי סקי	minigames/alpine-runner-view.mjs:8-10,107-124	רוכב סקי אינסופי
+assets/alpine-runner/.*	default	נוף ומכשולי סקי	minigames/alpine-runner-view.mjs:107-124,237	טעינת תשתית סקי אינסופי לפני שכבת themes-v2
+assets/alpine-rush/qa-.*/.*	inactive	תוצרי ביקורת ובדיקות	.github/scripts/stage-pages.py:67-81; minigames/alpine-view.mjs:35	צילומי מסך מתיקיות QA שנכנסים לסינון הרחב של Pages
+assets/logic-puzzles-v1/.*	flag	חידות, אלבום וארון	app.mjs:76-81	logicPuzzles=1
+assets/avatar-wardrobe-v1/.*	flag	חידות, אלבום וארון	app.mjs:137; ui/wardrobe.mjs:14	wardrobe=1
+assets/sticker-album-v1/.*	flag	חידות, אלבום וארון	app.mjs:135; ui/sticker-album.mjs:7-11	stickerAlbum=1
+assets/game-transitions-v1/.*	flag	פתיחים ומעברים	app.mjs:118-119	gameTransitions=1
+assets/boot/.*	default	פתיחים ומעברים	index.html:39; ui/boot-splash-start.mjs:3-4	וידאו פתיחה
+assets/how-to-v1/.*	default	ממשק והדרכה	ui/how-to.mjs:13-29,79; ui/activity.mjs:402-421	הדגמה במעבר ראשון לשלב או בבקשת צפייה חוזרת
+assets/progress-board-v1/.*	default	ממשק והדרכה	app.mjs:139-145; assets/progress-board-v1/src/view.mjs:24-35,173-195	הישגים, מסך התקדמות ורכיבי תוצאה
+assets/ultra-hub/.*	default	ממשק והדרכה	ui/adventure-emblems.mjs:23; ui/activity.mjs	שערי משחק בתפריט ההרפתקאות
+assets/icons/shell-share\.svg	default	ממשק והדרכה	ui/game-shell.mjs:52-58,93-107	תמונת עזרה להתקנה כשהממשק מציע התקנת PWA. נדרשת רק אם מסלול ההתקנה מופיע, למשל באתר
+design/ui-kit-v2/.*	default	ממשק והדרכה	index.html:25; ui/ui-kit-bridge.css:2,28-33; ui/ui-kit.mjs:5	סגנונות ורכיבים במצבי ממשק שונים
+design/screens/kits/soccer/.*	default	ממשק והדרכה	ui/soccer-card.mjs:3-5; minigames/soccer-design-screens.mjs:33-45,48-65	תמונות קטנות בתוך בחירת מדים, בטעינה עצלה כשמוצגות; מחוץ ל־slim
+design/screens/(?:intro/(?:alpine|hoops)\.svg|kits/hoops/.*)	default	ממשק והדרכה	minigames/alpine-screen.mjs:13; minigames/hoops-screens.mjs:7	מסכי כניסה ובחירה לפי המשחק
+design/screens/intro/soccer\.svg	default	ממשק והדרכה	ui/soccer-card.mjs:3-5; minigames/soccer-design-screens.mjs:48-59	הכותרת של בית הכדורגל פונה לקובץ שמחוץ ל־slim
+design/screens/(?:awards/.*|ui/(?:player-card|result-frame)\.svg)	inactive	ממשק והדרכה	minigames/soccer-design-screens.mjs:31-65; minigames/hoops-screens.mjs:5-30; ui/activity.mjs	קובצי אמנות ותיקים, ללא צרכן פעיל שאותר
+design/screens/.*	review	ממשק והדרכה	minigames/alpine-screen.mjs; minigames/hoops-screens.mjs; minigames/soccer-design-screens.mjs	רכיבי תוצאה, עיטורים ומסכים שהמסלול המדויק שלהם לא אומת
+assets/catch-v7/models/.*	default	אביזרי מרדף	minigames/catch-view6.mjs:89-94; minigames/catch-props7.mjs:8-12,156-159	נכסי שיפוע, אביזרים, תנועה וכלי רכב במסלול המרדף
+assets/game-catch/audio/.*	default	שמע מרדף וחלל	minigames/catch-audio.mjs:44-62	שתי הסירנות מוקדמות בהקמה כשהמכשיר בוחר OGG, גם כשצליל אחר מושמע
+assets/catch-v(?:7|8)/audio/.*	default	שמע מרדף וחלל	minigames/catch-audio.mjs:13-49; minigames/catch-audio8.mjs:35-49; minigames/catch-session6.mjs	בדרך כלל OGG; מעבר לקידוד החלופי לפי התאימות או כשל הפענוח
+assets/alien-v13/.*	default	דגמי חלל	minigames/alien-view.mjs:50-66; minigames/alien-v13.mjs:12-16	מסלול ספינה v13 כשמערכת הוולקן פעילה; בקשה חסרה ב־slim
+assets/defense-v7/.*	default	דגמי חלל	minigames/alien-view.mjs:34-47; minigames/alien-v7.mjs:11-26	חבילת שחקן ואויבים 3D
+assets/models/(?:alien-.*|ship-player)\.glb	fallback	דגמי חלל	minigames/alien-view.mjs:34-47	דגמי יירוט קודמים אחרי כשל חבילת ההגנה
+assets/alien-look-v1/.*	default	אפקטים ורקעים	minigames/alien-look.mjs:13-18,31	רקע ברירת מחדל
+assets/alien-v(?:24|25)/.*\.(?:png|webp)	default	אפקטים ורקעים	minigames/alien-v24-draw.mjs:8-12; minigames/alien-v25-draw.mjs:10-18	תמונות של שכבות נשק ומילוי לפי המסלול
+assets/alien-v24/overheat\.ogg	fallback	שמע מרדף וחלל	minigames/alien-session.mjs:84-91; minigames/alien-v24-audio.mjs:11-16	נתיב צליל התחממות של v24
+assets/alien-v(?:24|25)/.*\.(?:ogg|mp3)	default	שמע מרדף וחלל	minigames/alien-session.mjs:84-91; minigames/alien-v25-audio.mjs:12-14; minigames/alien-v24-audio.mjs:11-16	לפי פעולת נשק וזמינות קידוד
+assets/fire-levels-v1/.*	default	חילוץ, רחוב ואש	minigames/fire-levels-v1.mjs:3-5; minigames/fire-v24-flow.mjs:42-44; minigames/fire-v24-scene.mjs:167-168	מסלול החילוץ לפי שלב
+assets/fire-v23/.*	default	חילוץ, רחוב ואש	minigames/fire-bonus.mjs:14; minigames/fire-v23-assets.mjs:36-48; minigames/fire-bonus-session.mjs:42; minigames/fire-v24-scene.mjs:20-25	מערכי תמונות הבונוס ותצוגות חילוץ
+assets/fire-v24/.*	default	חילוץ, רחוב ואש	minigames/fire-v24-scene.mjs:20-25; minigames/fire-v24-flow.mjs:42-44	חדר ודמות לפי תוכנית שלב
+assets/fire-v7/models/engine-pumper\.glb	fallback	חילוץ, רחוב ואש	minigames/fire-view.mjs:246-266	מסלול pumper אם מסלול Meshy נכשל או נבחר מסלול קודם
+assets/fire-v7/.*	default	חילוץ, רחוב ואש	minigames/fire-v7.mjs:20,63-79,189-250; minigames/fire-view.mjs:198-202,246-266; minigames/ultra-fire-effects.mjs:120	מופע עיר, דמויות רקע ואפקט לפי שלב
+assets/naval-v7/.*	default	ספינות וים	minigames/naval-view.mjs:191-194,241; minigames/naval-v7.mjs:13-22,34	גופי הספינות ומפות לפי צד ומערך
+assets/game-naval/fx/.*	default	ספינות וים	minigames/naval-v24-hud.mjs:17-20; minigames/naval-visual-atlases.mjs	אפקטים ימיים לפי מצב
+assets/game-naval/audio/.*	default	שמע ספורט וספינות	minigames/naval-v24-audio.mjs:1-17; minigames/naval.mjs	נטענים במסלול תת־ימי
+assets/audio/g6d/.*	default	שמע ספורט וספינות	minigames/naval.mjs:15; minigames/g6d-audio.mjs:8	טבלת צלילי ספינות; מחוץ ל־slim
+assets/tennis-callouts-rec/.*	fallback	שמע ספורט וספינות	minigames/tennis-callouts.mjs:112-122; minigames/g4e-audio.mjs:34-35	אם אין קול מילולי זמין; tennisVoiceRec=1 משנה קדימות
+assets/(?:tennis-callouts-v2|tennis-crowd-rec|audio/g4e)/.*	default	שמע ספורט וספינות	minigames/g4e-audio.mjs:25-35; minigames/tennis-callouts.mjs:112-122; data/config.json:11535-11552	שמע טניס לפי קידוד, אות והתנהגות
+assets/tennis-v7/.*	default	מגרשים וקהל	data/config.json:12086; minigames/tennis-view.mjs:34; minigames/tennis-v7-venue.mjs	מגרש לפי משטח, הצוות והקהל
+assets/hoops-v8/arena/.*	default	מגרשים וקהל	minigames/hoops-view.mjs:69-84; minigames/hoops-v8-venue.mjs:146-158	אולם v8, מרקמים ורמות פירוט
+design/(?:baked|hoops-v5)/.*	fallback	מגרשים וקהל	minigames/hoops-view.mjs:69-84; minigames/hoops-models.mjs:126-133	אם אולם v8 אינו זמין או נבחר דגל חזרה
+design/hoops/lod-v4/hoops-v4-arena-lod\.glb	fallback	מגרשים וקהל	minigames/hoops-view.mjs:81-84	מסלול אולם ישן
+design/hoops/(?:lod|lod-v4)/.*	fallback	דגמי MakeHuman קודמים בכדורסל	minigames/hoops-players.mjs:21-44,55-78; data/config.json:12725-12728	מסלולי v4, v3 ו־v2
+assets/textures/hoops-crowd\.webp	fallback	מגרשים וקהל	minigames/hoops-view.mjs:103; data/config.json:12731	קהל שטוח אם אין לקהל המגרש תלת־ממד
+assets/soccer-v24/crowd/runtime/lod[12]/fan-(?:01|03|05|07|09|11)\.glb	default	מגרשים וקהל	minigames/soccer-v24.mjs:196-197; minigames/soccer-v24-crowd.mjs:26-37; minigames/soccer-view.mjs:185-188	שש דמויות בשתי רמות פירוט בברירת התקציב
+assets/soccer-v24/crowd/.*	flag	מגרשים וקהל	minigames/soccer-v24.mjs:17,196-197; minigames/soccer-v24-crowd.mjs:26-37	soccerCrowd3d=full
+assets/soccer-v24/pitch/.*	default	מגרשים וקהל	minigames/soccer-v24-pitch.mjs:84; minigames/soccer-view.mjs:220-234	חבילת המגרש של v24
+assets/soccer-v24/fx/audio/.*	default	שמע ספורט וספינות	minigames/soccer-design-audio.mjs:7-19,161; minigames/soccer-v24.mjs:166	צלילי בעיטה, רשת ומגע
+assets/soccer-v24/fx/.*	default	אפקטים ורקעים	minigames/soccer-v24-fx.mjs; minigames/soccer-view.mjs:220-234	רצועות אפקט לפי פעולה
+assets/soccer-v241/audio/.*	default	שמע ספורט וספינות	minigames/soccer-design-audio.mjs:4-12; minigames/soccer-r241.mjs:208	שריקות לפי אירוע
+assets/soccer-v8/.*	default	מגרשים וקהל	minigames/soccer-view.mjs:181-205; minigames/soccer-v8-stadium.mjs:83-101	אצטדיון ערב ומרקמיו לפי איכות
+assets/soccer-v4/.*	default	מגרשים וקהל	minigames/ultra-soccer-stadium.mjs:129; minigames/soccer-view.mjs:181-205	נכסי אצטדיון הבסיס מוקמים לפני החלפת המראה
+assets/soccer-v6/.*	default	מגרשים וקהל	minigames/soccer-design-scene.mjs:9-10,101-104; minigames/soccer-view.mjs:181-205	שער v6 מבוקש בהכנת הסצנה; שער v24 יכול להחליף אותו בתצוגה
+design/athlete-lod-v1/textures/.*	inactive	גוף ושיער הכדורגל והכדורסל	minigames/soccer-full-lod.mjs:123-140	הטמעת מספר על הגב מוחלפת בפתרון shader
+design/athlete-lod-v1/.*	default	גוף ושיער הכדורגל והכדורסל	minigames/soccer-full-lod.mjs:123-140; minigames/soccer-design-character.mjs:860	כשנדרש הרכב מלא
+assets/hoops-polish-v1/.*	default	שמע ספורט וספינות	minigames/hoops-polish-audio.mjs:8-24; minigames/hoops-audio.mjs	מוקדם לפי קידוד; עוצמה לפי המשוב
+design/audio/soccer/ambience-loop\.ogg	default	שמע ספורט וספינות	minigames/soccer-design-audio.mjs:56-72	הפריט יורד עם כל שמע הכדורגל. soccerBed=1 נדרש להשמעה רציפה בלבד
+design/audio/basketball/ambience-loop\.ogg	default	שמע ספורט וספינות	minigames/hoops-audio.mjs:35-38,46-49,90-116	יורד עם חבילת הכדורסל, הלולאה הרציפה כבויה
+design/audio/.*	default	שמע ספורט וספינות	minigames/soccer-design-audio.mjs:63-74; minigames/hoops-audio.mjs:35-49; minigames/alpine-design-audio.mjs:91-105	חבילות השמע מכינות את הקבצים מתוך mix.json לפי המשחק; בסקי ההכנה דורשת מקור HTTP או HTTPS
+assets/racing-audio-v3/shift-light-beep\..*	flag	שמע מרוצים	minigames/racing-audio.mjs:85,141; minigames/racing-samples.mjs:20-26	racingShiftBeep=1
+assets/racing-audio-v[346]/.*	default	שמע מרוצים	minigames/racing-audio.mjs:85; minigames/racing-samples.mjs:20-35,63; minigames/racing-v24-7.mjs:14-18	מוקדם לפי ערכות פעילות; OGG או MP3 לפי מקודד
+assets/racing-rec/.*	default	שמע מרוצים	minigames/racing-v24-5.mjs:17-24; minigames/racing-samples.mjs:58-62; minigames/racing-audio.mjs:85	שמע רכב על הגריד ובעקיפה לפי התמיכה בקידוד
+assets/racing-(?:broadcast-v1|crash-fx-v1|formula|league-v1|pit-seq-v2)/.*	default	מסלול, טקסים ורכב מרוצים	minigames/racing-broadcast-art.mjs:7; minigames/racing-crash-assets.mjs:5; minigames/racing-view.mjs:198; minigames/racing-pit-seq.mjs:28; ui/racing-league-art.mjs:5	נכסים לפי מירוץ, שלב, פיט או ליגה
+design/racing-environment-v2/.*	default	מסלול, טקסים ורכב מרוצים	minigames/racing-env-v2.mjs:7; minigames/racing-view.mjs	נכסי סביבת המסלול
+design/racing-tracks-v2/.*	default	מסלול, טקסים ורכב מרוצים	minigames/racing-tracks.mjs:101-106	קובץ תצורת מסלולים
+design/(?:alpine-track|alpine-v5|alpine-world)/.*	default	נוף ומכשולי סקי	minigames/alpine-design-world.mjs:65-131; minigames/alpine-env.mjs:7-12; minigames/alpine-league-theme.mjs:12-14	לפי מסלול, רוחב מסך ונושא עיצוב
+design/environment/backgrounds/ski-.*	default	נוף ומכשולי סקי	minigames/alpine-design-world.mjs:131	רקעים לפי כיוון המסך
+design/environment/textures/snow\.webp	default	נוף ומכשולי סקי	minigames/alpine-design-world.mjs:131	חומר שלג
+design/models/(?:fence|fir-[abc]|rock|ski-slope|slalom-gate)\.glb	default	נוף ומכשולי סקי	minigames/alpine-design-world.mjs:108-131; minigames/alpine-league-theme.mjs:12	סביבת סקי על פי המסלול
+design/models/soccer-(?:goal|ball)\.glb	default	מגרשים וקהל	minigames/soccer-design-scene.mjs:6,101-104	הכנת השער והכדור מתבצעת גם כשהאצטדיון החדש פעיל
+design/(?:models2/soccer-stadium\.glb|environment/backgrounds/stadium-.*|environment/textures/(?:grass-mown|crowd-dots)\.webp)	fallback	מגרשים וקהל	minigames/soccer-design-scene.mjs:101-104; minigames/soccer-view.mjs:196-222	רקע ואצטדיון כשמסלול v8 אינו זמין
+design/(?:models2?/basketball-.*|environment/textures/(?:parquet|stand-concrete)\.webp)	fallback	מגרשים וקהל	minigames/hoops-view.mjs:69-84; minigames/hoops-models.mjs:126-134	אולם קודם אחרי כשל v8 ו־v5 או לפי רמת איכות
+design/(?:models2?|environment)/.*	review	מגרשים וקהל	minigames/hoops-models.mjs:126-133; minigames/soccer-design-scene.mjs:232	נכסי מגרש ומרקמים עם מסלולים חופפים בחלק מהגרסאות
+design/vfx/.*	default	אפקטים ורקעים	minigames/alpine-vfx.mjs:3; minigames/hoops-vfx.mjs:54-73; minigames/soccer-design-vfx.mjs:4	קובצי אטלס במסלולי אפקט ספורט
+assets/textures/naval-waternormals\.jpg	default	תלויות, גופנים ורישיונות	minigames/naval-environment.mjs:103; view/ultra-island-water.mjs:51	תוספת Three.js לשימוש במים; לטפל בהודעת MIT
+assets/textures/.*	default	נוף עיר ומרקמים	view/coastal-surfaces.mjs:9; view/street-surfaces.mjs:33	מרקמים במשטחים תלת־ממדיים
+assets/kid-full\.glb	default	דמויות עיר וילד	view/avatar.mjs:5; minigames/tennis-view.mjs:16; minigames/soccer-view.mjs:226	מודל ילד באי ובמשחקים
+assets/models/adult-(?:man|woman)-rigged-512\.glb	default	דמויות עיר וילד	minigames/catch-view6.mjs:87-94	דמויות המרדף
+assets/models/adult-(?:man|woman)-512\.glb	default	דמויות עיר וילד	view/city-citizens.mjs:6-7; data/config.json:12079	מודל תושב או דמות מגרש בהתאם לכניסה
+assets/models/palm-tree-512\.glb	default	נוף עיר ומרקמים	view/city-streets.mjs:10,111; minigames/racing-view.mjs:223	דקל רחוב בעיר
+assets/models/(?:fire-station|hospital|house-a|hydrant|shop-corner|apartment-block|cafe)-512\.glb	fallback	נוף עיר ומרקמים	view/city-models.mjs:45-57; view/local-models.mjs:20-21; minigames/fire-view.mjs:180-202,248-252; data/config.json:5145-5170	גיבוי למבנה או האש לאחר כשל טעינה, לפי תוצאת v7 ולפי המיפוי
+assets/ultra-fire/.*	fallback	נוף עיר ומרקמים	minigames/racing-view.mjs:219-224; minigames/ultra-fire-scenery.mjs:4	צמחיית מירוץ בגיבוי לפי נושא; מסלול אש ישן דורש אימות נוסף
+(?:learning/interface\.mjs|minigames/(?:naval-controls|naval-visual-atlases|tennis-session|tennis-ui)\.mjs|ui/game-shell\.mjs)#.*	review	ממשק והדרכה	learning/interface.mjs; minigames/naval-controls.mjs; minigames/naval-visual-atlases.mjs; minigames/tennis-session.mjs; minigames/tennis-ui.mjs; ui/game-shell.mjs	רשומה מאגדת כמה ציורים או URI בקובץ נושא; אין בקשה עצמאית
+minigames/kid-hoops-pass-demo\.mjs#.*	flag	ממשק והדרכה	minigames/kid-hoops-pass-demo.mjs; minigames/hoops-session.mjs	הדגמת שליטה במצב הילדים; לבדוק עם kidsControls=1
+vendor/GLTFLoader\.js#.*	review	תלויות, גופנים ורישיונות	vendor/GLTFLoader.js	תוכן מוטמע, בדיקת רישיון כחלק מהספרייה
+vendor/LICENSE\.three	notice	תלויות, גופנים ורישיונות	store/scripts/build-web.mjs:69-82	מסמך זכויות בהפצה
+minigames/.+-draco-worker\.mjs	default	תלויות, גופנים ורישיונות	minigames/alpine-draco.mjs; minigames/hoops-draco.mjs; minigames/soccer-design-loader.mjs; minigames/tennis-draco.mjs	מופעל בפענוח GLB דחוס, כאשר WebAssembly זמין
+(?:vendor/.+\.(?:js|wasm)|minigames/boar-island/.*|view/skeleton-utils\.mjs|minigames/naval-water\.mjs)	default	תלויות, גופנים ורישיונות	index.html; minigames/boar-island/style.css:1; minigames/hoops-meshopt-worker.mjs:5; minigames/naval-water.mjs:1	תלויות ייבוא, גופן CSS ומפענחים לפי משחק. גופן החזירים מחוץ ל־slim
+minigames/alpine-runner-weather\.mjs	default	אפקטים ורקעים	minigames/alpine-runner-weather.mjs; minigames/alpine-runner-session.mjs	קוד מזג אוויר בסקי אינסופי
+verification/.*	inactive	תוצרי ביקורת ובדיקות	.github/scripts/stage-pages.py:62-81	ראיה מקומית מחוץ לאריזה. קישור בבדיקה או בתצוגה אינו בקשת משחק

@@ -23,7 +23,7 @@
 ```
 cd store
 npm install
-npm run build:web          # אפשר --slim: רק מה שרשימת האופליין של האי מונה (כ-111MB)
+npm run build:web          # אפשר --slim: רק מה שרשימת האופליין של האי מונה ועוד store/slim-include.json (כ-111MB)
 node scripts/license-scan.mjs
 npx cap sync
 cd android && ./gradlew assembleDebug

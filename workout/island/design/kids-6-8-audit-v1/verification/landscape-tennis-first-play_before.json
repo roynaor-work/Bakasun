@@ -1,0 +1,277 @@
+{
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "scale": 1,
+  "title": "העיר שלי",
+  "url": "http://127.0.0.1:8768/workout/island/",
+  "scope": {
+    "id": "",
+    "action": null,
+    "className": "modal panel game-screen",
+    "tag": "section"
+  },
+  "words": [
+    {
+      "text": "אני",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "tennis-player-dot",
+      "tag": "span",
+      "pseudo": "::after"
+    },
+    {
+      "text": "יריב",
+      "count": 1,
+      "cut": 0,
+      "font": 11,
+      "id": "",
+      "action": null,
+      "className": "tennis-player-dot",
+      "tag": "span",
+      "pseudo": "::after"
+    }
+  ],
+  "targets": [
+    {
+      "label": "השהיה",
+      "id": "",
+      "action": "game-pause",
+      "className": "secondary-button game-pause",
+      "tag": "button",
+      "rect": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "visible": [
+        780,
+        8,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "טניס בעיר",
+      "id": "",
+      "action": null,
+      "className": "minigame-canvas",
+      "tag": "canvas",
+      "rect": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "visible": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "תנועת שחקן טניס",
+      "id": "",
+      "action": null,
+      "className": "soccer-stick-zone",
+      "tag": "div",
+      "rect": [
+        0,
+        94,
+        371.4,
+        296
+      ],
+      "visible": [
+        0,
+        94,
+        371.4,
+        296
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "חבטה",
+      "id": "shoot",
+      "action": null,
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        736,
+        298,
+        64,
+        64
+      ],
+      "visible": [
+        736,
+        298,
+        64,
+        64
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הגשה",
+      "id": "pass",
+      "action": null,
+      "className": "secondary-button serve-ready",
+      "tag": "button",
+      "rect": [
+        712,
+        166,
+        56,
+        56
+      ],
+      "visible": [
+        712,
+        166,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "הגבהה",
+      "id": "sprint",
+      "action": null,
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        668,
+        306,
+        56,
+        56
+      ],
+      "visible": [
+        668,
+        306,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    },
+    {
+      "label": "מכה קצרה לרשת",
+      "id": "drop",
+      "action": null,
+      "className": "secondary-button",
+      "tag": "button",
+      "rect": [
+        600,
+        306,
+        56,
+        56
+      ],
+      "visible": [
+        600,
+        306,
+        56,
+        56
+      ],
+      "hit": true,
+      "disabled": false,
+      "pointerEvents": "auto"
+    }
+  ],
+  "bodyClass": "",
+  "voices": [
+    "en-US",
+    "en-US",
+    "en-US",
+    "de-DE",
+    "en-US",
+    "en-GB",
+    "en-GB",
+    "es-ES",
+    "es-US",
+    "fr-FR",
+    "hi-IN",
+    "id-ID",
+    "it-IT",
+    "ja-JP",
+    "ko-KR",
+    "nl-NL",
+    "pl-PL",
+    "pt-BR",
+    "ru-RU",
+    "zh-CN",
+    "zh-HK",
+    "zh-TW"
+  ],
+  "trace": {
+    "spoken": [],
+    "contacts": [
+      {
+        "id": "",
+        "text": "זה אני. אל העיר",
+        "className": "primary-button avatar-start"
+      },
+      {
+        "id": "",
+        "text": "משחקים",
+        "className": "city-quick-button"
+      },
+      {
+        "id": "",
+        "text": "טניס בעיר",
+        "className": "",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "כניסה",
+        "className": "adventure-enter"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "ik-button ik-primary"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nכדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+        "className": "secondary-button",
+        "gesture": "swipe"
+      },
+      {
+        "id": "",
+        "text": "שלב 1\nכדור ראשון · בונים רצף ומחזירים עמוק בסבלנות",
+        "className": "secondary-button"
+      },
+      {
+        "id": "",
+        "text": "לשחק",
+        "className": "primary-button"
+      }
+    ]
+  },
+  "activeDemo": null,
+  "screenData": {
+    "game": "tennis",
+    "stage": "1",
+    "paused": "false",
+    "orientationBlocked": "false",
+    "starting": "false",
+    "quietA": "tennis"
+  }
+}

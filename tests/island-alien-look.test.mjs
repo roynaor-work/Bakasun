@@ -86,12 +86,12 @@ test('alien look: drawing without the 3D view and without a DOM is unchanged (ea
 
 test('alien look: wiring in the 3D view: the sky hides only while the look paints, the bitmap is freed on dispose, test renderers stay untouched',async()=>{
  const view=await read('minigames/alien-view.mjs'),env=await read('minigames/ultra-alien-environment.mjs');
- assert.match(view,/import \{alienLook\} from '\.\/alien-look\.mjs\?v=island-v2-20261107-42';/);
+ assert.match(view,/import \{alienLook\} from '\.\/alien-look\.mjs\?v=island-v2-20261107-43';/);
  assert.match(view,/const look=adapters\.createRenderer\?null:alienLook\(\);/);
  assert.match(view,/environment\.update\(model\.time,currentWidth\/currentHeight\);environment\.setSky\(!look\?\.paint\(p\)\);/);
  assert.match(view,/environment\.dispose\(\);look\?\.release\(\);/);
  assert.match(env,/setSky\(visible\)\{sky\.visible=visible!==false;\}/);
- const aliens=await read('minigames/aliens.mjs');assert.match(aliens,/from '\.\/alien-look\.mjs\?v=island-v2-20261107-42'/,'same module URL as the view: one loader per page');
+ const aliens=await read('minigames/aliens.mjs');assert.match(aliens,/from '\.\/alien-look\.mjs\?v=island-v2-20261107-43'/,'same module URL as the view: one loader per page');
 });
 
 test('alien look: files are local SVG, small, no script or external reference, in the alien offline pack and hashed',async()=>{
