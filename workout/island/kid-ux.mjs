@@ -37,7 +37,7 @@ export function kidUxStyle(id, css) {
 // privacy-fixes-patches-v1 (PA-014): only Hebrew voices installed on the device read aloud, so the text never leaves it.
 // ?privacy=v246 restores network voices for one visit.
 export function localHebrewVoices(engine = globalThis.speechSynthesis, search = globalThis.location?.search) {
-  const legacy = new URLSearchParams(search || '').get('privacy') === 'v246';
+  const legacy = new URLSearchParams(search || '').get('privacy') === 'v246' && new URLSearchParams(search || '').getAll('kidsPrivacy').at(-1) !== '1'; // v25.18: ?kidsPrivacy=1 keeps device voices only (PR 489 P2; same test as kidsPrivacyOn in kids-privacy.mjs)
   try {
     return (engine?.getVoices?.() ?? []).filter(v => /^(he|iw)([-_]|$)/i.test(v.lang) && (v.localService === true || legacy));
   } catch { return []; }

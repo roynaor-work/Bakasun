@@ -1,12 +1,12 @@
 import * as T from '../../../vendor/three.module.js?v=island-v2-20261107-38';
-import { createAvatar, loadPlayerAssets } from '../../../minigames/hoops-players.mjs?v=island-v2-20261107-41';
-import { hoopsNumbersTexture } from '../../../minigames/hoops-athlete.mjs?v=island-v2-20261107-41';
-import { createCourt } from '../../../minigames/hoops-court.mjs?v=island-v2-20261107-41';
-import { passFlightSpeed } from '../../../minigames/hoops-v8-motion.mjs?v=island-v2-20261107-41';
-import { FEET, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-41';
-import { STOP, stopClipsMode } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-41';
-import { motionBlendEnabled } from '../../../minigames/motion-blend-runtime.mjs?v=island-v2-20261107-41';
-import { gaitEnabled } from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-41';
+import { createAvatar, loadPlayerAssets } from '../../../minigames/hoops-players.mjs?v=island-v2-20261107-42';
+import { hoopsNumbersTexture } from '../../../minigames/hoops-athlete.mjs?v=island-v2-20261107-42';
+import { createCourt } from '../../../minigames/hoops-court.mjs?v=island-v2-20261107-42';
+import { passFlightSpeed } from '../../../minigames/hoops-v8-motion.mjs?v=island-v2-20261107-42';
+import { FEET, hoopsV250Flags } from '../../../minigames/hoops-v250.mjs?v=island-v2-20261107-42';
+import { STOP, stopClipsMode } from '../../../minigames/hoops-stop-clips.mjs?v=island-v2-20261107-42';
+import { motionBlendEnabled } from '../../../minigames/motion-blend-runtime.mjs?v=island-v2-20261107-42';
+import { gaitEnabled } from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-42';
 
 /** QA scene for the stock athlete, motion machine and engine. The shipped arena needs Draco WASM. */
 export async function createProbeView(config, teams, params) {

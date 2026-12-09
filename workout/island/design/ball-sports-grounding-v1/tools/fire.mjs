@@ -1,12 +1,12 @@
 import * as T from '../../../vendor/three.module.js';
 import {GLTFLoader} from '../../../vendor/GLTFLoader.js';
-import {createInteriorRescue, rescueAssetRoot} from '../../../minigames/fire-levels-rescue.mjs?v=island-v2-20261107-41';
-import {createRescuePlayback} from '../../../minigames/fire-levels-rescue-scene.mjs?v=island-v2-20261107-41';
-import {createPoseProbe} from './pose-probe.mjs?v=island-v2-20261107-41';
-import {graphics, surface} from './games.mjs?v=island-v2-20261107-41';
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-41';
-import {createGroundLift} from './support.mjs?v=island-v2-20261107-41';
-import {gaitEnabled} from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-41';
+import {createInteriorRescue, rescueAssetRoot} from '../../../minigames/fire-levels-rescue.mjs?v=island-v2-20261107-42';
+import {createRescuePlayback} from '../../../minigames/fire-levels-rescue-scene.mjs?v=island-v2-20261107-42';
+import {createPoseProbe} from './pose-probe.mjs?v=island-v2-20261107-42';
+import {graphics, surface} from './games.mjs?v=island-v2-20261107-42';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-42';
+import {createGroundLift} from './support.mjs?v=island-v2-20261107-42';
+import {gaitEnabled} from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-42';
 
 const dt=1/60;
 export async function startFire(){

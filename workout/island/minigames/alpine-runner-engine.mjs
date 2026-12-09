@@ -1,6 +1,7 @@
-import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-41';
-import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-41';
-import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-41';
+import { EPOCH_SEGMENTS, generateCourse, MAX_SEGMENTS, SEGMENT_LENGTH_M } from './alpine-runner-generator/index.mjs?v=island-v2-20261107-42';
+import { alpineRunnerScore } from './alpine-runner-rules.mjs?v=island-v2-20261107-42';
+import { kidsLevelEnabled, KIDS_SKI } from './kids-level.mjs?v=island-v2-20261107-42';
+import { levelSearch } from '../kids-privacy.mjs?v=island-v2-20261107-42';
 
 const STEP = 1 / 120;
 const LEAD_IN = 32;
@@ -22,7 +23,7 @@ const jumpHeightAt = remaining => remaining > 0 && remaining < JUMP_SECONDS
 export function createAlpineRunner({seed = 'alpine-runner', difficulty = 1, theme = 'pine', kids = typeof globalThis.location === 'object' && kidsLevelEnabled(), collisionHalfWidthScale = 1} = {}) {
   const options = {seed, difficulty, theme};
   const {physics} = generateCourse({...options, segmentCount: 0});
-  const tunedStage = difficulty === 3 && new URLSearchParams(globalThis.location?.search ?? '').get('kidsLevelV2') === '1';
+  const tunedStage = difficulty === 3 && new URLSearchParams(levelSearch(globalThis.location?.search ?? '')).get('kidsLevelV2') === '1';
   const crashHalfLength = tunedStage ? 0 : physics.playerHalfLengthM;
   const crashClearance = tunedStage ? 0 : physics.longitudinalClearanceM;
   const jumpClearance = tunedStage ? .1 : .38;

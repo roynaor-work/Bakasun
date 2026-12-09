@@ -1,14 +1,15 @@
-import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-41';
-import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-41';
-import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-41';
-import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-41';
-import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-41';
-import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-41';
-import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-41';
-import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-41';
-import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-41';
-import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-41';
-import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-41';
+import { levelFactor, levelValue } from '../engine/metrics.mjs?v=island-v2-20261107-42';
+import { placementAvailability, upgradeAvailability } from '../engine/rules.mjs?v=island-v2-20261107-42';
+import {nearestPlacement} from '../engine/placement-help.mjs?v=island-v2-20261107-42';
+import {CityDepthInterface} from './city-depth.mjs?v=island-v2-20261107-42';
+import {CityManagementInterface} from './city-management.mjs?v=island-v2-20261107-42';
+import {nearestCityZone} from '../engine/city-management.mjs?v=island-v2-20261107-42';
+import {citySites,citySitesSignature} from '../engine/city-sites.mjs?v=island-v2-20261107-42';
+import {ReadyPlotsInterface} from './ready-plots.mjs?v=island-v2-20261107-42';
+import {airportSpaceReason} from '../engine/ready-plots.mjs?v=island-v2-20261107-42';
+import { kidUx, kidUxStyle, kidSpeak, localHebrewVoices } from '../kid-ux.mjs?v=island-v2-20261107-42';
+import {uiIconsEnabled,uiIconOr} from './ui-icons.mjs?v=island-v2-20261107-42';
+import {kidsPrivacyOn,START_LEVELS,LEARNING_AGE,readStartLevel,saveStartLevel,fullReset} from '../kids-privacy.mjs?v=island-v2-20261107-42';
 
 kidUxStyle('012', `
   .kid-city-hall-instruction{display:flex;align-items:stretch;gap:8px;margin-block:8px;color:#183c33}
@@ -69,9 +70,9 @@ kidUxStyle('013', `
   .kid-city-stats-more .metrics{gap:6px}
 `);
 
-import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-41';
+import {appendLoadReports} from './load-report.mjs?v=island-v2-20261107-42';
 import {LEAK_FIX} from '../minigames/leak-fix.mjs';
-import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-41';
+import {creditsEnabled,addCreditsEntry} from './credits-entry.mjs?v=island-v2-20261107-42';
 
 const el = (tag, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -882,11 +883,48 @@ export class IslandInterface {
       }
       field.append(choices); content.append(field);
     }
+    // v25.18, ?kidsPrivacy=1 only: no age question anywhere; on first run the start level sits beside the character (default easy).
+    let startLevel = null;
+    if (kidsPrivacyOn() && !this.engine.state.avatar.created) { startLevel = readStartLevel(); content.append(this.levelField(startLevel, level => { startLevel = level; })); }
     const start = button(this.t('avatar.start'), 'avatar-start', 'primary-button avatar-start');
-    start.onclick = () => { this.engine.setAvatar({ ...draft, created: true }); this.closeModal();this.toast('tutorial.welcome'); };
+    start.onclick = () => { if (startLevel) this.setStartLevel(startLevel); this.engine.setAvatar({ ...draft, created: true }); this.closeModal();this.toast('tutorial.welcome'); };
     const footer = el('footer', 'avatar-footer');
     if (kidUx('011')) footer.append(el('p', 'kid-avatar-scroll-hint', '↓ עוד אפשרויות למטה'));
     footer.append(start); modal.append(footer);
+  }
+  /** v25.18 (?kidsPrivacy=1): easy / medium / challenging, one pressed. */
+  /** v25.18 (?kidsPrivacy=1): store the level and set the learning stations' start age from it, as the age buttons did. */
+  setStartLevel(level) {
+    saveStartLevel(level);
+    const age = LEARNING_AGE[level], v2 = this.engine.learningV2;
+    try { if (v2?.setAge) v2.setAge(age); else this.engine.setLearningAge?.(age); } catch (error) { console.warn(error); }
+  }
+  levelField(current, onPick, hint = 'level.hint') {
+    const field = el('fieldset', 'avatar-field kids-level-field'); field.dataset.kidsLevel = 'true';
+    field.append(el('legend', '', this.t('level.title')));
+    const choices = el('div', 'choices');
+    for (const level of START_LEVELS) {
+      const b = button(this.t('level.' + level), 'kids-level', 'choice'); b.dataset.level = level; b.setAttribute('aria-pressed', String(level === current));
+      b.onclick = () => { for (const sibling of choices.children) sibling.setAttribute('aria-pressed', String(sibling === b)); onPick(level); };
+      choices.append(b);
+    }
+    field.append(choices, el('p', 'kids-level-hint', this.t(hint)));
+    return field;
+  }
+  /** v25.18 (?kidsPrivacy=1): the full reset, reached only from the parent window (behind the hold gate) and confirmed here. */
+  showFullReset() {
+    const modal = this.openModal('parent.fullResetTitle', 'parent.fullResetWarning');
+    modal.classList.add('reset-modal'); modal.dataset.fullReset = 'true';
+    const backup = button(this.t('parent.resetBackup'), 'full-reset-backup', 'secondary-button'); backup.onclick = () => this.exportBackup();
+    const confirm = button(this.t('parent.fullResetConfirm'), 'full-reset-confirm', 'danger-button');
+    const cancel = button(this.t('parent.fullResetCancel'), 'full-reset-cancel', 'primary-button'); cancel.onclick = () => this.showParent();
+    confirm.onclick = () => {
+      confirm.disabled = true;
+      const result = fullReset();
+      window.location.replace(result.href);
+    };
+    const stage = el('div', 'reset-stage'); stage.append(el('p', 'full-reset-keeps', this.t('parent.fullResetKeeps')), backup, confirm, cancel);
+    modal.append(stage);
   }
   exportBackup() {
     const blob = new Blob([this.engine.exportJSON()], { type: 'application/json' });
@@ -937,8 +975,10 @@ export class IslandInterface {
         if (result.ok) { this.closeModal(); this.toast('parent.imported'); } else this.result(result);
       } catch { this.toast('parent.failed'); }
     };
-    const copy = button(this.t('parent.copy'), 'copy', 'secondary-button');
-    copy.onclick = async () => {
+    // v25.18, ?kidsPrivacy=1: no copy of the full save to the clipboard (Roy, item 8); backup to a file and restore from a file stay.
+    const privacy = kidsPrivacyOn();
+    const copy = privacy ? null : button(this.t('parent.copy'), 'copy', 'secondary-button');
+    if (copy) copy.onclick = async () => {
       try { await navigator.clipboard.writeText(this.engine.exportJSON()); this.toast('parent.copied'); }
       catch { exportButton.click(); }
     };
@@ -946,9 +986,21 @@ export class IslandInterface {
     const edit = button(this.t('avatar.edit'), 'edit-avatar', 'secondary-button'); edit.onclick = () => this.showAvatar();
     const reset = button(this.t('parent.reset'), 'reset-game', 'danger-button');
     reset.onclick = () => this.showReset();
-    const controls = el('div', 'parent-controls'); controls.append(exportButton, importButton, copy, restart, edit, reset, file);
+    const controls = el('div', 'parent-controls');
+    if (!privacy) controls.append(exportButton, importButton, copy, restart, edit, reset, file);
+    else {
+      const full = button(this.t('parent.fullReset'), 'full-reset', 'danger-button'); full.onclick = () => this.showFullReset();
+      controls.append(exportButton, importButton, restart, edit, reset, full, file);
+    }
     if (creditsEnabled()) addCreditsEntry(modal, controls); // v25.16: ?credits=1 only (ui/credits-entry.mjs)
     modal.append(controls, el('p', '', this.t('parent.importHint')), el('small', '', `${this.t('parent.version')} ${this.engine.state.version}`));
+    // v25.18, ?kidsPrivacy=1: the level takes the place of the learning stations' exact-age buttons (no age question anywhere).
+    if (privacy) {
+      const field = this.levelField(readStartLevel(), level => { this.setStartLevel(level); this.toast('level.saved'); }, 'parent.levelHint');
+      field.querySelector('legend').textContent = this.t('parent.level');
+      const age = modal.querySelector('fieldset.learning-age');
+      if (age) age.replaceWith(field); else controls.before(field);
+    }
     appendLoadReports(modal);
     if (this.dev && this.data.featureFlags.devParts) {
       const dev = button(this.t('dev.parts'), 'dev-parts', 'secondary-button');

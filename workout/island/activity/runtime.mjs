@@ -1,8 +1,8 @@
-import {equipmentOffer} from './equipment.mjs?v=island-v2-20261107-41';
-import {gameAvailability} from './availability.mjs?v=island-v2-20261107-41';
-import {eventEligible} from './eligibility.mjs?v=island-v2-20261107-41';
-import {seededRandom} from '../minigames/context.mjs?v=island-v2-20261107-41';
-import {buildingCenter,levelFactor} from '../engine/metrics.mjs?v=island-v2-20261107-41';
+import {equipmentOffer} from './equipment.mjs?v=island-v2-20261107-42';
+import {gameAvailability} from './availability.mjs?v=island-v2-20261107-42';
+import {eventEligible} from './eligibility.mjs?v=island-v2-20261107-42';
+import {seededRandom} from '../minigames/context.mjs?v=island-v2-20261107-42';
+import {buildingCenter,levelFactor} from '../engine/metrics.mjs?v=island-v2-20261107-42';
 
 export function createActivity(engine,{now=Date.now,random=seededRandom(now()),scheduling=true,blocked=()=>false,onLaunch}={}) {
   const {state,data,registry}=engine,config=data.config.events,listeners=new Set();

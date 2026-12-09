@@ -1,5 +1,5 @@
-import { cityAvailability, planLaunch, venues } from './city-model.mjs?v=island-v2-20261107-41';
-import { mapArt, venueArt } from './art.mjs?v=island-v2-20261107-41';
+import { cityAvailability, planLaunch, venues } from './city-model.mjs?v=island-v2-20261107-42';
+import { mapArt, venueArt } from './art.mjs?v=island-v2-20261107-42';
 
 function node(tag, attributes = {}, ...children) {
   const element = document.createElement(tag);

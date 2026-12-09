@@ -3,6 +3,7 @@
  * (the games' own balance records), applied once to the decoded config before the sessions and the result validators share it.
  * `?kidsLevel=0` leaves every value exactly as it was.
  * Pure: no DOM, no storage. */
+import {levelSearch} from '../kids-privacy.mjs?v=island-v2-20261107-42'; // v25.18: ?kidsPrivacy=1 easy start = kidsLevelV2=1; without it the same string
 export const KIDS_FLAG='kidsLevel';
 export function kidsLevelEnabled(search=globalThis.location?.search||''){try{return new URLSearchParams(search).get(KIDS_FLAG)!=='0';}catch{return true;}}
 const round=(v,d=3)=>+Number(v).toFixed(d);
@@ -20,7 +21,7 @@ export const KIDS_TUNING={
  alienDefense(b){b.levels.forEach((l,i)=>{l.lives+=i<10?2:1;});b.v9.boltSecondsMult=1.45;},
  // Ships: the fortified bases of stages 15 and 25 could not be finished inside the clock by any child bot (0 wins of 24 each).
  navalDuel(b,_round,search=globalThis.location?.search||''){
-  const v2=new URLSearchParams(search).get('kidsLevelV2')==='1';
+  const v2=new URLSearchParams(levelSearch(search)).get('kidsLevelV2')==='1';
   b.levels[14].base.armor=v2 ? .38 : .55;
   Object.assign(b.levels[24].base,{armor:.4,guns:3});
  },

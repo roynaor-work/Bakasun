@@ -1,18 +1,18 @@
 import {createUltraFireCity} from './ultra-fire-city.mjs';
 import {createUltraFireEffects} from './ultra-fire-effects.mjs';
 import {createUltraFireScenery} from './ultra-fire-scenery.mjs';
-import {fireScreenMovement} from './fire-navigation.mjs?v=island-v2-20261107-41';
+import {fireScreenMovement} from './fire-navigation.mjs?v=island-v2-20261107-42';
 import {polishLegacy,polishValue,fireV20,fireV21} from './polish-flag.mjs';
-import {ladderArmPose} from './fire-ladder.mjs?v=island-v2-20261107-41';
+import {ladderArmPose} from './fire-ladder.mjs?v=island-v2-20261107-42';
 import * as T from '../vendor/three.module.js';
 import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {palette} from '../view/environment.mjs?v=island-v2-20261107-41';
-import {loadFireTruck} from './fire-truck.mjs?v=island-v2-20261107-41';
-import {drawWaterDrop,drawFireArrow,drawFireFeedback,pickFireObjective} from './fire-canvas.mjs?v=island-v2-20261107-41';
-import {LocalModels,fitModel} from '../view/local-models.mjs?v=island-v2-20261107-41';
-import {cloneFireCharacter,createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-41';
+import {palette} from '../view/environment.mjs?v=island-v2-20261107-42';
+import {loadFireTruck} from './fire-truck.mjs?v=island-v2-20261107-42';
+import {drawWaterDrop,drawFireArrow,drawFireFeedback,pickFireObjective} from './fire-canvas.mjs?v=island-v2-20261107-42';
+import {LocalModels,fitModel} from '../view/local-models.mjs?v=island-v2-20261107-42';
+import {cloneFireCharacter,createFireCrewRig} from './fire-crew.mjs?v=island-v2-20261107-42';
 import {createFireV7,fireV7Enabled} from './fire-v7.mjs';
 
 /** Own everything in this round. Static colored parts share a material and are

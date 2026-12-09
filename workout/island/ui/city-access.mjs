@@ -1,4 +1,5 @@
-import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-41';
+import {morningLearningOn} from '../kids-tonight.mjs?v=island-v2-20261107-42';
+import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-42';
 const node=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
 const button=(text,action,fn,cls='secondary-button')=>{const n=node('button',cls,text);n.type='button';n.dataset.action=action;n.onclick=fn;return n;};
 const icons={games:'M3 8h18l2 10-4 2-4-4H9l-4 4-4-2 2-10Zm3 2v6m-3-3h6m7-2h.01m3 3h.01',scores:'M7 3h10v6c0 6-10 6-10 0V3Zm0 2H3v3c0 3 2 4 5 4m9-7h4v3c0 3-2 4-5 4m-4 3v6m-4 0h8',training:'m3 8 5-5m8 18 5-5M1 6l5-5m12 22 5-5M5 11l8 8m-2-14 8 8m-11 3 8-8',learning:'M12 6C8 3 4 3 1 4v15c4-1 7-1 11 2 4-3 7-3 11-2V4c-3-1-7-1-11 2Zm0 0v15'};
@@ -43,8 +44,9 @@ export class CityAccess{
   toggleMap(open=this.mapPanel.hidden){const wasOpen=!this.mapPanel.hidden;this.mapPanel.hidden=!open;this.mapButton.setAttribute('aria-expanded',String(open));if(open){this.ui.closeDetails();this.ui.setMoreOpen(false);this.ui.setDockOpen(false);this.render();}else if(wasOpen&&this.keyboardInput)this.mapButton.focus();}
   goTo(x,z){this.ui.view.flyToCell(x,z,3.3);this.toggleMap(false);}
   training(){
-    const dialog=this.ui.openModal('access.training','access.trainingHint');dialog.dataset.trainingHub='true';
-    for(const [title,detail,route]of [['האימון של היום','בוחרים תוכנית ומתאמנים','#/home'],['אימון חופשי','בוחרים בעצמכם את התרגילים','#/free'],['איך עושים תרגיל?','אנימציה והסבר לכל תרגיל','#/exercises']]){const a=node('a','city-training-link');a.href=new URL('../../'+route,import.meta.url).href;a.append(node('strong','',title),node('span','',detail));a.onclick=e=>{const saved=this.engine.save();if(!saved.ok){e.preventDefault();this.ui.result(saved);}};dialog.append(a);}
+    const privacy=kidsPrivacyOn();/* v25.18, ?kidsPrivacy=1 only: no links to the separate training app; football practice stays in the island */
+    const dialog=this.ui.openModal('access.training',privacy?'access.trainingHintIsland':'access.trainingHint');dialog.dataset.trainingHub='true';
+    if(!privacy)for(const [title,detail,route]of [['האימון של היום','בוחרים תוכנית ומתאמנים','#/home'],['אימון חופשי','בוחרים בעצמכם את התרגילים','#/free'],['איך עושים תרגיל?','אנימציה והסבר לכל תרגיל','#/exercises']]){const a=node('a','city-training-link');a.href=new URL('../../'+route,import.meta.url).href;a.append(node('strong','',title),node('span','',detail));a.onclick=e=>{const saved=this.engine.save();if(!saved.ok){e.preventDefault();this.ui.result(saved);}};dialog.append(a);}
     dialog.append(button('תרגול כדורגל בעיר','access-soccer-training',()=>this.games.training()));
   }
   scores(){
