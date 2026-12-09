@@ -10,10 +10,11 @@
 //                       chip says "💨 רוח גבית" and only shows in the race at speed; the hint is not drawn while the start lights count
 //  ?racingContact=old   the contact of two cars is one 2.55 m circle, so a rival right behind the player's car at the start stood with its nose inside it. Default:
 //                       the player's car and a car in its lane keep a car's length nose to tail (createRacing config noseTail; racing-physics.mjs)
+import {kidsPrivacyOn} from '../kids-privacy.mjs?v=island-v2-20261107-42';
 const read=search=>{try{return new URLSearchParams(search??globalThis.location?.search??'');}catch{return new URLSearchParams('');}};
 export function racingV252Flags(search){
  const q=read(search),old=k=>q.get(k)==='old';
- return Object.freeze({driftTip:old('racingDriftTip')?'old':'corner',gauge:old('racingGauge')?'old':'side',credit:old('racingCredit')?'old':'intro',labels:old('racingLabels')?'old':'clear',contact:old('racingContact')?'old':'long'});
+ return Object.freeze({driftTip:old('racingDriftTip')?'old':'corner',gauge:old('racingGauge')?'old':'side',credit:old('racingCredit')&&!kidsPrivacyOn(q.toString())?'old':'intro'/* v25.18: ?kidsPrivacy=1 never opens a browser tab (PR 489 P1) */,labels:old('racingLabels')?'old':'clear',contact:old('racingContact')?'old':'long'});
 }
 /** The race-model part (createRacing config). */
 export const v252PhysicsConfig=(flags=racingV252Flags())=>({noseTail:flags.contact!=='old'});

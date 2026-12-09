@@ -6,8 +6,8 @@
  * Precedence (design/kits-v2-home-away/INTEGRATION.md): kitsV2 over kitsV1; when v2 cannot resolve a match, the whole pair falls back to the
  * kitsV1 route if `?kitsV1=1`, otherwise to the base colours. The route is decided once per match, before the team materials are made.
  * Runtime copies of the design modules: minigames/kits-v2/ (colors, teams, resolve-kits). */
-import {resolveKits} from './kits-v2/resolve-kits.mjs?v=island-v2-20261107-41';
-import {TEAMS as CATALOG} from './kits-v2/teams.mjs?v=island-v2-20261107-41';
+import {resolveKits} from './kits-v2/resolve-kits.mjs?v=island-v2-20261107-42';
+import {TEAMS as CATALOG} from './kits-v2/teams.mjs?v=island-v2-20261107-42';
 
 const params = search => new URLSearchParams(search || '');
 /** `?kitsV2=1` only (`?kitsV2=0` or no value: off). */

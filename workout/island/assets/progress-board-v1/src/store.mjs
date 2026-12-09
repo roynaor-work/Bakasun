@@ -1,4 +1,4 @@
-import {applyEvent, createState, normalizeEvent, snapshot, updatePreferences} from './progress.mjs?v=island-v2-20261107-41';
+import {applyEvent, createState, normalizeEvent, snapshot, updatePreferences} from './progress.mjs?v=island-v2-20261107-42';
 
 export const DB_NAME = 'bakasun-progress-board-v1';
 

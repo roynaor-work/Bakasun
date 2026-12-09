@@ -1,4 +1,4 @@
-import { createPoseProbe } from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-41';
+import { createPoseProbe } from '../../../minigames/gait-v2.mjs?v=island-v2-20261107-42';
 import { LANDMARKS } from './metrics.mjs';
 
 export function makePoseProbe(T, root, actor = root) {

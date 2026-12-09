@@ -1,6 +1,6 @@
-import {createGaitLayer, hoopsPlanPlayer} from './gait-v2.mjs?v=island-v2-20261107-41';
-import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-41';
-import {createGaitV3, gaitV3Enabled, hoopsGaitV3Frame} from './gait-v3.mjs?v=island-v2-20261107-41';
+import {createGaitLayer, hoopsPlanPlayer} from './gait-v2.mjs?v=island-v2-20261107-42';
+import {createGroundFix} from './ground-v2.mjs?v=island-v2-20261107-42';
+import {createGaitV3, gaitV3Enabled, hoopsGaitV3Frame} from './gait-v3.mjs?v=island-v2-20261107-42';
 /** Island Pro Basketball — the tall bodies and the v9 motion library (Codex packages hoops-tall-v1 and hoops-motion-v9, 08/11).
  * Three bodies (guard 1.88, wing 1.98, centre 2.08 m, 18 bones, 6.2K triangles, one draw call each after the merge) and the 83 authored clips of
  * the v9 library, played by a motion state machine of its own: gaits by speed with the authored reference speed of every gait, the dribble with

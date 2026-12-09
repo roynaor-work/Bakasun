@@ -111,7 +111,7 @@ test('assetDiet: flag and capability gates; app.mjs imports the module only behi
   assert.equal(diet.islandPath('https://x.test/island/a/b.json?v=1', new URL('https://x.test/island/')), 'a/b.json');
   assert.equal(diet.islandPath('https://x.test/other/a.json', new URL('https://x.test/island/')), null);
   const app = await read('app.mjs');
-  assert.ok(app.includes("if(new URLSearchParams(location.search).get('assetDiet')==='1')await import('./minigames/asset-diet.mjs?v=island-v2-20261107-41').then(m=>m.installAssetDiet()).catch(()=>null);"));
+  assert.ok(app.includes("if(new URLSearchParams(location.search).get('assetDiet')==='1')await import('./minigames/asset-diet.mjs?v=island-v2-20261107-42').then(m=>m.installAssetDiet()).catch(()=>null);"));
   assert.equal(app.match(/asset-diet/g).length, 2, 'one comment and one gated import, no static import');
   for (const file of ['minigames/asset-diet.mjs', 'minigames/asset-diet-decode.mjs']) {
     const text = await read(file);
@@ -160,5 +160,5 @@ test('release: offline shell, public paths and the review packs kept out of Page
   for (const file of ['minigames/asset-diet.mjs', 'minigames/asset-diet-decode.mjs', 'assets/asset-diet-v1/index.json', ...Object.values(index).map(e => 'assets/asset-diet-v1/' + e.file), 'ui/credits-entry.mjs', 'ui/credits/credits.mjs', 'ui/credits/credits.css', 'data/credits.json'])
     assert.ok(published.has('workout/island/' + file), file);
   assert.ok(![...published].some(f => f.includes('/design/asset-diet-v1/') || f.includes('/design/credits-screen-v1/')));
-  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-41');
+  assert.equal(JSON.parse(await read('release.json')).version, 'island-v2-20261107-42');
 });

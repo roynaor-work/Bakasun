@@ -1,10 +1,10 @@
-import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-41';
+import {groundingMetrics} from './metrics.mjs?v=island-v2-20261107-42';
 globalThis.__groundedAnalyze = groundingMetrics;
 
 export async function start(game) {
   if (game==='hoops' || game==='soccer') {
-    return (await import('../../locomotion-gait-v1/tools/browser-page.mjs?v=island-v2-20261107-41')).start(game);
+    return (await import('../../locomotion-gait-v1/tools/browser-page.mjs?v=island-v2-20261107-42')).start(game);
   }
-  const {startGame} = await import('./games.mjs?v=island-v2-20261107-41');
+  const {startGame} = await import('./games.mjs?v=island-v2-20261107-42');
   return startGame(game);
 }

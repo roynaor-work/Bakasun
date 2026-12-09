@@ -1,19 +1,19 @@
-import {createNavalProjectiles} from './naval-projectiles.mjs?v=island-v2-20261107-41';
-import {createNavalImpacts} from './naval-impacts.mjs?v=island-v2-20261107-41';
+import {createNavalProjectiles} from './naval-projectiles.mjs?v=island-v2-20261107-42';
+import {createNavalImpacts} from './naval-impacts.mjs?v=island-v2-20261107-42';
 import * as THREE from '../vendor/three.module.js';
 import {wireGameRenderQuality} from './render-quality-games-wire.mjs';
 import {loseContext} from './leak-fix.mjs';
 import {mergeGeometries} from '../vendor/BufferGeometryUtils.js';
-import {navalWorldPoint,navalProjectileHeight} from './naval-camera.mjs?v=island-v2-20261107-41';
-import {createNavalEffects} from './g6d-effects.mjs?v=island-v2-20261107-41';
-import {loadPatrolBoat,disposeBoat} from './patrol-boat.mjs?v=island-v2-20261107-41';
-import {createNavalScenery} from './naval-scenery.mjs?v=island-v2-20261107-41';
-import {createNavalEnvironment} from './naval-environment.mjs?v=island-v2-20261107-41';
-import {createNavalAirView} from './naval-air-view.mjs?v=island-v2-20261107-41';
-import {createNavalSupplyView} from './naval-supply-view.mjs?v=island-v2-20261107-41';
-import {createNavalStructure,createNavalBasePlate,navalBaseLightSea} from './naval-base-view.mjs?v=island-v2-20261107-41';
-import {createNavalAimArc} from './naval-aim-view.mjs?v=island-v2-20261107-41';
-import {createNavalDressing} from './naval-dressing.mjs?v=island-v2-20261107-41';
+import {navalWorldPoint,navalProjectileHeight} from './naval-camera.mjs?v=island-v2-20261107-42';
+import {createNavalEffects} from './g6d-effects.mjs?v=island-v2-20261107-42';
+import {loadPatrolBoat,disposeBoat} from './patrol-boat.mjs?v=island-v2-20261107-42';
+import {createNavalScenery} from './naval-scenery.mjs?v=island-v2-20261107-42';
+import {createNavalEnvironment} from './naval-environment.mjs?v=island-v2-20261107-42';
+import {createNavalAirView} from './naval-air-view.mjs?v=island-v2-20261107-42';
+import {createNavalSupplyView} from './naval-supply-view.mjs?v=island-v2-20261107-42';
+import {createNavalStructure,createNavalBasePlate,navalBaseLightSea} from './naval-base-view.mjs?v=island-v2-20261107-42';
+import {createNavalAimArc} from './naval-aim-view.mjs?v=island-v2-20261107-42';
+import {createNavalDressing} from './naval-dressing.mjs?v=island-v2-20261107-42';
 import {createNavalV7,navalV7Enabled,NAVAL_V7} from './naval-v7.mjs';
 
 /** Procedural meshes are isolated here so a GLB vessel can replace this factory.
@@ -198,7 +198,7 @@ export function createNavalView(ctx,model,adapters={}) {
   const arc=createNavalAimArc(scene,model,balance),dressing=createNavalDressing(scene,balance,{maxShips:model.enemies.length+1});
   let battleVisuals;
   if(model.navalBattle===true){
-    import('./naval-visual-effects.mjs?v=island-v2-20261107-41').then(({createNavalBattleVisuals})=>{
+    import('./naval-visual-effects.mjs?v=island-v2-20261107-42').then(({createNavalBattleVisuals})=>{
       if(!disposed&&!failed&&!low)battleVisuals=createNavalBattleVisuals(scene,model,balance);
     }).catch(()=>{});
   }

@@ -1,0 +1,910 @@
+{
+ "privacy": {
+  "landscape": {
+   "firstRun": {
+    "labels": [
+     [
+      "easy",
+      "קלה",
+      "true"
+     ],
+     [
+      "medium",
+      "בינונית",
+      "false"
+     ],
+     [
+      "challenging",
+      "מאתגרת",
+      "false"
+     ]
+    ],
+    "legend": "באיזו רמה מתחילים?",
+    "closeHidden": true,
+    "before": {
+     "learningAge": 4,
+     "stored": null,
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    },
+    "targets": {
+     "small": [],
+     "scrollX": false
+    },
+    "after": {
+     "learningAge": 8,
+     "stored": "{\"version\":1,\"level\":\"medium\"}",
+     "level": "medium",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsControls=1&kidsControlsAge=9&adaptiveEase=1",
+     "kidsAge": 9,
+     "adaptive": true
+    }
+   },
+   "firstRun:threeLevelsEasyPressed": {
+    "ok": true,
+    "detail": [
+     [
+      "easy",
+      "קלה",
+      "true"
+     ],
+     [
+      "medium",
+      "בינונית",
+      "false"
+     ],
+     [
+      "challenging",
+      "מאתגרת",
+      "false"
+     ]
+    ]
+   },
+   "firstRun:defaultEasyBeforeChoice": {
+    "ok": true,
+    "detail": {
+     "learningAge": 4,
+     "stored": null,
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    }
+   },
+   "firstRun:stored": {
+    "ok": true,
+    "detail": {
+     "learningAge": 8,
+     "stored": "{\"version\":1,\"level\":\"medium\"}",
+     "level": "medium",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsControls=1&kidsControlsAge=9&adaptiveEase=1",
+     "kidsAge": 9,
+     "adaptive": true
+    }
+   },
+   "training": {
+    "links": 0,
+    "soccer": true,
+    "hint": "תרגול כדורגל קצר כאן בעיר"
+   },
+   "training:noAppLinks": {
+    "ok": true,
+    "detail": {
+     "links": 0,
+     "soccer": true,
+     "hint": "תרגול כדורגל קצר כאן בעיר"
+    }
+   },
+   "parent": {
+    "actions": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ],
+    "level": [
+     [
+      "easy",
+      "false"
+     ],
+     [
+      "medium",
+      "true"
+     ],
+     [
+      "challenging",
+      "false"
+     ]
+    ],
+    "legend": "רמת התחלה",
+    "ageButtons": 0,
+    "learningAge": 8,
+    "targets": {
+     "small": [],
+     "scrollX": false
+    },
+    "changed": {
+     "learningAge": 10,
+     "stored": "{\"version\":1,\"level\":\"challenging\"}",
+     "level": "challenging",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+     "kidsAge": null,
+     "adaptive": true
+    }
+   },
+   "parent:noClipboardCopy": {
+    "ok": true,
+    "detail": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ]
+   },
+   "parent:backupRestoreStay": {
+    "ok": true,
+    "detail": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ]
+   },
+   "parent:noAgeQuestion": {
+    "ok": true,
+    "detail": {
+     "ageButtons": 0,
+     "learningAge": 8
+    }
+   },
+   "parent:fullResetAndLevel": {
+    "ok": true,
+    "detail": {
+     "actions": [
+      "export",
+      "import",
+      "restart-tutorial",
+      "edit-avatar",
+      "reset-game",
+      "full-reset"
+     ],
+     "level": [
+      [
+       "easy",
+       "false"
+      ],
+      [
+       "medium",
+       "true"
+      ],
+      [
+       "challenging",
+       "false"
+      ]
+     ],
+     "legend": "רמת התחלה",
+     "ageButtons": 0,
+     "learningAge": 8,
+     "targets": {
+      "small": [],
+      "scrollX": false
+     },
+     "changed": {
+      "learningAge": 10,
+      "stored": "{\"version\":1,\"level\":\"challenging\"}",
+      "level": "challenging",
+      "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+      "kidsAge": null,
+      "adaptive": true
+     }
+    }
+   },
+   "parent:levelChange": {
+    "ok": true,
+    "detail": {
+     "learningAge": 10,
+     "stored": "{\"version\":1,\"level\":\"challenging\"}",
+     "level": "challenging",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+     "kidsAge": null,
+     "adaptive": true
+    }
+   },
+   "targets44": {
+    "ok": true,
+    "detail": {
+     "first": {
+      "small": [],
+      "scrollX": false
+     },
+     "parent": {
+      "small": [],
+      "scrollX": false
+     }
+    }
+   },
+   "errors": [],
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  },
+  "portrait": {
+   "firstRun": {
+    "labels": [
+     [
+      "easy",
+      "קלה",
+      "true"
+     ],
+     [
+      "medium",
+      "בינונית",
+      "false"
+     ],
+     [
+      "challenging",
+      "מאתגרת",
+      "false"
+     ]
+    ],
+    "legend": "באיזו רמה מתחילים?",
+    "closeHidden": true,
+    "before": {
+     "learningAge": 4,
+     "stored": null,
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    },
+    "targets": {
+     "small": [],
+     "scrollX": false
+    },
+    "after": {
+     "learningAge": 6,
+     "stored": "{\"version\":1,\"level\":\"easy\"}",
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    }
+   },
+   "firstRun:threeLevelsEasyPressed": {
+    "ok": true,
+    "detail": [
+     [
+      "easy",
+      "קלה",
+      "true"
+     ],
+     [
+      "medium",
+      "בינונית",
+      "false"
+     ],
+     [
+      "challenging",
+      "מאתגרת",
+      "false"
+     ]
+    ]
+   },
+   "firstRun:defaultEasyBeforeChoice": {
+    "ok": true,
+    "detail": {
+     "learningAge": 4,
+     "stored": null,
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    }
+   },
+   "firstRun:stored": {
+    "ok": true,
+    "detail": {
+     "learningAge": 6,
+     "stored": "{\"version\":1,\"level\":\"easy\"}",
+     "level": "easy",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&kidsLevelV2=1&kidsControls=1&kidsControlsAge=7&adaptiveEase=1",
+     "kidsAge": 7,
+     "adaptive": true
+    }
+   },
+   "training": {
+    "links": 0,
+    "soccer": true,
+    "hint": "תרגול כדורגל קצר כאן בעיר"
+   },
+   "training:noAppLinks": {
+    "ok": true,
+    "detail": {
+     "links": 0,
+     "soccer": true,
+     "hint": "תרגול כדורגל קצר כאן בעיר"
+    }
+   },
+   "parent": {
+    "actions": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ],
+    "level": [
+     [
+      "easy",
+      "true"
+     ],
+     [
+      "medium",
+      "false"
+     ],
+     [
+      "challenging",
+      "false"
+     ]
+    ],
+    "legend": "רמת התחלה",
+    "ageButtons": 0,
+    "learningAge": 6,
+    "targets": {
+     "small": [],
+     "scrollX": false
+    },
+    "changed": {
+     "learningAge": 10,
+     "stored": "{\"version\":1,\"level\":\"challenging\"}",
+     "level": "challenging",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+     "kidsAge": null,
+     "adaptive": true
+    }
+   },
+   "parent:noClipboardCopy": {
+    "ok": true,
+    "detail": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ]
+   },
+   "parent:backupRestoreStay": {
+    "ok": true,
+    "detail": [
+     "export",
+     "import",
+     "restart-tutorial",
+     "edit-avatar",
+     "reset-game",
+     "full-reset"
+    ]
+   },
+   "parent:noAgeQuestion": {
+    "ok": true,
+    "detail": {
+     "ageButtons": 0,
+     "learningAge": 6
+    }
+   },
+   "parent:fullResetAndLevel": {
+    "ok": true,
+    "detail": {
+     "actions": [
+      "export",
+      "import",
+      "restart-tutorial",
+      "edit-avatar",
+      "reset-game",
+      "full-reset"
+     ],
+     "level": [
+      [
+       "easy",
+       "true"
+      ],
+      [
+       "medium",
+       "false"
+      ],
+      [
+       "challenging",
+       "false"
+      ]
+     ],
+     "legend": "רמת התחלה",
+     "ageButtons": 0,
+     "learningAge": 6,
+     "targets": {
+      "small": [],
+      "scrollX": false
+     },
+     "changed": {
+      "learningAge": 10,
+      "stored": "{\"version\":1,\"level\":\"challenging\"}",
+      "level": "challenging",
+      "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+      "kidsAge": null,
+      "adaptive": true
+     }
+    }
+   },
+   "parent:levelChange": {
+    "ok": true,
+    "detail": {
+     "learningAge": 10,
+     "stored": "{\"version\":1,\"level\":\"challenging\"}",
+     "level": "challenging",
+     "search": "?dev=1&bootVideo=0&updateNow=0&progressBoard=0&autoIdleMs=86400000&kidsPrivacy=1&adaptiveEase=1",
+     "kidsAge": null,
+     "adaptive": true
+    }
+   },
+   "targets44": {
+    "ok": true,
+    "detail": {
+     "first": {
+      "small": [],
+      "scrollX": false
+     },
+     "parent": {
+      "small": [],
+      "scrollX": false
+     }
+    }
+   },
+   "errors": [],
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  }
+ },
+ "reset": {
+  "landscape": {
+   "before": [
+    "bakasun-files",
+    "bakasun-progress-board-v1",
+    "bakasun.ask",
+    "boar-island-quality",
+    "island.adaptiveDifficulty.v1",
+    "island.howTo.v1",
+    "island.soccer.handed",
+    "island.sound",
+    "island.startLevel.v1",
+    "island.v1",
+    "kidfit.cloudVids",
+    "kidfit.profile",
+    "north.cart"
+   ],
+   "dialog": {
+    "title": "איפוס מלא של האי",
+    "text": [
+     "האיפוס המלא מוחק מהמכשיר הזה את כל נתוני האי: העיר, ההתקדמות, הדמות וההעדפות. אחרי האיפוס המשחק ייפתח כמו בפעם הראשונה. אי אפשר לבטל את הפעולה.",
+     "קובץ גיבוי שכבר שמרתם נשאר אצלכם, ואפשר לפתוח אותו בהמשך. נתוני אפליקציית האימונים לא נמחקים."
+    ],
+    "actions": [
+     "close-modal",
+     "full-reset-backup",
+     "full-reset-confirm",
+     "full-reset-cancel"
+    ],
+    "focus": "close-modal",
+    "targets": {
+     "small": [],
+     "scrollX": false
+    }
+   },
+   "cancelKeepsAll": {
+    "ok": true,
+    "detail": {
+     "before": [
+      "bakasun-files",
+      "bakasun-progress-board-v1",
+      "bakasun.ask",
+      "boar-island-quality",
+      "island.adaptiveDifficulty.v1",
+      "island.howTo.v1",
+      "island.soccer.handed",
+      "island.sound",
+      "island.startLevel.v1",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ],
+     "afterCancel": [
+      "bakasun-files",
+      "bakasun-progress-board-v1",
+      "bakasun.ask",
+      "boar-island-quality",
+      "island.adaptiveDifficulty.v1",
+      "island.howTo.v1",
+      "island.soccer.handed",
+      "island.sound",
+      "island.startLevel.v1",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ]
+    }
+   },
+   "dialogTextAndFocus": {
+    "ok": true,
+    "detail": {
+     "title": "איפוס מלא של האי",
+     "text": [
+      "האיפוס המלא מוחק מהמכשיר הזה את כל נתוני האי: העיר, ההתקדמות, הדמות וההעדפות. אחרי האיפוס המשחק ייפתח כמו בפעם הראשונה. אי אפשר לבטל את הפעולה.",
+      "קובץ גיבוי שכבר שמרתם נשאר אצלכם, ואפשר לפתוח אותו בהמשך. נתוני אפליקציית האימונים לא נמחקים."
+     ],
+     "actions": [
+      "close-modal",
+      "full-reset-backup",
+      "full-reset-confirm",
+      "full-reset-cancel"
+     ],
+     "focus": "close-modal",
+     "targets": {
+      "small": [],
+      "scrollX": false
+     }
+    }
+   },
+   "after": {
+    "keys": [
+     "bakasun-files",
+     "bakasun.ask",
+     "island.v1",
+     "kidfit.cloudVids",
+     "kidfit.profile",
+     "north.cart"
+    ],
+    "foreign": {
+     "north.cart": "[]",
+     "kidfit.profile": "{\"name\":\"kid\"}",
+     "kidfit.cloudVids": "[]",
+     "bakasun.ask": "1",
+     "bakasun-files": "f"
+    },
+    "created": false,
+    "money": 1200,
+    "avatarModal": true,
+    "level": [
+     [
+      "easy",
+      "true"
+     ],
+     [
+      "medium",
+      "false"
+     ],
+     [
+      "challenging",
+      "false"
+     ]
+    ],
+    "mark": null,
+    "hash": ""
+   },
+   "firstRunAgain": {
+    "ok": true,
+    "detail": {
+     "keys": [
+      "bakasun-files",
+      "bakasun.ask",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ],
+     "foreign": {
+      "north.cart": "[]",
+      "kidfit.profile": "{\"name\":\"kid\"}",
+      "kidfit.cloudVids": "[]",
+      "bakasun.ask": "1",
+      "bakasun-files": "f"
+     },
+     "created": false,
+     "money": 1200,
+     "avatarModal": true,
+     "level": [
+      [
+       "easy",
+       "true"
+      ],
+      [
+       "medium",
+       "false"
+      ],
+      [
+       "challenging",
+       "false"
+      ]
+     ],
+     "mark": null,
+     "hash": ""
+    }
+   },
+   "islandKeysGone": {
+    "ok": true,
+    "detail": [
+     "bakasun-files",
+     "bakasun.ask",
+     "island.v1",
+     "kidfit.cloudVids",
+     "kidfit.profile",
+     "north.cart"
+    ]
+   },
+   "foreignKeysUntouched": {
+    "ok": true,
+    "detail": {
+     "north.cart": "[]",
+     "kidfit.profile": "{\"name\":\"kid\"}",
+     "kidfit.cloudVids": "[]",
+     "bakasun.ask": "1",
+     "bakasun-files": "f"
+    }
+   },
+   "errors": [],
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  },
+  "portrait": {
+   "before": [
+    "bakasun-files",
+    "bakasun-progress-board-v1",
+    "bakasun.ask",
+    "boar-island-quality",
+    "island.adaptiveDifficulty.v1",
+    "island.howTo.v1",
+    "island.soccer.handed",
+    "island.sound",
+    "island.startLevel.v1",
+    "island.v1",
+    "kidfit.cloudVids",
+    "kidfit.profile",
+    "north.cart"
+   ],
+   "dialog": {
+    "title": "איפוס מלא של האי",
+    "text": [
+     "האיפוס המלא מוחק מהמכשיר הזה את כל נתוני האי: העיר, ההתקדמות, הדמות וההעדפות. אחרי האיפוס המשחק ייפתח כמו בפעם הראשונה. אי אפשר לבטל את הפעולה.",
+     "קובץ גיבוי שכבר שמרתם נשאר אצלכם, ואפשר לפתוח אותו בהמשך. נתוני אפליקציית האימונים לא נמחקים."
+    ],
+    "actions": [
+     "close-modal",
+     "full-reset-backup",
+     "full-reset-confirm",
+     "full-reset-cancel"
+    ],
+    "focus": "close-modal",
+    "targets": {
+     "small": [],
+     "scrollX": false
+    }
+   },
+   "cancelKeepsAll": {
+    "ok": true,
+    "detail": {
+     "before": [
+      "bakasun-files",
+      "bakasun-progress-board-v1",
+      "bakasun.ask",
+      "boar-island-quality",
+      "island.adaptiveDifficulty.v1",
+      "island.howTo.v1",
+      "island.soccer.handed",
+      "island.sound",
+      "island.startLevel.v1",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ],
+     "afterCancel": [
+      "bakasun-files",
+      "bakasun-progress-board-v1",
+      "bakasun.ask",
+      "boar-island-quality",
+      "island.adaptiveDifficulty.v1",
+      "island.howTo.v1",
+      "island.soccer.handed",
+      "island.sound",
+      "island.startLevel.v1",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ]
+    }
+   },
+   "dialogTextAndFocus": {
+    "ok": true,
+    "detail": {
+     "title": "איפוס מלא של האי",
+     "text": [
+      "האיפוס המלא מוחק מהמכשיר הזה את כל נתוני האי: העיר, ההתקדמות, הדמות וההעדפות. אחרי האיפוס המשחק ייפתח כמו בפעם הראשונה. אי אפשר לבטל את הפעולה.",
+      "קובץ גיבוי שכבר שמרתם נשאר אצלכם, ואפשר לפתוח אותו בהמשך. נתוני אפליקציית האימונים לא נמחקים."
+     ],
+     "actions": [
+      "close-modal",
+      "full-reset-backup",
+      "full-reset-confirm",
+      "full-reset-cancel"
+     ],
+     "focus": "close-modal",
+     "targets": {
+      "small": [],
+      "scrollX": false
+     }
+    }
+   },
+   "after": {
+    "keys": [
+     "bakasun-files",
+     "bakasun.ask",
+     "island.v1",
+     "kidfit.cloudVids",
+     "kidfit.profile",
+     "north.cart"
+    ],
+    "foreign": {
+     "north.cart": "[]",
+     "kidfit.profile": "{\"name\":\"kid\"}",
+     "kidfit.cloudVids": "[]",
+     "bakasun.ask": "1",
+     "bakasun-files": "f"
+    },
+    "created": false,
+    "money": 1200,
+    "avatarModal": true,
+    "level": [
+     [
+      "easy",
+      "true"
+     ],
+     [
+      "medium",
+      "false"
+     ],
+     [
+      "challenging",
+      "false"
+     ]
+    ],
+    "mark": null,
+    "hash": ""
+   },
+   "firstRunAgain": {
+    "ok": true,
+    "detail": {
+     "keys": [
+      "bakasun-files",
+      "bakasun.ask",
+      "island.v1",
+      "kidfit.cloudVids",
+      "kidfit.profile",
+      "north.cart"
+     ],
+     "foreign": {
+      "north.cart": "[]",
+      "kidfit.profile": "{\"name\":\"kid\"}",
+      "kidfit.cloudVids": "[]",
+      "bakasun.ask": "1",
+      "bakasun-files": "f"
+     },
+     "created": false,
+     "money": 1200,
+     "avatarModal": true,
+     "level": [
+      [
+       "easy",
+       "true"
+      ],
+      [
+       "medium",
+       "false"
+      ],
+      [
+       "challenging",
+       "false"
+      ]
+     ],
+     "mark": null,
+     "hash": ""
+    }
+   },
+   "islandKeysGone": {
+    "ok": true,
+    "detail": [
+     "bakasun-files",
+     "bakasun.ask",
+     "island.v1",
+     "kidfit.cloudVids",
+     "kidfit.profile",
+     "north.cart"
+    ]
+   },
+   "foreignKeysUntouched": {
+    "ok": true,
+    "detail": {
+     "north.cart": "[]",
+     "kidfit.profile": "{\"name\":\"kid\"}",
+     "kidfit.cloudVids": "[]",
+     "bakasun.ask": "1",
+     "bakasun-files": "f"
+    }
+   },
+   "errors": [],
+   "noPageErrors": {
+    "ok": true,
+    "detail": []
+   }
+  }
+ },
+ "structure": {
+  "off:same:avatar": true,
+  "off:same:city": true,
+  "off:same:training": true,
+  "off:same:parent": true,
+  "zero:same:avatar": true,
+  "zero:same:city": true,
+  "zero:same:training": true,
+  "zero:same:parent": true,
+  "firstRunShown": true,
+  "trainingLinksOff": true,
+  "copyButtonOff": true,
+  "ageQuestionOff": true,
+  "noPageErrors": {
+   "ok": true,
+   "detail": {
+    "main": [],
+    "off": [],
+    "zero": []
+   }
+  },
+  "soccer": {
+   "off:sameGame": true,
+   "zero:sameGame": true,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "zero": []
+    }
+   }
+  },
+  "hoops": {
+   "off:sameGame": true,
+   "zero:sameGame": true,
+   "noPageErrors": {
+    "ok": true,
+    "detail": {
+     "main": [],
+     "off": [],
+     "zero": []
+    }
+   }
+  }
+ }
+}
