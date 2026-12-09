@@ -1,0 +1,1026 @@
+{
+  "baseCommit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "baselineOnly": false,
+  "capturedAt": "2026-12-02T09:45:00.644Z",
+  "viewport": [
+    844,
+    390
+  ],
+  "dpr": 1,
+  "browser": "151.0.7922.173",
+  "renderer": "ANGLE SwiftShader",
+  "purpose": "Asset inspection studio. These draw counts are separate from actual game frame budgets.",
+  "renderSetup": {
+    "toneMapping": "ACESFilmic",
+    "exposure": 0.96,
+    "shadows": false,
+    "antialias": true,
+    "background": "#d9e3db",
+    "hemiIntensity": 2.2,
+    "sunIntensity": 3,
+    "rimIntensity": 1.3
+  },
+  "method": "RGB mean absolute difference over identical camera/frame/object transforms; foreground union alpha>127 excludes empty background; per-asset ROI from baseline projected world bounds plus2pixels; silhouette IoU uses alpha masks",
+  "blockedExternalRequests": [],
+  "missingLocalRequests": [],
+  "errors": [],
+  "scenarios": [
+    {
+      "id": "defense-boars-detail",
+      "assets": [
+        "boar-amber",
+        "boar-ash",
+        "boar-striped"
+      ],
+      "experimentOnly": false,
+      "clip": "trot",
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          2.25,
+          8.2
+        ],
+        "target": [
+          0,
+          0.7,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "boar-amber",
+          "offset": [
+            -2.6622513685826155,
+            0.006082889688695969,
+            -0.17053838115168152
+          ],
+          "scale": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "boar-ash",
+          "offset": [
+            -0.062251368582615596,
+            0.006082889688695969,
+            -0.17053838115168152
+          ],
+          "scale": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "boar-striped",
+          "offset": [
+            2.5377486314173847,
+            0.006082889688695969,
+            -0.17053838115168152
+          ],
+          "scale": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1.5,
+      "screenshots": {
+        "before": "defense-boars-detail-before.png",
+        "after": "defense-boars-detail-after.png"
+      },
+      "before": {
+        "frame": 1,
+        "calls": 15,
+        "triangles": 13448,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 2,
+        "calls": 15,
+        "triangles": 12152,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0.25679912504557056,
+        "rgbMaeNormalized": 0.001007055392335571,
+        "foregroundRgbMae255": 2.1540040534220237,
+        "foregroundPixels": 38486,
+        "silhouetteIoU": 0.9840721301252403,
+        "maxChannelDifference": 202,
+        "roi": [
+          {
+            "id": "boar-amber",
+            "rect": [
+              89,
+              104,
+              242,
+              177
+            ],
+            "rgbMae255": 0.38099017914118066,
+            "foregroundRgbMae255": 1.5417236662106704
+          },
+          {
+            "id": "boar-ash",
+            "rect": [
+              321,
+              102,
+              202,
+              180
+            ],
+            "rgbMae255": 0.9581499816648331,
+            "foregroundRgbMae255": 2.6031673402984317
+          },
+          {
+            "id": "boar-striped",
+            "rect": [
+              513,
+              104,
+              242,
+              177
+            ],
+            "rgbMae255": 0.7790618044855333,
+            "foregroundRgbMae255": 2.1788537331836095
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-guards-detail",
+      "assets": [
+        "guard-ranger",
+        "guard-lookout",
+        "guard-keeper"
+      ],
+      "experimentOnly": false,
+      "clip": "alert",
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          1.9,
+          5.4
+        ],
+        "target": [
+          0,
+          0.72,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "guard-ranger",
+          "offset": [
+            -1.753924235650459,
+            9.131805541340993e-7,
+            -0.1627888627845805
+          ],
+          "scale": [
+            1.25,
+            1.25,
+            1.25
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "guard-lookout",
+          "offset": [
+            -0.1032388344134419,
+            9.131823136433043e-7,
+            -0.16087704155779567
+          ],
+          "scale": [
+            1.25,
+            1.25,
+            1.25
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "guard-keeper",
+          "offset": [
+            1.552809380971013,
+            9.13176927835619e-7,
+            -0.1443619552319888
+          ],
+          "scale": [
+            1.25,
+            1.25,
+            1.25
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1.25,
+      "screenshots": {
+        "before": "defense-guards-detail-before.png",
+        "after": "defense-guards-detail-after.png"
+      },
+      "before": {
+        "frame": 3,
+        "calls": 3,
+        "triangles": 45822,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 4,
+        "calls": 3,
+        "triangles": 45822,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0,
+        "rgbMaeNormalized": 0,
+        "foregroundRgbMae255": 0,
+        "foregroundPixels": 19659,
+        "silhouetteIoU": 1,
+        "maxChannelDifference": 0,
+        "roi": [
+          {
+            "id": "guard-ranger",
+            "rect": [
+              167,
+              82,
+              136,
+              205
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          },
+          {
+            "id": "guard-lookout",
+            "rect": [
+              368,
+              82,
+              108,
+              205
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          },
+          {
+            "id": "guard-keeper",
+            "rect": [
+              540,
+              82,
+              139,
+              206
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-boss-detail",
+      "assets": [
+        "alien-boss"
+      ],
+      "experimentOnly": false,
+      "clip": null,
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          3.6,
+          7
+        ],
+        "target": [
+          0,
+          0.6,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "alien-boss",
+          "offset": [
+            0,
+            0.6346409916877747,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1,
+      "screenshots": {
+        "before": "defense-boss-detail-before.png",
+        "after": "defense-boss-detail-after.png"
+      },
+      "before": {
+        "frame": 5,
+        "calls": 2,
+        "triangles": 19112,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 6,
+        "calls": 2,
+        "triangles": 5352,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0.38213330902904363,
+        "rgbMaeNormalized": 0.0014985619961923279,
+        "foregroundRgbMae255": 3.2453943774237173,
+        "foregroundPixels": 37219,
+        "silhouetteIoU": 0.9858943012977243,
+        "maxChannelDifference": 232,
+        "roi": [
+          {
+            "id": "alien-boss",
+            "rect": [
+              149,
+              73,
+              546,
+              277
+            ],
+            "rgbMae255": 0.8316671295010645,
+            "foregroundRgbMae255": 3.2453943774237173
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-scene-props",
+      "assets": [
+        "farm-island",
+        "crop-patch",
+        "farm-shelter",
+        "guard-station",
+        "island-palm"
+      ],
+      "experimentOnly": false,
+      "clip": null,
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          5.7,
+          16
+        ],
+        "target": [
+          0,
+          0.8,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "farm-island",
+          "offset": [
+            -5.656642598959216,
+            0.06532967249810442,
+            -0.0493643188801991
+          ],
+          "scale": [
+            0.14517705384166615,
+            0.14517705384166615,
+            0.14517705384166615
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "crop-patch",
+          "offset": [
+            -2.800000011844925,
+            -1.554462070798549e-9,
+            -3.2449315456872796e-8
+          ],
+          "scale": [
+            1.1590908839682907,
+            1.1590908839682907,
+            1.1590908839682907
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "farm-shelter",
+          "offset": [
+            0,
+            3.285071479296137e-9,
+            0
+          ],
+          "scale": [
+            0.6889294376936581,
+            0.6889294376936581,
+            0.6889294376936581
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "guard-station",
+          "offset": [
+            2.799999990384194,
+            4.486843937211305e-9,
+            -2.634261786482739e-8
+          ],
+          "scale": [
+            0.9409593946931378,
+            0.9409593946931378,
+            0.9409593946931378
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "island-palm",
+          "offset": [
+            5.391067026424457,
+            0.009879804770071684,
+            0.03372003783499555
+          ],
+          "scale": [
+            0.79934026482679,
+            0.79934026482679,
+            0.79934026482679
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1,
+      "screenshots": {
+        "before": "defense-scene-props-before.png",
+        "after": "defense-scene-props-after.png"
+      },
+      "before": {
+        "frame": 1,
+        "calls": 6,
+        "triangles": 16472,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 2,
+        "calls": 6,
+        "triangles": 13090,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0.060874144286466564,
+        "rgbMaeNormalized": 0.00023872213445673163,
+        "foregroundRgbMae255": 1.0136896539510503,
+        "foregroundPixels": 18822,
+        "silhouetteIoU": 0.9944745510572734,
+        "maxChannelDifference": 234,
+        "roi": [
+          {
+            "id": "farm-island",
+            "rect": [
+              140,
+              198,
+              154,
+              46
+            ],
+            "rgbMae255": 0.4324298889516281,
+            "foregroundRgbMae255": 1.1981872294372293
+          },
+          {
+            "id": "crop-patch",
+            "rect": [
+              250,
+              186,
+              134,
+              57
+            ],
+            "rgbMae255": 0.09967705332984202,
+            "foregroundRgbMae255": 0.2242513500245459
+          },
+          {
+            "id": "farm-shelter",
+            "rect": [
+              360,
+              146,
+              124,
+              95
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          },
+          {
+            "id": "guard-station",
+            "rect": [
+              474,
+              123,
+              107,
+              116
+            ],
+            "rgbMae255": 0.33776452895047804,
+            "foregroundRgbMae255": 0.6581252027246188
+          },
+          {
+            "id": "island-palm",
+            "rect": [
+              552,
+              120,
+              163,
+              125
+            ],
+            "rgbMae255": 0.6955419222903886,
+            "foregroundRgbMae255": 4.786762075134168
+          }
+        ]
+      },
+      "isolatedCropMetrics": {
+        "note": "Only crop-patch rendered; same camera, lighting and world transform as the group. Group ROI also includes neighbouring island pixels.",
+        "rgbMae255": 0,
+        "rgbMaeNormalized": 0,
+        "foregroundRgbMae255": 0,
+        "foregroundPixels": 2924,
+        "silhouetteIoU": 1,
+        "maxChannelDifference": 0,
+        "roi": [
+          {
+            "id": "crop-patch",
+            "rect": [
+              250,
+              186,
+              134,
+              57
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-boars-distance",
+      "assets": [
+        "boar-amber",
+        "boar-ash",
+        "boar-striped"
+      ],
+      "experimentOnly": false,
+      "clip": "trot",
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          5.2,
+          21
+        ],
+        "target": [
+          0,
+          0.65,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "boar-amber",
+          "offset": [
+            -4.24150091238841,
+            0.0040552597924639056,
+            -0.11369225410112105
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "boar-ash",
+          "offset": [
+            -0.04150091238841036,
+            0.0040552597924639056,
+            -0.11369225410112116
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "boar-striped",
+          "offset": [
+            4.15849908761159,
+            0.0040552597924639056,
+            -0.11369225410112105
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1,
+      "screenshots": {
+        "before": "defense-boars-distance-before.png",
+        "after": "defense-boars-distance-after.png"
+      },
+      "before": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 13448,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 12152,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0.020600923563008872,
+        "rgbMaeNormalized": 0.00008078793554121127,
+        "foregroundRgbMae255": 2.5309922851822293,
+        "foregroundPixels": 2506,
+        "silhouetteIoU": 0.9800478850758181,
+        "maxChannelDifference": 151,
+        "roi": [
+          {
+            "id": "boar-amber",
+            "rect": [
+              275,
+              171,
+              57,
+              51
+            ],
+            "rgbMae255": 0.4982226808852196,
+            "foregroundRgbMae255": 1.8165735567970205
+          },
+          {
+            "id": "boar-ash",
+            "rect": [
+              398,
+              171,
+              48,
+              51
+            ],
+            "rgbMae255": 1.2592592592592593,
+            "foregroundRgbMae255": 3.247422680412371
+          },
+          {
+            "id": "boar-striped",
+            "rect": [
+              512,
+              171,
+              57,
+              51
+            ],
+            "rgbMae255": 0.7739938080495357,
+            "foregroundRgbMae255": 2.4067611777535443
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-guards-distance",
+      "assets": [
+        "guard-ranger",
+        "guard-lookout",
+        "guard-keeper"
+      ],
+      "experimentOnly": false,
+      "clip": "patrol",
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          4.4,
+          16
+        ],
+        "target": [
+          0,
+          0.65,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "guard-ranger",
+          "offset": [
+            -3.483139388520367,
+            7.305444433072794e-7,
+            -0.13023109022766438
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "guard-lookout",
+          "offset": [
+            -0.08259106753075351,
+            7.305458509146435e-7,
+            -0.12870163324623657
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        },
+        {
+          "id": "guard-keeper",
+          "offset": [
+            3.3222475047768105,
+            7.305415422684952e-7,
+            -0.11548956418559106
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1,
+      "screenshots": {
+        "before": "defense-guards-distance-before.png",
+        "after": "defense-guards-distance-after.png"
+      },
+      "before": {
+        "frame": 11,
+        "calls": 3,
+        "triangles": 45822,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 12,
+        "calls": 3,
+        "triangles": 45822,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 0,
+        "rgbMaeNormalized": 0,
+        "foregroundRgbMae255": 0,
+        "foregroundPixels": 1442,
+        "silhouetteIoU": 1,
+        "maxChannelDifference": 0,
+        "roi": [
+          {
+            "id": "guard-ranger",
+            "rect": [
+              279,
+              165,
+              37,
+              59
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          },
+          {
+            "id": "guard-lookout",
+            "rect": [
+              407,
+              165,
+              30,
+              59
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          },
+          {
+            "id": "guard-keeper",
+            "rect": [
+              528,
+              165,
+              37,
+              59
+            ],
+            "rgbMae255": 0,
+            "foregroundRgbMae255": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "defense-boar-rejected",
+      "assets": [
+        "boar-amber"
+      ],
+      "experimentOnly": true,
+      "clip": "trot",
+      "time": 0.37,
+      "camera": {
+        "position": [
+          0,
+          1.9,
+          3.7
+        ],
+        "target": [
+          0,
+          0.8,
+          0
+        ],
+        "fov": 36
+      },
+      "placements": [
+        {
+          "id": "boar-amber",
+          "offset": [
+            -0.041500912388410416,
+            0.0040552597924639056,
+            -0.11369225410112105
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0,
+            "XYZ"
+          ]
+        }
+      ],
+      "scale": 1,
+      "screenshots": {
+        "before": "defense-boar-rejected-before.png",
+        "after": "defense-boar-rejected-after.png"
+      },
+      "before": {
+        "frame": 13,
+        "calls": 5,
+        "triangles": 4448,
+        "points": 0,
+        "lines": 0
+      },
+      "after": {
+        "frame": 14,
+        "calls": 5,
+        "triangles": 128,
+        "points": 0,
+        "lines": 0
+      },
+      "wasmUnavailable": true,
+      "metrics": {
+        "rgbMae255": 5.859950581277595,
+        "rgbMaeNormalized": 0.022980198357951353,
+        "foregroundRgbMae255": 74.4550354609929,
+        "foregroundPixels": 25850,
+        "silhouetteIoU": 0.37613152804642164,
+        "maxChannelDifference": 234,
+        "roi": [
+          {
+            "id": "boar-amber",
+            "rect": [
+              267,
+              101,
+              310,
+              289
+            ],
+            "rgbMae255": 21.529873125720876,
+            "foregroundRgbMae255": 74.4550354609929
+          }
+        ]
+      }
+    }
+  ],
+  "updatedAt": "2026-12-02T09:48:36.788Z",
+  "recaptureHistory": [
+    {
+      "capturedAt": "2026-12-02T09:47:52.246Z",
+      "scenarios": [
+        "defense-scene-props"
+      ]
+    },
+    {
+      "capturedAt": "2026-12-02T09:48:36.788Z",
+      "scenarios": [
+        "defense-scene-props"
+      ]
+    }
+  ]
+}

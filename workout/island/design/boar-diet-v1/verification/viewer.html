@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>boar-diet-v1 verification</title>
+<link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#d9e3db}canvas{display:block;width:844px;height:390px}</style>
+<canvas width="844" height="390"></canvas>
+<script type="module">
+import * as T from '../../defense-v7/vendor/three.module.js';
+import {GLTFLoader} from '../../defense-v7/vendor/GLTFLoader.js';
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(844,390,false);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;
+renderer.setClearColor(0xd9e3db,0);
+const camera=new T.PerspectiveCamera(36,844/390,.01,300);
+const loader=new GLTFLoader(),scene=new T.Scene(),content=new T.Group();scene.add(content);
+const sun=new T.DirectionalLight('#fff0cf',3);sun.position.set(-8,18,8);
+const rim=new T.DirectionalLight('#a9ded8',1.3);rim.position.set(8,7,-6);
+scene.add(new T.HemisphereLight('#dceadf','#526957',2.2),sun,rim);
+const cache=new Map();
+async function load(path){if(!cache.has(path))cache.set(path,loader.loadAsync(path));return cache.get(path);}
+let active=[];
+window.defenseCapture={
+ async inspect(path){const g=await load(path);const b=new T.Box3().setFromObject(g.scene);return {bounds:[b.min.toArray(),b.max.toArray()],clips:g.animations.map(a=>({name:a.name,duration:a.duration})),nodes:g.scene.children.length};},
+ async render(spec){
+  for(const a of active){content.remove(a.root);a.mixer?.stopAllAction();}active=[];
+  for(const item of spec.assets){
+   const gltf=await load(item.path),root=gltf.scene;
+   root.position.set(0,0,0);root.rotation.set(0,item.yaw??.3,0);root.scale.setScalar(item.scale??1);
+   const mixer=gltf.animations.length?new T.AnimationMixer(root):null;
+   if(mixer){const clip=gltf.animations.find(a=>a.name===spec.clip)||gltf.animations[0];mixer.clipAction(clip).play();mixer.setTime(spec.time??.37);}
+   root.updateMatrixWorld(true);
+   const bounds=new T.Box3().setFromObject(root),center=bounds.getCenter(new T.Vector3());
+   if(item.offset)root.position.fromArray(item.offset);
+   else root.position.set((item.x??0)-center.x,-bounds.min.y,-center.z);
+   root.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=false;o.receiveShadow=false;}});
+   content.add(root);active.push({root,mixer,id:item.id});
+  }
+  camera.position.fromArray(spec.camera.position);camera.lookAt(...spec.camera.target);camera.fov=spec.camera.fov??36;camera.updateProjectionMatrix();
+  scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);renderer.render(scene,camera);
+  const gl=renderer.getContext(),pixels=new Uint8Array(844*390*4);gl.readPixels(0,0,844,390,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+  const binary=[];for(let i=0;i<pixels.length;i+=32768)binary.push(String.fromCharCode(...pixels.subarray(i,i+32768)));
+  const rois=active.map(a=>{const b=new T.Box3().setFromObject(a.root),points=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])points.push(new T.Vector3(x,y,z).project(camera));const l=Math.max(0,Math.floor(Math.min(...points.map(p=>(p.x*.5+.5)*844)))-2),r=Math.min(844,Math.ceil(Math.max(...points.map(p=>(p.x*.5+.5)*844)))+2),t=Math.max(0,Math.floor(Math.min(...points.map(p=>(-.5*p.y+.5)*390)))-2),bt=Math.min(390,Math.ceil(Math.max(...points.map(p=>(-.5*p.y+.5)*390)))+2);return {id:a.id,rect:[l,t,r-l,bt-t]};});
+  return {pixelsBase64:btoa(binary.join('')),rois,placements:active.map(a=>({id:a.id,offset:a.root.position.toArray(),scale:a.root.scale.toArray(),rotation:a.root.rotation.toArray()})),render:{...renderer.info.render},camera:{position:camera.position.toArray(),target:spec.camera.target,fov:camera.fov},wasmUnavailable:typeof WebAssembly==='undefined'};
+ }
+};
+window.captureReady=true;
+</script>

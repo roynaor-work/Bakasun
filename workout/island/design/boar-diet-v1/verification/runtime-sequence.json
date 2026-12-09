@@ -1,0 +1,1182 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "release": "island-v2-20261107-34",
+  "seed": 4242,
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "browser": "151.0.7922.173",
+  "seconds": 12,
+  "sampleInterval": 0.5,
+  "samples": 24,
+  "quality": "normal",
+  "note": "Fixed game-time steps; every capture forces all shadow passes. This is not an FPS benchmark. Water shader time follows the simulated game clock.",
+  "sourceHashes": {
+    "tools/qem.mjs": "f1becae117477c540b1bd590ded34f2d9ec1c8856f2480f09c51bf97487851d7",
+    "tools/project-attributes.mjs": "faa8994acd508a5ec9869578b72f53fe4fb08cf422bf4ec374d88d51dd48c119",
+    "tools/runtime-policy.mjs": "6e274aa1d9b8853a0efe1de565ec4dcbce084df9828ded022c141e5737135e97",
+    "runtime-adapter.mjs": "6451a935c0c64b967b81dfce7006aff5a7f64c95eddb5ede80c6820702f57a72",
+    "models/runtime-pack.json.gz": "7ec27b4c735b2a81a3805d3975b3d318db93ed7a90450d768417af470a41e95e"
+  },
+  "sourcesUnchanged": true,
+  "summary": {
+    "before": {
+      "all": {
+        "mean": 503539.0833333333,
+        "p95": 513318,
+        "max": 513340
+      },
+      "main": {
+        "mean": 354664.0833333333,
+        "p95": 359578,
+        "max": 359600
+      },
+      "shadow": {
+        "mean": 148875,
+        "p95": 153740,
+        "max": 153740
+      }
+    },
+    "after": {
+      "all": {
+        "mean": 85220.75,
+        "p95": 87893,
+        "max": 87915
+      },
+      "main": {
+        "mean": 63792.416666666664,
+        "p95": 65153,
+        "max": 65175
+      },
+      "shadow": {
+        "mean": 21428.333333333332,
+        "p95": 22740,
+        "max": 22740
+      }
+    }
+  },
+  "errors": [],
+  "external": [],
+  "missing": [],
+  "frames": [
+    {
+      "index": 0,
+      "time": 0.49999999999999994,
+      "mode": "battle",
+      "alive": 1,
+      "kinds": [
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 466542,
+          "calls": 220
+        },
+        "main": {
+          "triangles": 336154,
+          "calls": 178
+        },
+        "shadow": {
+          "triangles": 130388,
+          "calls": 42
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 75229,
+          "calls": 705
+        },
+        "main": {
+          "triangles": 58785,
+          "calls": 602
+        },
+        "shadow": {
+          "triangles": 16444,
+          "calls": 103
+        }
+      },
+      "applyMs": 851,
+      "matched": {
+        "matched": 230,
+        "missed": 222,
+        "chunks": 552
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 1,
+      "time": 0.9999999999999999,
+      "mode": "battle",
+      "alive": 1,
+      "kinds": [
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 466506,
+          "calls": 217
+        },
+        "main": {
+          "triangles": 336118,
+          "calls": 175
+        },
+        "shadow": {
+          "triangles": 130388,
+          "calls": 42
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 75193,
+          "calls": 693
+        },
+        "main": {
+          "triangles": 58749,
+          "calls": 590
+        },
+        "shadow": {
+          "triangles": 16444,
+          "calls": 103
+        }
+      },
+      "applyMs": 793.2000000001863,
+      "matched": {
+        "matched": 457,
+        "missed": 444,
+        "chunks": 1095
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 2,
+      "time": 1.5000000000000013,
+      "mode": "battle",
+      "alive": 1,
+      "kinds": [
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 466530,
+          "calls": 219
+        },
+        "main": {
+          "triangles": 336142,
+          "calls": 177
+        },
+        "shadow": {
+          "triangles": 130388,
+          "calls": 42
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 75217,
+          "calls": 701
+        },
+        "main": {
+          "triangles": 58773,
+          "calls": 598
+        },
+        "shadow": {
+          "triangles": 16444,
+          "calls": 103
+        }
+      },
+      "applyMs": 676.3000000002794,
+      "matched": {
+        "matched": 686,
+        "missed": 666,
+        "chunks": 1644
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 3,
+      "time": 2.0000000000000027,
+      "mode": "battle",
+      "alive": 2,
+      "kinds": [
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 489882,
+          "calls": 259
+        },
+        "main": {
+          "triangles": 347818,
+          "calls": 197
+        },
+        "shadow": {
+          "triangles": 142064,
+          "calls": 62
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 81513,
+          "calls": 741
+        },
+        "main": {
+          "triangles": 61921,
+          "calls": 618
+        },
+        "shadow": {
+          "triangles": 19592,
+          "calls": 123
+        }
+      },
+      "applyMs": 705,
+      "matched": {
+        "matched": 930,
+        "missed": 893,
+        "chunks": 2193
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 4,
+      "time": 2.500000000000001,
+      "mode": "battle",
+      "alive": 2,
+      "kinds": [
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 489880,
+          "calls": 258
+        },
+        "main": {
+          "triangles": 347816,
+          "calls": 196
+        },
+        "shadow": {
+          "triangles": 142064,
+          "calls": 62
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 81511,
+          "calls": 740
+        },
+        "main": {
+          "triangles": 61919,
+          "calls": 617
+        },
+        "shadow": {
+          "triangles": 19592,
+          "calls": 123
+        }
+      },
+      "applyMs": 752.7000000001863,
+      "matched": {
+        "matched": 1174,
+        "missed": 1120,
+        "chunks": 2742
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 5,
+      "time": 2.999999999999999,
+      "mode": "battle",
+      "alive": 2,
+      "kinds": [
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 489916,
+          "calls": 261
+        },
+        "main": {
+          "triangles": 347852,
+          "calls": 199
+        },
+        "shadow": {
+          "triangles": 142064,
+          "calls": 62
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 81547,
+          "calls": 752
+        },
+        "main": {
+          "triangles": 61955,
+          "calls": 629
+        },
+        "shadow": {
+          "triangles": 19592,
+          "calls": 123
+        }
+      },
+      "applyMs": 738.7999999998137,
+      "matched": {
+        "matched": 1421,
+        "missed": 1347,
+        "chunks": 3300
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 6,
+      "time": 3.4999999999999973,
+      "mode": "battle",
+      "alive": 2,
+      "kinds": [
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 489892,
+          "calls": 259
+        },
+        "main": {
+          "triangles": 347828,
+          "calls": 197
+        },
+        "shadow": {
+          "triangles": 142064,
+          "calls": 62
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 81523,
+          "calls": 744
+        },
+        "main": {
+          "triangles": 61931,
+          "calls": 621
+        },
+        "shadow": {
+          "triangles": 19592,
+          "calls": 123
+        }
+      },
+      "applyMs": 737.7999999998137,
+      "matched": {
+        "matched": 1666,
+        "missed": 1574,
+        "chunks": 3852
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 7,
+      "time": 3.9999999999999956,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513268,
+          "calls": 301
+        },
+        "main": {
+          "triangles": 359528,
+          "calls": 219
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87843,
+          "calls": 792
+        },
+        "main": {
+          "triangles": 65103,
+          "calls": 649
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1105.3999999999069,
+      "matched": {
+        "matched": 1928,
+        "missed": 1806,
+        "chunks": 4410
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 8,
+      "time": 4.499999999999994,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513294,
+          "calls": 304
+        },
+        "main": {
+          "triangles": 359554,
+          "calls": 222
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87869,
+          "calls": 801
+        },
+        "main": {
+          "triangles": 65129,
+          "calls": 658
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1095.1000000000931,
+      "matched": {
+        "matched": 2192,
+        "missed": 2038,
+        "chunks": 4974
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 9,
+      "time": 4.999999999999992,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513258,
+          "calls": 301
+        },
+        "main": {
+          "triangles": 359518,
+          "calls": 219
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87833,
+          "calls": 789
+        },
+        "main": {
+          "triangles": 65093,
+          "calls": 646
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 921.1999999997206,
+      "matched": {
+        "matched": 2453,
+        "missed": 2270,
+        "chunks": 5529
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 10,
+      "time": 5.49999999999999,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513306,
+          "calls": 305
+        },
+        "main": {
+          "triangles": 359566,
+          "calls": 223
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87881,
+          "calls": 805
+        },
+        "main": {
+          "triangles": 65141,
+          "calls": 662
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 823,
+      "matched": {
+        "matched": 2718,
+        "missed": 2502,
+        "chunks": 6096
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 11,
+      "time": 5.9999999999999885,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513318,
+          "calls": 306
+        },
+        "main": {
+          "triangles": 359578,
+          "calls": 224
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87893,
+          "calls": 809
+        },
+        "main": {
+          "triangles": 65153,
+          "calls": 666
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 850.7999999998137,
+      "matched": {
+        "matched": 2984,
+        "missed": 2734,
+        "chunks": 6666
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 12,
+      "time": 6.499999999999987,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513256,
+          "calls": 300
+        },
+        "main": {
+          "triangles": 359516,
+          "calls": 218
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87831,
+          "calls": 788
+        },
+        "main": {
+          "triangles": 65091,
+          "calls": 645
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 966.8999999999069,
+      "matched": {
+        "matched": 3245,
+        "missed": 2966,
+        "chunks": 7221
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 13,
+      "time": 6.999999999999985,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513280,
+          "calls": 302
+        },
+        "main": {
+          "triangles": 359540,
+          "calls": 220
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87855,
+          "calls": 796
+        },
+        "main": {
+          "triangles": 65115,
+          "calls": 653
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1021.1000000000931,
+      "matched": {
+        "matched": 3508,
+        "missed": 3198,
+        "chunks": 7782
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 14,
+      "time": 7.499999999999983,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513292,
+          "calls": 303
+        },
+        "main": {
+          "triangles": 359552,
+          "calls": 221
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87867,
+          "calls": 800
+        },
+        "main": {
+          "triangles": 65127,
+          "calls": 657
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1448.6999999997206,
+      "matched": {
+        "matched": 3772,
+        "missed": 3430,
+        "chunks": 8346
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 15,
+      "time": 7.999999999999981,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513256,
+          "calls": 300
+        },
+        "main": {
+          "triangles": 359516,
+          "calls": 218
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87831,
+          "calls": 788
+        },
+        "main": {
+          "triangles": 65091,
+          "calls": 645
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1160.1000000000931,
+      "matched": {
+        "matched": 4033,
+        "missed": 3662,
+        "chunks": 8901
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 16,
+      "time": 8.49999999999998,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513258,
+          "calls": 301
+        },
+        "main": {
+          "triangles": 359518,
+          "calls": 219
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87833,
+          "calls": 789
+        },
+        "main": {
+          "triangles": 65093,
+          "calls": 646
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 981.3999999999069,
+      "matched": {
+        "matched": 4294,
+        "missed": 3894,
+        "chunks": 9456
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 17,
+      "time": 8.999999999999979,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513306,
+          "calls": 305
+        },
+        "main": {
+          "triangles": 359566,
+          "calls": 223
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87881,
+          "calls": 805
+        },
+        "main": {
+          "triangles": 65141,
+          "calls": 662
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 857.7999999998137,
+      "matched": {
+        "matched": 4559,
+        "missed": 4126,
+        "chunks": 10023
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 18,
+      "time": 9.499999999999977,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513294,
+          "calls": 304
+        },
+        "main": {
+          "triangles": 359554,
+          "calls": 222
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87869,
+          "calls": 801
+        },
+        "main": {
+          "triangles": 65129,
+          "calls": 658
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 805.1999999997206,
+      "matched": {
+        "matched": 4823,
+        "missed": 4358,
+        "chunks": 10587
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 19,
+      "time": 9.999999999999975,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513258,
+          "calls": 301
+        },
+        "main": {
+          "triangles": 359518,
+          "calls": 219
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87833,
+          "calls": 789
+        },
+        "main": {
+          "triangles": 65093,
+          "calls": 646
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 836.1000000000931,
+      "matched": {
+        "matched": 5084,
+        "missed": 4590,
+        "chunks": 11142
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 20,
+      "time": 10.499999999999973,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513258,
+          "calls": 301
+        },
+        "main": {
+          "triangles": 359518,
+          "calls": 219
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87833,
+          "calls": 789
+        },
+        "main": {
+          "triangles": 65093,
+          "calls": 646
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 754.0999999996275,
+      "matched": {
+        "matched": 5345,
+        "missed": 4822,
+        "chunks": 11697
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 21,
+      "time": 10.999999999999972,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513292,
+          "calls": 303
+        },
+        "main": {
+          "triangles": 359552,
+          "calls": 221
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87867,
+          "calls": 800
+        },
+        "main": {
+          "triangles": 65127,
+          "calls": 657
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 774.5,
+      "matched": {
+        "matched": 5609,
+        "missed": 5054,
+        "chunks": 12261
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 22,
+      "time": 11.49999999999997,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513340,
+          "calls": 307
+        },
+        "main": {
+          "triangles": 359600,
+          "calls": 225
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87915,
+          "calls": 816
+        },
+        "main": {
+          "triangles": 65175,
+          "calls": 673
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 848.2999999998137,
+      "matched": {
+        "matched": 5877,
+        "missed": 5286,
+        "chunks": 12837
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    },
+    {
+      "index": 23,
+      "time": 11.999999999999968,
+      "mode": "battle",
+      "alive": 3,
+      "kinds": [
+        "scout",
+        "scout",
+        "scout"
+      ],
+      "before": {
+        "all": {
+          "triangles": 513256,
+          "calls": 300
+        },
+        "main": {
+          "triangles": 359516,
+          "calls": 218
+        },
+        "shadow": {
+          "triangles": 153740,
+          "calls": 82
+        }
+      },
+      "after": {
+        "all": {
+          "triangles": 87831,
+          "calls": 788
+        },
+        "main": {
+          "triangles": 65091,
+          "calls": 645
+        },
+        "shadow": {
+          "triangles": 22740,
+          "calls": 143
+        }
+      },
+      "applyMs": 1145.5,
+      "matched": {
+        "matched": 6138,
+        "missed": 5518,
+        "chunks": 13392
+      },
+      "cameraUnchanged": true,
+      "wasmUnavailable": true
+    }
+  ]
+}
