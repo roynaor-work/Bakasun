@@ -1,0 +1,71 @@
+--- a/workout/island/minigames/kids-level.mjs
++++ b/workout/island/minigames/kids-level.mjs
+@@ -3,7 +3,10 @@
+  * (the games' own balance records), applied once to the decoded config before the sessions and the result validators share it.
+  * `?kidsLevel=0` leaves every value exactly as it was.
+  * Pure: no DOM, no storage. */
++import {tuneRacketsSpace} from './kids-rackets-space.mjs';
++import {tuneSports} from './kids-patches-sports.mjs';
+ export const KIDS_FLAG='kidsLevel';
++export function patchesEnabled(search=globalThis.location?.search||''){try{return kidsLevelEnabled(search)&&new URLSearchParams(search).get('kidsPatches')!=='0';}catch{return true;}}
+ export function kidsLevelEnabled(search=globalThis.location?.search||''){try{return new URLSearchParams(search).get(KIDS_FLAG)!=='0';}catch{return true;}}
+ const round=(v,d=3)=>+Number(v).toFixed(d);
+ /** Per game: (balance, round) => void, changing the game's balance record in place. Filled game by game from the measurements. */
+@@ -35,6 +38,7 @@
+ export function applyKidsLevel(config,search){
+  const games=config?.minigames;if(!games||games.kidsLevel||!kidsLevelEnabled(search))return config;
+  for(const [id,tune] of Object.entries(KIDS_TUNING))if(games[id])tune(games[id],round);
++ if(patchesEnabled(search)){tuneRacketsSpace(games);tuneSports(games);}
+  games.kidsLevel=1;return config;
+ }
+ /** Small adaptive step, pure: from the recent results of one game (newest last, true = win) to an ease step.
+--- a/workout/island/tools/kids-level-sim.mjs
++++ b/workout/island/tools/kids-level-sim.mjs
+@@ -5,10 +5,10 @@
+ import {readFileSync} from 'node:fs';
+ import {applyKidsLevel} from '../minigames/kids-level.mjs';
+ import {GAMES,PROFILES} from './kids-level-bots.mjs';
+-export function loadConfig(kids){const c=JSON.parse(readFileSync(new URL('../data/config.json',import.meta.url),'utf8'));return applyKidsLevel(c,kids?'':'?kidsLevel=0');}
++export function loadConfig(kids,search=kids?'':'?kidsLevel=0'){const c=JSON.parse(readFileSync(new URL('../data/config.json',import.meta.url),'utf8'));return applyKidsLevel(c,search);}
+ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,f=(v,d=2)=>v==null?null:+v.toFixed(d);
+-export async function measure(game,stage,profile,kids,n,seed0=1){
+- const config=loadConfig(kids),search=kids?'':'?kidsLevel=0',rs=[];
++export async function measure(game,stage,profile,kids,n,seed0=1,searchOverride){
++ const search=searchOverride??(kids?'':'?kidsLevel=0'),config=loadConfig(kids,search),rs=[];
+  for(let i=0;i<n;i++)rs.push(await GAMES[game].play({config,stage,seed:seed0+i,profile:PROFILES[profile],search,kids}));
+  const wins=rs.filter(r=>r.win).length,lost=rs.filter(r=>!r.win);
+  return {game,stage,profile,kids:kids?1:0,n,win:Math.round(100*wins/n),tries:wins?f(n/wins,1):null,seconds:f(mean(rs.map(r=>r.seconds)),1),firstFail:f(mean(rs.filter(r=>r.failAt!=null).map(r=>r.failAt)),1),lostAt:f(mean(lost.map(r=>r.seconds)),1),
+--- a/tests/island-kids-level.test.mjs
++++ b/tests/island-kids-level.test.mjs
+@@ -5,11 +5,12 @@
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+ import {applyKidsLevel,kidsLevelEnabled,adaptiveEase,KIDS_TUNING,KIDS_SKI,KIDS_RACING} from '../workout/island/minigames/kids-level.mjs';
+-import {measure} from '../workout/island/tools/kids-level-sim.mjs';
++import {measure as measureRuntime} from '../workout/island/tools/kids-level-sim.mjs';
+ import {PROFILES} from '../workout/island/tools/kids-level-bots.mjs';
+ import {createAlpineRunner} from '../workout/island/minigames/alpine-runner-engine.mjs';
+ import {createLeague,raceSetup} from '../workout/island/minigames/racing-league.mjs';
+ 
++const measure=(game,stage,profile,kids,n,seed0=1)=>measureRuntime(game,stage,profile,kids,n,seed0,kids?'?kidsPatches=0':'?kidsLevel=0');
+ const island=new URL('../workout/island/',import.meta.url),file=()=>JSON.parse(readFileSync(new URL('data/config.json',island),'utf8'));
+ 
+ test('the flag: on by default, ?kidsLevel=0 turns every change off',()=>{
+@@ -21,7 +22,7 @@
+ });
+ 
+ test('the changes are the measured ones, only in the games that asked for them',()=>{
+- const before=file().minigames,after=applyKidsLevel(file(),'').minigames;
++ const before=file().minigames,after=applyKidsLevel(file(),'?kidsPatches=0').minigames;
+  assert.deepEqual(Object.keys(KIDS_TUNING).sort(),['alienDefense','fireRescue','navalDuel','streetSlam','tennis']);
+  for(const id of ['soccer','catchCriminal','islandRacing','alpineRush','boarDefense'])assert.deepEqual(after[id],before[id],id+' is not touched in the config');
+  // Aliens: two more hits to take on stages 1-10 and one more after, less fire; the aliens' own hit points stay.
+@@ -57,7 +58,7 @@
+ 
+ test('racing: the computer drivers corner slower in seasons 1 and 2 only, and only with the flag',()=>{
+  assert.deepEqual([...KIDS_RACING.corner],[.78,.82,1,1,1]);
+- for(const season of [1,2,3,5]){const L=createLeague();L.season=season;const plain=raceSetup(L),off=raceSetup(L,{kids:false}),on=raceSetup(L,{kids:true});
++ for(const season of [1,2,3,5]){const L=createLeague();L.season=season;const plain=raceSetup(L),off=raceSetup(L,{kids:false}),on=raceSetup(L,{kids:true,search:'?kidsPatches=0'});
+   assert.deepEqual(plain,off,'a headless call keeps the calibrated league');
+   const ratio=on.stageOverride.aiCorner/off.stageOverride.aiCorner;assert.ok(Math.abs(ratio-KIDS_RACING.corner[season-1])<2e-3,`season ${season}: x${ratio}`);
+   assert.deepEqual({...on,stageOverride:{...on.stageOverride,aiCorner:0}},{...off,stageOverride:{...off.stageOverride,aiCorner:0}},'nothing else moves');}

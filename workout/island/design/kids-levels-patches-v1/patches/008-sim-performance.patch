@@ -1,0 +1,106 @@
+--- a/workout/island/minigames/naval-ballistics.mjs
++++ b/workout/island/minigames/naval-ballistics.mjs
+@@ -81,4 +81,6 @@
+  * and fixture input. It returns a real launch; the result still flies. */
+ export function navalSolveLaunch(ship,target,{power=1,wind,ammo=0,pressure=1},balance){
++ // Measurement-only: frozen balances permit cached per-pass constants. Every operation and binary-search iteration is retained.
++ if(balance.headlessMemo&&Object.isFrozen(balance)&&ammo!==2)return headlessSolve(ship,target,{power,wind,ammo,pressure},balance);
+  const c=navalBallisticConfig(balance);let yaw=Math.atan2(target.z-(ship.z||0),target.x-ship.x),elevation=c.defaultElevation,launch;
+  if(ammo===2){
+@@ -101,2 +103,25 @@
+ export function navalFlightTo(ship,target,options,balance){const s=navalSolveLaunch(ship,target,options,balance);return navalLaunch({ship,...options,...s},balance).duration;}
+ export {DEG,TAU};
++
++function headlessSolve(ship,target,{power=1,wind,ammo=0,pressure=1},balance){
++ const c=navalBallisticConfig(balance),speed=c.maxSpeed*clamp(power,c.minPower,1),accel=navalWindAcceleration(ammo===0||ammo===3||ammo===4?wind:null,balance,pressure);
++ let yaw=Math.atan2(target.z-(ship.z||0),target.x-ship.x),elevation=c.defaultElevation,origin,cosYaw,sinYaw;
++ const rangeAt=e=>{
++  const radians=clamp(e,c.minElevation,c.maxElevation)*DEG,flat=Math.cos(radians)*speed,vh=Math.sin(radians)*speed;
++  const duration=Math.min(c.maxFlight,(vh+Math.sqrt(vh*vh+2*c.gravity*origin.h))/c.gravity);
++  const vx=cosYaw*flat,vz=sinYaw*flat;
++  const p={x:origin.x+vx*duration+.5*accel.x*duration*duration,z:origin.z+vz*duration+.5*accel.z*duration*duration};
++  return {p,along:(p.x-origin.x)*cosYaw+(p.z-origin.z)*sinYaw};
++ };
++ for(let pass=0;pass<8;pass++){
++  origin=navalMuzzle(ship,yaw,balance);cosYaw=Math.cos(yaw);sinYaw=Math.sin(yaw);
++  const m=origin,want=(target.x-m.x)*cosYaw+(target.z-m.z)*sinYaw;
++  let lo=c.minElevation,hi=c.maxElevation;
++  for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(rangeAt(mid).along<want)lo=mid;else hi=mid;}
++  elevation=(lo+hi)/2;const p=rangeAt(elevation).p,side=(target.z-p.z)*cosYaw-(target.x-p.x)*sinYaw,dist=Math.max(1,Math.hypot(p.x-m.x,p.z-m.z));
++  yaw+=Math.atan2(side,dist);
++ }
++ origin=navalMuzzle(ship,yaw,balance);cosYaw=Math.cos(yaw);sinYaw=Math.sin(yaw);
++ const p=rangeAt(elevation).p;
++ return {yaw,elevation,power,reachable:Math.hypot(p.x-target.x,p.z-target.z)<.05};
++}
+--- a/workout/island/minigames/racing-physics.mjs
++++ b/workout/island/minigames/racing-physics.mjs
+@@ -41,4 +41,14 @@
+   const seedUint=Number(seed)>>>0;
+   const track=createTrack(stage), random=randomSource(seedUint), sector=track.length/track.checkpoints.length;
++  // Headless tools repeat projections before AI and integration; cache exact inputs only.
++  // Copy each result so callers retain the original independent-object contract.
++  if(config.headlessMemo){
++    const project=track.project;let last=null;
++    const copy=p=>({...p,tangent:{...p.tangent},normal:{...p.normal}});
++    track.project=(x,z,hint)=>{
++      if(last&&Object.is(x,last.x)&&Object.is(z,last.z)&&Object.is(hint,last.hint))return copy(last.value);
++      const value=project(x,z,hint);last={x,z,hint,value:copy(value)};return value;
++    };
++  }
+   const equipment=config.equipment||{};
+   const engine=clamp(finite(equipment.engine,1),1,1.16), grip=clamp(finite(equipment.grip,1),1,1.16), nitroUpgrade=clamp(finite(equipment.nitro,1),1,1.16);
+--- a/workout/island/minigames/hoops-engine.mjs
++++ b/workout/island/minigames/hoops-engine.mjs
+@@ -42,5 +42,5 @@
+ function eff(p,key){return (p.r[key]/100)*(0.82+0.18*p.energy);}
+ 
+-export function createHoopsEngine({config,seed=1,teams,userTeam=0,profile='standard',difficulty='normal',mode='match',assist=0,autopilot=false,aiVersion='v2',play,rimPhysics=false,impactDetails=false,timeoutFeedback=false,v250=null,stopClips=null}={}){
++export function createHoopsEngine({config,seed=1,teams,userTeam=0,profile='standard',difficulty='normal',mode='match',assist=0,autopilot=false,aiVersion='v2',play,rimPhysics=false,impactDetails=false,timeoutFeedback=false,v250=null,stopClips=null,recordReplay=true}={}){
+  // v25.0 (24/11/2026): tap pass, rebound jump timing, defender auto-stick, special meter; null = the v24.9 engine
+  const V=v250&&typeof v250==='object'?v250:null;
+@@ -1243,5 +1243,5 @@
+   dispose(){disposed=true;queue=[];history=[];},
+  };
+- function recordHistory(){if(S.tick%Math.round(60/C.replay.hz))return;history.push(engine.snapshot());const max=C.replay.seconds*C.replay.hz*2;if(history.length>max)history.splice(0,history.length-max);}
++ function recordHistory(){if(!recordReplay)return;if(S.tick%Math.round(60/C.replay.hz))return;history.push(engine.snapshot());const max=C.replay.seconds*C.replay.hz*2;if(history.length>max)history.splice(0,history.length-max);}
+  reset(seed);
+  return engine;
+--- a/workout/island/tools/hoops-v250-sim.mjs
++++ b/workout/island/tools/hoops-v250-sim.mjs
+@@ -66,5 +66,5 @@
+ 
+ // kids-level (28/11/2026): `stage` (the rival's level), `base` (a config other than the file's) and `layer` (a child layer over the inputs) are optional.
+-export function simulate({games=40,profile='quick',v250=true,timingSd=0.07,seedBase=25000,stage=1,base=cfg,layer=null}={}){
++export function simulate({games=40,profile='quick',v250=true,timingSd=0.07,seedBase=25000,stage=1,base=cfg,layer=null,recordReplay=false}={}){
+  const flags=hoopsV250Flags(new URLSearchParams(v250?'':'hoopsV250=0'));
+  const m={games,wins:0,ties:0,pts:[0,0],fga:0,fgm:0,tpa:0,tpm:0,reb:[0,0],userReb:0,userRebJumps:0,stl:[0,0],blk:[0,0],tov:[0,0],passes:0,tapPasses:0,tapSwitch:0,zones:{green:0,yellow:0,red:0},
+@@ -74,5 +74,5 @@
+   const config=structuredClone(base),clubs=matchTeams(config,initialHoops(config),{stage});
+   config.shot={...config.shot,kidsWeakAssist:clubs.qualityAssist};
+-  const e=createHoopsEngine({config,seed:seedBase+g*37,teams:clubs.teams,userTeam:0,profile,difficulty:clubs.difficulty,assist:clubs.assist,autopilot:false,aiVersion:'v2',v250:engineV250(flags)});
++  const e=createHoopsEngine({config,seed:seedBase+g*37,teams:clubs.teams,userTeam:0,profile,difficulty:clubs.difficulty,assist:clubs.assist,autopilot:false,aiVersion:'v2',v250:engineV250(flags),recordReplay});
+   e.setTacticsData(tacticsData);
+   const S=e.debug.state,kid=child(seedBase*7+g,{v250:flags.tapPass,timingSd}),teamOf=id=>{for(const t of S.teams)for(const p of t.roster)if(p.id===id)return p.team;return null;};
+--- a/workout/island/tools/kids-level-bots.mjs
++++ b/workout/island/tools/kids-level-bots.mjs
+@@ -14,6 +14,10 @@
+ import {navalHarderEnabled} from '../minigames/naval-harder.mjs';
+ import {playStage} from '../../../tests/helpers/naval-kid-bot.mjs';
+-GAMES.naval={stages:SAMPLE,play({config,stage,seed,profile:p,search}){
+- const cfg=config.minigames,nb=cfg.navalDuel,phone={...cfg,width:844,height:390};let made=null;
++GAMES.naval={stages:SAMPLE,play({config,stage,seed,profile:p,search,headlessMemo=true}){
++ const cfg=config.minigames,nb=config.minigames.navalDuel,phone={...cfg,width:844,height:390};let made=null;
++ if(headlessMemo&&!Object.isFrozen(nb)){
++  Object.defineProperty(nb,'headlessMemo',{value:true});
++  const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.values(o).forEach(freeze);Object.freeze(o);}};freeze(nb);
++ }
+  const make=(s,sd)=>{globalThis.location={search};try{return made=createNavalModel({config:phone,balance:nb,level:s,seed:sd,random:seededRandom(sd),navalBattle:true,navalHarder:navalHarderEnabled(search)});}finally{delete globalThis.location;}};
+  const r=playStage(make,stage,seed,{balance:nb,style:'lockButton',notice:.85-.35*p.noise,forget:.05+.2*p.noise,vulcanErrorDeg:[4+6*p.noise,12+14*p.noise],react:[p.reaction,p.reaction*2],fireGap:[.3+p.reaction*.8,1+p.reaction*1.7],missTap:p.miss},900);
+@@ -91,5 +95,5 @@
+ import {createLeague,raceSetup,SEASONS,calendar} from '../minigames/racing-league.mjs';
+ const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
+-GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids,search}){
++GAMES.racing={stages:SEASONS.map(s=>s.id),play({stage,seed,profile:p,kids,search,headlessMemo=true}){
+  const L=createLeague();L.season=stage;L.race=((seed-1)*5)%calendar(stage).length;const setup=raceSetup(L,{kids:!!kids,search}),r=seededRandom(seed*611+5);
+  const model=createRacing({stage:setup.stage,seed,config:racingRuntimeConfig({equipment:setup.equipment,league:setup},{search,countdown:0})}),tr=model.track,pl=model.state.player,q=[];

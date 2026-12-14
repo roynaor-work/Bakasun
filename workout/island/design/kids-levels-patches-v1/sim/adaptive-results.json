@@ -1,0 +1,1020 @@
+{
+  "base": "6806a715a5507a62b6e07193e89c91b2519187be",
+  "n": 30,
+  "seed0": 1,
+  "pairedAfter": [
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k12",
+      "arm": "after",
+      "n": 30,
+      "seed0": 1,
+      "wins": 13,
+      "winPct": 43.33,
+      "ci95": [
+        27.4,
+        60.8
+      ],
+      "meanSeconds": 437.63,
+      "p95Seconds": 642,
+      "meanErrors": 18.73,
+      "samplesSha256": "c4f7972f0297c058dd1bf8185c9fc3a0cc96c2b8f00e3dbd6d1736ac5da1d2b9"
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k7",
+      "arm": "after",
+      "n": 30,
+      "seed0": 1,
+      "wins": 12,
+      "winPct": 40,
+      "ci95": [
+        24.6,
+        57.7
+      ],
+      "meanSeconds": 417.38,
+      "p95Seconds": 577.4,
+      "meanErrors": 19.37,
+      "samplesSha256": "88ecc7f36d8c20495a07ff5f05e99e77f06abbe84fdc195106bb757866311f55"
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k9",
+      "arm": "after",
+      "n": 30,
+      "seed0": 1,
+      "wins": 14,
+      "winPct": 46.67,
+      "ci95": [
+        30.2,
+        63.9
+      ],
+      "meanSeconds": 453.99,
+      "p95Seconds": 648.2,
+      "meanErrors": 18.47,
+      "samplesSha256": "1df3d34a1f396e7e476d5201c7fc49c3c67677553bf22637230d7e7548ebb564"
+    }
+  ],
+  "rows": [
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k12",
+      "arm": "adaptive",
+      "n": 30,
+      "seed0": 1,
+      "wins": 17,
+      "winPct": 56.67,
+      "ci95": [
+        39.2,
+        72.6
+      ],
+      "meanSeconds": 459.86,
+      "p95Seconds": 638,
+      "meanErrors": 18.47,
+      "samples": [
+        {
+          "seed": 1,
+          "assists": 6,
+          "win": true,
+          "seconds": 396.5,
+          "failAt": 9.966666666666667,
+          "errors": 17,
+          "hazards": 34,
+          "note": "4-3"
+        },
+        {
+          "seed": 2,
+          "assists": 7,
+          "win": true,
+          "seconds": 428.9,
+          "failAt": 22.25,
+          "errors": 14,
+          "hazards": 33,
+          "note": "4-1"
+        },
+        {
+          "seed": 3,
+          "assists": 10,
+          "win": true,
+          "seconds": 426.6,
+          "failAt": 22.383333333333333,
+          "errors": 13,
+          "hazards": 33,
+          "note": "4-2"
+        },
+        {
+          "seed": 4,
+          "assists": 16,
+          "win": true,
+          "seconds": 577.5,
+          "failAt": 6.116666666666666,
+          "errors": 23,
+          "hazards": 46,
+          "note": "4-3"
+        },
+        {
+          "seed": 5,
+          "assists": 7,
+          "win": false,
+          "seconds": 424.6,
+          "failAt": 32.666666666666664,
+          "errors": 20,
+          "hazards": 34,
+          "note": "2-4"
+        },
+        {
+          "seed": 6,
+          "assists": 9,
+          "win": true,
+          "seconds": 550.1,
+          "failAt": 58.13333333333333,
+          "errors": 22,
+          "hazards": 47,
+          "note": "4-3"
+        },
+        {
+          "seed": 7,
+          "assists": 4,
+          "win": true,
+          "seconds": 332.4,
+          "failAt": 21.55,
+          "errors": 16,
+          "hazards": 31,
+          "note": "4-3"
+        },
+        {
+          "seed": 8,
+          "assists": 13,
+          "win": true,
+          "seconds": 520.8,
+          "failAt": 38.266666666666666,
+          "errors": 18,
+          "hazards": 38,
+          "note": "4-3"
+        },
+        {
+          "seed": 9,
+          "assists": 7,
+          "win": true,
+          "seconds": 431.4,
+          "failAt": 39.36666666666667,
+          "errors": 14,
+          "hazards": 32,
+          "note": "4-2"
+        },
+        {
+          "seed": 10,
+          "assists": 14,
+          "win": false,
+          "seconds": 529.8,
+          "failAt": 51.18333333333333,
+          "errors": 23,
+          "hazards": 41,
+          "note": "1-4"
+        },
+        {
+          "seed": 11,
+          "assists": 14,
+          "win": false,
+          "seconds": 606.7,
+          "failAt": 42.266666666666666,
+          "errors": 27,
+          "hazards": 53,
+          "note": "3-4"
+        },
+        {
+          "seed": 12,
+          "assists": 16,
+          "win": false,
+          "seconds": 610.3,
+          "failAt": 7.433333333333334,
+          "errors": 27,
+          "hazards": 49,
+          "note": "2-4"
+        },
+        {
+          "seed": 13,
+          "assists": 13,
+          "win": true,
+          "seconds": 578,
+          "failAt": 23.7,
+          "errors": 21,
+          "hazards": 44,
+          "note": "4-3"
+        },
+        {
+          "seed": 14,
+          "assists": 4,
+          "win": true,
+          "seconds": 308.7,
+          "failAt": 21.1,
+          "errors": 9,
+          "hazards": 25,
+          "note": "4-1"
+        },
+        {
+          "seed": 15,
+          "assists": 3,
+          "win": true,
+          "seconds": 240.6,
+          "failAt": 6.15,
+          "errors": 12,
+          "hazards": 28,
+          "note": "4-1"
+        },
+        {
+          "seed": 16,
+          "assists": 14,
+          "win": false,
+          "seconds": 324.5,
+          "failAt": 42.75,
+          "errors": 17,
+          "hazards": 25,
+          "note": "1-4"
+        },
+        {
+          "seed": 17,
+          "assists": 11,
+          "win": true,
+          "seconds": 463.4,
+          "failAt": 132.66666666666666,
+          "errors": 16,
+          "hazards": 34,
+          "note": "4-2"
+        },
+        {
+          "seed": 18,
+          "assists": 6,
+          "win": false,
+          "seconds": 427.1,
+          "failAt": 13.766666666666666,
+          "errors": 24,
+          "hazards": 43,
+          "note": "2-4"
+        },
+        {
+          "seed": 19,
+          "assists": 5,
+          "win": false,
+          "seconds": 209.8,
+          "failAt": 22.883333333333333,
+          "errors": 15,
+          "hazards": 17,
+          "note": "0-4"
+        },
+        {
+          "seed": 20,
+          "assists": 4,
+          "win": true,
+          "seconds": 249.8,
+          "failAt": 9.7,
+          "errors": 5,
+          "hazards": 20,
+          "note": "4-0"
+        },
+        {
+          "seed": 21,
+          "assists": 14,
+          "win": false,
+          "seconds": 624.1,
+          "failAt": 28.266666666666666,
+          "errors": 28,
+          "hazards": 55,
+          "note": "3-4"
+        },
+        {
+          "seed": 22,
+          "assists": 9,
+          "win": false,
+          "seconds": 333.4,
+          "failAt": 15.85,
+          "errors": 19,
+          "hazards": 30,
+          "note": "1-4"
+        },
+        {
+          "seed": 23,
+          "assists": 6,
+          "win": true,
+          "seconds": 496.2,
+          "failAt": 6.333333333333333,
+          "errors": 11,
+          "hazards": 30,
+          "note": "4-0"
+        },
+        {
+          "seed": 24,
+          "assists": 10,
+          "win": false,
+          "seconds": 546.7,
+          "failAt": 51.96666666666667,
+          "errors": 23,
+          "hazards": 43,
+          "note": "2-4"
+        },
+        {
+          "seed": 25,
+          "assists": 13,
+          "win": true,
+          "seconds": 366.3,
+          "failAt": 31.95,
+          "errors": 12,
+          "hazards": 31,
+          "note": "4-1"
+        },
+        {
+          "seed": 26,
+          "assists": 12,
+          "win": false,
+          "seconds": 445.3,
+          "failAt": 44.3,
+          "errors": 19,
+          "hazards": 36,
+          "note": "2-4"
+        },
+        {
+          "seed": 27,
+          "assists": 8,
+          "win": false,
+          "seconds": 454.2,
+          "failAt": 59.733333333333334,
+          "errors": 20,
+          "hazards": 37,
+          "note": "2-4"
+        },
+        {
+          "seed": 28,
+          "assists": 13,
+          "win": true,
+          "seconds": 638,
+          "failAt": 6.15,
+          "errors": 22,
+          "hazards": 47,
+          "note": "4-3"
+        },
+        {
+          "seed": 29,
+          "assists": 13,
+          "win": false,
+          "seconds": 663.6,
+          "failAt": 24.483333333333334,
+          "errors": 27,
+          "hazards": 54,
+          "note": "3-4"
+        },
+        {
+          "seed": 30,
+          "assists": 13,
+          "win": true,
+          "seconds": 590.5,
+          "failAt": 11.333333333333334,
+          "errors": 20,
+          "hazards": 45,
+          "note": "4-3"
+        }
+      ]
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k7",
+      "arm": "adaptive",
+      "n": 30,
+      "seed0": 1,
+      "wins": 13,
+      "winPct": 43.33,
+      "ci95": [
+        27.4,
+        60.8
+      ],
+      "meanSeconds": 423.24,
+      "p95Seconds": 569.9,
+      "meanErrors": 19.03,
+      "samples": [
+        {
+          "seed": 1,
+          "assists": 17,
+          "win": false,
+          "seconds": 396.6,
+          "failAt": 5.766666666666667,
+          "errors": 19,
+          "hazards": 32,
+          "note": "2-4"
+        },
+        {
+          "seed": 2,
+          "assists": 21,
+          "win": true,
+          "seconds": 444.4,
+          "failAt": 23.916666666666668,
+          "errors": 15,
+          "hazards": 35,
+          "note": "4-1"
+        },
+        {
+          "seed": 3,
+          "assists": 14,
+          "win": false,
+          "seconds": 222.4,
+          "failAt": 22.716666666666665,
+          "errors": 15,
+          "hazards": 20,
+          "note": "0-4"
+        },
+        {
+          "seed": 4,
+          "assists": 20,
+          "win": false,
+          "seconds": 415.9,
+          "failAt": 6.1,
+          "errors": 20,
+          "hazards": 30,
+          "note": "0-4"
+        },
+        {
+          "seed": 5,
+          "assists": 19,
+          "win": false,
+          "seconds": 354.8,
+          "failAt": 33.46666666666667,
+          "errors": 19,
+          "hazards": 34,
+          "note": "3-4"
+        },
+        {
+          "seed": 6,
+          "assists": 25,
+          "win": false,
+          "seconds": 457.6,
+          "failAt": 7.083333333333333,
+          "errors": 24,
+          "hazards": 40,
+          "note": "1-4"
+        },
+        {
+          "seed": 7,
+          "assists": 14,
+          "win": true,
+          "seconds": 344.6,
+          "failAt": 22.733333333333334,
+          "errors": 15,
+          "hazards": 34,
+          "note": "4-3"
+        },
+        {
+          "seed": 8,
+          "assists": 21,
+          "win": true,
+          "seconds": 501.3,
+          "failAt": 38.68333333333333,
+          "errors": 16,
+          "hazards": 34,
+          "note": "4-2"
+        },
+        {
+          "seed": 9,
+          "assists": 19,
+          "win": false,
+          "seconds": 447,
+          "failAt": 39.61666666666667,
+          "errors": 20,
+          "hazards": 38,
+          "note": "3-4"
+        },
+        {
+          "seed": 10,
+          "assists": 25,
+          "win": false,
+          "seconds": 428.6,
+          "failAt": 51.96666666666667,
+          "errors": 19,
+          "hazards": 35,
+          "note": "3-4"
+        },
+        {
+          "seed": 11,
+          "assists": 24,
+          "win": false,
+          "seconds": 528.1,
+          "failAt": 7.983333333333333,
+          "errors": 25,
+          "hazards": 45,
+          "note": "2-4"
+        },
+        {
+          "seed": 12,
+          "assists": 31,
+          "win": false,
+          "seconds": 559.5,
+          "failAt": 7.35,
+          "errors": 23,
+          "hazards": 46,
+          "note": "3-4"
+        },
+        {
+          "seed": 13,
+          "assists": 31,
+          "win": false,
+          "seconds": 465.1,
+          "failAt": 23.85,
+          "errors": 18,
+          "hazards": 31,
+          "note": "2-4"
+        },
+        {
+          "seed": 14,
+          "assists": 10,
+          "win": true,
+          "seconds": 221,
+          "failAt": 21.35,
+          "errors": 8,
+          "hazards": 24,
+          "note": "4-1"
+        },
+        {
+          "seed": 15,
+          "assists": 24,
+          "win": false,
+          "seconds": 569.9,
+          "failAt": 7.133333333333333,
+          "errors": 28,
+          "hazards": 53,
+          "note": "3-4"
+        },
+        {
+          "seed": 16,
+          "assists": 22,
+          "win": false,
+          "seconds": 342,
+          "failAt": 5.766666666666667,
+          "errors": 20,
+          "hazards": 29,
+          "note": "0-4"
+        },
+        {
+          "seed": 17,
+          "assists": 24,
+          "win": true,
+          "seconds": 370.2,
+          "failAt": 5.733333333333333,
+          "errors": 15,
+          "hazards": 37,
+          "note": "4-1"
+        },
+        {
+          "seed": 18,
+          "assists": 22,
+          "win": false,
+          "seconds": 457.3,
+          "failAt": 13.933333333333334,
+          "errors": 23,
+          "hazards": 41,
+          "note": "2-4"
+        },
+        {
+          "seed": 19,
+          "assists": 19,
+          "win": false,
+          "seconds": 317,
+          "failAt": 22.966666666666665,
+          "errors": 19,
+          "hazards": 31,
+          "note": "2-4"
+        },
+        {
+          "seed": 20,
+          "assists": 26,
+          "win": true,
+          "seconds": 527.2,
+          "failAt": 9.7,
+          "errors": 22,
+          "hazards": 46,
+          "note": "4-3"
+        },
+        {
+          "seed": 21,
+          "assists": 21,
+          "win": true,
+          "seconds": 438.8,
+          "failAt": 28.733333333333334,
+          "errors": 17,
+          "hazards": 39,
+          "note": "4-1"
+        },
+        {
+          "seed": 22,
+          "assists": 18,
+          "win": true,
+          "seconds": 523,
+          "failAt": 6.083333333333333,
+          "errors": 23,
+          "hazards": 45,
+          "note": "4-3"
+        },
+        {
+          "seed": 23,
+          "assists": 17,
+          "win": false,
+          "seconds": 249,
+          "failAt": 5.933333333333334,
+          "errors": 15,
+          "hazards": 19,
+          "note": "0-4"
+        },
+        {
+          "seed": 24,
+          "assists": 16,
+          "win": true,
+          "seconds": 371.2,
+          "failAt": 27,
+          "errors": 14,
+          "hazards": 33,
+          "note": "4-2"
+        },
+        {
+          "seed": 25,
+          "assists": 26,
+          "win": true,
+          "seconds": 433,
+          "failAt": 15.216666666666667,
+          "errors": 18,
+          "hazards": 41,
+          "note": "4-2"
+        },
+        {
+          "seed": 26,
+          "assists": 30,
+          "win": true,
+          "seconds": 618.3,
+          "failAt": 36.03333333333333,
+          "errors": 23,
+          "hazards": 48,
+          "note": "4-2"
+        },
+        {
+          "seed": 27,
+          "assists": 13,
+          "win": false,
+          "seconds": 333,
+          "failAt": 27.966666666666665,
+          "errors": 18,
+          "hazards": 29,
+          "note": "1-4"
+        },
+        {
+          "seed": 28,
+          "assists": 30,
+          "win": false,
+          "seconds": 513,
+          "failAt": 5.933333333333334,
+          "errors": 25,
+          "hazards": 46,
+          "note": "2-4"
+        },
+        {
+          "seed": 29,
+          "assists": 24,
+          "win": true,
+          "seconds": 480.6,
+          "failAt": 6.8999999999999995,
+          "errors": 20,
+          "hazards": 38,
+          "note": "4-3"
+        },
+        {
+          "seed": 30,
+          "assists": 20,
+          "win": true,
+          "seconds": 366.8,
+          "failAt": 11.333333333333334,
+          "errors": 15,
+          "hazards": 39,
+          "note": "4-0"
+        }
+      ]
+    },
+    {
+      "game": "tennis",
+      "stage": 30,
+      "profile": "k9",
+      "arm": "adaptive",
+      "n": 30,
+      "seed0": 1,
+      "wins": 19,
+      "winPct": 63.33,
+      "ci95": [
+        45.5,
+        78.1
+      ],
+      "meanSeconds": 465.38,
+      "p95Seconds": 633.1,
+      "meanErrors": 18.13,
+      "samples": [
+        {
+          "seed": 1,
+          "assists": 17,
+          "win": true,
+          "seconds": 400.2,
+          "failAt": 9.95,
+          "errors": 17,
+          "hazards": 34,
+          "note": "4-3"
+        },
+        {
+          "seed": 2,
+          "assists": 8,
+          "win": true,
+          "seconds": 326.5,
+          "failAt": 22.583333333333332,
+          "errors": 8,
+          "hazards": 24,
+          "note": "4-0"
+        },
+        {
+          "seed": 3,
+          "assists": 21,
+          "win": true,
+          "seconds": 424.3,
+          "failAt": 22.416666666666668,
+          "errors": 15,
+          "hazards": 36,
+          "note": "4-2"
+        },
+        {
+          "seed": 4,
+          "assists": 31,
+          "win": true,
+          "seconds": 580.2,
+          "failAt": 6.133333333333333,
+          "errors": 23,
+          "hazards": 46,
+          "note": "4-3"
+        },
+        {
+          "seed": 5,
+          "assists": 17,
+          "win": false,
+          "seconds": 427.3,
+          "failAt": 33.28333333333333,
+          "errors": 20,
+          "hazards": 34,
+          "note": "2-4"
+        },
+        {
+          "seed": 6,
+          "assists": 28,
+          "win": true,
+          "seconds": 554,
+          "failAt": 21.2,
+          "errors": 20,
+          "hazards": 46,
+          "note": "4-1"
+        },
+        {
+          "seed": 7,
+          "assists": 10,
+          "win": true,
+          "seconds": 334.6,
+          "failAt": 22.233333333333334,
+          "errors": 16,
+          "hazards": 31,
+          "note": "4-3"
+        },
+        {
+          "seed": 8,
+          "assists": 23,
+          "win": true,
+          "seconds": 606.2,
+          "failAt": 38.333333333333336,
+          "errors": 22,
+          "hazards": 44,
+          "note": "4-3"
+        },
+        {
+          "seed": 9,
+          "assists": 8,
+          "win": true,
+          "seconds": 227.1,
+          "failAt": 39.86666666666667,
+          "errors": 5,
+          "hazards": 20,
+          "note": "4-0"
+        },
+        {
+          "seed": 10,
+          "assists": 23,
+          "win": false,
+          "seconds": 533.5,
+          "failAt": 51.56666666666666,
+          "errors": 23,
+          "hazards": 41,
+          "note": "1-4"
+        },
+        {
+          "seed": 11,
+          "assists": 8,
+          "win": false,
+          "seconds": 301,
+          "failAt": 18.866666666666667,
+          "errors": 17,
+          "hazards": 24,
+          "note": "0-4"
+        },
+        {
+          "seed": 12,
+          "assists": 23,
+          "win": true,
+          "seconds": 449.7,
+          "failAt": 7.383333333333333,
+          "errors": 15,
+          "hazards": 36,
+          "note": "4-2"
+        },
+        {
+          "seed": 13,
+          "assists": 25,
+          "win": false,
+          "seconds": 532.1,
+          "failAt": 23.866666666666667,
+          "errors": 20,
+          "hazards": 34,
+          "note": "1-4"
+        },
+        {
+          "seed": 14,
+          "assists": 11,
+          "win": true,
+          "seconds": 311.8,
+          "failAt": 21.216666666666665,
+          "errors": 9,
+          "hazards": 25,
+          "note": "4-1"
+        },
+        {
+          "seed": 15,
+          "assists": 5,
+          "win": true,
+          "seconds": 241.3,
+          "failAt": 7.1499999999999995,
+          "errors": 12,
+          "hazards": 28,
+          "note": "4-1"
+        },
+        {
+          "seed": 16,
+          "assists": 24,
+          "win": true,
+          "seconds": 456.6,
+          "failAt": 43.56666666666666,
+          "errors": 20,
+          "hazards": 37,
+          "note": "4-3"
+        },
+        {
+          "seed": 17,
+          "assists": 25,
+          "win": true,
+          "seconds": 536.9,
+          "failAt": 113.2,
+          "errors": 17,
+          "hazards": 38,
+          "note": "4-2"
+        },
+        {
+          "seed": 18,
+          "assists": 19,
+          "win": false,
+          "seconds": 433.4,
+          "failAt": 13.799999999999999,
+          "errors": 21,
+          "hazards": 38,
+          "note": "2-4"
+        },
+        {
+          "seed": 19,
+          "assists": 9,
+          "win": false,
+          "seconds": 243.5,
+          "failAt": 22.916666666666668,
+          "errors": 15,
+          "hazards": 19,
+          "note": "0-4"
+        },
+        {
+          "seed": 20,
+          "assists": 21,
+          "win": true,
+          "seconds": 554.8,
+          "failAt": 9.7,
+          "errors": 20,
+          "hazards": 45,
+          "note": "4-1"
+        },
+        {
+          "seed": 21,
+          "assists": 19,
+          "win": true,
+          "seconds": 577,
+          "failAt": 28.349999999999998,
+          "errors": 22,
+          "hazards": 48,
+          "note": "4-2"
+        },
+        {
+          "seed": 22,
+          "assists": 12,
+          "win": false,
+          "seconds": 258.5,
+          "failAt": 6.016666666666667,
+          "errors": 17,
+          "hazards": 24,
+          "note": "0-4"
+        },
+        {
+          "seed": 23,
+          "assists": 18,
+          "win": true,
+          "seconds": 481.2,
+          "failAt": 6.366666666666666,
+          "errors": 14,
+          "hazards": 34,
+          "note": "4-1"
+        },
+        {
+          "seed": 24,
+          "assists": 22,
+          "win": false,
+          "seconds": 602.2,
+          "failAt": 52.28333333333333,
+          "errors": 23,
+          "hazards": 44,
+          "note": "2-4"
+        },
+        {
+          "seed": 25,
+          "assists": 15,
+          "win": true,
+          "seconds": 368.3,
+          "failAt": 31.916666666666668,
+          "errors": 12,
+          "hazards": 31,
+          "note": "4-1"
+        },
+        {
+          "seed": 26,
+          "assists": 28,
+          "win": false,
+          "seconds": 583.9,
+          "failAt": 44.25,
+          "errors": 23,
+          "hazards": 47,
+          "note": "3-4"
+        },
+        {
+          "seed": 27,
+          "assists": 22,
+          "win": true,
+          "seconds": 633.1,
+          "failAt": 60.11666666666667,
+          "errors": 22,
+          "hazards": 45,
+          "note": "4-3"
+        },
+        {
+          "seed": 28,
+          "assists": 21,
+          "win": false,
+          "seconds": 562,
+          "failAt": 6.2,
+          "errors": 22,
+          "hazards": 42,
+          "note": "3-4"
+        },
+        {
+          "seed": 29,
+          "assists": 31,
+          "win": false,
+          "seconds": 826.3,
+          "failAt": 24.85,
+          "errors": 34,
+          "hazards": 65,
+          "note": "timeout point"
+        },
+        {
+          "seed": 30,
+          "assists": 18,
+          "win": true,
+          "seconds": 594,
+          "failAt": 11.333333333333334,
+          "errors": 20,
+          "hazards": 45,
+          "note": "4-3"
+        }
+      ]
+    }
+  ]
+}
