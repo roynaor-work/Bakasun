@@ -1,0 +1,1515 @@
+{
+  "base_commit": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "accepted_textures": 300,
+  "unique_comparisons": 228,
+  "minimum_ssim": 0.9800371781972332,
+  "rebuilt_models": 86,
+  "preserved_nonimage_views": 1724,
+  "preserved_meshopt_streams": 15,
+  "total_saved_bytes": 7008584,
+  "missing_local_references": [],
+  "scope_diff": "only additions in allowed package",
+  "seconds": 192.07,
+  "textures": [
+    {
+      "id": "assets/alien-v24/pickup-burst.png",
+      "ssim": 0.9844502569270225,
+      "bytes": 25884
+    },
+    {
+      "id": "assets/alien-v24/vulcan-magazine.png",
+      "ssim": 1.0,
+      "bytes": 8628
+    },
+    {
+      "id": "assets/alien-v25/impact-256.png",
+      "ssim": 1.0,
+      "bytes": 37102
+    },
+    {
+      "id": "assets/alien-v25/plasma-256.png",
+      "ssim": 0.981224582418717,
+      "bytes": 11942
+    },
+    {
+      "id": "assets/alien-v25/steam-256.png",
+      "ssim": 0.9895255017123105,
+      "bytes": 5008
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/aurora/parallax/foothills.webp",
+      "ssim": 0.9959311247115528,
+      "bytes": 23786
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/aurora/parallax/ridges.webp",
+      "ssim": 0.9953619322154283,
+      "bytes": 23252
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/aurora/parallax/sky.webp",
+      "ssim": 0.985875198246299,
+      "bytes": 6648
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/forest/parallax/foothills.webp",
+      "ssim": 0.9971011750289049,
+      "bytes": 37060
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/forest/parallax/ridges.webp",
+      "ssim": 0.9958601428800766,
+      "bytes": 26464
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/forest/parallax/sky.webp",
+      "ssim": 0.9892803155010901,
+      "bytes": 4472
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/frozen-lava/parallax/foothills.webp",
+      "ssim": 0.9952295072207359,
+      "bytes": 19656
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/frozen-lava/parallax/ridges.webp",
+      "ssim": 0.9909478419613351,
+      "bytes": 26752
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/frozen-lava/parallax/sky.webp",
+      "ssim": 0.989682270664038,
+      "bytes": 5134
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/ice/parallax/foothills.webp",
+      "ssim": 0.9953977856802743,
+      "bytes": 19148
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/ice/parallax/ridges.webp",
+      "ssim": 0.9924851694095003,
+      "bytes": 28302
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/ice/parallax/sky.webp",
+      "ssim": 0.9910734332904628,
+      "bytes": 4400
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/summit/parallax/foothills.webp",
+      "ssim": 0.9952078471039322,
+      "bytes": 20406
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/summit/parallax/ridges.webp",
+      "ssim": 0.9927384535779149,
+      "bytes": 28620
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/summit/parallax/sky.webp",
+      "ssim": 0.9899151546144043,
+      "bytes": 4452
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/village/parallax/foothills.webp",
+      "ssim": 0.9945335569861964,
+      "bytes": 25448
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/village/parallax/ridges.webp",
+      "ssim": 0.9927936530957866,
+      "bytes": 26164
+    },
+    {
+      "id": "assets/alpine-runner-themes-v2/village/parallax/sky.webp",
+      "ssim": 0.9891233559657018,
+      "bytes": 4656
+    },
+    {
+      "id": "assets/alpine-runner/content/effects/powder-particle.png",
+      "ssim": 1.0,
+      "bytes": 734
+    },
+    {
+      "id": "assets/alpine-runner/themes/01-pine/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 13394
+    },
+    {
+      "id": "assets/alpine-runner/themes/02-ice/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 16362
+    },
+    {
+      "id": "assets/alpine-runner/themes/03-volcano/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 10574
+    },
+    {
+      "id": "assets/alpine-runner/themes/04-aurora/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 17594
+    },
+    {
+      "id": "assets/alpine-runner/themes/05-village/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 13128
+    },
+    {
+      "id": "assets/alpine-runner/themes/06-summit/textures/sky.png",
+      "ssim": 1.0,
+      "bytes": 11430
+    },
+    {
+      "id": "assets/alpine-themes-v23/aurora/ground.webp",
+      "ssim": 0.9957323121161056,
+      "bytes": 4676
+    },
+    {
+      "id": "assets/alpine-themes-v23/aurora/sky.webp",
+      "ssim": 0.9806569156335334,
+      "bytes": 31506
+    },
+    {
+      "id": "assets/alpine-themes-v23/aurora/snow.webp",
+      "ssim": 0.9999742443202969,
+      "bytes": 1834
+    },
+    {
+      "id": "assets/alpine-themes-v23/ice/ground.webp",
+      "ssim": 0.9959599245417123,
+      "bytes": 5228
+    },
+    {
+      "id": "assets/alpine-themes-v23/ice/sky.webp",
+      "ssim": 0.9838207663789778,
+      "bytes": 26386
+    },
+    {
+      "id": "assets/alpine-themes-v23/ice/snow.webp",
+      "ssim": 0.9999826775166444,
+      "bytes": 1808
+    },
+    {
+      "id": "assets/alpine-themes-v23/ice/sparkle.png",
+      "ssim": 1.0,
+      "bytes": 360
+    },
+    {
+      "id": "assets/alpine-themes-v23/lava/ground.webp",
+      "ssim": 0.996611109775525,
+      "bytes": 3856
+    },
+    {
+      "id": "assets/alpine-themes-v23/lava/sky.webp",
+      "ssim": 0.9880839438768714,
+      "bytes": 18804
+    },
+    {
+      "id": "assets/alpine-themes-v23/lava/snow.webp",
+      "ssim": 1.0,
+      "bytes": 1174
+    },
+    {
+      "id": "assets/alpine-themes-v23/peak/ground.webp",
+      "ssim": 0.996816655728867,
+      "bytes": 4214
+    },
+    {
+      "id": "assets/alpine-themes-v23/peak/sky.webp",
+      "ssim": 0.9835232088302391,
+      "bytes": 21456
+    },
+    {
+      "id": "assets/alpine-themes-v23/peak/snow.webp",
+      "ssim": 0.9999995742528455,
+      "bytes": 1054
+    },
+    {
+      "id": "assets/alpine-themes-v23/pine/sky.webp",
+      "ssim": 0.9864169382556038,
+      "bytes": 21218
+    },
+    {
+      "id": "assets/alpine-themes-v23/pine/snow.webp",
+      "ssim": 1.0,
+      "bytes": 1946
+    },
+    {
+      "id": "assets/alpine-themes-v23/village/ground.webp",
+      "ssim": 0.998784946919166,
+      "bytes": 2544
+    },
+    {
+      "id": "assets/alpine-themes-v23/village/sky.webp",
+      "ssim": 0.987499347611947,
+      "bytes": 21372
+    },
+    {
+      "id": "assets/alpine-themes-v23/village/snow.webp",
+      "ssim": 0.9977300607550964,
+      "bytes": 2858
+    },
+    {
+      "id": "assets/alpine-v7/characters/ski-male-lod1.glb#image=0",
+      "ssim": 0.9890617632271296,
+      "bytes": 5536
+    },
+    {
+      "id": "assets/alpine-v7/characters/ski-male-lod2.glb#image=0",
+      "ssim": 0.9890617632271296,
+      "bytes": 5536
+    },
+    {
+      "id": "assets/alpine-v7/characters/ski-male.glb#image=0",
+      "ssim": 0.9890617632271296,
+      "bytes": 5536
+    },
+    {
+      "id": "assets/athlete-body-v22/textures/athlete-atlas.png",
+      "ssim": 0.9845888476371065,
+      "bytes": 84532
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/night-light.webp",
+      "ssim": 0.9892440300707227,
+      "bytes": 36406
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/night-texture.webp",
+      "ssim": 0.9899227502819532,
+      "bytes": 2166
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/rain-light.webp",
+      "ssim": 0.988509757401082,
+      "bytes": 28210
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/rain-texture.webp",
+      "ssim": 0.9937782876094127,
+      "bytes": 44500
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/snow-light.webp",
+      "ssim": 0.9919272106656433,
+      "bytes": 18110
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/storm-light.webp",
+      "ssim": 0.9879285793881518,
+      "bytes": 52966
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/storm-texture.webp",
+      "ssim": 0.9919337806050547,
+      "bytes": 94826
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/sunset-light.webp",
+      "ssim": 0.9865314608459865,
+      "bytes": 80004
+    },
+    {
+      "id": "assets/boars-levels-v1/weather/sunset-texture.webp",
+      "ssim": 0.9964992553543868,
+      "bytes": 47184
+    },
+    {
+      "id": "assets/catch-v7/models/civilian-hatchback.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/civilian-sedan.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/construction-barrier.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/guardrail.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/jump-bridge.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/motorcycle.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/nitro-bottle.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/oil-slick-a.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/oil-slick-b.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/police-barrel.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/police-barrier.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/police-helicopter.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/puddle-a.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/puddle-b.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/short-ramp.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/taxi.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/traffic-cone.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/catch-v7/models/warning-sign.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 632
+    },
+    {
+      "id": "assets/fire-v23/friend-bedroom-rescued.webp",
+      "ssim": 0.9857982095693341,
+      "bytes": 40716
+    },
+    {
+      "id": "assets/fire-v23/friend-bedroom-walkout.webp",
+      "ssim": 0.9812256070164919,
+      "bytes": 46746
+    },
+    {
+      "id": "assets/fire-v23/friend-kitchen-walkout.webp",
+      "ssim": 0.981519607397141,
+      "bytes": 35076
+    },
+    {
+      "id": "assets/fire-v23/friend-living-walkout.webp",
+      "ssim": 0.9830492389734549,
+      "bytes": 34332
+    },
+    {
+      "id": "assets/fire-v23/fx/flame-extinguish.png",
+      "ssim": 1.0,
+      "bytes": 13130
+    },
+    {
+      "id": "assets/fire-v23/fx/flame-large.png",
+      "ssim": 1.0,
+      "bytes": 29002
+    },
+    {
+      "id": "assets/fire-v23/fx/flame-medium.png",
+      "ssim": 1.0,
+      "bytes": 19542
+    },
+    {
+      "id": "assets/fire-v23/fx/flame-small.png",
+      "ssim": 1.0,
+      "bytes": 12898
+    },
+    {
+      "id": "assets/fire-v23/fx/foam-bubbles.png",
+      "ssim": 1.0,
+      "bytes": 18620
+    },
+    {
+      "id": "assets/fire-v23/fx/smoke-black.png",
+      "ssim": 1.0,
+      "bytes": 26128
+    },
+    {
+      "id": "assets/fire-v23/fx/sparks.png",
+      "ssim": 1.0,
+      "bytes": 20798
+    },
+    {
+      "id": "assets/fire-v23/fx/steam-white.png",
+      "ssim": 1.0,
+      "bytes": 24628
+    },
+    {
+      "id": "assets/fire-v23/fx/water-droplets.png",
+      "ssim": 1.0,
+      "bytes": 3414
+    },
+    {
+      "id": "assets/fire-v23/fx/water-impact.png",
+      "ssim": 1.0,
+      "bytes": 6830
+    },
+    {
+      "id": "assets/fire-v23/fx/water-jet.png",
+      "ssim": 1.0,
+      "bytes": 10926
+    },
+    {
+      "id": "assets/fire-v23/fx/water-puddle.png",
+      "ssim": 1.0,
+      "bytes": 3588
+    },
+    {
+      "id": "assets/fire-v23/room-bedroom-burnt-curtain_left.webp",
+      "ssim": 0.9807235080422309,
+      "bytes": 2334
+    },
+    {
+      "id": "assets/fire-v23/room-bedroom-burnt-mattress.webp",
+      "ssim": 0.9883577134611161,
+      "bytes": 1716
+    },
+    {
+      "id": "assets/fire-v23/room-bedroom-burnt-wardrobe.webp",
+      "ssim": 0.9920057778918601,
+      "bytes": 2112
+    },
+    {
+      "id": "assets/fire-v23/room-kitchen-burnt-kitchen_table.webp",
+      "ssim": 0.9920764148609218,
+      "bytes": 1992
+    },
+    {
+      "id": "assets/fire-v23/room-kitchen-burnt-power_strip.webp",
+      "ssim": 0.9970753376222417,
+      "bytes": 2876
+    },
+    {
+      "id": "assets/fire-v23/room-kitchen.webp",
+      "ssim": 0.9944425647657931,
+      "bytes": 25320
+    },
+    {
+      "id": "assets/fire-v23/room-living-burnt-rug.webp",
+      "ssim": 0.9877515347467493,
+      "bytes": 2762
+    },
+    {
+      "id": "assets/fire-v23/room-living-burnt-sofa.webp",
+      "ssim": 0.9872908072065346,
+      "bytes": 5784
+    },
+    {
+      "id": "assets/fire-v23/room-living-burnt-television.webp",
+      "ssim": 0.9869166219766757,
+      "bytes": 2550
+    },
+    {
+      "id": "assets/fire-v23/street-burnt-win-4.webp",
+      "ssim": 0.9806662616760567,
+      "bytes": 2466
+    },
+    {
+      "id": "assets/fire-v23/street-burnt-win-6.webp",
+      "ssim": 0.9800371781972332,
+      "bytes": 2118
+    },
+    {
+      "id": "assets/fire-v23/street-door-open.webp",
+      "ssim": 0.9840582218021486,
+      "bytes": 1404
+    },
+    {
+      "id": "assets/fire-v23/tool-blanket.png",
+      "ssim": 1.0,
+      "bytes": 6182
+    },
+    {
+      "id": "assets/fire-v23/tool-extinguisher.png",
+      "ssim": 1.0,
+      "bytes": 7882
+    },
+    {
+      "id": "assets/fire-v23/tool-hose.png",
+      "ssim": 1.0,
+      "bytes": 15404
+    },
+    {
+      "id": "assets/fire-v23/victory-cat.webp",
+      "ssim": 0.98007139955204,
+      "bytes": 12304
+    },
+    {
+      "id": "assets/fire-v23/victory-dog.webp",
+      "ssim": 0.9807176992894758,
+      "bytes": 10420
+    },
+    {
+      "id": "assets/fire-v23/victory-girl.webp",
+      "ssim": 0.9804954582046976,
+      "bytes": 9738
+    },
+    {
+      "id": "assets/fire-v24/rooms/palette-1024.png",
+      "ssim": 1.0,
+      "bytes": 638
+    },
+    {
+      "id": "assets/fire-v7/models/apartment-burning-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/apartment-burning.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/apartment-intact-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/apartment-scorched-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/bystander-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/bystander.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/corner-store-burning-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/corner-store-burning.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/corner-store-intact-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/corner-store-scorched-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/crew-nozzle.glb#image=0",
+      "ssim": 0.9898051856804029,
+      "bytes": 22944
+    },
+    {
+      "id": "assets/fire-v7/models/engine-pumper.glb#image=0",
+      "ssim": 0.9893300930447142,
+      "bytes": 23946
+    },
+    {
+      "id": "assets/fire-v7/models/hydrant.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/row-house-burning-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/row-house-burning.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/row-house-intact-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/row-house-scorched-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/warehouse-burning-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/warehouse-burning.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/warehouse-intact-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/warehouse-scorched-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/workshop-burning-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/workshop-burning.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/workshop-intact-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/models/workshop-scorched-lod.glb#image=0",
+      "ssim": 0.9895324069520482,
+      "bytes": 23421
+    },
+    {
+      "id": "assets/fire-v7/particles/ember-256.png",
+      "ssim": 1.0,
+      "bytes": 854
+    },
+    {
+      "id": "assets/fire-v7/particles/flame-256.png",
+      "ssim": 1.0,
+      "bytes": 35100
+    },
+    {
+      "id": "assets/fire-v7/particles/smoke-256.png",
+      "ssim": 0.9904465889474037,
+      "bytes": 18926
+    },
+    {
+      "id": "assets/fire-v7/particles/steam-256.png",
+      "ssim": 0.9901135050517258,
+      "bytes": 19154
+    },
+    {
+      "id": "assets/fire-v7/particles/water-256.png",
+      "ssim": 0.9999251456481648,
+      "bytes": 1028
+    },
+    {
+      "id": "assets/game-naval/fx/bubble-trail.png",
+      "ssim": 1.0,
+      "bytes": 64930
+    },
+    {
+      "id": "assets/game-naval/fx/enemy-warning-line.png",
+      "ssim": 1.0,
+      "bytes": 456
+    },
+    {
+      "id": "assets/game-naval/fx/launch-flash.png",
+      "ssim": 1.0,
+      "bytes": 31832
+    },
+    {
+      "id": "assets/game-naval/fx/sonar-ring.png",
+      "ssim": 1.0,
+      "bytes": 63244
+    },
+    {
+      "id": "assets/game-naval/fx/submarine-shadow.png",
+      "ssim": 0.9924464166413233,
+      "bytes": 2904
+    },
+    {
+      "id": "assets/game-naval/fx/underwater-explosion.png",
+      "ssim": 1.0,
+      "bytes": 275832
+    },
+    {
+      "id": "assets/game-naval/fx/water-target.png",
+      "ssim": 1.0,
+      "bytes": 65584
+    },
+    {
+      "id": "assets/game-naval/models/naval_atlas_1024.png",
+      "ssim": 0.9824431524095052,
+      "bytes": 5104
+    },
+    {
+      "id": "assets/hoops-tall/center.glb#image=0",
+      "ssim": 0.9887304886046812,
+      "bytes": 105192
+    },
+    {
+      "id": "assets/hoops-tall/guard.glb#image=0",
+      "ssim": 0.9887304886046812,
+      "bytes": 105192
+    },
+    {
+      "id": "assets/hoops-tall/wing.glb#image=0",
+      "ssim": 0.9887304886046812,
+      "bytes": 105192
+    },
+    {
+      "id": "assets/hoops-v241/referee/referee.glb#image=0",
+      "ssim": 0.9821642758411298,
+      "bytes": 52086
+    },
+    {
+      "id": "assets/hoops-v7/c.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 138704
+    },
+    {
+      "id": "assets/hoops-v7/pf.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 138704
+    },
+    {
+      "id": "assets/hoops-v7/pg.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 138704
+    },
+    {
+      "id": "assets/hoops-v7/sf.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 138704
+    },
+    {
+      "id": "assets/hoops-v7/sg.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 138704
+    },
+    {
+      "id": "assets/hoops-v8/arena/ceiling.webp",
+      "ssim": 0.9810962309619988,
+      "bytes": 9238
+    },
+    {
+      "id": "assets/hoops-v8/arena/parquet.webp",
+      "ssim": 0.9856140281283587,
+      "bytes": 30356
+    },
+    {
+      "id": "assets/icons/island-512.png",
+      "ssim": 0.9834164397263003,
+      "bytes": 16462
+    },
+    {
+      "id": "assets/kid-full.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 1376
+    },
+    {
+      "id": "assets/models/city/05-apartment-4-floors.glb#image=0",
+      "ssim": 0.9862000125457894,
+      "bytes": 66570
+    },
+    {
+      "id": "assets/models/city/07-residential-tower.glb#image=0",
+      "ssim": 0.9813611320578525,
+      "bytes": 67652
+    },
+    {
+      "id": "assets/models/city/31-school-building.glb#image=0",
+      "ssim": 0.9877905697534681,
+      "bytes": 66418
+    },
+    {
+      "id": "assets/models/city/32-university-building.glb#image=0",
+      "ssim": 0.9815239259021593,
+      "bytes": 65094
+    },
+    {
+      "id": "assets/models/city/34-town-hall.glb#image=0",
+      "ssim": 0.9802498810888786,
+      "bytes": 54400
+    },
+    {
+      "id": "assets/models/city/35-small-stadium.glb#image=0",
+      "ssim": 0.983024751679345,
+      "bytes": 54186
+    },
+    {
+      "id": "assets/naval-v7/textures/fleet-tide-1024.png",
+      "ssim": 1.0,
+      "bytes": 162020
+    },
+    {
+      "id": "assets/naval-v7/textures/blank-1.png",
+      "ssim": 1.0,
+      "bytes": 38
+    },
+    {
+      "id": "assets/naval-v7/textures/fleet-ember-1024.png",
+      "ssim": 1.0,
+      "bytes": 163930
+    },
+    {
+      "id": "assets/racing-crash-fx-v1/formula-tire.glb#image=0",
+      "ssim": 0.9852577849233108,
+      "bytes": 1084
+    },
+    {
+      "id": "assets/racing-crash-fx-v1/smoke-dust-atlas.png",
+      "ssim": 0.9808651067618906,
+      "bytes": 9248
+    },
+    {
+      "id": "assets/racing-crash-fx-v1/sparks-atlas.png",
+      "ssim": 1.0,
+      "bytes": 9538
+    },
+    {
+      "id": "assets/racing-league-v1/backgrounds/podium.webp",
+      "ssim": 0.9812929407183408,
+      "bytes": 16746
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/cedar-bend.webp",
+      "ssim": 0.9831448274828573,
+      "bytes": 18284
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/cloud-pass.webp",
+      "ssim": 0.9818482716856284,
+      "bytes": 19628
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/frostline.webp",
+      "ssim": 0.9848947214062815,
+      "bytes": 19074
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/neon-quay.webp",
+      "ssim": 0.9820857193132941,
+      "bytes": 9568
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/red-mesa.webp",
+      "ssim": 0.9857913532552435,
+      "bytes": 12396
+    },
+    {
+      "id": "assets/racing-tracks-v3/skies/saltwater-bay.webp",
+      "ssim": 0.9806923637132625,
+      "bytes": 20832
+    },
+    {
+      "id": "assets/racing-v7/crowd/spectator.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 124
+    },
+    {
+      "id": "assets/racing-v7/textures/asphalt-normal.png",
+      "ssim": 1.0,
+      "bytes": 173570
+    },
+    {
+      "id": "assets/racing-v7/textures/tire-smoke.png",
+      "ssim": 1.0,
+      "bytes": 1790
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/ball-trail.png",
+      "ssim": 1.0,
+      "bytes": 1732
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/click-ring.png",
+      "ssim": 1.0,
+      "bytes": 7480
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/goal-confetti.png",
+      "ssim": 1.0,
+      "bytes": 48330
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/goal-net-ripple.png",
+      "ssim": 1.0,
+      "bytes": 10956
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/landing-turf.png",
+      "ssim": 1.0,
+      "bytes": 12058
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/power-kick.png",
+      "ssim": 1.0,
+      "bytes": 14198
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/selected-player-ring.png",
+      "ssim": 1.0,
+      "bytes": 7764
+    },
+    {
+      "id": "assets/soccer-v24/fx/sprites/slide-turf.png",
+      "ssim": 1.0,
+      "bytes": 11914
+    },
+    {
+      "id": "assets/soccer-v24/pitch/atlas.png",
+      "ssim": 1.0,
+      "bytes": 173612
+    },
+    {
+      "id": "assets/soccer-v241/referee/referee.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 111554
+    },
+    {
+      "id": "assets/soccer-v7/goalkeeper-near.glb#image=0",
+      "ssim": 0.9903939525844226,
+      "bytes": 123772
+    },
+    {
+      "id": "assets/soccer-v7/player-01-near.glb#image=0",
+      "ssim": 0.9927577097704008,
+      "bytes": 110986
+    },
+    {
+      "id": "assets/soccer-v7/player-04-near.glb#image=0",
+      "ssim": 0.9873987990369172,
+      "bytes": 133848
+    },
+    {
+      "id": "assets/soccer-v8/evening-sky.webp",
+      "ssim": 0.9927921558759881,
+      "bytes": 2512
+    },
+    {
+      "id": "assets/soccer-v8/goal-net.webp",
+      "ssim": 1.0,
+      "bytes": 962
+    },
+    {
+      "id": "assets/soccer-v8/pitch.webp",
+      "ssim": 0.9965085062568334,
+      "bytes": 71914
+    },
+    {
+      "id": "assets/tennis-stadium-v1/evening-city.png",
+      "ssim": 1.0,
+      "bytes": 3614
+    },
+    {
+      "id": "assets/tennis-stadium-v1/score-display.png",
+      "ssim": 1.0,
+      "bytes": 364
+    },
+    {
+      "id": "assets/tennis-ui-fx-v1/out-cross.png",
+      "ssim": 1.0,
+      "bytes": 1586
+    },
+    {
+      "id": "assets/tennis-ui-fx-v1/serve-arrow-center.png",
+      "ssim": 1.0,
+      "bytes": 2330
+    },
+    {
+      "id": "assets/tennis-ui-fx-v1/serve-arrow-left.png",
+      "ssim": 1.0,
+      "bytes": 2346
+    },
+    {
+      "id": "assets/tennis-ui-fx-v1/serve-arrow-right.png",
+      "ssim": 1.0,
+      "bytes": 2338
+    },
+    {
+      "id": "assets/tennis-ui-fx-v1/sign-out.png",
+      "ssim": 1.0,
+      "bytes": 944
+    },
+    {
+      "id": "assets/ultra-hub/alpine.webp",
+      "ssim": 0.9898443223942859,
+      "bytes": 84916
+    },
+    {
+      "id": "assets/ultra-hub/boars.webp",
+      "ssim": 0.9838254338878855,
+      "bytes": 50926
+    },
+    {
+      "id": "assets/ultra-hub/catch.webp",
+      "ssim": 0.9801100750373031,
+      "bytes": 46000
+    },
+    {
+      "id": "assets/ultra-hub/fire.webp",
+      "ssim": 0.9851108368169057,
+      "bytes": 32602
+    },
+    {
+      "id": "assets/ultra-hub/football.webp",
+      "ssim": 0.9850870537152577,
+      "bytes": 59008
+    },
+    {
+      "id": "assets/ultra-hub/space.webp",
+      "ssim": 0.9835157442830177,
+      "bytes": 22380
+    },
+    {
+      "id": "design/alpine-track/textures/groomed-normal.webp",
+      "ssim": 1.0,
+      "bytes": 17457
+    },
+    {
+      "id": "design/alpine-track/textures/groomed-snow.webp",
+      "ssim": 1.0,
+      "bytes": 79466
+    },
+    {
+      "id": "design/alpine-track/textures/snow-ripples.webp",
+      "ssim": 0.9832898127387517,
+      "bytes": 35054
+    },
+    {
+      "id": "design/alpine-v5/atlases/landing-cloud.png",
+      "ssim": 1.0,
+      "bytes": 12418
+    },
+    {
+      "id": "design/alpine-v5/atlases/powder-spray.png",
+      "ssim": 1.0,
+      "bytes": 12378
+    },
+    {
+      "id": "design/alpine-v5/atlases/snow-flecks.png",
+      "ssim": 1.0,
+      "bytes": 6466
+    },
+    {
+      "id": "design/alpine-v5/backgrounds/fog-landscape.webp",
+      "ssim": 0.9815803527397753,
+      "bytes": 103968
+    },
+    {
+      "id": "design/alpine-v5/backgrounds/fog-portrait.webp",
+      "ssim": 0.9831688746536817,
+      "bytes": 56170
+    },
+    {
+      "id": "design/alpine-v5/backgrounds/night-floodlit-landscape.webp",
+      "ssim": 0.9816939271020216,
+      "bytes": 109768
+    },
+    {
+      "id": "design/alpine-v5/backgrounds/night-floodlit-portrait.webp",
+      "ssim": 0.9839835689183674,
+      "bytes": 58090
+    },
+    {
+      "id": "design/alpine-v5/decals/route-and-snow.png",
+      "ssim": 0.9918601473009683,
+      "bytes": 19446
+    },
+    {
+      "id": "design/alpine-v5/effects/fog-ribbon.png",
+      "ssim": 1.0,
+      "bytes": 4568
+    },
+    {
+      "id": "design/alpine-v5/effects/light-cone.png",
+      "ssim": 1.0,
+      "bytes": 3038
+    },
+    {
+      "id": "design/alpine-v5/effects/light-pool.png",
+      "ssim": 1.0,
+      "bytes": 4912
+    },
+    {
+      "id": "design/alpine-v5/textures/snow-normal.webp",
+      "ssim": 1.0,
+      "bytes": 49468
+    },
+    {
+      "id": "design/alpine-v5/textures/snow-roughness.webp",
+      "ssim": 1.0,
+      "bytes": 6108
+    },
+    {
+      "id": "design/alpine-world/models/snow-powder.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 8986
+    },
+    {
+      "id": "design/athlete-lod-v1/textures/number-23-mask.png",
+      "ssim": 1.0,
+      "bytes": 98
+    },
+    {
+      "id": "design/baked/basketball-arena-light.webp",
+      "ssim": 0.9912716307569686,
+      "bytes": 8684
+    },
+    {
+      "id": "design/environment/backgrounds/stadium-day-portrait.webp",
+      "ssim": 0.9857929330516997,
+      "bytes": 32946
+    },
+    {
+      "id": "design/environment/textures/parquet.webp",
+      "ssim": 1.0,
+      "bytes": 71998
+    },
+    {
+      "id": "design/environment/textures/stand-concrete.webp",
+      "ssim": 0.9904320933966386,
+      "bytes": 110526
+    },
+    {
+      "id": "design/hoops-v5/models/arena.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 1128
+    },
+    {
+      "id": "design/hoops-v5/models/arena.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 9600
+    },
+    {
+      "id": "design/hoops-v5/models/ball.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 27466
+    },
+    {
+      "id": "design/hoops-v5/models/court.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 11782
+    },
+    {
+      "id": "design/hoops-v5/models/court.glb#image=1",
+      "ssim": 0.9975646512938982,
+      "bytes": 140229
+    },
+    {
+      "id": "design/hoops-v5/models/crowd.glb#image=0",
+      "ssim": 0.9909280380885424,
+      "bytes": 211238
+    },
+    {
+      "id": "design/hoops-v5/models/hoops.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 954
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=0",
+      "ssim": 0.9896764651098362,
+      "bytes": 31668
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=1",
+      "ssim": 0.993023528097341,
+      "bytes": 5594
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=2",
+      "ssim": 0.9950442090779821,
+      "bytes": 6886
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=3",
+      "ssim": 0.9907094426273598,
+      "bytes": 2460
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=4",
+      "ssim": 0.9953369942528856,
+      "bytes": 13112
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-c-lod.glb#image=5",
+      "ssim": 0.9924610908194358,
+      "bytes": 9816
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=0",
+      "ssim": 0.9896764651098362,
+      "bytes": 31668
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=1",
+      "ssim": 0.993023528097341,
+      "bytes": 5594
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=2",
+      "ssim": 0.9950442090779821,
+      "bytes": 6886
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=3",
+      "ssim": 0.9907094426273598,
+      "bytes": 2460
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=4",
+      "ssim": 0.9953369942528856,
+      "bytes": 13112
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pf-lod.glb#image=5",
+      "ssim": 0.9924610908194358,
+      "bytes": 9816
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=0",
+      "ssim": 0.9931552555819257,
+      "bytes": 5124
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=1",
+      "ssim": 0.9950442090779821,
+      "bytes": 6886
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=2",
+      "ssim": 0.9907094426273598,
+      "bytes": 2460
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=3",
+      "ssim": 0.9953369942528856,
+      "bytes": 13112
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=4",
+      "ssim": 0.99471561992857,
+      "bytes": 21010
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-pg-lod.glb#image=5",
+      "ssim": 0.9917980488720912,
+      "bytes": 10788
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sf-lod.glb#image=0",
+      "ssim": 0.9950442090779821,
+      "bytes": 6886
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sf-lod.glb#image=1",
+      "ssim": 0.9907094426273598,
+      "bytes": 2460
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sf-lod.glb#image=2",
+      "ssim": 0.9953369942528856,
+      "bytes": 13112
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sf-lod.glb#image=3",
+      "ssim": 0.9950916367530795,
+      "bytes": 36238
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sf-lod.glb#image=4",
+      "ssim": 0.9905013990877046,
+      "bytes": 11980
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=0",
+      "ssim": 0.993754667076304,
+      "bytes": 5106
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=1",
+      "ssim": 0.9950442090779821,
+      "bytes": 6886
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=2",
+      "ssim": 0.9907094426273598,
+      "bytes": 2460
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=3",
+      "ssim": 0.9953369942528856,
+      "bytes": 13112
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=4",
+      "ssim": 0.9938499361147796,
+      "bytes": 11954
+    },
+    {
+      "id": "design/hoops/lod-v4/hoops-v4-sg-lod.glb#image=5",
+      "ssim": 0.9919096803379123,
+      "bytes": 12692
+    },
+    {
+      "id": "design/hoops/lod/hoops-big-lod.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 48266
+    },
+    {
+      "id": "design/hoops/lod/hoops-big-lod.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 4382
+    },
+    {
+      "id": "design/hoops/lod/hoops-big-lod.glb#image=2",
+      "ssim": 1.0,
+      "bytes": 6412
+    },
+    {
+      "id": "design/hoops/lod/hoops-big-lod.glb#image=3",
+      "ssim": 0.9829587837138797,
+      "bytes": 4340
+    },
+    {
+      "id": "design/hoops/lod/hoops-big-lod.glb#image=4",
+      "ssim": 0.9812059805001859,
+      "bytes": 49246
+    },
+    {
+      "id": "design/hoops/lod/hoops-forward-lod.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 42
+    },
+    {
+      "id": "design/hoops/lod/hoops-forward-lod.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 6412
+    },
+    {
+      "id": "design/hoops/lod/hoops-forward-lod.glb#image=2",
+      "ssim": 0.9829587837138797,
+      "bytes": 4340
+    },
+    {
+      "id": "design/hoops/lod/hoops-forward-lod.glb#image=3",
+      "ssim": 0.9812059805001859,
+      "bytes": 49246
+    },
+    {
+      "id": "design/hoops/lod/hoops-forward-lod.glb#image=4",
+      "ssim": 1.0,
+      "bytes": 52110
+    },
+    {
+      "id": "design/hoops/lod/hoops-guard-lod.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 4084
+    },
+    {
+      "id": "design/hoops/lod/hoops-guard-lod.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 6412
+    },
+    {
+      "id": "design/hoops/lod/hoops-guard-lod.glb#image=2",
+      "ssim": 0.9829587837138797,
+      "bytes": 4340
+    },
+    {
+      "id": "design/hoops/lod/hoops-guard-lod.glb#image=3",
+      "ssim": 0.9812059805001859,
+      "bytes": 49246
+    },
+    {
+      "id": "design/hoops/lod/hoops-guard-lod.glb#image=4",
+      "ssim": 1.0,
+      "bytes": 41332
+    },
+    {
+      "id": "design/hoops/lod/hoops-wing-lod.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 4090
+    },
+    {
+      "id": "design/hoops/lod/hoops-wing-lod.glb#image=1",
+      "ssim": 1.0,
+      "bytes": 6412
+    },
+    {
+      "id": "design/hoops/lod/hoops-wing-lod.glb#image=2",
+      "ssim": 0.9829587837138797,
+      "bytes": 4340
+    },
+    {
+      "id": "design/hoops/lod/hoops-wing-lod.glb#image=3",
+      "ssim": 0.9812059805001859,
+      "bytes": 49246
+    },
+    {
+      "id": "design/hoops/lod/hoops-wing-lod.glb#image=4",
+      "ssim": 1.0,
+      "bytes": 39568
+    },
+    {
+      "id": "design/racing-environment-v2/runtime/grandstand.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 8646
+    },
+    {
+      "id": "design/racing-environment-v2/runtime/sponsor-board.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 1290
+    },
+    {
+      "id": "design/racing-environment-v2/runtime/start-gantry.glb#image=0",
+      "ssim": 1.0,
+      "bytes": 1290
+    },
+    {
+      "id": "design/racing-environment-v2/textures/asphalt-pits.webp",
+      "ssim": 0.982408739292419,
+      "bytes": 10498
+    },
+    {
+      "id": "design/racing-environment-v2/textures/asphalt-skid.webp",
+      "ssim": 0.9818597514573676,
+      "bytes": 12134
+    },
+    {
+      "id": "design/racing-environment-v2/textures/gravel-runoff.webp",
+      "ssim": 1.0,
+      "bytes": 21826
+    }
+  ]
+}
