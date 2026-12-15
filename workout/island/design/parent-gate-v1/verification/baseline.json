@@ -1,0 +1,30 @@
+{
+  "base": "54a94b1c17751b88581f8c91a0cc8697e1498e49",
+  "configuredParentHoldMs": 1400,
+  "parentEntryEnabled": true,
+  "racingCredit": {
+    "default": "intro",
+    "legacy": "old",
+    "externalAnchors": [
+      "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  "store": {
+    "pin": {},
+    "transforms": [
+      "offline-worker-off",
+      "boar-bench-hash",
+      "offline-panel-hidden"
+    ],
+    "isolatedCreditTransform": {
+      "removed": 4,
+      "remainingExternalAnchors": 0
+    },
+    "fullBuildExecuted": false,
+    "nativeBinaryInspected": false
+  },
+  "note": "Measured configuration and isolated pure behavior at the base; not a complete app or store runtime test"
+}
