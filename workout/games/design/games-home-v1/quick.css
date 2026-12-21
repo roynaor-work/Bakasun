@@ -1,0 +1,16 @@
+/* Keep the same grid and hit targets before and after the engine connects. */
+.gh-first { display:flex; justify-content:center; gap:12px; font-size:clamp(19px,3.3vmin,32px); font-weight:900 }
+.gh-first svg { color:#ffce38 }
+.gh-first button,.gh-retry a {
+  color:white; text-decoration:none; border:2px solid #8bbfff; border-radius:15px; background:#17477c;
+  padding:9px 17px; font-size:17px; min-height:48px; display:inline-flex; align-items:center;
+}
+.gh-retry { margin:auto; display:grid; justify-items:center; gap:18px; font:800 22px/1.3 GamesHeebo,Arial,sans-serif; text-align:center }
+.gh-grid .gh-game[data-queued] { border-color:#ffdf58; box-shadow:0 0 0 3px #ffcf46; filter:brightness(1.1) }
+.gh-grid .gh-game[data-queued] .gh-play svg { visibility:hidden }
+.gh-grid .gh-game[data-queued] .gh-play::before {
+  content:""; position:absolute; width:50%; height:50%; border:4px solid #081d43; border-left-color:transparent;
+  border-radius:50%; animation:gh-wait .85s linear infinite;
+}
+@keyframes gh-wait { to {transform:rotate(360deg)} }
+@media(prefers-reduced-motion:reduce){ .gh-grid .gh-game[data-queued] .gh-play::before {animation:none} }

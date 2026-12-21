@@ -1,0 +1,111 @@
+/* Only linked by the local game library. The media query also follows rotation. */
+html[data-portrait-play] .game-screen .game-pause-actions .shell-icon {
+  display:flex; flex-direction:column; justify-content:center; gap:5px; padding:6px;
+}
+html[data-portrait-play] .game-screen .game-pause-actions .shell-icon span {
+  color:#fff; font:700 15px/1.1 Heebo,system-ui,sans-serif; white-space:normal;
+}
+html[data-portrait-play] .game-screen .game-pause-actions .shell-icon svg { flex:none }
+html[data-portrait-play] .game-screen[data-game=islandRacing] .game-controls .racing-auto,
+html[data-portrait-play] .game-screen[data-game=islandRacing] .game-controls .racing-pit-button,
+html[data-portrait-play] .game-screen[data-game=alienDefense] .alien-controls #special-switch,
+html[data-portrait-play] .game-screen[data-game=alienDefense] .alien-controls .alien-special-switch {
+  min-height:52px; min-width:52px;
+}
+
+@media (orientation:portrait) {
+  html[data-portrait-play] .game-screen {
+    --phone-bottom:max(14px,env(safe-area-inset-bottom));
+    --phone-edge:max(10px,env(safe-area-inset-right),env(safe-area-inset-left));
+    --phone-key:clamp(60px,18.5vw,76px);
+  }
+  /* The serve has its own row. The three strokes stay in their familiar order. */
+  html[data-portrait-play] .game-screen[data-game=tennis] {
+    & .soccer-stick-zone { width:min(44%,calc(100% - 212px)) }
+    & .tennis-stick-home {
+      left:var(--phone-edge); bottom:calc(var(--phone-bottom) + 6px);
+      width:clamp(86px,25vw,108px); height:clamp(86px,25vw,108px);
+    }
+    & .left-handed .tennis-stick-home { left:auto; right:var(--phone-edge) }
+    & .soccer-controls .soccer-actions.tennis-ui2 {
+      right:var(--phone-edge); bottom:calc(var(--phone-bottom) + 6px); width:200px; height:150px;
+    }
+    & .soccer-controls.left-handed .soccer-actions.tennis-ui2 { right:auto; left:var(--phone-edge) }
+    & .soccer-actions.tennis-ui2 #pass { bottom:78px !important; right:8px !important }
+    & .tennis-receive-hint { bottom:calc(var(--phone-bottom) + 156px) }
+  }
+  /* Keep the route, position and speed. The full leaderboard obscures the track. */
+  html[data-portrait-play] .game-screen[data-game=islandRacing] {
+    & .racing-tower, & .racing-clock { display:none }
+    & .racing-minimap { width:90px; height:60px; right:83px; top:12px }
+    & .racing-lights { top:82px }
+    & .racing-actions .racing-slide { left:auto; right:0; bottom:84px }
+    & .racing-actions { right:var(--phone-edge); width:144px; bottom:var(--phone-bottom) }
+    & .racing-nitro { width:72px; height:72px; min-width:72px; min-height:72px }
+    & .game-controls .racing-auto, & .game-controls .racing-pit-button {
+      right:auto; left:var(--phone-edge); top:max(116px,env(safe-area-inset-top)); bottom:auto;
+    }
+    & .game-controls .racing-pit-button { top:178px }
+    @media(max-width:366px) {
+      & .racing-minimap { right:83px; width:64px; height:44px; top:20px }
+      & .racing-lapinfo { position:relative; left:-8px }
+    }
+  }
+  html[data-portrait-play] .game-screen[data-game=catchCriminal] {
+    & .catch-brake { left:var(--phone-edge); right:auto; bottom:var(--phone-bottom); width:76px; height:76px }
+    & .catch-boost { right:var(--phone-edge); bottom:var(--phone-bottom); width:84px; height:84px }
+    & .catch-weapon { left:var(--phone-edge); right:auto; bottom:calc(var(--phone-bottom) + 94px) }
+  }
+  html[data-portrait-play] .game-screen[data-game=fireRescue].fire-play {
+    & .fire-coach { top:calc(max(14px,env(safe-area-inset-top)) + 104px) }
+    & .game-controls :is(#shoot,#pass,#fire-refill,#fire-finish) {
+      width:var(--phone-key); height:var(--phone-key); min-width:0; min-height:0;
+      right:var(--phone-edge); bottom:var(--phone-bottom);
+    }
+    & .game-controls :is(#pass,#fire-finish) { right:calc(var(--phone-edge) + var(--phone-key) + 10px) }
+    & .game-controls :is(#fire-refill,#fire-finish) { bottom:calc(var(--phone-bottom) + var(--phone-key) + 10px) }
+    & .fire-v24-enter { bottom:calc(var(--phone-bottom) + 2 * var(--phone-key) + 24px) }
+    & .fv24-tools { top:auto; right:var(--phone-edge); bottom:var(--phone-bottom); flex-direction:row }
+    & .soccer-stick-zone { width:44% }
+    & .soccer-joystick { max-height:32vw; max-width:32vw }
+  }
+  /* The canvas and input both measure the same stage. A ship at either edge
+     stays above the hands even when the user is holding down fire. */
+  html[data-portrait-play] .game-screen[data-game=alienDefense] {
+    --deck:calc(128px + var(--phone-bottom));
+    background:linear-gradient(#171229,#121b36);
+    & .game-stage { height:calc(100% - var(--deck)) !important; bottom:var(--deck) !important }
+    & .alien-controls #shoot, & .alien-controls #pass, & .alien-controls #vulcan,
+    & .alien-controls .alien-special-switch {
+      right:var(--phone-edge) !important; left:auto !important;
+      bottom:var(--phone-bottom) !important;
+    }
+    & .alien-controls :is(#vulcan,.alien-special-switch) { right:calc(var(--phone-edge) + 78px) !important }
+    & .alien-controls :is(#pass,.alien-special-switch) { bottom:calc(var(--phone-bottom) + 72px) !important }
+    & .alien-controls.left-handed :is(#pass,#shoot,#vulcan,.alien-special-switch) {
+      left:var(--phone-edge) !important; right:auto !important;
+    }
+    & .alien-controls.left-handed :is(#vulcan,.alien-special-switch) {
+      left:calc(var(--phone-edge) + 78px) !important;
+    }
+  }
+  html[data-portrait-play] .game-screen[data-game=navalDuel] {
+    & .game-controls .naval-weapon-picker {
+      width:86px !important; min-width:86px !important; padding:3px 5px; gap:4px;
+      right:calc(50% - 43px) !important; left:auto !important;
+    }
+    & .naval-weapon-picker .naval-picked-name { display:none }
+    & .naval-lock-btn, & .naval-torpedo-btn { right:24px; bottom:calc(var(--phone-bottom) + 122px) }
+    & .naval-torpedo-btn { bottom:calc(var(--phone-bottom) + 192px) }
+    & .left-handed :is(.naval-lock-btn,.naval-torpedo-btn) { left:24px; right:auto }
+  }
+  html[data-portrait-play] .game-screen[data-game=streetSlam] {
+    & .kid-hoops-pass-launch, & .hoops-kit-trigger { top:max(12px,env(safe-area-inset-top)) }
+    & .kid-hoops-pass-launch { right:72px }
+  }
+  @media(max-width:360px) {
+    html[data-portrait-play] .game-screen[data-game=soccer] .soccer-scoreboard {
+      transform:scale(.87); transform-origin:left top; max-width:calc(100vw - 52px);
+    }
+  }
+}

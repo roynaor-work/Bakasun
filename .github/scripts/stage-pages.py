@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 ISLAND = "workout/island/"
+GAMES = "workout/games/"
 RUNTIME_DIRS = (
     "css/", "js/", "icons/",
     "north/css/", "north/fonts/", "north/icons/", "north/img/", "north/js/",
@@ -90,6 +91,53 @@ def runtime_manifest(root):
     return paths
 
 
+def games_runtime(island_paths, overrides):
+    """Give the opt-in launcher its own URLs, outside the city's worker scope.
+
+    Only inherit files that passed the existing public runtime checks. The
+    embedded boar game is the only second HTML entry needed by this launcher.
+    """
+    sources = {}
+    for path in island_paths:
+        if not path.startswith(ISLAND):
+            continue
+        relative = path[len(ISLAND):]
+        if relative in {"app.mjs", "offline-sw.js", "offline-manifest.json"}:
+            continue
+        if relative.endswith((".webmanifest", ".html")) and relative != "minigames/boar-island/index.html":
+            continue
+        sources[GAMES + relative] = path
+    for path in overrides:
+        relative = path[len(GAMES):]
+        if path not in sources and relative not in {"index.html", "games.webmanifest"} and not relative.startswith(("design/games-home-v1/", "icons/")):
+            raise SystemExit(f"Unexpected games file: {path}")
+        sources[path] = path
+    return sources
+
+
+# The two launchers have separate URLs but share the same browser origin.
+# The new engine wraps its save store. Some games also write their own
+# preferences, lap times and load reports directly, outside the engine.
+GAMES_KEYS = (
+    b"island.sound", b"island.catch.", b"island.racing.", b"island.soccer.",
+    b"island.naval.", b"island.howTo.", b"island.quality.", b"island.offline.",
+    b"island.${game}.lastLoadReport", b"boar-island-aim", b"boar-island-bench",
+    b"boar-island-quality",
+)
+
+
+def copy_runtime(source, output, path):
+    if path.startswith(GAMES) and (path.endswith((".mjs", ".js")) or path == GAMES + "data/config.json"):
+        data = source.read_bytes()
+        for key in GAMES_KEYS:
+            if key in data:
+                for quote in (b"'", b'"', b"`"):
+                    data = data.replace(quote + key, quote + b"island.gamesHome." + key)
+        output.write_bytes(data.replace(b"island-assets-", b"games-home-assets-"))
+    else:
+        shutil.copyfile(source, output)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: stage-pages.py NEW_DESTINATION | --list")
@@ -100,7 +148,9 @@ def main():
         raise SystemExit("Destination already exists")
     manifest_paths = runtime_manifest(root)
     required = ENTRY_FILES | manifest_paths
+    required.update({GAMES + "index.html", GAMES + "games.webmanifest"})
     paths = set()
+    overrides = set()
     index = subprocess.check_output(["git", "-C", root, "ls-files", "--stage", "-z"])
     for record in index.decode().split("\0"):
         if not record:
@@ -108,22 +158,27 @@ def main():
         entry, path = record.split("\t", 1)
         mode, _, stage = entry.split()
         lab_entry = any(path.startswith(top) and "/" not in path[len(top):] for top in (CAM_LAB, ISLAND))
-        if allowed_path(path) and (path in required or lab_entry or path.startswith(RUNTIME_DIRS)):
+        if allowed_path(path) and (path in required or lab_entry or path.startswith(RUNTIME_DIRS) or path.startswith(GAMES)):
             source = root / path
             if mode not in {"100644", "100755"} or stage != "0" or not source.is_file() or source.is_symlink():
                 raise SystemExit(f"Invalid tracked runtime file: {path}")
-            paths.add(path)
-    if missing := required - paths:
+            if path.startswith(GAMES):
+                overrides.add(path)
+            else:
+                paths.add(path)
+    if missing := required - paths - overrides:
         raise SystemExit(f"Missing public runtime paths: {', '.join(sorted(missing))}")
+    sources = {path: path for path in paths}
+    sources.update(games_runtime(paths, overrides))
     if listing:
-        print("\n".join(sorted(paths)))
+        print("\n".join(sorted(sources)))
         return
     target.mkdir()
-    for path in sorted(paths):
+    for path, source in sorted(sources.items()):
         output = target / path
         output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(root / path, output)
-    print(f"Staged {len(paths)} public runtime files")
+        copy_runtime(root / source, output, path)
+    print(f"Staged {len(sources)} public runtime files")
 
 
 if __name__ == "__main__":

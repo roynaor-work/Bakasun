@@ -1,0 +1,180 @@
+/* Games home. Keep these rules away from the game canvases and legacy HUD. */
+@font-face {
+  font-family:GamesHeebo; src:url('../../minigames/boar-island/fonts/Heebo.ttf') format('truetype');
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+html[data-games-home] { background:#081734; color-scheme:dark }
+[data-games-home] #world,[data-games-home] [data-boot-splash] { display:none }
+#interface.gh-home {
+  --gap:clamp(9px,1.6vmin,20px);
+  --edge:clamp(11px,2.6vmin,32px);
+  --bar:clamp(54px,9vmin,84px);
+  position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column;
+  box-sizing:border-box; isolation:isolate; pointer-events:auto; color:white;
+  padding:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+          max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% -10%,#2656a7,transparent 64%),
+    radial-gradient(ellipse at 5% 100%,#123e75,transparent 50%),linear-gradient(135deg,#101d48,#071932 90%);
+  font-family:GamesHeebo,Arial,sans-serif;
+}
+.gh-home::before {
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(#ffffff15 1px,transparent 1.5px) 0 0 / 16px 16px;
+}
+.gh-home *, .gh-result * { box-sizing:border-box }
+.gh-home button, .gh-result button {
+  padding:0; color:white; font:inherit; font-weight:900; line-height:1.1;
+  display:flex; align-items:center; justify-content:center; min-width:0; margin:0;
+  position:relative; touch-action:manipulation; cursor:pointer; user-select:none;
+  -webkit-tap-highlight-color:transparent; transition:transform .14s ease, filter .14s ease;
+}
+.gh-home button:focus-visible,.gh-result button:focus-visible { outline:3px solid #fffd97; outline-offset:2px }
+.gh-home button:active:not(:disabled),.gh-result button:active { transform:scale(.96) }
+.gh-head, .gh-grid { width:100%; max-width:1480px; margin-inline:auto }
+.gh-head {
+  height:var(--bar); flex:none; display:grid; grid-template-columns:1fr auto 1fr;
+  gap:var(--gap); align-items:center; padding-inline:4px; margin-bottom:var(--gap);
+}
+.gh-tabs { display:flex; gap:var(--gap) }
+.gh-tabs .gh-tab, .gh-home .gh-mute, .gh-result .gh-actions button {
+  height:calc(var(--bar) - 5px); min-height:51px; gap:9px;
+  width:clamp(145px,19vw,236px); border:2px solid #6594d5; border-radius:18px;
+  box-shadow:inset 0 2px #ffffff23,0 4px #05183c,0 6px 9px #03143588;
+  background:linear-gradient(#234c91,#152e64); font-size:clamp(19px,2.65vmin,30px);
+}
+.gh-home .gh-mute { inset:auto; width:calc(var(--bar) - 5px); min-width:51px; justify-self:end; border-radius:50% }
+.gh-home .gh-mute span:not(:has(svg,img)) { display:none }
+.gh-home .gh-mute svg,.gh-home .gh-mute img { width:25px; height:25px }
+.gh-home svg:not(.gh-mute svg), .gh-result svg { width:1.35em; height:1.35em; fill:currentColor; flex:none }
+.gh-tabs .gh-tab[aria-pressed=true],.gh-result .gh-actions .gh-again {
+  color:#132650; border-color:#fff199; background:linear-gradient(#ffec71,#ffbc28);
+  box-shadow:inset 0 3px #ffffc675,0 4px #da7411,0 6px 10px #06163777;
+}
+.gh-tab[aria-pressed=false] svg { color:#62f5eb }
+.gh-pill {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border-radius:999px; background:#081d43ec; color:white; font-weight:900; font-variant-numeric:tabular-nums;
+  border:1px solid #6996d6; box-shadow:0 2px 4px #05173266; white-space:nowrap;
+}
+.gh-pill svg,.gh-cost svg:last-of-type { color:#ffce38 }
+.gh-pill b { direction:ltr; unicode-bidi:isolate }
+.gh-head .gh-coin { padding:6px 12px; font-size:clamp(18px,2.4vmin,24px); justify-self:start }
+.gh-grid {
+  --cols:5; --rows:2; --min:116px;
+  flex:1; min-height:0; display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  grid-auto-rows:clamp(var(--min),calc((100% - (var(--rows) - 1)*var(--gap))/var(--rows)),min(22vw,370px));
+  gap:var(--gap); padding:5px 5px 8px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  align-content:safe center; scrollbar-color:#6da6de transparent; touch-action:pan-y;
+}
+.gh-grid[data-view=upgrades] { --cols:4; --min:140px; grid-auto-rows:clamp(var(--min),calc((100% - var(--gap))/2),min(29vw,440px)) }
+.gh-grid .gh-game,.gh-grid .gh-item {
+  overflow:hidden; border-radius:clamp(15px,2.8vmin,30px); border:2px solid #81bcff;
+  box-shadow:0 4px #03132d,0 6px 12px #020e2677; background:#102349; isolation:isolate; width:100%;
+  height:100%; container-type:size;
+}
+.gh-art,.gh-gear { display:block; pointer-events:none; background-repeat:no-repeat }
+.gh-art { background-image:url('./art/games.webp'); background-size:300% 400% }
+.gh-gear { background-image:url('./art/gear.webp'); background-size:500% 500% }
+.gh-game .gh-art {
+  position:absolute; inset:50% auto auto 50%; width:max(101.5cqw,135cqh); aspect-ratio:4/3;
+  transform:translate(-50%,-50%); z-index:-2; transition:transform .2s ease;
+}
+.gh-game::after {
+  content:''; position:absolute; inset:0; z-index:-1; box-shadow:inset 0 2px 2px #fff4;
+  background:linear-gradient(transparent 48%,#0518393d 62%,#03122cf2 99%);
+}
+.gh-game .gh-trophy {
+  position:absolute; right:5%; top:5%; font-size:clamp(14px,9cqw,24px);
+  padding:2px 7px; gap:3px; line-height:1.1; border-color:#ffffff70;
+}
+.gh-game .gh-trophy svg { width:1.1em; height:1.1em }
+.gh-game .gh-label {
+  position:absolute; right:6.5%; bottom:7%; line-height:1.2; white-space:nowrap;
+  font-size:clamp(17px,min(12cqw,17cqh),36px); text-shadow:0 2px 3px #030e23,0 0 5px #031024;
+}
+.gh-play {
+  position:absolute; left:5%; bottom:6%; display:grid; place-items:center; color:white;
+  border:2px solid #c6ffef; background:linear-gradient(#2ee5af,#059f8e); border-radius:50%;
+  box-shadow:0 2px #006870,0 3px 5px #081934aa; width:clamp(28px,min(22cqw,29cqh),58px); aspect-ratio:1;
+}
+.gh-game .gh-play svg { width:58%; height:58%; margin-left:7%; filter:drop-shadow(0 1px 1px #00484280) }
+.gh-item { flex-direction:column; justify-content:space-evenly }
+.gh-item-head { display:flex; align-items:center; justify-content:center; gap:7px; font-size:clamp(16px,10cqh,24px) }
+.gh-item-head .gh-art { height:clamp(23px,15cqh,41px); aspect-ratio:4/3; border-radius:7px; outline:1px solid #8ebbff }
+.gh-item .gh-gear { height:min(41cqh,68cqw); aspect-ratio:1; border-radius:20%; margin-block:1cqh; clip-path:inset(1% 3% round 14%) }
+.gh-name { font-size:clamp(15px,10cqh,24px); line-height:1.15; margin-block:1cqh 3cqh }
+.gh-cost {
+  display:flex; direction:ltr; gap:5px; justify-content:center; align-items:center;
+  min-width:66%; border-radius:12px; font-size:clamp(16px,10cqh,26px); color:#062e41;
+  background:linear-gradient(#8affdb,#2cd8b5); padding:2px 10px; border:1px solid #afffe0; box-shadow:0 3px #027c78;
+}
+.gh-cost svg:last-of-type { filter:drop-shadow(0 0 1px #7f4200); background:#b66a13; border-radius:50% }
+.gh-item:disabled { opacity:1; filter:saturate(.6); cursor:default }
+.gh-item:disabled .gh-cost { background:#243e6c; color:white; box-shadow:none; border-color:#789ed0 }
+.gh-receipt { display:none }
+.gh-bought .gh-receipt {
+  position:absolute; inset:0; display:grid; place-items:center; background:#006756fa; color:white;
+  font-weight:900; font-size:clamp(18px,14cqh,32px); padding:8px;
+}
+.gh-live { position:absolute; width:1px; height:1px; clip-path:inset(100%); overflow:hidden }
+#modal-root .modal.gh-result {
+  display:flex; flex-direction:column; gap:12px; width:min(94vw,440px); align-items:center;
+  padding:16px; background:linear-gradient(140deg,#13387c,#081c42); font-family:GamesHeebo,Arial,sans-serif;
+  color:white; border-radius:25px; border:2px solid #83bfff;
+}
+.gh-result .gh-art { width:min(25vh,155px); aspect-ratio:4/3; border-radius:18px }
+.gh-result h2 { color:white; font-size:clamp(24px,5vmin,32px); margin:0 }
+.gh-stats, .gh-actions { display:flex; gap:12px; justify-content:center }
+.gh-stats .gh-pill { font-size:21px; padding:4px 12px }
+.gh-actions { width:100% }
+.gh-result .gh-actions button { flex:1; width:auto; font-size:19px }
+[data-games-home] .game-screen .game-pause-card button { min-height:48px; min-width:48px }
+[data-games-home] .game-screen .alpine-runner-input button { min-height:54px; min-width:54px; font-size:24px }
+@media (hover:hover) {
+  .gh-game:hover .gh-art { transform:translate(-50%,-50%) scale(1.05) }
+  .gh-home button:hover:not(:disabled) { filter:brightness(1.1) }
+}
+@media (orientation:portrait) {
+  .gh-grid { --cols:2; --rows:5; --min:84px; grid-auto-rows:clamp(var(--min),calc((100% - (var(--rows) - 1)*var(--gap))/var(--rows)),40vw) }
+  .gh-grid[data-view=upgrades] { --cols:2; --rows:4; --min:108px; grid-auto-rows:clamp(108px,calc((100% - 3*var(--gap))/4),52vw) }
+}
+@media (max-width:650px) {
+  .gh-head { grid-template-columns:auto 1fr auto; gap:6px; padding:0 3px }
+  .gh-home .gh-head .gh-coin { font-size:14px; padding:6px; gap:3px }
+  .gh-tabs { gap:6px }
+  .gh-tabs .gh-tab { flex:1; width:auto; font-size:17px; gap:4px; border-radius:14px }
+  .gh-tabs .gh-tab svg { width:23px; height:23px }
+  .gh-game .gh-label { font-size:clamp(16px,11cqw,23px) }
+}
+@media (max-width:374px) {
+  .gh-tabs .gh-tab { font-size:15px; flex-direction:column; gap:1px }
+  .gh-game .gh-label { font-size:16px }
+}
+@media (orientation:landscape) and (max-height:380px) {
+  #interface.gh-home { --edge:6px; --gap:7px }
+  .gh-grid { --min:100px }
+  .gh-grid[data-view=upgrades] { --min:108px }
+}
+@media (orientation:landscape) and (max-height:440px), (orientation:portrait) and (max-height:700px) {
+  .gh-item-head .gh-art { height:20px }
+  .gh-item .gh-gear { height:37cqh }
+  .gh-name { font-size:14px }
+  .gh-cost { font-size:15px }
+}
+@media (orientation:landscape) and (max-width:700px) {
+  .gh-grid .gh-game .gh-label { font-size:clamp(13px,13cqw,16px) }
+  .gh-game .gh-play { width:23cqw }
+  .gh-game .gh-trophy { font-size:13px }
+}
+@media (orientation:landscape) and (max-width:530px) {
+  .gh-grid { --cols:4 }
+}
+@media (orientation:landscape) and (max-height:345px), (orientation:portrait) and (max-height:620px) {
+  .gh-item-head { font-size:14px }
+  .gh-item-head .gh-art { height:17px }
+  .gh-item .gh-gear { height:33cqh }
+  .gh-cost { padding:1px 7px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gh-home *, .gh-result * { transition:none }
+}
