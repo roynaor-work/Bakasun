@@ -34,3 +34,10 @@ test('the games engine and embedded campaign keep their own save keys', async ()
   assert.match(await get('minigames/boar-island/game.js'), /SAVE_KEY='island\.gamesHome\.boar-island-v1'/);
   assert.match(await get('design/games-home-v1/start.mjs'), /createEngine\(data, \{storage, gamesHome:true\}\)/);
 });
+
+test('the embedded game retry button works with the site script policy', async () => {
+  const html = await get('minigames/boar-island/index.html');
+  assert.doesNotMatch(html, /\sonclick\s*=/i);
+  assert.match(html, /id="reload-game"/);
+  assert.match(await get('minigames/boar-island/game.js'), /\$\('reload-game'\)\.addEventListener\('click'/);
+});

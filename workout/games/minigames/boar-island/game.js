@@ -21,6 +21,7 @@ import {createLevelsUI} from './levels-ui.js';
 import {createCampaignWeather} from './levels-weather.js';
 
 const $=id=>document.getElementById(id);
+$('reload-game').addEventListener('click',()=>location.reload());
 const QA=new URLSearchParams(location.search).has('qa');
 const OPEN_STAGES=new URLSearchParams(location.search).get('openStages')==='1'; // v25.5: any level can be picked; a level played early changes no progress (completeLevel refuses it)
 const ISLAND=new URLSearchParams(location.search).has('island');
