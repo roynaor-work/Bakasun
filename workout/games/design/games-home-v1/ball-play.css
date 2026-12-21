@@ -1,0 +1,104 @@
+/* The library loads this file only in its opt-in ball games experiment. */
+html[data-ball-play] .game-screen[data-sport-mode] {
+  --ball-edge:calc(12px + env(safe-area-inset-right,0px));
+  --ball-base:calc(16px + env(safe-area-inset-bottom,0px));
+  --ball-size:clamp(74px,23.9vmin,98px);
+  --ball-small:calc(var(--ball-size)*.81);
+  --ball-main:url('./art/kick.svg');
+  --ball-pass:url('./art/pass.svg');
+  --ball-defend:url('./art/defend.svg');
+  --ball-basket:url('./art/basket.svg');
+  & .game-header .game-pause { border-radius:50% !important }
+  &[data-paused=false] .game-header .game-pause::before {
+    content:"" !important; position:absolute !important; inset:0 !important; margin:auto !important;
+    width:10px !important; height:21px !important; box-sizing:content-box !important;
+    border:solid #affff7 !important; border-width:0 5px !important; border-radius:1px !important;
+    display:block !important; background:none !important; mask:none !important; transform:none !important;
+    pointer-events:none;
+  }
+  &[data-paused=false] .game-header .game-pause > * { visibility:hidden !important }
+}
+html[data-ball-play] .game-screen[data-sport-mode=easy] {
+  /* Do not replace the real buttons. Keyboard, tap, drag and cancellation
+     keep using the original recognizers. The active pair follows possession. */
+  & :is(.hoops-host-move,.hoops-host-fake,.hoops-host-switch,.hoops-host-sprint,.hoops-host-timeout,
+         .hoops-kit-trigger,.kid-hoops-pass-launch,.hoops-stamina,.hoops-controls-hint),
+  & .soccer-actions :is(#sprint,#soccer-switch), & .soccer-energy {
+    display:none !important;
+  }
+  & :is(.soccer-stick-pad,.hoops-stick-zone) {
+    border-color:transparent !important; background:transparent !important; box-shadow:none !important;
+    width:min(46vw,calc(100% - var(--ball-size) - var(--ball-small) - 31px)) !important;
+  }
+  & :is(.soccer-stick-pad,.hoops-stick-zone)::after { display:none }
+  & :is(.hoops-stick,#joystick) {
+    border:2px solid #ddfbffbc !important; border-radius:50% !important;
+    background:radial-gradient(circle,#19487291 25%,#0c223dc9 69%,#0b2d50e0 70%) !important;
+    box-shadow:0 4px 9px #07112555,inset 0 2px 4px #001b3899 !important;
+  }
+  & :is(.hoops-knob,#knob) {
+    background:radial-gradient(circle at 40% 24%,white,#b7e6ff 55%,#549cca) !important;
+    border:2px solid white !important; box-shadow:0 3px 6px #041832aa !important;
+  }
+  & .hoops-control-host:is(.hoops-host-shoot,.hoops-host-block,.hoops-host-pass,.hoops-host-steal) {
+    top:auto !important; left:auto !important; right:var(--ball-edge) !important; bottom:var(--ball-base) !important;
+    height:var(--ball-size) !important; width:var(--ball-size) !important;
+  }
+  & .hoops-control-host:is(.hoops-host-pass,.hoops-host-steal) {
+    width:var(--ball-small) !important; height:var(--ball-small) !important;
+    right:calc(var(--ball-edge) + var(--ball-size) + 12px) !important;
+  }
+  & .hoops-action { width:100% !important; height:100% !important }
+  & .soccer-actions :is(#shoot,#pass), & .hoops-action:is(.hoops-shoot,.hoops-pass,.hoops-steal,.hoops-block) {
+    --action-icon:var(--ball-main); --bright:#ffed7b; --deep:#ffab1f; --rim:#bd620c;
+    padding:0 !important; border-radius:50% !important; border:3px solid #fff9e6 !important;
+    background:linear-gradient(158deg,var(--bright),var(--deep) 82%) !important;
+    box-shadow:inset 0 3px 0 #ffffff82,0 4px 0 var(--rim),0 6px 10px #020f2e99 !important;
+    box-sizing:border-box; overflow:hidden; color:transparent !important; font-size:0 !important;
+    touch-action:none; transition:filter .09s;
+    & > * { visibility:hidden !important }
+    &::before { display:none !important }
+    &::after { content:"" !important; display:block !important; position:absolute !important;
+      inset:12% !important; background:var(--action-icon) center / contain no-repeat !important;
+      height:auto !important; width:auto !important; opacity:1 !important; pointer-events:none;
+      mask:none !important; border-radius:0 !important;
+      transform:none !important; border:none !important; box-shadow:none !important;
+    }
+    &:active, &[data-pressed=true] {filter:brightness(1.18); box-shadow:inset 0 5px 4px #09254344 !important}
+  }
+  & .hoops-action.hoops-shoot { --action-icon:var(--ball-basket) }
+  & .soccer-actions #pass, & .hoops-action.hoops-pass {
+    --action-icon:var(--ball-pass); --bright:#6ddfff; --deep:#2570df; --rim:#123e91;
+  }
+  & .soccer-controls[data-mode=defense] #shoot, & .hoops-action.hoops-block {
+    --action-icon:var(--ball-defend); --bright:#a1fff0; --deep:#2dd4b3; --rim:#077870;
+  }
+  & .hoops-action.hoops-steal, & .soccer-controls[data-mode=defense] #pass {
+    --action-icon:var(--ball-main); --bright:#ffe3a2; --deep:#ff9853; --rim:#a74c11;
+  }
+  & .hoops-action.hoops-steal { --action-icon:url('./art/steal.svg') }
+}
+html[data-ball-play] .game-screen[data-sport-mode] .game-pause-card {
+  width:min(380px,100%); padding:16px; border-radius:24px;
+  background:linear-gradient(160deg,#1b4269,#0c203d); border:1px solid #6496c4;
+  & .ball-modes { display:flex; gap:8px; direction:rtl; margin-bottom:6px }
+  & .ball-modes button {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    margin:0; flex:1; height:64px; min-height:54px; padding:4px; color:#eef8ff;
+    font:800 17px/1.25 Heebo,system-ui,sans-serif; background:#102a4c; border:2px solid #49779f; border-radius:16px;
+  }
+  & .ball-modes button[aria-pressed=true] { color:#10264b; border-color:#ffef9d; background:#ffcf46 }
+  & .ball-modes button>i { display:flex; gap:3px; align-items:flex-end; height:17px; direction:ltr }
+  & .ball-modes i>i { width:6px; height:8px; background:currentColor; border-radius:2px; opacity:.27 }
+  & .ball-modes i>i:nth-child(2) { height:12px }
+  & .ball-modes i>i:nth-child(3) { height:17px }
+  & .ball-modes i>i.active { opacity:1 }
+  & .ball-hint { display:block; margin:8px 0 12px; color:#e3f6ff; text-align:center; font:600 15px/1.3 Heebo,system-ui,sans-serif }
+  & .game-pause-actions { gap:8px; flex-wrap:nowrap }
+  & .game-pause-actions .shell-icon { flex:1; width:auto; height:77px; min-height:68px; padding:6px; border-radius:16px }
+  & .game-pause-actions .shell-icon svg { height:30px; width:30px }
+  & .game-pause-actions .shell-icon span { font-size:15px }
+}
+@media(max-height:360px) {
+  html[data-ball-play] .game-screen[data-sport-mode] .game-pause-card { padding:10px }
+}
